@@ -1,0 +1,57 @@
+site_name: Visual AI on Microcontrollers
+site_description: Research documentation for embedded visual intelligence and Rust
+repo_url: https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search
+  - blog:
+      blog_dir: journal
+      post_date_format: yyyy-MM-dd
+      archive_date_format: yyyy
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+nav:
+  - Home: index.md
+  - Research journal: journal/index.md
+  - Research:
+      - Literature: literature/index.md
+      - Model analysis: model-analysis/index.md
+      - Comparisons: comparisons/index.md
+      - Methodology: methodology/index.md
+  - Resources:
+      - Hardware: hardware.md
+      - Datasets: datasets.md
+      - Results: results.md
