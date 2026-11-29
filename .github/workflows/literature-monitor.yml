@@ -1,0 +1,52 @@
+name: Monitor bibliográfico
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Enviar papers a Discord (desmarcado = prueba de API)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: literature-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.LITERATURE_MONITOR_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas locales
+        run: python -m unittest discover -s scripts/literature -p 'test_*.py'
+      - name: Recuperar registro de envíos
+        uses: actions/cache/restore@v4
+        with:
+          path: .literature-state/seen.json
+          key: literature-seen-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: literature-seen-v1-
+      - name: Consultar Semantic Scholar
+        env:
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PUBLISH: ${{ vars.LITERATURE_MONITOR_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish == true) }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            python scripts/literature/monitor.py --publish
+          else
+            python scripts/literature/monitor.py
+          fi
+      - name: Guardar registro de envíos
+        if: always() && hashFiles('.literature-state/seen.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .literature-state/seen.json
+          key: literature-seen-v1-${{ github.run_id }}-${{ github.run_attempt }}
