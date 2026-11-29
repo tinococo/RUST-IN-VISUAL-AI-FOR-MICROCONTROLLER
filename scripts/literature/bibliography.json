@@ -1,0 +1,325 @@
+{
+  "source": "Tabla bibliográfica compartida el 2026-11-26; pendiente de auditoría y aprobación",
+  "records": [
+    {
+      "number": 1,
+      "title": "A Review on Resource-Constrained Embedded Vision Systems-Based Tiny Machine Learning for Robotic Applications",
+      "first_author": "Beltrán-Escobar",
+      "year": 2024,
+      "identifier": "DOI:10.3390/a17110476",
+      "source_url": "https://www.mdpi.com/1999-4893/17/11/476"
+    },
+    {
+      "number": 2,
+      "title": "A Review on the emerging technology of TinyML",
+      "first_author": "Tsoukas",
+      "year": 2024,
+      "identifier": "DOI:10.1145/3661820",
+      "source_url": "https://dl.acm.org/doi/10.1145/3661820"
+    },
+    {
+      "number": 3,
+      "title": "Advancements in TinyML: Applications, Limitations, and Impact on IoT Devices",
+      "first_author": "Elhanashi",
+      "year": 2024,
+      "identifier": "DOI:10.3390/electronics13173562",
+      "source_url": "https://www.mdpi.com/2079-9292/13/17/3562"
+    },
+    {
+      "number": 4,
+      "title": "AN IMAGE IS WORTH 16X16 WORDS: TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE",
+      "first_author": "Dosovitskiy",
+      "year": 2021,
+      "identifier": "ARXIV:2010.11929",
+      "source_url": "https://arxiv.org/abs/2010.11929"
+    },
+    {
+      "number": 5,
+      "title": "Design and Implementation of ESP32-Based Edge Computing for Object Detection",
+      "first_author": "Chang",
+      "year": 2025,
+      "identifier": "DOI:10.3390/s25061656",
+      "source_url": "https://www.mdpi.com/1424-8220/25/6/1656"
+    },
+    {
+      "number": 6,
+      "title": "Image Processing Hardware Acceleration—A Review of Operations Involved and Current Hardware Approaches",
+      "first_author": "Vasile",
+      "year": 2024,
+      "identifier": "DOI:10.3390/jimaging10120298",
+      "source_url": "https://www.mdpi.com/2313-433X/10/12/298"
+    },
+    {
+      "number": 7,
+      "title": "Tiny Machine Learning and On-Device Inference: A Survey of Applications, Challenges, and Future Directions",
+      "first_author": "Heydari",
+      "year": 2025,
+      "identifier": "DOI:10.3390/s25103191",
+      "source_url": "https://www.mdpi.com/1424-8220/25/10/3191"
+    },
+    {
+      "number": 8,
+      "title": "Tiny Machine Learning for Resource-Constrained Microcontrollers",
+      "first_author": "Immonen",
+      "year": 2022,
+      "identifier": "DOI:10.1155/2022/7437023",
+      "source_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/7437023"
+    },
+    {
+      "number": 9,
+      "title": "TinyML for Ultra-Low Power AI and Large Scale IoT Deployments: A Systematic Review",
+      "first_author": "Schizas",
+      "year": 2022,
+      "identifier": "DOI:10.3390/fi14120363",
+      "source_url": "https://www.mdpi.com/1999-5903/14/12/363"
+    },
+    {
+      "number": 10,
+      "title": "TinyML pipeline for efficient crack classification in UAV-based structural health inspections",
+      "first_author": "Zhang",
+      "year": 2026,
+      "identifier": "DOI:10.1038/s41598-026-43534-4",
+      "source_url": "https://www.nature.com/articles/s41598-026-43534-4"
+    },
+    {
+      "number": 11,
+      "title": "TinyML: Enabling of Inference Deep Learning Models on Ultra-Low-Power IoT Edge Devices for AI Applications",
+      "first_author": "Alajlan",
+      "year": 2022,
+      "identifier": "DOI:10.3390/mi13060851",
+      "source_url": "https://www.mdpi.com/2072-666X/13/6/851"
+    },
+    {
+      "number": 12,
+      "title": "TinyML: Tools, Applications, Challenges, and Future Research Directions",
+      "first_author": "Kallimani",
+      "year": 2023,
+      "identifier": "DOI:10.1007/s11042-023-16740-9",
+      "source_url": "https://link.springer.com/article/10.1007/s11042-023-16740-9"
+    },
+    {
+      "number": 13,
+      "title": "YOLOv4: Optimal Speed and Accuracy of Object Detection",
+      "first_author": "Bochkovskiy",
+      "year": 2020,
+      "identifier": "DOI:10.48550/arXiv.2004.10934",
+      "source_url": "https://arxiv.org/pdf/2004.10934"
+    },
+    {
+      "number": 14,
+      "title": "Embedded Rust or C Firmware? Lessons from an Industrial Microcontroller Use Case with Ariel OS",
+      "first_author": "Thapa",
+      "year": 2026,
+      "identifier": "DOI:10.48550/arXiv.2604.25679",
+      "source_url": "https://arxiv.org/pdf/2604.25679"
+    },
+    {
+      "number": 15,
+      "title": "MCUNet: Tiny Deep Learning on IoT Devices",
+      "first_author": "Lin",
+      "year": 2020,
+      "identifier": "DOI:10.48550/arXiv.2007.10319",
+      "source_url": "https://arxiv.org/pdf/2007.10319"
+    },
+    {
+      "number": 16,
+      "title": "MicroFlow: An Efficient Rust-Based Inference Engine for TinyML",
+      "first_author": "Carnelos",
+      "year": 2025,
+      "identifier": "DOI:10.48550/arXiv.2409.19432",
+      "source_url": "https://arxiv.org/pdf/2409.19432"
+    },
+    {
+      "number": 17,
+      "title": "MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers",
+      "first_author": "Banbury",
+      "year": 2021,
+      "identifier": "DOI:10.48550/arXiv.2010.11267",
+      "source_url": "https://arxiv.org/pdf/2010.11267"
+    },
+    {
+      "number": 18,
+      "title": "Rust for Embedded Systems: Current State and Open Problems",
+      "first_author": "Sharma",
+      "year": 2024,
+      "identifier": "DOI:10.1145/3658644.3690275",
+      "source_url": "https://machiry.github.io/files/rustembedded.pdf"
+    },
+    {
+      "number": 19,
+      "title": "Ariel-ML: Computing Parallelization with Embedded Rust for Neural Networks on Heterogeneous Multi-core Microcontrollers",
+      "first_author": "Huang",
+      "year": 2025,
+      "identifier": "DOI:10.48550/arXiv.2512.09800",
+      "source_url": "https://arxiv.org/pdf/2512.09800v1"
+    },
+    {
+      "number": 20,
+      "title": "Rust for Embedded Systems: Current State, Challenges and Open Problems (Extended Report)",
+      "first_author": "Sharma",
+      "year": 2024,
+      "identifier": "DOI:10.48550/arXiv.2311.05063",
+      "source_url": "https://arxiv.org/html/2311.05063v2"
+    },
+    {
+      "number": 21,
+      "title": "TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems",
+      "first_author": "David",
+      "year": 2020,
+      "identifier": "DOI:10.48550/arXiv.2010.08678",
+      "source_url": "https://arxiv.org/abs/2010.08678"
+    },
+    {
+      "number": 22,
+      "title": "A dataset of microscopic peripheral blood cell images for development of automatic recognition systems",
+      "first_author": "Acevedo",
+      "year": 2020,
+      "identifier": "DOI:10.1016/j.dib.2020.105474",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S2352340920303681?via%3Dihub"
+    },
+    {
+      "number": 23,
+      "title": "An Ultra-Low Power TinyML System for Real-Time Visual Processing at Edge",
+      "first_author": "Xu",
+      "year": 2024,
+      "identifier": "DOI:10.1109/TCSII.2023.3239044",
+      "source_url": "https://www.mdpi.com/1424-8220/24/17/5818"
+    },
+    {
+      "number": 24,
+      "title": "Analyzing the Performance and Practicality of C, Rust, Python, and Lua Programming Languages for Developing Microcontroller Applications",
+      "first_author": "Dashdamirli",
+      "year": 2026,
+      "identifier": "ARXIV:2508.15008",
+      "source_url": "https://arxiv.org/abs/2508.15008"
+    },
+    {
+      "number": 25,
+      "title": "Ariel OS: An Embedded Rust Operating System for Networked Sensors & Multi-Core Microcontrollers",
+      "first_author": "Frank",
+      "year": 2024,
+      "identifier": "DOI:10.1109/DCOSS-IoT65416.2025.00040",
+      "source_url": "https://doi.org/10.47065/bits.v6i2.5697"
+    },
+    {
+      "number": 26,
+      "title": "BENCHMARKING TINY IMAGE CLASSIFICATION MODELS ON ESP32 XIAO: ACCURACY–LATENCY–MEMORY TRADE-OFFS",
+      "first_author": "Trường",
+      "year": 2022,
+      "identifier": "DOI:10.34238/tnu-jst.14341",
+      "source_url": "https://www.mdpi.com/2079-9292/12/1/143"
+    },
+    {
+      "number": 27,
+      "title": "Flexible and Fully Quantized Lightweight TinyissimoYOLO for Ultra-Low-Power Edge Systems",
+      "first_author": "Moosmann",
+      "year": 2021,
+      "identifier": "DOI:10.1109/ACCESS.2024.3404878",
+      "source_url": "https://www.mdpi.com/1424-8220/21/9/2984"
+    },
+    {
+      "number": 28,
+      "title": "MCUBench: A Benchmark of Tiny Object Detectors on MCUs",
+      "first_author": "Sah",
+      "year": 2025,
+      "identifier": "DOI:10.48550/arXiv.2409.18866",
+      "source_url": "https://www.mdpi.com/2673-6470/5/4/48"
+    },
+    {
+      "number": 29,
+      "title": "MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning",
+      "first_author": "Lin",
+      "year": 2026,
+      "identifier": "DOI:10.48550/arXiv.2110.15352",
+      "source_url": "https://arxiv.org/abs/2405.00892"
+    },
+    {
+      "number": 30,
+      "title": "MCU-MixQ: A HW/SW Co-optimized Mixed-precision Neural Network Design Framework for MCUs",
+      "first_author": "Gong",
+      "year": 2023,
+      "identifier": "DOI:10.1145/3803553",
+      "source_url": "https://www.nature.com/articles/s41597-022-01721-8"
+    },
+    {
+      "number": 31,
+      "title": "MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification",
+      "first_author": "Yang",
+      "year": 2026,
+      "identifier": "DOI:10.1038/s41597-022-01721-8",
+      "source_url": "https://arxiv.org/abs/2405.00892"
+    },
+    {
+      "number": 32,
+      "title": "Wake Vision: A Tailored Dataset and Benchmark Suite for TinyML Computer Vision Applications",
+      "first_author": "Banbury",
+      "year": 2025,
+      "identifier": "DOI:10.48550/arXiv.2405.00892",
+      "source_url": "https://www.mdpi.com/2673-6470/5/4/48"
+    },
+    {
+      "number": 33,
+      "title": "TinyML Classification for Agriculture Objects with ESP32",
+      "first_author": "Donskoy",
+      "year": 2021,
+      "identifier": "DOI:10.3390/digital5040048",
+      "source_url": "https://www.mdpi.com/1424-8220/21/9/2984"
+    },
+    {
+      "number": 34,
+      "title": "Quantization and Deployment of Deep Neural Networks on Microcontrollers",
+      "first_author": "Novac",
+      "year": 2021,
+      "identifier": "DOI:10.3390/s21092984",
+      "source_url": "https://www.mdpi.com/1424-8220/21/9/2984"
+    },
+    {
+      "number": 35,
+      "title": "Performance Evaluation of C/C++, MicroPython, Rust and TinyGo Programming Languages on ESP32 Microcontroller",
+      "first_author": "Plauska",
+      "year": 2022,
+      "identifier": "DOI:10.3390/electronics12010143",
+      "source_url": "https://www.mdpi.com/2079-9292/12/1/143"
+    },
+    {
+      "number": 36,
+      "title": "Penerapan ESP32-CAM dan TinyML dalam Klasifikasi Gambar Buah dan Sayuran",
+      "first_author": "Ziliwu",
+      "year": 2024,
+      "identifier": "DOI:10.35889/jutisi.v13i1.1869",
+      "source_url": "https://www.mendeley.com/catalogue/6ff2d931-079c-3f3e-b7dc-48c6ccf0602c/"
+    },
+    {
+      "number": 37,
+      "title": "Neural Network Quantization for Microcontrollers: A Comprehensive Survey of Methods, Platforms, and Applications",
+      "first_author": "Abushahla",
+      "year": 2026,
+      "identifier": "DOI:10.48550/arXiv.2508.15008",
+      "source_url": "https://arxiv.org/abs/2508.15008"
+    },
+    {
+      "number": 38,
+      "title": "Overview of Embedded Rust Operating Systems and Frameworks",
+      "first_author": "Vandervelden",
+      "year": 2024,
+      "identifier": "DOI:10.3390/s24175818",
+      "source_url": "https://www.mdpi.com/1424-8220/24/17/5818"
+    },
+    {
+      "number": 39,
+      "title": "TinyOps: ImageNet Scale Deep Learning on Microcontrollers",
+      "first_author": "Sadiq",
+      "year": 2022,
+      "identifier": "DOI:10.1109/CVPRW56347.2022.00304",
+      "source_url": "https://ieeexplore.ieee.org/document/9857160"
+    },
+    {
+      "number": 40,
+      "title": "Nano-U: Efficient Terrain Segmentation for Tiny Robot Navigation",
+      "first_author": "Pizzolato",
+      "year": 2026,
+      "identifier": "DOI:10.48550/arXiv.2605.10210",
+      "source_url": "https://arxiv.org/pdf/2605.10210"
+    }
+  ]
+}

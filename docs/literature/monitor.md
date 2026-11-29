@@ -32,3 +32,8 @@ Documentación oficial: [Semantic Scholar API](https://api.semanticscholar.org/a
 ## Diagnóstico de la primera ejecución
 
 La primera ejecución manual (run 46318040367) completó las cuatro pruebas unitarias, pero falló al consultar Semantic Scholar. El mensaje inicial era genérico, por lo que no se puede confirmar la causa. La revisión añade códigos HTTP, número de consulta y reintentos con espera progresiva, sin imprimir credenciales, URL privadas ni cuerpos de respuesta. Una nueva ejecución en modo de prueba es necesaria para determinar la causa real. HTTP 401/403 indica un problema de autorización o acceso; 429 indica un límite de solicitudes; 5xx indica un problema del servicio. No se ha confirmado todavía la conectividad con Discord.
+
+
+## Actualización
+
+El flujo actual se describe en [Monitor basado en nuestra bibliografía](bibliography-monitor.md). Esta página conserva el procedimiento y el incidente de la versión inicial como registro histórico.
