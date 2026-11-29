@@ -1,0 +1,39 @@
+NEUROYAMS — ESP32-S3 bring-up diagnostic, local date 2026-11-28 (UTC-05:00)
+Source: operator-provided terminal output; selected excerpts, hardware MAC address omitted.
+This is a diagnostic, not an inference benchmark.
+
+Finished release profile [optimized + debuginfo] target(s) in 0.33s
+Serial port: COM12
+Chip type: esp32s3 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size: 16MB
+App/part. size: 97,952/16,384,000 bytes, 0.60%
+[2026-11-29T04:50:56Z INFO ] Flashing has completed!
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+I (113) boot: Loaded app from partition at offset 0x10000
+INFO - Internal heap: 73744 bytes
+INFO - vendor id    : 0d (AP)
+INFO - dev id       : 02 (generation 3)
+INFO - density      : 03 (64 Mbit)
+INFO - good-die     : 01 (Pass)
+INFO - Latency      : 01 (Fixed)
+INFO - VCC          : 01 (3V)
+INFO - SRF          : 01 (Fast Refresh)
+INFO - BurstType    : 01 (Hybrid Wrap)
+INFO - BurstLen     : 01 (32 Byte)
+INFO - Readlatency  : 02 (10 cycles@Fixed)
+INFO - DriveStrength: 00 (1/1)
+INFO - 8388608 bytes of PSRAM
+INFO - PSRAM initialized successfully in Octal SPI mode
+INFO - PSRAM size: 8 MB
+INFO - Total free heap: 8462352 bytes
+INFO - HEAP INFO
+Size: 8462352
+Current usage: 0
+Memory Layout:
+Internal | Used: 0% (Used 0 of 73744, free: 73744)
+External | Used: 0% (Used 0 of 8388608, free: 8388608)
+INFO - Memory test: PASS
+INFO - Tested bytes: 1048576
+
+Note: layout bars omitted for plain-text readability. No exact local code commit recorded.
