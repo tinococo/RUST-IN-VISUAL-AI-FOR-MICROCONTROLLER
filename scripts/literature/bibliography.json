@@ -52,7 +52,7 @@
     {
       "number": 7,
       "title": "Tiny Machine Learning and On-Device Inference: A Survey of Applications, Challenges, and Future Directions",
-      "first_author": "Mahmoud",
+      "first_author": "Heydari",
       "year": 2025,
       "identifier": "DOI:10.3390/s25103191",
       "source_url": "https://www.mdpi.com/1424-8220/25/10/3191"
@@ -60,7 +60,7 @@
     {
       "number": 8,
       "title": "Tiny Machine Learning for Resource-Constrained Microcontrollers",
-      "first_author": "Hämäläinen",
+      "first_author": "Immonen",
       "year": 2022,
       "identifier": "DOI:10.1155/2022/7437023",
       "source_url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/7437023"
@@ -84,7 +84,7 @@
     {
       "number": 11,
       "title": "TinyML: Enabling of Inference Deep Learning Models on Ultra-Low-Power IoT Edge Devices for AI Applications",
-      "first_author": "Ibrahim",
+      "first_author": "Alajlan",
       "year": 2022,
       "identifier": "DOI:10.3390/mi13060851",
       "source_url": "https://www.mdpi.com/2072-666X/13/6/851"
@@ -204,7 +204,7 @@
     {
       "number": 26,
       "title": "BENCHMARKING TINY IMAGE CLASSIFICATION MODELS ON ESP32 XIAO: ACCURACY–LATENCY–MEMORY TRADE-OFFS",
-      "first_author": "Thái",
+      "first_author": "Trường",
       "year": 2022,
       "identifier": "DOI:10.34238/tnu-jst.14341",
       "source_url": "https://www.mdpi.com/2079-9292/12/1/143"
@@ -220,7 +220,7 @@
     {
       "number": 28,
       "title": "MCUBench: A Benchmark of Tiny Object Detectors on MCUs",
-      "first_author": "al.",
+      "first_author": "Sah",
       "year": 2025,
       "identifier": "DOI:10.48550/arXiv.2409.18866",
       "source_url": "https://www.mdpi.com/2673-6470/5/4/48"
