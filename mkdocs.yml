@@ -49,6 +49,8 @@ nav:
   - Diario de investigación: journal/index.md
   - Investigación:
       - Literatura: literature/index.md
+      - Monitor bibliográfico: literature/bibliography-monitor.md
+      - Monitor inicial: literature/monitor.md
       - Análisis de modelos: model-analysis/index.md
       - Comparaciones: comparisons/index.md
       - Metodología: methodology/index.md

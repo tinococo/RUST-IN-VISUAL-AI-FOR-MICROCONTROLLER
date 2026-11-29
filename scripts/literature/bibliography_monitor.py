@@ -41,8 +41,8 @@ def api(url, key, params, payload=None):
 
 
 def resolve(seeds, key):
-    records = api(GRAPH + "/paper/batch", key, {"fields": FIELDS},
-                  {"ids": [seed["identifier"] for seed in seeds]})
+    identifiers = [re.sub(r"^DOI:10\.48550/arxiv\.", "ARXIV:", seed["identifier"], flags=re.I) for seed in seeds]
+    records = api(GRAPH + "/paper/batch", key, {"fields": FIELDS}, {"ids": identifiers})
     if not isinstance(records, list) or len(records) != len(seeds):
         raise MonitorError("Respuesta batch inesperada; no se puede vincular la bibliografía.")
     return records
@@ -57,7 +57,8 @@ def audit(seed, record):
         problems.append("Título diferente")
     authors = record.get("authors") or []
     author_name = normalized(authors[0].get("name")) if authors else ""
-    author_ok = bool(author_name and normalized(seed["first_author"]) in author_name.split())
+    expected_author = normalized(seed["first_author"])
+    author_ok = bool(expected_author and (" " + expected_author + " ") in (" " + author_name + " "))
     if not author_ok:
         problems.append("Primer autor diferente o ausente")
     if seed["year"] != record.get("year"):
@@ -67,7 +68,12 @@ def audit(seed, record):
     actual = ext.get("DOI" if expected[0] == "DOI" else "ArXiv")
     id_ok = bool(actual and actual.casefold() == expected[1].casefold())
     if not id_ok:
-        problems.append("Identificador no confirmado en externalIds")
+        arxiv_id = re.match(r"^10\.48550/arxiv\.(\d{4}\.\d{4,5})$", expected[1], re.I) if expected[0] == "DOI" else None
+        if arxiv_id and ext.get("ArXiv") == arxiv_id.group(1):
+            problems.append("arXiv coincide; DOI no confirmado por Semantic Scholar")
+            id_ok = True
+        else:
+            problems.append("Identificador no confirmado en externalIds")
     source_url = seed["source_url"]
     # Detecta discrepancias explícitas de DOI/arXiv; otras URL requieren revisión editorial.
     from urllib.parse import urlsplit, unquote
@@ -104,7 +110,7 @@ def related(seed, key, mode):
 def recent(paper, cutoff):
     # Una fecha desconocida no permite afirmar que se publicó recientemente.
     try:
-        return date.fromisoformat(paper.get("publicationDate") or "") >= cutoff
+        return cutoff <= date.fromisoformat(paper.get("publicationDate") or "") <= date.today()
     except ValueError:
         return False
 
@@ -142,7 +148,16 @@ def audit_lines(audits):
         pid = record.get("paperId", "")
         link = f"https://www.semanticscholar.org/paper/{pid}?utm_source=api" if re.fullmatch(r"[0-9a-fA-F]{40}", pid) else ""
         title = str(record.get("title") or seed["title"])[:220].replace("\n", " ")
-        lines.append(f"#{seed['number']} | {title} | {flags} | {link}")
+        authors = ", ".join(str(a.get("name", "")) for a in (record.get("authors") or [])[:6])
+        if len(record.get("authors") or []) > 6:
+            authors += ", et al."
+        ext = record.get("externalIds") or {}
+        found_id = ext.get("DOI") or ext.get("ArXiv") or "No registrado"
+        lines.append(f"#{seed['number']} | {title} | {flags}\n"
+                     f"Año original/API: {seed['year']}/{record.get('year') or '—'}; "
+                     f"Autor original/API: {seed['first_author']}/{authors or '—'}; "
+                     f"ID original/API: {seed['identifier']}/{found_id}; "
+                     f"Citas: {record.get('citationCount', '—')} | {link}")
     return lines
 
 
@@ -182,6 +197,8 @@ def main():
     existing = {paper_key(a["record"]) for a in matched}
     existing_ids = {a["record"]["paperId"] for a in matched}
     if args.mode == "follow":
+        if not matched:
+            raise MonitorError("Ninguna fuente identificada con suficiente confianza; ejecuta audit.")
         cutoff = date.today() - timedelta(days=90)
         for seed in rotate(matched, date.today()):
             for relation in ("citations", "recommendations"):
@@ -198,8 +215,9 @@ def main():
         result = api(GRAPH + "/paper/search", key,
                      {"query": args.query, "limit": 20, "fields": FIELDS})
         groups.append([dict(p, relation="query") for p in result.get("data", []) if p and p.get("paperId") and p.get("title")])
-    groups = [[p for p in g if p["paperId"] not in existing_ids] for g in groups]
-    selected = select_papers(groups, seen | existing, 5 if args.mode == "follow" else 20)
+    if args.mode != "query":
+        groups = [[p for p in g if p["paperId"] not in existing_ids] for g in groups]
+    selected = select_papers(groups, seen | (set() if args.mode == "query" else existing), 5 if args.mode == "follow" else 20)
     print(f"Modo: {args.mode}; candidatos seleccionados: {len(selected)}.", flush=True)
     if args.local_report:
         args.local_report.parent.mkdir(parents=True, exist_ok=True)
@@ -218,6 +236,8 @@ def main():
         relation = labels[paper["relation"]]
         if paper.get("seed_number"):
             relation += f" (referencia #{paper['seed_number']})"
+        if paper["paperId"] in existing_ids:
+            relation += " — ya incluida en la bibliografía del equipo"
         message["fields"].append({"name": "Relación", "value": relation})
         message["fields"].append({"name": "Citas reportadas", "value": str(paper.get("citationCount") if paper.get("citationCount") is not None else "No registrado")})
         notify(webhook, {"embeds": [message]})
