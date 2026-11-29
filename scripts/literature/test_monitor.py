@@ -1,6 +1,8 @@
 """Pruebas sin Internet ni credenciales."""
 import unittest
-from monitor import paper_key, select_papers, embed, validate_webhook
+from unittest.mock import patch
+from urllib.error import HTTPError
+from monitor import paper_key, select_papers, embed, validate_webhook, request_json, MonitorError
 
 
 def sample(n, doi=None):
@@ -21,6 +23,16 @@ class MonitorTests(unittest.TestCase):
     def test_embed(self):
         self.assertIn("utm_source=api", embed(sample(1))["url"])
         self.assertIn("Pendiente", embed(sample(1))["fields"][1]["value"])
+
+    def test_http_diagnostic_does_not_expose_url(self):
+        secret = "SECRET_TEST"
+        url = "https://example.org/" + secret
+        error = HTTPError(url, 403, secret, {}, None)
+        with patch("monitor.OPENER.open", side_effect=error):
+            with self.assertRaises(MonitorError) as ctx:
+                request_json(url, {"x-api-key": secret}, retries=1)
+        self.assertIn("HTTP 403", str(ctx.exception))
+        self.assertNotIn(secret, str(ctx.exception))
 
     def test_webhook(self):
         self.assertTrue(validate_webhook("https://discord.com/api/webhooks/123/abc").endswith("?wait=true"))

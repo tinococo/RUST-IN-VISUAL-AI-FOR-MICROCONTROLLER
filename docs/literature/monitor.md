@@ -28,3 +28,7 @@ En PowerShell, desde la raíz:
 Las pruebas usan datos ficticios y no hacen solicitudes de red. La validación real necesita la API Key y el webhook del equipo. Las consultas buscan publicaciones con fecha reciente, no garantizan exhaustividad ni relevancia. El DOI se reporta sin verificación externa. No se descargan abstracts ni PDFs. La deduplicación es de mejor esfuerzo; un fallo tras el envío o pérdida de cache puede causar repeticiones. Los límites se deben ajustar a la autorización concedida.
 
 Documentación oficial: [Semantic Scholar API](https://api.semanticscholar.org/api-docs), [Discord Webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks), [GitHub Actions](https://docs.github.com/en/actions).
+
+## Diagnóstico de la primera ejecución
+
+La primera ejecución manual (run 46318040367) completó las cuatro pruebas unitarias, pero falló al consultar Semantic Scholar. El mensaje inicial era genérico, por lo que no se puede confirmar la causa. La revisión añade códigos HTTP, número de consulta y reintentos con espera progresiva, sin imprimir credenciales, URL privadas ni cuerpos de respuesta. Una nueva ejecución en modo de prueba es necesaria para determinar la causa real. HTTP 401/403 indica un problema de autorización o acceso; 429 indica un límite de solicitudes; 5xx indica un problema del servicio. No se ha confirmado todavía la conectividad con Discord.
