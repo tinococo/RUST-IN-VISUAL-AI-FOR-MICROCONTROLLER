@@ -4,8 +4,25 @@ on:
     - cron: '17 13 * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Operación bibliográfica'
+        type: choice
+        options:
+          - audit
+          - follow
+          - references
+          - query
+        default: audit
+      seed:
+        description: 'Número de referencia de la tabla (modo references)'
+        type: number
+        default: 16
+      query:
+        description: 'Consulta técnica pública (modo query; no incluir información inédita)'
+        type: string
+        default: ''
       publish:
-        description: 'Enviar papers a Discord (desmarcado = prueba de API)'
+        description: 'Enviar a Discord autorizado (desmarcado = prueba)'
         type: boolean
         default: false
 permissions:
@@ -17,7 +34,7 @@ jobs:
   monitor:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.LITERATURE_MONITOR_ENABLED == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,13 +54,16 @@ jobs:
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          MODE: ${{ github.event_name == 'schedule' && 'follow' || inputs.mode }}
+          SEED: ${{ inputs.seed || 16 }}
+          QUERY: ${{ inputs.query }}
           PUBLISH: ${{ vars.LITERATURE_MONITOR_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish == true) }}
         run: |
+          args=(--mode "$MODE" --seed "$SEED" --query "$QUERY")
           if [ "$PUBLISH" = "true" ]; then
-            python scripts/literature/monitor.py --publish
-          else
-            python scripts/literature/monitor.py
+            args+=(--publish)
           fi
+          python scripts/literature/bibliography_monitor.py "${args[@]}"
       - name: Guardar registro de envíos
         if: always() && hashFiles('.literature-state/seen.json') != ''
         uses: actions/cache/save@v4
