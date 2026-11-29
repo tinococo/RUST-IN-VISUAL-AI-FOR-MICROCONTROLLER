@@ -1,9 +1,9 @@
-# Literature review
+# Revisión bibliográfica
 
-Record verified references in the root bibliography and summarize relevant findings here. Every claim should link to a DOI, publisher page or authoritative source.
+Registra las referencias verificadas en la bibliografía de la raíz del repositorio y resume aquí los hallazgos pertinentes. Cada afirmación debe enlazar a un DOI, a la página de la editorial o a una fuente autorizada.
 
-| Reference ID | Task | Architecture | Target hardware | Evidence | Review status |
+| ID de referencia | Tarea | Arquitectura | Hardware objetivo | Evidencia | Estado de revisión |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Not yet imported |
+| — | — | — | — | — | Aún no importado |
 
-Do not treat reported results from different experimental conditions as directly comparable.
+No trates como directamente comparables los resultados reportados bajo diferentes condiciones experimentales.

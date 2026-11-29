@@ -1,3 +1,3 @@
 # Datasets
 
-No dataset selection is recorded yet. Evaluate candidate datasets for task suitability, licensing, split integrity, class balance, preprocessing and reproducibility. Do not commit restricted datasets or personal information.
+Todavía no se ha registrado una selección de datasets. Evalúa los candidatos según su adecuación a la tarea, licencia, integridad de los splits, balance de clases, preprocesamiento y reproducibilidad. No incluyas en commits datasets restringidos ni información personal.

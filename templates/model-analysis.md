@@ -1,11 +1,11 @@
-# Model architecture analysis
+# Análisis de arquitectura del modelo
 
-- Model / version / source:
-- Task and input shape:
-- Layer and operator inventory:
-- Parameter count / MACs (calculation method):
-- Quantization and weights:
-- Peak activations and workspace:
-- Target hardware / runtime constraints:
-- License and reproducibility:
-- Unknowns and selection rationale:
+- Modelo / versión / fuente:
+- Tarea y forma de entrada (input shape):
+- Inventario de capas y operadores:
+- Número de parámetros / MACs (método de cálculo):
+- Quantization y pesos:
+- Activaciones máximas y workspace:
+- Hardware objetivo / restricciones del runtime:
+- Licencia y reproducibilidad:
+- Incógnitas y justificación de selección:

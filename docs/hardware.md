@@ -1,10 +1,10 @@
 # Hardware
 
-The final experimental platform, camera and measurement instruments require confirmation. Record exact part numbers, board revisions, memory configuration, clock settings and power measurement methods here before running benchmarks.
+La plataforma experimental definitiva, la cámara y los instrumentos de medición requieren confirmación. Registra aquí los números de pieza exactos, revisiones de placa, configuración de memoria, ajustes de clock y métodos de medición de potencia antes de ejecutar benchmarks.
 
-## Initial platform bring-up (2026-11-28)
+## Puesta en marcha inicial de la plataforma (2026-11-28)
 
-ESP32-S3 revision v0.2, 16 MB Flash and 8 MiB Octal SPI PSRAM were reported by the device. A 1 MiB memory test passed. Exact board marking, pinout, camera and experimental configuration remain to be confirmed.
+El dispositivo reportó ESP32-S3 revisión v0.2, 16 MB de Flash y 8 MiB de PSRAM Octal SPI. Una prueba de memoria de 1 MiB fue exitosa. Todavía deben confirmarse la identificación exacta de la placa, el pinout, la cámara y la configuración experimental.
 
-- [Rust setup and learning guide](methodology/rust-esp32-setup.md)
-- [Research journal](journal/posts/2026-11-28-esp32s3-bringup.md)
+- [Guía de configuración y aprendizaje de Rust](methodology/rust-esp32-setup.md)
+- [Diario de investigación](journal/posts/2026-11-28-esp32s3-bringup.md)

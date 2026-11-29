@@ -1,9 +1,9 @@
-# Rust firmware
+# Firmware en Rust
 
-Store reproducible embedded implementations here after the experimental platform is confirmed.
+Almacena aquí las implementaciones embebidas reproducibles después de confirmar la plataforma experimental.
 
-## Initial bring-up — Issues #9 and #16
+## Puesta en marcha inicial — Issues #9 y #16
 
-The local project NEUROYAM was generated independently of this repository using esp-generate 2.0.0 on Windows PowerShell. Rust code compiled and executed on the ESP32-S3; the PSRAM allocator and a 1 MiB memory test passed on 2026-11-28. See [learning and setup guide](../docs/methodology/rust-esp32-setup.md), [hardware record](../hardware/esp32-s3.md) and [diagnostic results](../results/esp32s3-bringup-2026-11-28.csv).
+El proyecto local NEUROYAM se generó independientemente de este repositorio mediante esp-generate 2.0.0 en Windows PowerShell. El código Rust compiló y se ejecutó en el ESP32-S3; el allocator de PSRAM y una prueba de memoria de 1 MiB fueron exitosos el 2026-11-28. Consulta la [guía de aprendizaje y configuración](../docs/methodology/rust-esp32-setup.md), el [registro de hardware](../hardware/esp32-s3.md) y los [resultados del diagnóstico](../results/esp32s3-bringup-2026-11-28.csv).
 
-The complete local firmware tree and Cargo.lock have not yet been imported. The guide records the actual configuration and diagnostic code fragments supplied during the session, not a verified standalone source release. Import the project excluding target/, local credentials and generated build outputs; retain Cargo.lock, rust-toolchain.toml (if present), .cargo configuration, esp-config.toml and source. Then reproduce the build and flash from the repository before closing Issue #16.
+Todavía no se han importado el árbol completo del firmware local ni Cargo.lock. La guía registra la configuración real y los fragmentos de código de diagnóstico proporcionados durante la sesión, no una versión autónoma y verificada del código fuente. Importa el proyecto excluyendo target/, credenciales locales y archivos generados por el build; conserva Cargo.lock, rust-toolchain.toml (si existe), la configuración .cargo, esp-config.toml y el código fuente. Después reproduce el build y el flash desde el repositorio antes de cerrar el Issue #16.

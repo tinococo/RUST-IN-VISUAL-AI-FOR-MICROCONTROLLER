@@ -1,3 +1,3 @@
 # Hardware
 
-Store approved pinouts, schematics, board specifications and instrumentation documentation here.
+Almacena aquí los pinouts aprobados, esquemáticos, especificaciones de placas y documentación de instrumentación.

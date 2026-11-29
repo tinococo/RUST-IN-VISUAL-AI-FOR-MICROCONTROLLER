@@ -1,3 +1,3 @@
-# Scientific paper
+# Artículo científico
 
-Store publication-approved manuscript material only. Keep confidential drafts outside this public repository.
+Almacena únicamente material del manuscrito cuya publicación haya sido aprobada. Mantén los borradores confidenciales fuera de este repositorio público.

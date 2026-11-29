@@ -1,5 +1,5 @@
-# Research journal
+# Diario de investigación
 
-This chronological journal records what was investigated, why decisions were made, and what remains unresolved. Each entry must distinguish observed results from literature claims, proposals and retrospective notes.
+Este diario cronológico registra qué se investigó, por qué se tomaron decisiones y qué queda sin resolver. Cada entrada debe distinguir los resultados observados de las afirmaciones de la literatura, las propuestas y las notas retrospectivas.
 
-Entries should identify the date of the activity, contributors who actually participated, and links to verifiable evidence. Do not backdate commits or invent activities.
+Las entradas deben identificar la fecha de la actividad, los contribuyentes que participaron realmente y los enlaces a evidencia verificable. No antedates commits ni inventes actividades.

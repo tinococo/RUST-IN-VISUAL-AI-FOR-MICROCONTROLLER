@@ -1,28 +1,28 @@
-# ESP32-S3 platform characterization — Issue #9
+# Caracterización de la plataforma ESP32-S3 — Issue #9
 
-**Session:** 2026-11-28 (Peru, UTC−05:00). Serial upload timestamps are 2026-11-29 UTC. **Evidence:** operator-provided terminal output and confirmation of Hello World execution. **Status:** initial bring-up, not final platform qualification.
+**Sesión:** 2026-11-28 (Perú, UTC−05:00). Las marcas temporales de la carga por puerto serie corresponden al 2026-11-29 UTC. **Evidencia:** salida de terminal proporcionada por el operador y confirmación de ejecución de Hello World. **Estado:** puesta en marcha inicial, no cualificación definitiva de la plataforma.
 
-| Parameter | Observed or configured |
+| Parámetro | Observado o configurado |
 |---|---|
-| Chip | ESP32-S3 revision v0.2 |
-| Crystal | 40 MHz (not CPU frequency) |
-| Flash | 16 MB, reported by espflash and bootloader |
-| PSRAM | 8,388,608 bytes (8 MiB), initialized in Octal SPI mode |
-| Module | WROOM-1/1U Octal PSRAM selected in generator; exact printed module identifier not independently inspected |
-| CPU | CpuClock::max() configured; actual frequency not independently measured |
+| Chip | ESP32-S3 revisión v0.2 |
+| Cristal | 40 MHz (no es la frecuencia de CPU) |
+| Flash | 16 MB, reportados por espflash y el bootloader |
+| PSRAM | 8 388 608 bytes (8 MiB), inicializada en modo Octal SPI |
+| Módulo | WROOM-1/1U Octal PSRAM seleccionado en el generador; no se inspeccionó independientemente el identificador impreso exacto del módulo |
+| CPU | CpuClock::max() configurado; frecuencia real no medida independientemente |
 | PSRAM vendor/device | 0x0D (AP), 0x02 generation 3 |
 | PSRAM density/good-die | 64 Mbit / Pass |
-| PSRAM read latency | 10 cycles, fixed (reported setting, not measured access time) |
+| Latencia de lectura de PSRAM | 10 ciclos, fija (configuración reportada, no tiempo de acceso medido) |
 | PSRAM burst | Hybrid Wrap, 32 bytes |
-| PSRAM voltage | 3 V reported |
-| Internal heap | 73,744 bytes reserved and free at start |
-| External heap | 8,388,608 bytes registered and free at start |
-| Total heap | 8,462,352 bytes free at start |
-| Diagnostic application image | 97,952 bytes of 16,384,000-byte app partition (0.60% reported) |
-| Memory test | PASS, 1,048,576 bytes |
+| Voltaje de PSRAM | 3 V reportados |
+| Heap interno | 73 744 bytes reservados y libres al inicio |
+| Heap externo | 8 388 608 bytes registrados y libres al inicio |
+| Heap total | 8 462 352 bytes libres al inicio |
+| Imagen de aplicación de diagnóstico | 97 952 bytes de una partición de aplicación de 16 384 000 bytes (0,60 % reportado) |
+| Prueba de memoria | PASS, 1 048 576 bytes |
 
-The internal heap is only the region registered with the allocator, not total on-chip SRAM. Flash capacity is not equivalent to the available application partition. The selected module profile is consistent with the reported memory, but the board marking, pinout, camera connection and usable DMA buffers still need verification.
+El heap interno es únicamente la región registrada en el allocator, no toda la SRAM del chip. La capacidad Flash no equivale a la partición de aplicación disponible. El perfil de módulo seleccionado es coherente con la memoria reportada, pero aún deben verificarse la identificación de la placa, el pinout, la conexión de cámara y los buffers DMA utilizables.
 
-The diagnostic used a dynamically allocated byte vector and a repeating pattern. Because it exceeds the entire internal heap, the successful allocation is evidence of usable external memory in this configuration; it does not constitute a full-memory stress test or a memory bandwidth benchmark.
+El diagnóstico utilizó un vector de bytes asignado dinámicamente y un patrón repetitivo. Como supera la capacidad del heap interno completo, la asignación exitosa constituye evidencia de memoria externa utilizable con esta configuración; no constituye un stress test de toda la memoria ni un benchmark de su ancho de banda.
 
-See [diagnostic transcript](../results/esp32s3-bringup-2026-11-28.txt), [measurements](../results/esp32s3-bringup-2026-11-28.csv) and [setup guide](../firmware/README.md). No AI inference, latency, power or accuracy has been measured.
+Consulta la [transcripción del diagnóstico](../results/esp32s3-bringup-2026-11-28.txt), las [mediciones](../results/esp32s3-bringup-2026-11-28.csv) y la [guía de configuración](../firmware/README.md). No se han medido inferencia de IA, latencia, potencia ni accuracy.

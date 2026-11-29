@@ -1,5 +1,5 @@
-# Model analysis
+# Análisis de modelos
 
-For each candidate, document its computational graph, operators, input resolution, parameter count, quantization, memory requirements, training data, license and implementation availability.
+Para cada candidato, documenta su grafo computacional, operadores, resolución de entrada, número de parámetros, quantization, requisitos de memoria, datos de entrenamiento, licencia y disponibilidad de implementación.
 
-No candidate is approved yet. Assess operator support and peak activation memory separately from model weights.
+Todavía no se ha aprobado ningún candidato. Evalúa la compatibilidad de operadores y la memoria máxima de activaciones por separado de los pesos del modelo.

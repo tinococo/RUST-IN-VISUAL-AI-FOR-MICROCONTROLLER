@@ -1,3 +1,3 @@
 # Datasets
 
-Store dataset metadata, licenses, split definitions and acquisition scripts; not restricted raw datasets.
+Almacena aquí los metadatos de los datasets, licencias, definiciones de splits y scripts de adquisición; no almacenes datasets originales de acceso restringido.

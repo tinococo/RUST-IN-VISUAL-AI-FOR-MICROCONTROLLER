@@ -1,10 +1,10 @@
-# Model comparison
+# Comparación de modelos
 
-- Question and task:
-- Candidate versions:
-- Common test conditions:
-- Metrics and units:
-- Evidence sources:
-- Non-comparable conditions / missing values:
+- Pregunta y tarea:
+- Versiones candidatas:
+- Condiciones de prueba comunes:
+- Métricas y unidades:
+- Fuentes de evidencia:
+- Condiciones no comparables / valores faltantes:
 - Trade-offs:
-- Proposed decision and reviewer:
+- Decisión propuesta y revisor:
