@@ -1,0 +1,11 @@
+{
+  "lookback_days": 30,
+  "max_papers": 5,
+  "queries": [
+    "\"TinyML\" + (vision | image)",
+    "\"microcontroller\" + \"visual inference\"",
+    "\"ESP32\" + (vision | inference)",
+    "\"Rust\" + (TinyML | inference)",
+    "\"microcontroller\" + quantization + inference"
+  ]
+}

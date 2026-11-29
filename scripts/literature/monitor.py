@@ -1,0 +1,174 @@
+"""Monitor bibliográfico para NEUROYAMS; solo usa la biblioteca estándar."""
+import argparse
+import hashlib
+import json
+import os
+from datetime import date, timedelta
+from pathlib import Path
+import re
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
+
+BASE = "https://api.semanticscholar.org/graph/v1/paper/search/bulk"
+CONFIG = Path(__file__).with_name("config.json")
+STATE = Path(".literature-state/seen.json")
+
+
+class NoRedirect(HTTPRedirectHandler):
+    # Evita reenviar credenciales a otro destino.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+OPENER = build_opener(NoRedirect())
+
+
+def request_json(url, headers, payload=None, retries=3):
+    body = None if payload is None else json.dumps(payload).encode()
+    request = Request(url, data=body, headers=headers)
+    for attempt in range(retries):
+        try:
+            with OPENER.open(request, timeout=30) as response:
+                data = response.read()
+                return json.loads(data) if data else None
+        except HTTPError as exc:
+            # No imprimir URL, cuerpo de respuesta ni credenciales.
+            if exc.code == 429 or (payload is None and 500 <= exc.code < 600):
+                if attempt + 1 < retries:
+                    delay = exc.headers.get("Retry-After", "")
+                    time.sleep(min(120, max(2, float(delay))) if delay.replace(".", "", 1).isdigit() else 2 ** (attempt + 2))
+                    continue
+            raise RuntimeError(f"HTTP {exc.code}; consulta no completada.") from None
+        except (URLError, TimeoutError, OSError):
+            # No repetir automáticamente POST de resultado ambiguo.
+            if payload is None and attempt + 1 < retries:
+                time.sleep(2 ** (attempt + 2))
+                continue
+            raise RuntimeError("Error de red; comprobar el servicio.") from None
+    raise RuntimeError("No se pudo completar la solicitud.")
+
+
+def search(query, start, key):
+    params = {
+        "query": query,
+        "publicationDateOrYear": f"{start}:",
+        "sort": "publicationDate:desc",
+        "fields": "paperId,title,year,publicationDate,externalIds,url",
+    }
+    data = request_json(BASE + "?" + urlencode(params), {"x-api-key": key})
+    return data.get("data", [])
+
+
+def paper_key(paper):
+    doi = (paper.get("externalIds") or {}).get("DOI")
+    identifier = "doi:" + doi.strip().lower() if doi else "s2:" + paper["paperId"]
+    return hashlib.sha256(identifier.encode()).hexdigest()
+
+
+def select_papers(groups, seen, limit):
+    # Alterna líneas temáticas para que una sola búsqueda no domine el envío.
+    queues = [iter(group) for group in groups]
+    chosen = []
+    known = set(seen)
+    while queues and len(chosen) < limit:
+        for queue in list(queues):
+            if len(chosen) >= limit:
+                break
+            paper = next(queue, None)
+            if paper is None:
+                queues.remove(queue)
+                continue
+            if not paper.get("paperId") or not paper.get("title"):
+                continue
+            key = paper_key(paper)
+            if key not in known:
+                known.add(key)
+                chosen.append(paper)
+    return chosen
+
+
+def load_state():
+    if not STATE.exists():
+        return set()
+    values = json.loads(STATE.read_text(encoding="utf-8"))
+    if not isinstance(values, list) or not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x) for x in values):
+        raise RuntimeError("Estado de deduplicación inválido.")
+    return set(values)
+
+
+def save_state(seen):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(sorted(seen)), encoding="utf-8")
+    tmp.replace(STATE)
+
+
+def validate_webhook(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.netloc != "discord.com" or not re.fullmatch(r"/api/webhooks/\d+/[A-Za-z0-9_.-]+", parsed.path) or parsed.query or parsed.fragment:
+        raise RuntimeError("DISCORD_WEBHOOK_URL inválida; usa la URL original de Discord.")
+    return url + "?wait=true"
+
+
+def embed(paper):
+    # Enlazar a la fuente; no reproducir abstracts ni afirmar revisión científica.
+    paper_id = paper["paperId"]
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", paper_id):
+        raise RuntimeError("Identificador de Semantic Scholar inesperado.")
+    doi = (paper.get("externalIds") or {}).get("DOI")
+    fields = [
+        {"name": "Año", "value": str(paper.get("year") or "No registrado"), "inline": True},
+        {"name": "Estado", "value": "Pendiente de revisión científica", "inline": True},
+    ]
+    if doi:
+        fields.append({"name": "DOI reportado (sin verificar)", "value": str(doi)[:300]})
+    return {
+        "title": paper["title"][:250],
+        "url": f"https://www.semanticscholar.org/paper/{paper_id}?utm_source=api",
+        "color": 0x5865F2,
+        "fields": fields,
+        "footer": {"text": "Fuente: Semantic Scholar API | NEUROYAMS"},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--publish", action="store_true")
+    args = parser.parse_args()
+    key = os.environ.get("SEMANTIC_SCHOLAR_API_KEY")
+    if not key:
+        raise RuntimeError("Falta SEMANTIC_SCHOLAR_API_KEY.")
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    webhook = validate_webhook(os.environ.get("DISCORD_WEBHOOK_URL", "")) if args.publish else None
+    seen = load_state()
+    groups = []
+    start = date.today() - timedelta(days=config["lookback_days"])
+    for query in config["queries"]:
+        groups.append(search(query, start, key))
+        time.sleep(1.2)
+    selected = select_papers(groups, seen, config["max_papers"])
+    print(f"Consultas completadas: {len(groups)}; candidatos seleccionados: {len(selected)}.")
+    if not webhook:
+        print("Modo de prueba: no se enviaron mensajes ni se alteró el estado.")
+        return
+    for paper in selected:
+        request_json(webhook, {"Content-Type": "application/json"}, {
+            "username": "NEUROYAMS Research Bot",
+            "embeds": [embed(paper)],
+            "allowed_mentions": {"parse": []},
+        })
+        seen.add(paper_key(paper))
+        save_state(seen)
+        time.sleep(1.2)
+    print(f"Notificaciones confirmadas: {len(selected)}.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError, ValueError, KeyError, TypeError, OSError):
+        # Nunca imprimir excepciones inesperadas que puedan contener URL o datos.
+        print("Error del monitor; revisa credenciales, configuración y límites del servicio.")
+        raise SystemExit(1) from None
