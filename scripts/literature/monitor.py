@@ -29,8 +29,9 @@ class MonitorError(RuntimeError):
     """Mensaje de diagnóstico construido localmente, sin datos de la respuesta."""
 
 
-def request_json(url, headers, payload=None, retries=4):
-    service = "Semantic Scholar" if payload is None else "Discord"
+def request_json(url, headers, payload=None, retries=4, service=None):
+    service = service or ("Semantic Scholar" if payload is None else "Discord")
+    retry_safe = payload is None or service == "Semantic Scholar"
     headers = {"User-Agent": "NEUROYAMS-Literature-Monitor/1.1", **headers}
     body = None if payload is None else json.dumps(payload).encode()
     request = Request(url, data=body, headers=headers)
@@ -41,7 +42,7 @@ def request_json(url, headers, payload=None, retries=4):
                 return json.loads(data) if data else None
         except HTTPError as exc:
             # No imprimir URL, cuerpo de respuesta ni credenciales.
-            if exc.code == 429 or (payload is None and 500 <= exc.code < 600):
+            if exc.code == 429 or (retry_safe and 500 <= exc.code < 600):
                 if attempt + 1 < retries:
                     delay = exc.headers.get("Retry-After", "")
                     seconds = max(10 * 2 ** attempt, float(delay)) if delay.replace(".", "", 1).isdigit() else 10 * 2 ** attempt
@@ -53,7 +54,7 @@ def request_json(url, headers, payload=None, retries=4):
             raise MonitorError(f"{service}: HTTP {exc.code}; consulta no completada.") from None
         except (URLError, TimeoutError, OSError):
             # No repetir automáticamente POST de resultado ambiguo.
-            if payload is None and attempt + 1 < retries:
+            if retry_safe and attempt + 1 < retries:
                 seconds = 10 * 2 ** attempt
                 print(f"{service}: error de red; reintento en {seconds} segundos.", flush=True)
                 time.sleep(seconds)
