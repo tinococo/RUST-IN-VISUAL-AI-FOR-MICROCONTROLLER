@@ -1,0 +1,13 @@
+local_date,metric,value,unit,evidence_type,notes
+2026-11-28,flash_reported,16,MB,device_report,espflash
+2026-11-28,crystal_frequency,40,MHz,device_report,not CPU frequency
+2026-11-28,psram_capacity,8388608,bytes,device_report,Octal SPI
+2026-11-28,internal_heap_free_initial,73744,bytes,allocator_report,reserved heap only
+2026-11-28,external_heap_free_initial,8388608,bytes,allocator_report,before allocation
+2026-11-28,total_heap_free_initial,8462352,bytes,allocator_report,before allocation
+2026-11-28,application_image,97952,bytes,flash_tool_report,not ELF file size
+2026-11-28,application_partition,16384000,bytes,flash_tool_report,factory app
+2026-11-28,application_partition_usage,0.60,percent,flash_tool_report,rounded
+2026-11-28,psram_read_latency_setting,10,cycles,device_report,not measured latency
+2026-11-28,memory_test_bytes,1048576,bytes,diagnostic,one reported run
+2026-11-28,memory_test_result,PASS,status,diagnostic,not full capacity validation
