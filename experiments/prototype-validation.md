@@ -21,6 +21,8 @@ El script descarga BloodMNIST desde Zenodo y comprueba el MD5 publicado. Entrena
     cargo +stable run --release
     Pop-Location
 
+El 29 de noviembre de 2026 se observó el error E0433: la macro `#[model]` genera código que referencia directamente `nalgebra`. El manifiesto debe declarar `nalgebra` 0.32 con `default-features = false` y `features = ["macros"]`; no basta con la dependencia transitiva de MicroFlow. La corrección está pendiente de reproducir el build.
+
 MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer build exitoso. Si el host falla, investigar antes de cargar en la placa. Los valores de salida son logits, no probabilidades.
 
 4. Integración ESP32-S3, solo después de validar host. Usar la configuración esp-hal 1.2.3 del proyecto local ya probado, no la del ejemplo ESP32 original upstream. Desde la raíz del repositorio:
@@ -34,6 +36,7 @@ MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer b
     Copy-Item firmware/esp32-integration/vision.rs "$fw\src\bin\vision.rs"
     Push-Location $fw
     cargo add microflow --git https://github.com/matteocarnelos/microflow-rs --rev 89ad16ddab98913126909965151127d744a92572
+    cargo add nalgebra@0.32 --no-default-features --features macros
     cargo build --release --bin vision
 
 Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo no inicializa PSRAM; la prueba pequeña no presupone que MicroFlow la use. Si falta espacio o hay overflow, documentar el fallo y revisar layout/stack. Confirmar puerto (COM12 fue el previo) y aceptar que el flash sustituye la aplicación existente:
