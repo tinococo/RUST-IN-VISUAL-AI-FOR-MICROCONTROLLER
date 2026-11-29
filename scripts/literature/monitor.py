@@ -25,7 +25,13 @@ class NoRedirect(HTTPRedirectHandler):
 OPENER = build_opener(NoRedirect())
 
 
-def request_json(url, headers, payload=None, retries=3):
+class MonitorError(RuntimeError):
+    """Mensaje de diagnóstico construido localmente, sin datos de la respuesta."""
+
+
+def request_json(url, headers, payload=None, retries=4):
+    service = "Semantic Scholar" if payload is None else "Discord"
+    headers = {"User-Agent": "NEUROYAMS-Literature-Monitor/1.1", **headers}
     body = None if payload is None else json.dumps(payload).encode()
     request = Request(url, data=body, headers=headers)
     for attempt in range(retries):
@@ -38,16 +44,22 @@ def request_json(url, headers, payload=None, retries=3):
             if exc.code == 429 or (payload is None and 500 <= exc.code < 600):
                 if attempt + 1 < retries:
                     delay = exc.headers.get("Retry-After", "")
-                    time.sleep(min(120, max(2, float(delay))) if delay.replace(".", "", 1).isdigit() else 2 ** (attempt + 2))
+                    seconds = max(10 * 2 ** attempt, float(delay)) if delay.replace(".", "", 1).isdigit() else 10 * 2 ** attempt
+                    if seconds > 120:
+                        raise MonitorError(f"{service}: HTTP {exc.code}; Retry-After demasiado largo para esta ejecución.") from None
+                    print(f"{service}: HTTP {exc.code}; reintento en {seconds:g} segundos.", flush=True)
+                    time.sleep(seconds)
                     continue
-            raise RuntimeError(f"HTTP {exc.code}; consulta no completada.") from None
+            raise MonitorError(f"{service}: HTTP {exc.code}; consulta no completada.") from None
         except (URLError, TimeoutError, OSError):
             # No repetir automáticamente POST de resultado ambiguo.
             if payload is None and attempt + 1 < retries:
-                time.sleep(2 ** (attempt + 2))
+                seconds = 10 * 2 ** attempt
+                print(f"{service}: error de red; reintento en {seconds} segundos.", flush=True)
+                time.sleep(seconds)
                 continue
-            raise RuntimeError("Error de red; comprobar el servicio.") from None
-    raise RuntimeError("No se pudo completar la solicitud.")
+            raise MonitorError(f"{service}: error de red o timeout.") from None
+    raise MonitorError(f"{service}: no se pudo completar la solicitud.")
 
 
 def search(query, start, key):
@@ -108,7 +120,7 @@ def save_state(seen):
 def validate_webhook(url):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc != "discord.com" or not re.fullmatch(r"/api/webhooks/\d+/[A-Za-z0-9_.-]+", parsed.path) or parsed.query or parsed.fragment:
-        raise RuntimeError("DISCORD_WEBHOOK_URL inválida; usa la URL original de Discord.")
+        raise MonitorError("DISCORD_WEBHOOK_URL ausente o inválida; comprueba el Repository secret.")
     return url + "?wait=true"
 
 
@@ -137,17 +149,21 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
-    key = os.environ.get("SEMANTIC_SCHOLAR_API_KEY")
+    key = os.environ.get("SEMANTIC_SCHOLAR_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("Falta SEMANTIC_SCHOLAR_API_KEY.")
+        raise MonitorError("Falta SEMANTIC_SCHOLAR_API_KEY; comprueba el Repository secret.")
+    print("SEMANTIC_SCHOLAR_API_KEY configurada (valor oculto).", flush=True)
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     webhook = validate_webhook(os.environ.get("DISCORD_WEBHOOK_URL", "")) if args.publish else None
     seen = load_state()
     groups = []
     start = date.today() - timedelta(days=config["lookback_days"])
-    for query in config["queries"]:
-        groups.append(search(query, start, key))
-        time.sleep(1.2)
+    for index, query in enumerate(config["queries"], 1):
+        print(f"Semantic Scholar: consulta {index}/{len(config['queries'])}.", flush=True)
+        group = search(query, start, key)
+        groups.append(group)
+        print(f"Consulta {index}: HTTP exitoso; {len(group)} candidatos.", flush=True)
+        time.sleep(2)
     selected = select_papers(groups, seen, config["max_papers"])
     print(f"Consultas completadas: {len(groups)}; candidatos seleccionados: {len(selected)}.")
     if not webhook:
@@ -168,6 +184,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except MonitorError as exc:
+        print(f"Error del monitor: {exc}", flush=True)
+        raise SystemExit(1) from None
     except (RuntimeError, ValueError, KeyError, TypeError, OSError):
         # Nunca imprimir excepciones inesperadas que puedan contener URL o datos.
         print("Error del monitor; revisa credenciales, configuración y límites del servicio.")
