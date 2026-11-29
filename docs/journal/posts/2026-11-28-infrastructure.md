@@ -1,26 +1,26 @@
 ---
 date: 2026-11-28
 ---
-# Research documentation infrastructure
+# Infraestructura de documentación de la investigación
 
-**Status:** infrastructure proposal and setup; pending team review.
+**Estado:** propuesta y configuración de infraestructura; pendiente de revisión por el equipo.
 
-## Objective
+## Objetivo
 
-Establish a version-controlled record for literature reviews, model selection, experimental protocols and findings.
+Establecer un registro con control de versiones para las revisiones bibliográficas, la selección de modelos, los protocolos experimentales y los hallazgos.
 
 <!-- more -->
 
-## Activity
+## Actividad
 
-Prepare a documentation structure, journal format and reproducibility templates. Scientific model and dataset selections remain open.
+Preparar la estructura de documentación, el formato del diario y las plantillas de reproducibilidad. Las selecciones de modelos científicos y datasets siguen abiertas.
 
-## Evidence
+## Evidencia
 
-The infrastructure branch and its associated change history provide the implementation record.
+La rama de infraestructura y su historial de cambios asociado proporcionan el registro de implementación.
 
-## Next steps
+## Próximos pasos
 
-Validate the documentation build, review the initial structure with the team, and import verified bibliography entries before constructing a model comparison matrix.
+Validar el build de documentación, revisar la estructura inicial con el equipo e importar las entradas bibliográficas verificadas antes de construir una matriz comparativa de modelos.
 
-No inference benchmarks or experimental measurements are reported in this entry.
+No se reportan benchmarks de inferencia ni mediciones experimentales en esta entrada.

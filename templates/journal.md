@@ -1,16 +1,16 @@
-# Activity title
+# Título de la actividad
 
-- Activity date (YYYY-MM-DD):
-- Record date:
-- Contributors:
-- Status (proposal / observation / reviewed):
-- Related issue / commit:
+- Fecha de actividad (YYYY-MM-DD):
+- Fecha del registro:
+- Contribuyentes:
+- Estado (propuesta / observación / revisado):
+- Issue / commit relacionado:
 
-## Objective
-## Activities and procedure
-## Sources and evidence
-## Findings and limitations
-## Decisions and rationale
-## Next steps
+## Objetivo
+## Actividades y procedimiento
+## Fuentes y evidencia
+## Hallazgos y limitaciones
+## Decisiones y justificación
+## Próximos pasos
 
-For the website, save a copy in docs/journal/posts/YYYY-MM-DD-title.md with YAML front matter containing date: YYYY-MM-DD.
+Para el sitio web, guarda una copia en docs/journal/posts/YYYY-MM-DD-title.md con YAML front matter que contenga date: YYYY-MM-DD.

@@ -1,7 +1,7 @@
-# Model comparisons
+# Comparación de modelos
 
-| Model | Task | Input | Precision | Parameters | MACs | Model size | Peak RAM | Latency | Metric | Source |
+| Modelo | Tarea | Entrada | Precisión numérica | Parámetros | MACs | Tamaño del modelo | RAM máxima | Latencia | Métrica | Fuente |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | — | — | — | — | — | — | — | — | — | — | — |
 
-Use reported or measured values only. Separate literature benchmarks from measurements obtained using the project's hardware. Record missing values as unknown and retain the original units and test conditions.
+Utiliza únicamente valores reportados o medidos. Separa los benchmarks de la literatura de las mediciones obtenidas con el hardware del proyecto. Registra los valores faltantes como desconocidos y conserva las unidades y condiciones de prueba originales.

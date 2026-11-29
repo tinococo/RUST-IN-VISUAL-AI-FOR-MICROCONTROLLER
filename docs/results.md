@@ -1,15 +1,15 @@
-# Results
+# Resultados
 
-No AI inference benchmarks have been reported yet. Keep raw measurements traceable to a protocol, code commit, model version and dataset split. Report failed runs and deviations alongside successful runs.
+Todavía no se han reportado benchmarks de inferencia de IA. Mantén las mediciones originales vinculadas a un protocolo, commit de código, versión del modelo y split del dataset. Reporta las ejecuciones fallidas y las desviaciones junto con las exitosas.
 
-## Initial hardware diagnostic (2026-11-28)
+## Diagnóstico inicial de hardware (2026-11-28)
 
-| Metric | Reported result |
+| Métrica | Resultado reportado |
 |---|---|
 | Flash | 16 MB |
-| PSRAM initialized | 8,388,608 bytes |
-| Internal heap free initially | 73,744 bytes |
-| Total heap free initially | 8,462,352 bytes |
-| Memory test | PASS (1,048,576 bytes) |
+| PSRAM inicializada | 8 388 608 bytes |
+| Heap interno libre al inicio | 73 744 bytes |
+| Heap total libre al inicio | 8 462 352 bytes |
+| Prueba de memoria | PASS (1 048 576 bytes) |
 
-These are preliminary diagnostic findings, not inference performance results. See the [bring-up journal](journal/posts/2026-11-28-esp32s3-bringup.md) and [setup guide](methodology/rust-esp32-setup.md). The repository results directory contains the selected terminal transcript and CSV. Exact local source revision remains unrecorded.
+Estos son hallazgos preliminares de diagnóstico, no resultados de rendimiento de inferencia. Consulta el [diario de puesta en marcha](journal/posts/2026-11-28-esp32s3-bringup.md) y la [guía de configuración](methodology/rust-esp32-setup.md). El directorio de resultados del repositorio contiene la transcripción seleccionada de terminal y el CSV. La revisión exacta del código fuente local sigue sin registrarse.

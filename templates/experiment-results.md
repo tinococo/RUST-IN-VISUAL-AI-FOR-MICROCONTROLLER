@@ -1,10 +1,10 @@
-# Experiment results
+# Resultados experimentales
 
-- Protocol ID and version:
-- Execution date / contributors:
-- Code commit, configuration, model and dataset:
-- Raw measurement location:
-- Deviations and failed runs:
-- Results with units and uncertainty:
-- Analysis and limitations:
-- Reproduction instructions:
+- ID y versión del protocolo:
+- Fecha de ejecución / contribuyentes:
+- Commit del código, configuración, modelo y dataset:
+- Ubicación de mediciones originales:
+- Desviaciones y ejecuciones fallidas:
+- Resultados con unidades e incertidumbre:
+- Análisis y limitaciones:
+- Instrucciones de reproducción:

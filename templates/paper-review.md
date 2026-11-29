@@ -1,11 +1,11 @@
-# Paper review
+# Revisión de paper
 
-- Citation and DOI/URL:
-- Reviewer and date:
-- Research question:
-- Architecture and method:
-- Dataset and hardware:
-- Reported metrics and conditions:
-- Limitations:
-- Relevance and selection rationale:
-- Verified source:
+- Referencia y DOI/URL:
+- Revisor y fecha:
+- Pregunta de investigación:
+- Arquitectura y método:
+- Dataset y hardware:
+- Métricas reportadas y condiciones:
+- Limitaciones:
+- Relevancia y justificación de selección:
+- Fuente verificada:
