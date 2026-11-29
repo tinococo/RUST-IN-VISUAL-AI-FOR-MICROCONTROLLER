@@ -1,15 +1,15 @@
-# Research roadmap
+# Hoja de ruta de investigación
 
-This is a proposed sequence, not a dated commitment.
+Esta es una secuencia propuesta, no un compromiso con fechas establecidas.
 
-| Phase | Deliverable | Status |
+| Fase | Entregable | Estado |
 | --- | --- | --- |
-| Literature review | Verified bibliography and evidence summaries | Initial work; pending import |
-| Model analysis and selection | Comparison matrix and justified shortlist | Current focus |
-| Experimental design | Hardware, dataset, baseline and protocol | Planned |
-| Rust implementation | Validated inference and reproducible build | Planned |
-| Benchmarking | Raw measurements, analysis and limitations | Planned |
-| Scientific paper | Reviewed manuscript | Planned |
-| Bio-inspired exploration | Separate exploratory proposal | Future direction |
+| Revisión bibliográfica | Bibliografía verificada y resúmenes de evidencia | Trabajo inicial; importación pendiente |
+| Análisis y selección de modelos | Matriz comparativa y lista de candidatos justificada | Enfoque actual |
+| Diseño experimental | Hardware, dataset, baseline y protocolo | Planificado |
+| Implementación en Rust | Inferencia validada y build reproducible | Planificado |
+| Benchmarking | Mediciones originales, análisis y limitaciones | Planificado |
+| Artículo científico | Manuscrito revisado | Planificado |
+| Exploración de inspiración biológica | Propuesta exploratoria independiente | Dirección futura |
 
-Do not assign completion dates or owners until the team agrees.
+No asignar fechas de finalización ni responsables hasta que el equipo lo acuerde.

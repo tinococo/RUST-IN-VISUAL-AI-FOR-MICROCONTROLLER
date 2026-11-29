@@ -1,9 +1,9 @@
-# Scientific decision record
+# Registro de decisión científica
 
-- Date / contributors / status:
-- Question:
-- Options considered:
-- Criteria and evidence:
-- Decision (or pending decision):
-- Rationale and trade-offs:
-- Limitations and conditions for reconsideration:
+- Fecha / contribuyentes / estado:
+- Pregunta:
+- Opciones consideradas:
+- Criterios y evidencia:
+- Decisión (o decisión pendiente):
+- Justificación y trade-offs:
+- Limitaciones y condiciones para reconsiderar:

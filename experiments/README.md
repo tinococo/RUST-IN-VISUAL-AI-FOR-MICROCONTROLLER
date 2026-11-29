@@ -1,3 +1,3 @@
-# Experiments
+# Experimentos
 
-Store approved protocols, run configurations and experiment scripts here.
+Almacena aquí los protocolos aprobados, configuraciones de ejecución y scripts experimentales.

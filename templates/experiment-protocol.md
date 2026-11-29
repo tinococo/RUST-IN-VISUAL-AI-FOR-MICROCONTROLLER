@@ -1,12 +1,12 @@
-# Experiment protocol
+# Protocolo experimental
 
-- ID / date / author:
-- Hypothesis:
-- Baseline and independent variables:
-- Controlled variables:
-- Hardware, runtime and firmware commit:
-- Model weights and dataset version / split:
-- Procedure, warm-up and repetitions:
-- Metrics, units and instruments:
-- Acceptance criteria:
-- Data output and analysis plan:
+- ID / fecha / autor:
+- Hipótesis:
+- Baseline y variables independientes:
+- Variables controladas:
+- Hardware, runtime y commit del firmware:
+- Pesos del modelo y versión / split del dataset:
+- Procedimiento, warm-up y repeticiones:
+- Métricas, unidades e instrumentos:
+- Criterios de aceptación:
+- Salida de datos y plan de análisis:

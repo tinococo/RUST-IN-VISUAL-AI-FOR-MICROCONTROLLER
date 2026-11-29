@@ -1,13 +1,13 @@
-# Experimental methodology
+# Metodología experimental
 
-Proposed workflow: define the task and dataset split; choose comparable baselines; fix preprocessing, model weights and numeric precision where applicable; implement and validate inference; benchmark under recorded conditions; report uncertainty and limitations.
+Flujo propuesto: definir la tarea y el split del dataset; elegir baselines comparables; fijar el preprocesamiento, los pesos del modelo y la precisión numérica cuando corresponda; implementar y validar la inferencia; ejecutar benchmarks bajo condiciones registradas; reportar la incertidumbre y las limitaciones.
 
-| Metric | Unit / definition |
+| Métrica | Unidad / definición |
 | --- | --- |
-| Latency | ms per inference, with capture and preprocessing reported separately |
-| Peak memory | bytes; internal RAM and external RAM separated where applicable |
-| Model size | bytes of serialized weights and metadata |
-| Task performance | task-specific metric on the same held-out test set |
-| Energy | joules per inference, only with a validated measurement setup |
+| Latencia | ms por inferencia; reportar por separado la captura y el preprocesamiento |
+| Memoria máxima | bytes; separar RAM interna y externa cuando corresponda |
+| Tamaño del modelo | bytes de pesos serializados y metadatos |
+| Rendimiento en la tarea | métrica específica de la tarea sobre el mismo test set reservado |
+| Energía | joules por inferencia, únicamente con un sistema de medición validado |
 
-Record board revision, clock, compiler, dependencies, optimization flags, warm-up runs, sample size and repeatability. Changes in model, runtime or precision must be identified as potential confounders; language alone must not receive credit for combined changes.
+Registra la revisión de la placa, clock, compilador, dependencias, flags de optimización, ejecuciones de warm-up, tamaño de muestra y repetibilidad. Los cambios de modelo, runtime o precisión deben identificarse como posibles factores de confusión; no debe atribuirse únicamente al lenguaje el efecto de cambios combinados.
