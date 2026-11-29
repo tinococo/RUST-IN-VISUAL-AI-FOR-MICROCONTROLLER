@@ -1,0 +1,10 @@
+[package]
+name = "neuroyams-host-smoke"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+microflow = { git = "https://github.com/matteocarnelos/microflow-rs", rev = "89ad16ddab98913126909965151127d744a92572" }
+
+[profile.release]
+opt-level = "s"

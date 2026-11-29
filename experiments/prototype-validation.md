@@ -1,0 +1,48 @@
+# Protocolo de primera inferencia — Issues #12, #16 y #17
+
+## Hipótesis y alcance
+
+El ESP32-S3 puede ejecutar el mismo clasificador lineal INT8 que el host Rust con logits próximos a la referencia TFLite. La prueba no demuestra superioridad de Rust ni accuracy final, y no necesita cámara. Tolerancia provisional: error absoluto de cada logit de hasta dos unidades de cuantización de salida y mismo argmax; conservar discrepancias, no modificar la tolerancia a posteriori sin nueva revisión. Ocho imágenes de validation, una por clase. Test permanece reservado.
+
+## Pasos
+
+1. Importar el proyecto original NEUROYAM y Cargo.lock mediante una rama/PR; reproducir Hello World/PSRAM. No borrar ni sustituir el binario previo.
+2. Desde la raíz del repositorio en Windows PowerShell, con Python 3.11 instalado:
+
+    py -3.11 -m venv .vision-venv
+    .\.vision-venv\Scripts\python.exe -m pip install -r scripts/vision/requirements.txt
+    .\.vision-venv\Scripts\python.exe scripts/vision/prepare_baseline.py
+
+El script descarga BloodMNIST desde Zenodo y comprueba el MD5 publicado. Entrena solo con train, evalúa validation, calibra con 256 ejemplos de train y genera el modelo, ocho fixtures y un manifest local. No usa test. Los datos y archivos derivados se mantienen locales. Conservar hashes, logs y Cargo.lock.
+
+3. Host Rust (desde la raíz del repositorio):
+
+    Push-Location firmware/host-smoke
+    cargo +stable run --release
+    Pop-Location
+
+MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer build exitoso. Si el host falla, investigar antes de cargar en la placa. Los valores de salida son logits, no probabilidades.
+
+4. Integración ESP32-S3, solo después de validar host. Usar la configuración esp-hal 1.2.3 del proyecto local ya probado, no la del ejemplo ESP32 original upstream. Desde la raíz del repositorio:
+
+    $fw = "$HOME\NEUROYAMS-LAB\NEUROYAM"
+    New-Item -ItemType Directory -Force "$fw\generated" | Out-Null
+    Copy-Item firmware/host-smoke/generated/model.tflite "$fw\generated\model.tflite"
+    Copy-Item firmware/host-smoke/generated/fixtures.rs "$fw\generated\fixtures.rs"
+    Copy-Item firmware/host-smoke/generated/manifest.json "$fw\generated\manifest.json"
+    Copy-Item firmware/host-smoke/src/vision_smoke.rs "$fw\src\vision_smoke.rs"
+    Copy-Item firmware/esp32-integration/vision.rs "$fw\src\bin\vision.rs"
+    Push-Location $fw
+    cargo add microflow --git https://github.com/matteocarnelos/microflow-rs --rev 89ad16ddab98913126909965151127d744a92572
+    cargo build --release --bin vision
+
+Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo no inicializa PSRAM; la prueba pequeña no presupone que MicroFlow la use. Si falta espacio o hay overflow, documentar el fallo y revisar layout/stack. Confirmar puerto (COM12 fue el previo) y aceptar que el flash sustituye la aplicación existente:
+
+    cargo run --release --bin vision -- --port COM12
+    Pop-Location
+
+5. Guardar salida serial autorizada, commit, Cargo.lock y hashes en el registro experimental. Si aparecen ocho resultados PASS y SMOKE_TEST=PASS, tenemos evidencia preliminar de paridad en las muestras; no es validación de todo el dataset. Para Issue #18 definir después warm-up, 100 repeticiones por imagen sin impresión dentro de la región temporizada, frecuencia, tiempos, stack/heap y tamaño flash. Para accuracy reservar test y comparar con mismo modelo, misma precisión y mismos inputs en los dos runtimes.
+
+## Pendiente
+
+El código y el protocolo son propuestas preparadas para revisión. No se ha descargado el dataset, entrenado el modelo, compilado Rust ni ejecutado el ESP32-S3 en esta actividad. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.

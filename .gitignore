@@ -28,3 +28,9 @@ rustc-ice-*.txt
 .env
 .env.*
 !.env.example
+
+# Datos y artefactos locales de visión
+.vision-data/
+.vision-venv/
+firmware/host-smoke/generated/
+__pycache__/
