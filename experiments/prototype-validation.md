@@ -21,13 +21,13 @@ El script descarga BloodMNIST desde Zenodo y comprueba el MD5 publicado. Entrena
     cargo +stable run --release
     Pop-Location
 
-El 29 de noviembre de 2026 se observó el error E0433: la macro `#[model]` genera código que referencia directamente `nalgebra`. El manifiesto debe declarar `nalgebra` 0.32 con `default-features = false` y `features = ["macros"]`; no basta con la dependencia transitiva de MicroFlow. La corrección está pendiente de reproducir el build.
+El 29 de noviembre de 2026 se observó el error E0433: la macro `#[model]` genera código que referencia directamente `nalgebra`. El manifiesto debe declarar `nalgebra` 0.32 con `default-features = false` y `features = ["macros"]`; no basta con la dependencia transitiva de MicroFlow. La corrección fue probada por el operador en Windows: compilación exitosa y ocho PASS. Véase results/host-smoke-2026-11-29.txt y docs/methodology/python-to-rust-inference.md.
 
 MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer build exitoso. Si el host falla, investigar antes de cargar en la placa. Los valores de salida son logits, no probabilidades.
 
-4. Integración ESP32-S3, solo después de validar host. Usar la configuración esp-hal 1.2.3 del proyecto local ya probado, no la del ejemplo ESP32 original upstream. Desde la raíz del repositorio:
+4. Integración ESP32-S3, solo después de validar host. Usar la configuración esp-hal 1.2.3 del proyecto local ya probado, no la del ejemplo ESP32 original upstream. Desde la raíz del repositorio (ruta local del operador, adaptar en otros equipos):
 
-    $fw = "$HOME\NEUROYAMS-LAB\NEUROYAM"
+    $fw = "D:\investigacion\NEUROYAMS-LAB\NEUROYAM"
     New-Item -ItemType Directory -Force "$fw\generated" | Out-Null
     Copy-Item firmware/host-smoke/generated/model.tflite "$fw\generated\model.tflite"
     Copy-Item firmware/host-smoke/generated/fixtures.rs "$fw\generated\fixtures.rs"
@@ -48,4 +48,4 @@ Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo
 
 ## Pendiente
 
-El código y el protocolo son propuestas preparadas para revisión. No se ha descargado el dataset, entrenado el modelo, compilado Rust ni ejecutado el ESP32-S3 en esta actividad. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
+El operador generó los artefactos locales y ejecutó satisfactoriamente la inferencia host. Faltan manifest, hashes, Cargo.lock y log de entrenamiento; no se ha ejecutado esta IA en el ESP32-S3. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
