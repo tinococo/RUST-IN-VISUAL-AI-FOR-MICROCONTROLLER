@@ -1,0 +1,22 @@
+# Registro del operador, 2026-11-29 (hora Perú; espflash 2026-11-30 UTC)
+# Extracto: se omiten rutas personales y MAC de la placa.
+cargo run --release --bin vision_bench -- --port COM12
+warning: crate `NEUROYAM` should have a snake case name
+warning: linker stderr: [ruta omitida] has a LOAD segment with RWX permissions
+Finished `release` profile [optimized + debuginfo] target(s) in 21.08s
+Chip type:         esp32s3 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size:        16MB
+App/part. size:    115,344/16,384,000 bytes, 0.70%
+BENCH_BEGIN,warmup_per_fixture=10,reps_per_fixture=100,cpu_clock=max_requested
+timer_empty_mean_us=0.72
+BENCH,sample=0,n=100,min_us=3071,mean_us=3071.25,median_us=3071,p95_us=3072,max_us=3090,pass=100
+BENCH,sample=1,n=100,min_us=3071,mean_us=3071.12,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=2,n=100,min_us=3071,mean_us=3071.12,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=3,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=4,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=5,n=100,min_us=3071,mean_us=3071.07,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=6,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=7,n=100,min_us=3071,mean_us=3071.09,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH_TOTAL,n=800,min_us=3071,mean_us=3071.1038,max_us=3090,pass=800
+BENCH_TEST=PASS
