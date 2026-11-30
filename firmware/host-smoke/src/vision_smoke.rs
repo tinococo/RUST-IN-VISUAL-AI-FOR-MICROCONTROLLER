@@ -5,12 +5,17 @@ include!("../generated/fixtures.rs");
 #[model("generated/model.tflite")]
 struct Classifier;
 
+// Ejecuta el mismo modelo para cualquier entrada INT8 ya preprocesada.
+pub fn predict(input: &[i8; 2352]) -> [f32; 8] {
+    let input = Buffer2D::<i8, 1, 2352>::from_row_slice(input);
+    let output = Classifier::predict_quantized(input);
+    core::array::from_fn(|i| output[i])
+}
+
 // Comparación de logits dequantizados con referencia INT8 de TFLite.
 pub fn run(index: usize) -> ([f32; 8], [i8; 8], bool) {
-    let input = Buffer2D::<i8, 1, 2352>::from_row_slice(&INPUTS[index]);
-    let output = Classifier::predict_quantized(input);
+    let actual = predict(&INPUTS[index]);
     let expected = EXPECTED[index];
-    let actual = core::array::from_fn(|i| output[i]);
     let mut ok = true;
     for i in 0..8 {
         let ref_float = OUTPUT_SCALE * (i32::from(expected[i]) - OUTPUT_ZERO) as f32;

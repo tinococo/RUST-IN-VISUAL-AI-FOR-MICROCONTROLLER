@@ -232,9 +232,9 @@ Fuente: salida PowerShell enviada por el operador el 29 de noviembre de 2026. El
 | 6 | 6 | 3 | 3 | PASS |
 | 7 | 7 | 7 | 7 | PASS |
 
-En la muestra 0 hay empate de máximos entre 0 y 4; la regla de argmax selecciona el primero. Las etiquetas se deducen del script y deben corroborarse en manifest.json. Concordancia 8/8; las muestras 5 y 6 no coinciden con su etiqueta esperada, por lo que el acierto descriptivo sería 6/8 en esos fixtures, no una estimación válida de accuracy global. No se usó el test set.
+En la muestra 0 hay empate de máximos entre 0 y 4; la regla de argmax selecciona el primero. Las etiquetas 0–7 fueron confirmadas por el manifest aportado por el operador. Concordancia 8/8; las muestras 5 y 6 no coinciden con su etiqueta esperada, por lo que el acierto descriptivo es 6/8 en esos fixtures, no una estimación válida de accuracy global. No se usó el test set.
 
-Ejemplo de la muestra 2: TFLite devuelve [-5,-14,71,27,66,-25,47,15]. De los valores impresos inferimos $s_y\approx0.13229293$ y $z_y=39$; confirmar en el manifest. Para la clase 2, $0.13229293(71-39)\approx4.23337376$, frente a 4.2333736 de Rust. La diferencia aproximada procede de la representación/redondeo float. Con esa escala y zero point inferidos, los 64 valores impresos reconstruyen los mismos enteros que la referencia por redondeo; no constituye una verificación bit a bit del tensor interno ni del archivo original. La tolerancia predefinida sigue siendo dos pasos de cuantización, no se modifica después de observar los resultados.
+Ejemplo de la muestra 2: TFLite devuelve [-5,-14,71,27,66,-25,47,15]. El manifest aportado confirma $s_y=0.13229292631149292$ y $z_y=39$. Para la clase 2, $0.13229293(71-39)\approx4.23337376$, frente a 4.2333736 de Rust. La diferencia aproximada procede de la representación/redondeo float. Con esa escala y zero point inferidos, los 64 valores impresos reconstruyen los mismos enteros que la referencia por redondeo; no constituye una verificación bit a bit del tensor interno ni del archivo original. La tolerancia predefinida sigue siendo dos pasos de cuantización, no se modifica después de observar los resultados.
 
 El registro textual de la terminal se conserva en results/host-smoke-2026-11-29.txt. No se han publicado pesos, datos, fixtures completos ni rutas de perfil personal.
 
@@ -263,7 +263,13 @@ rustc +stable -Vv
 
 Guardar localmente manifest y hashes, log de entrenamiento, Cargo.lock y la revisión Git. Revisar antes de publicar. Mantener .vision-data, .vision-venv y generated fuera de Git. El 29 de noviembre se migró el proyecto a D:\investigacion\NEUROYAMS-LAB. Los dos git fsck --full no reportaron corrupción; NEUROYAM no tenía commits. No eliminar los originales hasta comprobar los archivos y el build del firmware.
 
-## 11. Próxima fase (no ejecutada)
+## 11. Evaluación ampliada de validation (pendiente de ejecutar)
+
+Antes del ESP32-S3, ejecutar desde la raíz `.\.vision-venv\Scripts\python.exe scripts/vision/evaluate_validation.py`. Se preservan los artefactos originales y se comprueban sus SHA256 contra el manifest. Se evalúan 1712 imágenes con la misma entrada INT8 y TFLite BUILTIN_REF frente a MicroFlow; se registran accuracy, precision/recall/F1 macro, matriz de confusión (filas reales y columnas predichas), métricas por clase y concordancia de argmax y logits. Se usa la tolerancia original y no se ocultan discrepancias. El modo Rust host transmite logits f32 little-endian mediante stdout; no es un benchmark ni forma parte del firmware. El reporte JSON queda en generated/ y no se abre test.
+
+El FLOAT32 original no se guardó. No es posible medir la pérdida de cuantización de ese entrenamiento exacto sin recuperar o reproducir sus pesos. Una nueva corrida deberá guardar FLOAT32 e INT8 del mismo entrenamiento en una carpeta separada, comparar ambos y registrar su nuevo hash; no sustituir el baseline actual ni asumir igualdad por usar semilla 42.
+
+## 12. Próxima fase (no ejecutada)
 
 Compilar exactamente el mismo control para Xtensa ESP32-S3 con el toolchain esp, manteniendo el programa de diagnóstico y usando un binario vision separado. Verificar configuración de target, dependencias, stack, tamaño de ELF y app; después ejecutar y comparar ocho salidas seriales con la referencia. La macro se ejecuta en la laptop incluso durante cross-compilation. El MCU recibe código máquina y constantes, no Python ni el compilador. No asumir que 8 MB PSRAM se usan automáticamente. No se ha compilado ni flasheado esta IA en la placa en esta actividad.
 
