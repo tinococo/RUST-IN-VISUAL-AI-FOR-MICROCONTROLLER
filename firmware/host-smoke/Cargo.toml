@@ -6,5 +6,7 @@ edition = "2021"
 [dependencies]
 microflow = { git = "https://github.com/matteocarnelos/microflow-rs", rev = "89ad16ddab98913126909965151127d744a92572" }
 
+nalgebra = { version = "0.32", default-features = false, features = ["macros"] }
+
 [profile.release]
 opt-level = "s"
