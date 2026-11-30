@@ -5,6 +5,9 @@ use esp_backtrace as _;
 use esp_hal::{clock::CpuClock, main};
 use esp_println::println;
 
+// Descriptor requerido por espflash para la imagen de aplicación.
+esp_bootloader_esp_idf::esp_app_desc!();
+
 #[path = "../vision_smoke.rs"]
 mod vision_smoke;
 

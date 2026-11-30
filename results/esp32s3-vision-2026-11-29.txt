@@ -1,0 +1,26 @@
+# Registro serial aportado por el operador — ESP32-S3, 2026-11-29
+I (26) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot.esp32s3: Boot SPI Speed : 40MHz
+I (28) boot.esp32s3: SPI Mode       : DIO
+I (31) boot.esp32s3: SPI Flash Size : 16MB
+I (35) boot: Partition Table:
+I (38) boot: ## Label            Usage          Type ST Offset   Length
+I (44) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (57) boot:  2 factory          factory app      00 00 00010000 00fa0000
+I (64) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=0bc50h ( 48208) map
+I (83) esp_image: segment 1: paddr=0001bc78 vaddr=3fc89bc8 size=00858h (  2136) load
+I (84) esp_image: segment 2: paddr=0001c4d8 vaddr=40378000 size=01bc8h (  7112) load
+I (89) esp_image: segment 3: paddr=0001e0a8 vaddr=00000000 size=01f70h (  8048)
+I (96) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=097f8h ( 38904) map
+I (112) boot: Loaded app from partition at offset 0x10000
+sample=0,actual=[0.9260505, -3.0427372, 0.39687878, 0.26458585, 0.9260505, -4.6302524, -0.9260505, -8.466747],reference_int8=[46, 16, 42, 41, 46, 4, 32, -25],pass=true
+sample=1,actual=[-2.5135655, 2.9104443, -5.291717, 0.13229293, -7.276111, -1.4552221, 2.5135655, -8.334455],reference_int8=[20, 61, -1, 40, -16, 28, 58, -24],pass=true
+sample=2,actual=[-5.8208885, -7.011525, 4.2333736, -1.5875151, 3.571909, -8.466747, 1.0583434, -3.1750302],reference_int8=[-5, -14, 71, 27, 66, -25, 47, 15],pass=true
+sample=3,actual=[0.9260505, -0.5291717, -4.101081, 3.704202, -5.1594243, 0.26458585, 0.5291717, -11.774071],reference_int8=[46, 35, 8, 67, 0, 41, 43, -50],pass=true
+sample=4,actual=[0.5291717, -4.6302524, 0.39687878, 0.5291717, 1.852101, -4.6302524, -0.13229293, -8.202162],reference_int8=[43, 4, 42, 43, 53, 4, 38, -23],pass=true
+sample=5,actual=[1.5875151, -0.9260505, -3.3073232, 3.1750302, -3.9687877, 1.1906364, -1.9843938, -10.980313],reference_int8=[51, 32, 14, 63, 9, 48, 24, -44],pass=true
+sample=6,actual=[-2.3812728, -1.1906364, -2.5135655, 1.1906364, -4.7625456, -1.7198081, 0.66146463, -7.8052826],reference_int8=[21, 30, 20, 48, 3, 26, 44, -20],pass=true
+sample=7,actual=[-19.579353, -3.704202, 4.4979596, -6.3500605, -8.069868, -9.525091, 2.9104443, 9.392797],reference_int8=[-109, 11, 73, -9, -22, -33, 61, 110],pass=true
+SMOKE_TEST=PASS
