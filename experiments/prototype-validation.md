@@ -39,6 +39,8 @@ MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer b
     cargo add nalgebra@0.32 --no-default-features --features macros
     cargo build --release --bin vision
 
+La plantilla incluye esp_bootloader_esp_idf::esp_app_desc!() y requiere que el proyecto local declare esp-bootloader-esp-idf. El operador reportó un fallo de espflash por ausencia del descriptor y lo resolvió añadiendo la macro; no es un fallo de inferencia.
+
 Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo no inicializa PSRAM; la prueba pequeña no presupone que MicroFlow la use. Si falta espacio o hay overflow, documentar el fallo y revisar layout/stack. Confirmar puerto (COM12 fue el previo) y aceptar que el flash sustituye la aplicación existente:
 
     cargo run --release --bin vision -- --port COM12
@@ -48,4 +50,6 @@ Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo
 
 ## Pendiente
 
-El operador generó los artefactos locales y ejecutó satisfactoriamente la inferencia host. Faltan manifest, hashes, Cargo.lock y log de entrenamiento; no se ha ejecutado esta IA en el ESP32-S3. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
+El operador generó los artefactos locales y ejecutó satisfactoriamente la inferencia host. Faltan manifest, hashes, Cargo.lock y log de entrenamiento; el operador reportó ocho PASS en ESP32-S3 el 29 de noviembre; véase results/esp32s3-vision-2026-11-29.txt. La comparación textual con el host coincide para las ocho líneas. No se ha medido latencia ni memoria pico. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
+
+La evaluación completa de validation se pospone por decisión del operador; no se utiliza el test set. No cerrar las Issues sin revisar la reproducibilidad y los criterios restantes.
