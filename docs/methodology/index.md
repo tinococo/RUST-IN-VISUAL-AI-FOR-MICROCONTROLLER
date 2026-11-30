@@ -11,3 +11,7 @@ Flujo propuesto: definir la tarea y el split del dataset; elegir baselines compa
 | Energía | joules por inferencia, únicamente con un sistema de medición validado |
 
 Registra la revisión de la placa, clock, compilador, dependencias, flags de optimización, ejecuciones de warm-up, tamaño de muestra y repetibilidad. Los cambios de modelo, runtime o precisión deben identificarse como posibles factores de confusión; no debe atribuirse únicamente al lenguaje el efecto de cambios combinados.
+
+## Documentación técnica
+
+- [De Python a Rust: entrenamiento, compilación e inferencia TinyML](python-to-rust-inference.md).

@@ -1,0 +1,14 @@
+# Evidencia aportada por el operador — Windows, 2026-11-29
+# Ruta de perfil omitida; líneas de inferencia conservadas.
+cargo +stable run --release
+Finished `release` profile [optimized] target(s) in 2.59s
+Running `target\release\neuroyams-host-smoke.exe`
+sample=0,actual=[0.9260505, -3.0427372, 0.39687878, 0.26458585, 0.9260505, -4.6302524, -0.9260505, -8.466747],reference_int8=[46, 16, 42, 41, 46, 4, 32, -25],pass=true
+sample=1,actual=[-2.5135655, 2.9104443, -5.291717, 0.13229293, -7.276111, -1.4552221, 2.5135655, -8.334455],reference_int8=[20, 61, -1, 40, -16, 28, 58, -24],pass=true
+sample=2,actual=[-5.8208885, -7.011525, 4.2333736, -1.5875151, 3.571909, -8.466747, 1.0583434, -3.1750302],reference_int8=[-5, -14, 71, 27, 66, -25, 47, 15],pass=true
+sample=3,actual=[0.9260505, -0.5291717, -4.101081, 3.704202, -5.1594243, 0.26458585, 0.5291717, -11.774071],reference_int8=[46, 35, 8, 67, 0, 41, 43, -50],pass=true
+sample=4,actual=[0.5291717, -4.6302524, 0.39687878, 0.5291717, 1.852101, -4.6302524, -0.13229293, -8.202162],reference_int8=[43, 4, 42, 43, 53, 4, 38, -23],pass=true
+sample=5,actual=[1.5875151, -0.9260505, -3.3073232, 3.1750302, -3.9687877, 1.1906364, -1.9843938, -10.980313],reference_int8=[51, 32, 14, 63, 9, 48, 24, -44],pass=true
+sample=6,actual=[-2.3812728, -1.1906364, -2.5135655, 1.1906364, -4.7625456, -1.7198081, 0.66146463, -7.8052826],reference_int8=[21, 30, 20, 48, 3, 26, 44, -20],pass=true
+sample=7,actual=[-19.579353, -3.704202, 4.4979596, -6.3500605, -8.069868, -9.525091, 2.9104443, 9.392797],reference_int8=[-109, 11, 73, -9, -22, -33, 61, 110],pass=true
+SMOKE_TEST=PASS
