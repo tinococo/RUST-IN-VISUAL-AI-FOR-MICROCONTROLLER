@@ -53,7 +53,9 @@ nav:
       - Monitor inicial: literature/monitor.md
       - Análisis de modelos: model-analysis/index.md
       - Comparaciones: comparisons/index.md
-      - Metodología: methodology/index.md
+      - Metodología:
+          - General: methodology/index.md
+          - De Python a Rust: methodology/python-to-rust-inference.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md
