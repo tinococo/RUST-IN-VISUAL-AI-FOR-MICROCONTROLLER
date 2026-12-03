@@ -6,10 +6,10 @@ La prioridad de NEUROYAMS es estudiar arquitecturas modernas de Visual AI para m
 
 | Prioridad | Candidato | Fuente | Tarea y decisión propuesta |
 | --- | --- | --- | --- |
-| 1 | Nano-U (2026) | [arXiv](https://arxiv.org/abs/2605.10210) | Segmentación de terreno; estudiar encoder-decoder, operadores, memoria y resolución; verificar implementación y reproducir antes de modificar |
-| 2 | TinyissimoYOLO (2024) | [DOI](https://doi.org/10.1109/ACCESS.2024.3404878) | Detección de objetos; estudiar variantes cuantizadas, operadores, resolución y NMS |
-| 3 | Variantes de MCUBench (2024) | [arXiv](https://arxiv.org/abs/2409.18866) | Seleccionar detectores concretos por evidencia de coste y rendimiento; MCUBench es un benchmark, no un modelo único |
-| 4 | Wake Vision / ColabNAS k=4 | [Wake Vision Model Zoo](https://wakevision.ai/) | Presencia de personas; verificar variante, fecha, archivo, operadores, resolución y licencia |
+| Final | Nano-U (2026) | [arXiv](https://arxiv.org/abs/2605.10210) | Segmentación de terreno; estudiar encoder-decoder, operadores, memoria y resolución; verificar implementación y reproducir antes de modificar |
+| 1 | TinyissimoYOLO (2024) | [DOI](https://doi.org/10.1109/ACCESS.2024.3404878) | Detección de objetos; estudiar variantes cuantizadas, operadores, resolución y NMS |
+| 2 | Variantes de MCUBench (2024) | [arXiv](https://arxiv.org/abs/2409.18866) | Seleccionar detectores concretos por evidencia de coste y rendimiento; MCUBench es un benchmark, no un modelo único |
+| 3 | Wake Vision / ColabNAS k=4 | [Wake Vision Model Zoo](https://wakevision.ai/) | Presencia de personas; verificar variante, fecha, archivo, operadores, resolución y licencia |
 | Complementaria | MCUNet / MCUNetV2 | [MCUNet](https://arxiv.org/abs/2007.10319), [MCUNetV2](https://arxiv.org/abs/2110.15352) | Clasificación y planificación de memoria; estudiar inferencia por parches |
 | Complementaria | MicroNets | [MicroNets](https://arxiv.org/abs/2010.11267) | Clasificación; elegir versión específica si aporta evidencia comparable |
 | Control secundario | MobileNet V1 person detection | [MicroFlow](https://github.com/matteocarnelos/microflow-rs) | Presencia de personas; validación host fallida numéricamente, en pausa como objetivo principal |
@@ -29,6 +29,6 @@ TensorFlow Lite Micro (TFLM) es el baseline C++ propuesto cuando sea compatible.
 
 ## Evidencia y estado
 
-El control lineal solo utiliza FullyConnected, entrada 1×2352 y salida 1×8; exige INT8 y cuantización por tensor. Se registraron mediciones físicas en results/esp32s3-vision-benchmark-2026-11-29.txt. MobileNet V1 compiló en Windows, pero PERSON_SMOKE=FAIL por discrepancias de 54 y 27 pasos de cuantización; ambas clases coincidieron. El diagnóstico queda pendiente y no debe ocultarse ni generalizarse a otros motores/modelos. Antes de reutilizar los kernels afectados en una arquitectura nueva, verificar su fidelidad numérica. Ningún modelo reciente se ha reproducido u optimizado aún en esta etapa.
+El control lineal solo utiliza FullyConnected, entrada 1×2352 y salida 1×8; exige INT8 y cuantización por tensor. Se registraron mediciones físicas en results/esp32s3-vision-benchmark-2026-11-29.txt. MobileNet V1 compiló en Windows, pero PERSON_SMOKE=FAIL por discrepancias de 54 y 27 pasos de cuantización; ambas clases coincidieron. El diagnóstico queda pendiente y no debe ocultarse ni generalizarse a otros motores/modelos. Antes de reutilizar los kernels afectados en una arquitectura nueva, verificar su fidelidad numérica. TinyissimoYOLO V8 se construyó y exportó a ONNX FP32 con una entrada sintética y pesos sin entrenar; se verificó concordancia PyTorch/ONNX Runtime. Consulta el [análisis y registro](tinyissimoyolo-v8.md). No se ha validado todavía su ejecución en Rust ni su rendimiento de detección. Nano-U se pospone para el final por decisión del usuario; la selección definitiva sigue pendiente de revisión del equipo.
 
 Las evaluaciones incluyen el laboratorio virtual del Issue #38 y comparaciones físicas posteriores. El procesamiento bioinspirado es una línea futura.

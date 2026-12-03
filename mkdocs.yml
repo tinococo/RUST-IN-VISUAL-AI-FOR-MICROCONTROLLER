@@ -51,7 +51,10 @@ nav:
       - Literatura: literature/index.md
       - Monitor bibliográfico: literature/bibliography-monitor.md
       - Monitor inicial: literature/monitor.md
-      - Análisis de modelos: model-analysis/index.md
+      - Análisis de modelos:
+          - General: model-analysis/index.md
+          - Selección preliminar: model-analysis/selection.md
+          - TinyissimoYOLO V8: model-analysis/tinyissimoyolo-v8.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md

@@ -1,0 +1,68 @@
+# Registro del operador — sesión del 2 de diciembre de 2026, hora Perú.
+# Extractos de terminal proporcionados por el operador; se omiten rutas locales.
+# Upstream: ETH-PBL/TinyissimoYOLO
+git rev-parse HEAD
+19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25
+
+# Configuraciones encontradas:
+tinyissimo-v1-small.yaml
+tinyissimo-v1.yaml
+tinyissimo-v5.yaml
+tinyissimo-v8.yaml
+# Búsqueda de .pt, .onnx, .tflite y .pth antes de exportar: sin resultados.
+
+# Primer intento de resumen:
+PARAMETROS
+Total: 839392
+Entrenables: 839388
+TypeError: Model.info() got an unexpected keyword argument 'imgsz'
+
+# Segundo intento, con model.info() sin imgsz:
+WARNING ⚠️ no model scale passed. Assuming scale='b'.
+the length of ch is: {3}
+===== RESUMEN =====
+tinyissimo-v8 summary: 225 layers, 839392 parameters, 839388 gradients, 2.3 GFLOPs
+PARAMETROS: 839392
+ENTRADA: (1, 3, 128, 128)
+SALIDA: (1, 24, 336)
+MACS_CONV: 44901120
+PYTORCH_INFERENCE=PASS
+
+===== EXPORTACION ONNX =====
+ModuleNotFoundError: No module named 'cpuinfo'
+# Se recomendó instalar py-cpuinfo y repetir el procedimiento.
+# Salida exitosa posterior reportada por el operador:
+ONNX: export success ✅ 0.5s, saved as 'tinyissimo-v8.onnx' (3.2 MB)
+
+Export complete (1.9s)
+
+===== OPERADORES =====
+Conv 64
+Mul 60
+Sigmoid 58
+Identity 51
+Constant 23
+Concat 19
+Split 9
+Add 9
+Reshape 5
+MaxPool 3
+Resize 2
+Div 2
+Slice 2
+Sub 2
+Transpose 1
+Softmax 1
+Shape 1
+Gather 1
+TOTAL_NODOS: 313
+TAMANO_BYTES: 3394104
+SHA256: a88d3385d5e586d44664db1119e30bf776b8fae41067dd67ee7d448c65c7311e
+
+===== VALIDACION ONNX =====
+ERROR_MAXIMO: 7.6293945e-06
+ERROR_MEDIO: 3.9749942e-08
+ONNX_VALIDATION=PASS
+
+# Se reportó generación de modelo ONNX y directorio neuroyams-fixtures local.
+# No se dispone aquí de los binarios ni de hashes independientes de fixtures.

@@ -1,0 +1,88 @@
+# TinyissimoYOLO V8: análisis inicial y validación FP32
+
+**Sesión:** 2 de diciembre de 2026 (Perú). **Evidencia:** salidas de PowerShell y listado de arquitectura aportados por el operador. **Estado:** construcción y exportación host validadas para una entrada sintética; Rust, entrenamiento e implementación física pendientes. Refs #5, #6, #7, #8, #14, #17 y #18.
+
+## Procedencia y alcance
+
+- Referencia de partida [14]: *Flexible and Fully Quantized Lightweight TinyissimoYOLO for Ultra-Low-Power Edge Systems*, IEEE Access, 2024, [DOI](https://doi.org/10.1109/ACCESS.2024.3404878).
+- Código upstream: [ETH-PBL/TinyissimoYOLO](https://github.com/ETH-PBL/TinyissimoYOLO/tree/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25).
+- Commit informado: 19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25. YAML: ultralytics/cfg/models/tinyissimo/tinyissimo-v8.yaml; escala b seleccionada por defecto.
+- Se encontraron cuatro YAML (V1-small, V1, V5, V8), pero la búsqueda local de archivos .pt, .pth, .onnx y .tflite no devolvió pesos. Esto no prueba que no existan en otras publicaciones. Se construyó V8 con pesos inicializados aleatoriamente, no se entrenó ni se evaluó mAP. No está demostrada la equivalencia de esta variante posterior con una arquitectura exacta del artículo de 2024.
+- Por decisión del usuario, Nano-U se deja para el final; la prioridad operativa pasa a TinyissimoYOLO, seguida provisionalmente de MCUBench y Wake Vision.
+
+## Arquitectura
+
+Entrada NCHW FP32 de 1×3×128×128. Veintitrés bloques principales numerados 0–22; Ultralytics reporta 225 capas según su propio criterio de conteo. Los bloques de backbone contienen Conv, BatchNorm, SiLU, C2f (bottlenecks) y SPPF. El neck combina upsampling por vecino más cercano, concatenaciones y C2f; la cabeza Detect tiene tres escalas, ramas de clasificación y regresión y DFL.
+
+| Bloques backbone | Salida espacial y canales calculados a partir del listado |
+| --- | --- |
+| 0 | 16×64×64 |
+| 1–2 | 24×32×32 |
+| 3–4 | 48×16×16 |
+| 5–6 | 96×8×8 |
+| 7–9 | 192×4×4 |
+
+La salida observada es [1,24,336]: 4 componentes de caja y 20 puntuaciones de clase por posición, antes del postprocesamiento de detecciones. Las posiciones corresponden a 16² + 8² + 4² = 336. El listado muestra DFL con 4 bins por componente, 16 canales de regresión antes de decodificar y 4 parámetros congelados. Los detalles de las coordenadas y las conexiones del neck deben verificarse contra el código y el grafo exportado.
+
+## Complejidad
+
+| Magnitud | Valor |
+| --- | ---: |
+| Parámetros totales PyTorch | 839392 |
+| Parámetros entrenables | 839388 |
+| Parámetros congelados | 4 |
+| MACs nominales de Conv2d para 128×128 | 44901120 |
+| Archivo ONNX FP32 | 3394104 bytes |
+| Nodos ONNX | 313 |
+
+Para cada Conv2d, MACs = número de elementos de salida × (canales de entrada / grupos) × altura del kernel × ancho del kernel. El hook suma los MACs de las convoluciones efectivamente llamadas. No contabiliza activaciones, pooling, movimientos de memoria ni todas las operaciones del grafo. Bajo la convención de dos FLOPs por MAC, las convoluciones representan 89.80224 MFLOPs nominales. El resumen de Ultralytics reportó 2.3 GFLOPs; no se ha confirmado su resolución de referencia, por lo que no se equiparan ambas cifras.
+
+El almacenamiento teórico de 839392 parámetros a 4 bytes es 3357568 bytes; a 1 byte sería 839392 bytes. La segunda cifra no es el tamaño de un modelo INT8 real: pueden existir bias INT32, escalas, metadatos y parámetros con distinta precisión. No se ha medido el pico de activaciones ni el consumo de memoria en ESP32-S3.
+
+## Grafo ONNX
+
+| Operador | Nodos |
+| --- | ---: |
+| Conv | 64 |
+| Mul | 60 |
+| Sigmoid | 58 |
+| Identity | 51 |
+| Constant | 23 |
+| Concat | 19 |
+| Split | 9 |
+| Add | 9 |
+| Reshape | 5 |
+| MaxPool | 3 |
+| Resize | 2 |
+| Div | 2 |
+| Slice | 2 |
+| Sub | 2 |
+| Transpose | 1 |
+| Softmax | 1 |
+| Shape | 1 |
+| Gather | 1 |
+| Total | 313 |
+
+Los nodos no equivalen a capas entrenables. SiLU puede descomponerse como x·sigmoid(x); la fusión Conv-BatchNorm, constantes y operaciones de forma requieren inspección del grafo para confirmar cada caso. El commit de MicroFlow estudiado anteriormente no garantiza soporte de este grafo. Se propone tract-onnx para una primera validación host FP32; no se ha probado aún ni se presupone que funcione en ESP32-S3.
+
+## Validación numérica
+
+Se exportó ONNX con opset 13, entrada fija de 128×128, sin simplificación solicitada y CPU, según el procedimiento suministrado al operador. Se generó una entrada aleatoria con torch.manual_seed(42), se evaluó el mismo tensor en PyTorch y ONNX Runtime CPU y se aplicó numpy.allclose con atol=1e-4 y rtol=1e-3.
+
+- Error absoluto máximo: 7.6293945e-06.
+- Error absoluto medio: 3.9749942e-08.
+- PYTORCH_INFERENCE=PASS; ONNX_VALIDATION=PASS.
+- SHA256 del ONNX informado: a88d3385d5e586d44664db1119e30bf776b8fae41067dd67ee7d448c65c7311e.
+- Archivos generados por el procedimiento: input.f32 (1×3×128×128), reference_pytorch.f32 y reference_onnx.f32 (1×24×336), float32 little-endian. No se verificaron sus bytes ni hashes independientemente.
+
+El primer resumen falló porque Model.info() no admite imgsz en esta versión. Se corrigió usando model.info(). La primera exportación falló por ausencia del módulo cpuinfo; se recomendó instalar py-cpuinfo y repetir, y la salida siguiente reportó éxito. No se confirmó la versión efectiva de las dependencias ni la ejecución exacta de la instalación. El tiempo de exportación de 0.5 s y el total de 1.9 s NO son latencias de inferencia.
+
+## Siguiente etapa
+
+1. Fijar versiones efectivas de dependencias y hashes de los tres fixtures; verificar licencias.
+2. Ejecutar el mismo ONNX y la misma entrada en Rust host (tract-onnx, candidato), contrastar las 8064 salidas y documentar tolerancia, forma, máximo/medio y fallos sin relajar criterios retrospectivamente.
+3. Obtener pesos entrenados o entrenar una variante reproducible, reservar test y medir mAP; incorporar postprocesamiento y NMS.
+4. Cuantizar y validar operadores INT8; seleccionar estrategia de runtime embebido, estudiar buffers, kernels, memoria y optimizaciones estructurales con reentrenamiento cuando corresponda.
+5. Medir Rust frente a C++ con el mismo modelo; evaluar videos y resoluciones conforme a #38 y repetir mediciones en ESP32-S3.
+
+Registro original: [salida de terminal](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/blob/e62e0044eeab173ddabf4c219822145f5ce3060e/results/tinyissimoyolo-v8-onnx-2026-12-02.txt). No se publican pesos ni fixtures.
