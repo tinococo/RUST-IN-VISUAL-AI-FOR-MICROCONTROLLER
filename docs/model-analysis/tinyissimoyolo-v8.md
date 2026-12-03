@@ -1,6 +1,6 @@
 # TinyissimoYOLO V8: análisis inicial y validación FP32
 
-**Sesión:** 2 de diciembre de 2026 (Perú). **Evidencia:** salidas de PowerShell y listado de arquitectura aportados por el operador. **Estado:** construcción y exportación host validadas para una entrada sintética; Rust, entrenamiento e implementación física pendientes. Refs #5, #6, #7, #8, #14, #17 y #18.
+**Sesión:** 2 de diciembre de 2026 (Perú). **Evidencia:** salidas de PowerShell y listado de arquitectura aportados por el operador. **Estado:** construcción, exportación e inferencia Rust FP32 validadas para una entrada sintética; benchmark host preliminar realizado. Entrenamiento, cuantización e implementación física pendientes. Refs #5, #6, #7, #8, #14, #17 y #18.
 
 ## Procedencia y alcance
 
@@ -63,7 +63,7 @@ El almacenamiento teórico de 839392 parámetros a 4 bytes es 3357568 bytes; a 1
 | Gather | 1 |
 | Total | 313 |
 
-Los nodos no equivalen a capas entrenables. SiLU puede descomponerse como x·sigmoid(x); la fusión Conv-BatchNorm, constantes y operaciones de forma requieren inspección del grafo para confirmar cada caso. El commit de MicroFlow estudiado anteriormente no garantiza soporte de este grafo. Se propone tract-onnx para una primera validación host FP32; no se ha probado aún ni se presupone que funcione en ESP32-S3.
+Los nodos no equivalen a capas entrenables. SiLU puede descomponerse como x·sigmoid(x); la fusión Conv-BatchNorm, constantes y operaciones de forma requieren inspección del grafo para confirmar cada caso. El commit de MicroFlow estudiado anteriormente no garantiza soporte de este grafo. Se ejecutó tract-onnx en Windows para la validación host FP32 descrita más abajo; no se presupone que funcione en ESP32-S3.
 
 ## Validación numérica
 
@@ -77,10 +77,41 @@ Se exportó ONNX con opset 13, entrada fija de 128×128, sin simplificación sol
 
 El primer resumen falló porque Model.info() no admite imgsz en esta versión. Se corrigió usando model.info(). La primera exportación falló por ausencia del módulo cpuinfo; se recomendó instalar py-cpuinfo y repetir, y la salida siguiente reportó éxito. No se confirmó la versión efectiva de las dependencias ni la ejecución exacta de la instalación. El tiempo de exportación de 0.5 s y el total de 1.9 s NO son latencias de inferencia.
 
+## Validación host Rust FP32
+
+El operador ejecutó el programa Rust con tract-onnx (versión solicitada 0.21.18, pendiente cotejar Cargo.lock). La entrada es la misma matriz NCHW de 49152 valores y la salida tiene forma [1,24,336], 8064 valores. La carga y optimización del grafo tomó 109.1819 ms; la primera inferencia tomó 5.2950 ms. Estas mediciones aisladas no son rendimiento sostenido.
+
+| Métrica | Rust frente a ONNX Runtime | Rust frente a PyTorch |
+| --- | ---: | ---: |
+| Error absoluto máximo | 7.6293945312e-6 | 3.9715814637e-8 |
+| Error absoluto medio | 2.8567950404e-8 | 1.4183029862e-8 |
+| Valores fuera de tolerancia | 0 de 8064 | 0 de 8064 |
+
+RUST_VALIDATION=PASS, según el criterio previamente definido: error absoluto ≤ 1e-4 + 1e-3 × valor absoluto de referencia. Es concordancia numérica para una entrada sintética, no exactitud de detección.
+
+## Primer benchmark comparativo host
+
+El procedimiento entregado realiza 30 warm-up y 300 inferencias por motor, de manera secuencial, con el mismo modelo y tensor FP32. Tract se ejecuta en Rust release; ONNX Runtime CPU se invoca mediante Python, con intra_op_num_threads=1, inter_op_num_threads=1 y ORT_SEQUENTIAL. La región cronometrada abarca model.run o session.run, respectivamente, y excluye carga del modelo, preprocesamiento, NMS y visualización. La clonación del tensor Rust ocurre antes de cronometrar. La interfaz Python y las diferencias entre motores impiden aislar el efecto del lenguaje. No se verificaron afinidad, clocks, temperatura, número efectivo de hilos de Tract, versiones efectivas ni RAM pico.
+
+| Métrica | Tract (Rust) | ONNX Runtime (vía Python) |
+| --- | ---: | ---: |
+| Media (ms) | 4.517012333333334 | 1.326358 |
+| Mínimo (ms) | 3.8796 | 1.2044 |
+| Máximo (ms) | 6.4669 | 1.6562 |
+| Desviación estándar poblacional (ms) | 0.3837888907735895 | 0.09239706400097353 |
+| P50 (ms) | 4.5044 | 1.30225 |
+| P95 (ms) | 5.13036 | 1.5317500000000002 |
+| P99 (ms) | 5.677526999999996 | 1.6072799999999998 |
+| Inferencias/s (recíproco de la media) | 221.3852711050822 | 753.9442593930146 |
+
+Speedup Rust = media ONNX / media Rust = 0.2936361254123946. ONNX Runtime resulta aproximadamente 3.4056 veces más rápido en esta configuración; para igualar su media, Tract tendría que reducir su latencia alrededor de 70.64 %. No se ha demostrado una optimización de Rust ni una ventaja de C++ como lenguaje. Los datos se obtuvieron en Windows, no en el MCU. Las inferencias/s calculadas no son FPS de video medidos.
+
+Se incorporan los programas suministrados en firmware/tinyissimo-tract y el exportador en scripts/vision/prepare_tinyissimoyolo.py; son reconstrucciones a partir del código compartido, no copias verificadas del disco del operador. La evidencia textual y el CSV agregado están en results/tinyissimoyolo-v8-rust-benchmark-2026-12-02.txt y results/tinyissimoyolo-v8-rust-benchmark-summary.csv. No se han recibido las 600 mediciones individuales, Cargo.lock ni hashes de los fixtures; no se inventan.
+
 ## Siguiente etapa
 
 1. Fijar versiones efectivas de dependencias y hashes de los tres fixtures; verificar licencias.
-2. Ejecutar el mismo ONNX y la misma entrada en Rust host (tract-onnx, candidato), contrastar las 8064 salidas y documentar tolerancia, forma, máximo/medio y fallos sin relajar criterios retrospectivamente.
+2. Preservar Cargo.lock y las 600 mediciones originales; ampliar la validación Rust FP32 a entradas diversas y perfilar el coste de operadores. Repetir benchmarks controlados y contrastar con un ejecutable C++ nativo.
 3. Obtener pesos entrenados o entrenar una variante reproducible, reservar test y medir mAP; incorporar postprocesamiento y NMS.
 4. Cuantizar y validar operadores INT8; seleccionar estrategia de runtime embebido, estudiar buffers, kernels, memoria y optimizaciones estructurales con reentrenamiento cuando corresponda.
 5. Medir Rust frente a C++ con el mismo modelo; evaluar videos y resoluciones conforme a #38 y repetir mediciones en ESP32-S3.
