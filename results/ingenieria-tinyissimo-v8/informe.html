@@ -1,0 +1,373 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>TinyissimoYOLO V8 · NEUROYAMS</title>
+<style>body{max-width:1150px;margin:3rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#192a32}table{border-collapse:collapse;display:block;overflow:auto}td,th{padding:.5rem;border:1px solid #bbb;text-align:left}pre{overflow:auto;background:#f1f4f5;padding:.7rem}a{color:#07567c}</style>
+<h1>Ingeniería inversa de TinyissimoYOLO V8</h1>
+<nav><a href="grafo.html">Explorar el grafo, las dimensiones y la memoria paso a paso</a></nav>
+<h1>TinyissimoYOLO V8 por dentro</h1>
+<p>Reconstrucción del 3 de diciembre de 2026 para el Issue #6. La unidad de estudio es la variante <code>b</code> de 20 clases con entrada FP32 NCHW <code>[1,3,128,128]</code>. Se reconstruyó el modelo desde el YAML y se ejecutó una pasada en CPU con ceros para instrumentar dimensiones y llamadas. Los MACs son cálculos sobre esas formas. La prueba no evalúa detecciones ni mide latencia.</p>
+<h2>Del YAML al detector</h2>
+<p>Se verificó el commit local <code>19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25</code> y el estado de las rutas inspeccionadas. En <code>parse_model</code>, un ancho nominal C pasa a <code>8·ceil(0.18·min(C,1024)/8)</code>; una repetición nominal r mayor que uno pasa a <code>max(round(0.30·r),1)</code>. Así, 128 canales nominales producen 24 efectivos y seis repeticiones producen dos. Los comentarios de otras escalas del YAML no intervienen en este cálculo. <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/cfg/models/tinyissimo/tinyissimo-v8.yaml">YAML original</a> · <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/nn/tasks.py">Construcción de la red</a></p>
+<p>Las formas de la tabla omiten el lote unitario. En C2f, <code>n</code> cuenta los Bottleneck internos y <code>c</code> es el ancho de cada rama tras Split. Una suma residual pertenece al interior de cada Bottleneck señalado. Las cuatro concatenaciones entre niveles unen canales de mapas con igual resolución.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Bloque</th>
+<th>Entradas</th>
+<th>Transformación</th>
+<th>Salida C×H×W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>RGB</td>
+<td>Conv 3×3, stride 2</td>
+<td>16×64×64</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>0</td>
+<td>Conv 3×3, stride 2</td>
+<td>24×32×32</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1</td>
+<td>C2f, n=1, c=12, residual</td>
+<td>24×32×32</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>2</td>
+<td>Conv 3×3, stride 2</td>
+<td>48×16×16</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>3</td>
+<td>C2f, n=2, c=24, residual</td>
+<td>48×16×16</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>4</td>
+<td>Conv 3×3, stride 2</td>
+<td>96×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>5</td>
+<td>C2f, n=2, c=48, residual</td>
+<td>96×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>6</td>
+<td>Conv 3×3, stride 2</td>
+<td>192×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>7</td>
+<td>C2f, n=1, c=96, residual</td>
+<td>192×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>8</td>
+<td>SPPF, c=96</td>
+<td>192×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>9</td>
+<td>Resize ×2</td>
+<td>192×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>10, 6</td>
+<td>Concat</td>
+<td>288×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>11</td>
+<td>C2f, n=1, c=12</td>
+<td>24×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>12</td>
+<td>Resize ×2</td>
+<td>24×16×16</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>13, 4</td>
+<td>Concat</td>
+<td>72×16×16</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>14</td>
+<td>C2f, n=1, c=8</td>
+<td>16×16×16</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>15</td>
+<td>Conv 3×3, stride 2</td>
+<td>8×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>16, 12</td>
+<td>Concat</td>
+<td>32×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>17</td>
+<td>C2f, n=1, c=24</td>
+<td>48×8×8</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>18</td>
+<td>Conv 3×3, stride 2</td>
+<td>24×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>19, 9</td>
+<td>Concat</td>
+<td>216×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>20</td>
+<td>C2f, n=1, c=24</td>
+<td>48×4×4</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>15, 18, 21</td>
+<td>Detect con strides 8, 16 y 32</td>
+<td>24×336 (canal × posición)</td>
+</tr>
+</tbody>
+</table>
+<h2>Convolución, normalización y activación</h2>
+<p>La clase <code>Conv</code> aplica correlación cruzada, BatchNorm y SiLU en ese orden. Para un grupo con I canales locales y O canales de salida totales, el valor del canal o en posición (u,v) es</p>
+<pre><code class="language-text">Y[b,o,u,v] = bias[o] + Σᵢ Σₚ Σq W[o,i,p,q] · X[b,g·I+i,u·sₕ+p·dₕ−pₜ,v·sw+q·dw−pₗ]
+</code></pre>
+<p>Aquí g es el índice de grupo de o, s es el stride, d la dilatación y pₜ,pₗ el padding superior e izquierdo. El padding aporta ceros. La altura es <code>floor((H+pₜ+pᵦ−dₕ·(Kₕ−1)−1)/sₕ)+1</code>, con expresión análoga en ancho. Hay <code>O·I·Kₕ·Kw</code> pesos. Un paso directo necesita <code>B·Ho·Wo·O·I·Kₕ·Kw</code> MACs nominales, incluidos los taps de borde. Un sesgo añade O parámetros si existe. La salida materializada requiere <code>B·O·Ho·Wo</code> elementos. El coste de un empaquetado de pesos o im2col depende del kernel.</p>
+<p>En evaluación, <code>BNₒ(z)=γₒ(z−μₒ)/sqrt(vₒ+ε)+βₒ</code>, con media y varianza acumuladas, ε=0.001 en este código. Hay dos parámetros entrenables por canal y dos estadísticas persistentes. En la convolución del bloque PyTorch el sesgo está desactivado. Con <code>αₒ=γₒ/sqrt(vₒ+ε)</code>, el kernel fusionado usa <code>W′ₒ=αₒWₒ</code> y <code>b′ₒ=βₒ+αₒ(bₒ−μₒ)</code>. Esto requiere estadísticas fijas. El orden de redondeo FP32 puede cambiar. La activación aplica <code>SiLU(z)=z/(1+exp(−z))</code>. En ONNX, Sigmoid genera el factor y Mul consume tanto este factor como la entrada. Ambas operaciones recorren todos los elementos. <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/nn/modules/conv.py">Conv</a> · <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/utils/torch_utils.py">Fusión e inicialización</a></p>
+<p>Por ejemplo, el bloque 0 tiene 432 pesos de kernel y 32 parámetros BN. Genera 65 536 elementos, equivalentes a 262 144 bytes FP32. Sus 27 MACs por salida dan 1 769 472 MACs. La convolución fusionada representa los mismos canales mediante 432 pesos y 16 sesgos.</p>
+<h2>Ramas C2f y SPPF</h2>
+<p>En C2f sean H,W el tamaño espacial, A,C los canales de entrada y salida y c=C/2. La proyección 1×1 transforma A en 2c canales. Split divide el resultado en dos tensores <code>u,v</code> de c canales. Se fija <code>z₀=v</code> y se calcula <code>zⱼ=F₂(F₁(zⱼ₋₁))</code>, con dos bloques Conv 3×3 de c canales cada uno. Cuando hay shortcut, se suma <code>zⱼ₋₁</code> antes de guardar <code>zⱼ</code>. Finalmente, una Conv 1×1 transforma <code>Concat(u,v,z₁,…,zₙ)</code> de (2+n)c canales en C. Todas las ramas se necesitan hasta la concatenación. Los seis Bottleneck del backbone suman su residual. Los cuatro del neck aplican solo la rama transformada.</p>
+<p>Para grupos unitarios, los pesos convolucionales de C2f suman <code>P=A·2c+n·18c²+(2+n)c·C</code>; el coste es <code>B·H·W·P</code> MACs. BN aporta <code>2·(2c+2nc+C)</code> parámetros. En el bloque 4 esto da 27 648 pesos, 384 parámetros BN y 7 077 888 MACs. Las sumas residuales añaden <code>n·B·H·W·c</code> adiciones si están habilitadas. Un Concat materializado necesita tantos elementos de salida como entradas sumadas.</p>
+<p>En SPPF la primera Conv 1×1 proyecta 192→96. Sean <code>q₀</code> ese resultado y <code>qⱼ=MaxPool₅ₓ₅(qⱼ₋₁)</code> para j=1,2,3. El máximo se toma por canal con stride 1 y padding 2, excluyendo los vecinos fuera del mapa (equivalente a −∞). Los campos receptivos de estas ramas sobre q₀ cubren 1, 5, 9 y 13 píxeles por lado antes del recorte. Las cuatro salidas tienen 96×4×4 y se reúnen en 384×4×4 antes de la proyección 384→192. Las dos convoluciones aportan <code>16·(192·96+384·192)=1 474 560</code> MACs. Cada pooling materializado produce 1 536 valores y un cálculo directo hace hasta 24 comparaciones por valor. <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/nn/modules/block.py">C2f, Bottleneck, SPPF y DFL</a></p>
+<h2>Cabeza, integral DFL y coordenadas</h2>
+<p>Para cada uno de los tres mapas, la rama de regresión aplica dos Conv 3×3 con 16 canales intermedios y una Conv2d lineal 1×1 con 16 salidas. Clasificación usa 20 canales intermedios y 20 salidas. Cada mapa produce 36 canales, agrupados como 16 logits de regresión y 20 logits de clase. Los tamaños espaciales aplanados son 256, 64 y 16. Concat en el eje de posiciones forma <code>[1,36,336]</code> y Split divide los canales en dos. El orden dentro de cada mapa avanza primero por columna.</p>
+<p>DFL reconstruye una distancia para cada lado t ∈ {izquierda, arriba, derecha, abajo} en cada posición a. Reshape produce <code>[1,4 lados,4 bins,336]</code> y Transpose intercambia los ejes de lados y bins. Softmax en eje 1 produce <code>pₖ=exp(zₖ−m)/Σⱼexp(zⱼ−m)</code>, con m el máximo de los cuatro logits. La proyección fija <code>dₜₐ=Σₖ k·pₖ</code> usa los cuatro pesos congelados [0,1,2,3] compartidos por todos los lados. Representa una esperanza entre 0 y 3 celdas. Esta convolución 1×1 aporta <code>4·336·4=5376</code> MACs. Se calculan 1 344 distribuciones de cuatro bins.</p>
+<p>Para la celda de fila i y columna j, <code>a=(j+0.5,i+0.5)</code>. En unidades de celda, las esquinas son <code>q=a−(l,t)</code> y <code>r=a+(r_dist,b)</code>. El resultado del detector es <code>stride·[(q+r)/2,r−q]</code> en píxeles de la entrada al modelo, con canales centro x, centro y, ancho y alto. Cada logit de clase recibe un Sigmoid independiente. Concat final une cuatro coordenadas y veinte puntuaciones. El modelo devuelve 336 candidatos antes de filtrado y NMS. <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/nn/modules/head.py">Cabeza Detect</a> · <a href="https://github.com/ETH-PBL/TinyissimoYOLO/blob/19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25/ultralytics/utils/tal.py">Anclas y dist2bbox</a></p>
+<h2>Operaciones auxiliares en el ONNX</h2>
+<p>E denota el número de elementos producidos, R el rango del tensor y K los elementos por ventana o distribución. La columna de espacio describe elementos de salida lógica. Una implementación puede compartir almacenamiento o evaluar simultáneamente varias operaciones.</p>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Regla aplicada en el modelo</th>
+<th>Trabajo y espacio de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resize</td>
+<td>Modo nearest, transformación asymmetric, redondeo floor. Para ×2, Y[u,v]=X[⌊u/2⌋,⌊v/2⌋].</td>
+<td>Θ(E) lecturas/escrituras al materializar, E elementos.</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>En el eje elegido, Yⱼ[i]=X[i+desplazamientoⱼ]. Conserva el resto de índices.</td>
+<td>Metadatos si se admiten vistas; al copiar, Θ(E) y E en total.</td>
+</tr>
+<tr>
+<td>Concat</td>
+<td>Coloca cada entrada en el intervalo de índices consecutivos de su eje. En el neck crecen canales, en Detect también se concatenan posiciones.</td>
+<td>Θ(E) y E al materializar.</td>
+</tr>
+<tr>
+<td>Add, Sub, Mul, Div</td>
+<td>Aritmética elemento a elemento con broadcasting. Aparecen sumas residuales, SiLU, escalado por stride, cálculo de esquinas y división por dos. La división entera del subgrafo de formas calcula un límite de corte.</td>
+<td>Θ(E) y E.</td>
+</tr>
+<tr>
+<td>Sigmoid</td>
+<td>Y=1/(1+exp(−X)), aplicado a SiLU y a las clases.</td>
+<td>Θ(E) y E.</td>
+</tr>
+<tr>
+<td>MaxPool</td>
+<td>Máximo local por canal.</td>
+<td>O(EK) y E.</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>Exponencial normalizada a lo largo del eje de bins, con reducción por grupo.</td>
+<td>Θ(E) y E.</td>
+</tr>
+<tr>
+<td>Reshape</td>
+<td>Conserva el orden lineal y el número de elementos.</td>
+<td>O(R) metadatos con vista; Θ(E) si exige copia.</td>
+</tr>
+<tr>
+<td>Transpose</td>
+<td>Y[b,k,t,a]=X[b,t,k,a].</td>
+<td>O(R) al permutar strides o Θ(E) si se materializa.</td>
+</tr>
+<tr>
+<td>Slice</td>
+<td>Dos cortes extraen los primeros y los últimos dos canales de distancias.</td>
+<td>O(R) para una vista o Θ(E) para una copia.</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Devuelve el vector entero de dimensiones de la entrada DFL.</td>
+<td>Θ(R) y R enteros.</td>
+</tr>
+<tr>
+<td>Gather</td>
+<td>Lee el elemento solicitado del vector de dimensiones en eje 0.</td>
+<td>O(1) y un entero en este grafo.</td>
+</tr>
+<tr>
+<td>Constant, Identity</td>
+<td>Constant entrega un literal del grafo. Cada uno de los 51 Identity apunta directamente a un inicializador y devuelve su mismo valor.</td>
+<td>O(1) si se usa la referencia al almacenamiento existente; Θ(E) si se copia.</td>
+</tr>
+</tbody>
+</table>
+<h2>Contraste y reproducción</h2>
+<p>En el YAML instanciado hay 57 convoluciones con BN y SiLU, seis proyecciones finales con sesgo y la proyección fija DFL. El total de pesos de kernel es 834 196. Antes de la fusión se añaden 108 sesgos de las seis proyecciones (3×(16+20)) y 5 088 parámetros BN (2×2 544), para 839 392 parámetros. Después de la fusión, las conexiones lógicas de Conv consumen 834 196 pesos y 2 652 sesgos. La exportación comparte valores idénticos mediante Identity y almacena 834 688 elementos únicos en 76 inicializadores. Los literales Constant pertenecen a otra categoría. Esta diferencia de representación explica por qué contar inicializadores directamente no recupera los parámetros del modelo entrenable.</p>
+<p>La instrumentación contabilizó 64 llamadas Conv2d, 44 901 120 MACs y una salida de 8 064 elementos FP32. El script calcula los MACs a partir de las dimensiones efectivamente producidas por cada convolución. Comprueba las cifras del registro previo y guarda los resultados por bloque. Las lecturas y escrituras de Split y Concat, los exponentes de SiLU y Softmax y las comparaciones de pooling quedan fuera de la convención MAC. Un MAC nominal carece de equivalencia fija en ciclos o tráfico físico.</p>
+<p>Desde la raíz del repositorio de investigación y con el entorno local de upstream:</p>
+<pre><code class="language-powershell">&amp; ../upstream/TinyissimoYOLO/.venv/Scripts/python.exe scripts/vision/reconstruir_bloques_v8.py ../upstream/TinyissimoYOLO results/ingenieria-tinyissimo-v8/bloques.csv
+</code></pre>
+<p>El script usa los pesos que PyTorch inicializa al construir el YAML y registra el grafo antes de fusionar BN. Como contraste de las ecuaciones, recupera los logits de los tres mapas, reconstruye DFL, anclas, coordenadas y Sigmoid en NumPy FP64 y compara los 8 064 valores con la salida PyTorch FP32. En la entrada de ceros el error absoluto máximo observado fue 1.29353511409×10⁻¹¹ y la comparación pasó con atol=10⁻⁴ y rtol=10⁻³. Esta entrada tiene poca diversidad de logits. La identificación del ONNX particular requiere su hash y su análisis separado.</p>
+<h1>Fase 4. Del operador al código ejecutado</h1>
+<h2>Cadena Rust</h2>
+<p>El ejecutable examinado es el PE AMD64 de release de Windows. Su SHA-256 es <code>118d86ba7f78a797b0b350d48de03828a558c4e995ceb5422343d225fdcd7f42</code>. El PDB asociado tiene SHA-256 <code>570be81a360af9b5307fea547ec4e1289f7a3671ce3cc95e85ac6894e0fc3a7c</code>. El extractor comprueba que GUID y edad del PDB coincidan con el registro CodeView del PE. El nombre versionado de los símbolos confirma tract-linalg 0.21.20. El Cargo.lock local (SHA-256 <code>4ee5e36f0eaf28c69af2af672c958d90daa7f80427224919ee938b7a4d66d640</code>) resuelve tract-onnx 0.21.18 y tract-core/tract-linalg 0.21.20. No se reconstruyeron los flags originales ni se atribuye el binario a un commit del directorio Rust.</p>
+<p>En <code>src/main.rs</code>, Rust construye un tensor de f32 en orden NCHW, carga el ONNX y aplica <code>into_optimized()?.into_runnable()?</code>. El ejecutor recibe el tensor mediante <code>model.run</code>. El lector de fixtures crea un Vec de f32 a partir de bytes little-endian. La validación conserva los umbrales del programa. El grafo exportado y el plan optimizado tienen granularidades diferentes.</p>
+<table>
+<thead>
+<tr>
+<th>Familia ONNX</th>
+<th>Implementación para inspección en el registro Cargo local</th>
+<th>Consecuencia al ejecutar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conv</td>
+<td>tract-core/src/ops/cnn/conv, im2col y tract-core/src/ops/matmul/optimized.rs. Selección x86 en tract-linalg/src/x86_64_fma/mmm.rs</td>
+<td>Las convoluciones pueden transformarse en multiplicaciones de paneles. La elección del microkernel depende de ISA disponible y dimensiones. El empaquetado y los bordes añaden trabajo al MAC nominal.</td>
+</tr>
+<tr>
+<td>Mul, Add, Sub, Div y Sigmoid</td>
+<td>tract-onnx/src/ops/math.rs y tract-core/src/ops/math. Ruta SIMD de sigmoid registrada en tract-linalg</td>
+<td>Los binarios aplican broadcasting. En SiLU el valor de entrada vuelve a intervenir en el producto con la sigmoide.</td>
+</tr>
+<tr>
+<td>MaxPool y Softmax</td>
+<td>tract-core/src/ops/cnn/maxpool.rs y tract-core/src/ops/nn/softmax</td>
+<td>La ventana espacial reduce máximos y DFL normaliza sobre los bins.</td>
+</tr>
+<tr>
+<td>Resize</td>
+<td>tract-onnx/src/ops/resize.rs</td>
+<td>Los parámetros del exportador seleccionan el muestreo nearest.</td>
+</tr>
+<tr>
+<td>Identity, Constant, Shape, Gather, Split, Concat, Slice, Reshape, Transpose</td>
+<td>Registro de operadores de tract-onnx y módulos array de tract-core, incluidos concat, gather y slice</td>
+<td>Identity y consultas de forma pueden desaparecer durante la optimización. Los cambios de layout pueden requerir materialización. La tabla de tensores describe el ONNX previo a esas transformaciones.</td>
+</tr>
+</tbody>
+</table>
+<h2>Depuración del ejecutable original</h2>
+<p>El 3 de diciembre de 2026 se copiaron las fixtures y el modelo a un directorio temporal por ejecución para preservar el archivo de salida existente. LLDB lanzó el PE original, resolvió las direcciones del módulo después de ASLR y colocó puntos de interrupción de un solo uso en las 19 entradas FMA/AVX-512 de la tabla. Dos ejecuciones independientes encontraron la misma secuencia. Los índices corresponden al orden del CSV, contando desde 1. Los identificadores 17, 18, 11, 12 y 16 corresponden respectivamente a <strong>fma_mmm_f32_8x8</strong>, <strong>fma_sigmoid_f32</strong>, <strong>fma_mmm_f32_16x6</strong>, <strong>fma_mmm_f32_24x4</strong> y <strong>fma_mmm_f32_64x1</strong>, con sufijo <code>_0_21_20</code>. La salida del proceso fue 0 y el f32 generado en la primera corrida dio SHA-256 <code>001109b819b3066ffc1c9a998aa12d6b354eb7e27d353ab299a1b1928619e162</code>, igual a la fixture Rust previa. Los puntos cubren carga, optimización e inferencia. La atribución a llamadas o nodos individuales requiere instrumentación adicional. La depuración no proporciona latencias ni frecuencias de uso. <a href="simbolos-x64.csv">Símbolos</a>, <a href="paradas-x64.txt">paradas</a> y <a href="depuracion-x64.txt">registro original</a>.</p>
+<h2>Bucle FMA de 16 × 6</h2>
+<p>La función reserva 160 bytes para preservar las mitades XMM6–XMM15 según el convenio de llamada y guarda registros generales en el prólogo. En la rama de multiplicación, RAX apunta a un panel A, RCX a un panel B y RBX contiene la longitud restante de la reducción. En 0x140C77CD7 se cargan dos vectores alineados de ocho f32 y se difunden seis escalares de B. Doce instrucciones vfmadd231ps acumulan 96 MAC en YMM0–YMM11 por vuelta. Los incrementos son 64 y 24 bytes respectivamente. DEC y JNE repiten el bucle manteniendo los acumuladores en registros. La rama cuenta 88 bytes de lecturas de operandos por vuelta, antes de considerar cachés, preparación de paneles, escrituras de salida y bordes. Las escrituras del prólogo preservan registros y no prueban spills dentro de la reducción. La presión de empaquetado y los bloques parciales son hipótesis de coste. <a href="bucle-16x6-x64.txt">Desensamblado del rango completo</a>.</p>
+<h2>Referencias C++ y Xtensa LX7</h2>
+<p>En la distribución de PyTorch 2.0.1+cu118, commit e9ebda29d87ce0916ab08c06ab26fd3766a870e5, el archivo local ATen/native/UpSample.h implementa nearest_idx. Para un eje de salida del doble de longitud devuelve output_index &gt;&gt; 1, así que dos posiciones consecutivas reutilizan la misma fuente. ATen/native/Pool.h implementa pooling_output_shape_pad_lr con tamaño de kernel efectivo que incorpora la dilatación y una corrección de la última ventana en modo ceil. Ambas referencias están en .venv/Lib/site-packages/torch/include del upstream. ONNX Runtime 1.18.1 declara commit 387127404e y compilación RelWithDebInfo; la recuperación de conv.cc para ese commit no estuvo disponible. Las paradas registradas pertenecen exclusivamente al proceso Tract.</p>
+<p>No se localizó un ELF de TinyissimoYOLO V8 para Xtensa LX7 en los directorios del modelo. No se asignan kernels FMA x86, registros YMM, anchos de vector, tráfico de caché ni tiempos a ESP32-S3. El contraste físico requiere ELF y mapa de enlace del firmware exacto, configuración de memoria y toolchain, más una ejecución con la misma fixture.</p>
+<h2>Reproducción en PowerShell desde la raíz</h2>
+<pre><code class="language-powershell">python scripts/vision/simbolos_tract_v8.py ../tinyissimo-tract/target/release results/ingenieria-tinyissimo-v8/simbolos-x64.csv
+./scripts/vision/observar_kernels_v8.ps1 -Lldb 'C:/Program Files/JetBrains/CLion 2026.2.1/bin/lldb/win/x64/bin/lldb.exe'
+dumpbin /nologo /disasm:nobytes /range:0x140c77b80,0x140c78aaf ../tinyissimo-tract/target/release/tinyissimo-tract.exe
+</code></pre>
+<p>Ejecutar dumpbin desde Developer PowerShell de Visual Studio. El rango corresponde exclusivamente al binario identificado arriba. La utilidad LLDB conserva su registro en el directorio temporal que imprime.</p>
+<h1>Diagnóstico de TinyissimoYOLO V8</h1>
+<h2>Qué domina cada presupuesto</h2>
+<p>En la entrada de 128 × 128, los C2f de los bloques 4 y 6 suman 14 155 776 MAC de convolución, el 31,5 % del total. El bloque 8 tiene más parámetros que cualquiera de ellos y opera a 4 × 4. Ahorrar pesos allí afectaría sobre todo al almacenamiento. Reducir el trabajo de los bloques 4 y 6 merece un ensayo de latencia. Ninguna de estas dos observaciones predice qué kernel consume más ciclos.</p>
+<p>El mayor solapamiento de activaciones del grafo exportado ocurre antes de esos bloques. En el paso 54 conviven tres tensores FP32 de forma [1,16,64,64]. El primero contiene la convolución, el segundo su sigmoide y el tercero el producto que completa SiLU. Cada uno ocupa 262 144 B. Esta descomposición explica el pico de <strong>786 432 B</strong> con salidas independientes. El plan optimizado de Tract puede fusionar operaciones y también reservar memoria adicional para empaquetado, temporales y alineamiento. Para interpretar una medición hay que registrar ambos efectos.</p>
+<h2>Hipótesis y pruebas propuestas</h2>
+<p>La ejecución instrumentada en x86-64 alcanzó cuatro kernels FMA de multiplicación y un kernel de sigmoide. El tamaño de baldosa 16×6 permite examinar cómo se reutilizan operandos dentro del bucle. Una primera prueba sería contar llamadas y bytes empaquetados por forma de convolución en una ejecución separada. Las paradas de depuración muestran que se entró en esas funciones y no dan su fracción de tiempo.</p>
+<table>
+<thead>
+<tr>
+<th>Intervención candidata</th>
+<th>RAM y almacenamiento</th>
+<th>Latencia potencial</th>
+<th>Riesgo para la exactitud y criterio experimental</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluar SiLU con lectura y escritura sobre el mismo tensor de uso exclusivo</td>
+<td>Alto en el paso 54. Bajo ese supuesto concreto, de tres buffers se pasa a uno y se evitan 524 288 B en ese paso. Recalcular el máximo global</td>
+<td>Menor tráfico si el backend hoy materializa los tres tensores</td>
+<td>Mantener FP32 y fórmula de la sigmoide. Verificar alias, último consumidor y salidas por nodo con valores extremos. Medir asignaciones antes de implementar</td>
+</tr>
+<tr>
+<td>Compartir almacenamiento entre activaciones con vidas disjuntas</td>
+<td>Puede reducir la reserva de una arena frente a mantener todos los buffers. El calendario fija qué valores necesitan coexistir</td>
+<td>Posible reducción de asignaciones. El empaquetado puede añadir copias</td>
+<td>Conservar los saltos a Concat y los residuales. Comprobar que dos rangos físicos superpuestos tengan vidas disjuntas, incluyendo el instante de escritura</td>
+</tr>
+<tr>
+<td>Examinar el empaquetado de pesos y entradas en los bloques 4 y 6</td>
+<td>Preempaquetar pesos puede aumentar el almacenamiento persistente. Medir scratch por capa</td>
+<td>Potencial alto si el perfil confirma costes de empaquetado o multiplicación</td>
+<td>Misma precisión y pesos. Registrar cambios de orden de acumulación, comparar errores y medir preparación separada de inferencia repetida</td>
+</tr>
+<tr>
+<td>Explorar INT8 tras obtener pesos entrenados</td>
+<td>Un tensor FP32 de 262 144 B ocuparía 65 536 B en INT8. Acumuladores, escalas y conversiones añaden memoria</td>
+<td>Depende del soporte real del kernel y del coste de recuantización en el destino</td>
+<td>Riesgo alto para calibración y DFL. Medir saturación, error por operador y mAP en un conjunto reservado</td>
+</tr>
+</tbody>
+</table>
+<p>Para cada ensayo, fijar hash de modelo y fixtures, backend, compilador, flags, afinidad o reloj y configuración de memoria. Comparar una intervención por vez. En host, medir por separado inicialización, inferencia estable y perfil instrumentado. En ESP32-S3, registrar memoria por región, stack, scratch, ciclos y latencia del binario Xtensa. La validación funcional realizada aquí cubre una entrada sintética y carece de etiquetas para calcular mAP.</p>
+<h2>Evidencia y reproducción</h2><ul>
+<li><a href="analizar_grafo.py">analizar_grafo.py</a></li>
+<li><a href="bloques.csv">bloques.csv</a></li>
+<li><a href="bucle-16x6-x64.txt">bucle-16x6-x64.txt</a></li>
+<li><a href="compilar_informe.py">compilar_informe.py</a></li>
+<li><a href="depuracion-x64.txt">depuracion-x64.txt</a></li>
+<li><a href="grafo.svg">grafo.svg</a></li>
+<li><a href="informe_grafo.py">informe_grafo.py</a></li>
+<li><a href="memoria.csv">memoria.csv</a></li>
+<li><a href="nodos.csv">nodos.csv</a></li>
+<li><a href="paradas-x64.txt">paradas-x64.txt</a></li>
+<li><a href="procedencia.csv">procedencia.csv</a></li>
+<li><a href="resumen.json">resumen.json</a></li>
+<li><a href="reutilizacion.csv">reutilizacion.csv</a></li>
+<li><a href="simbolos-x64.csv">simbolos-x64.csv</a></li>
+<li><a href="tensores.csv">tensores.csv</a></li>
+<li><a href="validacion-host.txt">validacion-host.txt</a></li>
+</ul></html>
