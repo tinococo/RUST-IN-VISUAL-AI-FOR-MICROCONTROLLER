@@ -1,0 +1,866 @@
+
+Dump of file ..\tinyissimo-tract\target\release\tinyissimo-tract.exe
+
+File Type: EXECUTABLE IMAGE
+
+fma_mmm_f32_16x6_0_21_20:
+  0000000140C77B80: push        rbp
+  0000000140C77B81: mov         rbp,rsp
+  0000000140C77B84: and         rsp,0FFFFFFFFFFFFFFF0h
+  0000000140C77B88: lea         rsp,[rsp-0A0h]
+  0000000140C77B90: vmovaps     xmmword ptr [rsp],xmm6
+  0000000140C77B95: vmovaps     xmmword ptr [rsp+10h],xmm7
+  0000000140C77B9B: vmovaps     xmmword ptr [rsp+20h],xmm8
+  0000000140C77BA1: vmovaps     xmmword ptr [rsp+30h],xmm9
+  0000000140C77BA7: vmovaps     xmmword ptr [rsp+40h],xmm10
+  0000000140C77BAD: vmovaps     xmmword ptr [rsp+50h],xmm11
+  0000000140C77BB3: vmovaps     xmmword ptr [rsp+60h],xmm12
+  0000000140C77BB9: vmovaps     xmmword ptr [rsp+70h],xmm13
+  0000000140C77BBF: vmovaps     xmmword ptr [rsp+80h],xmm14
+  0000000140C77BC8: vmovaps     xmmword ptr [rsp+90h],xmm15
+  0000000140C77BD1: push        rdi
+  0000000140C77BD2: push        rsi
+  0000000140C77BD3: mov         rdi,rcx
+  0000000140C77BD6: push        rbx
+  0000000140C77BD7: push        r12
+  0000000140C77BD9: push        r13
+  0000000140C77BDB: push        r14
+  0000000140C77BDD: push        r15
+  0000000140C77BDF: sub         rsp,8
+  0000000140C77BE3: stmxcsr     dword ptr [rsp+4]
+  0000000140C77BE8: mov         rax,1FC0h
+  0000000140C77BEF: mov         dword ptr [rsp],eax
+  0000000140C77BF2: ldmxcsr     dword ptr [rsp]
+  0000000140C77BF6: sub         rdi,28h
+  0000000140C77BFA: add         rdi,28h
+  0000000140C77BFE: mov         rax,qword ptr [rdi]
+  0000000140C77C01: mov         r8,1Dh
+  0000000140C77C08: cmp         rax,0
+  0000000140C77C0C: cmovl       rax,r8
+  0000000140C77C10: cmp         rax,1Dh
+  0000000140C77C14: cmovg       rax,r8
+  0000000140C77C18: lea         r8,[140C77C2Ah]
+  0000000140C77C1F: movsxd      r9,dword ptr [r8+rax*4]
+  0000000140C77C23: lea         r8,[r8+r9]
+  0000000140C77C27: jmp         r8
+  0000000140C77C2A: test        byte ptr [rax],al
+  0000000140C77C2C: add         byte ptr [rax],al
+  0000000140C77C2E: nop
+  0000000140C77C2F: add         byte ptr [rax],al
+  0000000140C77C31: add         al,ch
+  0000000140C77C33: 07
+  0000000140C77C34: add         byte ptr [rax],al
+  0000000140C77C36: 27
+  0000000140C77C37: add         dword ptr [rax],eax
+  0000000140C77C39: add         byte ptr [rsi+1],ah
+  0000000140C77C3C: add         byte ptr [rax],al
+  0000000140C77C3E: movs        dword ptr [rdi],dword ptr [rsi]
+  0000000140C77C3F: add         dword ptr [rax],eax
+  0000000140C77C41: add         ah,ah
+  0000000140C77C43: add         dword ptr [rax],eax
+  0000000140C77C45: add         byte ptr [rbx],ah
+  0000000140C77C47: add         al,byte ptr [rax]
+  0000000140C77C49: add         byte ptr [rdx+2],ah
+  0000000140C77C4C: add         byte ptr [rax],al
+  0000000140C77C4E: test        eax,82000002h
+  0000000140C77C53: add         eax,dword ptr [rax]
+  0000000140C77C55: add         al,cl
+  0000000140C77C57: add         eax,dword ptr [rax]
+  0000000140C77C59: add         byte ptr [rsi],cl
+  0000000140C77C5B: add         al,0
+  0000000140C77C5D: add         byte ptr [rsp+rax],dl
+  0000000140C77C61: add         byte ptr [rdx-1FFFFFFCh],bl
+  0000000140C77C67: add         al,0
+  0000000140C77C69: add         byte ptr [rsi],ch
+  0000000140C77C6B: add         eax,5A10000h
+  0000000140C77C70: add         byte ptr [rax],al
+  0000000140C77C72: adc         al,6
+  0000000140C77C74: add         byte ptr [rax],al
+  0000000140C77C76: xchg        eax,dword ptr [rsi]
+  0000000140C77C78: add         byte ptr [rax],al
+  0000000140C77C7A: cli
+  0000000140C77C7B: 06
+  0000000140C77C7C: add         byte ptr [rax],al
+  0000000140C77C7E: ins         dword ptr [rdi],dx
+  0000000140C77C7F: 07
+  0000000140C77C80: add         byte ptr [rax],al
+  0000000140C77C82: jge         0000000140C77C87
+  0000000140C77C84: add         byte ptr [rax],al
+  0000000140C77C86: jge         0000000140C77C8B
+  0000000140C77C88: add         byte ptr [rax],al
+  0000000140C77C8A: jge         0000000140C77C8F
+  0000000140C77C8C: add         byte ptr [rax],al
+  0000000140C77C8E: push        rax
+  0000000140C77C8F: or          byte ptr [rax],al
+  0000000140C77C91: add         byte ptr [rcx+rcx+0A110000h],bl
+  0000000140C77C98: add         byte ptr [rax],al
+  0000000140C77C9A: cwde
+  0000000140C77C9B: add         byte ptr [rax],al
+  0000000140C77C9D: add         byte ptr [rax],bh
+  0000000140C77CA0: add         byte ptr [rax],al
+  0000000140C77CA2: mov         rax,1
+  0000000140C77CA9: jmp         0000000140C78A4C
+  0000000140C77CAE: mov         rax,0
+  0000000140C77CB5: jmp         0000000140C78A4C
+  0000000140C77CBA: vzeroall
+  0000000140C77CBD: jmp         0000000140C77BFA
+  0000000140C77CC2: mov         rcx,qword ptr [rdi+18h]
+  0000000140C77CC6: mov         rax,qword ptr [rdi+10h]
+  0000000140C77CCA: mov         rbx,qword ptr [rdi+8]
+  0000000140C77CCE: test        rbx,rbx
+  0000000140C77CD1: je          0000000140C77BFA
+  0000000140C77CD7: vbroadcastss ymm14,dword ptr [rcx]
+  0000000140C77CDC: vmovaps     ymm12,ymmword ptr [rax]
+  0000000140C77CE0: vmovaps     ymm13,ymmword ptr [rax+20h]
+  0000000140C77CE5: vbroadcastss ymm15,dword ptr [rcx+4]
+  0000000140C77CEB: vfmadd231ps ymm0,ymm12,ymm14
+  0000000140C77CF0: vfmadd231ps ymm1,ymm13,ymm14
+  0000000140C77CF5: vbroadcastss ymm14,dword ptr [rcx+8]
+  0000000140C77CFB: vfmadd231ps ymm2,ymm12,ymm15
+  0000000140C77D00: vfmadd231ps ymm3,ymm13,ymm15
+  0000000140C77D05: vbroadcastss ymm15,dword ptr [rcx+0Ch]
+  0000000140C77D0B: vfmadd231ps ymm4,ymm12,ymm14
+  0000000140C77D10: vfmadd231ps ymm5,ymm13,ymm14
+  0000000140C77D15: vbroadcastss ymm14,dword ptr [rcx+10h]
+  0000000140C77D1B: vfmadd231ps ymm6,ymm12,ymm15
+  0000000140C77D20: vfmadd231ps ymm7,ymm13,ymm15
+  0000000140C77D25: vbroadcastss ymm15,dword ptr [rcx+14h]
+  0000000140C77D2B: vfmadd231ps ymm8,ymm12,ymm14
+  0000000140C77D30: vfmadd231ps ymm9,ymm13,ymm14
+  0000000140C77D35: vfmadd231ps ymm10,ymm12,ymm15
+  0000000140C77D3A: vfmadd231ps ymm11,ymm13,ymm15
+  0000000140C77D3F: add         rax,40h
+  0000000140C77D43: add         rcx,18h
+  0000000140C77D47: dec         rbx
+  0000000140C77D4A: jne         0000000140C77CD7
+  0000000140C77D4C: jmp         0000000140C77BFA
+  0000000140C77D51: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77D57: vminps      ymm0,ymm12,ymm0
+  0000000140C77D5B: vminps      ymm1,ymm12,ymm1
+  0000000140C77D5F: vminps      ymm2,ymm12,ymm2
+  0000000140C77D63: vminps      ymm3,ymm12,ymm3
+  0000000140C77D67: vminps      ymm4,ymm12,ymm4
+  0000000140C77D6B: vminps      ymm5,ymm12,ymm5
+  0000000140C77D6F: vminps      ymm6,ymm12,ymm6
+  0000000140C77D73: vminps      ymm7,ymm12,ymm7
+  0000000140C77D77: vminps      ymm8,ymm12,ymm8
+  0000000140C77D7C: vminps      ymm9,ymm12,ymm9
+  0000000140C77D81: vminps      ymm10,ymm12,ymm10
+  0000000140C77D86: vminps      ymm11,ymm12,ymm11
+  0000000140C77D8B: jmp         0000000140C77BFA
+  0000000140C77D90: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77D96: vmaxps      ymm0,ymm12,ymm0
+  0000000140C77D9A: vmaxps      ymm1,ymm12,ymm1
+  0000000140C77D9E: vmaxps      ymm2,ymm12,ymm2
+  0000000140C77DA2: vmaxps      ymm3,ymm12,ymm3
+  0000000140C77DA6: vmaxps      ymm4,ymm12,ymm4
+  0000000140C77DAA: vmaxps      ymm5,ymm12,ymm5
+  0000000140C77DAE: vmaxps      ymm6,ymm12,ymm6
+  0000000140C77DB2: vmaxps      ymm7,ymm12,ymm7
+  0000000140C77DB6: vmaxps      ymm8,ymm12,ymm8
+  0000000140C77DBB: vmaxps      ymm9,ymm12,ymm9
+  0000000140C77DC0: vmaxps      ymm10,ymm12,ymm10
+  0000000140C77DC5: vmaxps      ymm11,ymm12,ymm11
+  0000000140C77DCA: jmp         0000000140C77BFA
+  0000000140C77DCF: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77DD5: vaddps      ymm0,ymm12,ymm0
+  0000000140C77DD9: vaddps      ymm1,ymm12,ymm1
+  0000000140C77DDD: vaddps      ymm2,ymm12,ymm2
+  0000000140C77DE1: vaddps      ymm3,ymm12,ymm3
+  0000000140C77DE5: vaddps      ymm4,ymm12,ymm4
+  0000000140C77DE9: vaddps      ymm5,ymm12,ymm5
+  0000000140C77DED: vaddps      ymm6,ymm12,ymm6
+  0000000140C77DF1: vaddps      ymm7,ymm12,ymm7
+  0000000140C77DF5: vaddps      ymm8,ymm12,ymm8
+  0000000140C77DFA: vaddps      ymm9,ymm12,ymm9
+  0000000140C77DFF: vaddps      ymm10,ymm12,ymm10
+  0000000140C77E04: vaddps      ymm11,ymm12,ymm11
+  0000000140C77E09: jmp         0000000140C77BFA
+  0000000140C77E0E: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77E14: vmulps      ymm0,ymm12,ymm0
+  0000000140C77E18: vmulps      ymm1,ymm12,ymm1
+  0000000140C77E1C: vmulps      ymm2,ymm12,ymm2
+  0000000140C77E20: vmulps      ymm3,ymm12,ymm3
+  0000000140C77E24: vmulps      ymm4,ymm12,ymm4
+  0000000140C77E28: vmulps      ymm5,ymm12,ymm5
+  0000000140C77E2C: vmulps      ymm6,ymm12,ymm6
+  0000000140C77E30: vmulps      ymm7,ymm12,ymm7
+  0000000140C77E34: vmulps      ymm8,ymm12,ymm8
+  0000000140C77E39: vmulps      ymm9,ymm12,ymm9
+  0000000140C77E3E: vmulps      ymm10,ymm12,ymm10
+  0000000140C77E43: vmulps      ymm11,ymm12,ymm11
+  0000000140C77E48: jmp         0000000140C77BFA
+  0000000140C77E4D: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77E53: vsubps      ymm0,ymm12,ymm0
+  0000000140C77E57: vsubps      ymm1,ymm12,ymm1
+  0000000140C77E5B: vsubps      ymm2,ymm12,ymm2
+  0000000140C77E5F: vsubps      ymm3,ymm12,ymm3
+  0000000140C77E63: vsubps      ymm4,ymm12,ymm4
+  0000000140C77E67: vsubps      ymm5,ymm12,ymm5
+  0000000140C77E6B: vsubps      ymm6,ymm12,ymm6
+  0000000140C77E6F: vsubps      ymm7,ymm12,ymm7
+  0000000140C77E73: vsubps      ymm8,ymm12,ymm8
+  0000000140C77E78: vsubps      ymm9,ymm12,ymm9
+  0000000140C77E7D: vsubps      ymm10,ymm12,ymm10
+  0000000140C77E82: vsubps      ymm11,ymm12,ymm11
+  0000000140C77E87: jmp         0000000140C77BFA
+  0000000140C77E8C: vbroadcastss ymm12,dword ptr [rdi+8]
+  0000000140C77E92: vsubps      ymm0,ymm0,ymm12
+  0000000140C77E97: vsubps      ymm1,ymm1,ymm12
+  0000000140C77E9C: vsubps      ymm2,ymm2,ymm12
+  0000000140C77EA1: vsubps      ymm3,ymm3,ymm12
+  0000000140C77EA6: vsubps      ymm4,ymm4,ymm12
+  0000000140C77EAB: vsubps      ymm5,ymm5,ymm12
+  0000000140C77EB0: vsubps      ymm6,ymm6,ymm12
+  0000000140C77EB5: vsubps      ymm7,ymm7,ymm12
+  0000000140C77EBA: vsubps      ymm8,ymm8,ymm12
+  0000000140C77EBF: vsubps      ymm9,ymm9,ymm12
+  0000000140C77EC4: vsubps      ymm10,ymm10,ymm12
+  0000000140C77EC9: vsubps      ymm11,ymm11,ymm12
+  0000000140C77ECE: jmp         0000000140C77BFA
+  0000000140C77ED3: vbroadcastss ymm15,dword ptr [rdi+8]
+  0000000140C77ED9: vpxor       ymm14,ymm14,ymm14
+  0000000140C77EDE: vmulps      ymm12,ymm0,ymm15
+  0000000140C77EE3: vcmpltps    ymm13,ymm14,ymm0
+  0000000140C77EE8: vblendvps   ymm0,ymm12,ymm0,ymm13
+  0000000140C77EEE: vmulps      ymm12,ymm1,ymm15
+  0000000140C77EF3: vcmpltps    ymm13,ymm14,ymm1
+  0000000140C77EF8: vblendvps   ymm1,ymm12,ymm1,ymm13
+  0000000140C77EFE: vmulps      ymm12,ymm2,ymm15
+  0000000140C77F03: vcmpltps    ymm13,ymm14,ymm2
+  0000000140C77F08: vblendvps   ymm2,ymm12,ymm2,ymm13
+  0000000140C77F0E: vmulps      ymm12,ymm3,ymm15
+  0000000140C77F13: vcmpltps    ymm13,ymm14,ymm3
+  0000000140C77F18: vblendvps   ymm3,ymm12,ymm3,ymm13
+  0000000140C77F1E: vmulps      ymm12,ymm4,ymm15
+  0000000140C77F23: vcmpltps    ymm13,ymm14,ymm4
+  0000000140C77F28: vblendvps   ymm4,ymm12,ymm4,ymm13
+  0000000140C77F2E: vmulps      ymm12,ymm5,ymm15
+  0000000140C77F33: vcmpltps    ymm13,ymm14,ymm5
+  0000000140C77F38: vblendvps   ymm5,ymm12,ymm5,ymm13
+  0000000140C77F3E: vmulps      ymm12,ymm6,ymm15
+  0000000140C77F43: vcmpltps    ymm13,ymm14,ymm6
+  0000000140C77F48: vblendvps   ymm6,ymm12,ymm6,ymm13
+  0000000140C77F4E: vmulps      ymm12,ymm7,ymm15
+  0000000140C77F53: vcmpltps    ymm13,ymm14,ymm7
+  0000000140C77F58: vblendvps   ymm7,ymm12,ymm7,ymm13
+  0000000140C77F5E: vmulps      ymm12,ymm8,ymm15
+  0000000140C77F63: vcmpltps    ymm13,ymm14,ymm8
+  0000000140C77F69: vblendvps   ymm8,ymm12,ymm8,ymm13
+  0000000140C77F6F: vmulps      ymm12,ymm9,ymm15
+  0000000140C77F74: vcmpltps    ymm13,ymm14,ymm9
+  0000000140C77F7A: vblendvps   ymm9,ymm12,ymm9,ymm13
+  0000000140C77F80: vmulps      ymm12,ymm10,ymm15
+  0000000140C77F85: vcmpltps    ymm13,ymm14,ymm10
+  0000000140C77F8B: vblendvps   ymm10,ymm12,ymm10,ymm13
+  0000000140C77F91: vmulps      ymm12,ymm11,ymm15
+  0000000140C77F96: vcmpltps    ymm13,ymm14,ymm11
+  0000000140C77F9C: vblendvps   ymm11,ymm12,ymm11,ymm13
+  0000000140C77FA2: jmp         0000000140C77BFA
+  0000000140C77FA7: jmp         0000000140C77CA2
+  0000000140C77FAC: mov         rax,qword ptr [rdi+8]
+  0000000140C77FB0: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C77FB4: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C77FB9: vminps      ymm0,ymm12,ymm0
+  0000000140C77FBD: vminps      ymm1,ymm13,ymm1
+  0000000140C77FC1: vminps      ymm2,ymm12,ymm2
+  0000000140C77FC5: vminps      ymm3,ymm13,ymm3
+  0000000140C77FC9: vminps      ymm4,ymm12,ymm4
+  0000000140C77FCD: vminps      ymm5,ymm13,ymm5
+  0000000140C77FD1: vminps      ymm6,ymm12,ymm6
+  0000000140C77FD5: vminps      ymm7,ymm13,ymm7
+  0000000140C77FD9: vminps      ymm8,ymm12,ymm8
+  0000000140C77FDE: vminps      ymm9,ymm13,ymm9
+  0000000140C77FE3: vminps      ymm10,ymm12,ymm10
+  0000000140C77FE8: vminps      ymm11,ymm13,ymm11
+  0000000140C77FED: jmp         0000000140C77BFA
+  0000000140C77FF2: mov         rax,qword ptr [rdi+8]
+  0000000140C77FF6: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C77FFA: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C77FFF: vmaxps      ymm0,ymm12,ymm0
+  0000000140C78003: vmaxps      ymm1,ymm13,ymm1
+  0000000140C78007: vmaxps      ymm2,ymm12,ymm2
+  0000000140C7800B: vmaxps      ymm3,ymm13,ymm3
+  0000000140C7800F: vmaxps      ymm4,ymm12,ymm4
+  0000000140C78013: vmaxps      ymm5,ymm13,ymm5
+  0000000140C78017: vmaxps      ymm6,ymm12,ymm6
+  0000000140C7801B: vmaxps      ymm7,ymm13,ymm7
+  0000000140C7801F: vmaxps      ymm8,ymm12,ymm8
+  0000000140C78024: vmaxps      ymm9,ymm13,ymm9
+  0000000140C78029: vmaxps      ymm10,ymm12,ymm10
+  0000000140C7802E: vmaxps      ymm11,ymm13,ymm11
+  0000000140C78033: jmp         0000000140C77BFA
+  0000000140C78038: mov         rax,qword ptr [rdi+8]
+  0000000140C7803C: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C78040: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C78045: vaddps      ymm0,ymm12,ymm0
+  0000000140C78049: vaddps      ymm1,ymm13,ymm1
+  0000000140C7804D: vaddps      ymm2,ymm12,ymm2
+  0000000140C78051: vaddps      ymm3,ymm13,ymm3
+  0000000140C78055: vaddps      ymm4,ymm12,ymm4
+  0000000140C78059: vaddps      ymm5,ymm13,ymm5
+  0000000140C7805D: vaddps      ymm6,ymm12,ymm6
+  0000000140C78061: vaddps      ymm7,ymm13,ymm7
+  0000000140C78065: vaddps      ymm8,ymm12,ymm8
+  0000000140C7806A: vaddps      ymm9,ymm13,ymm9
+  0000000140C7806F: vaddps      ymm10,ymm12,ymm10
+  0000000140C78074: vaddps      ymm11,ymm13,ymm11
+  0000000140C78079: jmp         0000000140C77BFA
+  0000000140C7807E: mov         rax,qword ptr [rdi+8]
+  0000000140C78082: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C78086: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C7808B: vmulps      ymm0,ymm12,ymm0
+  0000000140C7808F: vmulps      ymm1,ymm13,ymm1
+  0000000140C78093: vmulps      ymm2,ymm12,ymm2
+  0000000140C78097: vmulps      ymm3,ymm13,ymm3
+  0000000140C7809B: vmulps      ymm4,ymm12,ymm4
+  0000000140C7809F: vmulps      ymm5,ymm13,ymm5
+  0000000140C780A3: vmulps      ymm6,ymm12,ymm6
+  0000000140C780A7: vmulps      ymm7,ymm13,ymm7
+  0000000140C780AB: vmulps      ymm8,ymm12,ymm8
+  0000000140C780B0: vmulps      ymm9,ymm13,ymm9
+  0000000140C780B5: vmulps      ymm10,ymm12,ymm10
+  0000000140C780BA: vmulps      ymm11,ymm13,ymm11
+  0000000140C780BF: jmp         0000000140C77BFA
+  0000000140C780C4: mov         rax,qword ptr [rdi+8]
+  0000000140C780C8: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C780CC: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C780D1: vsubps      ymm0,ymm12,ymm0
+  0000000140C780D5: vsubps      ymm1,ymm13,ymm1
+  0000000140C780D9: vsubps      ymm2,ymm12,ymm2
+  0000000140C780DD: vsubps      ymm3,ymm13,ymm3
+  0000000140C780E1: vsubps      ymm4,ymm12,ymm4
+  0000000140C780E5: vsubps      ymm5,ymm13,ymm5
+  0000000140C780E9: vsubps      ymm6,ymm12,ymm6
+  0000000140C780ED: vsubps      ymm7,ymm13,ymm7
+  0000000140C780F1: vsubps      ymm8,ymm12,ymm8
+  0000000140C780F6: vsubps      ymm9,ymm13,ymm9
+  0000000140C780FB: vsubps      ymm10,ymm12,ymm10
+  0000000140C78100: vsubps      ymm11,ymm13,ymm11
+  0000000140C78105: jmp         0000000140C77BFA
+  0000000140C7810A: mov         rax,qword ptr [rdi+8]
+  0000000140C7810E: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C78112: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C78117: vsubps      ymm0,ymm0,ymm12
+  0000000140C7811C: vsubps      ymm1,ymm1,ymm13
+  0000000140C78121: vsubps      ymm2,ymm2,ymm12
+  0000000140C78126: vsubps      ymm3,ymm3,ymm13
+  0000000140C7812B: vsubps      ymm4,ymm4,ymm12
+  0000000140C78130: vsubps      ymm5,ymm5,ymm13
+  0000000140C78135: vsubps      ymm6,ymm6,ymm12
+  0000000140C7813A: vsubps      ymm7,ymm7,ymm13
+  0000000140C7813F: vsubps      ymm8,ymm8,ymm12
+  0000000140C78144: vsubps      ymm9,ymm9,ymm13
+  0000000140C78149: vsubps      ymm10,ymm10,ymm12
+  0000000140C7814E: vsubps      ymm11,ymm11,ymm13
+  0000000140C78153: jmp         0000000140C77BFA
+  0000000140C78158: mov         rax,qword ptr [rdi+8]
+  0000000140C7815C: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78161: add         rax,4
+  0000000140C78165: vminps      ymm0,ymm12,ymm0
+  0000000140C78169: vminps      ymm1,ymm12,ymm1
+  0000000140C7816D: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78172: add         rax,4
+  0000000140C78176: vminps      ymm2,ymm12,ymm2
+  0000000140C7817A: vminps      ymm3,ymm12,ymm3
+  0000000140C7817E: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78183: add         rax,4
+  0000000140C78187: vminps      ymm4,ymm12,ymm4
+  0000000140C7818B: vminps      ymm5,ymm12,ymm5
+  0000000140C7818F: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78194: add         rax,4
+  0000000140C78198: vminps      ymm6,ymm12,ymm6
+  0000000140C7819C: vminps      ymm7,ymm12,ymm7
+  0000000140C781A0: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C781A5: add         rax,4
+  0000000140C781A9: vminps      ymm8,ymm12,ymm8
+  0000000140C781AE: vminps      ymm9,ymm12,ymm9
+  0000000140C781B3: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C781B8: add         rax,4
+  0000000140C781BC: vminps      ymm10,ymm12,ymm10
+  0000000140C781C1: vminps      ymm11,ymm12,ymm11
+  0000000140C781C6: jmp         0000000140C77BFA
+  0000000140C781CB: mov         rax,qword ptr [rdi+8]
+  0000000140C781CF: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C781D4: add         rax,4
+  0000000140C781D8: vmaxps      ymm0,ymm12,ymm0
+  0000000140C781DC: vmaxps      ymm1,ymm12,ymm1
+  0000000140C781E0: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C781E5: add         rax,4
+  0000000140C781E9: vmaxps      ymm2,ymm12,ymm2
+  0000000140C781ED: vmaxps      ymm3,ymm12,ymm3
+  0000000140C781F1: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C781F6: add         rax,4
+  0000000140C781FA: vmaxps      ymm4,ymm12,ymm4
+  0000000140C781FE: vmaxps      ymm5,ymm12,ymm5
+  0000000140C78202: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78207: add         rax,4
+  0000000140C7820B: vmaxps      ymm6,ymm12,ymm6
+  0000000140C7820F: vmaxps      ymm7,ymm12,ymm7
+  0000000140C78213: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78218: add         rax,4
+  0000000140C7821C: vmaxps      ymm8,ymm12,ymm8
+  0000000140C78221: vmaxps      ymm9,ymm12,ymm9
+  0000000140C78226: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7822B: add         rax,4
+  0000000140C7822F: vmaxps      ymm10,ymm12,ymm10
+  0000000140C78234: vmaxps      ymm11,ymm12,ymm11
+  0000000140C78239: jmp         0000000140C77BFA
+  0000000140C7823E: mov         rax,qword ptr [rdi+8]
+  0000000140C78242: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78247: add         rax,4
+  0000000140C7824B: vaddps      ymm0,ymm12,ymm0
+  0000000140C7824F: vaddps      ymm1,ymm12,ymm1
+  0000000140C78253: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78258: add         rax,4
+  0000000140C7825C: vaddps      ymm2,ymm12,ymm2
+  0000000140C78260: vaddps      ymm3,ymm12,ymm3
+  0000000140C78264: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78269: add         rax,4
+  0000000140C7826D: vaddps      ymm4,ymm12,ymm4
+  0000000140C78271: vaddps      ymm5,ymm12,ymm5
+  0000000140C78275: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7827A: add         rax,4
+  0000000140C7827E: vaddps      ymm6,ymm12,ymm6
+  0000000140C78282: vaddps      ymm7,ymm12,ymm7
+  0000000140C78286: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7828B: add         rax,4
+  0000000140C7828F: vaddps      ymm8,ymm12,ymm8
+  0000000140C78294: vaddps      ymm9,ymm12,ymm9
+  0000000140C78299: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7829E: add         rax,4
+  0000000140C782A2: vaddps      ymm10,ymm12,ymm10
+  0000000140C782A7: vaddps      ymm11,ymm12,ymm11
+  0000000140C782AC: jmp         0000000140C77BFA
+  0000000140C782B1: mov         rax,qword ptr [rdi+8]
+  0000000140C782B5: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C782BA: add         rax,4
+  0000000140C782BE: vmulps      ymm0,ymm12,ymm0
+  0000000140C782C2: vmulps      ymm1,ymm12,ymm1
+  0000000140C782C6: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C782CB: add         rax,4
+  0000000140C782CF: vmulps      ymm2,ymm12,ymm2
+  0000000140C782D3: vmulps      ymm3,ymm12,ymm3
+  0000000140C782D7: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C782DC: add         rax,4
+  0000000140C782E0: vmulps      ymm4,ymm12,ymm4
+  0000000140C782E4: vmulps      ymm5,ymm12,ymm5
+  0000000140C782E8: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C782ED: add         rax,4
+  0000000140C782F1: vmulps      ymm6,ymm12,ymm6
+  0000000140C782F5: vmulps      ymm7,ymm12,ymm7
+  0000000140C782F9: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C782FE: add         rax,4
+  0000000140C78302: vmulps      ymm8,ymm12,ymm8
+  0000000140C78307: vmulps      ymm9,ymm12,ymm9
+  0000000140C7830C: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78311: add         rax,4
+  0000000140C78315: vmulps      ymm10,ymm12,ymm10
+  0000000140C7831A: vmulps      ymm11,ymm12,ymm11
+  0000000140C7831F: jmp         0000000140C77BFA
+  0000000140C78324: mov         rax,qword ptr [rdi+8]
+  0000000140C78328: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7832D: add         rax,4
+  0000000140C78331: vsubps      ymm0,ymm12,ymm0
+  0000000140C78335: vsubps      ymm1,ymm12,ymm1
+  0000000140C78339: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7833E: add         rax,4
+  0000000140C78342: vsubps      ymm2,ymm12,ymm2
+  0000000140C78346: vsubps      ymm3,ymm12,ymm3
+  0000000140C7834A: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C7834F: add         rax,4
+  0000000140C78353: vsubps      ymm4,ymm12,ymm4
+  0000000140C78357: vsubps      ymm5,ymm12,ymm5
+  0000000140C7835B: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78360: add         rax,4
+  0000000140C78364: vsubps      ymm6,ymm12,ymm6
+  0000000140C78368: vsubps      ymm7,ymm12,ymm7
+  0000000140C7836C: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78371: add         rax,4
+  0000000140C78375: vsubps      ymm8,ymm12,ymm8
+  0000000140C7837A: vsubps      ymm9,ymm12,ymm9
+  0000000140C7837F: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C78384: add         rax,4
+  0000000140C78388: vsubps      ymm10,ymm12,ymm10
+  0000000140C7838D: vsubps      ymm11,ymm12,ymm11
+  0000000140C78392: jmp         0000000140C77BFA
+  0000000140C78397: mov         rax,qword ptr [rdi+8]
+  0000000140C7839B: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783A0: add         rax,4
+  0000000140C783A4: vsubps      ymm0,ymm0,ymm12
+  0000000140C783A9: vsubps      ymm1,ymm1,ymm12
+  0000000140C783AE: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783B3: add         rax,4
+  0000000140C783B7: vsubps      ymm2,ymm2,ymm12
+  0000000140C783BC: vsubps      ymm3,ymm3,ymm12
+  0000000140C783C1: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783C6: add         rax,4
+  0000000140C783CA: vsubps      ymm4,ymm4,ymm12
+  0000000140C783CF: vsubps      ymm5,ymm5,ymm12
+  0000000140C783D4: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783D9: add         rax,4
+  0000000140C783DD: vsubps      ymm6,ymm6,ymm12
+  0000000140C783E2: vsubps      ymm7,ymm7,ymm12
+  0000000140C783E7: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783EC: add         rax,4
+  0000000140C783F0: vsubps      ymm8,ymm8,ymm12
+  0000000140C783F5: vsubps      ymm9,ymm9,ymm12
+  0000000140C783FA: vbroadcastss ymm12,dword ptr [rax]
+  0000000140C783FF: add         rax,4
+  0000000140C78403: vsubps      ymm10,ymm10,ymm12
+  0000000140C78408: vsubps      ymm11,ymm11,ymm12
+  0000000140C7840D: jmp         0000000140C77BFA
+  0000000140C78412: mov         r8,qword ptr [rdi+8]
+  0000000140C78416: vmovups     ymm0,ymmword ptr [r8]
+  0000000140C7841B: vmovups     ymm1,ymmword ptr [r8+20h]
+  0000000140C78421: vmovups     ymm2,ymmword ptr [r8+40h]
+  0000000140C78427: vmovups     ymm3,ymmword ptr [r8+60h]
+  0000000140C7842D: vmovups     ymm4,ymmword ptr [r8+80h]
+  0000000140C78436: vmovups     ymm5,ymmword ptr [r8+0A0h]
+  0000000140C7843F: vmovups     ymm6,ymmword ptr [r8+0C0h]
+  0000000140C78448: vmovups     ymm7,ymmword ptr [r8+0E0h]
+  0000000140C78451: vmovups     ymm8,ymmword ptr [r8+100h]
+  0000000140C7845A: vmovups     ymm9,ymmword ptr [r8+120h]
+  0000000140C78463: vmovups     ymm10,ymmword ptr [r8+140h]
+  0000000140C7846C: vmovups     ymm11,ymmword ptr [r8+160h]
+  0000000140C78475: jmp         0000000140C77BFA
+  0000000140C7847A: mov         r10,qword ptr [rdi+8]
+  0000000140C7847E: mov         rsi,qword ptr [rdi+10h]
+  0000000140C78482: mov         rbx,qword ptr [rdi+18h]
+  0000000140C78486: mov         eax,0
+  0000000140C7848B: pinsrd      xmm14,eax,0
+  0000000140C78492: add         eax,esi
+  0000000140C78494: pinsrd      xmm14,eax,1
+  0000000140C7849B: add         eax,esi
+  0000000140C7849D: pinsrd      xmm14,eax,2
+  0000000140C784A4: add         eax,esi
+  0000000140C784A6: pinsrd      xmm14,eax,3
+  0000000140C784AD: add         eax,esi
+  0000000140C784AF: pinsrd      xmm15,eax,0
+  0000000140C784B6: add         eax,esi
+  0000000140C784B8: pinsrd      xmm15,eax,1
+  0000000140C784BF: add         eax,esi
+  0000000140C784C1: pinsrd      xmm15,eax,2
+  0000000140C784C8: add         eax,esi
+  0000000140C784CA: pinsrd      xmm15,eax,3
+  0000000140C784D1: add         eax,esi
+  0000000140C784D3: vperm2f128  ymm14,ymm14,ymm15,20h
+  0000000140C784D9: lea         r8,[r10+rsi*8]
+  0000000140C784DD: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C784E2: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C784E8: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C784ED: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C784F3: add         r10,rbx
+  0000000140C784F6: add         r8,rbx
+  0000000140C784F9: vaddps      ymm0,ymm0,ymm12
+  0000000140C784FE: vaddps      ymm1,ymm1,ymm13
+  0000000140C78503: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C78508: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C7850E: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C78513: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C78519: add         r10,rbx
+  0000000140C7851C: add         r8,rbx
+  0000000140C7851F: vaddps      ymm2,ymm2,ymm12
+  0000000140C78524: vaddps      ymm3,ymm3,ymm13
+  0000000140C78529: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C7852E: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C78534: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C78539: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C7853F: add         r10,rbx
+  0000000140C78542: add         r8,rbx
+  0000000140C78545: vaddps      ymm4,ymm4,ymm12
+  0000000140C7854A: vaddps      ymm5,ymm5,ymm13
+  0000000140C7854F: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C78554: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C7855A: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C7855F: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C78565: add         r10,rbx
+  0000000140C78568: add         r8,rbx
+  0000000140C7856B: vaddps      ymm6,ymm6,ymm12
+  0000000140C78570: vaddps      ymm7,ymm7,ymm13
+  0000000140C78575: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C7857A: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C78580: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C78585: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C7858B: add         r10,rbx
+  0000000140C7858E: add         r8,rbx
+  0000000140C78591: vaddps      ymm8,ymm8,ymm12
+  0000000140C78596: vaddps      ymm9,ymm9,ymm13
+  0000000140C7859B: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C785A0: vgatherdps  ymm12,dword ptr [r10+ymm14],ymm15
+  0000000140C785A6: vpcmpeqd    ymm15,ymm15,ymm15
+  0000000140C785AB: vgatherdps  ymm13,dword ptr [r8+ymm14],ymm15
+  0000000140C785B1: add         r10,rbx
+  0000000140C785B4: add         r8,rbx
+  0000000140C785B7: vaddps      ymm10,ymm10,ymm12
+  0000000140C785BC: vaddps      ymm11,ymm11,ymm13
+  0000000140C785C1: jmp         0000000140C77BFA
+  0000000140C785C6: mov         rax,qword ptr [rdi+8]
+  0000000140C785CA: mov         rbx,qword ptr [rdi+10h]
+  0000000140C785CE: vmovups     ymm12,ymmword ptr [rax]
+  0000000140C785D2: vmovups     ymm13,ymmword ptr [rax+20h]
+  0000000140C785D7: vbroadcastss ymm14,dword ptr [rbx]
+  0000000140C785DC: vfmadd231ps ymm0,ymm12,ymm14
+  0000000140C785E1: vfmadd231ps ymm1,ymm13,ymm14
+  0000000140C785E6: vbroadcastss ymm14,dword ptr [rbx+4]
+  0000000140C785EC: vfmadd231ps ymm2,ymm12,ymm14
+  0000000140C785F1: vfmadd231ps ymm3,ymm13,ymm14
+  0000000140C785F6: vbroadcastss ymm14,dword ptr [rbx+8]
+  0000000140C785FC: vfmadd231ps ymm4,ymm12,ymm14
+  0000000140C78601: vfmadd231ps ymm5,ymm13,ymm14
+  0000000140C78606: vbroadcastss ymm14,dword ptr [rbx+0Ch]
+  0000000140C7860C: vfmadd231ps ymm6,ymm12,ymm14
+  0000000140C78611: vfmadd231ps ymm7,ymm13,ymm14
+  0000000140C78616: vbroadcastss ymm14,dword ptr [rbx+10h]
+  0000000140C7861C: vfmadd231ps ymm8,ymm12,ymm14
+  0000000140C78621: vfmadd231ps ymm9,ymm13,ymm14
+  0000000140C78626: vbroadcastss ymm14,dword ptr [rbx+14h]
+  0000000140C7862C: vfmadd231ps ymm10,ymm12,ymm14
+  0000000140C78631: vfmadd231ps ymm11,ymm13,ymm14
+  0000000140C78636: jmp         0000000140C77BFA
+  0000000140C7863B: mov         r8,qword ptr [rdi+8]
+  0000000140C7863F: mov         rsi,qword ptr [rdi+10h]
+  0000000140C78643: mov         rbx,qword ptr [rdi+18h]
+  0000000140C78647: lea         r9,[r8+rbx]
+  0000000140C7864B: lea         r10,[r8+rbx*2]
+  0000000140C7864F: lea         r12,[r8+rbx*4]
+  0000000140C78653: lea         r11,[r10+rbx]
+  0000000140C78657: lea         r13,[r12+rbx]
+  0000000140C7865B: vextractps  dword ptr [r8],xmm0,0
+  0000000140C78661: add         r8,rsi
+  0000000140C78664: vextractps  dword ptr [r9],xmm2,0
+  0000000140C7866A: add         r9,rsi
+  0000000140C7866D: vextractps  dword ptr [r10],xmm4,0
+  0000000140C78673: add         r10,rsi
+  0000000140C78676: vextractps  dword ptr [r11],xmm6,0
+  0000000140C7867C: add         r11,rsi
+  0000000140C7867F: vextractps  dword ptr [r12],xmm8,0
+  0000000140C78686: add         r12,rsi
+  0000000140C78689: vextractps  dword ptr [r13],xmm10,0
+  0000000140C78690: add         r13,rsi
+  0000000140C78693: vextractps  dword ptr [r8],xmm0,1
+  0000000140C78699: add         r8,rsi
+  0000000140C7869C: vextractps  dword ptr [r9],xmm2,1
+  0000000140C786A2: add         r9,rsi
+  0000000140C786A5: vextractps  dword ptr [r10],xmm4,1
+  0000000140C786AB: add         r10,rsi
+  0000000140C786AE: vextractps  dword ptr [r11],xmm6,1
+  0000000140C786B4: add         r11,rsi
+  0000000140C786B7: vextractps  dword ptr [r12],xmm8,1
+  0000000140C786BE: add         r12,rsi
+  0000000140C786C1: vextractps  dword ptr [r13],xmm10,1
+  0000000140C786C8: add         r13,rsi
+  0000000140C786CB: vextractps  dword ptr [r8],xmm0,2
+  0000000140C786D1: add         r8,rsi
+  0000000140C786D4: vextractps  dword ptr [r9],xmm2,2
+  0000000140C786DA: add         r9,rsi
+  0000000140C786DD: vextractps  dword ptr [r10],xmm4,2
+  0000000140C786E3: add         r10,rsi
+  0000000140C786E6: vextractps  dword ptr [r11],xmm6,2
+  0000000140C786EC: add         r11,rsi
+  0000000140C786EF: vextractps  dword ptr [r12],xmm8,2
+  0000000140C786F6: add         r12,rsi
+  0000000140C786F9: vextractps  dword ptr [r13],xmm10,2
+  0000000140C78700: add         r13,rsi
+  0000000140C78703: vextractps  dword ptr [r8],xmm0,3
+  0000000140C78709: add         r8,rsi
+  0000000140C7870C: vextractps  dword ptr [r9],xmm2,3
+  0000000140C78712: add         r9,rsi
+  0000000140C78715: vextractps  dword ptr [r10],xmm4,3
+  0000000140C7871B: add         r10,rsi
+  0000000140C7871E: vextractps  dword ptr [r11],xmm6,3
+  0000000140C78724: add         r11,rsi
+  0000000140C78727: vextractps  dword ptr [r12],xmm8,3
+  0000000140C7872E: add         r12,rsi
+  0000000140C78731: vextractps  dword ptr [r13],xmm10,3
+  0000000140C78738: add         r13,rsi
+  0000000140C7873B: vperm2f128  ymm0,ymm0,ymm1,1
+  0000000140C78741: vperm2f128  ymm2,ymm2,ymm3,1
+  0000000140C78747: vperm2f128  ymm4,ymm4,ymm5,1
+  0000000140C7874D: vperm2f128  ymm6,ymm6,ymm7,1
+  0000000140C78753: vperm2f128  ymm8,ymm8,ymm9,1
+  0000000140C78759: vperm2f128  ymm10,ymm10,ymm11,1
+  0000000140C7875F: vextractps  dword ptr [r8],xmm0,0
+  0000000140C78765: add         r8,rsi
+  0000000140C78768: vextractps  dword ptr [r9],xmm2,0
+  0000000140C7876E: add         r9,rsi
+  0000000140C78771: vextractps  dword ptr [r10],xmm4,0
+  0000000140C78777: add         r10,rsi
+  0000000140C7877A: vextractps  dword ptr [r11],xmm6,0
+  0000000140C78780: add         r11,rsi
+  0000000140C78783: vextractps  dword ptr [r12],xmm8,0
+  0000000140C7878A: add         r12,rsi
+  0000000140C7878D: vextractps  dword ptr [r13],xmm10,0
+  0000000140C78794: add         r13,rsi
+  0000000140C78797: vextractps  dword ptr [r8],xmm0,1
+  0000000140C7879D: add         r8,rsi
+  0000000140C787A0: vextractps  dword ptr [r9],xmm2,1
+  0000000140C787A6: add         r9,rsi
+  0000000140C787A9: vextractps  dword ptr [r10],xmm4,1
+  0000000140C787AF: add         r10,rsi
+  0000000140C787B2: vextractps  dword ptr [r11],xmm6,1
+  0000000140C787B8: add         r11,rsi
+  0000000140C787BB: vextractps  dword ptr [r12],xmm8,1
+  0000000140C787C2: add         r12,rsi
+  0000000140C787C5: vextractps  dword ptr [r13],xmm10,1
+  0000000140C787CC: add         r13,rsi
+  0000000140C787CF: vextractps  dword ptr [r8],xmm0,2
+  0000000140C787D5: add         r8,rsi
+  0000000140C787D8: vextractps  dword ptr [r9],xmm2,2
+  0000000140C787DE: add         r9,rsi
+  0000000140C787E1: vextractps  dword ptr [r10],xmm4,2
+  0000000140C787E7: add         r10,rsi
+  0000000140C787EA: vextractps  dword ptr [r11],xmm6,2
+  0000000140C787F0: add         r11,rsi
+  0000000140C787F3: vextractps  dword ptr [r12],xmm8,2
+  0000000140C787FA: add         r12,rsi
+  0000000140C787FD: vextractps  dword ptr [r13],xmm10,2
+  0000000140C78804: add         r13,rsi
+  0000000140C78807: vextractps  dword ptr [r8],xmm0,3
+  0000000140C7880D: add         r8,rsi
+  0000000140C78810: vextractps  dword ptr [r9],xmm2,3
+  0000000140C78816: add         r9,rsi
+  0000000140C78819: vextractps  dword ptr [r10],xmm4,3
+  0000000140C7881F: add         r10,rsi
+  0000000140C78822: vextractps  dword ptr [r11],xmm6,3
+  0000000140C78828: add         r11,rsi
+  0000000140C7882B: vextractps  dword ptr [r12],xmm8,3
+  0000000140C78832: add         r12,rsi
+  0000000140C78835: vextractps  dword ptr [r13],xmm10,3
+  0000000140C7883C: add         r13,rsi
+  0000000140C7883F: vperm2f128  ymm0,ymm0,ymm1,2
+  0000000140C78845: vperm2f128  ymm2,ymm2,ymm3,2
+  0000000140C7884B: vperm2f128  ymm4,ymm4,ymm5,2
+  0000000140C78851: vperm2f128  ymm6,ymm6,ymm7,2
+  0000000140C78857: vperm2f128  ymm8,ymm8,ymm9,2
+  0000000140C7885D: vperm2f128  ymm10,ymm10,ymm11,2
+  0000000140C78863: vextractps  dword ptr [r8],xmm0,0
+  0000000140C78869: add         r8,rsi
+  0000000140C7886C: vextractps  dword ptr [r9],xmm2,0
+  0000000140C78872: add         r9,rsi
+  0000000140C78875: vextractps  dword ptr [r10],xmm4,0
+  0000000140C7887B: add         r10,rsi
+  0000000140C7887E: vextractps  dword ptr [r11],xmm6,0
+  0000000140C78884: add         r11,rsi
+  0000000140C78887: vextractps  dword ptr [r12],xmm8,0
+  0000000140C7888E: add         r12,rsi
+  0000000140C78891: vextractps  dword ptr [r13],xmm10,0
+  0000000140C78898: add         r13,rsi
+  0000000140C7889B: vextractps  dword ptr [r8],xmm0,1
+  0000000140C788A1: add         r8,rsi
+  0000000140C788A4: vextractps  dword ptr [r9],xmm2,1
+  0000000140C788AA: add         r9,rsi
+  0000000140C788AD: vextractps  dword ptr [r10],xmm4,1
+  0000000140C788B3: add         r10,rsi
+  0000000140C788B6: vextractps  dword ptr [r11],xmm6,1
+  0000000140C788BC: add         r11,rsi
+  0000000140C788BF: vextractps  dword ptr [r12],xmm8,1
+  0000000140C788C6: add         r12,rsi
+  0000000140C788C9: vextractps  dword ptr [r13],xmm10,1
+  0000000140C788D0: add         r13,rsi
+  0000000140C788D3: vextractps  dword ptr [r8],xmm0,2
+  0000000140C788D9: add         r8,rsi
+  0000000140C788DC: vextractps  dword ptr [r9],xmm2,2
+  0000000140C788E2: add         r9,rsi
+  0000000140C788E5: vextractps  dword ptr [r10],xmm4,2
+  0000000140C788EB: add         r10,rsi
+  0000000140C788EE: vextractps  dword ptr [r11],xmm6,2
+  0000000140C788F4: add         r11,rsi
+  0000000140C788F7: vextractps  dword ptr [r12],xmm8,2
+  0000000140C788FE: add         r12,rsi
+  0000000140C78901: vextractps  dword ptr [r13],xmm10,2
+  0000000140C78908: add         r13,rsi
+  0000000140C7890B: vextractps  dword ptr [r8],xmm0,3
+  0000000140C78911: add         r8,rsi
+  0000000140C78914: vextractps  dword ptr [r9],xmm2,3
+  0000000140C7891A: add         r9,rsi
+  0000000140C7891D: vextractps  dword ptr [r10],xmm4,3
+  0000000140C78923: add         r10,rsi
+  0000000140C78926: vextractps  dword ptr [r11],xmm6,3
+  0000000140C7892C: add         r11,rsi
+  0000000140C7892F: vextractps  dword ptr [r12],xmm8,3
+  0000000140C78936: add         r12,rsi
+  0000000140C78939: vextractps  dword ptr [r13],xmm10,3
+  0000000140C78940: add         r13,rsi
+  0000000140C78943: vperm2f128  ymm0,ymm0,ymm1,3
+  0000000140C78949: vperm2f128  ymm2,ymm2,ymm3,3
+  0000000140C7894F: vperm2f128  ymm4,ymm4,ymm5,3
+  0000000140C78955: vperm2f128  ymm6,ymm6,ymm7,3
+  0000000140C7895B: vperm2f128  ymm8,ymm8,ymm9,3
+  0000000140C78961: vperm2f128  ymm10,ymm10,ymm11,3
+  0000000140C78967: vextractps  dword ptr [r8],xmm0,0
+  0000000140C7896D: add         r8,rsi
+  0000000140C78970: vextractps  dword ptr [r9],xmm2,0
+  0000000140C78976: add         r9,rsi
+  0000000140C78979: vextractps  dword ptr [r10],xmm4,0
+  0000000140C7897F: add         r10,rsi
+  0000000140C78982: vextractps  dword ptr [r11],xmm6,0
+  0000000140C78988: add         r11,rsi
+  0000000140C7898B: vextractps  dword ptr [r12],xmm8,0
+  0000000140C78992: add         r12,rsi
+  0000000140C78995: vextractps  dword ptr [r13],xmm10,0
+  0000000140C7899C: add         r13,rsi
+  0000000140C7899F: vextractps  dword ptr [r8],xmm0,1
+  0000000140C789A5: add         r8,rsi
+  0000000140C789A8: vextractps  dword ptr [r9],xmm2,1
+  0000000140C789AE: add         r9,rsi
+  0000000140C789B1: vextractps  dword ptr [r10],xmm4,1
+  0000000140C789B7: add         r10,rsi
+  0000000140C789BA: vextractps  dword ptr [r11],xmm6,1
+  0000000140C789C0: add         r11,rsi
+  0000000140C789C3: vextractps  dword ptr [r12],xmm8,1
+  0000000140C789CA: add         r12,rsi
+  0000000140C789CD: vextractps  dword ptr [r13],xmm10,1
+  0000000140C789D4: add         r13,rsi
+  0000000140C789D7: vextractps  dword ptr [r8],xmm0,2
+  0000000140C789DD: add         r8,rsi
+  0000000140C789E0: vextractps  dword ptr [r9],xmm2,2
+  0000000140C789E6: add         r9,rsi
+  0000000140C789E9: vextractps  dword ptr [r10],xmm4,2
+  0000000140C789EF: add         r10,rsi
+  0000000140C789F2: vextractps  dword ptr [r11],xmm6,2
+  0000000140C789F8: add         r11,rsi
+  0000000140C789FB: vextractps  dword ptr [r12],xmm8,2
+  0000000140C78A02: add         r12,rsi
+  0000000140C78A05: vextractps  dword ptr [r13],xmm10,2
+  0000000140C78A0C: add         r13,rsi
+  0000000140C78A0F: vextractps  dword ptr [r8],xmm0,3
+  0000000140C78A15: add         r8,rsi
+  0000000140C78A18: vextractps  dword ptr [r9],xmm2,3
+  0000000140C78A1E: add         r9,rsi
+  0000000140C78A21: vextractps  dword ptr [r10],xmm4,3
+  0000000140C78A27: add         r10,rsi
+  0000000140C78A2A: vextractps  dword ptr [r11],xmm6,3
+  0000000140C78A30: add         r11,rsi
+  0000000140C78A33: vextractps  dword ptr [r12],xmm8,3
+  0000000140C78A3A: add         r12,rsi
+  0000000140C78A3D: vextractps  dword ptr [r13],xmm10,3
+  0000000140C78A44: add         r13,rsi
+  0000000140C78A47: jmp         0000000140C77BFA
+  0000000140C78A4C: ldmxcsr     dword ptr [rsp+4]
+  0000000140C78A51: add         rsp,8
+  0000000140C78A55: pop         r15
+  0000000140C78A57: pop         r14
+  0000000140C78A59: pop         r13
+  0000000140C78A5B: pop         r12
+  0000000140C78A5D: pop         rbx
+  0000000140C78A5E: pop         rsi
+  0000000140C78A5F: pop         rdi
+  0000000140C78A60: vmovaps     xmm15,xmmword ptr [rsp+90h]
+  0000000140C78A69: vmovaps     xmm14,xmmword ptr [rsp+80h]
+  0000000140C78A72: vmovaps     xmm13,xmmword ptr [rsp+70h]
+  0000000140C78A78: vmovaps     xmm12,xmmword ptr [rsp+60h]
+  0000000140C78A7E: vmovaps     xmm11,xmmword ptr [rsp+50h]
+  0000000140C78A84: vmovaps     xmm10,xmmword ptr [rsp+40h]
+  0000000140C78A8A: vmovaps     xmm9,xmmword ptr [rsp+30h]
+  0000000140C78A90: vmovaps     xmm8,xmmword ptr [rsp+20h]
+  0000000140C78A96: vmovaps     xmm7,xmmword ptr [rsp+10h]
+  0000000140C78A9C: vmovaps     xmm6,xmmword ptr [rsp]
+  0000000140C78AA1: mov         rsp,rbp
+  0000000140C78AA4: pop         rbp
+  0000000140C78AA5: ret
+  0000000140C78AA6: CC CC CC CC CC CC CC CC CC CC                    ÌÌÌÌÌÌÌÌÌÌ
+
+  Summary
+
+      CA5000 .text

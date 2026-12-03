@@ -17,3 +17,16 @@
 - Prioriza arquitecturas modernas de Visual AI para MCU (literatura 2024–2026) y sus optimizaciones estructurales y algorítmicas en Rust. Nano-U, TinyissimoYOLO, variantes de MCUBench y Wake Vision son candidatos provisionales; no cierres la selección sin revisión del equipo.
 - Conserva BloodMNIST lineal y MobileNet V1 como controles, no como objetivos principales. Registra el fallo numérico de MobileNet sin alterar la tolerancia ni inventar una solución. Valida los operadores que reutilices en nuevas arquitecturas.
 - Separa cambios de arquitectura (y reentrenamiento cuando corresponda) de cambios del runtime; usa comparaciones controladas Rust/C++, laboratorio virtual con videos y resoluciones de captura/entrada diferenciadas, y mediciones físicas en ESP32-S3. Nunca extrapoles tiempos host a MCU ni afirmes que resize demuestra inferencia nativa de alta resolución.
+
+## Eficiencia de contexto y tokens
+
+- Leer únicamente los archivos relevantes.
+- Buscar símbolos mediante rg antes de leer archivos completos.
+- Automatizar cálculos repetitivos mediante scripts.
+- Guardar logs extensos en archivos y mostrar resúmenes.
+- No repetir análisis previamente documentados.
+- Consultar documentación y MCP solo cuando sean necesarios.
+- Evitar subagentes redundantes.
+- Registrar avances y decisiones para facilitar la continuación.
+- Mantener respuestas breves sin sacrificar rigor científico.
+- Finalizar cuando se cumplan los criterios de aceptación

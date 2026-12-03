@@ -55,6 +55,8 @@ nav:
           - General: model-analysis/index.md
           - Selección preliminar: model-analysis/selection.md
           - TinyissimoYOLO V8: model-analysis/tinyissimoyolo-v8.md
+          - Reconstrucción de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-reconstruccion.md
+          - Diagnóstico de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-diagnostico.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
