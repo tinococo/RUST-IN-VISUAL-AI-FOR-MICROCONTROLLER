@@ -6,4 +6,8 @@ Todavía no se ha aprobado ningún candidato. Evalúa la compatibilidad de opera
 
 ## Prioridad actual
 
-Estudiar y reproducir arquitecturas recientes antes de proponer cambios: Nano-U, TinyissimoYOLO, variantes de MCUBench y Wake Vision. Separar las modificaciones de la red de las optimizaciones del motor Rust. El control lineal BloodMNIST y MobileNet V1 son controles de infraestructura y fidelidad, no objetivos centrales. Consulta la [selección preliminar](selection.md).
+Estudiar y reproducir arquitecturas recientes antes de proponer cambios: TinyissimoYOLO, variantes de MCUBench y Wake Vision; Nano-U queda para el final. Separar las modificaciones de la red de las optimizaciones del motor Rust. El control lineal BloodMNIST y MobileNet V1 son controles de infraestructura y fidelidad, no objetivos centrales. Consulta la [selección preliminar](selection.md).
+
+## Análisis disponibles
+
+- [TinyissimoYOLO V8: arquitectura y validación ONNX FP32](tinyissimoyolo-v8.md).
