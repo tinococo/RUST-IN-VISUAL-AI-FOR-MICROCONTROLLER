@@ -14,11 +14,6 @@ Comparamos el modelo original en C++ y Rust y, cuando sea viable, la arquitectur
 
 El laboratorio virtual (Issue #38) utilizará imágenes y videos cortos, cámara virtual, resoluciones de captura bajas, medias y altas, compresión controlada y comparación de motores nativos. Distinguimos resolución de captura de resolución real de entrada neuronal; aceptar una imagen grande mediante resize no demuestra inferencia nativa de alta resolución. Las mediciones host no sustituyen las mediciones físicas del ESP32-S3.
 
-## Estado actual
-
-- El clasificador lineal INT8 de BloodMNIST sirvió como control de infraestructura y se ejecutó en el ESP32-S3; se registraron 800 inferencias repetidas con concordancia respecto a la referencia.
-- MobileNet V1 es un control secundario de MicroFlow, no una arquitectura objetivo. Su ejecución host compiló y clasificó dos muestras en concordancia de clase con TFLite, pero falló la tolerancia numérica. Se conserva el fallo; no se afirma equivalencia ni se modifica arbitrariamente la tolerancia.
-- Prioridad inmediata: estudiar y reproducir arquitecturas recientes, empezando provisionalmente por Nano-U; continuar con TinyissimoYOLO y seleccionar variantes de MCUBench. No se han demostrado optimizaciones de estas arquitecturas todavía.
 
 La dirección posterior es explorar algoritmos visuales bioinspirados en la retina y el procesamiento cerebral temprano. EEG o respuestas oculares son posibilidades exploratorias, no requisitos ni resultados demostrados.
 
