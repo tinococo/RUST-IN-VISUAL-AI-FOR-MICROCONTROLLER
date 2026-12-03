@@ -108,6 +108,21 @@ Speedup Rust = media ONNX / media Rust = 0.2936361254123946. ONNX Runtime result
 
 Se incorporan los programas suministrados en firmware/tinyissimo-tract y el exportador en scripts/vision/prepare_tinyissimoyolo.py; son reconstrucciones a partir del código compartido, no copias verificadas del disco del operador. La evidencia textual y el CSV agregado están en results/tinyissimoyolo-v8-rust-benchmark-2026-12-02.txt y results/tinyissimoyolo-v8-rust-benchmark-summary.csv. No se han recibido las 600 mediciones individuales, Cargo.lock ni hashes de los fixtures; no se inventan.
 
+## Experimento 2: escalabilidad espacial FP32
+
+Serie independiente del benchmark inicial. El procedimiento crea cuatro copias de una misma inicialización aleatoria de TinyissimoYOLO V8 (semilla PyTorch 42), exporta ONNX fijo por resolución y genera entradas sintéticas con NumPy. Se solicitan 30 warm-up y 300 mediciones por configuración y motor. Rust verifica forma, finitud y tolerancia atol=1e-4, rtol=1e-3 antes de medir; Python compara ONNX y PyTorch antes de medir. El operador remitió el resumen estadístico, no los logs de validación, MACs medidos, hashes ni CSV individuales de esta serie. No se afirma equivalencia exacta con los pesos del primer benchmark.
+
+| Resolución | MACs Conv estimados (M) | Rust media (ms) | ONNX media (ms) | Rust p95 (ms) | ONNX p95 (ms) | Speedup Rust |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 96×96 | 25.25688 | 2.471875 | 0.876040 | 2.848715 | 1.067525 | 0.354403 |
+| 128×128 | 44.90112 | 4.290218 | 1.393112 | 4.691575 | 1.656820 | 0.324718 |
+| 192×192 | 101.02752 | 9.019166 | 2.945932 | 9.693475 | 3.604670 | 0.326630 |
+| 256×256 | 179.60448 | 15.897503 | 4.800248 | 16.567065 | 5.374790 | 0.301950 |
+
+Los MACs son estimaciones basadas en la cifra observada a 128×128 y el área de entrada; los hooks de las cuatro resoluciones requieren sus propios logs para confirmación. Al duplicar el lado de 128 a 256, el área crece 4×, la latencia media de Tract 3.71× y la de ONNX Runtime 3.45×. El modelo descriptivo T(N)≈aN²+b es una hipótesis razonable, no una ley verificada ni una atribución causal a kernels. La ventaja de ONNX Runtime oscila entre 2.82× y 3.31×; no constituye comparación aislada de lenguajes.
+
+Resultados originales resumidos por el operador: results/tinyissimoyolo-v8-scaling.txt. CSV agregado: results/tinyissimoyolo-v8-scaling-summary.csv. Código reconstruido del chat: firmware/tinyissimo-tract/prepare_scaling.py, src/bin/scaling.rs y compare_scaling.py; no se ha ejecutado esta copia independientemente. Los datos representan inferencia host sintética, no FPS reales, detección, cuantización o rendimiento MCU. Próximo paso: profiling y pruebas de optimización controladas con idéntico modelo y entrada, preservando el baseline.
+
 ## Siguiente etapa
 
 1. Fijar versiones efectivas de dependencias y hashes de los tres fixtures; verificar licencias.

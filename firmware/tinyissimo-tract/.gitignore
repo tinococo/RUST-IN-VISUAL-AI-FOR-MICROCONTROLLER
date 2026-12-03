@@ -2,3 +2,5 @@
 /fixtures/
 /benchmark_rust.csv
 /benchmark_onnx.csv
+
+/scaling/
