@@ -1,0 +1,105 @@
+(lldb) target create "D:\\investigacion\\NEUROYAMS-LAB\\tinyissimo-tract/target/release/tinyissimo-tract.exe"
+Current executable set to 'D:\investigacion\NEUROYAMS-LAB\tinyissimo-tract/target/release/tinyissimo-tract.exe' (x86_64).
+(lldb) command source -s 0 'C:\Users\tinoc\AppData\Local\Temp\9def873a-bdaf-4d28-9da2-fae907a13764\comandos.lldb'
+Executing commands in 'C:\Users\tinoc\AppData\Local\Temp\9def873a-bdaf-4d28-9da2-fae907a13764\comandos.lldb'.
+(lldb) process launch -s
+Process 40792 launched: 'D:\investigacion\NEUROYAMS-LAB\tinyissimo-tract\target\release\tinyissimo-tract.exe' (x86_64)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c850a0)); bp.SetOneShot(True)
+Process 40792 stopped
+* thread #1, name = 'Main Thread', stop reason = Exception 0x80000003 encountered at address 0x7ffab1dd5245
+    frame #0: 0x00007ffab1dd5246 ntdll.dll
+->  0x7ffab1dd5246: jmp    0x7ffab1dd5248
+    0x7ffab1dd5248: addq   $0x38, %rsp
+    0x7ffab1dd524c: retq   
+    0x7ffab1dd524d: int3   
+(lldb) (lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c85ff0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7d560)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7dad0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7ec80)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7ff10)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c81460)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c82960)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c83e50)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c76e00)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c77b80)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c78ab0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c79a70)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7a5e0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7ba80)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c7c850)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c734c0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c730b0)); bp.SetOneShot(True)
+(lldb) script bp=lldb.target.BreakpointCreateBySBAddress(lldb.target.modules[0].ResolveFileAddress(0x140c72cd0)); bp.SetOneShot(True)
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 stopped
+* thread #1, name = 'main', stop reason = one-shot breakpoint 17
+    frame #0: 0x00007ff60f8e34c0 tinyissimo-tract.exe`fma_mmm_f32_8x8_0_21_20
+tinyissimo-tract.exe`fma_mmm_f32_8x8_0_21_20:
+->  0x7ff60f8e34c0 <+0>: pushq  %rbp
+    0x7ff60f8e34c1 <+1>: movq   %rsp, %rbp
+    0x7ff60f8e34c4 <+4>: andq   $-0x10, %rsp
+    0x7ff60f8e34c8 <+8>: leaq   -0xa0(%rsp), %rsp
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 stopped
+* thread #1, name = 'main', stop reason = one-shot breakpoint 18
+    frame #0: 0x00007ff60f8e30b0 tinyissimo-tract.exe`fma_sigmoid_f32_0_21_20
+tinyissimo-tract.exe`fma_sigmoid_f32_0_21_20:
+->  0x7ff60f8e30b0 <+0>: pushq  %rbp
+    0x7ff60f8e30b1 <+1>: movq   %rsp, %rbp
+    0x7ff60f8e30b4 <+4>: andq   $-0x10, %rsp
+    0x7ff60f8e30b8 <+8>: leaq   -0xa0(%rsp), %rsp
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 stopped
+* thread #1, name = 'main', stop reason = one-shot breakpoint 11
+    frame #0: 0x00007ff60f8e7b80 tinyissimo-tract.exe`fma_mmm_f32_16x6_0_21_20
+tinyissimo-tract.exe`fma_mmm_f32_16x6_0_21_20:
+->  0x7ff60f8e7b80 <+0>: pushq  %rbp
+    0x7ff60f8e7b81 <+1>: movq   %rsp, %rbp
+    0x7ff60f8e7b84 <+4>: andq   $-0x10, %rsp
+    0x7ff60f8e7b88 <+8>: leaq   -0xa0(%rsp), %rsp
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 stopped
+* thread #1, name = 'main', stop reason = one-shot breakpoint 12
+    frame #0: 0x00007ff60f8e8ab0 tinyissimo-tract.exe`fma_mmm_f32_24x4_0_21_20
+tinyissimo-tract.exe`fma_mmm_f32_24x4_0_21_20:
+->  0x7ff60f8e8ab0 <+0>: pushq  %rbp
+    0x7ff60f8e8ab1 <+1>: movq   %rsp, %rbp
+    0x7ff60f8e8ab4 <+4>: andq   $-0x10, %rsp
+    0x7ff60f8e8ab8 <+8>: leaq   -0xa0(%rsp), %rsp
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 stopped
+* thread #1, name = 'main', stop reason = one-shot breakpoint 16
+    frame #0: 0x00007ff60f8ec850 tinyissimo-tract.exe`fma_mmm_f32_64x1_0_21_20
+tinyissimo-tract.exe`fma_mmm_f32_64x1_0_21_20:
+->  0x7ff60f8ec850 <+0>: pushq  %rbp
+    0x7ff60f8ec851 <+1>: movq   %rsp, %rbp
+    0x7ff60f8ec854 <+4>: andq   $-0x10, %rsp
+    0x7ff60f8ec858 <+8>: leaq   -0xa0(%rsp), %rsp
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+Process 40792 resuming
+Process 40792 exited with status = 0 (0x00000000) 
+
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
+(lldb) script lldb.debugger.HandleCommand('continue') if lldb.process.GetState()==lldb.eStateStopped else None
