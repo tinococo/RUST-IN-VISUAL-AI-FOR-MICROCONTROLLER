@@ -1,0 +1,43 @@
+{
+  "sha256_modelo": "bf710401be35295f6f2ce98741b044552e57cb6241462001a61947a1933d754b",
+  "sha256_entrada": "53271450b7de0052d6d79bd58eb12d4ff87d0be5b971d785f8ffcea1181bceec",
+  "sha256_referencia": "7aecf33a6fdc9bae0a1eae893950efde2401fb82a1577a7a19721f03d3235d14",
+  "python": "3.11.9",
+  "plataforma": "AMD64",
+  "onnx": "1.16.2",
+  "onnxruntime": "1.18.1",
+  "numpy": "1.26.4",
+  "opset": {
+    "ai.onnx": 13
+  },
+  "nodos": 102,
+  "operadores": {
+    "Identity": 10,
+    "Conv": 18,
+    "Sigmoid": 16,
+    "Mul": 18,
+    "MaxPool": 5,
+    "Concat": 4,
+    "Constant": 14,
+    "Reshape": 3,
+    "Split": 1,
+    "Transpose": 1,
+    "Softmax": 1,
+    "Shape": 1,
+    "Gather": 1,
+    "Add": 3,
+    "Div": 2,
+    "Slice": 2,
+    "Sub": 2
+  },
+  "tensores": 129,
+  "formas_estaticas_completas_contrastadas": 95,
+  "MAC_conv": 64020224,
+  "coeficientes_conv_con_sesgos": 352848,
+  "bytes_inicializadores": 1409792,
+  "pico_activaciones_B": 3145728,
+  "pasos_pico": [
+    13
+  ],
+  "error_maximo_absoluto_fixture": 0.0
+}

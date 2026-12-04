@@ -1,0 +1,2 @@
+   Compiling tinyissimo-tract v0.1.0 (D:\investigacion\NEUROYAMS-LAB\neuroyams-variantes\firmware\tinyissimo-tract)
+    Finished `release` profile [optimized] target(s) in 8.28s
