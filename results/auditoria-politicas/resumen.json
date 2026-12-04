@@ -1,0 +1,26 @@
+{
+ "pads": 728,
+ "pads_simetricos": 724,
+ "pads_cumplen_supuesto_tinyengine": 688,
+ "pads_un_consumidor_siguiente": 728,
+ "pads_cuantizacion_igual": 728,
+ "pads_tipos": [
+  "PAD"
+ ],
+ "dw": 467,
+ "dw_multiplicador_1": 467,
+ "dw_admite_in_situ": 462,
+ "dw_con_lector_posterior": 3,
+ "dw_sobre_entrada_del_modelo": 2,
+ "casos": {
+  "1 PAD(zp) + VALID frente a padding implícito, simétrico": true,
+  "2 PAD con 0 cuando zp=-5 frente a padding implícito": false,
+  "3 PAD asimétrico (0,1) stride 2 frente a fusión simétrica k//2": false,
+  "4 PAD asimétrico (0,1) frente a fusión con el relleno real": true,
+  "5 DW in situ por canales, stride 1, multiplicador 1": true,
+  "6 DW in situ por canales, stride 2, multiplicador 1": true,
+  "7 Lector posterior de la entrada tras DW in situ": false,
+  "8 DW con multiplicador 2": false,
+  "9 Memoria de la DW in situ": true
+ }
+}

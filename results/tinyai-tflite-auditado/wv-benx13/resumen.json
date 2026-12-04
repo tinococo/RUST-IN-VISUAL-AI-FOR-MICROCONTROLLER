@@ -1,0 +1,77 @@
+{
+  "modelo": "wv-benx13",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite",
+  "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+  "bytes_archivo": 97232,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      48,
+      48,
+      3
+    ],
+    "tipo": "UINT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2
+    ],
+    "tipo": "UINT8"
+  },
+  "operadores": 40,
+  "histograma": {
+    "CONV_2D": 16,
+    "PAD": 9,
+    "DEPTHWISE_CONV_2D": 8,
+    "ADD": 3,
+    "QUANTIZE": 2,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1
+  },
+  "MAC_total": 1674512,
+  "parametros": 39018,
+  "bytes_constantes": 43044,
+  "tensores_activacion": 41,
+  "pico_logico_B": 45072,
+  "paso_pico": 8,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d_2/Conv2D1",
+    "model/zero_padding2d_2/Pad"
+  ],
+  "arena_greedy_alineada_B": 45072,
+  "pads_total": 9,
+  "pads_espaciales_fusionables": 9,
+  "pads_compatibles_tinyengine": 9,
+  "pico_dw_in_situ_B": 45072,
+  "paso_pico_dw_in_situ": 8,
+  "depthwise_in_situ_dw_in_situ": 8,
+  "pico_pad_te_B": 27648,
+  "paso_pico_pad_te": 7,
+  "pico_pad_espacial_B": 27648,
+  "paso_pico_pad_espacial": 7,
+  "pico_pad_te_y_dw_B": 27648,
+  "paso_pico_pad_te_y_dw": 7,
+  "depthwise_in_situ_pad_te_y_dw": 8,
+  "pico_pad_espacial_y_dw_B": 27648,
+  "paso_pico_pad_espacial_y_dw": 7,
+  "depthwise_in_situ_pad_espacial_y_dw": 8,
+  "pico_pad_todos_y_dw_B": 27648,
+  "paso_pico_pad_todos_y_dw": 7,
+  "depthwise_in_situ_pad_todos_y_dw": 8,
+  "pico_convencion_tinyengine_B": 27648,
+  "paso_pico_convencion_tinyengine": 7,
+  "depthwise_in_situ_convencion_tinyengine": 8,
+  "sin_reutilizacion_B": 191968,
+  "operador_mas_MAC": {
+    "paso": 7,
+    "operador": "CONV_2D",
+    "MAC": 248832,
+    "salida": "[1, 24, 24, 36]"
+  },
+  "sha256_entrada_ref": "a894b4175896a1337d689a3de22ea90ef0bdb7c0752e9de3b8e25b86272a38f5",
+  "sha256_salida_ref": "79ff6cc879f63e707913a69504c94d035b6a308496a9783309ed170b7ec352d4"
+}

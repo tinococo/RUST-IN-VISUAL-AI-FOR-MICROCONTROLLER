@@ -1,0 +1,10 @@
+modelo,publicado_TinyEngine_kB,plan_arena_B,plan_im2col_B,plan_kernel_B,plan_total_B,plan_total_KiB,plan_total_kB,coincide_KiB,coincide_kB,sim_pr48_pad_dw_B,sim_pr48_sobre_arena,pico_logico_B,plan_sin_inplace_arena_B
+mcunet-vww0-oficial,59,57344,2592,864,60800,59.38,60.8,True,False,57344,1.0,111360,61440
+mcunet-vww1-oficial,92,89600,3528,864,93992,91.79,93.99,True,False,89600,1.0,161472,96000
+mcunet-vww2-oficial,174,165888,10952,864,177704,173.54,177.7,True,False,165888,1.0,298752,269568
+mcunet-in0,49,46080,2688,1296,50064,48.89,50.06,True,True,46080,1.0,87040,46080
+mcunet-in1,96,92160,5000,864,98024,95.73,98.02,True,False,92160,1.0,153728,92160
+mcunet-in2,215,204800,14112,864,219776,214.62,219.78,True,False,204800,1.0,382336,332800
+mcunet-in3,260,247808,17672,864,266344,260.1,266.34,True,False,247808,1.0,397920,371712
+mcunet-in4,416,409600,14792,1728,426120,416.13,426.12,True,False,409600,1.0,662208,512000
+proxyless-w03-r176,259,247808,16928,864,265600,259.38,265.6,True,False,247808,1.0,388992,309760
