@@ -181,7 +181,7 @@ F. Pizzolato, F. Pasti, y N. Bellotto, «Nano-U: Efficient Terrain Segmentation 
 
 ## Verificación pendiente
 
-- [ ] Contrastar los 20 registros con editorial, DOI o arXiv y registrar correcciones en #13.
+- [x] Contrastar los 20 registros con editorial, DOI o arXiv y registrar correcciones en #13: ver [verificación de las 20 referencias](verificacion-20.md) (4 de diciembre de 2026).
 - [ ] Extraer metodología de cada estudio con referencia a página, tabla o sección; distinguir mediciones de propuestas.
 - [ ] Vincular modelos, versiones, pesos y licencias a #5–#8 y técnicas a #14–#15.
 - [ ] Definir comparaciones reproducibles en #12 y #18; no atribuir resultados de host al ESP32-S3.
