@@ -1,0 +1,14 @@
+{
+  "python": "3.11.9",
+  "ortools": "9.14.6206",
+  "networkx": "3.5",
+  "pares_en_conflicto": 890,
+  "hash_csv": "fa8fd09842d8d6688d0c17f61643b2f9f06ab37cf7a09cd8ced65d500b4e9554",
+  "alineacion_B": 16,
+  "tensores": 249,
+  "pico_logico_B": 786432,
+  "cota_volumen_alineado_B": 786432,
+  "estado_cp_sat": "OPTIMAL",
+  "cota_cp_sat_B": 786432,
+  "limite_determinista": 10.0
+}

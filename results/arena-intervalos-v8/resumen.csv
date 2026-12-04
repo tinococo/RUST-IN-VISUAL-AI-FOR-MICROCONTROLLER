@@ -1,0 +1,5 @@
+metodo,arena_B,ahorro_vs_sin_reuso_B,exceso_sobre_cota_B
+sin_reuso,5527024,0,4740592
+intervalos_cronologicos,983040,4543984,196608
+greedy_por_tamano,786432,4740592,0
+cp_sat,786432,4740592,0
