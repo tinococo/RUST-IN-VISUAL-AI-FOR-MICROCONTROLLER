@@ -1,0 +1,138 @@
+{
+ "operador": "DEPTHWISE_CONV_2D paso 0",
+ "valores": 14400,
+ "otro_igual_a_tflite": 14364,
+ "multiplicadores": [
+  {
+   "escala_real": 0.004092794600217853,
+   "multiplicador_q31": 1125018813,
+   "shift": -7
+  },
+  {
+   "escala_real": 0.004985642492082787,
+   "multiplicador_q31": 1370442973,
+   "shift": -7
+  },
+  {
+   "escala_real": 0.0028130555340018116,
+   "multiplicador_q31": 1546493635,
+   "shift": -8
+  }
+ ],
+ "hipotesis": {
+  "tflite_entero_referencia": {
+   "igual_a_tflite": 14400,
+   "igual_al_otro": 14364
+  },
+  "float64_mitad_par": {
+   "igual_a_tflite": 14364,
+   "igual_al_otro": 14400
+  },
+  "float64_mitad_lejos_de_cero": {
+   "igual_a_tflite": 14364,
+   "igual_al_otro": 14400
+  },
+  "float64_mitad_hacia_arriba": {
+   "igual_a_tflite": 14364,
+   "igual_al_otro": 14400
+  },
+  "float32_mitad_par": {
+   "igual_a_tflite": 14364,
+   "igual_al_otro": 14400
+  }
+ },
+ "diferencias_cerca_de_mitad": {
+  "n": 36,
+  "distancia_max_a_0_5": 0.003898118835927278
+ },
+ "ejemplos": [
+  {
+   "pos": [
+    0,
+    67,
+    1
+   ],
+   "acumulador": 10931,
+   "producto_real": 54.498058080956945,
+   "tflite": -73,
+   "otro": -74
+  },
+  {
+   "pos": [
+    2,
+    41,
+    0
+   ],
+   "acumulador": 9651,
+   "producto_real": 39.4995606867025,
+   "tflite": -88,
+   "otro": -89
+  },
+  {
+   "pos": [
+    4,
+    18,
+    1
+   ],
+   "acumulador": 7922,
+   "producto_real": 39.49625982227984,
+   "tflite": -88,
+   "otro": -89
+  },
+  {
+   "pos": [
+    4,
+    48,
+    0
+   ],
+   "acumulador": 24555,
+   "producto_real": 100.49857140834938,
+   "tflite": -27,
+   "otro": -28
+  },
+  {
+   "pos": [
+    7,
+    15,
+    1
+   ],
+   "acumulador": 9326,
+   "producto_real": 46.49610188116407,
+   "tflite": -81,
+   "otro": -82
+  },
+  {
+   "pos": [
+    8,
+    24,
+    1
+   ],
+   "acumulador": 21160,
+   "producto_real": 105.49619513247177,
+   "tflite": -22,
+   "otro": -23
+  },
+  {
+   "pos": [
+    10,
+    49,
+    0
+   ],
+   "acumulador": 16003,
+   "producto_real": 65.49699198728631,
+   "tflite": -62,
+   "otro": -63
+  },
+  {
+   "pos": [
+    16,
+    17,
+    0
+   ],
+   "acumulador": 13560,
+   "producto_real": 55.49829477895409,
+   "tflite": -72,
+   "otro": -73
+  }
+ ]
+}
