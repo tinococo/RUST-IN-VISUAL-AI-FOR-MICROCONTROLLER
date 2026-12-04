@@ -1,0 +1,63 @@
+{
+  "modelo": "mcunet-in2",
+  "archivo": "../upstream/mcunet-release/mcunet-256kb-1mb_imagenet.tflite",
+  "sha256": "38c5d0794fa40196cb5c8da4fc64b116a33f448f3db721458916b54b1e4a11fb",
+  "bytes_archivo": 1010840,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      160,
+      160,
+      3
+    ],
+    "tipo": "INT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      1000
+    ],
+    "tipo": "INT8"
+  },
+  "operadores": 122,
+  "histograma": {
+    "PAD": 54,
+    "CONV_2D": 37,
+    "DEPTHWISE_CONV_2D": 18,
+    "ADD": 11,
+    "AVERAGE_POOL_2D": 1,
+    "RESHAPE": 1
+  },
+  "MAC_total": 67287200,
+  "parametros": 721648,
+  "bytes_constantes": 749616,
+  "tensores_activacion": 123,
+  "pico_logico_B": 382336,
+  "paso_pico": 15,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "blocks/1/mobile_inverted_conv/point_linear/bn/BatchNorm/FusedBatchNormV3",
+    "blocks/2/mobile_inverted_conv/depth_conv/conv/Pad",
+    "blocks/2/mobile_inverted_conv/inverted_bottleneck/Relu6"
+  ],
+  "arena_greedy_alineada_B": 382336,
+  "pico_dw_in_situ_B": 382336,
+  "paso_pico_dw_in_situ": 15,
+  "depthwise_in_situ_dw_in_situ": 18,
+  "pico_pad_fusionado_B": 332800,
+  "paso_pico_pad_fusionado": 16,
+  "pico_pad_y_dw_B": 204800,
+  "paso_pico_pad_y_dw": 8,
+  "depthwise_in_situ_pad_y_dw": 18,
+  "sin_reutilizacion_B": 4950524,
+  "operador_mas_MAC": {
+    "paso": 16,
+    "operador": "DEPTHWISE_CONV_2D",
+    "MAC": 7526400,
+    "salida": "[1, 40, 40, 96]"
+  },
+  "sha256_entrada_ref": "1a7c851f3b82a6173ff81cea514a860b08dfd58ad89570e59e18ad4615d3959d",
+  "sha256_salida_ref": "238ada9e012654f779483aadbf1903d396120a0332d55f3e59afbe446ca690db"
+}

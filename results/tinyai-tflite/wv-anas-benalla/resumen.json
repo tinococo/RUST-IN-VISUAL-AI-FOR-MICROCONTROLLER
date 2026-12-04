@@ -1,0 +1,62 @@
+{
+  "modelo": "wv-anas-benalla",
+  "archivo": "../upstream/Wake_Vision/model_zoo/wv_quality_anas_benalla.tflite",
+  "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "bytes_archivo": 107056,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      50,
+      50,
+      3
+    ],
+    "tipo": "UINT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2
+    ],
+    "tipo": "UINT8"
+  },
+  "operadores": 33,
+  "histograma": {
+    "CONV_2D": 15,
+    "DEPTHWISE_CONV_2D": 13,
+    "QUANTIZE": 2,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+  },
+  "MAC_total": 4882640,
+  "parametros": 48626,
+  "bytes_constantes": 52720,
+  "tensores_activacion": 34,
+  "pico_logico_B": 30000,
+  "paso_pico": 3,
+  "operador_pico": "DEPTHWISE_CONV_2D",
+  "vivos_en_pico": [
+    "model_1/relu_0_2/Relu;model_1/batch_normalization_0_1/FusedBatchNormV3;model_1/conv2d_0_0/BiasAdd/ReadVariableOp;model_1/conv2d_0_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_0_0/Conv2D1",
+    "model_1/depthwiseconv2d_1_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_1_0/depthwise;model_1/depthwiseconv2d_1_0/BiasAdd/ReadVariableOp"
+  ],
+  "arena_greedy_alineada_B": 30016,
+  "pico_dw_in_situ_B": 30000,
+  "paso_pico_dw_in_situ": 4,
+  "depthwise_in_situ_dw_in_situ": 13,
+  "pico_pad_fusionado_B": 30000,
+  "paso_pico_pad_fusionado": 3,
+  "pico_pad_y_dw_B": 30000,
+  "paso_pico_pad_y_dw": 4,
+  "depthwise_in_situ_pad_y_dw": 13,
+  "sin_reutilizacion_B": 160910,
+  "operador_mas_MAC": {
+    "paso": 2,
+    "operador": "CONV_2D",
+    "MAC": 1125000,
+    "salida": "[1, 25, 25, 24]"
+  },
+  "sha256_entrada_ref": "46e6dc2600662c334c755f1887ed77788955e19a5339b2a09b0615c953f879fc",
+  "sha256_salida_ref": "225bfe2f61a9db4b6cb3c7b6da9ae35d68f5a1b45867576a1a652c4eaf533a68"
+}

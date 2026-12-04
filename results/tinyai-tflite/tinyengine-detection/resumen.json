@@ -1,0 +1,66 @@
+{
+  "modelo": "tinyengine-detection",
+  "archivo": "../upstream/tinyengine/assets/detection.tflite",
+  "sha256": "ae2bf7c4d5a68def47db4c8181c051ad30d1d97ec7573555fd753faebe38ef53",
+  "bytes_archivo": 295744,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      128,
+      160,
+      3
+    ],
+    "tipo": "FLOAT32"
+  },
+  "salida": {
+    "forma": [
+      1,
+      4,
+      5,
+      18
+    ],
+    "tipo": "FLOAT32"
+  },
+  "operadores": 79,
+  "histograma": {
+    "CONV_2D": 39,
+    "DEPTHWISE_CONV_2D": 16,
+    "ADD": 11,
+    "PAD": 5,
+    "DEQUANTIZE": 3,
+    "RESIZE_NEAREST_NEIGHBOR": 2,
+    "MAX_POOL_2D": 2,
+    "QUANTIZE": 1
+  },
+  "MAC_total": 18296320,
+  "parametros": 163494,
+  "bytes_constantes": 175400,
+  "tensores_activacion": 80,
+  "pico_logico_B": 337024,
+  "paso_pico": 7,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "input.17_te_transform",
+    "input.17_te_transform_1_te_transform_2"
+  ],
+  "arena_greedy_alineada_B": 337024,
+  "pico_dw_in_situ_B": 337024,
+  "paso_pico_dw_in_situ": 7,
+  "depthwise_in_situ_dw_in_situ": 16,
+  "pico_pad_fusionado_B": 307200,
+  "paso_pico_pad_fusionado": 1,
+  "pico_pad_y_dw_B": 307200,
+  "paso_pico_pad_y_dw": 1,
+  "depthwise_in_situ_pad_y_dw": 16,
+  "sin_reutilizacion_B": 1598004,
+  "operador_mas_MAC": {
+    "paso": 6,
+    "operador": "CONV_2D",
+    "MAC": 2621440,
+    "salida": "[1, 64, 80, 32]"
+  },
+  "sha256_entrada_ref": "32cc531303cff36394321809138c5f53a61988958f06654f7a10dd3b7d8f0e69",
+  "sha256_salida_ref": "17f2a20e1269465951e78817ff540f54c45f9c4011b344c3b856aae956148b21"
+}

@@ -1,0 +1,10 @@
+modelo,pico_logico_kB,TFLM_publicado_kB,pico_pad_y_dw_kB,TinyEngine_publicado_kB,simulado_sobre_TinyEngine,operador_pico_base
+mcunet-vww0,111.4,163,57.3,59,0.972,PAD
+mcunet-vww1,161.5,220,89.6,92,0.974,PAD
+mcunet-vww2,298.8,385,165.9,174,0.953,PAD
+mcunet-in0,87.0,161,46.1,49,0.94,PAD
+mcunet-in1,153.7,219,92.2,96,0.96,PAD
+mcunet-in2,382.3,460,204.8,215,0.953,PAD
+mcunet-in3,397.9,493,247.8,260,0.953,PAD
+mcunet-in4,662.2,OOM,409.6,416,0.985,PAD
+proxyless-w0.3-r176,389.0,453,247.8,259,0.957,PAD
