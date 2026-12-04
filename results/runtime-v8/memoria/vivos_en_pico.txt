@@ -1,0 +1,10 @@
+PICO_B=6125948 evento=56 nodo=/model.1/conv/Conv.pad base=5303944 liberado_base=0 reservas_vivas_de_inferencia=13 bytes=822004
+{'direccion': '0x1b7999b82e0', 'bytes': 278784, 'nodo_creador': '/model.1/conv/Conv.pad', 'expuesta_como_salida_de': '', 'liberada_en': '/model.1/conv/Conv.pad'}
+{'direccion': '0x1b799241400', 'bytes': 278784, 'nodo_creador': '/model.1/conv/Conv.pad', 'expuesta_como_salida_de': '/model.1/conv/Conv.pad', 'liberada_en': '/model.1/conv/Conv.matmatmul'}
+{'direccion': '0x1b7996eca00', 'bytes': 262144, 'nodo_creador': '/model.0/conv/Conv.matmatmul', 'expuesta_como_salida_de': '/model.0/conv/Conv.matmatmul', 'liberada_en': '/model.1/conv/Conv.pad'}
+{'direccion': '0x1b7992e6ab0', 'bytes': 1184, 'nodo_creador': '/model.0/conv/Conv.matmatmul', 'expuesta_como_salida_de': '', 'liberada_en': '/model.1/conv/Conv.matmatmul'}
+{'direccion': '0x1b79969a380', 'bytes': 320, 'nodo_creador': '/model.0/conv/Conv.matmatmul', 'expuesta_como_salida_de': '', 'liberada_en': 'liberar_scratch_mmm'}
+{'direccion': '0x1b799686b60', 'bytes': 160, 'nodo_creador': '/model.0/conv/Conv.matmatmul', 'expuesta_como_salida_de': '', 'liberada_en': '/model.2/cv2/conv/Conv.einsum.concat-einsum-I.add-1'}
+{'direccion': '0x1b799685e50', 'bytes': 160, 'nodo_creador': '/model.0/conv/Conv.matmatmul', 'expuesta_como_salida_de': '', 'liberada_en': '/model.2/cv2/conv/Conv.einsum.concat-einsum-I.add-1'}
+{'direccion': '0x1b799687240', 'bytes': 160, 'nodo_creador': '/model.0/act/Mul', 'expuesta_como_salida_de': '', 'liberada_en': '/model.1/conv/Conv.pad'}
+SIMULACION_SIN_TEMPORAL_PAD: reservas_omitidas=117 bytes_omitidos=1294088 pico_simulado_B=5847196 crecimiento_simulado_B=543252 nodo=/model.1/conv/Conv.pad
