@@ -61,7 +61,6 @@ nav:
           - Simulación de arena de TinyissimoYOLO V8: model-analysis/simulacion-arena-intervalos.md
           - TinyissimoYOLO V1, V1-small y V5: model-analysis/tinyissimo-variantes.md
           - Runtime medido de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-runtime.md
-          - Ingeniería inversa de modelos TinyAI (TFLite): model-analysis/tinyai-tflite.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
