@@ -1,0 +1,2 @@
+   Compiling tinyissimo-tract v0.1.0 (D:\investigacion\NEUROYAMS-LAB\RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER\firmware\tinyissimo-tract)
+    Finished `release` profile [optimized] target(s) in 1.71s

@@ -1,0 +1,5 @@
+Nodos ONNX 313, grafo Tract 547, evaluados 435.
+Salidas con etiqueta ONNX preservada: 34 nodos Tract.
+Nodos Tract con correspondencia nominal: 545.
+SiLU, direcciones �nicas 2, bytes en sus interfaces 524288, Mul reutiliza Conv: True.
+Operadores del grafo optimizado: {'Source': 1, 'Pad': 39, 'LazyIm2col': 39, 'Const': 112, 'OptMatMul': 102, 'IntoShape': 48, 'Sigmoid': 66, 'OptMulUnicast': 65, 'OptMatMulPack': 51, 'OptAddUnicast': 8, 'MaxPool': 3, 'Resize': 2, 'Concat': 4, 'Softmax': 1, 'Slice': 2, 'OptSubUnicast': 2, 'OptMulByScalar': 1, 'Mul': 1}

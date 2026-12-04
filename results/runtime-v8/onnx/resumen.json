@@ -1,0 +1,24 @@
+{
+  "onnxruntime": "1.18.1",
+  "numpy": "1.26.4",
+  "python": "3.11.9",
+  "hilos_intra": 1,
+  "hilos_inter": 1,
+  "carga_ns": 153062100,
+  "primera_ns": 6905400,
+  "media_ns": 2157922.6666666665,
+  "desviacion_muestral_ns": 586797.7082330111,
+  "percentiles_ns": {
+    "p50": 2007150.0,
+    "p95": 3824555.000000001,
+    "p99": 4088619.0
+  },
+  "inferencias_por_s": 463.40863620692,
+  "nodos_perfilados": 300,
+  "error_max": 0.0,
+  "sha256": {
+    "tinyissimo-v8.onnx": "a88d3385d5e586d44664db1119e30bf776b8fae41067dd67ee7d448c65c7311e",
+    "input.f32": "53271450b7de0052d6d79bd58eb12d4ff87d0be5b971d785f8ffcea1181bceec",
+    "reference_onnx.f32": "6adaf6e4145fd4df879545a96c01ecd8d6934b8517dfad27961670adae3537dd"
+  }
+}

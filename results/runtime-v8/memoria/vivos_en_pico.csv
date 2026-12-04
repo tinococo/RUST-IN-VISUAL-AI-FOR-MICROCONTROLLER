@@ -1,0 +1,14 @@
+direccion,bytes,nodo_creador,expuesta_como_salida_de,liberada_en
+0x1b7999b82e0,278784,/model.1/conv/Conv.pad,,/model.1/conv/Conv.pad
+0x1b799241400,278784,/model.1/conv/Conv.pad,/model.1/conv/Conv.pad,/model.1/conv/Conv.matmatmul
+0x1b7996eca00,262144,/model.0/conv/Conv.matmatmul,/model.0/conv/Conv.matmatmul,/model.1/conv/Conv.pad
+0x1b7992e6ab0,1184,/model.0/conv/Conv.matmatmul,,/model.1/conv/Conv.matmatmul
+0x1b79969a380,320,/model.0/conv/Conv.matmatmul,,liberar_scratch_mmm
+0x1b799686b60,160,/model.0/conv/Conv.matmatmul,,/model.2/cv2/conv/Conv.einsum.concat-einsum-I.add-1
+0x1b799685e50,160,/model.0/conv/Conv.matmatmul,,/model.2/cv2/conv/Conv.einsum.concat-einsum-I.add-1
+0x1b799687240,160,/model.0/act/Mul,,/model.1/conv/Conv.pad
+0x1b79929d4b0,128,/model.1/conv/Conv.pad,,/model.1/conv/Conv.pad
+0x1b7991e8680,116,plan,,viva_al_final
+0x1b7991932e0,32,/model.0/act/Sigmoid,,viva_al_final
+0x1b799842fa0,16,/model.0/act/Mul,,viva_al_final
+0x1b7998430c0,16,/model.0/act/Mul,,viva_al_final

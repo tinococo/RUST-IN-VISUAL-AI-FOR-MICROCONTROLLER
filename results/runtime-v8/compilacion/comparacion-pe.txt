@@ -1,0 +1,33 @@
+A (histórico):    tinyissimo-tract.exe 16109568 B sha256=118d86ba7f78a797b0b350d48de03828a558c4e995ceb5422343d225fdcd7f42
+B (reconstruido): tinyissimo-tract.exe 16109568 B sha256=a73dc0bb14ba5781190dc5896301d9c12e4e55351eecd20db51cd54d34315a9f
+MISMO_TAMANO: True
+
+seccion,tamano_B,sha256_A,sha256_B,identica
+.text,13255168,b83ce550f22b2a85,b83ce550f22b2a85,True
+.rdata,2353152,17205c808ababf10,45891d226742e751,False
+.data,4096,1e5fc0c98abdf29f,1e5fc0c98abdf29f,True
+.pdata,435200,bed13fbb3a0def5a,bed13fbb3a0def5a,True
+.reloc,60928,c22387db5bc5760c,c22387db5bc5760c,True
+
+BYTES_DISTINTOS: 28
+RANGOS_DISTINTOS: 5
+clase,rangos,bytes_distintos
+cabecera.COFF.TimeDateStamp,1,3
+datos_debug.CODEVIEW,1,16
+directorio_debug,3,9
+
+Primeros rangos (offset_inicio,offset_fin,clase):
+0x00000108,0x0000010b,cabecera.COFF.TimeDateStamp
+0x00d47b84,0x00d47b87,directorio_debug
+0x00d47ba0,0x00d47ba3,directorio_debug
+0x00d47bbc,0x00d47bbf,directorio_debug
+0x00d47cf0,0x00d47d00,datos_debug.CODEVIEW
+
+A.COFF.TimeDateStamp=0x6b10f39c
+A.debug CODEVIEW timestamp=0x6b10f39c tam=45 guid=43a275d3d2d8c0429416702383877ea2 age=1 pdb=tinyissimo_tract.pdb
+A.debug VC_FEATURE timestamp=0x6b10f39c tam=20
+A.debug POGO timestamp=0x6b10f39c tam=796
+B.COFF.TimeDateStamp=0x6b11cc48
+B.debug CODEVIEW timestamp=0x6b11cc48 tam=45 guid=2c3a52a808219946a06cc82f2513972e age=1 pdb=tinyissimo_tract.pdb
+B.debug VC_FEATURE timestamp=0x6b11cc48 tam=20
+B.debug POGO timestamp=0x6b11cc48 tam=796

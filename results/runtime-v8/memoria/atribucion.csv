@@ -1,0 +1,5 @@
+clase,bytes_en_pico_global,pico_individual_B,bytes_al_final,nodo_pico_global
+previo,5303944,5303944,5303944,/model.1/conv/Conv.pad
+salida_FP32,540928,540928,32256,/model.1/conv/Conv.pad
+scratch_MMM,320,640,640,/model.1/conv/Conv.pad
+resto,280756,280756,14916,/model.1/conv/Conv.pad
