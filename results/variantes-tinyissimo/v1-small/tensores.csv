@@ -1,0 +1,130 @@
+tensor,forma,tipo,bytes,clase,productor,ultimo_uso,consumidores
+model.16.cv3.0.1.conv.bias,[24],float32,96,constante,1,59,[59]
+model.16.cv3.0.0.conv.bias,[24],float32,96,constante,2,56,[56]
+model.16.cv2.0.1.conv.bias,[16],float32,64,constante,3,52,[52]
+model.16.cv2.0.0.conv.bias,[16],float32,64,constante,4,49,[49]
+model.14.conv.bias,[128],float32,512,constante,5,43,[43]
+model.11.conv.bias,[64],float32,256,constante,6,36,[36]
+model.9.conv.bias,[64],float32,256,constante,7,32,[32]
+model.6.conv.bias,[32],float32,128,constante,8,25,[25]
+model.3.conv.bias,[16],float32,64,constante,9,18,[18]
+model.2.conv.bias,[16],float32,64,constante,10,15,[15]
+/model.0/conv/Conv_output_0,"[1, 16, 128, 128]",float32,1048576,activación,11,13,"[12, 13]"
+/model.0/act/Sigmoid_output_0,"[1, 16, 128, 128]",float32,1048576,activación,12,13,[13]
+/model.0/act/Mul_output_0,"[1, 16, 128, 128]",float32,1048576,activación,13,14,[14]
+/model.1/MaxPool_output_0,"[1, 16, 64, 64]",float32,262144,activación,14,15,[15]
+/model.2/conv/Conv_output_0,"[1, 16, 64, 64]",float32,262144,activación,15,17,"[16, 17]"
+/model.2/act/Sigmoid_output_0,"[1, 16, 64, 64]",float32,262144,activación,16,17,[17]
+/model.2/act/Mul_output_0,"[1, 16, 64, 64]",float32,262144,activación,17,18,[18]
+/model.3/conv/Conv_output_0,"[1, 16, 64, 64]",float32,262144,activación,18,20,"[19, 20]"
+/model.3/act/Sigmoid_output_0,"[1, 16, 64, 64]",float32,262144,activación,19,20,[20]
+/model.3/act/Mul_output_0,"[1, 16, 64, 64]",float32,262144,activación,20,21,[21]
+/model.4/MaxPool_output_0,"[1, 16, 32, 32]",float32,65536,activación,21,22,[22]
+/model.5/conv/Conv_output_0,"[1, 32, 32, 32]",float32,131072,activación,22,24,"[23, 24]"
+/model.5/act/Sigmoid_output_0,"[1, 32, 32, 32]",float32,131072,activación,23,24,[24]
+/model.5/act/Mul_output_0,"[1, 32, 32, 32]",float32,131072,activación,24,25,[25]
+/model.6/conv/Conv_output_0,"[1, 32, 32, 32]",float32,131072,activación,25,27,"[26, 27]"
+/model.6/act/Sigmoid_output_0,"[1, 32, 32, 32]",float32,131072,activación,26,27,[27]
+/model.6/act/Mul_output_0,"[1, 32, 32, 32]",float32,131072,activación,27,28,[28]
+/model.7/MaxPool_output_0,"[1, 32, 16, 16]",float32,32768,activación,28,29,[29]
+/model.8/conv/Conv_output_0,"[1, 64, 16, 16]",float32,65536,activación,29,31,"[30, 31]"
+/model.8/act/Sigmoid_output_0,"[1, 64, 16, 16]",float32,65536,activación,30,31,[31]
+/model.8/act/Mul_output_0,"[1, 64, 16, 16]",float32,65536,activación,31,32,[32]
+/model.9/conv/Conv_output_0,"[1, 64, 16, 16]",float32,65536,activación,32,34,"[33, 34]"
+/model.9/act/Sigmoid_output_0,"[1, 64, 16, 16]",float32,65536,activación,33,34,[34]
+/model.9/act/Mul_output_0,"[1, 64, 16, 16]",float32,65536,activación,34,35,[35]
+/model.10/MaxPool_output_0,"[1, 64, 8, 8]",float32,16384,activación,35,36,[36]
+/model.11/conv/Conv_output_0,"[1, 64, 8, 8]",float32,16384,activación,36,38,"[37, 38]"
+/model.11/act/Sigmoid_output_0,"[1, 64, 8, 8]",float32,16384,activación,37,38,[38]
+/model.11/act/Mul_output_0,"[1, 64, 8, 8]",float32,16384,activación,38,39,[39]
+/model.12/conv/Conv_output_0,"[1, 128, 8, 8]",float32,32768,activación,39,41,"[40, 41]"
+/model.12/act/Sigmoid_output_0,"[1, 128, 8, 8]",float32,32768,activación,40,41,[41]
+/model.12/act/Mul_output_0,"[1, 128, 8, 8]",float32,32768,activación,41,42,[42]
+/model.13/MaxPool_output_0,"[1, 128, 4, 4]",float32,8192,activación,42,43,[43]
+/model.14/conv/Conv_output_0,"[1, 128, 4, 4]",float32,8192,activación,43,45,"[44, 45]"
+/model.14/act/Sigmoid_output_0,"[1, 128, 4, 4]",float32,8192,activación,44,45,[45]
+/model.14/act/Mul_output_0,"[1, 128, 4, 4]",float32,8192,activación,45,46,[46]
+/model.15/conv/Conv_output_0,"[1, 24, 4, 4]",float32,1536,activación,46,48,"[47, 48]"
+/model.15/act/Sigmoid_output_0,"[1, 24, 4, 4]",float32,1536,activación,47,48,[48]
+/model.15/act/Mul_output_0,"[1, 24, 4, 4]",float32,1536,activación,48,56,"[49, 56]"
+/model.16/cv2.0/cv2.0.0/conv/Conv_output_0,"[1, 16, 4, 4]",float32,1024,activación,49,51,"[50, 51]"
+/model.16/cv2.0/cv2.0.0/act/Sigmoid_output_0,"[1, 16, 4, 4]",float32,1024,activación,50,51,[51]
+/model.16/cv2.0/cv2.0.0/act/Mul_output_0,"[1, 16, 4, 4]",float32,1024,activación,51,52,[52]
+/model.16/cv2.0/cv2.0.1/conv/Conv_output_0,"[1, 16, 4, 4]",float32,1024,activación,52,54,"[53, 54]"
+/model.16/cv2.0/cv2.0.1/act/Sigmoid_output_0,"[1, 16, 4, 4]",float32,1024,activación,53,54,[54]
+/model.16/cv2.0/cv2.0.1/act/Mul_output_0,"[1, 16, 4, 4]",float32,1024,activación,54,55,[55]
+/model.16/cv2.0/cv2.0.2/Conv_output_0,"[1, 16, 4, 4]",float32,1024,activación,55,63,[63]
+/model.16/cv3.0/cv3.0.0/conv/Conv_output_0,"[1, 24, 4, 4]",float32,1536,activación,56,58,"[57, 58]"
+/model.16/cv3.0/cv3.0.0/act/Sigmoid_output_0,"[1, 24, 4, 4]",float32,1536,activación,57,58,[58]
+/model.16/cv3.0/cv3.0.0/act/Mul_output_0,"[1, 24, 4, 4]",float32,1536,activación,58,59,[59]
+/model.16/cv3.0/cv3.0.1/conv/Conv_output_0,"[1, 24, 4, 4]",float32,1536,activación,59,61,"[60, 61]"
+/model.16/cv3.0/cv3.0.1/act/Sigmoid_output_0,"[1, 24, 4, 4]",float32,1536,activación,60,61,[61]
+/model.16/cv3.0/cv3.0.1/act/Mul_output_0,"[1, 24, 4, 4]",float32,1536,activación,61,62,[62]
+/model.16/cv3.0/cv3.0.2/Conv_output_0,"[1, 20, 4, 4]",float32,1280,activación,62,63,[63]
+/model.16/Concat_output_0,"[1, 36, 4, 4]",float32,2304,activación,63,65,[65]
+/model.16/Constant_output_0,[3],int64,24,constante,64,65,[65]
+/model.16/Reshape_output_0,"[1, 36, 16]",float32,2304,activación,65,66,[66]
+/model.16/Concat_1_output_0,"[1, 36, 16]",float32,2304,activación,66,68,[68]
+onnx::Split_101,[2],int64,16,constante,67,68,[68]
+/model.16/Split_output_0,"[1, 16, 16]",float32,1024,activación,68,70,[70]
+/model.16/Split_output_1,"[1, 20, 16]",float32,1280,activación,68,101,[101]
+/model.16/dfl/Constant_output_0,[4],int64,32,constante,69,70,[70]
+/model.16/dfl/Reshape_output_0,"[1, 4, 4, 16]",float32,1024,activación,70,71,[71]
+/model.16/dfl/Transpose_output_0,"[1, 4, 4, 16]",float32,1024,activación,71,72,[72]
+/model.16/dfl/Softmax_output_0,"[1, 4, 4, 16]",float32,1024,activación,72,73,[73]
+/model.16/dfl/conv/Conv_output_0,"[1, 1, 4, 16]",float32,256,activación,73,75,[75]
+/model.16/dfl/Constant_1_output_0,[3],int64,24,constante,74,75,[75]
+/model.16/dfl/Reshape_1_output_0,"[1, 4, 16]",float32,256,activación,75,89,"[76, 86, 89]"
+/model.16/Shape_output_0,[3],int64,24,activación,76,78,[78]
+/model.16/Constant_1_output_0,[1],int64,8,constante,77,89,"[78, 86, 89]"
+/model.16/Gather_output_0,[1],int64,8,activación,78,81,[81]
+/model.16/Constant_2_output_0,[1],int64,8,constante,79,86,[86]
+/model.16/Constant_3_output_0,[1],int64,8,constante,80,81,[81]
+/model.16/Add_output_0,[1],int64,8,activación,81,83,[83]
+/model.16/Constant_4_output_0,[1],int64,8,constante,82,83,[83]
+/model.16/Div_output_0,[1],int64,8,activación,83,88,"[85, 88]"
+/model.16/Constant_5_output_0,[1],int64,8,constante,84,85,[85]
+/model.16/Mul_output_0,[1],int64,8,activación,85,89,"[86, 89]"
+/model.16/Slice_output_0,"[1, 2, 16]",float32,128,activación,86,91,[91]
+/model.16/Constant_6_output_0,[1],int64,8,constante,87,88,[88]
+/model.16/Mul_1_output_0,[1],int64,8,activación,88,89,[89]
+/model.16/Slice_1_output_0,"[1, 2, 16]",float32,128,activación,89,93,[93]
+/model.16/Constant_7_output_0,"[1, 2, 16]",float32,128,constante,90,91,[91]
+/model.16/Sub_output_0,"[1, 2, 16]",float32,128,activación,91,97,"[94, 97]"
+/model.16/Constant_8_output_0,"[1, 2, 16]",float32,128,constante,92,93,[93]
+/model.16/Add_1_output_0,"[1, 2, 16]",float32,128,activación,93,97,"[94, 97]"
+/model.16/Add_2_output_0,"[1, 2, 16]",float32,128,activación,94,96,[96]
+/model.16/Constant_9_output_0,[],float32,4,constante,95,96,[96]
+/model.16/Div_1_output_0,"[1, 2, 16]",float32,128,activación,96,98,[98]
+/model.16/Sub_1_output_0,"[1, 2, 16]",float32,128,activación,97,98,[98]
+/model.16/Concat_2_output_0,"[1, 4, 16]",float32,256,activación,98,100,[100]
+/model.16/Constant_10_output_0,"[1, 16]",float32,64,constante,99,100,[100]
+/model.16/Mul_2_output_0,"[1, 4, 16]",float32,256,activación,100,102,[102]
+/model.16/Sigmoid_output_0,"[1, 20, 16]",float32,1280,activación,101,102,[102]
+output0,"[1, 24, 16]",float32,1536,activación,102,103,[]
+images,"[1, 3, 128, 128]",float32,196608,entrada,0,11,[11]
+model.0.conv.weight,"[16, 3, 3, 3]",float32,1728,inicializador,0,11,[11]
+model.0.conv.bias,[16],float32,64,inicializador,0,11,"[3, 4, 9, 10, 11]"
+model.2.conv.weight,"[16, 16, 3, 3]",float32,9216,inicializador,0,15,[15]
+model.3.conv.weight,"[16, 16, 3, 3]",float32,9216,inicializador,0,18,[18]
+model.5.conv.weight,"[32, 16, 3, 3]",float32,18432,inicializador,0,22,[22]
+model.5.conv.bias,[32],float32,128,inicializador,0,22,"[8, 22]"
+model.6.conv.weight,"[32, 32, 3, 3]",float32,36864,inicializador,0,25,[25]
+model.8.conv.weight,"[64, 32, 3, 3]",float32,73728,inicializador,0,29,[29]
+model.8.conv.bias,[64],float32,256,inicializador,0,29,"[6, 7, 29]"
+model.9.conv.weight,"[64, 64, 3, 3]",float32,147456,inicializador,0,32,[32]
+model.11.conv.weight,"[64, 64, 3, 3]",float32,147456,inicializador,0,36,[36]
+model.12.conv.weight,"[128, 64, 3, 3]",float32,294912,inicializador,0,39,[39]
+model.12.conv.bias,[128],float32,512,inicializador,0,39,"[5, 39]"
+model.14.conv.weight,"[128, 128, 3, 3]",float32,589824,inicializador,0,43,[43]
+model.15.conv.weight,"[24, 128, 1, 1]",float32,12288,inicializador,0,46,[46]
+model.15.conv.bias,[24],float32,96,inicializador,0,46,"[1, 2, 46]"
+model.16.cv2.0.0.conv.weight,"[16, 24, 3, 3]",float32,13824,inicializador,0,49,[49]
+model.16.cv2.0.1.conv.weight,"[16, 16, 3, 3]",float32,9216,inicializador,0,52,[52]
+model.16.cv2.0.2.weight,"[16, 16, 1, 1]",float32,1024,inicializador,0,55,[55]
+model.16.cv2.0.2.bias,[16],float32,64,inicializador,0,55,[55]
+model.16.cv3.0.0.conv.weight,"[24, 24, 3, 3]",float32,20736,inicializador,0,56,[56]
+model.16.cv3.0.1.conv.weight,"[24, 24, 3, 3]",float32,20736,inicializador,0,59,[59]
+model.16.cv3.0.2.weight,"[20, 24, 1, 1]",float32,1920,inicializador,0,62,[62]
+model.16.cv3.0.2.bias,[20],float32,80,inicializador,0,62,[62]
+model.16.dfl.conv.weight,"[1, 4, 1, 1]",float32,16,inicializador,0,73,[73]

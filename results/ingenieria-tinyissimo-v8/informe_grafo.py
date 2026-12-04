@@ -12,7 +12,7 @@ def table(rows, fields):
     return f'<div class="tabla"><table><thead><tr>{heading}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
 
-def render(dest, rows, tensors, memory, reuse, summary):
+def render(dest, rows, tensors, memory, reuse, summary, nombre="TinyissimoYOLO V8", posiciones=336):
     peak = max(memory, key=lambda item: item["bytes_simultaneos"])
     names = json.loads(peak["vivos"])
     at_peak = [t for t in tensors if t["tensor"] in names]
@@ -23,10 +23,10 @@ def render(dest, rows, tensors, memory, reuse, summary):
         ("Memoria por paso", memory, ["paso","operador","bytes_simultaneos","vivos"]),
         ("Buffers candidatos", reuse, ["paso","salida","candidato","ultimo_uso","capacidad_B","necesarios_B","modalidad"])
     ]
-    parts = ["""<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TinyissimoYOLO V8 · Grafo ONNX</title>
+    parts = ["""<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MODELO · Grafo ONNX</title>
 <style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:auto;padding:2rem;max-width:100rem;color:#182e35;background:#f7faf9}h1,h2{line-height:1.2}a{color:#00677b}details{margin:1em 0}summary{cursor:pointer;font-weight:650}input{font:inherit;padding:.4em;margin:.5em}table{border-collapse:collapse;background:white;font:14px/1.35 system-ui}.tabla{max-height:65vh;overflow:auto}th,td{border:1px solid #d3dfdf;padding:.4em .6em;text-align:left}th{position:sticky;top:0;background:#dfebed}td{max-width:52rem;overflow-wrap:anywhere}iframe{width:100%;height:45vh;background:white;border:1px solid #c7d2d3}</style>
-<main><h1>TinyissimoYOLO V8 · Grafo ONNX</h1>""",
-        f"<p>Entrada FP32 1 × 3 × 128 × 128. La red produce 24 valores por cada una de las 336 posiciones. Sus {len(rows)} nodos contienen {summary['MAC_conv']:,} MAC nominales de convolución.</p>".replace(","," "),
+<main><h1>MODELO · Grafo ONNX</h1>""".replace("MODELO", escape(nombre)),
+        f"<p>Entrada FP32 1 × 3 × 128 × 128. La red produce 24 valores por cada una de las {posiciones} posiciones. Sus {len(rows)} nodos contienen {summary['MAC_conv']:,} MAC nominales de convolución.</p>".replace(","," "),
         '<p><a href="resumen.json">Versiones, hashes y validación numérica</a> · <a href="nodos.csv">Nodos CSV</a> · <a href="tensores.csv">Tensores CSV</a> · <a href="memoria.csv">Memoria CSV</a> · <a href="reutilizacion.csv">Reutilización CSV</a></p>',
         '<h2>Dependencias entre operadores</h2><p>La lectura avanza hacia abajo. Una línea sale del borde derecho del productor y vuelve al borde del consumidor por encima de su centro. Cada bifurcación conserva el mismo tensor. Las entradas externas y los inicializadores se identifican por nombre en la tabla de nodos. El SVG incluye los nombres completos al pasar el puntero.</p><iframe title="Grafo de todos los operadores" src="grafo.svg"></iframe> <a href="grafo.svg">Abrir el grafo completo</a>',
         f"<h2>Pico de activaciones</h2><p>En el paso {peak['paso']} ({peak['operador']}) coinciden {len(names)} buffers, con un total de <b>{peak['bytes_simultaneos']} bytes</b>. El orden es el serial del archivo. La salida se reserva antes de liberar las entradas. Los intervalos incluyen el último consumidor.</p>",

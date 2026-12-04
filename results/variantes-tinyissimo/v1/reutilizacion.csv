@@ -1,0 +1,117 @@
+paso,salida,candidato,ultimo_uso,capacidad_B,necesarios_B,modalidad
+12,/model.0/act/Mul_output_0,/model.0/conv/Conv_output_0,12,2097152,2097152,in-place elemental condicional
+12,/model.0/act/Mul_output_0,/model.0/act/Sigmoid_output_0,12,2097152,2097152,in-place elemental condicional
+13,/model.1/MaxPool_output_0,/model.0/conv/Conv_output_0,12,2097152,524288,intervalos disjuntos
+14,/model.2/conv/Conv_output_0,/model.0/act/Mul_output_0,13,2097152,524288,intervalos disjuntos
+15,/model.2/act/Sigmoid_output_0,/model.1/MaxPool_output_0,14,524288,524288,intervalos disjuntos
+16,/model.2/act/Mul_output_0,/model.1/MaxPool_output_0,14,524288,524288,intervalos disjuntos
+16,/model.2/act/Mul_output_0,/model.2/conv/Conv_output_0,16,524288,524288,in-place elemental condicional
+16,/model.2/act/Mul_output_0,/model.2/act/Sigmoid_output_0,16,524288,524288,in-place elemental condicional
+17,/model.3/conv/Conv_output_0,/model.2/conv/Conv_output_0,16,524288,524288,intervalos disjuntos
+18,/model.3/act/Sigmoid_output_0,/model.2/act/Mul_output_0,17,524288,524288,intervalos disjuntos
+19,/model.3/act/Mul_output_0,/model.2/act/Mul_output_0,17,524288,524288,intervalos disjuntos
+19,/model.3/act/Mul_output_0,/model.3/conv/Conv_output_0,19,524288,524288,in-place elemental condicional
+19,/model.3/act/Mul_output_0,/model.3/act/Sigmoid_output_0,19,524288,524288,in-place elemental condicional
+20,/model.4/MaxPool_output_0,/model.3/conv/Conv_output_0,19,524288,131072,intervalos disjuntos
+21,/model.5/conv/Conv_output_0,/model.3/act/Mul_output_0,20,524288,262144,intervalos disjuntos
+22,/model.5/act/Sigmoid_output_0,/model.3/act/Mul_output_0,20,524288,262144,intervalos disjuntos
+23,/model.5/act/Mul_output_0,/model.3/act/Mul_output_0,20,524288,262144,intervalos disjuntos
+23,/model.5/act/Mul_output_0,/model.5/conv/Conv_output_0,23,262144,262144,in-place elemental condicional
+23,/model.5/act/Mul_output_0,/model.5/act/Sigmoid_output_0,23,262144,262144,in-place elemental condicional
+24,/model.6/conv/Conv_output_0,/model.5/conv/Conv_output_0,23,262144,262144,intervalos disjuntos
+25,/model.6/act/Sigmoid_output_0,/model.5/act/Mul_output_0,24,262144,262144,intervalos disjuntos
+26,/model.6/act/Mul_output_0,/model.5/act/Mul_output_0,24,262144,262144,intervalos disjuntos
+26,/model.6/act/Mul_output_0,/model.6/conv/Conv_output_0,26,262144,262144,in-place elemental condicional
+26,/model.6/act/Mul_output_0,/model.6/act/Sigmoid_output_0,26,262144,262144,in-place elemental condicional
+27,/model.7/MaxPool_output_0,/model.4/MaxPool_output_0,21,131072,65536,intervalos disjuntos
+28,/model.8/conv/Conv_output_0,/model.4/MaxPool_output_0,21,131072,131072,intervalos disjuntos
+29,/model.8/act/Sigmoid_output_0,/model.4/MaxPool_output_0,21,131072,131072,intervalos disjuntos
+30,/model.8/act/Mul_output_0,/model.4/MaxPool_output_0,21,131072,131072,intervalos disjuntos
+30,/model.8/act/Mul_output_0,/model.8/conv/Conv_output_0,30,131072,131072,in-place elemental condicional
+30,/model.8/act/Mul_output_0,/model.8/act/Sigmoid_output_0,30,131072,131072,in-place elemental condicional
+31,/model.9/conv/Conv_output_0,/model.8/conv/Conv_output_0,30,131072,131072,intervalos disjuntos
+32,/model.9/act/Sigmoid_output_0,/model.8/act/Mul_output_0,31,131072,131072,intervalos disjuntos
+33,/model.9/act/Mul_output_0,/model.8/act/Mul_output_0,31,131072,131072,intervalos disjuntos
+33,/model.9/act/Mul_output_0,/model.9/conv/Conv_output_0,33,131072,131072,in-place elemental condicional
+33,/model.9/act/Mul_output_0,/model.9/act/Sigmoid_output_0,33,131072,131072,in-place elemental condicional
+34,/model.10/MaxPool_output_0,/model.7/MaxPool_output_0,28,65536,32768,intervalos disjuntos
+35,/model.11/conv/Conv_output_0,/model.7/MaxPool_output_0,28,65536,32768,intervalos disjuntos
+36,/model.11/act/Sigmoid_output_0,/model.10/MaxPool_output_0,35,32768,32768,intervalos disjuntos
+37,/model.11/act/Mul_output_0,/model.10/MaxPool_output_0,35,32768,32768,intervalos disjuntos
+37,/model.11/act/Mul_output_0,/model.11/conv/Conv_output_0,37,32768,32768,in-place elemental condicional
+37,/model.11/act/Mul_output_0,/model.11/act/Sigmoid_output_0,37,32768,32768,in-place elemental condicional
+38,/model.12/conv/Conv_output_0,/model.11/conv/Conv_output_0,37,32768,32768,intervalos disjuntos
+39,/model.12/act/Sigmoid_output_0,/model.11/act/Mul_output_0,38,32768,32768,intervalos disjuntos
+40,/model.12/act/Mul_output_0,/model.11/act/Mul_output_0,38,32768,32768,intervalos disjuntos
+40,/model.12/act/Mul_output_0,/model.12/conv/Conv_output_0,40,32768,32768,in-place elemental condicional
+40,/model.12/act/Mul_output_0,/model.12/act/Sigmoid_output_0,40,32768,32768,in-place elemental condicional
+41,/model.13/MaxPool_output_0,/model.12/conv/Conv_output_0,40,32768,8192,intervalos disjuntos
+42,/model.14/conv/Conv_output_0,/model.12/act/Mul_output_0,41,32768,16384,intervalos disjuntos
+43,/model.14/act/Sigmoid_output_0,/model.12/act/Mul_output_0,41,32768,16384,intervalos disjuntos
+44,/model.14/act/Mul_output_0,/model.12/act/Mul_output_0,41,32768,16384,intervalos disjuntos
+44,/model.14/act/Mul_output_0,/model.14/conv/Conv_output_0,44,16384,16384,in-place elemental condicional
+44,/model.14/act/Mul_output_0,/model.14/act/Sigmoid_output_0,44,16384,16384,in-place elemental condicional
+45,/model.15/conv/Conv_output_0,/model.13/MaxPool_output_0,42,8192,1536,intervalos disjuntos
+46,/model.15/act/Sigmoid_output_0,/model.13/MaxPool_output_0,42,8192,1536,intervalos disjuntos
+47,/model.15/act/Mul_output_0,/model.13/MaxPool_output_0,42,8192,1536,intervalos disjuntos
+47,/model.15/act/Mul_output_0,/model.15/conv/Conv_output_0,47,1536,1536,in-place elemental condicional
+47,/model.15/act/Mul_output_0,/model.15/act/Sigmoid_output_0,47,1536,1536,in-place elemental condicional
+48,/model.16/cv2.0/cv2.0.0/conv/Conv_output_0,/model.15/conv/Conv_output_0,47,1536,1024,intervalos disjuntos
+49,/model.16/cv2.0/cv2.0.0/act/Sigmoid_output_0,/model.15/conv/Conv_output_0,47,1536,1024,intervalos disjuntos
+50,/model.16/cv2.0/cv2.0.0/act/Mul_output_0,/model.15/conv/Conv_output_0,47,1536,1024,intervalos disjuntos
+50,/model.16/cv2.0/cv2.0.0/act/Mul_output_0,/model.16/cv2.0/cv2.0.0/conv/Conv_output_0,50,1024,1024,in-place elemental condicional
+50,/model.16/cv2.0/cv2.0.0/act/Mul_output_0,/model.16/cv2.0/cv2.0.0/act/Sigmoid_output_0,50,1024,1024,in-place elemental condicional
+51,/model.16/cv2.0/cv2.0.1/conv/Conv_output_0,/model.16/cv2.0/cv2.0.0/conv/Conv_output_0,50,1024,1024,intervalos disjuntos
+52,/model.16/cv2.0/cv2.0.1/act/Sigmoid_output_0,/model.16/cv2.0/cv2.0.0/act/Mul_output_0,51,1024,1024,intervalos disjuntos
+53,/model.16/cv2.0/cv2.0.1/act/Mul_output_0,/model.16/cv2.0/cv2.0.0/act/Mul_output_0,51,1024,1024,intervalos disjuntos
+53,/model.16/cv2.0/cv2.0.1/act/Mul_output_0,/model.16/cv2.0/cv2.0.1/conv/Conv_output_0,53,1024,1024,in-place elemental condicional
+53,/model.16/cv2.0/cv2.0.1/act/Mul_output_0,/model.16/cv2.0/cv2.0.1/act/Sigmoid_output_0,53,1024,1024,in-place elemental condicional
+54,/model.16/cv2.0/cv2.0.2/Conv_output_0,/model.16/cv2.0/cv2.0.1/conv/Conv_output_0,53,1024,1024,intervalos disjuntos
+55,/model.16/cv3.0/cv3.0.0/conv/Conv_output_0,/model.15/conv/Conv_output_0,47,1536,1536,intervalos disjuntos
+56,/model.16/cv3.0/cv3.0.0/act/Sigmoid_output_0,/model.15/act/Mul_output_0,55,1536,1536,intervalos disjuntos
+57,/model.16/cv3.0/cv3.0.0/act/Mul_output_0,/model.15/act/Mul_output_0,55,1536,1536,intervalos disjuntos
+57,/model.16/cv3.0/cv3.0.0/act/Mul_output_0,/model.16/cv3.0/cv3.0.0/conv/Conv_output_0,57,1536,1536,in-place elemental condicional
+57,/model.16/cv3.0/cv3.0.0/act/Mul_output_0,/model.16/cv3.0/cv3.0.0/act/Sigmoid_output_0,57,1536,1536,in-place elemental condicional
+58,/model.16/cv3.0/cv3.0.1/conv/Conv_output_0,/model.16/cv3.0/cv3.0.0/conv/Conv_output_0,57,1536,1536,intervalos disjuntos
+59,/model.16/cv3.0/cv3.0.1/act/Sigmoid_output_0,/model.16/cv3.0/cv3.0.0/act/Mul_output_0,58,1536,1536,intervalos disjuntos
+60,/model.16/cv3.0/cv3.0.1/act/Mul_output_0,/model.16/cv3.0/cv3.0.0/act/Mul_output_0,58,1536,1536,intervalos disjuntos
+60,/model.16/cv3.0/cv3.0.1/act/Mul_output_0,/model.16/cv3.0/cv3.0.1/conv/Conv_output_0,60,1536,1536,in-place elemental condicional
+60,/model.16/cv3.0/cv3.0.1/act/Mul_output_0,/model.16/cv3.0/cv3.0.1/act/Sigmoid_output_0,60,1536,1536,in-place elemental condicional
+61,/model.16/cv3.0/cv3.0.2/Conv_output_0,/model.16/cv3.0/cv3.0.1/conv/Conv_output_0,60,1536,1280,intervalos disjuntos
+62,/model.16/Concat_output_0,/model.13/MaxPool_output_0,42,8192,2304,intervalos disjuntos
+64,/model.16/Reshape_output_0,/model.13/MaxPool_output_0,42,8192,2304,intervalos disjuntos
+65,/model.16/Concat_1_output_0,/model.16/Concat_output_0,64,2304,2304,intervalos disjuntos
+67,/model.16/Split_output_0,/model.16/cv2.0/cv2.0.2/Conv_output_0,62,1024,1024,intervalos disjuntos
+67,/model.16/Split_output_1,/model.16/cv3.0/cv3.0.2/Conv_output_0,62,1280,1280,intervalos disjuntos
+69,/model.16/dfl/Reshape_output_0,/model.16/cv2.0/cv2.0.2/Conv_output_0,62,1024,1024,intervalos disjuntos
+70,/model.16/dfl/Transpose_output_0,/model.16/Split_output_0,69,1024,1024,intervalos disjuntos
+71,/model.16/dfl/Softmax_output_0,/model.16/dfl/Reshape_output_0,70,1024,1024,intervalos disjuntos
+72,/model.16/dfl/conv/Conv_output_0,/model.16/dfl/Transpose_output_0,71,1024,256,intervalos disjuntos
+74,/model.16/dfl/Reshape_1_output_0,/model.16/dfl/Softmax_output_0,72,1024,256,intervalos disjuntos
+75,/model.16/Shape_output_0,/model.16/dfl/conv/Conv_output_0,74,256,24,intervalos disjuntos
+77,/model.16/Gather_output_0,/model.16/dfl/conv/Conv_output_0,74,256,8,intervalos disjuntos
+80,/model.16/Add_output_0,/model.16/Shape_output_0,77,24,8,intervalos disjuntos
+80,/model.16/Add_output_0,/model.16/Gather_output_0,80,8,8,in-place elemental condicional
+82,/model.16/Div_output_0,/model.16/Gather_output_0,80,8,8,intervalos disjuntos
+82,/model.16/Div_output_0,/model.16/Add_output_0,82,8,8,in-place elemental condicional
+84,/model.16/Mul_output_0,/model.16/Add_output_0,82,8,8,intervalos disjuntos
+85,/model.16/Slice_output_0,/model.16/dfl/conv/Conv_output_0,74,256,128,intervalos disjuntos
+87,/model.16/Mul_1_output_0,/model.16/Add_output_0,82,8,8,intervalos disjuntos
+87,/model.16/Mul_1_output_0,/model.16/Div_output_0,87,8,8,in-place elemental condicional
+88,/model.16/Slice_1_output_0,/model.16/dfl/conv/Conv_output_0,74,256,128,intervalos disjuntos
+90,/model.16/Sub_output_0,/model.16/dfl/Reshape_1_output_0,88,256,128,intervalos disjuntos
+90,/model.16/Sub_output_0,/model.16/Slice_output_0,90,128,128,in-place elemental condicional
+92,/model.16/Add_1_output_0,/model.16/Slice_output_0,90,128,128,intervalos disjuntos
+92,/model.16/Add_1_output_0,/model.16/Slice_1_output_0,92,128,128,in-place elemental condicional
+93,/model.16/Add_2_output_0,/model.16/Slice_1_output_0,92,128,128,intervalos disjuntos
+95,/model.16/Div_1_output_0,/model.16/Slice_1_output_0,92,128,128,intervalos disjuntos
+95,/model.16/Div_1_output_0,/model.16/Add_2_output_0,95,128,128,in-place elemental condicional
+96,/model.16/Sub_1_output_0,/model.16/Add_2_output_0,95,128,128,intervalos disjuntos
+96,/model.16/Sub_1_output_0,/model.16/Add_1_output_0,96,128,128,in-place elemental condicional
+96,/model.16/Sub_1_output_0,/model.16/Sub_output_0,96,128,128,in-place elemental condicional
+97,/model.16/Concat_2_output_0,/model.16/dfl/Reshape_1_output_0,88,256,256,intervalos disjuntos
+99,/model.16/Mul_2_output_0,/model.16/dfl/Reshape_1_output_0,88,256,256,intervalos disjuntos
+99,/model.16/Mul_2_output_0,/model.16/Concat_2_output_0,99,256,256,in-place elemental condicional
+100,/model.16/Sigmoid_output_0,/model.16/cv3.0/cv3.0.2/Conv_output_0,62,1280,1280,intervalos disjuntos
+100,/model.16/Sigmoid_output_0,/model.16/Split_output_1,100,1280,1280,in-place elemental condicional
+101,output0,/model.16/cv3.0/cv3.0.1/act/Mul_output_0,61,1536,1536,intervalos disjuntos

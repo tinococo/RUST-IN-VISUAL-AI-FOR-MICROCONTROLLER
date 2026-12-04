@@ -1,0 +1,7 @@
+variante,posiciones,referencia,valores,error_maximo,fuera_de_tolerancia
+v1,16,pytorch,384,1.2514647e-8,0
+v1,16,onnx,384,2.9802322e-8,0
+v1-small,16,pytorch,384,1.2514647e-8,0
+v1-small,16,onnx,384,2.9802322e-8,0
+v5,336,pytorch,8064,3.9715815e-8,0
+v5,336,onnx,8064,3.8146973e-6,0

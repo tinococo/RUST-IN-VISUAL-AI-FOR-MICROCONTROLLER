@@ -69,6 +69,7 @@ def diagram(nodes, tensors, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nombre", default="TinyissimoYOLO V8")
     parser.add_argument("modelo", type=Path)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--salida", type=Path, default=Path(__file__).parent)
@@ -202,7 +203,7 @@ def main():
                                           capacidad_B=a["bytes"], necesarios_B=t["bytes"], modalidad="in-place elemental condicional"))
     write_csv(dest / "reutilizacion.csv", reuse)
     diagram(rows, tensors, dest / "grafo.svg")
-    render(dest, rows, list(tensors.values()), memory, reuse, summary)
+    render(dest, rows, list(tensors.values()), memory, reuse, summary, args.nombre, actual.shape[-1])
     (dest / "resumen.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
 
