@@ -15,6 +15,6 @@ date: 2026-12-04
 
 **Explicación de Rust.** `validar_variantes.rs` recorre las variantes, carga `modelo.onnx` con `tract_onnx::onnx().model_for_path`, fija la forma de entrada, optimiza el plan y compara cada valor con las referencias `.f32` usando `|a-b| <= atol + rtol·|b|`. El error se propaga con `TractResult` y el operador `?`.
 
-**Resultados.** V1 tiene un pico lógico de 6 291 456 B, ocho veces el de V8, porque su primera Conv trabaja a 128×128 con 32 canales antes del `MaxPool2d`. V1-small tiene 3 145 728 B y V5 786 432 B, igual que V8. Ninguno de los 9216 valores comparados en Rust quedó fuera de tolerancia.
+**Resultados.** V1 tiene un pico lógico de 6 291 456 B, ocho veces el de V8, porque su primera Conv trabaja a 128×128 con 32 canales antes del `MaxPool2d`. V1-small tiene 3 145 728 B y V5 786 432 B, igual que V8. En Rust se compararon 8832 valores por referencia (17 664 comparaciones con PyTorch y ONNX Runtime) y ninguno quedó fuera de tolerancia.
 
 **Limitaciones.** Pesos sin entrenar, una entrada sintética, FP32 y host x86-64. Faltan el perfil del runtime por variante, el INT8 y la medición en el ESP32-S3.
