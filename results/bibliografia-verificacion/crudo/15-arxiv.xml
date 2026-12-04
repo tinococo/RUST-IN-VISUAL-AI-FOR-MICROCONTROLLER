@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/7P9+wXMDd+AaNUMGhq6uFBCohuM</id>
+  <title>arXiv Query: search_query=&amp;id_list=2409.18866&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-04T16:45:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2409.18866" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2409.18866v1</id>
+    <title>MCUBench: A Benchmark of Tiny Object Detectors on MCUs</title>
+    <updated>2024-09-27T16:02:56Z</updated>
+    <link href="https://arxiv.org/abs/2409.18866v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.18866v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce MCUBench, a benchmark featuring over 100 YOLO-based object detection models evaluated on the VOC dataset across seven different MCUs. This benchmark provides detailed data on average precision, latency, RAM, and Flash usage for various input resolutions and YOLO-based one-stage detectors. By conducting a controlled comparison with a fixed training pipeline, we collect comprehensive performance metrics. Our Pareto-optimal analysis shows that integrating modern detection heads and training techniques allows various YOLO architectures, including legacy models like YOLOv3, to achieve a highly efficient tradeoff between mean Average Precision (mAP) and latency. MCUBench serves as a valuable tool for benchmarking the MCU performance of contemporary object detectors and aids in model selection based on specific constraints.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-27T16:02:56Z</published>
+    <arxiv:comment>Code and data are available at https://github.com/Deeplite/deeplite-torch-zoo</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Sudhakar Sah</name>
+    </author>
+    <author>
+      <name>Darshan C. Ganji</name>
+    </author>
+    <author>
+      <name>Matteo Grimaldi</name>
+    </author>
+    <author>
+      <name>Ravish Kumar</name>
+    </author>
+    <author>
+      <name>Alexander Hoffman</name>
+    </author>
+    <author>
+      <name>Honnesh Rohmetra</name>
+    </author>
+    <author>
+      <name>Ehsan Saboori</name>
+    </author>
+  </entry>
+</feed>

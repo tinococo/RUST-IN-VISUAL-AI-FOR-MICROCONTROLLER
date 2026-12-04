@@ -1,0 +1,39 @@
+tinyissimo-v8: sin descarga (se regenera o no es redistribuible)
+tinyissimo-v1: sin descarga (se regenera o no es redistribuible)
+tinyissimo-v1-small: sin descarga (se regenera o no es redistribuible)
+tinyissimo-v5: sin descarga (se regenera o no es redistribuible)
+colabnas-k2-c3: ya existe, coincide
+colabnas-k4-c5: ya existe, coincide
+colabnas-k8-c5: ya existe, coincide
+mcunet-10fps-vww: ya existe, coincide
+mcunet-5fps-vww: ya existe, coincide
+mcunet-320kb-1mb-vww: ya existe, coincide
+micronets-vww2-50: ya existe, coincide
+micronets-vww3-128: ya existe, coincide
+micronets-vww4-128: ya existe, coincide
+mobilenetv2-wv: ya existe, coincide
+wv-anas-benalla: ya existe, coincide
+wv-apighetti: ya existe, coincide
+wv-benx13: ya existe, coincide
+wv-cezar: ya existe, coincide
+wv-mohammad-hallaq: ya existe, coincide
+wv-samy: ya existe, coincide
+wv-ymac: ya existe, coincide
+tinyengine-vww: ya existe, coincide
+tinyengine-mcunetv2-large: ya existe, coincide
+tinyengine-detection: ya existe, coincide
+mcunet-in0: ya existe, coincide
+mcunet-in1: ya existe, coincide
+mcunet-in2: ya existe, coincide
+mcunet-in3: ya existe, coincide
+mcunet-in4: ya existe, coincide
+mbv2-w035-r144: ya existe, coincide
+proxyless-w03-r176: ya existe, coincide
+mcunet-vww0-oficial: ya existe, coincide
+mcunet-vww1-oficial: ya existe, coincide
+mcunet-vww2-oficial: ya existe, coincide
+micronets-vww2-oficial: descargado y verificado (280384 B)
+micronets-vww3-oficial: descargado y verificado (542400 B)
+micronets-vww4-oficial: descargado y verificado (490336 B)
+nanou-botanicgarden: descargado y verificado (34136 B)
+nanou-tinyagri: descargado y verificado (34136 B)

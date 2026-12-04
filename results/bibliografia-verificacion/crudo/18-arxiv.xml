@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/H/rGoE+2Tau6472HsrJb1YOccn0</id>
+  <title>arXiv Query: search_query=&amp;id_list=2405.00892&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-04T16:45:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2405.00892" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2405.00892v6</id>
+    <title>Wake Vision: A Tailored Dataset and Benchmark Suite for TinyML Computer Vision Applications</title>
+    <updated>2026-04-30T18:09:59Z</updated>
+    <link href="https://arxiv.org/abs/2405.00892v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.00892v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tiny machine learning (TinyML) co-locates models with sensors on microcontrollers, where small models (which are disproportionately sensitive to label noise) and bespoke binary tasks (which lack standard benchmarks) make general-purpose dataset practices a poor fit. Visual Wake Words (VWW), the prior standard TinyML person detection benchmark, contains roughly 123K images and has an estimated label error rate of 7.8%, which limits its usefulness for production-grade systems. Manual labeling, however, is prohibitively expensive for the scale and diversity of TinyML use cases. We address this gap with the Wake Vision pipeline, an automated method for generating and curating large-scale binary classification datasets for TinyML. We use data-centric TinyML for the dataset construction, curation, and lifecycle methods that produce the large, well-curated datasets these systems require. The pipeline combines label fusion across image-level and bounding-box sources, confidence-, area-, and depiction-aware filtering, label correction on the evaluation splits, and automatic generation of fine-grained benchmark subsets. Applying it to person detection, we release Wake Vision, a dataset of almost 6M images (close to 100x more person images than VWW) with a manually relabeled validation and test set at a 2.2% label error rate. Models trained on Wake Vision improve test accuracy by up to 6.6% over VWW across MobileNetV2, MCUNet, MicroNets, and ColabNAS architectures, and match or exceed VWW-trained models on 13 of 16 fine-grained subsets covering perceived gender, perceived age, distance, lighting, and depictions. The advantage holds under distribution shift on three out-of-distribution datasets covering driving and overhead-surveillance imagery. All artifacts are released under CC-BY 4.0 through TensorFlow Datasets and Hugging Face.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-01T22:33:45Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Colby Banbury</name>
+    </author>
+    <author>
+      <name>Emil Njor</name>
+    </author>
+    <author>
+      <name>Andrea Mattia Garavagno</name>
+    </author>
+    <author>
+      <name>Mark Mazumder</name>
+    </author>
+    <author>
+      <name>Matthew Stewart</name>
+    </author>
+    <author>
+      <name>Pete Warden</name>
+    </author>
+    <author>
+      <name>Manjunath Kudlur</name>
+    </author>
+    <author>
+      <name>Nat Jeffries</name>
+    </author>
+    <author>
+      <name>Xenofon Fafoutis</name>
+    </author>
+    <author>
+      <name>Vijay Janapa Reddi</name>
+    </author>
+  </entry>
+</feed>

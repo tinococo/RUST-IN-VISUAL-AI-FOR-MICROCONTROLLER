@@ -1,0 +1,71 @@
+modelo,inplace,ops_tflite,pad_tflite,capas_tinyengine,pad_restantes,arena_B,im2col_B,kernel_B,total_B,error
+colabnas-k2-c3,True,13,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+colabnas-k2-c3,False,13,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+colabnas-k4-c5,True,17,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+colabnas-k4-c5,False,17,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+colabnas-k8-c5,True,17,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+colabnas-k8-c5,False,17,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+mcunet-10fps-vww,True,99,42,,,,,,,NotImplementedError: Unsupported SHAPE
+mcunet-10fps-vww,False,99,42,,,,,,,NotImplementedError: Unsupported SHAPE
+mcunet-5fps-vww,True,106,45,,,,,,,NotImplementedError: Unsupported SHAPE
+mcunet-5fps-vww,False,106,45,,,,,,,NotImplementedError: Unsupported SHAPE
+mcunet-320kb-1mb-vww,True,155,66,,,,,,,NotImplementedError: Unsupported SHAPE
+mcunet-320kb-1mb-vww,False,155,66,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww2-50,True,76,5,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww2-50,False,76,5,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww3-128,True,76,5,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww3-128,False,76,5,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww4-128,True,79,8,,,,,,,NotImplementedError: Unsupported SHAPE
+micronets-vww4-128,False,79,8,,,,,,,NotImplementedError: Unsupported SHAPE
+mobilenetv2-wv,True,72,4,,,,,,,NotImplementedError: Unsupported SOFTMAX
+mobilenetv2-wv,False,72,4,,,,,,,NotImplementedError: Unsupported SOFTMAX
+wv-anas-benalla,True,33,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+wv-anas-benalla,False,33,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+wv-apighetti,True,14,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()
+wv-apighetti,False,14,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()
+wv-benx13,True,40,9,28,0,27648,1352,648,29648,
+wv-benx13,False,40,9,28,0,27648,1352,648,29648,
+wv-cezar,True,22,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+wv-cezar,False,22,0,,,,,,,NotImplementedError: Unsupported SOFTMAX
+wv-mohammad-hallaq,True,66,0,63,0,76800,3528,1728,82056,
+wv-mohammad-hallaq,False,66,0,63,0,102400,3528,1728,107656,
+wv-samy,True,14,0,11,0,70400,1152,23040,94592,
+wv-samy,False,14,0,11,0,70400,1152,23040,94592,
+wv-ymac,True,22,0,19,0,27500,5408,0,32908,
+wv-ymac,False,22,0,19,0,27500,5408,0,32908,
+tinyengine-vww,True,63,4,55,0,89600,3528,864,93992,
+tinyengine-vww,False,63,4,55,0,96000,3528,864,100392,
+tinyengine-mcunetv2-large,True,163,5,115,0,1404928,25992,864,1431784,
+tinyengine-mcunetv2-large,False,163,5,115,0,1505280,25992,864,1532136,
+tinyengine-detection,True,79,5,70,0,245760,10824,864,257448,
+tinyengine-detection,False,79,5,70,0,245760,10824,864,257448,
+mcunet-in0,True,101,45,55,0,46080,2688,1296,50064,
+mcunet-in0,False,101,45,55,0,46080,2688,1296,50064,
+mcunet-in1,True,94,42,51,0,92160,5000,864,98024,
+mcunet-in1,False,94,42,51,0,92160,5000,864,98024,
+mcunet-in2,True,122,54,67,0,204800,14112,864,219776,
+mcunet-in2,False,122,54,67,0,332800,14112,864,347776,
+mcunet-in3,True,122,54,67,0,247808,17672,864,266344,
+mcunet-in3,False,122,54,67,0,371712,17672,864,390248,
+mcunet-in4,True,115,51,63,0,409600,14792,1728,426120,
+mcunet-in4,False,115,51,63,0,512000,14792,1728,528520,
+mbv2-w035-r144,True,117,52,64,0,290304,10952,864,302120,
+mbv2-w035-r144,False,117,52,64,0,311040,10952,864,322856,
+proxyless-w03-r176,True,138,61,76,0,247808,16928,864,265600,
+proxyless-w03-r176,False,138,61,76,0,309760,16928,864,327552,
+mcunet-vww0-oficial,True,94,42,51,0,57344,2592,864,60800,
+mcunet-vww0-oficial,False,94,42,51,0,61440,2592,864,64896,
+mcunet-vww1-oficial,True,101,45,55,0,89600,3528,864,93992,
+mcunet-vww1-oficial,False,101,45,55,0,96000,3528,864,100392,
+mcunet-vww2-oficial,True,150,66,83,0,165888,10952,864,177704,
+mcunet-vww2-oficial,False,150,66,83,0,269568,10952,864,281384,
+micronets-vww2-oficial,True,71,5,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+micronets-vww2-oficial,False,71,5,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+micronets-vww3-oficial,True,71,5,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+micronets-vww3-oficial,False,71,5,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+micronets-vww4-oficial,True,74,8,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+micronets-vww4-oficial,False,74,8,,,,,,,UnboundLocalError: cannot access local variable 'pad_h' where it is not associated with a value
+nanou-botanicgarden,True,35,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()
+nanou-botanicgarden,False,35,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()
+nanou-tinyagri,True,35,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()
+nanou-tinyagri,False,35,0,,,,,,,TypeError: object of type 'numpy.float64' has no len()

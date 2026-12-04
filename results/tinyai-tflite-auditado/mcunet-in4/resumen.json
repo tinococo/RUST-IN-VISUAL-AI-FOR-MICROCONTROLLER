@@ -1,0 +1,76 @@
+{
+  "modelo": "mcunet-in4",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/mcunet-release/mcunet-512kb-2mb_imagenet.tflite",
+  "sha256": "1ad36261efdc5185d5236e7f8306a9481d9044c56cbb72f9230fbc67ba13545e",
+  "bytes_archivo": 2088096,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      160,
+      160,
+      3
+    ],
+    "tipo": "INT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      1000
+    ],
+    "tipo": "INT8"
+  },
+  "operadores": 115,
+  "histograma": {
+    "PAD": 51,
+    "CONV_2D": 35,
+    "DEPTHWISE_CONV_2D": 17,
+    "ADD": 10,
+    "AVERAGE_POOL_2D": 1,
+    "RESHAPE": 1
+  },
+  "MAC_total": 125874400,
+  "parametros": 1721936,
+  "bytes_constantes": 1758688,
+  "tensores_activacion": 116,
+  "pico_logico_B": 662208,
+  "paso_pico": 9,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "blocks/1/mobile_inverted_conv/depth_conv/conv/Pad",
+    "blocks/1/mobile_inverted_conv/inverted_bottleneck/Relu6"
+  ],
+  "arena_greedy_alineada_B": 662208,
+  "pads_total": 51,
+  "pads_espaciales_fusionables": 51,
+  "pads_compatibles_tinyengine": 51,
+  "pico_dw_in_situ_B": 662208,
+  "paso_pico_dw_in_situ": 9,
+  "depthwise_in_situ_dw_in_situ": 17,
+  "pico_pad_te_B": 422400,
+  "paso_pico_pad_te": 16,
+  "pico_pad_espacial_B": 422400,
+  "paso_pico_pad_espacial": 16,
+  "pico_pad_te_y_dw_B": 409600,
+  "paso_pico_pad_te_y_dw": 8,
+  "depthwise_in_situ_pad_te_y_dw": 17,
+  "pico_pad_espacial_y_dw_B": 409600,
+  "paso_pico_pad_espacial_y_dw": 8,
+  "depthwise_in_situ_pad_espacial_y_dw": 17,
+  "pico_pad_todos_y_dw_B": 409600,
+  "paso_pico_pad_todos_y_dw": 8,
+  "depthwise_in_situ_pad_todos_y_dw": 17,
+  "pico_convencion_tinyengine_B": 409600,
+  "paso_pico_convencion_tinyengine": 8,
+  "depthwise_in_situ_convencion_tinyengine": 17,
+  "sin_reutilizacion_B": 6475644,
+  "operador_mas_MAC": {
+    "paso": 112,
+    "operador": "CONV_2D",
+    "MAC": 6144000,
+    "salida": "[1, 5, 5, 320]"
+  },
+  "sha256_entrada_ref": "1a7c851f3b82a6173ff81cea514a860b08dfd58ad89570e59e18ad4615d3959d",
+  "sha256_salida_ref": "63a0aac74556623953d01de73bc33ae56e2195a6900b19cc9b28ee481127635a"
+}

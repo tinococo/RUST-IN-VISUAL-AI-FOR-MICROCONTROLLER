@@ -1,0 +1,10 @@
+caso,resultado_igual,conclusion
+"1 PAD(zp) + VALID frente a padding implícito, simétrico",True,equivalente
+2 PAD con 0 cuando zp=-5 frente a padding implícito,False,NO equivalente: el relleno debe ser el zero point
+"3 PAD asimétrico (0,1) stride 2 frente a fusión simétrica k//2",False,"NO equivalente: formas (3, 3, 4) y (4, 4, 4)"
+"4 PAD asimétrico (0,1) frente a fusión con el relleno real",True,equivalente si el kernel admite padding asimétrico
+"5 DW in situ por canales, stride 1, multiplicador 1",True,equivalente
+"6 DW in situ por canales, stride 2, multiplicador 1",True,equivalente
+7 Lector posterior de la entrada tras DW in situ,False,NO seguro: la DW debe ser el último lector de su entrada
+8 DW con multiplicador 2,False,"NO aplicable: 3 canales de entrada, 6 de salida"
+9 Memoria de la DW in situ,True,N + H*W = 147 + 49 B frente a 2N = 294 B

@@ -50,6 +50,7 @@ nav:
   - Investigación:
       - Literatura: literature/index.md
       - Selección de 20 referencias: literature/seleccion-20.md
+      - Verificación de las 20 referencias: literature/verificacion-20.md
       - Monitor bibliográfico: literature/bibliography-monitor.md
       - Monitor inicial: literature/monitor.md
       - Análisis de modelos:
@@ -61,6 +62,9 @@ nav:
           - Simulación de arena de TinyissimoYOLO V8: model-analysis/simulacion-arena-intervalos.md
           - TinyissimoYOLO V1, V1-small y V5: model-analysis/tinyissimo-variantes.md
           - Runtime medido de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-runtime.md
+          - Inventario físico de modelos: model-analysis/inventario-modelos.md
+          - Estado de los modelos: model-analysis/estado-modelos.md
+          - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md

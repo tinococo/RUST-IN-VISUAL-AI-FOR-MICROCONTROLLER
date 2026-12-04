@@ -1,0 +1,79 @@
+{
+  "modelo": "tinyengine-vww",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/tinyengine/assets/vww.tflite",
+  "sha256": "dfd1a2bec6f170299cba46d797eb7392aca207faa8a26004fffedcdca76befcb",
+  "bytes_archivo": 613840,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      80,
+      80,
+      3
+    ],
+    "tipo": "FLOAT32"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2
+    ],
+    "tipo": "FLOAT32"
+  },
+  "operadores": 63,
+  "histograma": {
+    "CONV_2D": 30,
+    "DEPTHWISE_CONV_2D": 15,
+    "ADD": 8,
+    "PAD": 4,
+    "MEAN": 2,
+    "QUANTIZE": 1,
+    "TRANSPOSE": 1,
+    "FULLY_CONNECTED": 1,
+    "DEQUANTIZE": 1
+  },
+  "MAC_total": 11578816,
+  "parametros": 426634,
+  "bytes_constantes": 445128,
+  "tensores_activacion": 64,
+  "pico_logico_B": 161472,
+  "paso_pico": 7,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "input.17_te_transform_1_te_transform_2",
+    "input.17_te_transform"
+  ],
+  "arena_greedy_alineada_B": 161472,
+  "pads_total": 4,
+  "pads_espaciales_fusionables": 4,
+  "pads_compatibles_tinyengine": 4,
+  "pico_dw_in_situ_B": 161472,
+  "paso_pico_dw_in_situ": 7,
+  "depthwise_in_situ_dw_in_situ": 15,
+  "pico_pad_te_B": 96000,
+  "paso_pico_pad_te": 1,
+  "pico_pad_espacial_B": 96000,
+  "paso_pico_pad_espacial": 1,
+  "pico_pad_te_y_dw_B": 96000,
+  "paso_pico_pad_te_y_dw": 1,
+  "depthwise_in_situ_pad_te_y_dw": 15,
+  "pico_pad_espacial_y_dw_B": 96000,
+  "paso_pico_pad_espacial_y_dw": 1,
+  "depthwise_in_situ_pad_espacial_y_dw": 15,
+  "pico_pad_todos_y_dw_B": 96000,
+  "paso_pico_pad_todos_y_dw": 1,
+  "depthwise_in_situ_pad_todos_y_dw": 15,
+  "pico_convencion_tinyengine_B": 89600,
+  "paso_pico_convencion_tinyengine": 6,
+  "depthwise_in_situ_convencion_tinyengine": 15,
+  "sin_reutilizacion_B": 722702,
+  "operador_mas_MAC": {
+    "paso": 3,
+    "operador": "CONV_2D",
+    "MAC": 691200,
+    "salida": "[1, 40, 40, 16]"
+  },
+  "sha256_entrada_ref": "e79b8efa15d920e47c7a9b2f047d870c294f44bbbbd6c7096db1ebb31ae68fe0",
+  "sha256_salida_ref": "a729fb3f7a1460bc428246ffd3e789beef8aff8f81b0da53a9bd93f3d4123dfc"
+}
