@@ -1,0 +1,17 @@
+CpSolverResponse summary:
+status: OPTIMAL
+objective: 49152
+best_bound: 49152
+integers: 0
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
+lp_iterations: 0
+walltime: 0.0992437
+usertime: 0.0992438
+deterministic_time: 0.0067659
+gap_integral: 0
+solution_fingerprint: 0xaa872876e11706e
