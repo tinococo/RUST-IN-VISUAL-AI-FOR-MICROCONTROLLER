@@ -57,6 +57,7 @@ nav:
           - TinyissimoYOLO V8: model-analysis/tinyissimoyolo-v8.md
           - Reconstrucción de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-reconstruccion.md
           - Diagnóstico de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-diagnostico.md
+          - TinyissimoYOLO V1, V1-small y V5: model-analysis/tinyissimo-variantes.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
