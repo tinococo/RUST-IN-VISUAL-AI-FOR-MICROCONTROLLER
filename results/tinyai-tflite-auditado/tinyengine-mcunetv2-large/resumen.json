@@ -1,0 +1,80 @@
+{
+  "modelo": "tinyengine-mcunetv2-large",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/tinyengine/assets/mcunetv2_large.tflite",
+  "sha256": "3dedeab64f5a2c03455e9af783a0195f7e4aad47e67b42c383c6954944a4e4af",
+  "bytes_archivo": 2286048,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "tipo": "FLOAT32"
+  },
+  "salida": {
+    "forma": [
+      1,
+      1000
+    ],
+    "tipo": "FLOAT32"
+  },
+  "operadores": 163,
+  "histograma": {
+    "CONV_2D": 61,
+    "MEAN": 28,
+    "MUL": 26,
+    "ADD": 23,
+    "DEPTHWISE_CONV_2D": 16,
+    "PAD": 5,
+    "QUANTIZE": 1,
+    "TRANSPOSE": 1,
+    "FULLY_CONNECTED": 1,
+    "DEQUANTIZE": 1
+  },
+  "MAC_total": 216815264,
+  "parametros": 1799208,
+  "bytes_constantes": 1850546,
+  "tensores_activacion": 164,
+  "pico_logico_B": 2451840,
+  "paso_pico": 6,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "input.19_te_transform_1_te_transform_2",
+    "input.19_te_transform"
+  ],
+  "arena_greedy_alineada_B": 2451840,
+  "pads_total": 5,
+  "pads_espaciales_fusionables": 5,
+  "pads_compatibles_tinyengine": 5,
+  "pico_dw_in_situ_B": 2451840,
+  "paso_pico_dw_in_situ": 6,
+  "depthwise_in_situ_dw_in_situ": 16,
+  "pico_pad_te_B": 1505280,
+  "paso_pico_pad_te": 7,
+  "pico_pad_espacial_B": 1505280,
+  "paso_pico_pad_espacial": 7,
+  "pico_pad_te_y_dw_B": 1404928,
+  "paso_pico_pad_te_y_dw": 5,
+  "depthwise_in_situ_pad_te_y_dw": 16,
+  "pico_pad_espacial_y_dw_B": 1404928,
+  "paso_pico_pad_espacial_y_dw": 5,
+  "depthwise_in_situ_pad_espacial_y_dw": 16,
+  "pico_pad_todos_y_dw_B": 1404928,
+  "paso_pico_pad_todos_y_dw": 5,
+  "depthwise_in_situ_pad_todos_y_dw": 16,
+  "pico_convencion_tinyengine_B": 1404928,
+  "paso_pico_convencion_tinyengine": 5,
+  "depthwise_in_situ_convencion_tinyengine": 16,
+  "sin_reutilizacion_B": 8867564,
+  "operador_mas_MAC": {
+    "paso": 5,
+    "operador": "CONV_2D",
+    "MAC": 19267584,
+    "salida": "[1, 112, 112, 96]"
+  },
+  "sha256_entrada_ref": "c9781a1d7a39384d92d8515f2c438fd98d33212ba48a628a73ef946babefdaa7",
+  "sha256_salida_ref": "fcc3ce2f0d3e7c302fb8bd7ab6acdaad25756094c68a0c7217528c3824d2aca5"
+}

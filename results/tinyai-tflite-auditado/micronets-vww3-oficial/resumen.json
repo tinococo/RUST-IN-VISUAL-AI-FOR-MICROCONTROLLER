@@ -1,0 +1,77 @@
+{
+  "modelo": "micronets-vww3-oficial",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/mlzoo-micronets/vww3_128_128_INT8.tflite",
+  "sha256": "121956b236b8567a723179e1a53ad4baf5253199b7b5be0268260814d9901d2c",
+  "bytes_archivo": 542400,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      128,
+      128,
+      1
+    ],
+    "tipo": "INT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2
+    ],
+    "tipo": "INT8"
+  },
+  "operadores": 71,
+  "histograma": {
+    "CONV_2D": 37,
+    "DEPTHWISE_CONV_2D": 17,
+    "ADD": 10,
+    "PAD": 5,
+    "AVERAGE_POOL_2D": 1,
+    "RESHAPE": 1
+  },
+  "MAC_total": 22565040,
+  "parametros": 266829,
+  "bytes_constantes": 284722,
+  "tensores_activacion": 72,
+  "pico_logico_B": 71680,
+  "paso_pico": 9,
+  "operador_pico": "DEPTHWISE_CONV_2D",
+  "vivos_en_pico": [
+    "FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_13/StatefulPartitionedCall/FusedBatchNormV3;Conv2D;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_20/PartitionedCall/Conv2D1",
+    "Relu6;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_23/PartitionedCall/Relu6;FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_15/StatefulPartitionedCall/FusedBatchNormV3;FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_23/StatefulPartitionedCall/FusedBatchNormV3;depthwise;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_36/PartitionedCall/depthwise;Conv2D;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_22/PartitionedCall/Conv2D",
+    "Relu6;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_26/PartitionedCall/Relu6;FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_17/StatefulPartitionedCall/FusedBatchNormV3;FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_23/StatefulPartitionedCall/FusedBatchNormV3;depthwise;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_36/PartitionedCall/depthwise;depthwise;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_25/PartitionedCall/depthwise"
+  ],
+  "arena_greedy_alineada_B": 75264,
+  "pads_total": 5,
+  "pads_espaciales_fusionables": 0,
+  "pads_compatibles_tinyengine": 0,
+  "pico_dw_in_situ_B": 61440,
+  "paso_pico_dw_in_situ": 5,
+  "depthwise_in_situ_dw_in_situ": 17,
+  "pico_pad_te_B": 71680,
+  "paso_pico_pad_te": 9,
+  "pico_pad_espacial_B": 71680,
+  "paso_pico_pad_espacial": 9,
+  "pico_pad_te_y_dw_B": 61440,
+  "paso_pico_pad_te_y_dw": 5,
+  "depthwise_in_situ_pad_te_y_dw": 17,
+  "pico_pad_espacial_y_dw_B": 61440,
+  "paso_pico_pad_espacial_y_dw": 5,
+  "depthwise_in_situ_pad_espacial_y_dw": 17,
+  "pico_pad_todos_y_dw_B": 61440,
+  "paso_pico_pad_todos_y_dw": 5,
+  "depthwise_in_situ_pad_todos_y_dw": 17,
+  "pico_convencion_tinyengine_B": 61440,
+  "paso_pico_convencion_tinyengine": 5,
+  "depthwise_in_situ_convencion_tinyengine": 17,
+  "sin_reutilizacion_B": 822644,
+  "operador_mas_MAC": {
+    "paso": 25,
+    "operador": "CONV_2D",
+    "MAC": 1409024,
+    "salida": "[1, 16, 16, 172]"
+  },
+  "sha256_entrada_ref": "f99359a6a6b8c05a34a20b95f62f28168d0db445776a7c4234bfa13b80bac0b8",
+  "sha256_salida_ref": "6d6baf8ce98479ae176aa4ecc3d5001dd776a8025814b271b9e995ea168fcc67"
+}
