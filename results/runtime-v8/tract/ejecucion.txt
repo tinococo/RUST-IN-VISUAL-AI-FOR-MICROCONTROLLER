@@ -1,0 +1,1 @@
+Nodos optimizados: 547; nodos ejecutados por pasada: 435; repeticiones: 30; error absoluto máximo: 7.6293945e-6
