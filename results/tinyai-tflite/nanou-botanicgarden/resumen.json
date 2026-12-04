@@ -1,0 +1,62 @@
+{
+  "modelo": "nanou-botanicgarden",
+  "archivo": "../upstream/Nano-U/models/BotanicGarden/nanou.tflite",
+  "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+  "bytes_archivo": 34136,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      60,
+      80,
+      3
+    ],
+    "tipo": "INT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      60,
+      80,
+      1
+    ],
+    "tipo": "INT8"
+  },
+  "operadores": 35,
+  "histograma": {
+    "CONV_2D": 15,
+    "DEPTHWISE_CONV_2D": 14,
+    "MAX_POOL_2D": 3,
+    "RESIZE_NEAREST_NEIGHBOR": 3
+  },
+  "MAC_total": 2399200,
+  "parametros": 3351,
+  "bytes_constantes": 4239,
+  "tensores_activacion": 36,
+  "pico_logico_B": 76800,
+  "paso_pico": 31,
+  "operador_pico": "DEPTHWISE_CONV_2D",
+  "vivos_en_pico": [
+    "nano_u/quant_dec3_up/resize/ResizeNearestNeighbor",
+    "nano_u/quant_dec3_conv_a_relu1/Relu;nano_u/quant_dec3_conv_a_bn1/FusedBatchNormV3;nano_u/quant_dec3_conv_a_dw/depthwise1"
+  ],
+  "arena_greedy_alineada_B": 76800,
+  "pico_dw_in_situ_B": 57600,
+  "paso_pico_dw_in_situ": 32,
+  "depthwise_in_situ_dw_in_situ": 13,
+  "pico_pad_fusionado_B": 76800,
+  "paso_pico_pad_fusionado": 31,
+  "pico_pad_y_dw_B": 57600,
+  "paso_pico_pad_y_dw": 32,
+  "depthwise_in_situ_pad_y_dw": 13,
+  "sin_reutilizacion_B": 378400,
+  "operador_mas_MAC": {
+    "paso": 31,
+    "operador": "DEPTHWISE_CONV_2D",
+    "MAC": 345600,
+    "salida": "[1, 60, 80, 8]"
+  },
+  "sha256_entrada_ref": "8c48360721738d787d5931cb9078da017ef25f98ee9e541ae500acce2b1f5b62",
+  "sha256_salida_ref": "d78537f77948bc04ea6402f2438a2140eb84d60e71e2379465ebac1f96d28447"
+}

@@ -49,6 +49,7 @@ nav:
   - Diario de investigación: journal/index.md
   - Investigación:
       - Literatura: literature/index.md
+      - Selección de 20 referencias: literature/seleccion-20.md
       - Monitor bibliográfico: literature/bibliography-monitor.md
       - Monitor inicial: literature/monitor.md
       - Análisis de modelos:
@@ -58,6 +59,9 @@ nav:
           - Reconstrucción de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-reconstruccion.md
           - Diagnóstico de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-diagnostico.md
           - Simulación de arena de TinyissimoYOLO V8: model-analysis/simulacion-arena-intervalos.md
+          - TinyissimoYOLO V1, V1-small y V5: model-analysis/tinyissimo-variantes.md
+          - Runtime medido de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-runtime.md
+          - Ingeniería inversa de modelos TinyAI (TFLite): model-analysis/tinyai-tflite.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md

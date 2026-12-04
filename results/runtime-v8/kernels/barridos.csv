@@ -1,0 +1,9 @@
+nodo,paneles,scratch_B,mediana_ns
+/model.4/m.0/cv1/conv/Conv.lazyIm2col,43,5216,7900.0
+/model.4/m.0/cv2/conv/Conv.lazyIm2col,43,5216,8100.0
+/model.4/m.1/cv1/conv/Conv.lazyIm2col,43,5216,7900.0
+/model.4/m.1/cv2/conv/Conv.lazyIm2col,43,5216,7900.0
+/model.6/m.0/cv1/conv/Conv.lazyIm2col,11,10400,4200.0
+/model.6/m.0/cv2/conv/Conv.lazyIm2col,11,10400,4200.0
+/model.6/m.1/cv1/conv/Conv.lazyIm2col,11,10400,4200.0
+/model.6/m.1/cv2/conv/Conv.lazyIm2col,11,10400,4000.0
