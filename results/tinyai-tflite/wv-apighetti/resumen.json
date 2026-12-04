@@ -1,0 +1,64 @@
+{
+  "modelo": "wv-apighetti",
+  "archivo": "../upstream/Wake_Vision/model_zoo/wv_quality_apighetti.tflite",
+  "sha256": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+  "bytes_archivo": 285040,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      50,
+      50,
+      3
+    ],
+    "tipo": "UINT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      1
+    ],
+    "tipo": "UINT8"
+  },
+  "operadores": 14,
+  "histograma": {
+    "CONV_2D": 3,
+    "MAX_POOL_2D": 3,
+    "QUANTIZE": 2,
+    "DEPTHWISE_CONV_2D": 2,
+    "FULLY_CONNECTED": 2,
+    "ADD": 1,
+    "RESHAPE": 1
+  },
+  "MAC_total": 628109,
+  "parametros": 276087,
+  "bytes_constantes": 276872,
+  "tensores_activacion": 15,
+  "pico_logico_B": 45000,
+  "paso_pico": 3,
+  "operador_pico": "MAX_POOL_2D",
+  "vivos_en_pico": [
+    "AllValuesQuantize/FakeQuantWithMinMaxVars;AllValuesQuantize/FakeQuantWithMinMaxVars/ReadVariableOp;AllValuesQuantize/FakeQuantWithMinMaxVars/ReadVariableOp_1",
+    "Relu;FusedBatchNormV3;BiasAdd/ReadVariableOp;BiasAdd;Conv2D",
+    "MaxPool"
+  ],
+  "arena_greedy_alineada_B": 45008,
+  "pico_dw_in_situ_B": 45000,
+  "paso_pico_dw_in_situ": 3,
+  "depthwise_in_situ_dw_in_situ": 2,
+  "pico_pad_fusionado_B": 45000,
+  "paso_pico_pad_fusionado": 3,
+  "pico_pad_y_dw_B": 45000,
+  "paso_pico_pad_y_dw": 3,
+  "depthwise_in_situ_pad_y_dw": 2,
+  "sin_reutilizacion_B": 85637,
+  "operador_mas_MAC": {
+    "paso": 12,
+    "operador": "FULLY_CONNECTED",
+    "MAC": 274560,
+    "salida": "[1, 165]"
+  },
+  "sha256_entrada_ref": "46e6dc2600662c334c755f1887ed77788955e19a5339b2a09b0615c953f879fc",
+  "sha256_salida_ref": "245843abef9e72e7efac30138a994bf6301e7e1d7d7042a33d42e863d2638811"
+}
