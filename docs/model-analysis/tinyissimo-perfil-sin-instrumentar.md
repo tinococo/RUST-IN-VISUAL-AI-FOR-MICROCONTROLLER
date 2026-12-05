@@ -184,6 +184,24 @@ En las proyecciones 1×1, el 43 % de las muestras de `OptMatMulPack` está en `R
 - 16×6 y 24×4 necesitan 6 ciclos de FMA por iteración. Con 12 acumuladores independientes superan latencia × caudal (4 × 2 = 8), así que pueden ir a pleno caudal.
 - 8×8 tiene justo 8 acumuladores, uno por FMA. La iteración no puede bajar de 4 ciclos, y cualquier retardo de carga la alarga. En su bucle, las muestras se acumulan en la difusión que sigue a cada FMA (204–369 por instrucción) y no en las FMA (1–56). Es compatible con FMA a la espera de su acumulador, pero el *skid* impide afirmarlo sin contadores de hardware.
 
+**Contraste independiente con Ghidra.** Ghidra 12.2 (vía REA) decompiló el kernel 16×6 (`results/perfil-muestreo/v8-r1/ghidra/`) y reconstruyó dos niveles:
+
+- **Despacho exterior.** Un `do { switch (...) } while (true)` de 29 casos. Coincide con las 29 variantes del enum `FusedKerSpec` de `tract-linalg` (`src/frame/mmm/fuse.rs:73-111`):
+    - `Done` (caso 0) devuelve 0.
+    - `Clear` (caso 1) pone a cero los registros (`vzeroall`).
+    - Los casos `0x16`–`0x18` (`QScale`, `RoundingShiftRight`, `ShiftLeft`, solo enteros) están vacíos en este kernel `f32`.
+    - `AddMatMul` es el caso `0x1c`.
+    - El kernel es, por tanto, un pequeño intérprete: Tract le pasa una lista de operaciones de 40 bytes cada una (`size_of::<FusedKerSpec<f32>>() == 5 * size_of::<usize>()`), y así fusiona el epílogo (sesgo, activación y almacenamiento) sin volver a recorrer C.
+- **Bucle `AddMatMul`.** Un `for` sobre k que:
+    - lee dos vectores de 32 B de A (el puntero avanza 64 B) y seis `float` de B (el puntero avanza 24 B);
+    - actualiza 12 acumuladores (`ZMM0`–`ZMM11`), con las difusiones de B en `ZMM14`/`ZMM15`.
+
+Es la misma estructura que dio Capstone, obtenida con otro desensamblador y otro método. Limitaciones:
+
+- Ghidra no creó una función en el símbolo (`0x140c77b50`), porque el kernel no tiene `.pdata` y solo se referencia desde datos. Decompiló al vuelo desde una entrada inferida (`0x140ae7560`), que no es fiable.
+- Su pseudocódigo representa cada FMA como producto y suma separados, sin el redondeo único de `vfmadd231ps`.
+- Para tener suficiente memoria, el análisis necesitó un heap de Java de 8 GB y 9,3 minutos.
+
 **Rendimiento estimado.**
 
 - Los kernels suman el 31,8 % de las muestras de inferencia, unos 1,53 ms. Para los 44 901 120 MAC nominales del PR #44 eso da **29 GMAC/s**.
@@ -240,7 +258,7 @@ Se usó el mismo procedimiento (`scripts/vision/perfilar_modelo.sh`), con 3 000 
 | xperf (WPT 10.0.19041) | ETW con el registrador del kernel (`PROC_THREAD+LOADER+PROFILE+VIRT_ALLOC`). El xperf instalado no lee las trazas de WPR 10.0.26100 (`0x80070032`) |
 | `llvm-symbolizer` y PDB | Símbolos de Tract; PDB públicos de Microsoft para `ntdll`, `vcruntime140` y `ntoskrnl` |
 | Capstone 5.0.7 | Desensamblado por recorrido recursivo. El barrido lineal de `llvm-objdump` se desalinea por las tablas de salto incrustadas |
-| REA 7.0.0 + Ghidra 12.2 | `inspect-pe-unwind-ranges` (cobertura `.pdata`). El análisis completo de Ghidra del binario de 16 MB superó el plazo de 330 s y se relanzó con un plazo mayor |
+| REA 7.0.0 + Ghidra 12.2 | `inspect-pe-unwind-ranges` (cobertura `.pdata`) y `decompile` del kernel 16×6. El análisis completo del binario de 16 MB superó primero el plazo de arranque (330 s) y después el heap de Java por defecto (2 GB). Funcionó con `GHIDRA_HEADLESS_MAXMEM=8G` en 9,3 min (`results/perfil-muestreo/v8-r1/ghidra/LEEME.txt`) |
 | LLDB 23.1.7 | Recuento de llamadas al sistema. Bajo el depurador, Windows activa el *debug heap* y cambia la gestión de memoria: en una ejecución con una inferencia (carga del modelo incluida) hubo 548 llamadas a `NtAllocateVirtualMemory` con el *debug heap* y 212 con `_NO_DEBUG_HEAP=1`. Con 1, 3 y 5 inferencias los recuentos no crecieron de forma monótona y algunas sesiones perdieron la conexión, así que se sustituyeron por los eventos ETW |
 
 ```text

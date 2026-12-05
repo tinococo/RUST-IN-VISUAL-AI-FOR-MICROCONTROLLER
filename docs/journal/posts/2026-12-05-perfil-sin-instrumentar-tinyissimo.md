@@ -56,7 +56,7 @@ En la SiLU (`x·σ(x)`) el `Mul` conserva una referencia a x, así que cada Sigm
 - **Desensamblado desalineado**: recorrido recursivo con Capstone.
 - **Binario recompilado después de la traza**: el script copia ahora el `.exe` y su `.pdb`, y guarda sus SHA-256 en cada ejecución.
 - **LLDB**: el *debug heap* alteraba los recuentos y algunas sesiones perdieron la conexión; se sustituyó por los eventos ETW exactos.
-- **Ghidra (vía REA)**: el análisis completo del binario de 16 MB superó primero el plazo de arranque (330 s). Con 40 minutos de plazo, agotó el heap de Java por defecto, de 2 GB (`OutOfMemoryError`).
+- **Ghidra (vía REA)**: el análisis completo del binario de 16 MB superó primero el plazo de arranque (330 s) y después agotó el heap de Java por defecto de REA, de 2 GB (`OutOfMemoryError`). Con `GHIDRA_HEADLESS_MAXMEM=8G` terminó en 9,3 minutos. Decompiló el kernel 16×6 como un intérprete de las 29 operaciones `FusedKerSpec`, con un bucle `AddMatMul` de 12 acumuladores, lo que confirma el desensamblado de Capstone.
 - **Rutas locales con el nombre de usuario**: se eliminaron de los resultados antes de publicarlos.
 
 ## Limitaciones y próximos pasos
