@@ -71,7 +71,9 @@ def tflite(fila, resumen, plan):
         "matematica": mac,
         "grafo": ("parcial", f"{resumen.get('operadores', '?')} operadores; plan del intérprete = flatbuffer; faltan offsets e interferencias"),
         "memoria_simulada": mem,
-        "validacion_rust": ("pendiente", "Fixtures verificadas (70/70); falta motor Rust"),
+        "validacion_rust": (("parcial", "tract-tflite 0.23.11 ejecuta el modelo pero difiere de TFLite: redondeo de la recuantización (ver validacion-rust-tflite.md)")
+                            if fila["nombre"].startswith("nanou") else
+                            ("bloqueado", "Ningún motor Rust probado lo carga (MicroFlow 89ad16d; tract-tflite 0.21.20 y 0.23.11)")),
         "latencia": ("pendiente", ""), "memoria_real": ("pendiente", ""), "kernels": ("pendiente", ""),
         "ensamblador": ("pendiente", ""),
         "exactitud": ("pendiente", "Sin evaluación sobre el dataset"),
