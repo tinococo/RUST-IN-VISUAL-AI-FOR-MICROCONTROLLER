@@ -1,0 +1,1 @@
+Ejecución del 2026-12-05 ~15:55 sin afinidad: 77 % de las muestras ETW en núcleos E (lp 12-19); latencia sin perfilador 7,11 ms. Se conserva como evidencia del efecto del planificador de Windows en la CPU híbrida; no se usa para las cifras principales.

@@ -2,7 +2,7 @@
 
 Entrada: muestras.tsv (t_ns, detenido_ns, pila hoja→raíz como `modulo!rva`).
 Salida en <dir>:
-- simbolos.csv: cada dirección única del ejecutable con función y archivo:línea.
+- simbolos.csv.gz: cada dirección única del ejecutable con función y archivo:línea.
 - pilas.txt.gz: pilas plegadas (formato flamegraph, raíz→hoja; recuento al final).
 - hojas.csv: muestras por función hoja (tiempo propio) y su intervalo de confianza del 95 %.
 - inclusivo.csv: muestras en las que la función aparece en cualquier marco (tiempo inclusivo).
@@ -40,6 +40,12 @@ def base_imagen(exe):
     return int.from_bytes(datos[pe + 24 + 24:pe + 24 + 32], "little")
 
 
+def neutra(ruta):
+    """Quita del archivo fuente las partes propias del equipo (usuario, registro de Cargo)."""
+    ruta = re.sub(r"^.*[\\/]registry[\\/]src[\\/][^\\/]+[\\/]", "cargo-registry/", ruta)
+    return re.sub(r"^[A-Za-z]:[\\/]+Users[\\/]+[^\\/]+[\\/]+", "~/", ruta)
+
+
 def simbolizar(exe, rvas):
     base = base_imagen(exe)
     entrada = "".join(f"0x{base + r:x}\n" for r in rvas)
@@ -50,7 +56,7 @@ def simbolizar(exe, rvas):
     for r, linea in zip(rvas, out.splitlines()):
         j = json.loads(linea)
         s = j["Symbol"][0] if j.get("Symbol") else {}
-        res[r] = (s.get("FunctionName", "?") or "?", f'{s.get("FileName", "")}:{s.get("Line", 0)}')
+        res[r] = (s.get("FunctionName", "?") or "?", f'{neutra(s.get("FileName", ""))}:{s.get("Line", 0)}')
     return res
 
 
@@ -114,7 +120,7 @@ def main():
     rvas = sorted({int(m.split("!")[1], 16) for _, _, p in muestras for m in p
                    if m.startswith(nombre_exe + "!")})
     sim = simbolizar(exe, rvas)
-    with open(salida / "simbolos.csv", "w", encoding="utf-8", newline="") as fh:
+    with gzip.open(salida / "simbolos.csv.gz", "wt", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["rva", "funcion", "linea"])
         for r in rvas:

@@ -1,0 +1,15 @@
+n 87613 en_inferencia 85785
+OptMatMul         52.79%  kernel= 4.51%  instrumentado=
+Resize            15.37%  kernel= 2.30%  instrumentado=
+Softmax           10.27%  kernel= 0.18%  instrumentado=
+Pad                6.62%  kernel=28.95%  instrumentado=
+ElementWiseOp      5.46%  kernel=10.96%  instrumentado=
+OptMatMulPack      4.52%  kernel= 4.93%  instrumentado=
+OptMaxPool         1.62%  kernel= 0.22%  instrumentado=
+(plan)             1.12%  kernel= 3.63%  instrumentado=
+OptBinUnicast      1.03%  kernel= 0.34%  instrumentado=
+MaxPool            0.34%  kernel= 0.69%  instrumentado=
+LazyIm2Col         0.31%  kernel= 0.74%  instrumentado=
+TypedConcat        0.23%  kernel= 8.00%  instrumentado=
+IntoShape          0.16%  kernel= 0.00%  instrumentado=
+TypedBinOp         0.08%  kernel= 0.00%  instrumentado=

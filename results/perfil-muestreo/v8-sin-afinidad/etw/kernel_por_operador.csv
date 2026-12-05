@@ -1,0 +1,68 @@
+operador,hoja_kernel,marco_usuario,muestras
+Pad,[ntoskrnl.exe]KiPageFault,[vcruntime140.dll]memcpy_repmovs_Intel,413
+Pad,[ntoskrnl.exe]KiPageFault,[ntdll.dll]__memset_spec_avx_ermsb_repmovsb,186
+Pad,[ntoskrnl.exe]MiInitializePfn,[vcruntime140.dll]memcpy_repmovs_Intel,73
+Pad,[ntoskrnl.exe]ExpInterlockedPopEntrySListFault,[vcruntime140.dll]memcpy_repmovs_Intel,60
+Pad,[ntoskrnl.exe]MiAddWorkingSetEntries,[vcruntime140.dll]memcpy_repmovs_Intel,47
+Pad,[ntoskrnl.exe]KiPageFault,[ntdll.dll]RtlpCreateSplitBlock,42
+OptMatMul,[ntoskrnl.exe]MiInsertPageInFreeOrZeroedList,[ntdll.dll]ZwFreeVirtualMemory,367
+OptMatMul,[ntoskrnl.exe]KiPageFault,fma_mmm_f32_8x8_0_21_20,178
+OptMatMul,[ntoskrnl.exe]MiDecommitAddToList,[ntdll.dll]ZwFreeVirtualMemory,127
+OptMatMul,[ntoskrnl.exe]MiCoalesceFreeSmallPages,[ntdll.dll]ZwFreeVirtualMemory,107
+OptMatMul,[ntoskrnl.exe]MiUpdateLargePageCandidateValue,[ntdll.dll]ZwFreeVirtualMemory,105
+OptMatMul,[ntoskrnl.exe]MiFlushTbList,[ntdll.dll]ZwFreeVirtualMemory,81
+ElementWiseOp,[ntoskrnl.exe]KiPageFault,[vcruntime140.dll]memcpy_repmovs_Intel,211
+ElementWiseOp,[ntoskrnl.exe]MiInitializePfn,[vcruntime140.dll]memcpy_repmovs_Intel,37
+ElementWiseOp,[ntoskrnl.exe]ExpInterlockedPopEntrySListFault,[vcruntime140.dll]memcpy_repmovs_Intel,27
+ElementWiseOp,[ntoskrnl.exe]MiAddWorkingSetEntries,[vcruntime140.dll]memcpy_repmovs_Intel,22
+ElementWiseOp,[ntoskrnl.exe]MiUserFault,[vcruntime140.dll]memcpy_repmovs_Intel,20
+ElementWiseOp,[ntoskrnl.exe]MmAccessFault,[vcruntime140.dll]memcpy_repmovs_Intel,14
+Resize,[ntoskrnl.exe]KiPageFault,[vcruntime140.dll]memcpy_repmovs_Intel,64
+Resize,[ntoskrnl.exe]KiPageFault,"ndarray::iterators::to_vec_mapped::closure$0<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,tract_onnx::ops::resize::impl$5::eval::closure_env$6,f32>",34
+Resize,[ntoskrnl.exe]MiAddWorkingSetEntries,[vcruntime140.dll]memcpy_repmovs_Intel,13
+Resize,[ntoskrnl.exe]MiAddWorkingSetEntries,"ndarray::iterators::to_vec_mapped::closure$0<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,tract_onnx::ops::resize::impl$5::eval::closure_env$6,f32>",12
+Resize,[ntoskrnl.exe]ExpInterlockedPopEntrySListFault,[vcruntime140.dll]memcpy_repmovs_Intel,8
+Resize,[ntoskrnl.exe]MiUserFault,"ndarray::iterators::to_vec_mapped::closure$0<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,tract_onnx::ops::resize::impl$5::eval::closure_env$6,f32>",7
+(fuera),[ntoskrnl.exe]KeClockInterruptNotify,?,39
+(fuera),[ntoskrnl.exe]KiInterruptSubDispatchNoLockNoEtw,?,34
+(fuera),[ntoskrnl.exe]MiInsertPageInFreeOrZeroedList,[ntdll.dll]ZwFreeVirtualMemory,33
+(fuera),[ntoskrnl.exe]KiPageFault,[vcruntime140.dll]memcpy_repmovs_Intel,27
+(fuera),[nvlddmkm.sys],?,26
+(fuera),[ntoskrnl.exe]MiFlushTbList,[ntdll.dll]ZwFreeVirtualMemory,24
+OptMatMulPack,[ntoskrnl.exe]KiPageFault,[ntdll.dll]RtlpSubSegmentInitialize,24
+OptMatMulPack,[ntoskrnl.exe]MiInsertPageInFreeOrZeroedList,[ntdll.dll]ZwFreeVirtualMemory,23
+OptMatMulPack,[ntoskrnl.exe]MiCoalesceFreeSmallPages,[ntdll.dll]ZwFreeVirtualMemory,10
+OptMatMulPack,[ntoskrnl.exe]MiUnlinkFreeOrZeroedPage,[ntdll.dll]ZwFreeVirtualMemory,7
+OptMatMulPack,[ntoskrnl.exe]MiFlushTbList,[ntdll.dll]ZwFreeVirtualMemory,7
+OptMatMulPack,[ntoskrnl.exe]MiUpdateLargePageCandidateValue,[ntdll.dll]ZwFreeVirtualMemory,7
+(plan),[ntoskrnl.exe]MiInsertPageInFreeOrZeroedList,[ntdll.dll]ZwFreeVirtualMemory,7
+(plan),[ntoskrnl.exe]MiFlushTbList,[ntdll.dll]ZwFreeVirtualMemory,6
+(plan),[ntoskrnl.exe]MiTerminateWsle,[ntdll.dll]ZwFreeVirtualMemory,4
+(plan),[ntoskrnl.exe]MiUpdateLargePageCandidateValue,[ntdll.dll]ZwFreeVirtualMemory,3
+(plan),[ntoskrnl.exe]MiCoalesceFreeSmallPages,[ntdll.dll]ZwFreeVirtualMemory,3
+(plan),[ntoskrnl.exe]MiDecommitAddToList,[ntdll.dll]ZwFreeVirtualMemory,3
+TypedConcat,[ntoskrnl.exe]MiResolvePrivateZeroFault,[ntdll.dll]RtlpCreateSplitBlock,2
+TypedConcat,[ntoskrnl.exe]KiQuantumEnd,[vcruntime140.dll]memcpy_repmovs_Intel,1
+TypedConcat,[ntoskrnl.exe]MiInitializePfn,[ntdll.dll]RtlpCreateSplitBlock,1
+TypedConcat,[ntoskrnl.exe]MmAccessFault,[ntdll.dll]RtlpCreateSplitBlock,1
+TypedConcat,[ntoskrnl.exe]KiPageFault,"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::iterators::lanes::Lanes<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::zip_mut_with_by_rows<f32, ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::assign<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, ndarray::ViewRepr<&f32>>::{closure#0}>::{closure#0}>",1
+TypedConcat,[ntoskrnl.exe]MiGetPage,[vcruntime140.dll]memcpy_repmovs_Intel,1
+Slice,[ntoskrnl.exe]KiPageFault,[vcruntime140.dll]memcpy_repmovs_Intel,1
+Slice,[ntoskrnl.exe]KiPageFault,"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::iterators::lanes::Lanes<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::zip_mut_with_by_rows<f32, ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::assign<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, ndarray::ViewRepr<&f32>>::{closure#0}>::{closure#0}>",1
+Slice,[ntoskrnl.exe]MiDispatchFault,[ntdll.dll]RtlpSubSegmentInitialize,1
+OptMaxPool,[ntoskrnl.exe]MiLocateAddress,[ntdll.dll]ZwAllocateVirtualMemory,1
+OptMaxPool,[ntoskrnl.exe]KiPageFault,<tract_core::ops::cnn::maxpool::OptMaxPool as tract_core::ops::EvalOp>::eval,1
+OptMaxPool,[ntoskrnl.exe]RtlpxVirtualUnwind,"<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::traits::iterator::Iterator::find::check<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize), &mut <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>::{closure#0}, core::ops::control_flow::ControlFlow<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize)>>",1
+Softmax,[ntoskrnl.exe]KiIsThreadConstrainedBySchedulingGroup,<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::is_contiguous (.llvm.11783737391581733886),1
+Softmax,[ntoskrnl.exe]KeCheckAndApplyBamQos,"<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::map_inplace::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#2}>::{closure#0}>",1
+Softmax,[ntoskrnl.exe]KiDpcInterrupt,"<ndarray::iterators::Baseiter<i64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new (.llvm.11783737391581733886)",1
+Softmax,"[ntoskrnl.exe]KiComputeGroupSchedulingRank(struct _KSCHEDULING_GROUP *, struct _KPRCB *, union _KISOLATION_UNIT_LOCK_HANDLE *, struct _KSCB *)","<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#1}>::{closure#0}>::{closure#0}>::{closure#0}>",1
+Softmax,[ntoskrnl.exe]KiSearchForNewThreadsForRescheduleContext,"<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<f32, core::iter::adapters::copied::copy_fold<f32, f32, <f32 as core::iter::traits::accum::Sum>::sum<core::iter::adapters::copied::Copied<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>>::{closure#0}>::{closure#0}>",1
+Softmax,[ntoskrnl.exe]RtlpLookupFunctionEntryForStackWalks,operator delete(void *),1
+MaxPool,[ntoskrnl.exe]SwapContext,<tract_data::dim::tree::TDim>::div_ceil,1
+MaxPool,[ntoskrnl.exe]KiAcquireThreadStateLockForWrite,<tract_data::dim::tree::TDim>::gcd,1
+OptBinUnicast,[ntoskrnl.exe]KiDpcInterruptBypass,[ntdll.dll]RtlFreeHeap,1
+OptBinUnicast,[ntoskrnl.exe]KiQuantumEnd,[ntdll.dll]RtlpInsertFreeBlock,1
+OptBinUnicast,[ntoskrnl.exe]__memset_spec_ermsb,"<std::thread::local::LocalKey<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>::with::<tract_linalg::frame::unicast::unicast_with_alignment<f32, <tract_linalg::frame::unicast::UnicastImpl<tract_linalg::generic::unicast::SUnicastMul4, f32> as tract_linalg::frame::unicast::Unicast<f32>>::run::{closure#0}>::{closure#0}, ()>",1
+LazyIm2Col,[ntoskrnl.exe]KiCheckPreferredHeteroProcessor,"tract_data::tensor::litteral::tensor2::<tract_data::opaque::Opaque, 1>",1
+LazyIm2Col,[ntoskrnl.exe]KeCheckAndApplyBamQos,[ntdll.dll]RtlpAllocateNTHeapInternal,1

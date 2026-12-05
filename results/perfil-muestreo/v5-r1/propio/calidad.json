@@ -1,0 +1,51 @@
+{
+ "cabecera": "# hilo=32668 hilos_proceso=4 min_us=500 max_us=1500",
+ "pie": "# muestras=7748 fallos=0 duracion_s=14.437 ocupado_ms=737.984 estado=exit code: 0",
+ "muestras": 7748,
+ "detenido_mediana_us": 81.6,
+ "detenido_p95_us": 208.9,
+ "profundidad_mediana": 13,
+ "pilas_truncadas": 2688,
+ "hojas_de_pilas_truncadas": [
+  [
+   "fma_mmm_f32_16x6_0_21_20",
+   1037
+  ],
+  [
+   "fma_mmm_f32_8x8_0_21_20",
+   826
+  ],
+  [
+   "fma_mmm_f32_24x4_0_21_20",
+   640
+  ],
+  [
+   "fma_sigmoid_f32_0_21_20",
+   148
+  ],
+  [
+   "<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::traits::iterator::Iterator::find::check<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize), &mut <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>::{closure#0}, core::ops::control_flow::ControlFlow<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize)>>",
+   16
+  ],
+  [
+   "[ntdll.dll]RtlpLowFragHeapAllocFromContext",
+   5
+  ],
+  [
+   "<alloc::vec::Vec<(usize, isize)> as alloc::vec::spec_from_iter::SpecFromIter<(usize, isize), core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#5}>>>::from_iter",
+   3
+  ],
+  [
+   "[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel",
+   3
+  ],
+  [
+   "<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::size_hint",
+   2
+  ],
+  [
+   "[ntdll.dll]RtlFreeHeap",
+   2
+  ]
+ ]
+}

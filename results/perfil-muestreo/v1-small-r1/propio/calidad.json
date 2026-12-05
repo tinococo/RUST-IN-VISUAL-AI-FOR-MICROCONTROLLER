@@ -1,0 +1,43 @@
+{
+ "cabecera": "# hilo=10176 hilos_proceso=4 min_us=500 max_us=1500",
+ "pie": "# muestras=7321 fallos=0 duracion_s=12.837 ocupado_ms=755.271 estado=exit code: 0",
+ "muestras": 7321,
+ "detenido_mediana_us": 86.7,
+ "detenido_p95_us": 232.9,
+ "profundidad_mediana": 13,
+ "pilas_truncadas": 3364,
+ "hojas_de_pilas_truncadas": [
+  [
+   "fma_mmm_f32_8x8_0_21_20",
+   2226
+  ],
+  [
+   "fma_mmm_f32_16x6_0_21_20",
+   712
+  ],
+  [
+   "fma_sigmoid_f32_0_21_20",
+   227
+  ],
+  [
+   "fma_mmm_f32_24x4_0_21_20",
+   144
+  ],
+  [
+   "[VCRUNTIME140.dll]memcpy_repmovs_Intel",
+   51
+  ],
+  [
+   "core::num::imp::flt2dec::strategy::grisu::format_shortest_opt",
+   2
+  ],
+  [
+   "<smallvec::SmallVec<[tract_core::ops::cnn::padding::ComputedPaddedDim<usize>; 4]> as core::iter::traits::collect::Extend<tract_core::ops::cnn::padding::ComputedPaddedDim<usize>>>::extend::<core::iter::adapters::map::Map<core::ops::range::Range<usize>, <tract_core::ops::cnn::padding::PaddingSpec>::compute<usize>::{closure#0}>>",
+   1
+  ],
+  [
+   "[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel",
+   1
+  ]
+ ]
+}

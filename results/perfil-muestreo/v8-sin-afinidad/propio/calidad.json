@@ -1,0 +1,51 @@
+{
+ "cabecera": "# hilo=6944 hilos_proceso=4 min_us=500 max_us=1500",
+ "pie": "# muestras=12011 fallos=0 duracion_s=22.349 ocupado_ms=1077.095 estado=exit code: 0",
+ "muestras": 12011,
+ "detenido_mediana_us": 87.8,
+ "detenido_p95_us": 145.4,
+ "profundidad_mediana": 13,
+ "pilas_truncadas": 4848,
+ "hojas_de_pilas_truncadas": [
+  [
+   "fma_mmm_f32_16x6_0_21_20",
+   2123
+  ],
+  [
+   "fma_mmm_f32_24x4_0_21_20",
+   1286
+  ],
+  [
+   "fma_mmm_f32_8x8_0_21_20",
+   1031
+  ],
+  [
+   "fma_sigmoid_f32_0_21_20",
+   372
+  ],
+  [
+   "<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::traits::iterator::Iterator::find::check<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize), &mut <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>::{closure#0}, core::ops::control_flow::ControlFlow<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize)>>",
+   14
+  ],
+  [
+   "[ntdll.dll]RtlpLowFragHeapAllocFromContext",
+   4
+  ],
+  [
+   "fma_mmm_f32_64x1_0_21_20",
+   3
+  ],
+  [
+   "<alloc::raw_vec::RawVecInner>::finish_grow (.llvm.9127106867077295031)",
+   2
+  ],
+  [
+   "<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::default_strides",
+   2
+  ],
+  [
+   "<tract_core::ops::cnn::patches::PatchSpec>::for_data_shape",
+   1
+  ]
+ ]
+}
