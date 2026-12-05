@@ -28,6 +28,15 @@ date: 2026-12-05
 - **`PAD` nulos:** los TFLite oficiales de MCUNet contienen entre 27 y 43, que copian de 87 KB a 1,34 MB por inferencia. Es un artefacto de la exportación; la versión de TinyEngine no los tiene.
 - **Censo de MAC:** la convolución 1×1 concentra el 76,2 % de los MAC de las arquitecturas directas, y la depthwise 3/5/7, el 19,6 %. Esos kernels son el objetivo de la etapa D.
 
+## Arquitecturas sin TFLite
+
+- **BU-Net**, el profesor de Nano-U: 12 850 472 parámetros con el recuento de Keras, la cifra de 12,85 M del paper.
+- **Nano-U:** el preset oficial (`decoder_filters: [16, 8, 4]`) confirma que la discrepancia del decoder está en la Tabla I del paper.
+- **EtinyNet:**
+    - El código da 0,98 M parámetros, la cifra del README.
+    - El checkpoint publicado como «imagenet» es un detector SSD de dos escalas con backbone EtinyNet-1.0, verificado por formas: 438 272 pesos de backbone, idénticos al análisis.
+    - La cifra «477 K» no se reproduce.
+
 ## Estado actualizado
 
 `estado-modelos.csv` pasa a «validado» en arquitectura para 14 modelos, y en matemática para MbV2, Proxyless, Nano-U y MicroNet-VWW-4. El HTML no se regeneró: `estado_modelos.py` solo lo escribe si se pasa `--html`.

@@ -87,7 +87,7 @@ Se contrastó a mano con la Tabla I del paper, renderizada desde el PDF:
 | Canales del decoder | 16→8, 8→4 y 4→1 | 16, 8 y 4 a 15×20, 30×40 y 60×80, más una 1×1 de 4→1 | **No** |
 | Parámetros (Tabla IV) | 3357 | 3351 entrenables + 6 constantes de `RESIZE` = 3357 | Sí |
 
-El TFLite publicado coincide con la Tabla IV, pero sus canales del decoder están desplazados una etapa respecto a la Tabla I. No se resuelve cuál de los dos documentos es el erróneo: se registra la discrepancia.
+El TFLite publicado coincide con la Tabla IV, pero sus canales del decoder están desplazados una etapa respecto a la Tabla I. Los presets oficiales del paper (`config/presets/botanicgarden-paper.yaml` y `tinyagri-paper.yaml`) declaran `filters: [4, 8, 16]`, `bottleneck: 16` y `decoder_filters: [16, 8, 4]`, igual que el TFLite. **La discrepancia está, por tanto, en la columna de canales del decoder de la Tabla I**, no en el modelo publicado.
 
 **Salida.** El grafo termina en logits, sin `LOGISTIC`. El código evalúa con `from_logits=True` y umbral 0,5 (`src/nanou/distill.py`). Como σ es monótona, $\sigma(x) > 0{,}5 \iff x > 0 \iff q > z_{out}$: en el dispositivo, la máscara binaria es una comparación entera con el punto cero, sin evaluar la sigmoide.
 
@@ -230,6 +230,64 @@ Operadores sin MAC, pero con coste de memoria o de recuantización:
 
 A ellos se suman la recuantización por canal (punto fijo Q31) y el `ADD` con reescalado de dos entradas. Su ingeniería inversa se hará una sola vez y se reutilizará en todas las arquitecturas, variando solo las dimensiones y la frecuencia de cada kernel.
 
+## 7. Arquitecturas sin TFLite, reconstruidas desde el código oficial
+
+`scripts/vision/reconstruir_faltantes.py` calcula analíticamente los parámetros y los MAC a partir del código publicado. Para EtinyNet, además, lee **solo los nombres y las formas** del checkpoint `.params` (formato NDArray V2 de MXNet) con `struct`, sin MXNet ni pickle. Los pesos no se copian ni se redistribuyen. Resultados en `results/reconstruccion-arquitecturas/faltantes.csv` y `etinynet-checkpoint-formas.csv`.
+
+### BU-Net, el profesor de Nano-U (#20)
+
+Datos de partida:
+
+- **Código:** `create_bu_net` y `triple_conv` (`upstream/Nano-U@db997ca`).
+- **Filtros:** [64, 128, 256, 512, 1024], con cuello 1024 (preset del paper).
+- **Estructura:** cada `triple_conv` son 3 × (DW 3×3 sin sesgo + BN + PW 1×1 sin sesgo + BN + ReLU). El decoder concatena el salto recortado (`PadToMatch`) antes de cada `triple_conv`.
+
+| Recuento | Parámetros |
+|---|---|
+| Pesos | 12 722 972 |
+| Entrenables (+ γ, β) | 12 786 722 |
+| **Total de Keras (+ media y varianza móviles)** | **12 850 472 ≈ 12,85 M, la cifra del paper** |
+| Equivalente con BN plegada (TFLite) | 12 754 847 |
+
+El «12,85 M» del paper es el recuento de Keras con las estadísticas no entrenables de BN. Es una convención distinta de la del README de MCUNet (sección 3).
+
+### EtinyNet (#12)
+
+Datos de partida:
+
+- **Código:** `etinynet.py` de `github.com/aztc/EtinyNet@d3270389`, en MXNet Gluon y sin licencia.
+- **Stem:** convolución 3×3 s2 de 3 a 32 canales, ReLU, BN y MaxPool 2×2.
+- **`LinearBottleneck`:** depthwise 3×3 **sin activación** + BN, 1×1 + ReLU + BN y depthwise 3×3 + ReLU + BN. Tiene atajos «densos» alrededor de la segunda depthwise en `features2` y `features3`.
+- **Clasificador:** global average pooling y 1×1 de 512 a 1000.
+
+A diferencia de MBConv, **no expande canales**: la anchura la fija la 1×1 central.
+
+| Variante (224×224) | Backbone entrenable | Total entrenable | Total con estadísticas BN | MAC |
+|---|---|---|---|---|
+| 1,0× | 450 816 | 963 816 | **976 360 ≈ 0,98 M (README)** | 113,7 M |
+| 0,75× | 262 848 | 647 848 | 657 256 | 69,2 M |
+| 0,5× | 125 056 | 382 056 | 388 328 | 35,4 M |
+
+**Lo que contiene realmente el checkpoint publicado** (`0.6662_imagenet_etinynet_477k-294-best.params`, 3,2 MB). Se nombra como ImageNet, pero no contiene el clasificador de 1000 clases. Sus 221 tensores son:
+
+| Componente | Elementos | Comentario |
+|---|---|---|
+| Backbone (pesos) | 438 272 | **Idéntico** al backbone analítico de `etinynet.py` |
+| BN γ, β y estadísticas | 12 544 + 12 544 | 6 272 canales con BN, como en el análisis |
+| Cabezas SSD (`class_predictors` y `box_predictors`) | 16 896 | Sobre `features2` (192 canales) y `features3` (512): 4 anclas por posición, 2 clases (1 objeto + fondo) y 4 coordenadas |
+| Anclas (`anchor_generators`) | 327 680 | Constantes precalculadas de 128×128 y 64×64 posiciones. Es la reserva por defecto de GluonCV, no la resolución de entrada |
+
+El archivo es, por tanto, un **detector SSD de dos escalas con backbone EtinyNet-1.0**, coherente con la demostración de detección del #12, no el clasificador de ImageNet. El README cita como pesos de EtinyNet-1.0 otro archivo (`0.6553-imagenet-mobilenet_lite313_477k_nownorm_4433_224-293-best.py`) que no está en el repositorio.
+
+La cifra «477 K» (nombre del archivo y #12) **no se reproduce** con ninguna convención probada:
+
+| Convención | Elementos |
+|---|---|
+| Pesos | 438 272 |
+| Entrenables | 450 816 |
+| Con estadísticas BN | 463 360 |
+| Con cabezas | 480 256 |
+
 ## Limitaciones
 
 - La segmentación es heurística: reconoce MBConv, DW-sep y SE. Los modelos auxiliares con otros patrones, como ColabNAS o los de la comunidad Wake Vision, quedan como operadores sueltos.
@@ -241,6 +299,7 @@ A ellos se suman la recuantización por canal (punto fijo Q31) y el `ADD` con re
 
 ```text
 .tflite-venv/Scripts/python.exe -I scripts/vision/reconstruir_arquitectura.py --salida results/reconstruccion-arquitecturas
+python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas
 python -I scripts/vision/estado_modelos.py --raiz . --csv results/inventario-modelos/estado-modelos.csv
 ```
 
