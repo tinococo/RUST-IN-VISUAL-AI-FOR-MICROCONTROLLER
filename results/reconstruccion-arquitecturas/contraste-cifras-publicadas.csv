@@ -1,0 +1,38 @@
+modelo,metrica,publicado,reconstruido,relacion,coincide_al_redondeo,fuente
+mcunet-in0,MAC,6400000.0,6364224,0.9944,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in0,parametros_pytorch_desde_json,750000.0,749840,0.9998,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-in0,parametros,750000.0,743008,0.9907,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in1,MAC,12800000.0,12790096,0.9992,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in1,parametros_pytorch_desde_json,640000.0,636232,0.9941,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-in1,parametros,640000.0,630224,0.9847,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in2,MAC,67300000.0,67287200,0.9998,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in2,parametros_pytorch_desde_json,730000.0,729392,0.9992,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-in2,parametros,730000.0,721648,0.9886,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in3,MAC,81800000.0,81785520,0.9998,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in3,parametros_pytorch_desde_json,740000.0,737408,0.9965,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-in3,parametros,740000.0,729720,0.9861,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in4,MAC,125900000.0,125874400,0.9998,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-in4,parametros_pytorch_desde_json,1730000.0,1732640,1.0015,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-in4,parametros,1730000.0,1721936,0.9953,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mbv2-w035-r144,MAC,23500000.0,23499152,1.0,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mbv2-w035-r144,parametros_pytorch_desde_json,750000.0,750280,1.0004,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mbv2-w035-r144,parametros,750000.0,744072,0.9921,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+proxyless-w03-r176,MAC,38300000.0,38282216,0.9995,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+proxyless-w03-r176,parametros_pytorch_desde_json,750000.0,754280,1.0057,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+proxyless-w03-r176,parametros,750000.0,748480,0.998,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww0-oficial,MAC,6000000.0,5958400,0.9931,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww0-oficial,parametros_pytorch_desde_json,370000.0,368970,0.9972,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-vww0-oficial,parametros,370000.0,363858,0.9834,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww1-oficial,MAC,11600000.0,11578816,0.9982,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww1-oficial,parametros_pytorch_desde_json,430000.0,432746,1.0064,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-vww1-oficial,parametros,430000.0,426634,0.9922,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww2-oficial,MAC,55800000.0,55771280,0.9995,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+mcunet-vww2-oficial,parametros_pytorch_desde_json,640000.0,639258,0.9988,True,upstream/mcunet README.md@9c164f8 (tabla del model zoo); JSON oficial con BN sin plegar
+mcunet-vww2-oficial,parametros,640000.0,630146,0.9846,False,upstream/mcunet README.md@9c164f8 (tabla del model zoo)
+micronets-vww2-oficial,Mops,5300000.0,6286832,1.1862,False,"MicroNets (MLSys 2021), Tabla 4, MicroNet-VWW-2"
+micronets-vww3-oficial,Mops,45200000.0,45130080,0.9985,False,"MicroNets (MLSys 2021), Tabla 4, MicroNet-VWW-3"
+micronets-vww4-oficial,Mops,37700000.0,37657600,0.9989,True,"MicroNets (MLSys 2021), Tabla 4, MicroNet-VWW-4"
+nanou-botanicgarden,parametros,3357,3357,1.0,True,"Nano-U, Tabla IV (incluye 6 constantes de forma)"
+nanou-tinyagri,parametros,3357,3357,1.0,True,"Nano-U, Tabla IV (incluye 6 constantes de forma)"
+person-detect-tflm,parametros,210708,210708,1.0,True,"Nano-U, Tabla IV (MobileNetV1-0.25) (incluye 2 constantes de forma)"
+person-detect-tflm,capas,30,31,1.0333,False,"MicroFlow, Tabla 3"

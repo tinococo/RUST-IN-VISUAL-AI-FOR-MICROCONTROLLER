@@ -22,13 +22,13 @@ Generar CSV de operadores no basta para marcar «validado». Una medición en ho
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | TinyissimoYOLO | 4 | validado | bloqueado | validado | parcial 3 / validado 1 | parcial 3 / validado 1 | parcial 3 / validado 1 | validado | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | bloqueado | pendiente |
 | ColabNAS | 3 | validado | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| MCUNet | 13 | validado | validado | parcial | validado 8 / parcial 5 | parcial | validado 10 / parcial 3 | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| MicroNets | 6 | validado | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
+| MCUNet | 13 | validado | validado | validado 12 / parcial 1 | validado 8 / parcial 5 | parcial | validado 10 / parcial 3 | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
+| MicroNets | 6 | validado | validado | parcial | parcial 5 / validado 1 | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | MobileNetV2 | 1 | validado | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | Wake Vision (comunidad) | 7 | validado | validado | parcial | parcial | parcial | validado 4 / parcial 3 | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | MCUNetV2 | 1 | validado | validado | parcial | parcial | parcial | validado | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| Referencia (MCUNet) | 2 | validado | validado | parcial | parcial | parcial | validado | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
-| Nano-U | 2 | validado | validado | parcial | parcial | parcial | parcial | parcial | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
+| Referencia (MCUNet) | 2 | validado | validado | validado | validado | parcial | validado | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
+| Nano-U | 2 | validado | validado | parcial | validado | parcial | parcial | parcial | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | MCUBench (benchmark) | 1 | bloqueado | bloqueado | bloqueado | parcial | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado |
 | STYOLO / STResNet | 1 | bloqueado | bloqueado | pendiente | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado | bloqueado |
 

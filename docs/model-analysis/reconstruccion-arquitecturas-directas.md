@@ -1,0 +1,247 @@
+# Reconstrucción arquitectónica y matemática de las arquitecturas directas
+
+**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #6 y #7.
+
+**Alcance:** las arquitecturas que los 20 papers proponen o ejecutan y de las que tenemos un artefacto entrenado (ver el universo de arquitecturas, PR #56):
+
+- MCUNet (8 modelos).
+- MobileNetV2-0.35 y ProxylessNAS-0.3 escaladas.
+- MicroNet-VWW (3).
+- Nano-U (2).
+- El control MobileNetV1-0.25 (`person_detect` de TFLM).
+- Dos modelos de familia: `mobilenetv2-wv` y `tinyengine-mcunetv2-large`.
+
+TinyissimoYOLO no se repite: su reconstrucción está en los PR #44–#46 y #55.
+
+**Qué cubre esta página:** las etapas A (arquitectura) y B (matemática) de la metodología. Las etapas C a F (algoritmos, kernels, memoria real y ejecución) parten del censo de operadores de la sección 6.
+
+**Método:**
+
+- `scripts/vision/reconstruir_arquitectura.py` lee el flatbuffer con el parser auditado de `analizar_tflite.py`, sin el intérprete. Por eso admite `person_detect`, que TF 2.15 rechaza.
+- Procesa los 35 TFLite y el control.
+- Los resultados están en `results/reconstruccion-arquitecturas/`:
+    - Por modelo: `capas.csv`, `bloques.csv` y `distribucion-resolucion.csv`.
+    - Globales: `resumen.csv`, `contraste-config-oficial.csv`, `contraste-cifras-publicadas.csv` y los dos censos de operadores.
+
+## 1. Segmentación en bloques
+
+La segmentación parte de cada `DEPTHWISE_CONV_2D` y aplica estas reglas:
+
+1. **Hacia atrás:** si la depthwise se alimenta de una convolución 1×1 de consumidor único, esa 1×1 es la **expansión** y su entrada es la entrada del bloque.
+2. **Hacia delante:** si la salida va a una única 1×1, esa 1×1 es la **proyección**.
+3. **Residual:** la hay si la salida de la proyección entra en un `ADD` junto con la entrada del bloque.
+4. **Squeeze-and-excitation (SE):** se reconoce cuando la salida de la depthwise alimenta a la vez un `MEAN` y un `MUL` espacial.
+5. **`PAD`:** se atraviesan en ambos sentidos, porque son relleno explícito (sección 5).
+
+Tipos resultantes:
+
+- **MBConv:** expansión, depthwise y proyección lineal.
+- **DW-sep lineal:** depthwise y proyección sin activación. Es el MBConv con razón de expansión 1.
+- **DW-sep:** depthwise y proyección con activación, como en MobileNetV1.
+
+## 2. Contraste con la arquitectura publicada
+
+### MCUNet, MbV2 y Proxyless: igual que la configuración oficial
+
+MIT publica, junto a cada TFLite, la configuración JSON que construye el modelo PyTorch (`hanlab18.mit.edu/projects/tinyml/mcunet/release/<net>.json`, el `url_base` de `mcunet/model_zoo.py@9c164f8`). Se descargaron las 10 configuraciones; sus SHA-256 están en `upstream/mcunet-release/procedencia.csv`.
+
+De cada configuración se toma la secuencia de unidades:
+
+- La convolución inicial.
+- Cada `MBInvertedConvLayer`, con su kernel, stride, razón de expansión, canales de salida y atajo.
+- La capa de mezcla y el clasificador.
+
+Se omiten los `ZeroLayer`, bloques que la búsqueda eliminó y cuyo atajo identidad los sustituye. Proxyless tiene dos.
+
+| Modelo TFLite | Configuración | Unidades iguales |
+|---|---|---|
+| `mcunet-in0` … `in4` | `mcunet-{10fps,5fps,256kb-1mb,320kb-1mb,512kb-2mb}_imagenet` | 17/17, 16/16, 20/20, 20/20, 19/19 |
+| `mcunet-vww0/1/2-oficial` | `mcunet-{10fps,5fps,320kb-1mb}_vww` | 16/16, 17/17, 24/24 |
+| `mbv2-w035-r144` | `mbv2-w0.35-r144_imagenet` | 20/20 |
+| `proxyless-w03-r176` | `proxyless-w0.3-r176_imagenet` | 23/23 |
+| Redundantes: `mcunet-{10fps,5fps,320kb-1mb}-vww` (Wake Vision) y `tinyengine-vww` | las de VWW | 16/16, 17/17, 24/24 y 17/17 |
+
+**Resultado:** 14 de 14 modelos reproducen la configuración oficial unidad por unidad.
+
+### Redundancia verificada
+
+La firma arquitectónica es el SHA-256 de la secuencia de unidades con pesos. Es idéntica entre cada modelo redundante y su versión directa:
+
+| Firmas iguales | Modelos |
+|---|---|
+| 3 MCUNet-VWW | Reentrenados con Wake Vision |
+| 3 MicroNets | Reentrenados con Wake Vision |
+| 1 | `tinyengine-vww` = `mcunet-vww1-oficial` |
+
+La clasificación «redundante» del universo queda, por tanto, comprobada sobre el grafo, no solo por el nombre.
+
+### Nano-U frente a su Tabla I
+
+Se contrastó a mano con la Tabla I del paper, renderizada desde el PDF:
+
+| Elemento | Tabla I | TFLite (`db997ca`) | Coincide |
+|---|---|---|---|
+| Encoder | 3→4, 4→8 y 8→16; MaxPool 2×2, 2×2 y 3×2 | Igual: dos DW-sep por etapa | Sí |
+| Bottleneck | 16→16 a 5×10, DW-sep | Igual | Sí |
+| Upsampling | NN 3×2, 2×2 y 2×2 | `RESIZE_NEAREST_NEIGHBOR` 5×10→15×20→30×40→60×80 | Sí |
+| Canales del decoder | 16→8, 8→4 y 4→1 | 16, 8 y 4 a 15×20, 30×40 y 60×80, más una 1×1 de 4→1 | **No** |
+| Parámetros (Tabla IV) | 3357 | 3351 entrenables + 6 constantes de `RESIZE` = 3357 | Sí |
+
+El TFLite publicado coincide con la Tabla IV, pero sus canales del decoder están desplazados una etapa respecto a la Tabla I. No se resuelve cuál de los dos documentos es el erróneo: se registra la discrepancia.
+
+**Salida.** El grafo termina en logits, sin `LOGISTIC`. El código evalúa con `from_logits=True` y umbral 0,5 (`src/nanou/distill.py`). Como σ es monótona, $\sigma(x) > 0{,}5 \iff x > 0 \iff q > z_{out}$: en el dispositivo, la máscara binaria es una comparación entera con el punto cero, sin evaluar la sigmoide.
+
+### MicroNets, `mobilenetv2-wv` y MCUNetV2
+
+No hay configuración legible por máquina. La arquitectura queda reconstruida, pero «parcial»:
+
+- **MicroNet-VWW-2/3/4:** 17 bloques con 7, 8 y 5 residuales.
+- **`mobilenetv2-wv`:** 17 bloques con 11 residuales. Uno más que la MobileNetV2 estándar porque, con anchura 0,25 y canales múltiplos de 8, el primer bloque pasa de 8 a 8 canales con stride 1 y admite atajo.
+- **`tinyengine-mcunetv2-large`:** 16 bloques, 10 residuales y 13 con SE. El SE está implementado como:
+    1. Dos `MEAN` separables: primero sobre W y después sobre H.
+    2. Una 1×1 de reducción, de 240 a 10 canales, y una 1×1 de expansión, de 10 a 240.
+    3. La compuerta hard-sigmoid. Se verificó en las constantes cuantizadas: `ADD` de 127 × 0,023622 = 3,0 con ReLU6 fusionada, y `MUL` por 127 × 0,0013123 = 1/6. Es decir, $g = \mathrm{ReLU6}(x+3)/6$.
+
+## 3. Contraste con las cifras publicadas
+
+| Modelo | Métrica | Publicado | Reconstruido | Coincide al redondeo |
+|---|---|---|---|---|
+| 10 modelos MCUNet, MbV2 y Proxyless | MAC | README del model zoo | Los 10 | **Sí** |
+| Los mismos 10 | Parámetros | README | TFLite: entre un 0,2 % y un 1,7 % por debajo | No (explicado abajo) |
+| Los mismos 10 | Parámetros PyTorch desde el JSON | README | Los 10 | **Sí** |
+| MicroNet-VWW-4 | Mops | 37,7 (Tabla 4) | 2×MAC = 37,66 | **Sí** |
+| MicroNet-VWW-3 | Mops | 45,2 | 2×MAC = 45,13 (−0,15 %) | No |
+| MicroNet-VWW-2 | Mops | 5,3 | 2×MAC = 6,29 (+18,6 %) | **No: discrepancia abierta** |
+| Nano-U (2) | Parámetros | 3357 (Tabla IV) | 3357 | **Sí** |
+| `person_detect` | Parámetros | 210 708 (Nano-U, Tabla IV) | 210 706 + 2 = 210 708 | **Sí** |
+| `person_detect` | Capas | 30 (MicroFlow, Tabla 3) | 31 operadores | No: probablemente no cuenta el `RESHAPE` |
+
+### Por qué los parámetros de TFLite son menores
+
+El README cuenta los parámetros del modelo PyTorch, en el que cada convolución (sin sesgo) va seguida de una BatchNorm con dos parámetros entrenables por canal, $\gamma_c$ y $\beta_c$. El conversor pliega la BN en la convolución:
+
+$$
+W'_{c} = \frac{\gamma_c}{\sqrt{\sigma_c^2+\varepsilon}}\,W_c, \qquad
+b'_c = \beta_c - \frac{\gamma_c\,\mu_c}{\sqrt{\sigma_c^2+\varepsilon}}
+$$
+
+Cada canal pasa de 2 parámetros de BN a 1 sesgo, así que:
+
+$$
+P_{\mathrm{TFLite}} = P_{\mathrm{PyTorch}} - \sum_{\ell \in \mathrm{BN}} C_\ell
+$$
+
+Calculando $P_{\mathrm{PyTorch}}$ y $\sum C_\ell$ analíticamente desde el JSON, la igualdad es **exacta en 14 de 14 modelos**. Por ejemplo, en `mcunet-in1`: 636 232 − 6 008 = 630 224. El desfase con el README es, por tanto, una diferencia de convención de recuento, no de arquitectura.
+
+### Constantes que algunos autores cuentan
+
+Nano-U y `person_detect` cuentan como parámetros todos los elementos constantes del TFLite:
+
+- Nano-U: los tensores de tamaño (2 elementos) de sus 3 `RESIZE_NEAREST_NEIGHBOR`.
+- `person_detect`: el tensor de forma (2 elementos) del `RESHAPE`.
+
+Con esa convención, las cifras de la Tabla IV de Nano-U se reproducen exactamente.
+
+### MicroNets: Mops = 2×MAC
+
+La definición se infiere de VWW-3 y VWW-4: una multiplicación y una suma por MAC. VWW-2, en cambio, discrepa un 18,6 %. El archivo de `ARM-software/ML-zoo` es `vww2_50_50_INT8`, con entrada de 50×50×1. Puede ser una versión distinta de la del paper. No se resuelve aquí.
+
+## 4. Campo receptivo y distribución de la memoria
+
+### Ecuaciones
+
+Para cada operador con núcleo $k$, dilatación $d$ y stride $s$, el campo receptivo teórico $r$ y el salto acumulado $j$ (en píxeles de entrada) se propagan así:
+
+$$
+r_{\ell} = r_{\ell-1} + (k_\ell - 1)\, d_\ell \, j_{\ell-1}, \qquad j_\ell = j_{\ell-1}\, s_\ell
+$$
+
+- Un `MEAN` sobre un eje extiende $r$ a toda la extensión de ese eje.
+- `RESIZE_NEAREST_NEIGHBOR` divide $j$ por el factor de escala.
+- En las uniones (`ADD`, `MUL`) se toma el máximo de las ramas.
+
+Es el campo receptivo **teórico**, una cota superior. El campo receptivo efectivo no se mide aquí.
+
+### Resultados
+
+| Modelo | Entrada | Primer operador con $r \ge H$ (de N) | MAC tras cubrir la entrada | Pico entrada+salida en la posición relativa | Parámetros en la 2.ª mitad |
+|---|---|---|---|---|---|
+| `mcunet-in1` | 96×96 | 42/94 | 46 % | 0,10 | 92 % |
+| `mcunet-in4` | 160×160 | 50/115 | 45 % | 0,08 | 94 % |
+| `mcunet-vww2-oficial` | 144×144 | 57/150 | 46 % | 0,15 | 85 % |
+| `mbv2-w035-r144` | 144×144 | 63/117 | 40 % | 0,08 | 95 % |
+| `proxyless-w03-r176` | 176×176 | 56/138 | 44 % | 0,07 | 95 % |
+| MicroNet-VWW-3 | 128×128×1 | 33/71 | 45 % | 0,07 | 61 % |
+| MicroNet-VWW-4 | 128×128×1 | 35/74 | 48 % | 0,01 | 64 % |
+| Nano-U | 60×80 | 16/35 | 64 % | 0,89 | 57 % |
+| `person_detect` | 96×96×1 | 16/31 | 48 % | 0,10 | 83 % |
+| `tinyengine-mcunetv2-large` | 224×224 | 16/163 (por el SE) | 72 % | 0,04 | 87 % |
+
+### Lectura
+
+- **Desequilibrio en MCUNet, MbV2 y Proxyless.** El pico de memoria de activación de un operador cae en el primer 7–15 % de la red, mientras que entre el 85 % y el 95 % de los parámetros están en la segunda mitad. Es el desequilibrio que motiva la inferencia por parches de MCUNetV2 (#16, sección 2 y Figura 1). Aquí queda **cuantificado** en nuestros artefactos; la técnica es de sus autores.
+- **MicroNets está más equilibrado.** Solo entre el 61 % y el 64 % de los parámetros están en la segunda mitad. Su DNAS busca arquitecturas que cumplan a la vez restricciones de SRAM, eFlash y latencia (#8). No se ha verificado que esa sea la causa del equilibrio.
+- **Nano-U es la excepción.** Su pico está al final, en el decoder a 60×80, porque la salida es una máscara de resolución completa. Sin conexiones de salto, ningún tensor del encoder sobrevive, como el paper justifica para MicroFlow.
+- **Cálculo con el campo receptivo ya global.** Entre el 40 % y el 64 % de los MAC se gastan después de que el campo receptivo teórico cubra toda la imagen. El SE de MCUNetV2 hace global el campo desde el primer bloque con SE (operador 16 de 163). Si ese cómputo tardío es redundante es una **pregunta abierta** para NEUROYAMS, que exige medir el campo receptivo efectivo. No es un resultado.
+
+La «memoria de entrada+salida de un operador» de esta tabla no es la arena: no incluye la reutilización, el in-place ni los buffers residuales. La arena real ya está contrastada con TinyEngine en la [auditoría de memoria](auditoria-politicas-memoria.md).
+
+## 5. `PAD` nulos: coste de la exportación, no de la arquitectura
+
+Los TFLite oficiales de MCUNet (`hanlab18`) contienen `PAD` con relleno `[[0,0],[0,0],[0,0],[0,0]]` delante de cada convolución 1×1 y detrás de cada depthwise. Matemáticamente son la identidad, pero un intérprete que los ejecute copia el tensor completo.
+
+| Modelos | `PAD` totales | `PAD` nulos | Bytes copiados por inferencia en `PAD` nulos |
+|---|---|---|---|
+| `mcunet-in0` … `in4` | 45, 42, 54, 54 y 51 | 29, 27, 35, 35 y 33 | 87 144, 203 760, 1 050 400, 1 225 880 y 1 343 200 |
+| `mcunet-vww0/1/2-oficial` | 42, 45 y 66 | 27, 29 y 43 | 103 488, 193 520 y 896 112 |
+| `mbv2-w035-r144` y `proxyless-w03-r176` | 52 y 61 | 34 y 40 | 500 968 y 689 288 |
+| Las mismas MCUNet reentrenadas con Wake Vision | igual | igual | igual |
+| `tinyengine-vww` (misma arquitectura) | 4 | **0** | 0 |
+| MicroNets, Nano-U, `person_detect` y `mobilenetv2-wv` | 0–8 | 0 | 0 |
+
+Eliminar un `PAD` nulo es una reescritura exacta del grafo: no cambia ningún bit de la salida. La versión de TinyEngine ya no los tiene. Por tanto, cualquier runtime Rust que ejecute los TFLite oficiales debería eliminarlos o fusionarlos al cargar el modelo. Es una técnica estándar de optimización de grafos, no una contribución propia.
+
+## 6. Censo de operadores: qué kernels hay que estudiar
+
+Sobre las arquitecturas directas y de familia (18 modelos), en `censo-operadores-directas.csv`:
+
+| Operador | Kernel / stride | Fracción de MAC | Modelos |
+|---|---|---|---|
+| `CONV_2D` 1×1 (expansión, proyección, cabeza) | 1×1 / 1 | **76,2 %** | 18 |
+| `DEPTHWISE_CONV_2D` | 5×5 / 1 | 6,2 % | 10 |
+| `DEPTHWISE_CONV_2D` | 7×7 / 1 | 4,9 % | 9 |
+| `DEPTHWISE_CONV_2D` | 3×3 / 1 | 4,6 % | 18 |
+| `CONV_2D` inicial | 3×3 / 2 | 4,2 % | 15 |
+| `DEPTHWISE_CONV_2D` | 7×7, 3×3 y 5×5 / 2 | 4,0 % | 7–14 |
+| `FULLY_CONNECTED` | — | 0,05 % | 2 |
+
+Operadores sin MAC, pero con coste de memoria o de recuantización:
+
+- `PAD`: 539 apariciones.
+- `ADD` cuantizado (residual): 164.
+- `AVERAGE_POOL_2D` y `MEAN`.
+- `RESHAPE`, `SOFTMAX`, `RESIZE_NEAREST_NEIGHBOR`, `MAX_POOL_2D` y `MUL` (SE).
+
+**Consecuencia para las etapas C y D.** Tres kernels INT8 cubren prácticamente el 100 % de los MAC de las arquitecturas directas:
+
+1. Convolución 1×1, que es una GEMM.
+2. Depthwise k×k con k ∈ {3, 5, 7} y s ∈ {1, 2}.
+3. Convolución 3×3 de stride 2 sobre 3 canales.
+
+A ellos se suman la recuantización por canal (punto fijo Q31) y el `ADD` con reescalado de dos entradas. Su ingeniería inversa se hará una sola vez y se reutilizará en todas las arquitecturas, variando solo las dimensiones y la frecuencia de cada kernel.
+
+## Limitaciones
+
+- La segmentación es heurística: reconoce MBConv, DW-sep y SE. Los modelos auxiliares con otros patrones, como ColabNAS o los de la comunidad Wake Vision, quedan como operadores sueltos.
+- El campo receptivo es teórico.
+- Las cifras de MicroNets se leyeron de la Tabla 4 renderizada desde el PDF, y las de MCUNet, del README de `mcunet@9c164f8`.
+- Nada de esto es una medición de tiempo ni de memoria en ejecución. Todo es análisis estático contrastado con referencias publicadas.
+
+## Reproducción
+
+```text
+.tflite-venv/Scripts/python.exe -I scripts/vision/reconstruir_arquitectura.py --salida results/reconstruccion-arquitecturas
+python -I scripts/vision/estado_modelos.py --raiz . --csv results/inventario-modelos/estado-modelos.csv
+```
+
+Necesita los TFLite del manifiesto en `NEUROYAMS-LAB/upstream`, las configuraciones JSON en `upstream/mcunet-release/configs` y `person_detect.tflite` en `.vision-data`. `estado_modelos.py` ya no regenera el HTML salvo que se pase `--html`.

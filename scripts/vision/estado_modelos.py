@@ -55,6 +55,41 @@ def variante(nombre):
     }
 
 
+def reconstruccion(raiz):
+    """Evidencia de results/reconstruccion-arquitecturas: resumen por modelo y cifras publicadas contrastadas."""
+    base = raiz / "results/reconstruccion-arquitecturas"
+    if not (base / "resumen.csv").exists():
+        return {}, {}
+    res = {r["modelo"]: r for r in csv.DictReader(open(base / "resumen.csv", encoding="utf-8"))}
+    cifras = {}
+    for r in csv.DictReader(open(base / "contraste-cifras-publicadas.csv", encoding="utf-8")):
+        cifras.setdefault(r["modelo"], []).append(r)
+    return res, cifras
+
+
+def arquitectura_y_matematica(nombre, recon, cifras, previa_arq, previa_mat):
+    """Sustituye las celdas de arquitectura y matemática cuando hay contraste con una referencia oficial."""
+    r = recon.get(nombre, {})
+    arq, mat = previa_arq, previa_mat
+    coinc = r.get("coincidencias_config", "")
+    if coinc and coinc.split("/")[0] == coinc.split("/")[1]:
+        arq = ("validado", f"Secuencia de {coinc.split('/')[1]} unidades igual a la configuración JSON oficial "
+                           f"{r['config_oficial']} (reconstruccion-arquitecturas)")
+    elif r and r.get("clase", "").startswith(("directa", "familia")):
+        arq = ("parcial", f"{r['bloques']} bloques, {r['residuales']} residuales, {r['bloques_se']} SE y campo receptivo "
+                          "reconstruidos; " + (r.get("contraste_manual") or "sin configuración oficial con la que contrastar"))
+    filas = cifras.get(nombre, [])
+    metricas = {f["metrica"] for f in filas}
+    usadas = [f for f in filas if f["metrica"] != "capas" and
+              not (f["metrica"] == "parametros" and "parametros_pytorch_desde_json" in metricas)]
+    if usadas:
+        texto = "; ".join(f"{f['metrica']} {float(f['reconstruido']):.6g} frente a {float(f['publicado']):.6g}"
+                          for f in usadas)
+        mat = ("validado", "Coincide al redondeo publicado: " + texto) if all(f["coincide_al_redondeo"] == "True"
+                                                                             for f in usadas) else               ("parcial", "No coincide al redondeo publicado: " + texto)
+    return arq, mat
+
+
 def tflite(fila, resumen, plan):
     te = plan.get(fila["nombre"])
     if te:
@@ -89,9 +124,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raiz", required=True)
     ap.add_argument("--csv", required=True)
-    ap.add_argument("--html", required=True)
+    ap.add_argument("--html", help="opcional: solo se regenera el HTML si se indica (requiere autorización)")
     a = ap.parse_args()
     raiz = pathlib.Path(a.raiz)
+    recon, cifras = reconstruccion(raiz)
     man = list(csv.DictReader(open(raiz / "results/inventario-modelos/manifiesto.csv", encoding="utf-8")))
     plan = {r["modelo"]: r["arena_B"] for r in csv.DictReader(open(raiz / "results/auditoria-politicas/tinyengine-plan.csv", encoding="utf-8"))
             if r["inplace"] == "True" and not r["error"]}
@@ -111,6 +147,8 @@ def main():
         else:
             res = json.load(open(raiz / "results/tinyai-tflite-auditado" / n / "resumen.json", encoding="utf-8"))
             est = tflite(f, res, plan)
+            est["arquitectura"], est["matematica"] = arquitectura_y_matematica(n, recon, cifras, est["arquitectura"],
+                                                                                est["matematica"])
         fila = dict(modelo=n, familia=f["familia"], interfaz=f["precision_interfaz"] or "—")
         for c in COLUMNAS:
             fila[c], fila[c + "_evidencia"] = est[c]
@@ -120,6 +158,8 @@ def main():
         w = csv.DictWriter(fh, fieldnames=campos)
         w.writeheader()
         w.writerows(filas)
+    if not a.html:
+        return
     # HTML autocontenido: filtro por familia y estado; la evidencia aparece al pasar el cursor.
     familias = sorted({f["familia"] for f in filas})
     cab = "".join(f"<th>{html.escape(t)}</th>" for t in ["Modelo", "Familia", "Interfaz"] + TITULOS)

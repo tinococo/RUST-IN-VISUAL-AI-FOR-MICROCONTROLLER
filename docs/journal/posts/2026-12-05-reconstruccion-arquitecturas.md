@@ -1,0 +1,42 @@
+---
+date: 2026-12-05
+---
+
+# Reconstrucción de las arquitecturas directas de los papers
+
+**Objetivo.** Aplicar las etapas A (arquitectura) y B (matemática) de la metodología a las arquitecturas que los 20 papers proponen o ejecutan y de las que tenemos pesos entrenados: MCUNet, MbV2, Proxyless, MicroNet-VWW, Nano-U y el control MobileNetV1-0.25. TinyissimoYOLO no se repite (Issues #6 y #7). Detalle en [Reconstrucción arquitectónica y matemática de las arquitecturas directas](../../model-analysis/reconstruccion-arquitecturas-directas.md).
+
+<!-- more -->
+
+## Qué se hizo
+
+- `scripts/vision/reconstruir_arquitectura.py` segmenta los 36 TFLite en bloques (MBConv, DW-sep y SE con residuales), propaga el campo receptivo teórico, agrupa parámetros y MAC por resolución, calcula firmas arquitectónicas y contrasta con las referencias oficiales.
+- Se descargaron las 10 configuraciones JSON oficiales de MCUNet del mismo origen que sus TFLite. Su procedencia y SHA-256 están en `upstream/mcunet-release/procedencia.csv`.
+- Se renderizaron desde el PDF la Tabla 4 de MicroNets y la Tabla I de Nano-U, porque `pdftotext` desalinea sus columnas.
+
+## Resultados verificados
+
+- **Configuración oficial:** 14 de 14 modelos MCUNet, MbV2 y Proxyless (directos y redundantes) la reproducen unidad por unidad.
+- **Parámetros:** $P_{\mathrm{TFLite}} = P_{\mathrm{PyTorch}} - \sum C_{\mathrm{BN}}$ se cumple exactamente en 14 de 14 modelos. El desfase con el README se debe al plegado de BatchNorm, no a la arquitectura.
+- **Redundancia:** las 7 redundantes tienen la misma firma arquitectónica que su versión directa.
+- **Nano-U:**
+    - 3357 parámetros = 3351 + 6 constantes de `RESIZE`, la cifra de la Tabla IV.
+    - Los canales del decoder del TFLite no coinciden con la Tabla I.
+- **`person_detect`:** 210 708 = 210 706 + 2 del tensor de forma.
+- **MicroNets:** Mops = 2×MAC para VWW-4 al redondeo, y para VWW-3 con un −0,15 %. VWW-2 discrepa un +18,6 %, y la discrepancia queda abierta.
+- **SE de MCUNetV2:** hard-sigmoid verificada en las constantes cuantizadas, $g = \mathrm{ReLU6}(x+3)/6$.
+- **`PAD` nulos:** los TFLite oficiales de MCUNet contienen entre 27 y 43, que copian de 87 KB a 1,34 MB por inferencia. Es un artefacto de la exportación; la versión de TinyEngine no los tiene.
+- **Censo de MAC:** la convolución 1×1 concentra el 76,2 % de los MAC de las arquitecturas directas, y la depthwise 3/5/7, el 19,6 %. Esos kernels son el objetivo de la etapa D.
+
+## Estado actualizado
+
+`estado-modelos.csv` pasa a «validado» en arquitectura para 14 modelos, y en matemática para MbV2, Proxyless, Nano-U y MicroNet-VWW-4. El HTML no se regeneró: `estado_modelos.py` solo lo escribe si se pasa `--html`.
+
+## Limitaciones
+
+- Todo es análisis estático contrastado con referencias publicadas. No se ha medido nada en ejecución.
+- El campo receptivo es teórico.
+
+## Próximo paso
+
+Etapas C y D sobre los kernels INT8 compartidos: convolución 1×1, depthwise k×k, recuantización Q31 y `ADD` con reescalado. Se estudiarán en las implementaciones de referencia (TFLM) y del ESP32-S3 (ESP-NN) con las binutils de Xtensa.
