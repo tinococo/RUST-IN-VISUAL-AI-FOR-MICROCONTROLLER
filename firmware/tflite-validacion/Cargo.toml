@@ -1,0 +1,15 @@
+[package]
+name = "tflite-validacion"
+version = "0.1.0"
+edition = "2021"
+description = "Validación numérica en Rust (tract-tflite) de los modelos TFLite de NEUROYAMS"
+publish = false
+
+[dependencies]
+# Misma versión de tract-core que firmware/tinyissimo-tract (Cargo.lock: tract-core 0.21.20).
+tract-tflite = "=0.23.11"
+serde_json = "1"
+anyhow = "1"
+
+[profile.release]
+debug = 1
