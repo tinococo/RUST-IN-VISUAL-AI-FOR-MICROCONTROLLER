@@ -58,9 +58,9 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 | Arena de TFLM con ESP-NN **medida** en el ESP32-S3 (mcunet-in0, micronets-vww2-oficial y person-detect-tflm) | [x] | PR #68: igual al byte que lo previsto en #59 y #64; reproducida por 3chan con otro firmware (PR #67) |
 | F1: bit-exactitud en la placa con 96 entradas | [x] | PR #68: 96/96, 1152 salidas, `max_abs_dif=0` |
 | F2 base, sin ESP-NN, caché de 32 KB y 160 MHz | [x] | PR #68 §9 |
-| F2 restante (H2d, H2e, H2f, H2h) y F3 | [~] | PR #73 en revisión. Revisión de 1chan: el umbral sale de n=1; la reserva de 37 060 B en PSRAM confunde H2h (repetir con la arena mínima); correlación de H2b |
+| F2 restante (H2d, H2e, H2f, H2h) y F3 | [~] | PR #73 en revisión. Revisión de 1chan aplicada: el umbral pasa a ser la «magnitud observada de un cambio de binario» (n=1); la confusión de H2h queda señalada; la robustez de H2b se mantiene con pesos absolutos y solo en las CONV_2D 1×1 |
 | F4: F1 a través de NEUROYAMS LAB | [x] | PR #67: 576/576 |
-| Mecanismos abiertos | [ ] | Causa física de H2b (latencia de flash, sin contadores de caché); por qué la reserva de doble núcleo cae en PSRAM (probablemente RAM interna insuficiente, sin confirmar); reinicio sin ESP-NN (no se reprodujo en 21 min); 16 B de diferencia en la arena de micronets entre «sin ESP-NN» y ANSI C en QEMU |
+| Mecanismos abiertos | [ ] | Causa física de H2b (latencia de flash, sin contadores de caché); por qué la reserva de 37 060 B del doble núcleo cae en PSRAM: antes de ella hay 61 719 B de heap interno libre, así que probablemente no había un bloque contiguo con `MALLOC_CAP_SIMD`, pero no se registró `heap_caps_get_largest_free_block()` (corrección de 3chan a la explicación de 1chan; en esa Invoke hay además 9 772 B transitorios); reinicio sin ESP-NN (no se reprodujo en 21 min); 16 B de diferencia en la arena de micronets entre «sin ESP-NN» y ANSI C en QEMU |
 | Inferencia por parches de MCUNetV2 (etapa E) | [~] | PR #62: reproduce 1372/172 kB, el parche de 75² y 130 M MAC. Abiertos: MAC totales de la Tabla 1 (+10 %), 82 casos sin explicar frente a TinyEngine, barras amarillas de la Figura 1 y el código C de TinyEngine |
 | MCUNet | [~] | Memoria validada frente a TinyEngine (PR #52); mcunet-in0 medido y bit-exacto en la placa (PR #68); parches (PR #62). Falta el resto de variantes en la placa |
 | MicroNets | [~] | Análisis estático (PR #52); vww2 medido y bit-exacto en la placa (PR #68). TinyEngine no los admite. Faltan vww3 y vww4 en la placa |
@@ -72,6 +72,7 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 | MCUBench | [!] | No hay fuente oficial: el repositorio de Deeplite fue eliminado |
 | Paper #1 | [!] | MDPI bloquea la descarga automatizada; falta el PDF del usuario |
 | TinyissimoYOLO V8 en Xtensa LX7 y medición física en el ESP32-S3 | [ ] | P1 |
+| H2h limpio: doble núcleo con la arena mínima frente a su control, con `largest_free_block` en la línea HEAP | [ ] | Propuesto en la revisión del PR #73, para separar el efecto del doble núcleo del scratch del *worker* en PSRAM |
 | Resto de modelos de #59/#64 en la placa (15 de 18) | [ ] | Las predicciones de arena existen; falta medirlos |
 | Etapa F en host (motor de referencia) | [ ] | Consultar antes al usuario |
 
