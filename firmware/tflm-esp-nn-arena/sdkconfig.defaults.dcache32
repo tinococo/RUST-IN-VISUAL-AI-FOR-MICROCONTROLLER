@@ -1,0 +1,3 @@
+# F2 (H2c): caché de datos de 32 KB (la base usa 64 KB). Se combina con sdkconfig.defaults.
+# CONFIG_ESP32S3_DATA_CACHE_64KB is not set
+CONFIG_ESP32S3_DATA_CACHE_32KB=y
