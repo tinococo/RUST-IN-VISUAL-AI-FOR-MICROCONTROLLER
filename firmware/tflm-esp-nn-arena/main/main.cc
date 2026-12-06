@@ -336,9 +336,13 @@ bool Comparar(const Modelo& m, const TfLiteTensor* salida, Comparacion* c) {
   c->bytes = n_ref;
   c->coincidencias = 0;
   c->max_dif = 0;
+  // La coincidencia es byte a byte en todos los tipos. max_dif se interpreta con el
+  // signo del tipo de salida: uint8 (modelos de Wake Vision y ColabNAS) o int8.
+  const bool sin_signo = salida->type == kTfLiteUInt8;
   for (size_t i = 0; i < n_ref; i++) {
-    int d = static_cast<int>(static_cast<int8_t>(g_salida[i])) -
-            static_cast<int>(static_cast<int8_t>(m.salida[i]));
+    int d = sin_signo ? static_cast<int>(g_salida[i]) - static_cast<int>(m.salida[i])
+                      : static_cast<int>(static_cast<int8_t>(g_salida[i])) -
+                            static_cast<int>(static_cast<int8_t>(m.salida[i]));
     if (d == 0) c->coincidencias++;
     c->max_dif = std::max(c->max_dif, d < 0 ? -d : d);
   }
@@ -377,9 +381,10 @@ void ImprimirDatos(int ciclo, const Modelo& m, size_t n, const char* caso = null
 
 bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
   const size_t n = m.entrada_fin - m.entrada;
-  // int8 o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
+  // int8, uint8 (modelos de 3chan) o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
   if (entrada == nullptr || entrada->bytes != n ||
-      (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteFloat32)) {
+      (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteUInt8 &&
+       entrada->type != kTfLiteFloat32)) {
     return false;
   }
   memcpy(entrada->data.raw, m.entrada, n);
