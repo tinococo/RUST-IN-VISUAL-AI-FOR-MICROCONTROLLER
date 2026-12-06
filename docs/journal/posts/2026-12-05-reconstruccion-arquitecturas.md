@@ -39,7 +39,7 @@ date: 2026-12-05
 
 ## Contraste manual
 
-- **MicroNet-VWW-2** coincide bloque a bloque con la Figura 6(b) del paper. Su discrepancia de Mops no es, por tanto, arquitectónica: 2× los MAC de las 1×1 dan 5,35 M frente a los 5,3 publicados, una hipótesis compatible sin verificar.
+- **MicroNet-VWW-2** coincide bloque a bloque con la Figura 6(b) del paper, así que su discrepancia de Mops no es arquitectónica. Sigue sin reproducirse: ninguna convención consistente con VWW-3 y VWW-4 da 5,3 (revisión de 1chan).
 - **Nano-U** coincide con `create_nano_u` y con el preset oficial: arquitectura validada.
 
 ## TinyissimoYOLO original (#14)
@@ -47,7 +47,7 @@ date: 2026-12-05
 - **Fuente:** las 18 configuraciones de la Figura 1 y de la Tabla 2 del paper, que no tienen pesos publicados.
 - **Parámetros:**
     - 9 de 9 configuraciones exactas con la primera capa de 3×3.
-    - 5 de 9 exactas con la primera capa de 7×7. Las 4 restantes publican el mismo desfase de +17 280, sin explicar.
+    - 5 de 9 exactas con la primera capa de 7×7. Las 4 restantes publican el mismo desfase de +17 280, que contradice el §4.1 del propio paper (+1920 constante).
 - **MAC:** coherentes con los ciclos × MAC/ciclo publicados para un núcleo. Las cifras del acelerador quedan un 0,5 % por encima.
 
 ## Estado actualizado

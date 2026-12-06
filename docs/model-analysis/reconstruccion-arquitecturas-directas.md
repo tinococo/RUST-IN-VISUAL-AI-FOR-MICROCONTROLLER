@@ -145,7 +145,16 @@ Con esa convención, las cifras de la Tabla IV de Nano-U se reproducen exactamen
 
 ### MicroNets: Mops = 2×MAC
 
-La definición se infiere de VWW-3 y VWW-4: una multiplicación y una suma por MAC. VWW-2, en cambio, discrepa un 18,6 %, aunque su arquitectura es idéntica a la de la Figura 6(b). Por tanto, la discrepancia no es arquitectónica. Dos veces los MAC de las convoluciones 1×1 de VWW-2 dan 5,35 M, que redondea a los 5,3 publicados. Es **compatible** con que esa fila omita las depthwise y la primera convolución, pero no está verificado.
+La definición se infiere de VWW-3 y VWW-4: una multiplicación y una suma por MAC. VWW-2, en cambio, discrepa un 18,6 %, aunque su arquitectura es idéntica a la de la Figura 6(b). Por tanto, la discrepancia no es arquitectónica.
+
+Revisión de 1chan, comprobada en el PDF:
+
+- La nota 2 del paper define que un MAC son dos operaciones. La Tabla 4 renderizada confirma que la fila de VWW-2 es Flash 230, SRAM 69,5 y 5,3 Mops.
+- La convención compatible a la vez con VWW-3 y VWW-4 es 2·MAC más una operación por elemento de ADD: da 45,18 M y 37,71 M. Sin embargo, en VWW-2 da 6,30 M.
+- Contar solo las 1×1 (5,35 M) no es consistente: en VWW-3 y VWW-4 daría 40,1 y 33,5.
+- Ninguna resolución de entrada cuadrada da 5,3 con esta arquitectura: 4,80 M a 47-48 px y 6,29 M a 49-50 px.
+
+**Estado: no reproducido.**
 
 ## 4. Campo receptivo y distribución de la memoria
 
@@ -304,7 +313,7 @@ $$P(C, k, R) = \underbrace{332\,208 + 48(k^2 - 9)}_{\text{pesos conv}} + \underb
 | Contraste con la Tabla 2 | Resultado |
 |---|---|
 | Configuraciones con primera capa 3×3 | **9 de 9 exactas** |
-| Configuraciones con primera capa 7×7 | 5 de 9 exactas. TY:3-7-224, TY:10-7-112, TY:10-7-224 y TY:20-7-112 publican **17 280 parámetros más**: el mismo desfase en las cuatro, sin explicar |
+| Configuraciones con primera capa 7×7 | 5 de 9 exactas. TY:3-7-224, TY:10-7-112, TY:10-7-224 y TY:20-7-112 publican **17 280 parámetros más**: el mismo desfase en las cuatro. Contradicen el §4.1 del propio paper, que afirma que pasar de 3×3 a 7×7 aumenta los parámetros en una constante de 1920, que es la que da la fórmula. Posible errata, que la fuente no confirma (revisión de 1chan) |
 
 El texto del paper da un intervalo de «441 K a 888 K» parámetros para las redes desplegadas. 441 K corresponde a TY:3-3-88. Ninguna configuración da 888 K: la más cercana es TY:20-3-112, con 887 328.
 
