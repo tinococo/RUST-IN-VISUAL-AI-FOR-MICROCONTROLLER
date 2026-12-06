@@ -1,0 +1,6 @@
+# Biblioteca estática no_std para Xtensa (ESP32-S3, ABI windowed como ESP-IDF).
+[build]
+target = "xtensa-esp32s3-none-elf"
+
+[unstable]
+build-std = ["core", "alloc"]

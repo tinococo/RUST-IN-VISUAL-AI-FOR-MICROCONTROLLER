@@ -30,6 +30,14 @@ class ContratoModelo:
     archivo_json: str | None = None
     hash_coincide: bool | None = None   # None: el archivo del modelo no está en este equipo
     extra: dict = field(default_factory=dict)
+    # Copia para la referencia de host cuando el original no carga en TFLite (p. ej.
+    # person_detect reparado); el firmware usa siempre `ruta`.
+    ruta_host: str | None = None
+    sha256_host: str | None = None
+    hash_host_coincide: bool | None = None
+    # Nombre del modelo en el firmware (`IDENTIDAD.modelos`); por defecto, `id`.
+    nombre_dispositivo: str | None = None
+    datos: dict = field(default_factory=dict)  # el JSON completo, sin interpretar
 
     @property
     def ruta_absoluta(self) -> Path:
@@ -40,9 +48,24 @@ class ContratoModelo:
     def presente(self) -> bool:
         return self.ruta_absoluta.is_file()
 
+    @property
+    def ruta_referencia_host(self) -> Path:
+        """Archivo que ejecuta el motor de host: `ruta_host` si existe, si no `ruta`."""
+        if self.ruta_host:
+            p = Path(self.ruta_host)
+            return p if p.is_absolute() else raiz_neuroyams() / p
+        return self.ruta_absoluta
+
+    @property
+    def id_dispositivo(self) -> str:
+        return self.nombre_dispositivo or self.id
+
     def verificar_hash(self) -> bool | None:
         self.hash_coincide = (sha256_archivo(self.ruta_absoluta) == self.sha256
                               if self.presente else None)
+        if self.ruta_host:
+            r = self.ruta_referencia_host
+            self.hash_host_coincide = (sha256_archivo(r) == self.sha256_host) if r.is_file() else None
         return self.hash_coincide
 
     def a_dict(self) -> dict:
@@ -51,13 +74,34 @@ class ContratoModelo:
                 "salida": self.salida, "validacion": self.validacion, "nota": self.nota}
 
 
+def leer_etiquetas(ruta: Path) -> list[str]:
+    """Etiquetas por índice: `.tsv` (índice, wnid, nombre) o `.txt` (una por línea)."""
+    lineas = [l for l in Path(ruta).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if Path(ruta).suffix == ".tsv":
+        filas = [l.split("	") for l in lineas]
+        if [int(f[0]) for f in filas] != list(range(len(filas))):
+            raise ValueError(f"{ruta}: los índices no son 0..N-1 en orden")
+        return [f"{f[2]} [{f[1]}]" for f in filas]
+    return lineas
+
+
 def cargar_contrato(archivo: Path, verificar: bool = True) -> ContratoModelo:
     d = json.loads(Path(archivo).read_text(encoding="utf-8"))
+    salida = dict(d["salida"])
+    if salida.get("etiquetas_archivo") and not salida.get("etiquetas"):
+        # Ruta relativa a la raíz del repositorio (lab/ está en su raíz).
+        ruta = Path(__file__).resolve().parents[2] / salida["etiquetas_archivo"]
+        salida["etiquetas"] = leer_etiquetas(ruta)
+        n = salida["forma"][-1]
+        if len(salida["etiquetas"]) != n:
+            raise ValueError(f"{archivo}: {len(salida['etiquetas'])} etiquetas para {n} clases")
     c = ContratoModelo(id=d["id"], nombre=d["nombre"], familia=d.get("familia", ""),
                        paper=d.get("paper"), ruta=d["ruta"], sha256=d["sha256"],
-                       entrada=d["entrada"], salida=d["salida"], validacion=d["validacion"],
+                       entrada=d["entrada"], salida=salida, validacion=d["validacion"],
                        nota=d.get("nota"), archivo_json=str(archivo),
-                       extra=d.get("limitaciones", {}))
+                       extra=d.get("limitaciones", {}), ruta_host=d.get("ruta_host"),
+                       sha256_host=d.get("sha256_host"),
+                       nombre_dispositivo=d.get("nombre_dispositivo"), datos=d)
     if verificar:
         c.verificar_hash()
     return c

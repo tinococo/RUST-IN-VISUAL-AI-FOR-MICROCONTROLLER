@@ -68,6 +68,7 @@ nav:
           - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
+          - Protocolo de los experimentos físicos F1-F4: model-analysis/protocolo-experimentos-fisicos.md
           - Cola persistente y temporal del arena de TFLM: model-analysis/arena-tflm-persistente.md
           - Arena de TFLM con ESP-NN en QEMU y ESP32-S3: model-analysis/mcu-arena-tflm-esp32s3.md
           - Inferencia por parches (MCUNetV2/TinyEngine): model-analysis/inferencia-por-parches.md
@@ -85,6 +86,15 @@ nav:
       - Manual de utilización: lab/manual.md
       - Protocolo USB v1: lab/protocolo-usb.md
       - Arquitectura de módulos: lab/arquitectura.md
+  - Gestión del proyecto:
+      - Presentación: gestion/index.md
+      - Instrucciones para los agentes: gestion/INSTRUCCIONES-AGENTES.md
+      - Plan de actividades: gestion/PLAN.md
+      - Traspaso entre sesiones: gestion/HANDOFF.md
+      - Herramientas y versiones: gestion/ENVIRONMENT.md
+      - Preprocesado de los modelos: lab/preprocesado-modelos.md
+      - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
+      - Causa del fallo USB: lab/causa-fallo-usb.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md

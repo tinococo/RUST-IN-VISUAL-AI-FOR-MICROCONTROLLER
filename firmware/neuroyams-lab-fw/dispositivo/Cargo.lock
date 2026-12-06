@@ -1029,10 +1029,18 @@ dependencies = [
  "esp-bootloader-esp-idf",
  "esp-hal",
  "esp-println",
+ "neuroyams-lab-nucleo",
+ "xtensa-lx",
+]
+
+[[package]]
+name = "neuroyams-lab-nucleo"
+version = "0.2.0"
+dependencies = [
+ "esp-alloc",
  "neuroyams-lab-protocolo",
  "serde",
  "serde_json",
- "xtensa-lx",
 ]
 
 [[package]]
