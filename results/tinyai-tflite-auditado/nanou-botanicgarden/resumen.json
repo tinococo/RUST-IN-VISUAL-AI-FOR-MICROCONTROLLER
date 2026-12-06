@@ -42,6 +42,7 @@
     "nano_u/quant_dec3_conv_a_relu1/Relu;nano_u/quant_dec3_conv_a_bn1/FusedBatchNormV3;nano_u/quant_dec3_conv_a_dw/depthwise1"
   ],
   "arena_greedy_alineada_B": 76800,
+  "arena_tflm_B": 76800,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,
