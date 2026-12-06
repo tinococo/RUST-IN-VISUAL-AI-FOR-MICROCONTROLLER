@@ -125,6 +125,12 @@ def main():
                 if minima is not None:
                     f["dif_minima_B"] = minima - f["pred64_arena_minima_estimada_B"]
                 f["prediccion_total_64_exacta"] = int(f.get("dif_total_B") == 0)
+            else:
+                # ANSI C: los kernels no piden scratch; el head debería ser el del
+                # planificador sin scratch del PR #59. Arena total sin predicción.
+                f["pred59_head_sin_scratch_B"] = int(p59[modelo]["arena_greedy_sin_scratch_B"])
+                if head is not None:
+                    f["dif_head_B"] = head - f["pred59_head_sin_scratch_B"]
             filas_arena.append(f)
 
             # Desglose de RecordingMicroAllocator (último ciclo con datos).
