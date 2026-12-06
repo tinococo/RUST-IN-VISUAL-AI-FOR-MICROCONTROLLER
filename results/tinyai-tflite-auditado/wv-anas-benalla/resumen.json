@@ -42,6 +42,7 @@
     "model_1/depthwiseconv2d_1_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_1_0/depthwise;model_1/depthwiseconv2d_1_0/BiasAdd/ReadVariableOp"
   ],
   "arena_greedy_alineada_B": 30016,
+  "arena_tflm_B": 30016,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,

@@ -44,6 +44,7 @@
     "MaxPool"
   ],
   "arena_greedy_alineada_B": 45008,
+  "arena_tflm_B": 45008,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,

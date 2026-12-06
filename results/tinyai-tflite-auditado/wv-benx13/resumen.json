@@ -43,6 +43,7 @@
     "model/zero_padding2d_2/Pad"
   ],
   "arena_greedy_alineada_B": 45072,
+  "arena_tflm_B": 45072,
   "pads_total": 9,
   "pads_espaciales_fusionables": 9,
   "pads_compatibles_tinyengine": 9,

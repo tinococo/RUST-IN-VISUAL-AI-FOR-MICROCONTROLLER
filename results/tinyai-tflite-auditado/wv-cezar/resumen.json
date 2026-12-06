@@ -44,6 +44,7 @@
     "ResNetLite_Depthwise/batch_normalization_2/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_1/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_1/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise;ResNetLite_Depthwise/conv2d_1/Conv2D"
   ],
   "arena_greedy_alineada_B": 240000,
+  "arena_tflm_B": 240000,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,

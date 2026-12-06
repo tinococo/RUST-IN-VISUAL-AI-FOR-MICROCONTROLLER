@@ -30,7 +30,7 @@ Pasos:
    tamaño distinto de 0 (micro_allocation_info.cc:203-206), más todas las
    peticiones de scratch (:221-230).
 3. Alinea cada tamaño a 16 B (micro_allocator.cc:112-113 y micro_arena_constants.h:24)
-   y planifica con el greedy de TFLM, reimplementado en Python
+   y planifica con el greedy de TFLM, reimplementado en Python en planificador_tflm.py
    (greedy_memory_planner.cc:43-59 y 163-331).
 4. Contrasta el resultado con el GreedyMemoryPlanner original compilado en el host
    (arena_tflm_esp_nn_planner.cc). Se exigen los mismos offsets y el mismo máximo.
@@ -73,9 +73,8 @@ RAIZ = AQUI.parents[1]
 LAB = RAIZ.parent
 UP = LAB / "upstream"
 sys.path.insert(0, str(AQUI))
-from analizar_tflite import BYTES_TIPO, NOMBRES_TIPO, codigo_op, opciones, sha256   # noqa: E402
-
-ALINEACION = 16                                  # micro_arena_constants.h:24
+from analizar_tflite import NOMBRES_TIPO, codigo_op, opciones, sha256                 # noqa: E402
+from planificador_tflm import ALINEACION, alinear, constante, greedy_tflm, vidas_tflm  # noqa: E402
 VARIANTES = {"64K": 65536, "32K": 32768, "host": None}
 MODELOS = ["mcunet-in0", "mcunet-in1", "mcunet-in2", "mcunet-in3", "mcunet-in4", "mcunet-vww0-oficial",
            "mcunet-vww1-oficial", "mcunet-vww2-oficial", "mbv2-w035-r144", "proxyless-w03-r176",
@@ -92,6 +91,7 @@ RAMAS = {1: "conv_agrupada", 2: "conv_3x3_small_map", 3: "conv_3x3_lotes", 4: "c
 FUENTES = {
     "shim_scratch": AQUI / "arena_tflm_esp_nn_scratch.c",
     "shim_planificador": AQUI / "arena_tflm_esp_nn_planner.cc",
+    "planificador_tflm.py": AQUI / "planificador_tflm.py",
     "esp_nn_scratch_sizes_esp32s3.c": UP / "esp-nn/src/convolution/esp_nn_scratch_sizes_esp32s3.c",
     "esp_nn_conv_dispatch_esp32s3.h": UP / "esp-nn/src/convolution/esp_nn_conv_dispatch_esp32s3.h",
     "esp_nn_conv_1x1_panel_esp32s3.h": UP / "esp-nn/src/convolution/esp_nn_conv_1x1_panel_esp32s3.h",
@@ -102,10 +102,6 @@ FUENTES = {
     "glue_softmax.cc": UP / "esp-tflite-micro/tensorflow/lite/micro/kernels/esp_nn/softmax.cc",
     "reduce_common.cc": UP / "tflite-micro/tensorflow/lite/micro/kernels/reduce_common.cc",
 }
-
-
-def alinear(n):
-    return -(-int(n) // ALINEACION) * ALINEACION
 
 
 def git_head(repo):
@@ -152,46 +148,6 @@ def compilar(directorio):
 
 
 # ------------------------------------------------------ planificador greedy ----
-def greedy_tflm(tam, primero, ultimo):
-    """GreedyMemoryPlanner::CalculateOffsetsIfNeeded (greedy_memory_planner.cc:163-311).
-
-    1. Los ids se escriben desde la cola (:175-189), así que el orden de inserción
-       queda invertido.
-    2. ReverseSortInPlace (:43-59) es una burbuja que solo intercambia si
-       values[i-1] < values[i], es decir, un orden estable descendente. Con tamaños
-       iguales va primero el búfer añadido más tarde.
-    3. Cada búfer se coloca en el primer hueco, entre los búferes que coinciden con
-       él en el tiempo y ordenados por offset, donde cabe (:215-262). Se inserta
-       detrás de los que tienen el mismo offset (:280-309).
-    """
-    n = len(tam)
-    if n == 0:
-        return 0, []
-    ids = list(range(n))[::-1]
-    ids = sorted(ids, key=lambda b: -tam[b])               # estable
-    offsets = [-1] * n
-    offsets[ids[0]] = 0
-    lista = [(0, ids[0])]
-    for b in ids[1:]:
-        f, l, s = primero[b], ultimo[b], tam[b]
-        cand, fin_previo, colocado = 0, None, False
-        for off, e in lista:
-            if primero[e] > l or f > ultimo[e]:            # DoesEntryOverlapInTime (:120-132)
-                continue
-            if fin_previo is not None:
-                cand = max(cand, fin_previo)
-            if off - cand >= s:
-                colocado = True
-                break
-            fin_previo = off + tam[e]
-        if not colocado and fin_previo is not None:
-            cand = max(cand, fin_previo)
-        offsets[b] = cand
-        pos = next((k for k, (off, _) in enumerate(lista) if off > cand), len(lista))
-        lista.insert(pos, (cand, b))
-    return max(offsets[b] + tam[b] for b in range(n)), offsets       # GetMaximumMemorySize (:313-331)
-
-
 def greedy_original(plan, tam, primero, ultimo):
     n = len(tam)
     arr = ctypes.c_int * max(n, 1)
@@ -223,60 +179,25 @@ def analizar_modelo(nombre, ruta, libs):
     modelo = flatbuffer_utils.read_model(str(ruta))
     if len(modelo.subgraphs) != 1:
         raise ValueError(f"{nombre}: {len(modelo.subgraphs)} subgrafos; el script solo modela uno")
-    meta = [m.name.decode() if isinstance(m.name, (bytes, bytearray)) else m.name for m in (modelo.metadata or [])]
-    if "OfflineMemoryAllocation" in meta:
-        raise ValueError(f"{nombre}: plan offline en metadatos; no se modela")
     sg = modelo.subgraphs[0]
-    nt = len(sg.tensors)
     forma = [[int(x) for x in (t.shape if t.shape is not None else [])] for t in sg.tensors]
     tipo = [NOMBRES_TIPO.get(t.type, "?") for t in sg.tensors]
-
-    def constante(t):
-        b = modelo.buffers[t.buffer] if t.buffer < len(modelo.buffers) else None
-        return b is not None and b.data is not None and len(b.data) > 0
-
-    bytes_t = []
-    for i, t in enumerate(sg.tensors):
-        if tipo[i] == "INT4" and not constante(t):
-            raise ValueError(f"{nombre}: activación INT4 no modelada")
-        bytes_t.append(int(np.prod(forma[i] or [1])) * int(BYTES_TIPO[tipo[i]]))   # memory_helpers.cc:83-100
-    planificado = [not constante(t) and not t.isVariable and bytes_t[i] != 0 for i, t in enumerate(sg.tensors)]
-
-    # Tiempos de vida: micro_allocation_info.cc:247-331.
-    primero, ultimo = [-1] * nt, [-1] * nt
-    ambito = 0
-    for i in (sg.inputs if sg.inputs is not None else []):
-        primero[i] = ambito if primero[i] == -1 else primero[i]
-        ultimo[i] = ambito
+    if any(tipo[i] == "INT4" and not constante(modelo, t) for i, t in enumerate(sg.tensors)):
+        raise ValueError(f"{nombre}: activación INT4 no modelada")
+    # Tensores planificados y vidas: planificador_tflm.vidas_tflm (micro_allocation_info.cc:203-206 y 247-331).
+    tensores, n_ambitos = vidas_tflm(modelo)
     capas, ops = [], []
     for nodo, op in enumerate(sg.operators):
-        ambito += 1
         nop = codigo_op(modelo, op)
         ops.append(nop)
         ent = [int(x) for x in (op.inputs if op.inputs is not None else [])]
         sal = [int(x) for x in (op.outputs if op.outputs is not None else [])]
-        for i in sal:
-            if primero[i] == -1:
-                primero[i] = ambito
-        for i in ent:
-            if i >= 0:
-                ultimo[i] = ambito
-        for i in sal:
-            ultimo[i] = ambito
         capa = scratch_operador(nombre, nodo, nop, op, ent, sal, forma, tipo, libs)
         if capa is not None:
-            capa.update(ambito=ambito)
+            capa.update(ambito=nodo + 1)                   # el operador i abre el ámbito i+1
             capas.append(capa)
-    for i in (sg.outputs if sg.outputs is not None else []):
-        if primero[i] == -1:
-            primero[i] = ambito
-        ultimo[i] = ambito
-    nombres = [t.name.decode() if isinstance(t.name, (bytes, bytearray)) else (t.name or f"t{i}")
-               for i, t in enumerate(sg.tensors)]
-    tensores = [dict(id=i, nombre=nombres[i], bytes=bytes_t[i], primero=primero[i], ultimo=ultimo[i])
-                for i in range(nt) if planificado[i]]
-    return dict(ops=ops, tensores=tensores, capas=capas, n_ambitos=ambito,
-                pico_logico=pico(tensores, [], ambito, alineado=False))
+    return dict(ops=ops, tensores=tensores, capas=capas, n_ambitos=n_ambitos,
+                pico_logico=pico(tensores, [], n_ambitos, alineado=False))
 
 
 def scratch_operador(nombre, nodo, nop, op, ent, sal, forma, tipo, libs):

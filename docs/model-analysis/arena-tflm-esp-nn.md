@@ -153,7 +153,30 @@ La causa está en `arena_greedy` (`analizar_tflite.py:304-317`):
 - ordena por `(-bytes, productor)`, con el tamaño sin alinear y el desempate por productor ascendente;
 - TFLM ordena por tamaño alineado y, con tamaños iguales, pone primero el búfer añadido más tarde (sección 3).
 
-En mcunet-in3 el desempate anterior encontraba por casualidad la cota inferior, pero el planificador real no la alcanza. **Es un defecto del script en `main`.** Siguiendo lo acordado con 3chan, este PR no lo modifica ni regenera `comparacion.csv`; la corrección irá en un PR aparte.
+En mcunet-in3 el desempate anterior encontraba por casualidad la cota inferior, pero el planificador real no la alcanza. Era un defecto del script: su docstring decía seguir «la estrategia del GreedyMemoryPlanner de TFLM». El PR #59 no lo modificó, para mantenerse temático.
+
+### 6.1 Corrección (rama `investigacion/desempate-planificador-tflm`, 5 de diciembre de 2026)
+
+Se conservan los dos planificadores y se distinguen explícitamente:
+
+- **`arena_greedy_alineada_B` (genérico).** No cambia ni de valor ni de nombre. Su docstring dice ahora que es un greedy genérico y que no reproduce el de TFLM.
+- **`arena_tflm_B` (específico de TFLM).** Es una columna nueva de `comparacion.csv` y una clave nueva de cada `resumen.json`. La calcula `scripts/vision/planificador_tflm.py`, módulo compartido con `arena_tflm_esp_nn.py`: vidas de `AllocationInfoBuilder`, alineación de `CreatePlan` y desempate de `GreedyMemoryPlanner`. Es el *head* sin scratch.
+
+**Verificación.**
+
+- `test_planificador_tflm.py`: los tres casos con valores esperados de `greedy_memory_planner_test.cc` (`:94-106`, `:112-138` y `:189-197`) y un contraejemplo mínimo en el que el greedy genérico da 64 B y el de TFLM 80 B. Las 5 pruebas se superan.
+- `arena_tflm_B` coincide, en el máximo y en todos los offsets, con `greedy_memory_planner.cc` original compilado en el host en los **35 de 35** modelos de `comparacion.csv`. En los 17 modelos comunes coincide también con el PR #59.
+- La regeneración de `results/tinyai-tflite-auditado/` solo añade esa clave y esa columna. Todas las columnas anteriores, `pico_convencion_tinyengine_B` incluida, y los archivos `operadores.csv`, `tensores.csv`, `memoria.csv` y las fixtures quedan idénticos. La comparación con TinyEngine (17/17) no cambia.
+
+**Antes y después (35 modelos; simulación en host, no medición).** En 32 modelos las dos arenas coinciden. Difieren en tres:
+
+| Modelo | Pico lógico | `arena_greedy_alineada_B` (genérico) | `arena_tflm_B` (TFLM) | Diferencia |
+|---|---:|---:|---:|---:|
+| mcunet-in3 | 397 920 | 397 920 | 416 832 | +18 912 |
+| micronets-vww3-oficial | 71 680 | 75 264 | 75 776 | +512 |
+| micronets-vww3-128 (Wake Vision) | 71 680 | 75 264 | 75 776 | +512 |
+
+Para estimar la memoria en un firmware con TFLM debe usarse `arena_tflm_B`. `arena_greedy_alineada_B` queda como referencia de un planificador genérico.
 
 ## 7. Reproducción
 
@@ -179,6 +202,6 @@ El script compila los shims en `%TEMP%/neuroyams-arena-tflm-esp-nn/` y escribe e
 
 ## 9. Próximos pasos
 
-1. Corregir el desempate de `arena_greedy` en `analizar_tflite.py`, en un PR aparte.
+1. ~~Corregir el desempate de `arena_greedy`~~: hecho en la sección 6.1.
 2. Medir la arena real en el ESP32-S3 con los modelos que cambian (MicroNets, Nano-U, person-detect, mcunet-in2 y mcunet-in3) cuando el dispositivo esté libre.
 3. Estimar la cola persistente por modelo para tener una cota de la arena total.

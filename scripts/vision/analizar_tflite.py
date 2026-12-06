@@ -20,8 +20,15 @@ serial en el orden del subgrafo, la salida de un paso se reserva antes de
 liberar sus entradas, la vida de un tensor incluye a su último consumidor, no
 hay alias entre tensores (por ejemplo, RESHAPE no se fusiona) y las salidas del
 modelo viven hasta el final. Las cifras son teóricas: no incluyen scratch de
-kernels, metadatos del runtime ni alineación, salvo en la arena greedy, que
-alinea a 16 B. No miden RAM física de ningún MCU.
+kernels, metadatos del runtime ni alineación, salvo en las dos arenas, que
+alinean a 16 B. No miden RAM física de ningún MCU.
+
+Dos arenas distintas (corrección del 2026-12-05, documentada en
+docs/model-analysis/arena-tflm-esp-nn.md, §6):
+- arena_greedy_alineada_B: greedy **genérico** de primer hueco, por tamaño sin
+  alinear descendente y con desempate por productor. No es el planificador de TFLM.
+- arena_tflm_B: head de la arena del GreedyMemoryPlanner de TFLM, sin scratch, con
+  sus vidas, su alineación y su desempate exactos (planificador_tflm.py).
 
 Auditoría del 2026-12-04 (etapa 2; versión original en el commit a19021f del PR
 #48, revertido en el PR #50). La política «PAD fusionado» del PR #48 eliminaba
@@ -43,6 +50,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -50,6 +58,9 @@ import numpy as np
 import tensorflow as tf
 from tensorflow.lite.python import schema_py_generated as esquema
 from tensorflow.lite.tools import flatbuffer_utils
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # python -I no añade el directorio del script
+from planificador_tflm import arena_tflm, vidas_tflm             # noqa: E402
 
 NOMBRES_OP = {v: k for k, v in vars(esquema.BuiltinOperator).items() if not k.startswith("_")}
 NOMBRES_TIPO = {v: k for k, v in vars(esquema.TensorType).items() if not k.startswith("_")}
@@ -188,6 +199,7 @@ def analizar(nombre, ruta, destino):
             pico, paso_pico = total, paso
 
     arena = arena_greedy(vivos_act)
+    arena_tflm_b = arena_tflm(vidas_tflm(modelo)[0])
     # Clasificación de cada PAD según sus condiciones reales de fusión.
     pads_te, pads_esp, pads_todos = set(), set(), set(info_pad)
     for paso_p, pp_ in info_pad.items():
@@ -227,7 +239,7 @@ def analizar(nombre, ruta, destino):
         bytes_constantes=sum(tam[i] for i in formas if constante[i]),
         tensores_activacion=len(vivos_act), pico_logico_B=pico, paso_pico=paso_pico,
         operador_pico=memoria[paso_pico]["operador"], vivos_en_pico=json.loads(memoria[paso_pico]["vivos"]),
-        arena_greedy_alineada_B=arena, **politicas, sin_reutilizacion_B=sum(f["bytes"] for f in vivos_act),
+        arena_greedy_alineada_B=arena, arena_tflm_B=arena_tflm_b, **politicas, sin_reutilizacion_B=sum(f["bytes"] for f in vivos_act),
         operador_mas_MAC=dict(paso=mayor["paso"], operador=mayor["operador"], MAC=mayor["MAC"], salida=mayor["salida"]),
         sha256_entrada_ref=entrada_ref, sha256_salida_ref=salida_ref)
     escribir(destino / "operadores.csv", filas_op)
@@ -302,7 +314,12 @@ def pico_politica(io_pasos, productor, consumidores, tam, formas, salidas, entra
 
 
 def arena_greedy(tensores):
-    """Primer hueco por tamaño descendente (estrategia del GreedyMemoryPlanner de TFLM)."""
+    """Greedy genérico: primer hueco por tamaño sin alinear descendente y desempate por productor.
+
+    No reproduce el GreedyMemoryPlanner de TFLM, que ordena por tamaño alineado y desempata por orden de
+    inserción invertido. Por eso puede dar menos que TFLM: en mcunet-in3, 397 920 B frente a 416 832 B.
+    La arena de TFLM está en arena_tflm_B (planificador_tflm.py).
+    """
     colocados = []
     for t in sorted(tensores, key=lambda f: (-f["bytes"], f["productor"])):
         tam = -(-t["bytes"] // ALINEACION) * ALINEACION
@@ -369,7 +386,7 @@ def principal():
         r = analizar(nombre, Path(ruta), destino)
         filas.append({k: r[k] for k in ("modelo", "entrada", "salida", "operadores", "parametros", "bytes_constantes",
                                         "MAC_total", "pico_logico_B", "operador_pico", "paso_pico",
-                                        "arena_greedy_alineada_B", "pads_total", "pads_espaciales_fusionables",
+                                        "arena_greedy_alineada_B", "arena_tflm_B", "pads_total", "pads_espaciales_fusionables",
                                         "pads_compatibles_tinyengine", "pico_dw_in_situ_B", "pico_pad_te_B",
                                         "pico_pad_espacial_B", "pico_pad_te_y_dw_B", "pico_pad_espacial_y_dw_B",
                                         "pico_pad_todos_y_dw_B", "pico_convencion_tinyengine_B", "sin_reutilizacion_B",

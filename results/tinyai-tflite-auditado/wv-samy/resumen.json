@@ -41,6 +41,7 @@
     "model/re_lu/Relu;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d/Conv2D1"
   ],
   "arena_greedy_alineada_B": 70400,
+  "arena_tflm_B": 70400,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,
