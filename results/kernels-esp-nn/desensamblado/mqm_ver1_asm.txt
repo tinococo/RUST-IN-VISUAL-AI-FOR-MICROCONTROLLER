@@ -1,0 +1,118 @@
+# src/common/esp_nn_multiply_by_quantized_mult_ver1_esp32s3.S (mqm_ver1_asm) — ESP-NN 9f16d67
+# banderas: -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_multiply_by_quantized_mult_ver1_esp32s3.S -o <build>/mqm_ver1_asm.o
+
+
+mqm_ver1_asm.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal:
+
+00000000 <.literal>:
+   0:	40000000 	
+
+Disassembly of section .text:
+
+00000000 <esp_nn_multiply_by_quantized_mult_ver1_esp32s3>:
+   0:	004136        	entry	a1, 32
+   3:	ddffa4        	ee.zero.q	q3
+   6:	0388      	l32i.n	a8, a3, 0
+   8:	1378      	l32i.n	a7, a3, 4
+   a:	02c8      	l32i.n	a12, a2, 0
+   c:	12f8      	l32i.n	a15, a2, 4
+   e:	0a0c      	movi.n	a10, 0
+  10:	536a80        	max	a6, a10, a8
+  13:	535a70        	max	a5, a10, a7
+  16:	c08680        	sub	a8, a6, a8
+  19:	c07570        	sub	a7, a5, a7
+  1c:	cd7194        	ee.movi.32.a	q0, a9, 0
+  1f:	cd75b4        	ee.movi.32.a	q0, a11, 1
+  22:	401600        	ssl	a6
+  25:	a19900        	sll	a9, a9
+  28:	b24c90        	mulsh	a4, a12, a9
+  2b:	82cc90        	mull	a12, a12, a9
+  2e:	401500        	ssl	a5
+  31:	a1bb00        	sll	a11, a11
+  34:	b2efb0        	mulsh	a14, a15, a11
+  37:	82ffb0        	mull	a15, a15, a11
+  3a:	0000d1        	l32r	a13, fffc003c <use_nudge+0xfffc003b>
+			3a: R_XTENSA_SLOT0_OP	.literal
+  3d:	cd3294        	ee.movi.32.q	q0, a9, 0
+  40:	cd36b4        	ee.movi.32.q	q0, a11, 1
+  43:	2368      	l32i.n	a6, a3, 8
+  45:	2298      	l32i.n	a9, a2, 8
+  47:	535a60        	max	a5, a10, a6
+  4a:	c06560        	sub	a6, a5, a6
+  4d:	cd79b4        	ee.movi.32.a	q0, a11, 2
+  50:	401500        	ssl	a5
+  53:	a1bb00        	sll	a11, a11
+  56:	cd3ab4        	ee.movi.32.q	q0, a11, 2
+  59:	b259b0        	mulsh	a5, a9, a11
+  5c:	8299b0        	mull	a9, a9, a11
+  5f:	05bd      	mov.n	a11, a5
+  61:	cdca      	add.n	a12, a13, a12
+  63:	625cd0        	saltu	a5, a12, a13
+  66:	fdfa      	add.n	a15, a13, a15
+  68:	554a      	add.n	a5, a5, a4
+  6a:	624fd0        	saltu	a4, a15, a13
+  6d:	44ea      	add.n	a4, a4, a14
+  6f:	33e8      	l32i.n	a14, a3, 12
+  71:	9d9a      	add.n	a9, a13, a9
+  73:	53aae0        	max	a10, a10, a14
+  76:	c0eae0        	sub	a14, a10, a14
+  79:	401a00        	ssl	a10
+  7c:	cd7da4        	ee.movi.32.a	q0, a10, 3
+  7f:	a1aa00        	sll	a10, a10
+  82:	404f10        	ssai	31
+  85:	8155c0        	src	a5, a5, a12
+  88:	8144f0        	src	a4, a4, a15
+  8b:	1c0c      	movi.n	a12, 1
+  8d:	cd3254        	ee.movi.32.q	q0, a5, 0
+  90:	62f9d0        	saltu	a15, a9, a13
+  93:	ffba      	add.n	a15, a15, a11
+  95:	cd3644        	ee.movi.32.q	q0, a4, 1
+  98:	32b8      	l32i.n	a11, a2, 12
+  9a:	81ff90        	src	a15, a15, a9
+  9d:	cd3af4        	ee.movi.32.q	q0, a15, 2
+  a0:	829ba0        	mull	a9, a11, a10
+  a3:	b2bba0        	mulsh	a11, a11, a10
+  a6:	9d9a      	add.n	a9, a13, a9
+  a8:	62d9d0        	saltu	a13, a9, a13
+  ab:	ddba      	add.n	a13, a13, a11
+  ad:	81dd90        	src	a13, a13, a9
+  b0:	cd3ed4        	ee.movi.32.q	q0, a13, 3
+  b3:	401800        	ssl	a8
+  b6:	a19c00        	sll	a9, a12
+  b9:	401700        	ssl	a7
+  bc:	990b      	addi.n	a9, a9, -1
+  be:	dd3294        	ee.movi.32.q	q2, a9, 0
+  c1:	a1bc00        	sll	a11, a12
+  c4:	bb0b      	addi.n	a11, a11, -1
+  c6:	401600        	ssl	a6
+  c9:	a1ac00        	sll	a10, a12
+  cc:	dd36b4        	ee.movi.32.q	q2, a11, 1
+  cf:	401e00        	ssl	a14
+  d2:	aa0b      	addi.n	a10, a10, -1
+  d4:	dd3aa4        	ee.movi.32.q	q2, a10, 2
+  d7:	a19c00        	sll	a9, a12
+  da:	990b      	addi.n	a9, a9, -1
+  dc:	dd3e94        	ee.movi.32.q	q2, a9, 3
+  df:	cdb404        	ee.andq	q1, q0, q2
+  e2:	400800        	ssr	a8
+  e5:	b15050        	sra	a5, a5
+  e8:	400700        	ssr	a7
+  eb:	b14040        	sra	a4, a4
+  ee:	400600        	ssr	a6
+  f1:	b1f0f0        	sra	a15, a15
+  f4:	400e00        	ssr	a14
+  f7:	b1d0d0        	sra	a13, a13
+  fa:	1303c0        	wsr.sar	a12
+  fd:	fdb254        	ee.movi.32.q	q7, a5, 0
+ 100:	fdb644        	ee.movi.32.q	q7, a4, 1
+ 103:	fdbaf4        	ee.movi.32.q	q7, a15, 2
+ 106:	fdbed4        	ee.movi.32.q	q7, a13, 3
+ 109:	9ebf04        	ee.vcmp.lt.s32	q3, q7, q3
+ 10c:	dd3fa4        	ee.vsr.32	q2, q2
+ 10f:	9e3ae4        	ee.vsubs.s32	q2, q2, q3
+ 112:	8e91d4        	ee.vcmp.gt.s32	q1, q1, q2
+ 115:	8e2fe4        	ee.vsubs.s32	q0, q7, q1
+ 118:	f01d      	retw.n
