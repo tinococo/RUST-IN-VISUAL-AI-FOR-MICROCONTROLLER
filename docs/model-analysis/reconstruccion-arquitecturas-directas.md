@@ -354,6 +354,37 @@ Las cifras del acelerador quedan un 0,5 % por encima en los dos casos, una difer
 
 La fusión de la convolución con el max-pool es una política conocida, no propia. Aquí solo se cuantifica. Resultados en `results/reconstruccion-arquitecturas/tinyissimo-original*.csv`.
 
+### VGG-Tiny y MobileNet-Tiny de MCU-MixQ (#17)
+
+**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code (1chan).
+
+**Fuente.** El paper cita un repositorio anónimo (`anonymous.4open.science/r/MCU-MixQ-FCD7`), cuya página carga el contenido con JavaScript. Su API de archivos (`/api/repo/MCU-MixQ-FCD7/files`) responde con un **302 a `github.com/blacknickwield/MCU-MixQ`**. Se leyó el commit `88dfff9d` (2025-11-01). El repositorio **no tiene licencia**: solo se analiza, sin copiar ni redistribuir código.
+
+Contiene una copia de TinyEngine y tres archivos propios: `MCU-MixQ/nas/model.py`, `search.py` y `quant.py`.
+
+- **MobileNet-Tiny no está definida.** El script `MCU-MixQ/QAT/quantization_aware_train.py` que cita el README tampoco existe en el árbol.
+- **VGG-Tiny.** `MixQTinyVGG` (`model.py:5-51`) usa `cfg_tiny = [64, 64, 'M', 128, 128, 'M', 256, 256, 'M']`: convoluciones 3×3 con stride 1 y padding 1 seguidas de BN, `MaxPool2d(2, 2)`, entrada 3×32×32 y `QActivLinear(256·4·4 → 10)`. `search.py` la entrena con CIFAR-10 y `cfg=None`, así que es la única VGG-Tiny del código.
+
+**Reconstrucción (A/B)** con `reconstruir_faltantes.py` (`faltantes.csv`):
+
+| Métrica | `MixQTinyVGG` (código) | VGG-Tiny, Tabla I del paper (TinyEngine, 8 bits) |
+|---|---:|---:|
+| Parámetros (sin BN) | 1 185 482 (conv 1 144 512; FC 40 970) | — |
+| Pesos INT8 | 1 185 482 B = 1157,7 KiB | Flash 584,65 KB |
+| Pico de activaciones INT8 (entrada + salida) | 131 072 B = 128 KiB (conv2, 64×32×32) | 51,93 KB |
+| MAC | 152 805 376 | 3 715 233 ciclos a 216 MHz (17,2 ms) |
+| MAC por ciclo necesarios | 41,1 | — |
+
+**Conclusión: no reproducido.** La VGG-Tiny de la Tabla I del paper (pág. 8, leída sobre la página renderizada) **no es** la `MixQTinyVGG` del repositorio público.
+
+- Sus pesos de 8 bits no caben en la Flash publicada.
+- Su conv2 necesita 128 KiB simultáneos, frente a un pico de 51,93 KB.
+- Ejecutar 152,8 M de MAC en 3,7 M de ciclos exigiría 41 MAC por ciclo, imposible en un Cortex-M7.
+
+Que los 591,12 KB de Flash de MCU-MixQ equivalgan a unos 4 bits de media por parámetro es compatible con `MixQTinyVGG`, pero no se toma como explicación: no hay asignación de bits publicada que lo verifique, y la fila de TinyEngine en 8 bits sigue siendo incompatible. La fila de CMix-NN, además, repite 146,33 KB en el pico y en la Flash.
+
+**Estado:** VGG-Tiny queda como «código público no coincidente con la Tabla I» y MobileNet-Tiny como «sin artefacto». No se infiere ninguna arquitectura que no esté en una fuente.
+
 ## Limitaciones
 
 - La segmentación es heurística: reconoce MBConv, DW-sep y SE. Los modelos auxiliares con otros patrones, como ColabNAS o los de la comunidad Wake Vision, quedan como operadores sueltos.
