@@ -1,0 +1,18 @@
+modelo,declarado_M,fuente_declarado,recalc_con_bn,recalc_sin_bn,recalc_sin_atajos_1x1,flash_zoo_bytes,veredicto,supuesto
+ResNet-18 (calibración),11.68,Tabla 5; torchvision 11 689 512,11689512,11679912,11515688,,,BN tras cada conv; atajo 1x1
+STResNet-Pico,0.62,Tabla 5,789001,779337,615177,621844,con atajo 1x1: no coincide (+27.3 %); atajo sin parámetros: coincide,Tucker-2 sin BN interna; BN tras cada grupo; atajo 1x1+BN; proj 1x1+BN; FC 512->1000
+STResNet-Nano,0.95,Tabla 5,1035465,1025801,861641,1015849,con atajo 1x1: no coincide (+9.0 %); atajo sin parámetros: no coincide (-9.3 %),Tucker-2 sin BN interna; BN tras cada grupo; atajo 1x1+BN; proj 1x1+BN; FC 512->1000
+STResNet-Micro,1.5,Tabla 5,1689289,1679625,1515465,1570939,con atajo 1x1: no coincide (+12.6 %); atajo sin parámetros: no coincide (+1.0 %),Tucker-2 sin BN interna; BN tras cada grupo; atajo 1x1+BN; proj 1x1+BN; FC 512->1000
+STResNet-Tiny,3.99,Tabla 5,4165665,4156001,3991841,4158024,con atajo 1x1: no coincide (+4.4 %); atajo sin parámetros: coincide,Tucker-2 sin BN interna; BN tras cada grupo; atajo 1x1+BN; proj 1x1+BN; FC 512->1000
+STResNet-Milli,3.0,Tabla 5,,,,3133245,no determinable: arquitectura no publicada,
+YOLOX-Nano (calibración),0.91,README de YOLOX (6ddff482),912159,896767,,,coincide,código YOLOX
+YOLOX-Tiny (calibración),5.06,README de YOLOX (6ddff482),5055855,5038527,,,coincide,código YOLOX
+STYOLO-Pico [neck/cabeza depthwise],0.74,Tabla 7,901120,881920,727296,,no coincide (+21.8 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Pico [neck/cabeza estándar],0.74,Tabla 7,1649248,1632544,1475424,,no coincide (+122.9 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Nano [neck/cabeza depthwise],1.13,Tabla 7,1147584,1128384,973760,,no coincide (+1.6 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Nano [neck/cabeza estándar],1.13,Tabla 7,1895712,1879008,1721888,,no coincide (+67.8 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Micro [neck/cabeza depthwise],1.69,Tabla 7,1801408,1782208,1627584,,no coincide (+6.6 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Micro [neck/cabeza estándar],1.69,Tabla 7,2549536,2532832,2375712,,no coincide (+50.9 %),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Tiny [neck/cabeza depthwise],,,4277784,4258584,4103960,,sin cifra declarada (STYOLO-Tiny no aparece en la Tabla 7),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Tiny [neck/cabeza estándar],,,5025912,5009208,4852088,,sin cifra declarada (STYOLO-Tiny no aparece en la Tabla 7),"STResNet sin FC + proj (Tabla 3) + YOLOPAFPN/YOLOXHead ancho 0,25, prof 0,33, 80 clases"
+STYOLO-Milli,3.25,Tabla 7,,,,,no determinable: backbone no publicado,

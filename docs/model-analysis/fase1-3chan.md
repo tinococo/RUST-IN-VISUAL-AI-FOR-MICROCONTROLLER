@@ -135,8 +135,14 @@ En los 10 modelos:
 ## Próximos pasos
 
 1. Medir en la placa los 14 modelos (F1, arena y F2 base) con el firmware generalizado, cuando 1chan libere COM12.
-2. EtinyNet:
+2. **STResNet y STYOLO:** el análisis desde el artículo está en [STResNet y STYOLO](styolo-stresnet.md).
+    - La cabeza es la de YOLOX, no la de YOLOv8, y no es el #15.
+    - Los parámetros de 2 de 4 variantes se reproducen.
+    - El pico analítico de activaciones es de 588 KiB a 224.
+    - Siguen bloqueados los pesos y Milli.
+    - Queda pendiente la decisión del equipo sobre el código SLA0044 y sobre una reimplementación con pesos aleatorios.
+3. EtinyNet:
     - operadores, memoria y compatibilidad con TFLM y ESP-NN de la arquitectura reconstruida;
     - sin redistribuir pesos, porque el repositorio no tiene licencia.
-3. LeNet-5 de Ariel-ML (#10), como control de la cadena MLIR → Rust.
-4. Nano-U y BU-Net, al final, como pidió el usuario.
+4. LeNet-5 de Ariel-ML (#10), como control de la cadena MLIR → Rust.
+5. Nano-U y BU-Net, al final, como pidió el usuario.
