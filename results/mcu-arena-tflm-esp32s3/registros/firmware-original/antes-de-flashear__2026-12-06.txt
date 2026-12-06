@@ -1,0 +1,8 @@
+[2026-12-06T13:15:42Z INFO ] Serial port: 'COM12'
+[2026-12-06T13:15:42Z INFO ] Connecting...
+BENCH,sample=BENCH,sample=4,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=5,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=6,n=100,min_us=3071,mean_us=3071.06,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH,sample=7,n=100,min_us=3071,mean_us=3071.09,median_us=3071,p95_us=3072,max_us=3072,pass=100
+BENCH_TOTAL,n=800,min_us=3071,mean_us=3071.1025,max_us=3089,pass=800
+BENCH_TEST=PASS

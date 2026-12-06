@@ -1,0 +1,32 @@
+{
+  "mcunet-in0": {
+    "origen": "results/tinyai-tflite-auditado/mcunet-in0/fixtures",
+    "regenerada_coincide": true,
+    "sha256_entrada": "a8358a02d2ab5487d8a6e05ce553dfd6df8971d299cedf2de7f7cb6744023f9f",
+    "sha256_salida": "839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918",
+    "sha256_modelo": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8"
+  },
+  "micronets-vww2-oficial": {
+    "origen": "results/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures",
+    "regenerada_coincide": true,
+    "sha256_entrada": "c89e621f3a6cbaad3c48a2a1650b002eb18c6a4bd502b295cef8470d5f97f83c",
+    "sha256_salida": "7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391",
+    "sha256_modelo": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c"
+  },
+  "person-detect-tflm": {
+    "origen": "results/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures",
+    "regenerada_coincide": null,
+    "sha256_entrada": "528f5461fbeb69f82610aa14d6aa9b24194dfae448b605ad08ae69d446cc9a09",
+    "sha256_salida": "1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f",
+    "sha256_modelo_host": "77cac99d46416295fc3ec9cf752dec8e0c8aafd9421475da6c86439aee22e1c4",
+    "nota": "referencia calculada con la copia reparada (quantized_dimension 3->0 en 14 sesgos INT32 1-D por canal)",
+    "sha256_modelo": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+  },
+  "_metodo": {
+    "funcion": "scripts/vision/analizar_tflite.py:referencia",
+    "interprete": "tf.lite.Interpreter(num_threads=1, OpResolverType.BUILTIN_REF)",
+    "entrada": "numpy.random.default_rng(0).integers(min, max, endpoint=True) con la forma y el dtype de la entrada",
+    "tensorflow": "2.15.1",
+    "numpy": "1.26.4"
+  }
+}

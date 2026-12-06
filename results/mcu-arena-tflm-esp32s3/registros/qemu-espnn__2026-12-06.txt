@@ -1,0 +1,231 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1668
+load:0x403c8700,len:0xec0
+load:0x403cb700,len:0x317c
+entry 0x403c894c
+I (16) boot: ESP-IDF v5.5.4-dirty 2nd stage bootloader
+I (17) boot: compile time Dec  6 2026 07:50:03
+I (17) boot: Multicore bootloader
+I (21) boot: chip revision: v0.3
+I (21) boot: efuse block revision: v0.0
+I (22) qio_mode: Enabling QIO for flash chip ISSI
+I (23) boot.esp32s3: Boot SPI Speed : 80MHz
+I (23) boot.esp32s3: SPI Mode       : SLOW READ
+I (23) boot.esp32s3: SPI Flash Size : 16MB
+I (25) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (29) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (30) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (30) boot:  2 factory          factory app      00 00 00010000 00300000
+I (30) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00010020 vaddr=3c040020 size=1957b0h (1660848) map
+I (196) esp_image: segment 1: paddr=001a57d8 vaddr=3fc96600 size=03298h ( 12952) load
+I (198) esp_image: segment 2: paddr=001a8a78 vaddr=40378000 size=075a0h ( 30112) load
+I (202) esp_image: segment 3: paddr=001b0020 vaddr=42000020 size=3d900h (252160) map
+I (224) esp_image: segment 4: paddr=001ed928 vaddr=4037f5a0 size=0704ch ( 28748) load
+I (227) esp_image: segment 5: paddr=001f497c vaddr=50000000 size=00020h (    32) load
+I (228) boot: Loaded app from partition at offset 0x10000
+I (228) boot: Disabling RNG early entropy source...
+W (479) rtcinit: o_code calibration fail
+
+I (245) octal_psram: vendor id    : 0x0d (AP)
+I (245) octal_psram: dev id       : 0x02 (generation 3)
+I (245) octal_psram: density      : 0x07 (256 Mbit)
+I (245) octal_psram: good-die     : 0x01 (Pass)
+I (246) octal_psram: Latency      : 0x01 (Fixed)
+I (246) octal_psram: VCC          : 0x00 (1.8V)
+I (246) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (246) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (246) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (246) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (247) octal_psram: DriveStrength: 0x00 (1/1)
+I (247) MSPI Timing: Enter psram timing tuning
+W MSPI Timing: tuning fail, best point is fallen back to index 5
+I (250) esp_psram: Found 32MB PSRAM device
+I (250) esp_psram: Speed: 80MHz
+W (250) esp_psram: Virtual address not enough for PSRAM, map as much as we can. 30MB is mapped
+I (251) cpu_start: Multicore app
+I (261) esp_psram: SPI SRAM memory test OK
+I (270) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (271) cpu_start: Pro cpu start user code
+I (271) cpu_start: cpu freq: 240000000 Hz
+I (271) app_init: Application information:
+I (272) app_init: Project name:     tflm_esp_nn_arena
+I (272) app_init: App version:      a1d3df8
+I (272) app_init: Compile time:     Dec  6 2026 07:54:37
+I (272) app_init: ELF file SHA256:  c296441d1...
+I (272) app_init: ESP-IDF:          v5.5.4-dirty
+I (272) efuse_init: Min chip rev:     v0.0
+I (272) efuse_init: Max chip rev:     v0.99 
+I (272) efuse_init: Chip rev:         v0.3
+I (272) heap_init: Initializing. RAM available for dynamic allocation:
+I (272) heap_init: At 3FCD82C8 len 00011448 (69 KiB): RAM
+I (272) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (272) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (273) esp_psram: Adding pool of 30848K of PSRAM memory to heap allocator
+I (275) spi_flash: detected chip: issi
+I (275) spi_flash: flash io: qio
+I (275) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (275) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (276) main_task: Started on CPU0
+I (286) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (286) main_task: Calling app_main()
+NY,1,CABECERA,ciclo=1,seccion=firmware,fw_git=a1d3df88f81a,fw_commit=a1d3df88f81ab45d9ac614b3413f7090534a20f2,idf=v5.5.4-dirty,compilador=14.2.0
+NY,1,CABECERA,ciclo=1,seccion=dependencias,esp_tflite_micro=131773e66a9860ae88a32bde952676af4615f338,esp_nn=9f16d67ff3fd238976f39904f8afcd8f6a1f43f6,use_esp_nn=1,nn_optimizations=1,nn_skip_nudge=0
+NY,1,CABECERA,ciclo=1,seccion=chip,modelo_chip=9,revision=3,nucleos=2,mac=00:00:00:00:00:00,flash_B=16777216,psram_B=33554432
+NY,1,CABECERA,ciclo=1,seccion=sdkconfig,cpu_mhz=240,cache_datos_B=65536,cache_instr_B=32768,spiram=1,optimizacion=perf(-O2),freertos_hz=100
+NY,1,CABECERA,ciclo=1,seccion=arena,arena_B=245760,arena_dir=0x3fc9be10,arena_interna=1,arena_alineada16=1,libre_interna_B=71515,libre_psram_B=31585636
+NY,1,CABECERA,ciclo=1,seccion=sizeof,MicroAllocator=36,RecordingMicroAllocator=124,SingleArenaBufferAllocator=36,RecordingSingleArenaBufferAllocator=52,GreedyMemoryPlanner=44,TfLiteEvalTensor=12,TfLiteTensor=40,MicroInterpreter=128,cola_defecto_B=132,cola_defecto_recording_B=236
+NY,1,MODELO,ciclo=1,modelo=mcunet-in0,bytes=998728,sha256=4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8,dir=0x3c04cd80,alineado16=1,version_esquema=3,entrada_B=6912,salida_ref_B=1000
+NY,1,ARENA,ciclo=1,modelo=mcunet-in0,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=164044
+NY,1,ARENA,ciclo=1,modelo=mcunet-in0,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=164156,head_B=87040,cola_B=77116,registro_solicitados_B=163576,registro_usados_B=164156,registro_asignaciones=264
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=TfLiteEvalTensorData,solicitados_B=2880,usados_B=2880,cuenta=240
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentBufferData,solicitados_B=68456,usados_B=69036,cuenta=194
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=NodeAndRegistrationArray,solicitados_B=3232,usados_B=3232,cuenta=101
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=mcunet-in0,arena_B=164032,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=mcunet-in0,arena_minima_B=164048,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=164044
+NY,1,MODELO,ciclo=1,modelo=micronets-vww2-oficial,bytes=280384,sha256=0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c,dir=0x3c1429c0,alineado16=1,version_esquema=3,entrada_B=2500,salida_ref_B=2
+NY,1,ARENA,ciclo=1,modelo=micronets-vww2-oficial,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=107420
+NY,1,ARENA,ciclo=1,modelo=micronets-vww2-oficial,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=107516,head_B=68624,cola_B=38892,registro_solicitados_B=107200,registro_usados_B=107516,registro_asignaciones=260
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=TfLiteEvalTensorData,solicitados_B=2208,usados_B=2208,cuenta=184
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentBufferData,solicitados_B=31856,usados_B=32172,cuenta=180
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=NodeAndRegistrationArray,solicitados_B=2272,usados_B=2272,cuenta=71
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=micronets-vww2-oficial,arena_B=107408,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=micronets-vww2-oficial,arena_minima_B=107424,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=107420
+NY,1,MODELO,ciclo=1,modelo=person-detect-tflm,bytes=300568,sha256=808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d,dir=0x3c187ae0,alineado16=1,version_esquema=3,entrada_B=9216,salida_ref_B=2
+NY,1,ARENA,ciclo=1,modelo=person-detect-tflm,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=101020
+NY,1,ARENA,ciclo=1,modelo=person-detect-tflm,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=101132,head_B=73904,cola_B=27228,registro_solicitados_B=100988,registro_usados_B=101132,registro_asignaciones=133
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=TfLiteEvalTensorData,solicitados_B=1068,usados_B=1068,cuenta=89
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentBufferData,solicitados_B=23688,usados_B=23832,cuenta=88
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=NodeAndRegistrationArray,solicitados_B=992,usados_B=992,cuenta=31
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=person-detect-tflm,arena_B=101008,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=person-detect-tflm,arena_minima_B=101024,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=101020
+NY,1,FIN_ASIGNACION,ciclo=1
+Guru Meditation Error: Core  0 panic'ed (IllegalInstruction). Exception was unhandled.
+Memory dump at 0x42039d88: c1c2fdff edf3c440 a976f03d
+Core  0 register dump:
+PC      : 0x42039d8d  PS      : 0x00060430  A0      : 0x82023ab5  A1      : 0x3fcdcb40  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x3fc9fd70  A5      : 0x000b0300  
+A6      : 0x3fc9e9e0  A7      : 0x3fcd4740  A8      : 0x3fc9de60  A9      : 0x00000004  
+A10     : 0x3fc9e660  A11     : 0x00000020  A12     : 0x3fcdcb80  A13     : 0x00100000  
+A14     : 0xfffc0000  A15     : 0x000b0000  SAR     : 0x00000015  EXCCAUSE: 0x00000000  
+EXCVADDR: 0x00000000  LBEG    : 0x42039d04  LEND    : 0x42039d7b  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x42039d8a:0x3fcdcb40 0x42023ab2:0x3fcdcc30 0x420242a9:0x3fcdccb0 0x420250dd:0x3fcdcdf0 0x4201481e:0x3fcdcf20 0x4201f40e:0x3fcdd470 0x4200d53a:0x3fcdd4a0 0x4200a706:0x3fcdd4c0 0x4200afa4:0x3fcdd7f0 0x4200b28a:0x3fcdd9a0 0x4203d35f:0x3fcdd9c0
+
+
+
+
+ELF file SHA256: c296441d1
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1668
+load:0x403c8700,len:0xec0
+load:0x403cb700,len:0x317c
+entry 0x403c894c
+I (2851) boot: ESP-IDF v5.5.4-dirty 2nd stage bootloader
+I (2851) boot: compile time Dec  6 2026 07:50:03
+I (2851) boot: Multicore bootloader
+I (2854) boot: chip revision: v0.3
+I (2854) boot: efuse block revision: v0.0
+I (2856) qio_mode: Enabling QIO for flash chip ISSI
+I (2857) boot.esp32s3: Boot SPI Speed : 80MHz
+I (2857) boot.esp32s3: SPI Mode       : SLOW READ
+I (2857) boot.esp32s3: SPI Flash Size : 16MB
+I (2859) boot: Enabling RNG early entropy source...
+I (2863) boot: Partition Table:
+I (2863) boot: ## Label            Usage          Type ST Offset   Length
+I (2863) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (2864) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (2864) boot:  2 factory          factory app      00 00 00010000 00300000
+I (2864) boot: End of partition table
+I (2865) esp_image: segment 0: paddr=00010020 vaddr=3c040020 size=1957b0h (1660848) map
+I (3027) esp_image: segment 1: paddr=001a57d8 vaddr=3fc96600 size=03298h ( 12952) load
+I (3031) esp_image: segment 2: paddr=001a8a78 vaddr=40378000 size=075a0h ( 30112) load
+I (3039) esp_image: segment 3: paddr=001b0020 vaddr=42000020 size=3d900h (252160) map
+I (3058) esp_image: segment 4: paddr=001ed928 vaddr=4037f5a0 size=0704ch ( 28748) load
+I (3064) esp_image: segment 5: paddr=001f497c vaddr=50000000 size=00020h (    32) load
+I (3065) boot: Loaded app from partition at offset 0x10000
+I (3065) boot: Disabling RNG early entropy source...
+I (3074) octal_psram: vendor id    : 0x0d (AP)
+I (3074) octal_psram: dev id       : 0x02 (generation 3)
+I (3074) octal_psram: density      : 0x07 (256 Mbit)
+I (3074) octal_psram: good-die     : 0x01 (Pass)
+I (3074) octal_psram: Latency      : 0x01 (Fixed)
+I (3075) octal_psram: VCC          : 0x00 (1.8V)
+I (3075) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (3075) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (3075) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (3075) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (3075) octal_psram: DriveStrength: 0x00 (1/1)
+I (3076) MSPI Timing: Enter psram timing tuning
+W MSPI Timing: tuning fail, best point is fallen back to index 5
+I (3078) esp_psram: Found 32MB PSRAM device
+I (3078) esp_psram: Speed: 80MHz
+W (3079) esp_psram: Virtual address not enough for PSRAM, map as much as we can. 30MB is mapped
+I (3079) cpu_start: Multicore app
+I (3088) esp_psram: SPI SRAM memory test OK
+I (3097) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (3098) cpu_start: Pro cpu start user code
+I (3098) cpu_start: cpu freq: 240000000 Hz
+I (3098) app_init: Application information:
+I (3098) app_init: Project name:     tflm_esp_nn_arena
+I (3098) app_init: App version:      a1d3df8
+I (3098) app_init: Compile time:     Dec  6 2026 07:54:37
+I (3099) app_init: ELF file SHA256:  c296441d1...
+I (3099) app_init: ESP-IDF:          v5.5.4-dirty
+I (3099) efuse_init: Min chip rev:     v0.0
+I (3099) efuse_init: Max chip rev:     v0.99 
+I (3099) efuse_init: Chip rev:         v0.3
+I (3099) heap_init: Initializing. RAM available for dynamic allocation:
+I (3099) heap_init: At 3FCD82C8 len 00011448 (69 KiB): RAM
+I (3099) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (3099) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (3100) esp_psram: Adding pool of 30848K of PSRAM memory to heap allocator
+I (3102) spi_flash: detected chip: issi
+I (3102) spi_flash: flash io: qio
+I (3102) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (3102) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (3104) main_task: Started on CPU0
+I (3114) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (3114) main_task: Calling app_main()
+
+# qemu_ejecutar.py: fin=excepcion_en_firmware_o_emulador segundos_reloj_host=8

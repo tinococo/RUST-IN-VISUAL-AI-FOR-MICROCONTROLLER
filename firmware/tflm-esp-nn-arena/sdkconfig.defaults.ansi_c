@@ -1,0 +1,6 @@
+# Variante de diagnóstico para QEMU: kernels de ESP-NN en ANSI C (sin
+# instrucciones PIE ni ensamblador específico del ESP32-S3). Se combina con
+# sdkconfig.defaults: idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.ansi_c".
+# Los scratch y la arena cambian: NO es la configuración de los PR #59 y #64.
+CONFIG_NN_ANSI_C=y
+# CONFIG_NN_OPTIMIZED is not set

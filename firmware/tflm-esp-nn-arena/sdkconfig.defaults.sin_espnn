@@ -1,0 +1,4 @@
+# F2 (H2g): sin ESP-NN. esp-tflite-micro no define -DESP_NN y sus envoltorios
+# esp_nn/ caen a los kernels de referencia de TFLM (Kconfig de esp-tflite-micro).
+# Se combina con sdkconfig.defaults.
+# CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN is not set
