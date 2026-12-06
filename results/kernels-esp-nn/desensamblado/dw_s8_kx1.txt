@@ -1,0 +1,179 @@
+# src/convolution/esp_nn_depthwise_conv_s8_kx1_esp32s3.S (dw_s8_kx1) — ESP-NN 9f16d67
+# banderas: -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s8_kx1_esp32s3.S -o <build>/dw_s8_kx1.o
+
+
+dw_s8_kx1.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal:
+
+00000000 <.literal>:
+	...
+			0: R_XTENSA_32	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+			4: R_XTENSA_32	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+			8: R_XTENSA_32	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+			c: R_XTENSA_32	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+
+Disassembly of section .text:
+
+00000000 <esp_nn_dw_s8_kx1_esp32s3>:
+   0:	014136        	entry	a1, 160
+   3:	250844        	ee.zero.qacc
+   6:	028d      	mov.n	a8, a2
+   8:	059d      	mov.n	a9, a5
+   a:	08a476        	loopgtz	a4, 16 <esp_nn_dw_s8_kx1_esp32s3+0x16>
+			a: R_XTENSA_SLOT0_OP	.text+0x16
+   d:	8d2384        	ee.vld.128.xp	q0, a8, a3
+  10:	8da394        	ee.vld.128.xp	q1, a9, a3
+  13:	1a28c4        	ee.vmulas.s8.qacc	q0, q1
+  16:	01ad      	mov.n	a10, a1
+  18:	0c01a4        	ee.st.qacc_l.l.128.ip	a10, 16
+  1b:	5d7ca4        	ee.st.qacc_l.h.32.ip	a10, -16
+  1e:	20c1a2        	addi	a10, a1, 32
+  21:	0d01a4        	ee.st.qacc_h.l.128.ip	a10, 16
+  24:	527ca4        	ee.st.qacc_h.h.32.ip	a10, -16
+  27:	01c8      	l32i.n	a12, a1, 0
+  29:	11d8      	l32i.n	a13, a1, 4
+  2b:	238cc0        	sext	a8, a12, 19
+  2e:	b5c4c0        	extui	a12, a12, 20, 12
+  31:	01ed80        	slli	a14, a13, 24
+  34:	21ece0        	srai	a14, a14, 12
+  37:	20eec0        	or	a14, a14, a12
+  3a:	11fdc0        	slli	a15, a13, 4
+  3d:	21fcf0        	srai	a15, a15, 12
+  40:	cd3284        	ee.movi.32.q	q0, a8, 0
+  43:	cd36e4        	ee.movi.32.q	q0, a14, 1
+  46:	cd3af4        	ee.movi.32.q	q0, a15, 2
+  49:	21c8      	l32i.n	a12, a1, 8
+  4b:	35dcd0        	extui	a13, a13, 28, 4
+  4e:	118c00        	slli	a8, a12, 16
+  51:	218c80        	srai	a8, a8, 12
+  54:	2088d0        	or	a8, a8, a13
+  57:	cd3e84        	ee.movi.32.q	q0, a8, 3
+  5a:	31d8      	l32i.n	a13, a1, 12
+  5c:	f5e0c0        	extui	a14, a12, 16, 16
+  5f:	018d40        	slli	a8, a13, 28
+  62:	218c80        	srai	a8, a8, 12
+  65:	2088e0        	or	a8, a8, a14
+  68:	11fd80        	slli	a15, a13, 8
+  6b:	21fcf0        	srai	a15, a15, 12
+  6e:	41c8      	l32i.n	a12, a1, 16
+  70:	ddb284        	ee.movi.32.q	q3, a8, 0
+  73:	ddb6f4        	ee.movi.32.q	q3, a15, 1
+  76:	75d8d0        	extui	a13, a13, 24, 8
+  79:	018cc0        	slli	a8, a12, 20
+  7c:	218c80        	srai	a8, a8, 12
+  7f:	2088d0        	or	a8, a8, a13
+  82:	21fcc0        	srai	a15, a12, 12
+  85:	ddba84        	ee.movi.32.q	q3, a8, 2
+  88:	ddbef4        	ee.movi.32.q	q3, a15, 3
+  8b:	81c8      	l32i.n	a12, a1, 32
+  8d:	91d8      	l32i.n	a13, a1, 36
+  8f:	238cc0        	sext	a8, a12, 19
+  92:	b5c4c0        	extui	a12, a12, 20, 12
+  95:	01ed80        	slli	a14, a13, 24
+  98:	21ece0        	srai	a14, a14, 12
+  9b:	20eec0        	or	a14, a14, a12
+  9e:	11fdc0        	slli	a15, a13, 4
+  a1:	21fcf0        	srai	a15, a15, 12
+  a4:	cdb284        	ee.movi.32.q	q1, a8, 0
+  a7:	cdb6e4        	ee.movi.32.q	q1, a14, 1
+  aa:	cdbaf4        	ee.movi.32.q	q1, a15, 2
+  ad:	a1c8      	l32i.n	a12, a1, 40
+  af:	35dcd0        	extui	a13, a13, 28, 4
+  b2:	118c00        	slli	a8, a12, 16
+  b5:	218c80        	srai	a8, a8, 12
+  b8:	2088d0        	or	a8, a8, a13
+  bb:	cdbe84        	ee.movi.32.q	q1, a8, 3
+  be:	b1d8      	l32i.n	a13, a1, 44
+  c0:	f5e0c0        	extui	a14, a12, 16, 16
+  c3:	018d40        	slli	a8, a13, 28
+  c6:	218c80        	srai	a8, a8, 12
+  c9:	2088e0        	or	a8, a8, a14
+  cc:	11fd80        	slli	a15, a13, 8
+  cf:	21fcf0        	srai	a15, a15, 12
+  d2:	c1c8      	l32i.n	a12, a1, 48
+  d4:	dd3284        	ee.movi.32.q	q2, a8, 0
+  d7:	dd36f4        	ee.movi.32.q	q2, a15, 1
+  da:	75d8d0        	extui	a13, a13, 24, 8
+  dd:	018cc0        	slli	a8, a12, 20
+  e0:	218c80        	srai	a8, a8, 12
+  e3:	2088d0        	or	a8, a8, a13
+  e6:	21fcc0        	srai	a15, a12, 12
+  e9:	dd3a84        	ee.movi.32.q	q2, a8, 2
+  ec:	dd3ef4        	ee.movi.32.q	q2, a15, 3
+  ef:	ed2064        	ld.qr	q4, a6, 0
+  f2:	8e4074        	ee.vadds.s32	q0, q0, q4
+  f5:	ed2164        	ld.qr	q4, a6, 16
+  f8:	9ec374        	ee.vadds.s32	q3, q3, q4
+  fb:	ed2264        	ld.qr	q4, a6, 32
+  fe:	8ec174        	ee.vadds.s32	q1, q1, q4
+ 101:	ed2364        	ld.qr	q4, a6, 48
+ 104:	9e4274        	ee.vadds.s32	q2, q2, q4
+ 107:	cd6414        	st.qr	q0, a1, 64
+ 10a:	dde514        	st.qr	q3, a1, 80
+ 10d:	cde614        	st.qr	q1, a1, 96
+ 110:	dd6714        	st.qr	q2, a1, 112
+ 113:	e179      	s32i.n	a7, a1, 56
+ 115:	1768      	l32i.n	a6, a7, 4
+ 117:	2778      	l32i.n	a7, a7, 8
+ 119:	20a660        	or	a10, a6, a6
+ 11c:	07bd      	mov.n	a11, a7
+ 11e:	000081        	l32r	a8, fffc0120 <esp_nn_dw_s8_kx1_esp32s3+0xfffc0120>
+			11e: R_XTENSA_SLOT0_OP	.literal
+			11e: R_XTENSA_ASM_EXPAND	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+ 121:	0008e0        	callx8	a8
+ 124:	cd6414        	st.qr	q0, a1, 64
+ 127:	cd2514        	ld.qr	q0, a1, 80
+ 12a:	10c6a2        	addi	a10, a6, 16
+ 12d:	10c7b2        	addi	a11, a7, 16
+ 130:	000081        	l32r	a8, fffc0130 <esp_nn_dw_s8_kx1_esp32s3+0xfffc0130>
+			130: R_XTENSA_SLOT0_OP	.literal+0x4
+			130: R_XTENSA_ASM_EXPAND	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+ 133:	0008e0        	callx8	a8
+ 136:	cd6514        	st.qr	q0, a1, 80
+ 139:	cd2614        	ld.qr	q0, a1, 96
+ 13c:	20c6a2        	addi	a10, a6, 32
+ 13f:	20c7b2        	addi	a11, a7, 32
+ 142:	000081        	l32r	a8, fffc0144 <esp_nn_dw_s8_kx1_esp32s3+0xfffc0144>
+			142: R_XTENSA_SLOT0_OP	.literal+0x8
+			142: R_XTENSA_ASM_EXPAND	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+ 145:	0008e0        	callx8	a8
+ 148:	cd6614        	st.qr	q0, a1, 96
+ 14b:	cd2714        	ld.qr	q0, a1, 112
+ 14e:	30c6a2        	addi	a10, a6, 48
+ 151:	30c7b2        	addi	a11, a7, 48
+ 154:	000081        	l32r	a8, fffc0154 <esp_nn_dw_s8_kx1_esp32s3+0xfffc0154>
+			154: R_XTENSA_SLOT0_OP	.literal+0xc
+			154: R_XTENSA_ASM_EXPAND	esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+ 157:	0008e0        	callx8	a8
+ 15a:	cd6714        	st.qr	q0, a1, 112
+ 15d:	e178      	l32i.n	a7, a1, 56
+ 15f:	87cb      	addi.n	a8, a7, 12
+ 161:	edf784        	ee.vldbc.32	q5, a8
+ 164:	10c782        	addi	a8, a7, 16
+ 167:	fd7784        	ee.vldbc.32	q6, a8
+ 16a:	14c782        	addi	a8, a7, 20
+ 16d:	fdf784        	ee.vldbc.32	q7, a8
+ 170:	0788      	l32i.n	a8, a7, 0
+ 172:	cd2414        	ld.qr	q0, a1, 64
+ 175:	cda514        	ld.qr	q1, a1, 80
+ 178:	dd2614        	ld.qr	q2, a1, 96
+ 17b:	dda714        	ld.qr	q3, a1, 112
+ 17e:	8e4874        	ee.vadds.s32	q0, q0, q5
+ 181:	8ec974        	ee.vadds.s32	q1, q1, q5
+ 184:	9e4a74        	ee.vadds.s32	q2, q2, q5
+ 187:	9ecb74        	ee.vadds.s32	q3, q3, q5
+ 18a:	8e7864        	ee.vmin.s32	q0, q0, q7
+ 18d:	8ef964        	ee.vmin.s32	q1, q1, q7
+ 190:	9e7a64        	ee.vmin.s32	q2, q2, q7
+ 193:	9efb64        	ee.vmin.s32	q3, q3, q7
+ 196:	8e7034        	ee.vmax.s32	q0, q0, q6
+ 199:	8ef134        	ee.vmax.s32	q1, q1, q6
+ 19c:	9e7234        	ee.vmax.s32	q2, q2, q6
+ 19f:	9ef334        	ee.vmax.s32	q3, q3, q6
+ 1a2:	cd6084        	st.qr	q0, a8, 0
+ 1a5:	cde184        	st.qr	q1, a8, 16
+ 1a8:	dd6284        	st.qr	q2, a8, 32
+ 1ab:	dde384        	st.qr	q3, a8, 48
+ 1ae:	f01d      	retw.n

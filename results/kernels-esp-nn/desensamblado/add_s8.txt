@@ -1,0 +1,477 @@
+# src/basic_math/esp_nn_add_s8_esp32s3.S (add_s8) — ESP-NN 9f16d67
+# banderas: -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/basic_math/esp_nn_add_s8_esp32s3.S -o <build>/add_s8.o
+
+
+add_s8.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal:
+
+00000000 <.nudge_val>:
+   0:	40000000 	
+
+Disassembly of section .text:
+
+00000000 <esp_nn_add_elementwise_s8_esp32s3>:
+   0:	00a136        	entry	a1, 80
+   3:	c149      	s32i.n	a4, a1, 48
+   5:	d159      	s32i.n	a5, a1, 52
+   7:	8129      	s32i.n	a2, a1, 32
+   9:	3139      	s32i.n	a3, a1, 12
+   b:	1d21c2        	l32i	a12, a1, 116
+   e:	02ed      	mov.n	a14, a2
+  10:	03ad      	mov.n	a10, a3
+  12:	021ce6        	bgei	a12, 1, 18 <esp_nn_add_elementwise_s8_esp32s3+0x18>
+			12: R_XTENSA_SLOT0_OP	.text+0x18
+  15:	011d06        	j	48d <.exit>
+			15: R_XTENSA_SLOT0_OP	.text+0x48d
+  18:	142132        	l32i	a3, a1, 80
+  1b:	1521d2        	l32i	a13, a1, 84
+  1e:	1a2122        	l32i	a2, a1, 104
+  21:	192182        	l32i	a8, a1, 100
+  24:	603030        	neg	a3, a3
+  27:	60d0d0        	neg	a13, a13
+  2a:	602020        	neg	a2, a2
+  2d:	2139      	s32i.n	a3, a1, 8
+  2f:	11d9      	s32i.n	a13, a1, 4
+  31:	0129      	s32i.n	a2, a1, 0
+  33:	150c      	movi.n	a5, 1
+  35:	930b      	addi.n	a9, a3, -1
+  37:	401900        	ssl	a9
+  3a:	a1f500        	sll	a15, a5
+  3d:	41f9      	s32i.n	a15, a1, 16
+  3f:	9d0b      	addi.n	a9, a13, -1
+  41:	401900        	ssl	a9
+  44:	a1f500        	sll	a15, a5
+  47:	51f9      	s32i.n	a15, a1, 20
+  49:	920b      	addi.n	a9, a2, -1
+  4b:	401900        	ssl	a9
+  4e:	a1f500        	sll	a15, a5
+  51:	61f9      	s32i.n	a15, a1, 24
+  53:	020c      	movi.n	a2, 0
+  55:	02ace6        	bgei	a12, 12, 5b <esp_nn_add_elementwise_s8_esp32s3+0x5b>
+			55: R_XTENSA_SLOT0_OP	.text+0x5b
+  58:	00d886        	j	3be <.process_leftover>
+			58: R_XTENSA_SLOT0_OP	.text+0x3be
+  5b:	209ea0        	or	a9, a14, a10
+  5e:	349090        	extui	a9, a9, 0, 4
+  61:	359956        	bnez	a9, 3be <.process_leftover>
+			61: R_XTENSA_SLOT0_OP	.text+0x3be
+  64:	172192        	l32i	a9, a1, 92
+  67:	24d090        	extui	a13, a9, 0, 3
+  6a:	350d56        	bnez	a13, 3be <.process_leftover>
+			6a: R_XTENSA_SLOT0_OP	.text+0x3be
+  6d:	1d21d2        	l32i	a13, a1, 116
+  70:	21d3d0        	srai	a13, a13, 3
+  73:	e1d9      	s32i.n	a13, a1, 56
+  75:	8d0c      	movi.n	a13, 8
+  77:	0761d2        	s32i	a13, a1, 28
+  7a:	fd7fa4        	ee.zero.q	q6
+
+0000007d <.vector_loop>:
+  7d:	1621f2        	l32i	a15, a1, 88
+  80:	8901e4        	ee.vld.l.64.ip	q0, a14, 8
+  83:	b199      	s32i.n	a9, a1, 44
+  85:	a1e9      	s32i.n	a14, a1, 40
+  87:	1303f0        	wsr.sar	a15
+  8a:	30c1f2        	addi	a15, a1, 48
+  8d:	fdf3f4        	ee.vldbc.16	q7, a15
+  90:	aef014        	ee.vcmp.lt.s8	q5, q0, q6
+  93:	ec83d4        	ee.vzip.8	q0, q5
+  96:	8e5864        	ee.vadds.s16	q0, q0, q7
+  99:	9e50f4        	ee.vcmp.lt.s16	q2, q0, q6
+  9c:	dc03b4        	ee.vzip.16	q0, q2
+  9f:	cd3f04        	ee.vsl.32	q0, q0
+  a2:	dd3f24        	ee.vsl.32	q2, q2
+  a5:	000091        	l32r	a9, fffc00a8 <.exit+0xfffbfc1b>
+			a5: R_XTENSA_SLOT0_OP	.literal
+  a8:	cd7934        	ee.movi.32.a	q0, a3, 2
+  ab:	cd7d44        	ee.movi.32.a	q0, a4, 3
+  ae:	cd75e4        	ee.movi.32.a	q0, a14, 1
+  b1:	cd7154        	ee.movi.32.a	q0, a5, 0
+  b4:	b2d630        	mulsh	a13, a6, a3
+  b7:	823630        	mull	a3, a6, a3
+  ba:	b2c640        	mulsh	a12, a6, a4
+  bd:	824640        	mull	a4, a6, a4
+  c0:	b2f6e0        	mulsh	a15, a6, a14
+  c3:	82e6e0        	mull	a14, a6, a14
+  c6:	404f10        	ssai	31
+  c9:	339a      	add.n	a3, a3, a9
+  cb:	622390        	saltu	a2, a3, a9
+  ce:	dd2a      	add.n	a13, a13, a2
+  d0:	81dd30        	src	a13, a13, a3
+  d3:	449a      	add.n	a4, a4, a9
+  d5:	622490        	saltu	a2, a4, a9
+  d8:	cc2a      	add.n	a12, a12, a2
+  da:	81cc40        	src	a12, a12, a4
+  dd:	cd3ad4        	ee.movi.32.q	q0, a13, 2
+  e0:	ee9a      	add.n	a14, a14, a9
+  e2:	622e90        	saltu	a2, a14, a9
+  e5:	ff2a      	add.n	a15, a15, a2
+  e7:	81ffe0        	src	a15, a15, a14
+  ea:	cd3ec4        	ee.movi.32.q	q0, a12, 3
+  ed:	b2d650        	mulsh	a13, a6, a5
+  f0:	825650        	mull	a5, a6, a5
+  f3:	cd36f4        	ee.movi.32.q	q0, a15, 1
+  f6:	559a      	add.n	a5, a5, a9
+  f8:	622590        	saltu	a2, a5, a9
+  fb:	dd2a      	add.n	a13, a13, a2
+  fd:	81dd50        	src	a13, a13, a5
+ 100:	cd32d4        	ee.movi.32.q	q0, a13, 0
+ 103:	dd7934        	ee.movi.32.a	q2, a3, 2
+ 106:	dd7d44        	ee.movi.32.a	q2, a4, 3
+ 109:	dd75e4        	ee.movi.32.a	q2, a14, 1
+ 10c:	dd7154        	ee.movi.32.a	q2, a5, 0
+ 10f:	b2d630        	mulsh	a13, a6, a3
+ 112:	823630        	mull	a3, a6, a3
+ 115:	b2c640        	mulsh	a12, a6, a4
+ 118:	824640        	mull	a4, a6, a4
+ 11b:	b2f6e0        	mulsh	a15, a6, a14
+ 11e:	82e6e0        	mull	a14, a6, a14
+ 121:	404f10        	ssai	31
+ 124:	339a      	add.n	a3, a3, a9
+ 126:	622390        	saltu	a2, a3, a9
+ 129:	dd2a      	add.n	a13, a13, a2
+ 12b:	81dd30        	src	a13, a13, a3
+ 12e:	449a      	add.n	a4, a4, a9
+ 130:	622490        	saltu	a2, a4, a9
+ 133:	cc2a      	add.n	a12, a12, a2
+ 135:	81cc40        	src	a12, a12, a4
+ 138:	dd3ad4        	ee.movi.32.q	q2, a13, 2
+ 13b:	ee9a      	add.n	a14, a14, a9
+ 13d:	622e90        	saltu	a2, a14, a9
+ 140:	ff2a      	add.n	a15, a15, a2
+ 142:	81ffe0        	src	a15, a15, a14
+ 145:	dd3ec4        	ee.movi.32.q	q2, a12, 3
+ 148:	b2d650        	mulsh	a13, a6, a5
+ 14b:	825650        	mull	a5, a6, a5
+ 14e:	dd36f4        	ee.movi.32.q	q2, a15, 1
+ 151:	2138      	l32i.n	a3, a1, 8
+ 153:	559a      	add.n	a5, a5, a9
+ 155:	622590        	saltu	a2, a5, a9
+ 158:	dd2a      	add.n	a13, a13, a2
+ 15a:	81dd50        	src	a13, a13, a5
+ 15d:	dd32d4        	ee.movi.32.q	q2, a13, 0
+ 160:	2013a6        	blti	a3, 1, 184 <.skip_div_by2_in0>
+			160: R_XTENSA_SLOT0_OP	.text+0x184
+ 163:	10c1d2        	addi	a13, a1, 16
+ 166:	8ef004        	ee.vcmp.lt.s32	q1, q0, q6
+ 169:	9ef204        	ee.vcmp.lt.s32	q3, q2, q6
+ 16c:	edf7d4        	ee.vldbc.32	q5, a13
+ 16f:	130330        	wsr.sar	a3
+ 172:	8e0874        	ee.vadds.s32	q0, q0, q1
+ 175:	9e1a74        	ee.vadds.s32	q2, q2, q3
+ 178:	8e4874        	ee.vadds.s32	q0, q0, q5
+ 17b:	9e4a74        	ee.vadds.s32	q2, q2, q5
+ 17e:	cd3f84        	ee.vsr.32	q0, q0
+ 181:	dd3fa4        	ee.vsr.32	q2, q2
+
+00000184 <.skip_div_by2_in0>:
+ 184:	8981a4        	ee.vld.l.64.ip	q1, a10, 8
+ 187:	34c1f2        	addi	a15, a1, 52
+ 18a:	fdf3f4        	ee.vldbc.16	q7, a15
+ 18d:	1621f2        	l32i	a15, a1, 88
+ 190:	91a9      	s32i.n	a10, a1, 36
+ 192:	9ef114        	ee.vcmp.lt.s8	q3, q1, q6
+ 195:	1303f0        	wsr.sar	a15
+ 198:	dc93d4        	ee.vzip.8	q1, q3
+ 19b:	8ed964        	ee.vadds.s16	q1, q1, q7
+ 19e:	9ed1f4        	ee.vcmp.lt.s16	q3, q1, q6
+ 1a1:	dc93b4        	ee.vzip.16	q1, q3
+ 1a4:	cdbf14        	ee.vsl.32	q1, q1
+ 1a7:	ddbf34        	ee.vsl.32	q3, q3
+ 1aa:	cdf934        	ee.movi.32.a	q1, a3, 2
+ 1ad:	cdfd44        	ee.movi.32.a	q1, a4, 3
+ 1b0:	cdf5e4        	ee.movi.32.a	q1, a14, 1
+ 1b3:	cdf154        	ee.movi.32.a	q1, a5, 0
+ 1b6:	b2d730        	mulsh	a13, a7, a3
+ 1b9:	823730        	mull	a3, a7, a3
+ 1bc:	b2c740        	mulsh	a12, a7, a4
+ 1bf:	824740        	mull	a4, a7, a4
+ 1c2:	b2f7e0        	mulsh	a15, a7, a14
+ 1c5:	82e7e0        	mull	a14, a7, a14
+ 1c8:	404f10        	ssai	31
+ 1cb:	339a      	add.n	a3, a3, a9
+ 1cd:	622390        	saltu	a2, a3, a9
+ 1d0:	dd2a      	add.n	a13, a13, a2
+ 1d2:	81dd30        	src	a13, a13, a3
+ 1d5:	449a      	add.n	a4, a4, a9
+ 1d7:	622490        	saltu	a2, a4, a9
+ 1da:	cc2a      	add.n	a12, a12, a2
+ 1dc:	81cc40        	src	a12, a12, a4
+ 1df:	cdbad4        	ee.movi.32.q	q1, a13, 2
+ 1e2:	ee9a      	add.n	a14, a14, a9
+ 1e4:	622e90        	saltu	a2, a14, a9
+ 1e7:	ff2a      	add.n	a15, a15, a2
+ 1e9:	81ffe0        	src	a15, a15, a14
+ 1ec:	cdbec4        	ee.movi.32.q	q1, a12, 3
+ 1ef:	b2d750        	mulsh	a13, a7, a5
+ 1f2:	825750        	mull	a5, a7, a5
+ 1f5:	cdb6f4        	ee.movi.32.q	q1, a15, 1
+ 1f8:	559a      	add.n	a5, a5, a9
+ 1fa:	622590        	saltu	a2, a5, a9
+ 1fd:	dd2a      	add.n	a13, a13, a2
+ 1ff:	81dd50        	src	a13, a13, a5
+ 202:	cdb2d4        	ee.movi.32.q	q1, a13, 0
+ 205:	ddf934        	ee.movi.32.a	q3, a3, 2
+ 208:	ddfd44        	ee.movi.32.a	q3, a4, 3
+ 20b:	ddf5e4        	ee.movi.32.a	q3, a14, 1
+ 20e:	ddf154        	ee.movi.32.a	q3, a5, 0
+ 211:	b2d730        	mulsh	a13, a7, a3
+ 214:	823730        	mull	a3, a7, a3
+ 217:	b2c740        	mulsh	a12, a7, a4
+ 21a:	824740        	mull	a4, a7, a4
+ 21d:	b2f7e0        	mulsh	a15, a7, a14
+ 220:	82e7e0        	mull	a14, a7, a14
+ 223:	404f10        	ssai	31
+ 226:	339a      	add.n	a3, a3, a9
+ 228:	622390        	saltu	a2, a3, a9
+ 22b:	dd2a      	add.n	a13, a13, a2
+ 22d:	81dd30        	src	a13, a13, a3
+ 230:	449a      	add.n	a4, a4, a9
+ 232:	622490        	saltu	a2, a4, a9
+ 235:	cc2a      	add.n	a12, a12, a2
+ 237:	81cc40        	src	a12, a12, a4
+ 23a:	ddbad4        	ee.movi.32.q	q3, a13, 2
+ 23d:	ee9a      	add.n	a14, a14, a9
+ 23f:	622e90        	saltu	a2, a14, a9
+ 242:	ff2a      	add.n	a15, a15, a2
+ 244:	81ffe0        	src	a15, a15, a14
+ 247:	ddbec4        	ee.movi.32.q	q3, a12, 3
+ 24a:	b2d750        	mulsh	a13, a7, a5
+ 24d:	825750        	mull	a5, a7, a5
+ 250:	ddb6f4        	ee.movi.32.q	q3, a15, 1
+ 253:	11e8      	l32i.n	a14, a1, 4
+ 255:	805590        	add	a5, a5, a9
+ 258:	622590        	saltu	a2, a5, a9
+ 25b:	80dd20        	add	a13, a13, a2
+ 25e:	81dd50        	src	a13, a13, a5
+ 261:	ddb2d4        	ee.movi.32.q	q3, a13, 0
+ 264:	201ea6        	blti	a14, 1, 288 <.skip_div_by2_in1>
+			264: R_XTENSA_SLOT0_OP	.text+0x288
+ 267:	14c152        	addi	a5, a1, 20
+ 26a:	ae7104        	ee.vcmp.lt.s32	q4, q1, q6
+ 26d:	aef304        	ee.vcmp.lt.s32	q5, q3, q6
+ 270:	fdf754        	ee.vldbc.32	q7, a5
+ 273:	1303e0        	wsr.sar	a14
+ 276:	ae5c74        	ee.vadds.s32	q4, q4, q7
+ 279:	aedd74        	ee.vadds.s32	q5, q5, q7
+ 27c:	8ec174        	ee.vadds.s32	q1, q1, q4
+ 27f:	9ecb74        	ee.vadds.s32	q3, q3, q5
+ 282:	cdbf94        	ee.vsr.32	q1, q1
+ 285:	ddbfb4        	ee.vsr.32	q3, q3
+
+00000288 <.skip_div_by2_in1>:
+ 288:	8e0874        	ee.vadds.s32	q0, q0, q1
+ 28b:	8e9a74        	ee.vadds.s32	q1, q2, q3
+ 28e:	cd7934        	ee.movi.32.a	q0, a3, 2
+ 291:	cd7d44        	ee.movi.32.a	q0, a4, 3
+ 294:	cd75e4        	ee.movi.32.a	q0, a14, 1
+ 297:	cd7154        	ee.movi.32.a	q0, a5, 0
+ 29a:	b2d830        	mulsh	a13, a8, a3
+ 29d:	823830        	mull	a3, a8, a3
+ 2a0:	b2c840        	mulsh	a12, a8, a4
+ 2a3:	824840        	mull	a4, a8, a4
+ 2a6:	b2f8e0        	mulsh	a15, a8, a14
+ 2a9:	82e8e0        	mull	a14, a8, a14
+ 2ac:	404f10        	ssai	31
+ 2af:	339a      	add.n	a3, a3, a9
+ 2b1:	622390        	saltu	a2, a3, a9
+ 2b4:	dd2a      	add.n	a13, a13, a2
+ 2b6:	81dd30        	src	a13, a13, a3
+ 2b9:	449a      	add.n	a4, a4, a9
+ 2bb:	622490        	saltu	a2, a4, a9
+ 2be:	cc2a      	add.n	a12, a12, a2
+ 2c0:	81cc40        	src	a12, a12, a4
+ 2c3:	cd3ad4        	ee.movi.32.q	q0, a13, 2
+ 2c6:	ee9a      	add.n	a14, a14, a9
+ 2c8:	622e90        	saltu	a2, a14, a9
+ 2cb:	ff2a      	add.n	a15, a15, a2
+ 2cd:	81ffe0        	src	a15, a15, a14
+ 2d0:	cd3ec4        	ee.movi.32.q	q0, a12, 3
+ 2d3:	b2d850        	mulsh	a13, a8, a5
+ 2d6:	825850        	mull	a5, a8, a5
+ 2d9:	cd36f4        	ee.movi.32.q	q0, a15, 1
+ 2dc:	559a      	add.n	a5, a5, a9
+ 2de:	622590        	saltu	a2, a5, a9
+ 2e1:	dd2a      	add.n	a13, a13, a2
+ 2e3:	81dd50        	src	a13, a13, a5
+ 2e6:	cd32d4        	ee.movi.32.q	q0, a13, 0
+ 2e9:	cdf934        	ee.movi.32.a	q1, a3, 2
+ 2ec:	cdfd44        	ee.movi.32.a	q1, a4, 3
+ 2ef:	cdf5e4        	ee.movi.32.a	q1, a14, 1
+ 2f2:	cdf154        	ee.movi.32.a	q1, a5, 0
+ 2f5:	b2d830        	mulsh	a13, a8, a3
+ 2f8:	823830        	mull	a3, a8, a3
+ 2fb:	b2c840        	mulsh	a12, a8, a4
+ 2fe:	824840        	mull	a4, a8, a4
+ 301:	b2f8e0        	mulsh	a15, a8, a14
+ 304:	82e8e0        	mull	a14, a8, a14
+ 307:	404f10        	ssai	31
+ 30a:	339a      	add.n	a3, a3, a9
+ 30c:	622390        	saltu	a2, a3, a9
+ 30f:	dd2a      	add.n	a13, a13, a2
+ 311:	81dd30        	src	a13, a13, a3
+ 314:	449a      	add.n	a4, a4, a9
+ 316:	622490        	saltu	a2, a4, a9
+ 319:	cc2a      	add.n	a12, a12, a2
+ 31b:	81cc40        	src	a12, a12, a4
+ 31e:	cdbad4        	ee.movi.32.q	q1, a13, 2
+ 321:	ee9a      	add.n	a14, a14, a9
+ 323:	622e90        	saltu	a2, a14, a9
+ 326:	ff2a      	add.n	a15, a15, a2
+ 328:	81ffe0        	src	a15, a15, a14
+ 32b:	cdbec4        	ee.movi.32.q	q1, a12, 3
+ 32e:	b2d850        	mulsh	a13, a8, a5
+ 331:	825850        	mull	a5, a8, a5
+ 334:	cdb6f4        	ee.movi.32.q	q1, a15, 1
+ 337:	01e8      	l32i.n	a14, a1, 0
+ 339:	805590        	add	a5, a5, a9
+ 33c:	622590        	saltu	a2, a5, a9
+ 33f:	80dd20        	add	a13, a13, a2
+ 342:	81dd50        	src	a13, a13, a5
+ 345:	cdb2d4        	ee.movi.32.q	q1, a13, 0
+ 348:	201ea6        	blti	a14, 1, 36c <.skip_div_by2_out>
+			348: R_XTENSA_SLOT0_OP	.text+0x36c
+ 34b:	18c152        	addi	a5, a1, 24
+ 34e:	9e7004        	ee.vcmp.lt.s32	q2, q0, q6
+ 351:	9ef104        	ee.vcmp.lt.s32	q3, q1, q6
+ 354:	edf754        	ee.vldbc.32	q5, a5
+ 357:	1303e0        	wsr.sar	a14
+ 35a:	8e1074        	ee.vadds.s32	q0, q0, q2
+ 35d:	8e9974        	ee.vadds.s32	q1, q1, q3
+ 360:	8e4874        	ee.vadds.s32	q0, q0, q5
+ 363:	8ec974        	ee.vadds.s32	q1, q1, q5
+ 366:	cd3f84        	ee.vsr.32	q0, q0
+ 369:	cdbf94        	ee.vsr.32	q1, q1
+
+0000036c <.skip_div_by2_out>:
+ 36c:	60c1f2        	addi	a15, a1, 96
+ 36f:	ddf7f4        	ee.vldbc.32	q3, a15
+ 372:	8e1874        	ee.vadds.s32	q0, q0, q3
+ 375:	8e9974        	ee.vadds.s32	q1, q1, q3
+ 378:	6cc1d2        	addi	a13, a1, 108
+ 37b:	70c1e2        	addi	a14, a1, 112
+ 37e:	ddf7e4        	ee.vldbc.32	q3, a14
+ 381:	8e3864        	ee.vmin.s32	q0, q0, q3
+ 384:	8eb964        	ee.vmin.s32	q1, q1, q3
+ 387:	ddf7d4        	ee.vldbc.32	q3, a13
+ 38a:	11d8      	l32i.n	a13, a1, 4
+ 38c:	8eb934        	ee.vmax.s32	q1, q1, q3
+ 38f:	8e3834        	ee.vmax.s32	q0, q0, q3
+ 392:	b198      	l32i.n	a9, a1, 44
+ 394:	cc8384        	ee.vunzip.16	q0, q1
+ 397:	cc83a4        	ee.vunzip.8	q0, q1
+ 39a:	71d8      	l32i.n	a13, a1, 28
+ 39c:	840194        	ee.vst.l.64.ip	q0, a9, 8
+ 39f:	1d21f2        	l32i	a15, a1, 116
+ 3a2:	a1e8      	l32i.n	a14, a1, 40
+ 3a4:	91a8      	l32i.n	a10, a1, 36
+ 3a6:	dd8b      	addi.n	a13, a13, 8
+ 3a8:	71d9      	s32i.n	a13, a1, 28
+ 3aa:	022fd7        	blt	a15, a13, 3b0 <.skip_div_by2_out+0x44>
+			3aa: R_XTENSA_SLOT0_OP	.text+0x3b0
+ 3ad:	ff3306        	j	7d <.vector_loop>
+			3ad: R_XTENSA_SLOT0_OP	.text+0x7d
+ 3b0:	e128      	l32i.n	a2, a1, 56
+ 3b2:	1d21a2        	l32i	a10, a1, 116
+ 3b5:	1122d0        	slli	a2, a2, 3
+ 3b8:	0222a7        	blt	a2, a10, 3be <.process_leftover>
+			3b8: R_XTENSA_SLOT0_OP	.text+0x3be
+ 3bb:	003386        	j	48d <.exit>
+			3bb: R_XTENSA_SLOT0_OP	.text+0x48d
+
+000003be <.process_leftover>:
+ 3be:	c138      	l32i.n	a3, a1, 48
+ 3c0:	d1c8      	l32i.n	a12, a1, 52
+ 3c2:	31a8      	l32i.n	a10, a1, 12
+ 3c4:	81e8      	l32i.n	a14, a1, 32
+ 3c6:	a2aa      	add.n	a10, a2, a10
+ 3c8:	e2ea      	add.n	a14, a2, a14
+ 3ca:	000ee2        	l8ui	a14, a14, 0
+ 3cd:	000aa2        	l8ui	a10, a10, 0
+ 3d0:	23ee00        	sext	a14, a14, 7
+ 3d3:	23aa00        	sext	a10, a10, 7
+ 3d6:	aaca      	add.n	a10, a10, a12
+ 3d8:	ee3a      	add.n	a14, a14, a3
+ 3da:	1621c2        	l32i	a12, a1, 88
+ 3dd:	401c00        	ssl	a12
+ 3e0:	a1aa00        	sll	a10, a10
+ 3e3:	a1ee00        	sll	a14, a14
+ 3e6:	0000c1        	l32r	a12, fffc03e8 <.exit+0xfffbff5b>
+			3e6: R_XTENSA_SLOT0_OP	.literal
+ 3e9:	b2de60        	mulsh	a13, a14, a6
+ 3ec:	829e60        	mull	a9, a14, a6
+ 3ef:	404f10        	ssai	31
+ 3f2:	99ca      	add.n	a9, a9, a12
+ 3f4:	6239c0        	saltu	a3, a9, a12
+ 3f7:	dd3a      	add.n	a13, a13, a3
+ 3f9:	81ed90        	src	a14, a13, a9
+ 3fc:	b2da70        	mulsh	a13, a10, a7
+ 3ff:	829a70        	mull	a9, a10, a7
+ 402:	404f10        	ssai	31
+ 405:	99ca      	add.n	a9, a9, a12
+ 407:	6239c0        	saltu	a3, a9, a12
+ 40a:	dd3a      	add.n	a13, a13, a3
+ 40c:	81ad90        	src	a10, a13, a9
+ 40f:	21c8      	l32i.n	a12, a1, 8
+ 411:	0121d2        	l32i	a13, a1, 4
+ 414:	111ca6        	blti	a12, 1, 429 <.skip_div_by2_in0_remain>
+			414: R_XTENSA_SLOT0_OP	.text+0x429
+ 417:	042132        	l32i	a3, a1, 16
+ 41a:	059fe0        	extui	a9, a14, 31, 1
+ 41d:	400c00        	ssr	a12
+ 420:	c03390        	sub	a3, a3, a9
+ 423:	80ee30        	add	a14, a14, a3
+ 426:	b1e0e0        	sra	a14, a14
+
+00000429 <.skip_div_by2_in0_remain>:
+ 429:	0f1da6        	blti	a13, 1, 43c <.skip_div_by2_in1_remain>
+			429: R_XTENSA_SLOT0_OP	.text+0x43c
+ 42c:	5138      	l32i.n	a3, a1, 20
+ 42e:	059fa0        	extui	a9, a10, 31, 1
+ 431:	400d00        	ssr	a13
+ 434:	c03390        	sub	a3, a3, a9
+ 437:	aa3a      	add.n	a10, a10, a3
+ 439:	b1a0a0        	sra	a10, a10
+
+0000043c <.skip_div_by2_in1_remain>:
+ 43c:	0000c1        	l32r	a12, fffc043c <.exit+0xfffbffaf>
+			43c: R_XTENSA_SLOT0_OP	.literal
+ 43f:	01d8      	l32i.n	a13, a1, 0
+ 441:	aaea      	add.n	a10, a10, a14
+ 443:	b23a80        	mulsh	a3, a10, a8
+ 446:	82aa80        	mull	a10, a10, a8
+ 449:	404f10        	ssai	31
+ 44c:	aaca      	add.n	a10, a10, a12
+ 44e:	629ac0        	saltu	a9, a10, a12
+ 451:	c39a      	add.n	a12, a3, a9
+ 453:	81cca0        	src	a12, a12, a10
+ 456:	182192        	l32i	a9, a1, 96
+ 459:	0f1da6        	blti	a13, 1, 46c <.skip_div_by2_out_remain>
+			459: R_XTENSA_SLOT0_OP	.text+0x46c
+ 45c:	6138      	l32i.n	a3, a1, 24
+ 45e:	05efc0        	extui	a14, a12, 31, 1
+ 461:	400d00        	ssr	a13
+ 464:	c033e0        	sub	a3, a3, a14
+ 467:	cc3a      	add.n	a12, a12, a3
+ 469:	b1c0c0        	sra	a12, a12
+
+0000046c <.skip_div_by2_out_remain>:
+ 46c:	99ca      	add.n	a9, a9, a12
+ 46e:	1c21d2        	l32i	a13, a1, 112
+ 471:	1b21c2        	l32i	a12, a1, 108
+ 474:	43dd90        	min	a13, a13, a9
+ 477:	172192        	l32i	a9, a1, 92
+ 47a:	53ddc0        	max	a13, a13, a12
+ 47d:	929a      	add.n	a9, a2, a9
+ 47f:	0049d2        	s8i	a13, a9, 0
+ 482:	1d21c2        	l32i	a12, a1, 116
+ 485:	221b      	addi.n	a2, a2, 1
+ 487:	02a2c7        	bge	a2, a12, 48d <.exit>
+			487: R_XTENSA_SLOT0_OP	.text+0x48d
+ 48a:	ffcc06        	j	3be <.process_leftover>
+			48a: R_XTENSA_SLOT0_OP	.text+0x3be
+
+0000048d <.exit>:
+ 48d:	f01d      	retw.n

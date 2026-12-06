@@ -1,0 +1,62 @@
+# src/common/esp_nn_multiply_by_quantized_mult_esp32s3.S (mqm_asm_skip_nudge) — ESP-NN 9f16d67
+# banderas: -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -DSKIP_NUDGE -c <esp-nn>/src/common/esp_nn_multiply_by_quantized_mult_esp32s3.S -o <build>/mqm_asm_skip_nudge.o
+
+
+mqm_asm_skip_nudge.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal:
+
+00000000 <.nudge_val>:
+   0:	40000000 	
+
+Disassembly of section .text:
+
+00000000 <esp_nn_multiply_by_quantized_mult_asm_esp32s3>:
+   0:	004136        	entry	a1, 32
+   3:	130330        	wsr.sar	a3
+   6:	dd7fa4        	ee.zero.q	q2
+   9:	002396        	bltz	a3, f <.skip_left_shift>
+			9: R_XTENSA_SLOT0_OP	.text+0xf
+   c:	cd3f04        	ee.vsl.32	q0, q0
+
+0000000f <.skip_left_shift>:
+   f:	404f10        	ssai	31
+  12:	cd71c4        	ee.movi.32.a	q0, a12, 0
+  15:	cd75d4        	ee.movi.32.a	q0, a13, 1
+  18:	cd79e4        	ee.movi.32.a	q0, a14, 2
+  1b:	cd7df4        	ee.movi.32.a	q0, a15, 3
+  1e:	b242c0        	mulsh	a4, a2, a12
+  21:	b2b2d0        	mulsh	a11, a2, a13
+  24:	b2a2e0        	mulsh	a10, a2, a14
+  27:	b282f0        	mulsh	a8, a2, a15
+  2a:	82c2c0        	mull	a12, a2, a12
+  2d:	82d2d0        	mull	a13, a2, a13
+  30:	82e2e0        	mull	a14, a2, a14
+  33:	82f2f0        	mull	a15, a2, a15
+  36:	81aae0        	src	a10, a10, a14
+  39:	81bbd0        	src	a11, a11, a13
+  3c:	cd3aa4        	ee.movi.32.q	q0, a10, 2
+  3f:	cd36b4        	ee.movi.32.q	q0, a11, 1
+  42:	8188f0        	src	a8, a8, a15
+  45:	8144c0        	src	a4, a4, a12
+  48:	cd3e84        	ee.movi.32.q	q0, a8, 3
+  4b:	cd3244        	ee.movi.32.q	q0, a4, 0
+  4e:	0223d6        	bgez	a3, 74 <.skip_div_by_power_of_2>
+			4e: R_XTENSA_SLOT0_OP	.text+0x74
+  51:	605030        	neg	a5, a3
+  54:	9e3004        	ee.vcmp.lt.s32	q2, q0, q2
+  57:	750b      	addi.n	a7, a5, -1
+  59:	401700        	ssl	a7
+  5c:	160c      	movi.n	a6, 1
+  5e:	a16600        	sll	a6, a6
+  61:	1169      	s32i.n	a6, a1, 4
+  63:	414b      	addi.n	a4, a1, 4
+  65:	cdf744        	ee.vldbc.32	q1, a4
+  68:	130350        	wsr.sar	a5
+  6b:	8e9174        	ee.vadds.s32	q1, q1, q2
+  6e:	8e0874        	ee.vadds.s32	q0, q0, q1
+  71:	cd3f84        	ee.vsr.32	q0, q0
+
+00000074 <.skip_div_by_power_of_2>:
+  74:	f01d      	retw.n

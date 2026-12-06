@@ -1,0 +1,163 @@
+modelo,operador,ruta,funcion_final,clase,capas,MAC,fraccion_MAC,elementos_ADD
+mcunet-in0,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,17,2066688,0.324735,0
+mcunet-in0,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,6,1561088,0.245291,0
+mcunet-in0,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,7,1257984,0.197665,0
+mcunet-in0,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,13,911176,0.143172,0
+mcunet-in0,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,373248,0.058648,0
+mcunet-in0,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,2,194040,0.030489,0
+mcunet-in0,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,8,0,0.0,8224
+mcunet-in1,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,10,3421440,0.267507,0
+mcunet-in1,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,11,3419136,0.267327,0
+mcunet-in1,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,7,2523904,0.197333,0
+mcunet-in1,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,11,1413216,0.110493,0
+mcunet-in1,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,995328,0.07782,0
+mcunet-in1,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,3,726768,0.056823,0
+mcunet-in1,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,290304,0.022698,0
+mcunet-in1,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,7,0,0.0,19296
+mcunet-in2,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,16,20947200,0.31131,0
+mcunet-in2,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,10,13363200,0.198599,0
+mcunet-in2,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,3,10819200,0.160791,0
+mcunet-in2,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,15,10400800,0.154573,0
+mcunet-in2,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,10,8185600,0.121652,0
+mcunet-in2,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,2764800,0.04109,0
+mcunet-in2,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,806400,0.011984,0
+mcunet-in2,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,11,0,0.0,116800
+mcunet-in3,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,13,22999680,0.281219,0
+mcunet-in3,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,15,18306816,0.223839,0
+mcunet-in3,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,6,14405216,0.176134,0
+mcunet-in3,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,12,11177424,0.136668,0
+mcunet-in3,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,5,7907328,0.096684,0
+mcunet-in3,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,4,3643648,0.044551,0
+mcunet-in3,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,3345408,0.040905,0
+mcunet-in3,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,11,0,0.0,144368
+mcunet-in4,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,9,27430400,0.217919,0
+mcunet-in4,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,10,26521600,0.210699,0
+mcunet-in4,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,9,25817600,0.205106,0
+mcunet-in4,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,6,17612800,0.139924,0
+mcunet-in4,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,7,12191200,0.096852,0
+mcunet-in4,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,10,10771200,0.085571,0
+mcunet-in4,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,5529600,0.04393,0
+mcunet-in4,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,153600
+mcunet-vww0-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,10,1929216,0.323781,0
+mcunet-vww0-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,14,1716544,0.288088,0
+mcunet-vww0-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,11,892032,0.14971,0
+mcunet-vww0-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,3,485376,0.081461,0
+mcunet-vww0-oficial,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,442368,0.074243,0
+mcunet-vww0-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,2,276480,0.046402,0
+mcunet-vww0-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,3,216384,0.036316,0
+mcunet-vww0-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,7,0,0.0,9600
+mcunet-vww1-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,13,3471680,0.29983,0
+mcunet-vww1-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,11,3027200,0.261443,0
+mcunet-vww1-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,11,1399584,0.120875,0
+mcunet-vww1-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,5,1327104,0.114615,0
+mcunet-vww1-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,4,832608,0.071908,0
+mcunet-vww1-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,3,829440,0.071634,0
+mcunet-vww1-oficial,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,691200,0.059695,0
+mcunet-vww1-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,8,0,0.0,21528
+mcunet-vww2-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,20,18537984,0.332393,0
+mcunet-vww2-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,16,12254720,0.219732,0
+mcunet-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,19,9167904,0.164384,0
+mcunet-vww2-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,7,6297600,0.112918,0
+mcunet-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,3,4508784,0.080844,0
+mcunet-vww2-oficial,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,3,2764800,0.049574,0
+mcunet-vww2-oficial,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,2239488,0.040155,0
+mcunet-vww2-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,15,0,0.0,114120
+mbv2-w035-r144,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,15,7721856,0.328601,0
+mbv2-w035-r144,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,17,7288704,0.310169,0
+mbv2-w035-r144,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,17,3605904,0.153448,0
+mbv2-w035-r144,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,3,2643200,0.112481,0
+mbv2-w035-r144,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,2239488,0.095301,0
+mbv2-w035-r144,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,34552
+proxyless-w03-r176,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,26,15774464,0.412057,0
+proxyless-w03-r176,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,13,6443976,0.168328,0
+proxyless-w03-r176,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,12,5601792,0.146329,0
+proxyless-w03-r176,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,7,4078368,0.106534,0
+proxyless-w03-r176,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,3345408,0.087388,0
+proxyless-w03-r176,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,2,2654208,0.069333,0
+proxyless-w03-r176,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,384000,0.010031,0
+proxyless-w03-r176,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,13,0,0.0,81448
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,15,1392544,0.443003,0
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,11,992384,0.315702,0
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,10,288256,0.091702,0
+micronets-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,12,273168,0.086902,0
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),11,171392,0.054524,0
+micronets-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C)",mixto SIMD + C escalar,5,129564,0.041218,0
+micronets-vww2-oficial,CONV_2D,CONV_2D:general_asm,esp_nn_conv_s8_filter_aligned_input_padded_esp32s3,SIMD/asm,1,67500,0.021473,0
+micronets-vww2-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,9096
+micronets-vww2-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (.process_leftover escalar),asm escalar,2,0,0.0,8
+micronets-vww3-oficial,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,20,11990592,0.531379,0
+micronets-vww3-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,15,8044544,0.356505,0
+micronets-vww3-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C)",mixto SIMD + C escalar,11,1714032,0.07596,0
+micronets-vww3-oficial,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),20,918080,0.040686,0
+micronets-vww3-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,5,373248,0.016541,0
+micronets-vww3-oficial,CONV_2D,CONV_2D:general_asm,esp_nn_conv_s8_filter_aligned_input_padded_esp32s3,SIMD/asm,1,331776,0.014703,0
+micronets-vww3-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s8_opt,esp_nn_depthwise_conv_s8_opt,C genérico,1,110592,0.004901,0
+micronets-vww3-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,256,1.1e-05,0
+micronets-vww3-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,51392
+micronets-vww4-oficial,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,17,10227712,0.543195,0
+micronets-vww4-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,14,5775360,0.30673,0
+micronets-vww4-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C)",mixto SIMD + C escalar,8,1002240,0.053229,0
+micronets-vww4-oficial,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),17,866304,0.04601,0
+micronets-vww4-oficial,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,5,731392,0.038844,0
+micronets-vww4-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,8,723456,0.038423,0
+micronets-vww4-oficial,CONV_2D,CONV_2D:general_asm,esp_nn_conv_s8_filter_aligned_input_padded_esp32s3,SIMD/asm,1,294912,0.015663,0
+micronets-vww4-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3,SIMD/asm,1,73728,0.003916,0
+micronets-vww4-oficial,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,51712
+nanou-botanicgarden,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3,SIMD/asm,4,540000,0.225075,0
+nanou-botanicgarden,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,6,409600,0.170724,0
+nanou-botanicgarden,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C)",mixto SIMD + C escalar,3,388800,0.162054,0
+nanou-botanicgarden,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,4,345600,0.144048,0
+nanou-botanicgarden,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,6,316800,0.132044,0
+nanou-botanicgarden,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,5,268800,0.112037,0
+nanou-botanicgarden,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),5,268800,0.112037,0
+nanou-botanicgarden,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s8_opt,esp_nn_depthwise_conv_s8_opt,C genérico,1,129600,0.054018,0
+nanou-tinyagri,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3,SIMD/asm,4,540000,0.225075,0
+nanou-tinyagri,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,6,409600,0.170724,0
+nanou-tinyagri,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C)",mixto SIMD + C escalar,3,388800,0.162054,0
+nanou-tinyagri,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,4,345600,0.144048,0
+nanou-tinyagri,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,6,316800,0.132044,0
+nanou-tinyagri,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,5,268800,0.112037,0
+nanou-tinyagri,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),5,268800,0.112037,0
+nanou-tinyagri,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s8_opt,esp_nn_depthwise_conv_s8_opt,C genérico,1,129600,0.054018,0
+person-detect-tflm,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,10,5013504,0.700417,0
+person-detect-tflm,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,2,884736,0.123603,0
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,12,632448,0.088357,0
+person-detect-tflm,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,2,295424,0.041273,0
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_mult8,esp_nn_depthwise_conv_s16_mult8(_3x3)_esp32s3,SIMD/asm,1,165888,0.023176,0
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3,SIMD/asm,1,165888,0.023176,0
+mobilenetv2-wv,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,13,12374656,0.344493,0
+mobilenetv2-wv,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,20,9539712,0.265572,0
+mobilenetv2-wv,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,16,5376672,0.149679,0
+mobilenetv2-wv,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,5017600,0.139683,0
+mobilenetv2-wv,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,2709504,0.075429,0
+mobilenetv2-wv,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3,SIMD/asm,1,903168,0.025143,0
+mobilenetv2-wv,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,11,0,0.0,160720
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,18,73274368,0.338557,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,14,69534720,0.321279,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,22,37448912,0.173029,0
+tinyengine-mcunetv2-large,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,14,22798720,0.105339,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,5419008,0.025038,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,5,4525056,0.020908,0
+tinyengine-mcunetv2-large,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3,SIMD/asm,2,3380608,0.01562,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1,mixto SIMD + C escalar,6,49872,0.00023,0
+tinyengine-mcunetv2-large,CONV_2D,CONV_2D:1x1_fallback,parte en C escalar de esp_nn_conv_s8_1x1,C escalar (dentro de ruta mixta),6,49872,0.00023,0
+tinyengine-mcunetv2-large,ADD,ADD:tflm_referencia,kernel de referencia de TFLM (fuera de ESP-NN),C ANSI (referencia),13,0,0.0,4136
+tinyengine-mcunetv2-large,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,10,0,0.0,183456
+mcunet-in0,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-in1,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-in2,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-in3,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-in4,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-vww0-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-vww1-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mcunet-vww2-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mbv2-w035-r144,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+proxyless-w03-r176,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+micronets-vww2-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,11,171355,0.054512,
+micronets-vww3-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,21,1028725,0.045589,
+micronets-vww4-oficial,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,17,866198,0.046004,
+nanou-botanicgarden,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,6,398400,0.166055,
+nanou-tinyagri,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,6,398400,0.166055,
+person-detect-tflm,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+mobilenetv2-wv,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,0,0,0.0,
+tinyengine-mcunetv2-large,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,19,49872,0.00023,

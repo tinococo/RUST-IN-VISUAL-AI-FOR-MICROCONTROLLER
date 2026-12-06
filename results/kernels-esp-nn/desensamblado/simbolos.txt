@@ -1,0 +1,114 @@
+## mqm_asm
+00000094 00000002 t .skip_div_by_power_of_2
+00000000 00000004 t .nudge_val
+0000000f 00000085 t .skip_left_shift
+00000000 00000096 T esp_nn_multiply_by_quantized_mult_asm_esp32s3
+## mqm_asm_skip_nudge
+00000074 00000002 t .skip_div_by_power_of_2
+00000000 00000004 t .nudge_val
+0000000f 00000065 t .skip_left_shift
+00000000 00000076 T esp_nn_multiply_by_quantized_mult_asm_esp32s3
+## mqm_ver1_asm
+00000000 0000011a T esp_nn_multiply_by_quantized_mult_ver1_esp32s3
+## conv_s8_mult8_1x1
+0000037e 00000003 t .return_function
+00000350 00000008 t .store_done
+00000525 00000009 t .fast_rs0
+000004a2 0000000a t .inner_loop_end
+00000311 0000000c t .fast_shift
+00000624 00000011 t .round_skip
+000001a7 0000001e t .transpose_loop_end
+00000358 00000026 t .outer_ch_loop_end
+000002ea 00000027 t .fast_requant_done
+000005f9 0000002b t .requant_done
+0000031d 00000033 t .round_done
+00000235 0000003e t .mac16_loop_end
+000003eb 00000041 t .mac16u_loop_end
+0000071d 00000044 t .store_bytes
+00000761 0000004e t .tile_flush
+00000381 0000006a t .mac16u
+000001c5 00000070 t .out_ch_loop
+0000042c 00000076 t .mac8
+00000273 00000077 t .mac_done
+000004ac 00000079 t .fast_other
+00000123 00000084 t .table_end
+0000052e 000000cb t .requant_slow
+00000635 000000e8 t .requant_lshift
+00000000 000007af T esp_nn_conv_s8_mult8_1x1_esp32s3
+## conv_s8_1x1_accx
+00000000 00000001 r one$0
+00000000 00000001 r one$1
+00000000 00000001 r one$2
+00000000 0000064e t accx_large
+00000000 00000674 T esp_nn_conv_s8_3x3_small_map_accx
+00000000 000009fe T esp_nn_conv_s8_1x1_accx_esp32s3
+## conv_s8_1x1_1pos
+00000000 00000001 r esp_nn_fs_one
+00000000 000001b8 T esp_nn_conv_s8_1x1_1pos_esp32s3
+## dot_s8
+00000000 0000002f T esp_nn_dot_s8_aligned_esp32s3
+00000030 00000065 T esp_nn_dot_s8_unaligned_esp32s3
+## conv_driver
+00000000 00000001 r esp_nn_fs_one
+00000000 00000004 b preferred_scratch_buffer
+00000000 00000004 b preferred_scratch_size
+00000000 00000004 b scratch_buffer
+00000000 0000000a T esp_nn_conv_scratch_restore_esp32s3
+00000000 0000000a T esp_nn_set_conv_scratch_buf_esp32s3
+00000000 0000000e T esp_nn_conv_scratch_borrow_esp32s3
+00000000 0000000f T esp_nn_set_conv_preferred_scratch_buf_esp32s3
+00000000 00000025 r __func__$0
+00000000 00000030 b s_im2col_job
+00000000 00000036 t im2col_s3_mt_job
+00000000 00000038 b s_rows_job
+00000000 0000003f t conv_1x1_rows_mt_job
+00000000 00000062 T esp_nn_conv_s8_mult8_1x1_oc_panel
+00000000 00000073 t conv_1x1_panel_mt_worker
+00000000 0000022e T esp_nn_conv_s8_mult8_1x1_oc_panel_ex
+00000000 0000026e t esp_nn_conv_s8_mult8_1x1_batched_tail
+00000000 000002de t esp_nn_conv_scratch_size_esp32s3_impl
+00000000 00000682 t esp_nn_im2col_s3_range$isra$0
+00000000 00000cdc T esp_nn_conv_s8_esp32s3
+## dw_s8_kxk
+00000000 00000001 r esp_nn_fs_one
+00000000 0000001c t kxk_worker
+00000000 00000040 r zeros$0
+00000000 000002d6 t kxk_rows_in_place
+00000000 0000045e t kxk_rows
+00000000 000006b3 T esp_nn_dw_s8_kxk_esp32s3
+00000000 000008f8 t kxk_row
+## dw_s16_mult1
+00000000 0000025c T esp_nn_depthwise_conv_s16_mult1_esp32s3
+## dw_s8_mult1_3x3_padded
+00000000 00000432 T esp_nn_depthwise_conv_s8_mult1_3x3_padded_esp32s3
+## dw_s8_kx1
+00000000 000001b0 T esp_nn_dw_s8_kx1_esp32s3
+## dw_driver
+00000000 00000004 b preferred_scratch_buffer
+00000000 00000004 b preferred_scratch_size
+00000000 00000004 b scratch_buffer
+00000000 0000000a T esp_nn_set_depthwise_conv_scratch_buf_esp32s3
+00000000 0000000e t dw3x3_strip_mt_worker
+00000000 0000000f T esp_nn_set_depthwise_conv_preferred_scratch_buf_esp32s3
+00000000 00000058 t dw3x3_mt_worker
+00000000 00000076 t dw_s16m8_3x3_mt_worker
+00000000 00000162 t dw3x3_strip_rows
+00000000 00000177 t dw3x3_run_split
+00000000 00000242 T esp_nn_depthwise_conv_s8_ch_mult1
+00000000 00001732 T esp_nn_depthwise_conv_s8_esp32s3
+## common_s8_to_s16
+000001c8 00000079 T esp_nn_s8_to_s16_with_offset_row_esp32s3
+00000104 000000c1 T esp_nn_s8_to_s16_esp32s3
+00000000 00000101 T esp_nn_aligned_s8_to_s16_with_offset_esp32s3
+## add_s8
+0000048d 00000002 t .exit
+00000000 00000004 t .nudge_val
+00000429 00000013 t .skip_div_by2_in0_remain
+0000046c 00000021 t .skip_div_by2_out_remain
+0000043c 00000030 t .skip_div_by2_in1_remain
+0000036c 00000052 t .skip_div_by2_out
+000003be 0000006b t .process_leftover
+00000288 000000e4 t .skip_div_by2_in1
+00000184 00000104 t .skip_div_by2_in0
+0000007d 00000107 t .vector_loop
+00000000 0000048f T esp_nn_add_elementwise_s8_esp32s3
