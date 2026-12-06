@@ -44,6 +44,15 @@
 #include "sdkconfig.h"
 #if CONFIG_SPIRAM
 #include "esp_psram.h"
+#ifndef NY_ARENA_PSRAM
+#define NY_ARENA_PSRAM 0
+#endif
+#ifndef NY_ESPNN_DOBLE_NUCLEO
+#define NY_ESPNN_DOBLE_NUCLEO 0
+#endif
+#if NY_ESPNN_DOBLE_NUCLEO
+#include "esp_nn_multicore.h"
+#endif
 #endif
 
 #include "sha256.h"
@@ -184,8 +193,16 @@ float Temperatura() {
   return t;
 }
 
-// Arena estática en RAM interna, alineada a 16 B (MicroArenaBufferAlignment()).
-alignas(16) uint8_t g_arena[NY_ARENA_BYTES];
+// Arena alineada a 16 B (MicroArenaBufferAlignment()). Por defecto es estática, en RAM
+// interna. Con NY_ARENA_PSRAM=1 (F2, H2e) se reserva en PSRAM en app_main() con
+// heap_caps_aligned_alloc(16, NY_ARENA_BYTES, MALLOC_CAP_SPIRAM).
+constexpr size_t kArenaBytes = NY_ARENA_BYTES;
+#if NY_ARENA_PSRAM
+uint8_t* g_arena = nullptr;
+#else
+alignas(16) uint8_t g_arena_estatica[NY_ARENA_BYTES];
+uint8_t* g_arena = g_arena_estatica;
+#endif
 
 // Salida copiada de la última inferencia (la mayor es la de mcunet-in0: 1000 B).
 uint8_t g_salida[4096];
@@ -257,6 +274,27 @@ void Error(int ciclo, const char* modelo, const char* etapa, const char* detalle
          etapa, detalle);
 }
 
+// 1 si el worker de doble núcleo de ESP-NN existe (F2, H2h).
+int DobleNucleoActivo() {
+#if NY_ESPNN_DOBLE_NUCLEO
+  return (int)esp_nn_dual_core_active();
+#else
+  return 0;
+#endif
+}
+
+// F3: memoria fuera de la arena. Heap libre interno y en PSRAM, mínimo histórico del
+// interno y marca de agua de la pila de esta tarea (en ESP-IDF, StackType_t es de 1 B).
+void Heap(int ciclo, const char* modelo, const char* etapa) {
+  printf("NY,%d,HEAP,ciclo=%d,modelo=%s,etapa=%s,libre_interna_B=%u,libre_psram_B=%u,"
+         "minima_interna_B=%u,pila_libre_min_B=%u\n",
+         NY_VERSION_FORMATO, ciclo, modelo, etapa,
+         (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+         (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
+         (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL),
+         (unsigned)uxTaskGetStackHighWaterMark(nullptr));
+}
+
 void Cabecera(int ciclo) {
   esp_chip_info_t chip;
   esp_chip_info(&chip);
@@ -297,7 +335,7 @@ void Cabecera(int ciclo) {
          NY_OPT, (int)CONFIG_FREERTOS_HZ);
   printf("NY,%d,CABECERA,ciclo=%d,seccion=arena,arena_B=%u,arena_dir=0x%08" PRIxPTR
          ",arena_interna=%d,arena_alineada16=%d,libre_interna_B=%u,libre_psram_B=%u\n",
-         v, ciclo, (unsigned)sizeof(g_arena), (uintptr_t)g_arena,
+         v, ciclo, (unsigned)kArenaBytes, (uintptr_t)g_arena,
          (int)esp_ptr_internal(g_arena), (int)(((uintptr_t)g_arena & 15u) == 0),
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
@@ -314,9 +352,11 @@ void Cabecera(int ciclo) {
          (unsigned)tflite::MicroAllocator::GetDefaultTailUsage(false),
          (unsigned)tflite::RecordingMicroAllocator::GetDefaultTailUsage());
   printf("NY,%d,CABECERA,ciclo=%d,seccion=condiciones,variante=%s,nucleo=%d,"
-         "arena_ubicacion=interna,esp_nn_doble_nucleo=0,flash_mhz=%d,temp_c_inicio=%.1f,"
+         "arena_ubicacion=%s,esp_nn_doble_nucleo=%d,flash_mhz=%d,temp_c_inicio=%.1f,"
          "uptime_us=%" PRId64 ",reset_reason=%d,invocaciones=%d,f1=%d,f1_reps=%d,f1_ciclos=%d\n",
-         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(), NY_FLASH_MHZ, (double)Temperatura(),
+         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(),
+         esp_ptr_external_ram(g_arena) ? "psram" : "interna", DobleNucleoActivo(),
+         NY_FLASH_MHZ, (double)Temperatura(),
          esp_timer_get_time(), (int)esp_reset_reason(), NY_INVOCACIONES, NY_F1, NY_F1_REPS,
          NY_F1_CICLOS);
 }
@@ -387,15 +427,18 @@ bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
 // A: MicroInterpreter normal. Con solo_asignacion, arena_used_bytes(); sin él, tiempos y salida.
 bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
            bool solo_asignacion) {
-  tflite::MicroInterpreter it(modelo, r, g_arena, sizeof(g_arena));
+  if (!solo_asignacion) Heap(ciclo, m.nombre, "antes");
+  tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes);
+  if (!solo_asignacion) Heap(ciclo, m.nombre, "tras_constructor");
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "A_AllocateTensors", "kTfLiteError");
     return false;
   }
+  if (!solo_asignacion) Heap(ciclo, m.nombre, "tras_allocate");
   if (solo_asignacion) {
     printf("NY,%d,ARENA,ciclo=%d,modelo=%s,interprete=MicroInterpreter,arena_B=%u,"
            "arena_used_bytes=%u\n",
-           NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)sizeof(g_arena),
+           NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)kArenaBytes,
            (unsigned)it.arena_used_bytes());
     return true;
   }
@@ -435,6 +478,7 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
     }
     vTaskDelay(1);
   }
+  Heap(ciclo, m.nombre, "tras_invoke");
   memcpy(g_salida, primera_salida, primera.bytes);
   ImprimirSalida(ciclo, m, "MicroInterpreter", primera);
   ImprimirDatos(ciclo, m, primera.bytes);
@@ -465,7 +509,7 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 // OP da la mediana, el mínimo y el máximo de las invocaciones en caliente
 // (1..N-1) y aparte la invocación en frío (0). Con N=1, ciclos = la invocación 0.
 bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r) {
-  tflite::MicroInterpreter it(modelo, r, g_arena, sizeof(g_arena), nullptr, &g_perfil);
+  tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes, nullptr, &g_perfil);
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "P_AllocateTensors", "kTfLiteError");
     return false;
@@ -529,7 +573,7 @@ bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 // R: RecordingMicroInterpreter. Desglose de la arena.
 bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
            bool solo_asignacion) {
-  tflite::RecordingMicroInterpreter it(modelo, r, g_arena, sizeof(g_arena));
+  tflite::RecordingMicroInterpreter it(modelo, r, g_arena, kArenaBytes);
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "R_AllocateTensors", "kTfLiteError");
     return false;
@@ -552,7 +596,7 @@ bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
   printf("NY,%d,ARENA,ciclo=%d,modelo=%s,interprete=RecordingMicroInterpreter,arena_B=%u,"
          "arena_used_bytes=%u,head_B=%u,cola_B=%u,registro_solicitados_B=%u,registro_usados_B=%u,"
          "registro_asignaciones=%u\n",
-         NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)sizeof(g_arena),
+         NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)kArenaBytes,
          (unsigned)it.arena_used_bytes(), (unsigned)s->GetNonPersistentUsedBytes(),
          (unsigned)s->GetPersistentUsedBytes(), (unsigned)s->GetRequestedBytes(),
          (unsigned)s->GetUsedBytes(), (unsigned)s->GetAllocatedCount());
@@ -580,7 +624,7 @@ size_t FaseM(int ciclo, const Modelo& m, const tflite::Model* modelo, const Reso
   FILE* previo = stderr;
   if (nulo) stderr = nulo;
   size_t bajo = 1024 / 16;              // en unidades de 16 B; se supone que falla
-  size_t alto = sizeof(g_arena) / 16;   // la fase A demostró que funciona
+  size_t alto = kArenaBytes / 16;   // la fase A demostró que funciona
   const bool bajo_falla = !Asigna(modelo, r, bajo * 16);
   int pruebas = 1;
   while (alto - bajo > 1) {
@@ -802,7 +846,7 @@ void Ciclo(int ciclo, const Resolver& r) {
         f1_ok = 0;
         continue;
       }
-      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, sizeof(g_arena), "normal")) f1_ok = 0;
+      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, kArenaBytes, "normal")) f1_ok = 0;
       if (!FaseF1(ciclo, kModelos[i], modelos[i], r, minima[i], "minima")) f1_ok = 0;
     }
   }
@@ -819,6 +863,21 @@ void Ciclo(int ciclo, const Resolver& r) {
 
 extern "C" void app_main(void) {
   vTaskDelay(pdMS_TO_TICKS(NY_PAUSA_ARRANQUE_MS));
+#if NY_ARENA_PSRAM
+  g_arena = static_cast<uint8_t*>(
+      heap_caps_aligned_alloc(16, NY_ARENA_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if (g_arena == nullptr) {
+    for (;;) {
+      Error(0, "-", "arena_psram", "heap_caps_aligned_alloc");
+      vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+  }
+#endif
+#if NY_ESPNN_DOBLE_NUCLEO
+  Heap(0, "-", "antes_doble_nucleo");
+  esp_nn_dual_core_enable();
+  Heap(0, "-", "tras_doble_nucleo");
+#endif
   static Resolver resolver;
   Registrar(resolver);
   for (int ciclo = 1;; ciclo++) {

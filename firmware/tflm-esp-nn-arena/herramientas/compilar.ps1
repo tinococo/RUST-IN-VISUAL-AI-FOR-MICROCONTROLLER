@@ -8,7 +8,8 @@
 # sdkconfig.defaults.<variante> a sdkconfig.defaults (un factor cada vez).
 # -Lotes activa F1 (NY_LOTES_DIR); -Invocaciones, -PausaCicloMs, -F1Reps y
 # -F1Ciclos se pasan a CMake como NY_INVOCACIONES, NY_PAUSA_CICLO_MS, NY_F1_REPS
-# y NY_F1_CICLOS.
+# y NY_F1_CICLOS. -ArenaPsram y -DobleNucleo activan NY_ARENA_PSRAM y
+# NY_ESPNN_DOBLE_NUCLEO.
 #
 # Requiere las variables de entorno NY_ESP_TFLITE_MICRO_DIR (esp-tflite-micro en
 # 131773e6) y NY_ESP_NN_DIR (esp-nn en 9f16d67, v1.6.0). Las rutas de los
@@ -23,6 +24,8 @@ param(
     [int] $PausaCicloMs = 0,
     [int] $F1Reps = 0,
     [int] $F1Ciclos = 0,
+    [switch] $ArenaPsram,
+    [switch] $DobleNucleo,
     [string] $PerfilIdf = "C:\Espressif\tools\Microsoft.v5.5.4.PowerShell_profile.ps1"
 )
 $ErrorActionPreference = "Stop"
@@ -38,6 +41,9 @@ if ($Invocaciones -gt 0) { $extra += @("-D", "NY_INVOCACIONES=$Invocaciones") }
 if ($PausaCicloMs -gt 0) { $extra += @("-D", "NY_PAUSA_CICLO_MS=$PausaCicloMs") }
 if ($F1Reps -gt 0) { $extra += @("-D", "NY_F1_REPS=$F1Reps") }
 if ($F1Ciclos -gt 0) { $extra += @("-D", "NY_F1_CICLOS=$F1Ciclos") }
+# F2: H2e (arena en PSRAM) y H2h (ESP-NN de doble núcleo); F3 imprime HEAP siempre.
+if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
+if ($DobleNucleo) { $extra += @("-D", "NY_ESPNN_DOBLE_NUCLEO=1") }
 if ($Lotes) { $env:NY_LOTES_DIR = $Lotes } else { Remove-Item env:NY_LOTES_DIR -ErrorAction SilentlyContinue }
 Push-Location $proyecto
 try {
