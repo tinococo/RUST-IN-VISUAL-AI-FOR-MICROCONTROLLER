@@ -84,6 +84,12 @@ nav:
       - Manual de utilización: lab/manual.md
       - Protocolo USB v1: lab/protocolo-usb.md
       - Arquitectura de módulos: lab/arquitectura.md
+  - Gestión del proyecto:
+      - Presentación: gestion/index.md
+      - Instrucciones para los agentes: gestion/INSTRUCCIONES-AGENTES.md
+      - Plan de actividades: gestion/PLAN.md
+      - Traspaso entre sesiones: gestion/HANDOFF.md
+      - Herramientas y versiones: gestion/ENVIRONMENT.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md
