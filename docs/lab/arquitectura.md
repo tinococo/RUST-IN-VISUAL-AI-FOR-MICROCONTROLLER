@@ -104,6 +104,16 @@ class ResultadoMotor:
 
 - **`MotorTFLiteHost`:** ejecuta `tf.lite.Interpreter` en un proceso aparte, con el intérprete de `.tflite-venv`, que se usa sin modificarlo. El modo `inspeccion` pasa `experimental_preserve_all_tensors=True`; el modo `benchmark`, no. Los tiempos se miden en el host y **no se extrapolan al ESP32-S3**.
 - **`MotorDispositivo`:** usa `Cliente`, ya sea sobre el ESP32-S3 o sobre el simulador. El origen lo determinan la identidad y la bandera `SIMULADO`, no el usuario.
+    - Con un motor neuronal, `cargar()` exige que el SHA-256 publicado por el dispositivo coincida con el del contrato.
+    - La primera inferencia envía `CONFIGURAR` y compara con el contrato la entrada y la salida del ACK.
+    - Solo reconfigura cuando cambian el modo, el motor, el modelo o el número de conexiones (`Cliente.conexiones`, que aumenta con cada `HOLA`; por ejemplo, tras un reinicio del dispositivo).
+    - Rechaza un `RESULTADO` de otro motor o modelo.
+- **`comparacion.py`:** `clasificar()` (top-k con etiquetas; softmax en el host si el modelo da logits) y `comparar()` (byte a byte sobre el tensor cuantizado: elementos distintos, diferencia máxima y top-1).
+- **`presentacion.py`:** lógica de la interfaz sin Qt: modelos que ofrece el dispositivo, métricas, filas por operador y comparación con el host.
+- **`validacion_modelos.py` y `prueba_reconexion.py`:** herramientas de línea de órdenes para la validación física (ver el [manual](manual.md) y los [resultados](tflm-esp32s3.md)).
+- **`registros_ny.py`:** lector de los registros de texto `NY,1` del firmware de medición de 1chan (PR #68).
+
+**Firmware.** El protocolo y la sesión del dispositivo están en el crate Rust `no_std` `firmware/neuroyams-lab-fw/nucleo`. Lo comparten el firmware esp-hal (`dispositivo/`, motores de diagnóstico) y el firmware ESP-IDF (`idf/`, que añade el motor `tflm-esp-nn` a través de una interfaz C aislada). Detalles en [inferencia física con TFLM](tflm-esp32s3.md).
 
 ## 6. Inspección
 

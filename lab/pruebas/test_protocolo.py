@@ -118,3 +118,34 @@ def test_desconexion_falla_las_peticiones():
         for _ in range(20):
             c.ping(b"x" * 64)
     c.cerrar()
+
+
+def test_escritura_bloqueada_no_es_desconexion(monkeypatch):
+    """Comportamiento observado en COM12 con un firmware que no lee el puerto."""
+    import serial
+    from neuroyams_lab.transporte import EscrituraBloqueada, TransporteSerie
+
+    class SerieFalsa:
+        def write(self, datos):
+            raise serial.SerialTimeoutException("Write timeout")
+
+    t = TransporteSerie("COM_FALSO")
+    t.ser = SerieFalsa()
+    with pytest.raises(EscrituraBloqueada) as e:
+        t.escribir(b"NY")
+    assert not isinstance(e.value, Desconectado) and "no consume datos" in str(e.value)
+
+
+CRLF = bytes([13, 10])
+
+
+def test_lineas_ny_de_texto_no_cuentan_como_cabeceras_invalidas():
+    from neuroyams_lab.protocolo import Decodificador, Emisor, Tipo
+    _, trama = Emisor(7).trama(Tipo.PING, b"x")
+    texto = b"NY,1,SALIDA,mcunet-in0,identica=1" + CRLF + b"NY,1,OP,0,CONV_2D,123" + CRLF
+    d = Decodificador()
+    ev = list(d.alimentar(texto + trama))
+    consola = b"".join(e.consola for e in ev if e.trama is None)
+    tramas = [e.trama for e in ev if e.trama is not None]
+    assert consola == texto and len(tramas) == 1 and tramas[0].carga == b"x"
+    assert d.stats.textos_ny == 2 and d.stats.cabeceras_invalidas == 0

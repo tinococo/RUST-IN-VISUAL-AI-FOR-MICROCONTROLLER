@@ -1,0 +1,88 @@
+{
+  "id": "micronets-vww2-oficial",
+  "nombre": "MicroNet VWW-2 (vww2_50_50_INT8, ML-zoo)",
+  "familia": "MicroNets",
+  "paper": null,
+  "ruta": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",
+  "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+  "entrada": {
+    "forma": [
+      1,
+      50,
+      50,
+      1
+    ],
+    "dtype": "int8",
+    "escala": 0.007549178320914507,
+    "punto_cero": -72,
+    "bytes": 2500,
+    "color": "GRIS",
+    "gris": "bt601_truncado",
+    "ajuste": "lado_corto_y_recorte_central",
+    "lado_corto": 50,
+    "redimension": "bilineal_pil",
+    "conversion": "trunc_cuantizacion",
+    "normalizacion": "x/255",
+    "normalizacion_origen": "HIPÓTESIS (nivel C): despliegue oficial de Arm para el modelo hermano vww4 (gris truncado, [0,1], truncamiento). El ML-zoo no publica el entrenamiento de vww2. Ver docs/lab/preprocesado-modelos.md",
+    "estado_preprocesado": "hipotesis",
+    "nivel_evidencia": {
+      "color": "B (paper 5.2.1: conversión RGB a gris); A en el despliegue de Arm para vww4 (pesos 0.299/0.587/0.114); C su aplicación exacta a vww2",
+      "redimension": "B (paper: 50x50x1, sin método); A para el despliegue de Arm con vww4; C para vww2",
+      "recorte": "A para el despliegue de Arm con vww4; C para vww2; entrenamiento sin determinar",
+      "normalizacion": "A para el despliegue de Arm con vww4 ([0,1]); C su extensión a vww2; B ambiguo en el paper",
+      "conversion": "A para el despliegue de Arm con vww4; C para vww2"
+    },
+    "convencion": "q = clip(trunc((p/255)/escala + punto_cero), -128, 127)"
+  },
+  "salida": {
+    "tipo": "clasificacion",
+    "forma": [
+      1,
+      2
+    ],
+    "dtype": "int8",
+    "escala": 0.05457817763090134,
+    "punto_cero": 34,
+    "softmax": false,
+    "etiquetas_archivo": "lab/modelos/etiquetas/micronet_vww_etiquetas.txt",
+    "indice_positivo": 1
+  },
+  "validacion": {
+    "estado": "numerica_validada_por_1chan; semantica_pendiente",
+    "numerica": {
+      "por": "1chan",
+      "pr": 68,
+      "commit": "956d0208ff95",
+      "estado_pr": "abierto (sin integrar en main al 2026-12-06)",
+      "runtime": "TFLM esp-tflite-micro 131773e + ESP-NN 9f16d67 (optimizado), ESP-IDF v5.5.4, ESP32-S3 a 240 MHz",
+      "referencia": "TFLite 2.15.1 en host, BUILTIN_REF, 1 hilo (scripts/vision/analizar_tflite.py:referencia)",
+      "registro": "lab/pruebas/fixtures/registros-ny/placa-espnn__2026-12-06-reinicio-espflash-monitor.txt",
+      "estado": "validada",
+      "entrada": "results/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures/entrada.bin",
+      "sha256_entrada": "c89e621f3a6cbaad3c48a2a1650b002eb18c6a4bd502b295cef8470d5f97f83c",
+      "sha256_salida_ref": "7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391",
+      "resultado": "salida del dispositivo idéntica byte a byte a la referencia (NY,1,SALIDA identica=1, ciclos 1-3)",
+      "arena_used_bytes_medida": 107420,
+      "invoke_us_mediana_medida": 52940,
+      "alcance": "una sola entrada pseudoaleatoria (numpy default_rng(0)); no demuestra bit-exactitud para otras entradas"
+    },
+    "semantica": {
+      "estado": "pendiente",
+      "nota": "requiere imágenes reales etiquetadas y el preprocesado de este contrato"
+    },
+    "por": "1chan (numérica)",
+    "referencia": null,
+    "motor": "tflm-esp-nn",
+    "tolerancia": "0 (byte a byte)"
+  },
+  "nota": "Antes micronet-vww2-50 (mismo archivo y hash). El preprocesado es una hipótesis: la validación semántica decidirá.",
+  "bytes": 280384,
+  "nombre_dispositivo": "micronets-vww2-oficial",
+  "versiones": {
+    "esquema_tflite": 3,
+    "descripcion": "MLIR Converted.",
+    "min_runtime_version": "1.5.0",
+    "conversion_metadata": null,
+    "tf_convertidor": "sin determinar"
+  }
+}
