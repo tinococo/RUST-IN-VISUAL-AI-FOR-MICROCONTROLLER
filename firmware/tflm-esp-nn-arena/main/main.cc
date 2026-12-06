@@ -217,7 +217,10 @@ class PerfilCiclos : public tflite::MicroProfilerInterface {
 PerfilCiclos g_perfil;
 
 // Ciclos por operador de cada invocación de la fase P: [invocación][operador].
-uint32_t g_op_ciclos[NY_INVOCACIONES][PerfilCiclos::kMax];
+// Se reserva una vez en el heap interno: como estático desborda dram0_0_seg
+// con NY_INVOCACIONES=11 (2488 B).
+constexpr int kMaxOps = 128;
+uint32_t (*g_op_ciclos)[kMaxOps] = nullptr;
 
 void Registrar(Resolver& r) {
   r.AddAdd();
@@ -467,6 +470,14 @@ bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
     Error(ciclo, m.nombre, "P_AllocateTensors", "kTfLiteError");
     return false;
   }
+  if (g_op_ciclos == nullptr) {
+    g_op_ciclos = static_cast<uint32_t (*)[kMaxOps]>(heap_caps_malloc(
+        sizeof(uint32_t) * kMaxOps * NY_INVOCACIONES, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    if (g_op_ciclos == nullptr) {
+      Error(ciclo, m.nombre, "P_memoria", "sin_heap_para_perfil");
+      return false;
+    }
+  }
   int n_ops = -1;
   for (int k = 0; k < NY_INVOCACIONES; k++) {
     if (!CargarEntrada(m, it.input(0))) {
@@ -486,6 +497,10 @@ bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
       return false;
     }
     n_ops = g_perfil.n;
+    if (n_ops > kMaxOps) {
+      Error(ciclo, m.nombre, "P_perfil", "demasiados_operadores");
+      return false;
+    }
     for (int i = 0; i < n_ops; i++) g_op_ciclos[k][i] = g_perfil.fin[i] - g_perfil.ini[i];
     vTaskDelay(1);
   }
