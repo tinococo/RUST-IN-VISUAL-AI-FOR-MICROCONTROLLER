@@ -383,7 +383,7 @@ Contiene una copia de TinyEngine y tres archivos propios: `MCU-MixQ/nas/model.py
 
 Que los 591,12 KB de Flash de MCU-MixQ equivalgan a unos 4 bits de media por parámetro es compatible con `MixQTinyVGG`, pero no se toma como explicación: no hay asignación de bits publicada que lo verifique, y la fila de TinyEngine en 8 bits sigue siendo incompatible. La fila de CMix-NN, además, repite 146,33 KB en el pico y en la Flash.
 
-**Estado:** VGG-Tiny queda como «código público no coincidente con la Tabla I» y MobileNet-Tiny como «sin artefacto». No se infiere ninguna arquitectura que no esté en una fuente.
+**Estado:** VGG-Tiny queda **no reproducida con el código público; la configuración evaluada en el paper no está publicada**. MobileNet-Tiny queda «sin artefacto». No se afirma que el paper esté equivocado, ni se infiere ninguna arquitectura que no esté en una fuente. `nas/search.py` solo busca anchos de bits (`--w_bits`/`--a_bits`, líneas 16-17) con la arquitectura fija `cfg=None` (líneas 59-66), así que el código no contiene otra VGG-Tiny. 3chan lo comprobó en su revisión.
 
 ## Limitaciones
 
