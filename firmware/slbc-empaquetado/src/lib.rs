@@ -48,7 +48,9 @@ impl Config {
     /// Condición suficiente de exactitud, que el peor caso alcanza (ver `peor_caso`):
     /// - sin signo: cota_y < 2^S;
     /// - con signo: cota_y ≤ 2^{S−1} − 1 (rango de complemento a dos de S bits);
-    /// - y además (Ns + Nk − 1)·S ≤ W, para que todos los carriles quepan en el producto.
+    /// - (Ns + Nk − 1)·S ≤ W, para que todos los carriles quepan en el producto;
+    /// - y cada operando empaquetado cabe en un registro de `ANCHO_OPERANDO` bits, porque el multiplicador es
+    ///   32×32 → 64 (revisión de 1chan en el PR #58).
     pub fn admisible(&self) -> bool {
         let lim = if self.con_signo {
             1u128 << (self.carril - 1)
@@ -58,8 +60,40 @@ impl Config {
         self.carril <= 64
             && self.cota_y() < lim
             && (self.carriles() as u32) * self.carril <= self.ancho
+            && self.operandos_caben()
+    }
+
+    /// Rango exacto del operando empaquetado de `n` elementos de `bits` bits (todos en el mismo extremo).
+    fn rango_operando(&self, bits: u32, n: usize) -> (i128, i128) {
+        let suma: i128 = (0..n).map(|i| 1i128 << (i as u32 * self.carril)).sum();
+        if self.con_signo {
+            (
+                -(1i128 << (bits - 1)) * suma,
+                ((1i128 << (bits - 1)) - 1) * suma,
+            )
+        } else {
+            (0, ((1i128 << bits) - 1) * suma)
+        }
+    }
+
+    /// ¿Caben R1 y R2 en registros de 32 bits (con signo o sin signo, según la configuración)?
+    /// Solo se evalúa después de comprobar (Ns + Nk − 1)·S ≤ W ≤ 64, así que los desplazamientos no desbordan.
+    pub fn operandos_caben(&self) -> bool {
+        let cabe = |(lo, hi): (i128, i128)| {
+            if self.con_signo {
+                lo >= -(1i128 << (ANCHO_OPERANDO - 1)) && hi < (1i128 << (ANCHO_OPERANDO - 1))
+            } else {
+                hi < (1i128 << ANCHO_OPERANDO)
+            }
+        };
+        cabe(self.rango_operando(self.bits_a, self.ns))
+            && cabe(self.rango_operando(self.bits_w, self.nk))
     }
 }
+
+/// Anchura de los registros que alimentan el multiplicador: UMULL/SMULL (Cortex-M7) y MULL + MULUH/MULSH (Xtensa)
+/// multiplican dos operandos de 32 bits.
+pub const ANCHO_OPERANDO: u32 = 32;
 
 fn mascara(bits: u32) -> u128 {
     if bits >= 128 {
@@ -124,6 +158,14 @@ pub fn acumulada_empaquetada(c: &Config, pares: &[(Vec<i64>, Vec<i64>)]) -> Vec<
         }
     }
     y
+}
+
+/// Peor caso negativo con signo: s en su mínimo y k en su máximo dan el carril más negativo.
+pub fn peor_caso_negativo(c: &Config) -> (Vec<i64>, Vec<i64>) {
+    (
+        vec![-(1i64 << (c.bits_a - 1)); c.ns],
+        vec![(1i64 << (c.bits_w - 1)) - 1; c.nk],
+    )
 }
 
 /// Entradas del peor caso: todas en el extremo que maximiza |y_n| en el carril central.
@@ -352,29 +394,64 @@ mod pruebas {
         assert!(probadas >= 40, "{probadas}");
     }
 
-    /// La cota es ajustada: con un bit menos de carril, el peor caso ya no se recupera.
+    /// Todas las configuraciones óptimas usan operandos de 32 bits y recuperan también el peor caso negativo.
+    #[test]
+    fn operandos_de_32_bits_y_peor_caso_negativo() {
+        let mut probadas = 0;
+        for t in [1u32, 4, 16, 64] {
+            for ancho in [32, 64] {
+                for con_signo in [false, true] {
+                    for a in 2..=8 {
+                        for b in 2..=a {
+                            let c = mejor(a, b, ancho, con_signo, t).unwrap();
+                            assert!(c.operandos_caben(), "{c:?}");
+                            if con_signo {
+                                let (s, k) = peor_caso_negativo(&c);
+                                let pares = vec![(s.clone(), k.clone()); t as usize];
+                                let esperado: Vec<i64> =
+                                    convolucion(&s, &k).iter().map(|v| v * t as i64).collect();
+                                assert_eq!(acumulada_empaquetada(&c, &pares), esperado, "{c:?}");
+                            }
+                            probadas += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(probadas, 4 * 2 * 2 * 28);
+    }
+
+    /// La cota es ajustada para la convención implementada: con un bit menos de carril, el peor caso ya no se
+    /// recupera (con a ≠ b y con T = 4 incluidos).
     #[test]
     fn un_bit_menos_falla_en_el_peor_caso() {
         let mut probadas = 0;
         for ancho in [32, 64] {
             for con_signo in [false, true] {
                 for a in 2..=8 {
-                    let c = mejor(a, a, ancho, con_signo, 1)
-                        .expect("siempre cabe al menos Ns = Nk = 1");
-                    if c.carriles() == 1 {
-                        continue;
+                    for b in 2..=a {
+                        for t in [1u32, 4] {
+                            let c = mejor(a, b, ancho, con_signo, t)
+                                .expect("siempre cabe al menos Ns = Nk = 1");
+                            if c.carriles() == 1 {
+                                continue;
+                            }
+                            probadas += 1;
+                            let corto = Config {
+                                carril: c.carril - 1,
+                                ..c
+                            };
+                            let (s, k) = peor_caso(&corto);
+                            let pares = vec![(s.clone(), k.clone()); t as usize];
+                            let esperado: Vec<i64> =
+                                convolucion(&s, &k).iter().map(|v| v * t as i64).collect();
+                            assert_ne!(
+                                acumulada_empaquetada(&corto, &pares),
+                                esperado,
+                                "{corto:?}"
+                            );
+                        }
                     }
-                    probadas += 1;
-                    let corto = Config {
-                        carril: c.carril - 1,
-                        ..c
-                    };
-                    let (s, k) = peor_caso(&corto);
-                    assert_ne!(
-                        convolucion_empaquetada(&corto, &s, &k),
-                        convolucion(&s, &k),
-                        "{corto:?}"
-                    );
                 }
             }
         }

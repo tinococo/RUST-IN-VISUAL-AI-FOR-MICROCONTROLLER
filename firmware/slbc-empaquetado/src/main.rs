@@ -17,7 +17,8 @@ fn main() {
                                 let (s, k) = peor_caso(&c);
                                 // Peor caso acumulado T veces: debe recuperarse exactamente.
                                 let pares = vec![(s.clone(), k.clone()); t as usize];
-                                let esperado: Vec<i64> = convolucion(&s, &k).iter().map(|v| v * t as i64).collect();
+                                let esperado: Vec<i64> =
+                                    convolucion(&s, &k).iter().map(|v| v * t as i64).collect();
                                 let ok = acumulada_empaquetada(&c, &pares) == esperado;
                                 println!(
                                     "{t},{ancho},{con_signo},{a},{b},{},{},{},{},{},{ok}",
