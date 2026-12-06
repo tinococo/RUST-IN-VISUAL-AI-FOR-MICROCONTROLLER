@@ -1,0 +1,374 @@
+{
+  "script": "scripts/vision/tensores_referencia_fisicos.py",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "interprete": "tf.lite.Interpreter(num_threads=1, OpResolverType.BUILTIN_REF)",
+  "formato_caso": "entrada.bin y salida_tflite.bin: int8 crudo en orden C (NHWC); formato.json como scripts/vision/analizar_tflite.py:referencia (valores = 64 primeros)",
+  "fuentes_naturales": {
+    "tflite-micro testdata": {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata",
+      "licencia": "Apache-2.0",
+      "person.bmp": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+      "no_person.bmp": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79"
+    },
+    "mcunet person_det.jpg": {
+      "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+      "licencia": "MIT",
+      "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af"
+    }
+  },
+  "modelos": {
+    "mcunet-in1": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-5fps_imagenet.tflite",
+      "sha256_modelo": "bf14b8de64caba8630086250b4c6ee660c222d8e48ce3e8c791d0a402e15ef73",
+      "sha256_modelo_host": "bf14b8de64caba8630086250b4c6ee660c222d8e48ce3e8c791d0a402e15ef73",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          96,
+          96,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.16098004579544067,
+        "punto_cero": -35
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "27fd7bae87566a62948eeaa1a4c56bdf5285dfeaa6e7f7cc675db7181b10423f",
+      "sha256_lote_salidas": "f788b3ae907ddc9761a50e6f7bc4ba5a92ee6880a4a01f2984da8088f03a97d1",
+      "bytes_lote_entradas": 221184,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 145689
+    },
+    "mcunet-in2": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-256kb-1mb_imagenet.tflite",
+      "sha256_modelo": "38c5d0794fa40196cb5c8da4fc64b116a33f448f3db721458916b54b1e4a11fb",
+      "sha256_modelo_host": "38c5d0794fa40196cb5c8da4fc64b116a33f448f3db721458916b54b1e4a11fb",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          160,
+          160,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.19033899903297424,
+        "punto_cero": -35
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "1183f6f70cd39b7a53e10b5a1e8bf91db141409d4a876999648bcf2f5a328219",
+      "sha256_lote_salidas": "67be3d132bc90a4e8d3845426d200a0c7da928b63f88ec86f22f5a91e0aff403",
+      "bytes_lote_entradas": 614400,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 391553
+    },
+    "mcunet-in3": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-320kb-1mb_imagenet.tflite",
+      "sha256_modelo": "780563f544bccba413b1ee4e051159996ac8b5be39eba8bb38761a51b58a07d1",
+      "sha256_modelo_host": "780563f544bccba413b1ee4e051159996ac8b5be39eba8bb38761a51b58a07d1",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          176,
+          176,
+          3
+        ],
+        "escala": 0.007874015718698502,
+        "punto_cero": 0
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.20178799331188202,
+        "punto_cero": -44
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "454b50d6599228eb76d68271b88ce4864a11b152cb49cfc4997d184fcde19e83",
+      "sha256_lote_salidas": "e6e14c3c1222b4d3a3aaa5a1032b5e5c7a0b3c73839bf31b0e35996ced1717bc",
+      "bytes_lote_entradas": 743424,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 472318
+    },
+    "mcunet-in4": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-512kb-2mb_imagenet.tflite",
+      "sha256_modelo": "1ad36261efdc5185d5236e7f8306a9481d9044c56cbb72f9230fbc67ba13545e",
+      "sha256_modelo_host": "1ad36261efdc5185d5236e7f8306a9481d9044c56cbb72f9230fbc67ba13545e",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          160,
+          160,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.17593495547771454,
+        "punto_cero": -46
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "1183f6f70cd39b7a53e10b5a1e8bf91db141409d4a876999648bcf2f5a328219",
+      "sha256_lote_salidas": "9ba8441b13473fa7fcd32939fb2a21c188930f1dc53e97414fefd31fb7f1cbce",
+      "bytes_lote_entradas": 614400,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 391555
+    },
+    "mcunet-vww0-oficial": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-10fps_vww.tflite",
+      "sha256_modelo": "4676b97e2fe775929b1538446a120173ab0e1a0f94a1d81e7322f09fee9b3d1d",
+      "sha256_modelo_host": "4676b97e2fe775929b1538446a120173ab0e1a0f94a1d81e7322f09fee9b3d1d",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          64,
+          64,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.09819237142801285,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "78865ae8fd7fbc6b4c719b6e0a2255a84b06b266b71337fd9a40b5fabc4458f3",
+      "sha256_lote_salidas": "ac4e74506a195f61b452def87ee5116e5bf1451005411c586f7a80bd55145892",
+      "bytes_lote_entradas": 98304,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 61705
+    },
+    "mcunet-vww1-oficial": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-5fps_vww.tflite",
+      "sha256_modelo": "d878916e93f59e63949ce9b8e1a585382d466d3b94d751b9f1628a7753e03c24",
+      "sha256_modelo_host": "d878916e93f59e63949ce9b8e1a585382d466d3b94d751b9f1628a7753e03c24",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          80,
+          80,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.11386775225400925,
+        "punto_cero": -1
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 6,
+      "sha256_lote_entradas": "aefb1950ef0dd55fec641b87e89f1fe68a4df704a1bb803d7957aafc1f21044e",
+      "sha256_lote_salidas": "3b94d768189197e61f18ef65f676528eb202f331ac796d26a97660fee7c461be",
+      "bytes_lote_entradas": 153600,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 96351
+    },
+    "mcunet-vww2-oficial": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-320kb-1mb_vww.tflite",
+      "sha256_modelo": "5180674a058b7c7b627a4142b4c6b194382e6df05ad8c8eb40a86aab8c1c7986",
+      "sha256_modelo_host": "5180674a058b7c7b627a4142b4c6b194382e6df05ad8c8eb40a86aab8c1c7986",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          144,
+          144,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.28061529994010925,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 6,
+      "sha256_lote_entradas": "07fe73c458c7ab0a06b4ca5310fe8fef6c8af3468cced0f6e5432a3071e145ae",
+      "sha256_lote_salidas": "12b72390cb3936a536c3f043579ca578ee8c352826381446c9f8f651636e0ff2",
+      "bytes_lote_entradas": 497664,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 311718
+    },
+    "micronets-vww3-oficial": {
+      "ruta_modelo": "upstream/mlzoo-micronets/vww3_128_128_INT8.tflite",
+      "sha256_modelo": "121956b236b8567a723179e1a53ad4baf5253199b7b5be0268260814d9901d2c",
+      "sha256_modelo_host": "121956b236b8567a723179e1a53ad4baf5253199b7b5be0268260814d9901d2c",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          128,
+          128,
+          1
+        ],
+        "escala": 0.007859662175178528,
+        "punto_cero": -69
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.03752066567540169,
+        "punto_cero": -9
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "fd56528d67d5a8e7e1c97a4ff2c9d98510e9e0e3443ca33648ceb99228944f79",
+      "sha256_lote_salidas": "f1e69da8c549183e9f8e35fc0be429e0e1b53fc362e412d6f3a5290eefb76aa3",
+      "bytes_lote_entradas": 131072,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 82141
+    },
+    "micronets-vww4-oficial": {
+      "ruta_modelo": "upstream/mlzoo-micronets/vww4_128_128_INT8.tflite",
+      "sha256_modelo": "5e76364e80c45776b735563679d45f611cab7ce7fef2ec4e2db088afe009ccae",
+      "sha256_modelo_host": "5e76364e80c45776b735563679d45f611cab7ce7fef2ec4e2db088afe009ccae",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          128,
+          128,
+          1
+        ],
+        "escala": 0.008137832395732403,
+        "punto_cero": -70
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.022299308329820633,
+        "punto_cero": -17
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "fe80c6e74fb16e91b3e0d934428f1f41338cd9685f66a77d23456f1cdd894b52",
+      "sha256_lote_salidas": "b0d11585feb5fcdb1c94503a90043fcc2ee1a02ffa993677f2984636cc4e0991",
+      "bytes_lote_entradas": 131072,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 82142
+    },
+    "proxyless-w03-r176": {
+      "ruta_modelo": "upstream/mcunet-release/proxyless-w0.3-r176_imagenet.tflite",
+      "sha256_modelo": "8cfa09445a43c8eb51b94685b72a4aa1c0318865af03636f3f81bcf7042dacc7",
+      "sha256_modelo_host": "8cfa09445a43c8eb51b94685b72a4aa1c0318865af03636f3f81bcf7042dacc7",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          176,
+          176,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.16694992780685425,
+        "punto_cero": -36
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "268602233813f4d2429d06009a8045e8ae3c825394dc29acda19b68b22d05f05",
+      "sha256_lote_salidas": "78ed88f577965c12f65ad5eb0605adf15f64e5812d89b6f1ddc70496baabefaa",
+      "bytes_lote_entradas": 743424,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 472261
+    },
+    "tinyengine-mcunetv2-large": {
+      "ruta_modelo": "upstream/tinyengine/assets/mcunetv2_large.tflite",
+      "sha256_modelo": "3dedeab64f5a2c03455e9af783a0195f7e4aad47e67b42c383c6954944a4e4af",
+      "sha256_modelo_host": "3dedeab64f5a2c03455e9af783a0195f7e4aad47e67b42c383c6954944a4e4af",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "escala": 0.0,
+        "punto_cero": 0
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.0,
+        "punto_cero": 0
+      },
+      "casos": 1,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 1,
+      "sha256_lote_entradas": "c9781a1d7a39384d92d8515f2c438fd98d33212ba48a628a73ef946babefdaa7",
+      "sha256_lote_salidas": "fcc3ce2f0d3e7c302fb8bd7ab6acdaad25756094c68a0c7217528c3824d2aca5",
+      "bytes_lote_entradas": 602112,
+      "bytes_lote_salidas": 4000,
+      "bytes_lote_gzip": 540881
+    }
+  }
+}
