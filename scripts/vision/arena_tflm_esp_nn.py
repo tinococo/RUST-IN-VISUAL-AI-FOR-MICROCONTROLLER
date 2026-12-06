@@ -160,10 +160,10 @@ def greedy_original(plan, tam, primero, ultimo):
 
 
 # ---------------------------------------------------------------- modelos ----
-def rutas_modelos():
+def rutas_modelos(modelos=None):
     filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
                                                          encoding="utf-8"))}
-    return {n: RUTAS_EXTRA.get(n) or (LAB / filas[n]["ruta"]) for n in MODELOS}
+    return {n: RUTAS_EXTRA.get(n) or (LAB / filas[n]["ruta"]) for n in (modelos or MODELOS)}
 
 
 def padding_tflm(tipo, entrada, filtro, stride, dilatacion):
@@ -297,13 +297,15 @@ def principal():
     p.add_argument("--salida", type=Path, default=RAIZ / "results/arena-tflm-esp-nn")
     p.add_argument("--compilacion", type=Path,
                    default=Path(os.environ.get("TEMP", tempfile.gettempdir())) / "neuroyams-arena-tflm-esp-nn")
+    p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
+                   help="lista de modelos separada por comas que sustituye a MODELOS")
     args = p.parse_args()
     args.salida.mkdir(parents=True, exist_ok=True)
     libs, plan, comandos = compilar(args.compilacion)
     previa = {r["modelo"]: r for r in csv.DictReader(open(RAIZ / "results/tinyai-tflite-auditado/comparacion.csv",
                                                           encoding="utf-8"))}
     filas_m, filas_c, filas_b = [], [], []
-    for nombre, ruta in rutas_modelos().items():
+    for nombre, ruta in rutas_modelos(args.modelos).items():
         info = analizar_modelo(nombre, ruta, libs)
         huella = sha256(ruta)
         fila = dict(modelo=nombre, sha256=huella, operadores=len(info["ops"]), tensores_planificados=len(info["tensores"]))

@@ -389,7 +389,12 @@ def principal():
     p.add_argument("--compilacion", type=Path, help="directorio temporal para el objeto de la sonda")
     p.add_argument("--flatbuffers", type=Path, help="directorio include de flatbuffers v25.9.23")
     p.add_argument("--reutilizar-tamanos", type=Path, help="procedencia.json previo con los tamaños compilados")
+    p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
+                   help="lista de modelos separada por comas que sustituye a MODELOS")
+    p.add_argument("--etapa-e", type=Path, default=RAIZ / "results/arena-tflm-esp-nn",
+                   help="directorio con los CSV de la etapa E (arena_tflm_esp_nn.py)")
     args = p.parse_args()
+    modelos = args.modelos or MODELOS
     if args.reutilizar_tamanos:
         previa = json.loads(args.reutilizar_tamanos.read_text(encoding="utf-8"))
         T, version_gcc, comandos = previa["tamanos_xtensa"], previa["compilador"], previa["comandos"]
@@ -406,14 +411,14 @@ def principal():
                     .replace(str(args.flatbuffers).replace("\\", "/"), "<FLATBUFFERS>/include")
                     .replace(str(TOOLCHAIN), "<XTENSA>").replace(str(TOOLCHAIN).replace("\\", "/"), "<XTENSA>")
                     for k, v in comandos.items()}
-    etapa_e = RAIZ / "results/arena-tflm-esp-nn"
+    etapa_e = args.etapa_e
     heads = {f["modelo"]: f for f in leer_csv(etapa_e / "arena-por-modelo.csv")}
     scratch = {}
     for f in leer_csv(etapa_e / "scratch-por-capa.csv"):
         scratch.setdefault(f["modelo"], {})[int(f["paso"])] = int(f["scratch_64K_B"])
-    rutas = rutas_modelos()
+    rutas = rutas_modelos(modelos)
     filas_m, filas_c, filas_n = [], [], []
-    for nombre in MODELOS:
+    for nombre in modelos:
         fila, c, n = analizar(nombre, rutas[nombre], T, heads[nombre], scratch.get(nombre, {}))
         filas_m.append(fila)
         filas_c += c

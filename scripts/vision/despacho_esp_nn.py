@@ -552,11 +552,11 @@ RUTAS_EXTRA = {"person-detect-tflm": RAIZ.parent / "RUST-IN-VISUAL-AI-FOR-MICROC
                / "person_detect.tflite"}
 
 
-def rutas_modelos():
+def rutas_modelos(modelos=None):
     filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
                                                          encoding="utf-8"))}
     res = {}
-    for n in MODELOS:
+    for n in (modelos or MODELOS):
         res[n] = RUTAS_EXTRA.get(n) or (LAB / filas[n]["ruta"])
     return res
 
@@ -678,13 +678,16 @@ def texto_reparto(tr):
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--salida", type=Path, default=RAIZ / "results/kernels-esp-nn")
+    p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
+                   help="lista de modelos separada por comas que sustituye a MODELOS")
     args = p.parse_args()
+    modelos = args.modelos or MODELOS
     args.salida.mkdir(parents=True, exist_ok=True)
     base = Escenario()
     variantes = {"doble_nucleo": Escenario(doble_nucleo=True), "cache_32KB": Escenario(dcache=32 * 1024)}
     filas, resumen = [], defaultdict(lambda: dict(capas=0, MAC=0.0, elementos=0))
     tot_mac = defaultdict(float)
-    for nombre, ruta in rutas_modelos().items():
+    for nombre, ruta in rutas_modelos(modelos).items():
         for fila, capa in leer_modelo(ruta):
             tr = despachar(capa, base)
             rep = tr.reparto()
@@ -715,11 +718,11 @@ def principal():
         w.writeheader()
         w.writerows(filas)
     salida = []
-    for (m, op, ruta, hoja, clase), v in sorted(resumen.items(), key=lambda x: (MODELOS.index(x[0][0]), -x[1]["MAC"])):
+    for (m, op, ruta, hoja, clase), v in sorted(resumen.items(), key=lambda x: (modelos.index(x[0][0]), -x[1]["MAC"])):
         salida.append(dict(modelo=m, operador=op, ruta=ruta, funcion_final=hoja, clase=clase, capas=v["capas"],
                            MAC=int(round(v["MAC"])), fraccion_MAC=round(v["MAC"] / tot_mac[m], 6) if tot_mac[m] else 0,
                            elementos_ADD=int(round(v["elementos"]))))
-    for m in MODELOS:
+    for m in modelos:
         filas_m = [r for r in filas if r["modelo"] == m]
         c_gen = sum(r["MAC"] * r["fraccion_mac_c_escalar"] for r in filas_m
                     if any(c in r["clase"] for c in CLASES_GENERICAS) or "mixto" in r["clase"])

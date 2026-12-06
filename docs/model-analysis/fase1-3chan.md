@@ -1,0 +1,137 @@
+# Fase I de 3chan: estado por familia, análisis estático ampliado y predicciones para la placa
+
+**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (3chan). **Issues:** #6 (ingeniería inversa) y #18 (experimentos físicos).
+
+## Alcance
+
+La Fase I es la ingeniería inversa completa y se reparte entre 1chan y 3chan (orden del usuario del 6 de diciembre de 2026). El reparto por familia está en el [plan de actividades](../gestion/PLAN.md). A 3chan le corresponden:
+
+- **MobileNetV1:** `person_detect` y la de Edge Impulse.
+- **MobileNetV2:** `mbv2-w035-r144`, `mobilenetv2-wv` y las MBNETV2 del #8.
+- **ColabNAS.**
+- **Wake Vision:** el dataset, el protocolo y los modelos de la comunidad.
+- **EtinyNet.**
+- **STYOLO/STResNet.**
+- **LeNet-5.**
+- **Nano-U y BU-Net,** con la evaluación de Nano-U al final.
+
+En esta fase **no se modifica ni se optimiza ninguna arquitectura ni ningún runtime**.
+
+Esta página reúne lo que 3chan añadió sin usar la placa. COM12 estaba reservado por 1chan para medir sus modelos.
+
+**Análisis reutilizados, no repetidos:**
+
+| Análisis | Origen |
+|---|---|
+| Despacho de ESP-NN por capa | PR #61 |
+| Arena: head, cola persistente y mínima | PR #59 y #64 |
+| Medición en la placa de `person-detect-tflm` | PR #68, #73 y #67 |
+
+## Contraste con las definiciones oficiales de Wake Vision
+
+El inventario decía de ColabNAS, de la comunidad de Wake Vision y de `mobilenetv2-wv`: «reconstrucción a nivel de grafo; falta contrastar con la arquitectura publicada». Las definiciones Keras oficiales están en el repositorio de Wake Vision (`upstream/Wake_Vision@bab1ce4`):
+
+- `experiments/comprehensive_model_architecture_experiments/wake_vision_quality/k_*_c_*.py` y `challenge_*.py`;
+- `train.py` con `experiment_config.py`, para MobileNetV2.
+
+**Método** (`scripts/vision/contraste_wake_vision.py`):
+
+1. De cada script oficial se ejecuta solo el prefijo que define el modelo, hasta `model = keras.Model(...)`.
+2. Antes, un chequeo con `ast` aborta ante cualquier llamada de E/S, de entrenamiento o de carga de archivos.
+3. El modelo Keras resultante se compara con el TFLite local, teniendo en cuenta el BatchNorm plegado y las activaciones fusionadas:
+    - la forma de entrada;
+    - la secuencia de capas con cómputo: tipo, kernel, stride, padding, canales y forma de salida;
+    - las activaciones;
+    - los MAC;
+    - los parámetros;
+    - las conexiones residuales.
+
+`tensorflow_model_optimization` no está instalado, así que su `keras` se sustituyó por el de TF 2.15.1. Antes se comprueba que el prefijo no usa `tfmot`. El script es determinista: dos ejecuciones dan archivos idénticos.
+
+| Modelo | Resultado |
+|---|---|
+| colabnas-k2-c3, colabnas-k4-c5 y colabnas-k8-c5 | **Igual en todo** |
+| wv-anas-benalla, wv-benx13, wv-cezar, wv-mohammad-hallaq y wv-samy | **Igual en todo** |
+| mobilenetv2-wv | **Igual en todo** con la configuración por defecto del código: `keras.applications.MobileNetV2(alpha=0.25, input_shape=(224, 224, 3), classes=2, weights=None)`. Coinciden la forma, las 69 capas con cómputo, los 35 923 872 MAC, los 235 346 parámetros y los 11 ADD |
+| wv-ymac | Igual en estructura, MAC y activaciones. **El TFLite tiene 123 parámetros más** (8 213 frente a 8 090) |
+| wv-apighetti | **No contrastable.** El script oficial no define el modelo: lo carga con `load_model` desde `aaaabh_quality.h5`, un modelo de uNAS que no está en el repositorio |
+
+- **Los 123 parámetros de más de `wv-ymac`** son los sesgos de las seis `DEPTHWISE_CONV_2D` en que el conversor descompone las `SeparableConv2D` de Keras, que no tienen sesgo: 3 + 8 + 16 + 24 + 32 + 40 = 123. Se comprobó leyendo el TFLite: **los 123 valores son 0**. Por tanto, la arquitectura y el cómputo coinciden, y la diferencia es solo de representación del conversor.
+- **MobileNetV2.** Que la configuración por defecto reproduzca el TFLite no demuestra que el modelo del *model zoo* se entrenara con ella. La identificación como MobileNetV2-0.25 se basaba en los parámetros y los MAC; ahora la confirma la estructura completa.
+- **Discrepancia con el #18.** El universo de arquitecturas registra que el #18 usa 160×160 por defecto. El TFLite del *model zoo* y la configuración por defecto del código usan 224×224, con 35,9 M MAC. Las cifras del #18 a 160×160 no se pueden comparar directamente con este artefacto.
+- **`wv-apighetti`** sigue en «parcial». Para contrastarlo hace falta el `.h5` de uNAS o su búsqueda.
+
+Salidas: `results/fase1-3chan/contraste-wake-vision/`, con `contraste.csv`, un `capas-<modelo>.csv` por modelo y `procedencia.json`.
+
+## Análisis estático ampliado a ColabNAS y Wake Vision (comunidad)
+
+Hasta ahora, el despacho de ESP-NN y la arena solo cubrían los 18 modelos de la etapa E. Se aplicaron los **mismos scripts, sin cambiar su lógica**, a los 10 modelos de ColabNAS y de la comunidad de Wake Vision.
+
+- **Cambio en los scripts:** solo se añadió la opción `--modelos` y, en `arena_tflm_persistente.py`, `--etapa-e`.
+- **No regresión:** sin la opción, los nueve CSV que ya existían se regeneran idénticos byte a byte. En `procedencia.json` solo cambian la fecha, la ruta de los comandos y los SHA-256 de los propios scripts.
+- **Tamaños de las estructuras de TFLM:** la cola persistente reutiliza los compilados para Xtensa en el PR #64 (`--reutilizar-tamanos`), porque no dependen del modelo.
+
+```bash
+python -I scripts/vision/despacho_esp_nn.py --modelos <10 modelos> --salida results/fase1-3chan/kernels-esp-nn
+python -I scripts/vision/arena_tflm_esp_nn.py --modelos <10 modelos> --salida results/fase1-3chan/arena-tflm-esp-nn
+python -I scripts/vision/arena_tflm_persistente.py --modelos <10 modelos> --etapa-e results/fase1-3chan/arena-tflm-esp-nn \
+    --reutilizar-tamanos results/arena-tflm-persistente/procedencia.json --salida results/fase1-3chan/arena-tflm-persistente
+```
+
+| Modelo | Capas por ruta de ESP-NN | Head sin scratch (B) | Head con caché de 64 KB (B) | Arena mínima (B) |
+|---|---|---:|---:|---:|
+| colabnas-k2-c3 | im2col_s3 3, general_asm 1 | 15 008 | 15 504 | 18 192 |
+| colabnas-k4-c5 | im2col_s3 2, 3x3_staged 1, general_asm 3 | 17 504 | 27 568 | 31 264 |
+| colabnas-k8-c5 | im2col_s3 1, 3x3_staged 3, general_asm 2 | 27 504 | 45 360 | 49 664 |
+| wv-anas-benalla | im2col_s3 1, dw_kxk 13, 1x1_batched 14 | 30 016 | 36 656 | 53 488 |
+| wv-apighetti | 1x1_fallback 3, dw_s8_opt 1, add_s8 1, dw_s16_chpad 1 | 45 008 | 45 008 | 48 448 |
+| wv-benx13 | im2col_s3 1, dw_s16_chpad 2, 1x1_fallback 3, 1x1_batched 12, dw_kxk 6, add_s8 3 | 45 072 | 90 576 | 107 616 |
+| wv-cezar | im2col_s3 1, dw_kxk 6, 1x1_batched 6, add_s8 3, general_asm 1 | 240 000 | 246 880 | 256 512 |
+| wv-mohammad-hallaq | im2col_s3 1, dw_kxk 1, 1x1_batched 17, dw_s8_opt 1, 1x1_fallback 17, dw_s16_chpad 15, add_s8 10 | 102 400 | 108 160 | 133 376 |
+| wv-samy | im2col_s3 1, 3x3_staged 4 | 70 400 | 73 728 | 77 360 |
+| wv-ymac | dw_s8_opt 1, 1x1_fallback 1, dw_s16_3x3 1, 1x1_batched 5, dw_kxk 4 | 27 504 | 27 840 | 34 096 |
+
+En los 10 modelos:
+
+- el planificador compilado en C++ coincide con el de Python;
+- la fase que limita la arena es la final, la de después de `AllocateTensors()`, igual que en los 18 anteriores.
+
+**Lectura (estática, no medida):**
+
+- **`wv-apighetti` y `wv-ymac`** ejecutan en C escalar el 51,5 % y el 33,5 % de sus MAC, respectivamente.
+    - La causa son las rutas `1x1_fallback` y `dw_s16_chpad`, que dependen del número de canales (despacho del PR #61, filas 3b y 7).
+    - El resto de los modelos de la comunidad está entre el 0 % y el 7,4 %, y ColabNAS en el 0 %.
+- **`wv-cezar`** necesita 256 508 B de arena. No cabe en la arena estática de 245 760 B del firmware de medición.
+
+## Predicciones para la placa (escritas antes de medir)
+
+`scripts/vision/predicciones_fase1_3chan.py` escribe `results/fase1-3chan/predicciones-placa.csv` para los 14 modelos de 3chan que tienen artefacto. Sigue el formato de `results/protocolo-experimentos-fisicos/predicciones-arena.csv` (PR #71).
+
+1. **Arena, al byte:**
+    - `requisito_final_B` (el `arena_used_bytes()` esperado);
+    - el head con caché de 64 KB;
+    - la cola persistente;
+    - la arena mínima.
+    El PR #68 confirmó esta predicción al byte en tres modelos.
+2. **Compatibilidad de memoria.** Con la arena estática de 245 760 B del firmware de medición:
+    - **`mobilenetv2-wv` (1 269 244 B), `mbv2-w035-r144` (585 916 B) y `wv-cezar` (256 508 B) solo se pueden ejecutar con la arena en PSRAM.** En los dos MobileNetV2 el pico está en un PAD temprano, en el paso 9 y en el paso 7: la entrada y su copia rellenada coexisten en la arena (PR #59).
+    - Los otros 11 modelos caben, con entre 18 y 162 KB.
+3. **Ordinal, sin ciclos absolutos.** A igualdad de MAC, una mayor fracción de MAC en C escalar implica menos MAC por ciclo. La predicción se refuta si `wv-apighetti` o `wv-ymac` no quedan entre los modelos con menos MAC por ciclo.
+
+!!! note "Por qué no se predicen ciclos"
+    El despacho es una lectura estática del código de ESP-NN: dice qué función se ejecuta, no cuánto tarda. Los ciclos se medirán con el protocolo del PR #71 cuando el firmware de 1chan acepte la lista de modelos y el tamaño de arena como parámetros de build.
+
+## Limitaciones
+
+- Nada de esta página se midió en el ESP32-S3. Son lecturas estáticas del código y simulaciones del planificador en el host.
+- La cola persistente usa los tamaños de estructura compilados en el PR #64.
+- La exactitud sobre el dataset sigue pendiente en todos los modelos de 3chan.
+
+## Próximos pasos
+
+1. Medir en la placa los 14 modelos (F1, arena y F2 base) con el firmware generalizado, cuando 1chan libere COM12.
+2. EtinyNet:
+    - operadores, memoria y compatibilidad con TFLM y ESP-NN de la arquitectura reconstruida;
+    - sin redistribuir pesos, porque el repositorio no tiene licencia.
+3. LeNet-5 de Ariel-ML (#10), como control de la cadena MLIR → Rust.
+4. Nano-U y BU-Net, al final, como pidió el usuario.
