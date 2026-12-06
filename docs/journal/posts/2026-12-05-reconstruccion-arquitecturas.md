@@ -35,7 +35,7 @@ date: 2026-12-05
 - **EtinyNet:**
     - El código da 0,98 M parámetros, la cifra del README.
     - El checkpoint publicado como «imagenet» es un detector SSD de dos escalas con backbone EtinyNet-1.0, verificado por formas: 438 272 pesos de backbone, idénticos al análisis.
-    - La cifra «477 K» no se reproduce.
+    - La cifra «477 K» no se reproduce: el código, la Figura 3(c) y la Tabla II describen redes incompatibles (revisión de 1chan).
 
 ## Contraste manual
 

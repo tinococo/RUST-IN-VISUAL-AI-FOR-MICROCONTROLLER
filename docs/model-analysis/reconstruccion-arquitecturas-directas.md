@@ -298,6 +298,22 @@ La cifra «477 K» (nombre del archivo y #12) **no se reproduce** con ninguna co
 | Con estadísticas BN | 463 360 |
 | Con cabezas | 480 256 |
 
+Revisión de 1chan, con la Tabla II y la Figura 3(c) renderizadas, y comprobación propia:
+
+**Hay tres descripciones incompatibles.**
+
+| Fuente | Configuración | Cifras |
+|---|---|---|
+| Código (`etinynet.py`) | Entrada de 224; `features3` = 192→256, 256, 256→512 | 113,7 M MAC a 224; 147,85 M a 256 |
+| Figura 3(c) | Entrada de 256×256; `DLB` 512 ×3 | Indica 152 M MAdds y 477 K de pesos. Tomada al pie de la letra da 824 320 pesos y 172,55 M MAC a 256 |
+| Tabla II | — | 477 / 296 / 126 K de backbone para 1,0 / 0,75 / 0,5 |
+
+Ninguna configuración da a la vez 477 K y 152 M.
+
+**Coincidencia numérica, solo en 1,0.** El texto dice «477KB model weights». Con pesos INT8 más 8 B por canal de salida (por ejemplo, sesgo `int32` y escala por canal), el backbone 1,0 ocupa 438 272 + 6272 × 8 = 488 448 B = **477,0 KiB**. Con el mismo criterio, 0,75 y 0,5 dan 284,2 y 140,5 KiB, frente a los 296 y 126 publicados. No es consistente entre variantes y **no se toma como explicación**.
+
+**Estado: «477 K» y «152 M» no se reproducen.**
+
 ### TinyissimoYOLO original (#14)
 
 Las 18 configuraciones `TY:C-k-R` del paper no tienen pesos ni código publicados. Son distintas de las variantes V8, V5 y V1-small que ya estudió el proyecto. `scripts/vision/reconstruir_tinyissimo_original.py` las reconstruye desde la **Figura 1**, renderizada del PDF:
