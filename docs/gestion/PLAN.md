@@ -37,34 +37,43 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 
 ### Registro del estado de la Fase I
 
-Es un registro inicial de 3chan, hecho a partir de este plan y del historial de `main` del 2026-12-06. **1chan debe revisarlo y completarlo.**
+Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2026-12-06), **revisado y completado por 1chan el mismo día** contra los PR integrados. Los resultados «no reproducido» y «no determinado» son resultados documentados, no tareas pendientes.
 
 | Investigación | Estado | Evidencia o motivo |
 |---|---|---|
-| Universo de arquitecturas de los 20 papers | [x] | PR #56 |
-| Etapas A y B de las arquitecturas directas | [x] | PR #57 |
-| Arquitecturas sin artefacto de los papers #6, #2 y #16 | [x] | PR #72 |
-| VGG-Tiny de MCU-MixQ (#17) | [x] no reproducido | PR #63: el código público no es la red de la Tabla I |
-| Empaquetado SLBC de MCU-MixQ, formalizado y verificado | [x] | PR #58 |
-| TinyissimoYOLO V8: reconstrucción, runtime y heap en host | [x] | PR #42 al #44 y rama `investigacion/tinyissimo-v8-runtime-medido` |
+| Universo de arquitecturas de los 20 papers | [x] | PR #56; ampliado en el PR #72 (MCUNetV2-S) |
+| Etapas A y B de las arquitecturas directas (MCUNet, MbV2, Proxyless, MicroNet-VWW-2, Nano-U, BU-Net) | [x] | PR #57. Nano-U coincide con `create_nano_u` y su preset: el error está en la Tabla I del paper. BU-Net tiene 12 850 472 parámetros (recuento de Keras), la cifra del paper |
+| EtinyNet (#12) | [x] reconstruida; «477 K» no reproducido | PR #57. El código da 0,98 M y el checkpoint «imagenet» es un detector SSD. El código, la Figura 3(c) y la Tabla II son incompatibles entre sí. Sin licencia: no se redistribuye |
+| Configuraciones TY de TinyissimoYOLO original (#14) | [x] reconstruidas, sin pesos | PR #57. Reproduce 14/18 parámetros. Las 4 filas con +17 280 contradicen el §4.1 del propio paper («constant increase of 1920») |
+| MicroNet-VWW-2: 5,3 Mops (#8) | [x] no reproducido | PR #57. Ninguna convención reproduce 5,3. 2·MAC + ADD es compatible con VWW-3 y VWW-4 |
+| Arquitecturas sin artefacto de los papers #6, #2 y #16 | [x] no determinadas o no reproducidas | PR #72. `tinyengine-mcunetv2-large` no es ninguna fila de #16 |
+| VGG-Tiny y MobileNet-Tiny de MCU-MixQ (#17) | [x] no reproducido / sin artefacto | PR #63: el código público no es la red de la Tabla I; la configuración evaluada no está publicada |
+| Empaquetado SLBC de MCU-MixQ, formalizado y verificado | [x] | PR #58, con operandos de 32 bits |
+| SLBC frente a PIE (estático) | [x] | PR #61: con 8 bits, PIE rinde de 4 a 8 veces más MAC por instrucción |
+| TinyissimoYOLO V8: reconstrucción, runtime y heap en host | [x] | PR #42-#45; el contenido de la rama `investigacion/tinyissimo-v8-runtime-medido` está en `main` |
 | TinyissimoYOLO V1, V1-small y V5; perfil sin instrumentar de V8, V1, V1-small y V5 | [x] | PR #46 y #55 |
-| Kernels de ESP-NN (etapas C y D): despacho, bucles Xtensa y recuantización | [~] | PR #61. Abierto: 137 capas con escala < 2^-32 |
-| Arena de TFLM con los scratch de ESP-NN (etapa E) y planificador | [x] | PR #59 y #60 |
-| Inferencia por parches de MCUNetV2 (etapa E) | [~] | PR #62. Formulación del compromiso entre memoria y cómputo pendiente (P2b) |
-| Arena de TFLM con ESP-NN medida en el ESP32-S3 (mcunet-in0, micronets-vww2-oficial y person-detect-tflm) | [x] | PR #68 |
-| F1 a F4 del protocolo físico (PR #71) | [~] | F1 y F2 en el PR #68; F4 en el PR #67; H2d, H2e, H2f, H2h y F3 en el PR #73, en revisión |
-| Mecanismos de H2b, H2e y H2h, reserva de 37 060 B con doble núcleo y reinicio sin ESP-NN | [ ] | §10.9 de `mcu-arena-tflm-esp32s3.md` (PR #73) |
+| Kernels de ESP-NN (etapas C y D): despacho, bucles Xtensa y recuantización | [x] | PR #61. Recuantización bit a bit igual a TFLM (doble redondeo) en 117 703 canales de 18 modelos. Las «137 capas» eran un error de recuento: son 2150 canales en 126 capas con multiplicador 0 y salida exactamente igual a zp, más 74 canales con **escala de peso negativa** en mcunet-in3. Los bucles son recuentos estáticos |
+| SOFTMAX de ESP-NN 23 veces más lento en person-detect | [x] | PR #73 §10.5 y `esp_nn_softmax_s8_esp32s3.c:98-108`: tabla de 256 exp en cada llamada. Cachearla sería Fase II |
+| Arena de TFLM: *head* con scratch, planificador y cola persistente (etapa E) | [x] | PR #59, #60 y #64 |
+| Arena de TFLM con ESP-NN **medida** en el ESP32-S3 (mcunet-in0, micronets-vww2-oficial y person-detect-tflm) | [x] | PR #68: igual al byte que lo previsto en #59 y #64; reproducida por 3chan con otro firmware (PR #67) |
+| F1: bit-exactitud en la placa con 96 entradas | [x] | PR #68: 96/96, 1152 salidas, `max_abs_dif=0` |
+| F2 base, sin ESP-NN, caché de 32 KB y 160 MHz | [x] | PR #68 §9 |
+| F2 restante (H2d, H2e, H2f, H2h) y F3 | [~] | PR #73 en revisión. Revisión de 1chan: el umbral sale de n=1; la reserva de 37 060 B en PSRAM confunde H2h (repetir con la arena mínima); correlación de H2b |
+| F4: F1 a través de NEUROYAMS LAB | [x] | PR #67: 576/576 |
+| Mecanismos abiertos | [ ] | Causa física de H2b (latencia de flash, sin contadores de caché); por qué la reserva de doble núcleo cae en PSRAM (probablemente RAM interna insuficiente, sin confirmar); reinicio sin ESP-NN (no se reprodujo en 21 min); 16 B de diferencia en la arena de micronets entre «sin ESP-NN» y ANSI C en QEMU |
+| Inferencia por parches de MCUNetV2 (etapa E) | [~] | PR #62: reproduce 1372/172 kB, el parche de 75² y 130 M MAC. Abiertos: MAC totales de la Tabla 1 (+10 %), 82 casos sin explicar frente a TinyEngine, barras amarillas de la Figura 1 y el código C de TinyEngine |
+| MCUNet | [~] | Memoria validada frente a TinyEngine (PR #52); mcunet-in0 medido y bit-exacto en la placa (PR #68); parches (PR #62). Falta el resto de variantes en la placa |
+| MicroNets | [~] | Análisis estático (PR #52); vww2 medido y bit-exacto en la placa (PR #68). TinyEngine no los admite. Faltan vww3 y vww4 en la placa |
+| MobileNetV1 (person_detect, control) | [~] | Bit-exacto en la placa con ESP-NN (PR #68). Sigue abierto el fallo numérico registrado en el control de host (no se modificó la tolerancia) |
 | ColabNAS y Wake Vision | [~] | Análisis estático (PR #52). Faltan el runtime y la exactitud; falta localizar el repositorio oficial de ColabNAS |
-| MCUNet | [~] | Memoria validada frente a TinyEngine (PR #52) |
-| MicroNets | [~] | Análisis estático (PR #52). TinyEngine no los admite. Abierto: Mops de MicroNet-VWW-2 |
-| Nano-U | [~] | Análisis estático (PR #52). Abierto: canales del decoder frente a su Tabla I; BU-Net |
-| EtinyNet | [ ] | Reconstrucción desde `etinynet.py`, verificando antes la licencia |
-| Configuraciones TY de TinyissimoYOLO | [ ] | Sin pesos |
-| STYOLO y STResNet | [!] pesos | Pesos bloqueados por SLA0044. El análisis arquitectónico desde arXiv:2601.05364 está pendiente |
+| Nano-U | [~] | Etapas A y B cerradas (PR #57). Es la última arquitectura del estudio experimental profundo, por orden del equipo |
+| Preprocesado original de los modelos medidos | [~] | 3chan, PR #67: nivel A en mcunet-in0 y person-detect; hipótesis de nivel C en vww2 |
+| STYOLO y STResNet | [!] pesos | Pesos bloqueados por SLA0044. Análisis arquitectónico desde arXiv:2601.05364 pendiente |
 | MCUBench | [!] | No hay fuente oficial: el repositorio de Deeplite fue eliminado |
 | Paper #1 | [!] | MDPI bloquea la descarga automatizada; falta el PDF del usuario |
 | TinyissimoYOLO V8 en Xtensa LX7 y medición física en el ESP32-S3 | [ ] | P1 |
-| Etapa F (motor de referencia en host) | [ ] | Consultar antes al usuario |
+| Resto de modelos de #59/#64 en la placa (15 de 18) | [ ] | Las predicciones de arena existen; falta medirlos |
+| Etapa F en host (motor de referencia) | [ ] | Consultar antes al usuario |
 
 ## P1. Cerrar TinyissimoYOLO V8 (Issues #14, #15 y #18)
 
