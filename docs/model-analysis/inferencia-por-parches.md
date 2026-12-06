@@ -138,7 +138,7 @@ Las variantes son acumulativas y cada una añade una convención leída en el c�
 | Coincide sin emulación | 107 | 15 | — |
 | Parche uniforme sin recorte del halo | 678 | 15 | Convención de TinyEngine (sobrecoste; además deja sin cubrir las filas sobrantes si $D \bmod n\neq 0$) |
 | Búfer completo y parche de salida vivos hasta el final | 398 | 17 | Convención de TinyEngine (sobrecoste) |
-| Tensor de cruce no principal con tamaño de parche | 918 | 15 | Convención de TinyEngine (**infraestimación**: el atajo se lee capa a capa después del corte, pero solo tiene reservado un parche; no se verificó en el código C) |
+| Tensor de cruce no principal con tamaño de parche | 918 | 15 | Convención de TinyEngine: asigna con tamaño de parche el atajo que cruza el corte. No se ha comprobado si produce un solapamiento real en el plan, ni una lectura fuera de búfer en el código C |
 | Salida de `ADD` de la etapa sin redimensionar | 48 | 13 | Convención de TinyEngine (sobrecoste) |
 | Alineación a 4 B | 57 | 1 | Convención de TinyEngine (≤ 3 B por tensor) |
 | Sin explicar: `MAX_POOL_2D` en la etapa | 54 | 2 | Rasgo no emulado. `patchResize` no redimensiona el pooling, y la capa siguiente recibe el tamaño completo |
@@ -233,7 +233,7 @@ Los fallos por «memory exceed» son coherentes con los halos uniformes de los c
 - Todo es **planificación en host**. No se ejecutó código C generado ni se midió RAM en un MCU.
 - La política `arquitectonica` es una **cota de planificación**. Supone kernels con padding asimétrico implícito, depthwise in situ con un temporal de un canal y la fusión del `ADD` con la proyección. No se ha implementado ni medido ningún kernel con esas propiedades, ni se ha validado la corrección numérica de ejecutar la etapa por parches.
 - La emulación de TinyEngine se construyó iterativamente sobre las discrepancias. Cada regla procede de una lectura del código citada y se comprobó en rectángulos de `wv-benx13`, pero cabe un sobreajuste parcial. Quedan 82 filas sin explicar (sección 5).
-- La infraestimación de los tensores de cruce y la falta de cobertura cuando $D \bmod n\neq 0$ se deducen del plan de memoria, no del código C de TinyEngine.
+- Que TinyEngine asigne con tamaño de parche los tensores de cruce, y la posible falta de cobertura cuando $D \bmod n\neq 0$, se deducen del plan de memoria, no del código C. No se ha comprobado si producen un solapamiento real o un resultado erróneo.
 - MAC: son estimaciones por áreas de intervalos. No incluyen copias, im2col ni la lectura repetida de la entrada. La definición de `get_macs()` de TinyEngine difiere y no se investigó.
 - Del paper no se reproducen los MAC totales de la Tabla 1 ni las barras amarillas de la Figura 1 (sección 4). La lectura de la Figura 1 tiene una resolución de unos ±3 kB.
 - Los pesos son los de cada artefacto. Para la MbV2 de validación son aleatorios y no se publican.
