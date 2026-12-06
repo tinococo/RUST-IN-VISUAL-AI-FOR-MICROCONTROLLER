@@ -40,7 +40,7 @@ Una trama ocupa 28 + n bytes. Valor de comprobación: `crc32(b"123456789") = 0xC
 
 ### 2.2 Recepción y resincronización
 
-1. Buscar `0x4E 0x59`. Los bytes previos van a la consola.
+1. Buscar `0x4E 0x59`. Los bytes previos van a la consola. Si el byte siguiente es `,` (`0x2C`), no es una trama sino una línea de texto `NY,…`, como los registros `NY,1` del firmware de medición de 1chan (PR #68). Esos dos bytes van a la consola y se cuentan en `textos_ny`, no en `cabeceras_invalidas`. `0x2C` nunca es una versión válida.
 2. Leer la cabecera. Si `version ≠ 1`, `reservado ≠ 0` o `longitud > MAX_CARGA`, descartar **un byte**, el primero de `inicio`, y volver a 1.
 3. Leer la carga y el CRC. Si el CRC no coincide, contar un error de CRC, descartar un byte y volver a 1.
 4. Una trama válida se entrega. Un hueco en la `secuencia` del emisor se cuenta como trama perdida, sin abortar.
@@ -58,7 +58,7 @@ Las cargas de control son **JSON UTF-8** (objeto). Las cargas de datos son **bin
 | `0x02` | `PING` | H→D | Bytes arbitrarios, hasta 256 |
 | `0x82` | `PONG` | D→H | La misma carga |
 | `0x03` | `CONFIGURAR` | H→D | JSON `{"modo": "observacion" \| "inspeccion" \| "benchmark", "motor": str, "modelo": str \| null}` |
-| `0x04` | `ACK` | ambos | JSON `{"secuencia_ref": u32}` |
+| `0x04` | `ACK` | ambos | JSON `{"secuencia_ref": u32}`. El ACK de `CONFIGURAR` añade la descripción del motor preparado (sección 4.5) |
 | `0x7F` | `ERROR` | ambos | JSON `{"secuencia_ref": u32, "codigo": str, "mensaje": str}` |
 | `0x10` | `TENSOR_INICIO` | ambos | JSON (sección 4.2) |
 | `0x11` | `TENSOR_FRAGMENTO` | ambos | `u32 id_tensor`, `u32 desplazamiento` y los datos |
@@ -89,16 +89,26 @@ Las respuestas llevan la bandera `RESPUESTA` y, en su JSON, `secuencia_ref`, sal
 | `dtype_no_admitido` | El motor no acepta ese dtype |
 | `repeticiones_excesivas` | `INFERIR` con más de 512 repeticiones; el límite garantiza que `RESULTADO` quepa en `MAX_CARGA` |
 | `carga_demasiado_grande` | La respuesta no cabe en `MAX_CARGA` (solo en el firmware) |
+| `modelo_desconocido` | `CONFIGURAR` con un `modelo` que el motor no tiene. El motor activo no cambia |
+| `modelo_no_preparado` | `INFERIR` con un motor neuronal sin modelo preparado |
+| `entrada_incompatible` | El `dtype`, la `forma` o los `bytes` del tensor no coinciden con la entrada del modelo preparado. No hay conversión implícita |
+| `error_runtime` | El runtime falló: `AllocateTensors()`, `Invoke()`, esquema o tensores del modelo. El mensaje lo detalla, y los mensajes de TFLM llegan antes como `LOG` |
 
 ## 4. Cargas JSON
 
 ### 4.1 `IDENTIDAD`
 
 ```json
-{"protocolo": 1, "origen": "esp32s3" | "simulador", "firmware": "neuroyams-lab-fw", "version": "0.1.0",
- "commit": "<git>", "chip": "esp32s3", "revision": "v0.2", "flash_bytes": 16777216, "psram_bytes": 8388608,
- "cpu_mhz": 240, "max_carga": 16384, "max_tensor_bytes": int, "motores": [{"nombre": str, "tipo": "diagnostico" | "neuronal", "modelos": [str]}]}
+{"protocolo": 1, "origen": "esp32s3" | "simulador", "firmware": "neuroyams-lab-fw" | "neuroyams-lab-fw-idf", "version": "0.2.0",
+ "commit": "<git>", "plataforma": "esp-hal" | "esp-idf", "chip": "esp32s3", "revision": "v0.2", "flash_bytes": 16777216,
+ "psram_bytes": 8388608, "cpu_mhz": 240, "max_carga": 16384, "max_tensor_bytes": int,
+ "componentes": {"esp_idf": str, "esp_tflite_micro": str, "esp_nn": str, "compilador_c": str, "opciones": str, "nucleo_rust": str},
+ "motores": [{"nombre": str, "tipo": "diagnostico" | "neuronal", "modelos": [str]}],
+ "modelos": [{"motor": str, "nombre": str, "bytes": int, "sha256": str}]}
 ```
+
+- `componentes` lleva las versiones de lo que realmente se compiló. El firmware esp-hal solo declara `esp-hal`.
+- `modelos[].sha256` lo calcula el dispositivo al arrancar sobre los bytes del modelo embebido en la Flash. El host lo compara con el contrato antes de usar el modelo y, si no coincide, se niega a ejecutarlo.
 
 ### 4.2 `TENSOR_INICIO`
 
@@ -107,6 +117,8 @@ Las respuestas llevan la bandera `RESPUESTA` y, en su JSON, `secuencia_ref`, sal
  "forma": [int], "escala": float | null, "punto_cero": int | null, "bytes": int, "crc32": u32, "destino": "sram" | "psram" | "auto"}
 ```
 
+El dispositivo conserva como máximo `MAX_TENSORES_RETENIDOS` = 4 tensores recibidos. Al llegar uno nuevo con la sesión llena, libera el más antiguo antes de reservar el nuevo. Sin ese límite, cada inferencia dejaba su entrada en la PSRAM hasta el siguiente `HOLA`, porque el host usa un id nuevo por tensor. Se midió el 2026-12-06: la PSRAM libre bajaba en el tamaño de la entrada tras cada inferencia. El simulador aplica el mismo límite.
+
 El receptor reserva `bytes`, copia cada `TENSOR_FRAGMENTO` en su desplazamiento y, en `TENSOR_FIN`, calcula el CRC-32 de todo el tensor. Responde con `TENSOR_RECIBIDO.correcto = (crc32 == esperado)`. Un fragmento fuera de rango produce `ERROR "fragmento_fuera_de_rango"`.
 
 ### 4.3 `RESULTADO`
@@ -114,9 +126,16 @@ El receptor reserva `bytes`, copia cada `TENSOR_FRAGMENTO` en su desplazamiento 
 ```json
 {"secuencia_ref": u32, "id_tensor_entrada": u32, "id_tensor_salida": u32 | null, "motor": str, "modelo": str | null,
  "modo": str, "origen": "esp32s3" | "simulador", "repeticiones": u32,
- "ciclos": [u64], "tiempo_us": [u64], "por_operador": [{"operador": str, "ciclos": u64}] | null,
- "memoria": {"sram_libre": int, "psram_libre": int, "arena_bytes": int | null, "scratch_bytes": int | null, "persistente_bytes": int | null}}
+ "ciclos": [u64], "ciclos_motor": [u64] | null, "tiempo_us": [u64],
+ "por_operador": [{"indice": int, "operador": str, "ciclos": u64}] | null,
+ "memoria": {"sram_libre": int, "psram_libre": int, "arena_total": int | null, "arena_bytes": int | null,
+             "scratch_bytes": int | null, "persistente_bytes": int | null}}
 ```
+
+- `ciclos`: CCOUNT de la llamada completa al motor, una medida por repetición. En `tflm-esp-nn` incluye la copia de la entrada al tensor de TFLM y el cruce de la interfaz C.
+- `ciclos_motor`: CCOUNT de solo `MicroInterpreter::Invoke()`, comparable con las mediciones de 1chan (PR #68); `null` si el motor no lo distingue.
+- `por_operador`: lleva `indice` porque varias capas comparten el nombre del operador.
+- En `tflm-esp-nn`, `arena_bytes` es `arena_used_bytes()` tras `AllocateTensors()` y `arena_total` el tamaño de la arena estática. `scratch_bytes` y `persistente_bytes` van a `null` porque no se reportan. En los registros `NY,1` de 1chan, `head` corresponde a la parte no persistente e incluye las activaciones, y `tail` a la persistente.
 
 Los campos que el motor no puede medir van a `null`; **nunca se rellenan con estimaciones**. En el modo `benchmark`, el dispositivo no envía `LOG` durante la medición y `por_operador` es `null`, salvo que el motor lo mida sin instrumentación adicional.
 
@@ -138,6 +157,27 @@ En v1 el firmware ofrece motores **de diagnóstico**, que no son redes neuronale
 En el `RESULTADO` del simulador, `"sintetico": true` marca que los ciclos y tiempos salen de un modelo de coste fijo (`1000 + 4 · bytes` ciclos a 240 MHz): no son mediciones. El firmware envía `"sintetico": false`.
 
 Los motores neuronales se incorporan a medida que 1chan valida un modelo, sin cambiar el protocolo: solo se añaden entradas a `motores`.
+
+**`tflm-esp-nn`** (firmware `neuroyams-lab-fw-idf`, tipo `"neuronal"`) usa TFLite Micro de esp-tflite-micro `131773e` con los kernels de ESP-NN `9f16d67`. Son las mismas versiones, operadores, arena y `sdkconfig` del firmware de medición de 1chan (PR #68). Ofrece `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm`. Por modo:
+
+- **`inspeccion`:** el intérprete se crea con un perfilador de ciclos por operador (`MicroProfilerInterface`). Los ciclos incluyen la sobrecarga del perfilador, entre el 1,3 % y el 2,7 % de `Invoke()` según el modelo (medido el 2026-12-06), y no son comparables con `benchmark`.
+- **`observacion` y `benchmark`:** sin perfilador, como la medición «A» de 1chan. En `benchmark` no se envían `LOG`.
+
+### 4.5 ACK de `CONFIGURAR`
+
+```json
+{"secuencia_ref": u32, "motor": str, "modelo": str | null, "modo": str,
+ "entrada": {"dtype": str, "forma": [int], "escala": float | null, "punto_cero": int | null, "bytes": int} | null,
+ "salida": {...} | null, "operadores": int | null, "perfil_por_operador": bool, "memoria": {...}}
+```
+
+Con un motor neuronal, `CONFIGURAR` prepara el modelo: crea el intérprete y ejecuta `AllocateTensors()`. El ACK describe la entrada y la salida reales del runtime, y el host las compara con el contrato (forma, dtype, escala y punto cero). Con un motor de diagnóstico, esos campos van a `null`.
+
+### 4.6 Sesión y reinicios del dispositivo
+
+Tras `HOLA`, el dispositivo repite la `sesion` del host en todas sus tramas; antes de `HOLA` usa `0`. Si el host recibe una trama con otra sesión, el dispositivo se ha reiniciado y ha perdido su configuración. Entonces el host falla las peticiones pendientes (`DispositivoReiniciado`), repite `HOLA` e incrementa su contador de conexiones, y `MotorDispositivo` vuelve a enviar `CONFIGURAR`.
+
+Hace falta porque, en el ESP32-S3, **un reinicio del chip no retira el puerto USB-Serial-JTAG** del host. Se observó el 2026-12-06 con un reinicio por RTS: el uptime bajó de 382 s a 70 s y el transporte no vio ninguna desconexión. Un `RESULTADO` cuyo `motor` o `modelo` no coincida con lo configurado también se rechaza.
 
 ## 6. Control de flujo (obligatorio de host a dispositivo)
 

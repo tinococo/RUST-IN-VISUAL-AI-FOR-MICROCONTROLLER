@@ -47,14 +47,17 @@ De cada archivo se registra su SHA-256 en el manifiesto de la ejecución.
 
 ## 4. Modelo, motor y modo
 
-- **Modelo:** se elige del registro `lab/modelos/*.json`. Cada contrato indica su estado de validación. Hoy, los tres modelos están **«pendiente de validación por 1chan»**: la aplicación no selecciona arquitecturas.
-    - La forma, el dtype, la escala y el punto cero de la entrada y la salida se leyeron del propio modelo.
-    - La normalización de MCUNet VWW y de person_detect, `(x−127,5)/127,5`, está **inferida** de su escala de 2/255 y su punto cero de −1, y marcada como no verificada.
-    - La normalización de MicroNet VWW-2 no se pudo deducir. Solo se ejecuta si se marca *Permitir normalización supuesta (x/255)*, y el supuesto queda registrado.
+- **Modelo:** se elige del registro `lab/modelos/*.json`. Cada contrato separa su validación **numérica** (tensores de referencia, byte a byte) de la **semántica** (imágenes reales).
+    - `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm` tienen validación numérica en el ESP32-S3: la de 1chan (PR #68) y la de 3chan a través de la aplicación ([resultados](tflm-esp32s3.md)).
+    - El preprocesado de cada contrato sale del código o la documentación del autor del modelo, con su nivel de evidencia ([preprocesado de los modelos](preprocesado-modelos.md)). No se deduce de los parámetros de cuantización. El de `micronets-vww2-oficial` es una **hipótesis**: la interfaz lo avisa con una banda amarilla.
+    - `mcunet-vww-10fps` sigue pendiente de validación.
 - **Motor:**
     - *TFLite host (proceso aparte)*: `tf.lite.Interpreter` 2.15.1 con kernels de referencia y un hilo. Sus tiempos son del PC y **no se extrapolan al ESP32-S3**.
     - *Simulador*: motores de diagnóstico, con datos marcados como SIMULADO.
-    - *ESP32-S3 por COM*: hay que conectar antes en *Monitor USB*.
+    - *ESP32-S3 por COM*: hay que conectar antes en *Monitor USB*. En *Motor del dispositivo* se elige un motor de diagnóstico (`identidad`, `estadisticas`) o el motor neuronal `tflm-esp-nn` (firmware `neuroyams-lab-fw-idf`).
+        - Con `tflm-esp-nn`, la lista de modelos se limita a los que el dispositivo tiene embebidos e indica si su SHA-256, calculado por la placa, coincide con el contrato.
+        - Si no coincide, o si la entrada o la salida que prepara TFLM difieren del contrato, la aplicación se niega a ejecutar y lo explica.
+    - **Comparar con el host:** ejecuta el mismo tensor preprocesado en TFLite del host y muestra si la salida es idéntica byte a byte, cuántos elementos difieren y el top-1 de ambos. Los tiempos del host no se muestran junto a los del dispositivo.
 - **Modo:**
     - `observacion`: visualización interactiva.
     - `inspeccion`: activaciones de todas las capas, si el motor las expone.
@@ -62,7 +65,13 @@ De cada archivo se registra su SHA-256 en el manifiesto de la ejecución.
 
     Las ejecuciones de modos distintos se guardan y se grafican por separado.
 
-`person_detect` aparece en el registro, pero **no se ejecuta en el host**: TF 2.15.1 rechaza sus parámetros de cuantización (`quantized_dimension must be in range [0, 1). Was 3`). Su contrato lo registra como limitación.
+TF 2.15.1 rechaza el `person_detect.tflite` original (`quantized_dimension must be in range [0, 1). Was 3`). Por eso el host usa la copia reparada, declarada en `ruta_host` y `sha256_host` del contrato, mientras el dispositivo ejecuta el original. Las dos copias dan salidas idénticas en todas las entradas probadas.
+
+**Resultado de cada ejecución** (panel bajo las vistas):
+
+- **Clasificación:** top-5 con etiqueta, probabilidad y valor `q`. La columna de origen indica si la probabilidad es el softmax del modelo o un softmax calculado en el host sobre los logits.
+- **Métricas del dispositivo:** `Invoke()` en ciclos y µs, medido con CCOUNT; llamada completa; mediana, mínimo y máximo en `benchmark`; arena usada y total; SRAM y PSRAM libres; número de operadores. Lo que el dispositivo no mide aparece como «no disponible».
+- **Por operador:** solo en `inspeccion`, con perfilador. No es comparable con `benchmark`.
 
 ## 5. Laboratorio de estímulos
 
@@ -145,7 +154,37 @@ Cada ejecución guarda:
 
 1. 1chan manda la especificación: ruta del TFLite, contrato de entrada (forma, tipo, escala, punto cero y preprocesado), interpretación de la salida, motor validado y tolerancia.
 2. Se crea o actualiza `lab/modelos/<id>.json` con `validacion.estado = "validado"`, `por` y `referencia` (el PR o el Issue).
-3. Para el ESP32-S3, el motor se añade al firmware implementando el trait `Motor` de `firmware/neuroyams-lab-fw/dispositivo/src/motor.rs` y declarándolo en `IDENTIDAD.motores`. El protocolo no cambia.
+3. Para el ESP32-S3, el modelo se embebe en `firmware/neuroyams-lab-fw/idf/main/modelos.S` y se añade a la tabla de `main/ny_tflm.cc`, con el nombre igual al `id` del contrato o a `nombre_dispositivo`. Si necesita otro operador, también va al resolver. Un motor nuevo implementa el trait `Motor` de `firmware/neuroyams-lab-fw/nucleo/src/motor.rs`. El protocolo no cambia.
+4. Se valida con `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir>` (sección 11).
+
+## 11. Validación de modelos y recuperación en la placa
+
+Con la placa reservada para el experimento:
+
+- `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir> [--webcam 3] [--repeticiones 20]` hace, por modelo, cuatro comprobaciones y escribe `modelos.csv`, `numerica.csv`, `semantica.csv`, `prueba_upstream.csv`, `operadores_<modelo>.csv` y `manifiesto.json`:
+    - identidad: SHA-256 y tensores preparados;
+    - validación numérica con la fixture del contrato;
+    - benchmark e inspección;
+    - validación semántica con las imágenes de `lab/datos/imagenes-validacion.json` y la webcam, siempre frente al host.
+- `python -m neuroyams_lab.prueba_reconexion --puerto COM12 --salida <dir> --modo rts|manual` comprueba que, tras un reinicio por RTS o una desconexión física del cable, la aplicación recupera la sesión, reconfigura el modelo y obtiene la misma salida.
+
+## 10. Limitaciones actuales
+
+- **Desconexión física del cable:** no se ha probado todavía (`prueba_reconexion --modo manual`). El reinicio por RTS sí está probado (5/5).
+- **Validación semántica:** solo usa 3 imágenes etiquetadas por modelo, así que no mide exactitud. `mcunet-in0` no tiene imágenes con etiqueta ImageNet.
+- **Activaciones intermedias:** el dispositivo no las expone; solo la salida, los ciclos y la memoria.
+- **Preprocesado de `micronets-vww2-oficial`:** sigue en hipótesis.
+
+## 11. Validación de modelos y recuperación en la placa
+
+Con la placa reservada para el experimento:
+
+- `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir> [--webcam 3] [--repeticiones 20]` hace, por modelo, cuatro comprobaciones y escribe `modelos.csv`, `numerica.csv`, `semantica.csv`, `prueba_upstream.csv`, `operadores_<modelo>.csv` y `manifiesto.json`:
+    - identidad: SHA-256 y tensores preparados;
+    - validación numérica con la fixture del contrato;
+    - benchmark e inspección;
+    - validación semántica con las imágenes de `lab/datos/imagenes-validacion.json` y la webcam, siempre frente al host.
+- `python -m neuroyams_lab.prueba_reconexion --puerto COM12 --salida <dir> --modo rts|manual` comprueba que, tras un reinicio por RTS o una desconexión física del cable, la aplicación recupera la sesión, reconfigura el modelo y obtiene la misma salida.
 
 ## 10. Limitaciones actuales
 

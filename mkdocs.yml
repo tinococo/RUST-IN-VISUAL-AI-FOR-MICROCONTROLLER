@@ -84,6 +84,8 @@ nav:
       - Manual de utilización: lab/manual.md
       - Protocolo USB v1: lab/protocolo-usb.md
       - Arquitectura de módulos: lab/arquitectura.md
+      - Preprocesado de los modelos: lab/preprocesado-modelos.md
+      - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md

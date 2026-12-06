@@ -142,6 +142,7 @@ fn inyectar_commit() {
     // `7be27be0a425` sin `-sucio`). Se vuelve a evaluar si cambian las fuentes o el protocolo.
     println!("cargo:rerun-if-changed=src");
     println!("cargo:rerun-if-changed=../protocolo/src");
+    println!("cargo:rerun-if-changed=../nucleo/src");
     let git = |args: &[&str]| -> Option<String> {
         let o = Command::new("git").args(args).output().ok()?;
         o.status.success().then(|| String::from_utf8_lossy(&o.stdout).trim().to_string())

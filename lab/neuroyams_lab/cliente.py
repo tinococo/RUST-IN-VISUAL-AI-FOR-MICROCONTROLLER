@@ -24,6 +24,14 @@ TIMEOUT_FRAGMENTO_S = 1.0
 _RESP_FIFO = {Tipo.PONG, Tipo.ECO_RESPUESTA}
 
 
+class DispositivoReiniciado(Desconectado):
+    """El dispositivo respondió con otra `sesion`: se reinició sin que el USB se desconectara.
+
+    Observado el 2026-12-06 en el ESP32-S3: un reinicio del chip por RTS no retira el puerto
+    USB-Serial-JTAG del host, así que el transporte no ve ninguna desconexión.
+    """
+
+
 class ErrorDispositivo(RuntimeError):
     def __init__(self, carga: dict):
         super().__init__(f"{carga.get('codigo')}: {carga.get('mensaje')}")
@@ -52,6 +60,11 @@ class Cliente:
         self.al_estado = al_estado or (lambda s: None)
         self.reconectar = reconectar
         self.identidad: dict | None = None
+        # HOLA completados. Tras una reconexión el dispositivo pudo reiniciarse y perder su
+        # configuración: quien la cachee (MotorDispositivo) debe compararlo y reconfigurar.
+        self.conexiones = 0
+        self.reinicios_detectados = 0  # tramas con otra sesión tras HOLA (reinicio silencioso)
+        self._reabriendo_sesion = False
         self.reintentos = 0  # fragmentos reenviados por falta de ACK
         self.estado = "cerrado"
         self._lock_tx = threading.Lock()
@@ -176,6 +189,12 @@ class Cliente:
         except (TimeoutError, Desconectado, ErrorDispositivo) as e:
             self._log_consola(f"[estado] HOLA tras reconexión falló: {e}\n")
 
+    def _rehola_tras_reinicio(self):
+        try:
+            self._rehola()
+        finally:
+            self._reabriendo_sesion = False
+
     def _fallar_pendientes(self, exc: Exception):
         with self._lock_esp:
             esperas = list(self._por_ref.values()) + [e for q in self._fifo.values() for e in q]
@@ -188,6 +207,18 @@ class Cliente:
 
     def _entregar(self, t: Trama):
         self._anotar(RX, t)
+        if self.identidad is not None and t.sesion != self.sesion:
+            # Tras HOLA, el dispositivo repite nuestra sesión en todas sus tramas. Otra sesión
+            # significa que se reinició y perdió la sesión (y su configuración).
+            if not self._reabriendo_sesion:
+                self._reabriendo_sesion = True
+                self.reinicios_detectados += 1
+                motivo = (f"dispositivo reiniciado: trama {t.nombre_tipo()} con sesión {t.sesion}, "
+                          f"esperada {self.sesion}; se repite HOLA")
+                self._estado(motivo)
+                self._fallar_pendientes(DispositivoReiniciado(motivo))
+                threading.Thread(target=self._rehola_tras_reinicio, daemon=True).start()
+            return
         if t.tipo == Tipo.LOG:
             self._emitir_consola(b"[LOG] " + t.carga + b"\n")
             return
@@ -258,6 +289,7 @@ class Cliente:
         t = self._peticion(Tipo.HOLA, carga_json({"protocolo": 1, "host": "neuroyams-lab"}),
                            timeout=timeout)
         self.identidad = t.json() | {"simulado": t.simulada}
+        self.conexiones += 1
         return self.identidad
 
     def ping(self, carga: bytes = b"ping", timeout: float = 2.0) -> float:
@@ -267,9 +299,13 @@ class Cliente:
             raise ValueError("PONG con carga distinta")
         return time.perf_counter() - t0
 
-    def configurar(self, modo: str, motor: str, modelo: str | None = None):
-        self._peticion(Tipo.CONFIGURAR, carga_json({"modo": modo, "motor": motor,
-                                                     "modelo": modelo}))
+    def configurar(self, modo: str, motor: str, modelo: str | None = None,
+                   timeout: float = 10.0) -> dict:
+        """Devuelve el ACK. Con un motor neuronal incluye `entrada`, `salida`, `operadores`
+        y `memoria` del modelo preparado (AllocateTensors en el dispositivo)."""
+        t = self._peticion(Tipo.CONFIGURAR, carga_json({"modo": modo, "motor": motor,
+                                                         "modelo": modelo}), timeout=timeout)
+        return t.json() | {"simulado": t.simulada}
 
     def telemetria(self) -> dict:
         t = self._peticion(Tipo.TELEMETRIA_PEDIR)

@@ -1,0 +1,23 @@
+[package]
+name = "neuroyams-lab-idf-ffi"
+version = "0.2.0"
+edition = "2024"
+description = "Núcleo Rust de NEUROYAMS LAB como biblioteca estática para el firmware ESP-IDF (interfaz C: idf/main/ny_plataforma.h)"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+neuroyams-lab-nucleo = { path = "../../nucleo" }
+
+[profile.dev]
+panic = "abort"
+opt-level = "s"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2
+debug = 2

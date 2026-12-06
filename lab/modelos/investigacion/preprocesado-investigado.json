@@ -1,0 +1,155 @@
+{
+  "descripcion": "Preprocesado original investigado para tres modelos TFLite INT8 de NEUROYAMS LAB. Niveles: A = código original de entrenamiento, evaluación o despliegue; B = documentación oficial; C = inferencia. Ver docs/lab/preprocesado-modelos.md.",
+  "fecha": "2026-12-06",
+  "nota_pixel": "p es el píxel uint8 (0..255) tras convertir a color/gris y redimensionar; q es el valor int8 del tensor de entrada.",
+  "modelos": {
+    "mcunet-in0": {
+      "archivo": "upstream/mcunet-release/mcunet-10fps_imagenet.tflite",
+      "sha256": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+      "cuantizacion_entrada_medida": {"escala": 0.007843137718737125, "punto_cero": -1, "dtype": "int8"},
+      "cuantizacion_salida_medida": {"escala": 0.1465642899274826, "punto_cero": -32, "dtype": "int8", "forma": [1, 1000]},
+      "color": "RGB",
+      "orden_canales": "R,G,B (NHWC; el último eje son los canales)",
+      "forma": [1, 48, 48, 3],
+      "redimension": "torchvision transforms.Resize(int(48*256/224)) = Resize(54): el lado corto pasa a 54 px conservando la proporción; interpolación bilineal (valor por defecto de torchvision, backend PIL). La versión de torchvision y Pillow no está fijada.",
+      "recorte": "transforms.CenterCrop(48) tras el redimensionado (recorte central cuadrado de 48x48, fracción 48/54 = 0,889).",
+      "normalizacion": "Modelo en coma flotante: (x/255 - 0.5)/0.5, es decir [-1,1] (eval_torch.py y script de conversión). Evaluación INT8 original: no normaliza en coma flotante; usa x = p/255 y luego q = x*255 - 128.",
+      "conversion_int8": "q = p - 128 (eval_tflite.py: (image_np*255 - 128).astype(np.int8); medido: idéntico a p-128 para los 256 valores). Con escala 2/255 y punto cero -1 representa (p-127)*2/255 = valor ideal (p-127.5)/127.5 + 1/255 (desfase de medio paso, aceptado por el propio upstream).",
+      "etiquetas": {
+        "ruta": "lab/modelos/etiquetas/imagenet1k_etiquetas.tsv",
+        "wnids": "lab/modelos/etiquetas/imagenet1k_wnids.txt",
+        "orden": "Índice i = i-ésimo wnid en orden lexicográfico (torchvision ImageFolder ordena las carpetas); 1000 clases sin clase de fondo (n01440764 = 0, n15075141 = 999).",
+        "fuente": "tensorflow/models@bdd08ddf6f23b0ee43f18dc3c531b0ca3daff9cd research/slim/datasets/imagenet_lsvrc_2015_synsets.txt e imagenet_metadata.txt (Apache-2.0)"
+      },
+      "indice_positivo": null,
+      "salida_softmax": false,
+      "salida_tipo": "logits cuantizados int8 (última operación RESHAPE; no hay SOFTMAX en el grafo)",
+      "metadatos_tflite": {"version_esquema": 3, "description": "TOCO Converted.", "min_runtime_version": "1.5.0", "CONVERSION_METADATA": null, "version_tf_convertidor": "no consta en el archivo"},
+      "nivel_evidencia": {
+        "color": "A",
+        "orden_canales": "A",
+        "forma": "A (medido en el modelo y config resolution=48)",
+        "redimension": "A (método e interpolación por defecto de torchvision: A del código de torchvision; versión exacta sin determinar)",
+        "recorte": "A",
+        "normalizacion": "A",
+        "conversion_int8": "A (medido además)",
+        "etiquetas": "A para el orden por ImageFolder ordenado; C para que las carpetas de val se llamen por wnid (convención estándar, no explicitada en el repositorio); B para los nombres (archivo Apache-2.0 de tensorflow/models)",
+        "indice_positivo": "no aplica",
+        "salida_softmax": "A (medido en el grafo)",
+        "metadatos_tflite": "A (medido)"
+      },
+      "fuentes": [
+        "upstream/mcunet/eval_tflite.py:32-38 (Resize, CenterCrop, ToTensor, sin normalizar)",
+        "upstream/mcunet/eval_tflite.py:47 (datasets.ImageFolder)",
+        "upstream/mcunet/eval_tflite.py:58-60 (permute a NHWC y (x*255-128).astype(np.int8))",
+        "upstream/mcunet/eval_tflite.py:67 (argmax de la salida contra el índice de ImageFolder)",
+        "upstream/mcunet/eval_torch.py:35-43 (Normalize mean=0.5 std=0.5, Resize, CenterCrop)",
+        "upstream/mcunet/mcunet/tinynas/tf_codebase/generate_tflite.py:50-70 y 96-104 (entrada float [1,r,r,3], calibración con Normalize 0.5/0.5, inference_input_type int8)",
+        "upstream/mcunet/mcunet/model_zoo.py:13-14 (mcunet-in0 = mcunet-10fps_imagenet)",
+        "upstream/mcunet/README.md:85-95 (Res. 48; top-1 fp32/int8 41.5%/40.4%)",
+        "upstream/mcunet-release/configs/mcunet-10fps_imagenet.json:357 (resolution 48)",
+        "pytorch/vision@4174d08e42fb04453a373a1208bb086913347adf torchvision/datasets/folder.py:41 (sorted) y :264 (convert('RGB')); torchvision/transforms/transforms.py:338 (Resize bilineal, antialias=True); torchvision/transforms/functional.py:157 (div(255))",
+        "tensorflow/models@bdd08ddf6f23b0ee43f18dc3c531b0ca3daff9cd research/slim/datasets/imagenet_lsvrc_2015_synsets.txt, imagenet_metadata.txt, LICENSE (Apache-2.0 para /research)"
+      ]
+    },
+    "micronets-vww2-oficial": {
+      "archivo": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",
+      "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+      "cuantizacion_entrada_medida": {"escala": 0.007549178320914507, "punto_cero": -72, "dtype": "int8"},
+      "cuantizacion_salida_medida": {"escala": 0.05457817763090134, "punto_cero": 34, "dtype": "int8", "forma": [1, 2]},
+      "color": "GRIS (1 canal) obtenido de RGB",
+      "orden_canales": "un solo canal (NHWC con C=1)",
+      "forma": [1, 50, 50, 1],
+      "redimension": "Entrenamiento: el paper indica redimensionar a 50x50x1 (método no especificado). Despliegue oficial de Arm (ml-embedded-evaluation-kit, modelo hermano vww4): lado corto al tamaño de entrada con PIL BILINEAR conservando la proporción.",
+      "recorte": "Despliegue oficial de Arm: recorte central al tamaño de entrada tras el redimensionado. Entrenamiento original: sin determinar.",
+      "normalizacion": "Despliegue oficial de Arm para MicroNet VWW: gris = 0.299R+0.587G+0.114B truncado a uint8; x = gris/255, es decir [0,1]. El paper dice además 'standard ImageNet data preprocessing pipeline', que es ambiguo y no se ha podido resolver.",
+      "conversion_int8": "Despliegue oficial de Arm: q = static_cast<int8_t>((p/255.0f)/escala + punto_cero), truncamiento hacia cero (no redondeo) y saturación. Para vww2 da q en [-72, 60]; difiere de numpy.rint en 127 de 256 valores (máx. 1 LSB).",
+      "etiquetas": {
+        "lista": ["Not Person", "Person"],
+        "ruta": "lab/modelos/etiquetas/micronet_vww_etiquetas.txt",
+        "fuente": "ARM-software/ML-zoo@fec0bb5bcd486eb2839cdb7d437d466067402a6a models/visual_wake_words/micronet_vww2/tflite_int8/get_class_labels.sh:19-21 y README.md:70 (Apache-2.0)"
+      },
+      "indice_positivo": 1,
+      "salida_softmax": false,
+      "salida_tipo": "logits cuantizados int8 (última operación RESHAPE; no hay SOFTMAX). El README la describe como 'per-class confidence'.",
+      "metadatos_tflite": {"version_esquema": 3, "description": "MLIR Converted.", "min_runtime_version": "1.5.0", "CONVERSION_METADATA": null, "version_tf_convertidor": "no consta en el archivo"},
+      "nivel_evidencia": {
+        "color": "B (paper 5.2.1: conversión RGB a gris); A en el despliegue de Arm para vww4 (pesos 0.299/0.587/0.114); C su aplicación exacta a vww2",
+        "orden_canales": "A (medido)",
+        "forma": "A (medido) y B (README ML-zoo)",
+        "redimension": "B (paper: 50x50x1, sin método); A para el despliegue de Arm con vww4; C para vww2",
+        "recorte": "A para el despliegue de Arm con vww4; C para vww2; entrenamiento sin determinar",
+        "normalizacion": "A para el despliegue de Arm con vww4 ([0,1]); C su extensión a vww2; B ambiguo en el paper",
+        "conversion_int8": "A para el despliegue de Arm con vww4; C para vww2",
+        "etiquetas": "A (script oficial del ML-zoo) y B (README)",
+        "indice_positivo": "A y B",
+        "salida_softmax": "A (medido en el grafo)",
+        "metadatos_tflite": "A (medido)"
+      },
+      "fuentes": [
+        "ARM-software/ML-zoo@fec0bb5bcd486eb2839cdb7d437d466067402a6a models/visual_wake_words/micronet_vww2/tflite_int8/README.md:46-72 y definition.yaml:17-35 (leídos con git show en upstream/ML-zoo; el checkout de trabajo está vacío)",
+        "ARM-software/ML-zoo@fec0bb5b.../micronet_vww2/tflite_int8/get_class_labels.sh:19-21",
+        "MicroNets, arXiv:2010.11267, sección 4.1 (página 5) y 5.2.1 (página 7)",
+        "gitlab.arm.com/artificial-intelligence/ethos-u/ml-embedded-evaluation-kit, etiqueta 24.08 (commit c66ecb279d2769fd1255b8e37568ee0f78f42812): source/application/api/use_case/vww/src/VisualWakeWordProcessing.cc:41-57",
+        "ídem: source/application/api/common/source/ImageUtils.cc:110-121 (RgbToGrayscale)",
+        "ídem: scripts/py/gen_rgb_cpp.py:138-153 y :210 (convert('RGB'), resize BILINEAR del lado corto, recorte central)",
+        "ídem: scripts/py/use_case_resources.json:83-94 (el caso de uso vww usa vww4_128_128_INT8 del ML-zoo)",
+        "ídem: resources/vww/labels/visual_wake_word_labels.txt ('Person detected: No', 'Person detected: Yes')",
+        "ídem, etiqueta 21.08 (commit 8f9588721cbb7356b03a714c97d6b3a9a6e89438): source/use_case/vww/src/UseCaseHandler.cc:101-104 y 163-171 (versión anterior: gris y ConvertImgToInt8, sustituida en 2022 por la división entre 255)",
+        "Vector de prueba del ML-zoo (testing_input/input/0.npy, LFS sha256 24c51ae0...): medido como ruido uniforme, no informa del preprocesado"
+      ]
+    },
+    "person-detect-tflm": {
+      "archivo": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/.vision-data/person_detect.tflite (idéntico a upstream/tflite-micro/tensorflow/lite/micro/models/person_detect.tflite)",
+      "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "cuantizacion_entrada_medida": {"escala": 0.007843137718737125, "punto_cero": -1, "dtype": "int8"},
+      "cuantizacion_salida_medida": {"escala": 0.00390625, "punto_cero": -128, "dtype": "int8", "forma": [1, 2]},
+      "color": "GRIS (1 canal)",
+      "orden_canales": "un solo canal (NHWC con C=1)",
+      "forma": [1, 96, 96, 1],
+      "redimension": "Entrenamiento/evaluación (slim, preprocessing mobilenet_v1 = inception_preprocessing): recorte central 0.875 y tf.image.resize_bilinear a 96x96 sin conservar la proporción. Calibración documentada: PIL image.resize((96,96)) sin recorte. Despliegue ESP32: la cámara entrega 96x96 directamente (FRAMESIZE_96X96).",
+      "recorte": "Evaluación slim: central_crop(central_fraction=0.875). Calibración: ninguno. Despliegue ESP32: el del sensor/driver (sin determinar).",
+      "normalizacion": "[-1,1]: (x/255 - 0.5)*2 en slim; (p/127.5) - 1.0 en la calibración documentada.",
+      "conversion_int8": "q = p XOR 0x80 = p - 128 (esp-tflite-micro image_provider.cc:181-183, ruta de cámara en gris; medido: idéntico a p-128). La ruta RGB565 (pantalla o ESP32-P4) hace (Y-128) y luego XOR 0x80, lo que equivale a reinterpretar Y como int8: probable defecto, no reproducir.",
+      "etiquetas": {
+        "lista": ["notperson", "person"],
+        "ruta": "lab/modelos/etiquetas/person_detect_etiquetas.txt",
+        "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 tensorflow/lite/micro/examples/person_detection/model_settings.cc:18-21 y model_settings.h:30-32 (Apache-2.0)"
+      },
+      "indice_positivo": 1,
+      "salida_softmax": true,
+      "salida_tipo": "probabilidades softmax cuantizadas (última operación SOFTMAX; escala 1/256, punto cero -128)",
+      "metadatos_tflite": {"version_esquema": 3, "description": "TOCO Converted.", "min_runtime_version": null, "CONVERSION_METADATA": null, "version_tf_convertidor": "no consta en el archivo"},
+      "nivel_evidencia": {
+        "color": "A (slim use_grayscale, calibración convert('L'), cámara en gris en ESP)",
+        "orden_canales": "A (medido)",
+        "forma": "A (medido y model_settings.h:24-26)",
+        "redimension": "B (training_a_model.md documenta los comandos; no se ha demostrado que el archivo distribuido salga exactamente de ellos) y A en el código de slim (commit actual, no el de 2019-2020)",
+        "recorte": "B/A como en redimension; despliegue ESP sin determinar",
+        "normalizacion": "B (training_a_model.md:117 y :301) y A (inception_preprocessing.py:304-305)",
+        "conversion_int8": "A (código de despliegue TFLM y esp-tflite-micro; medido)",
+        "etiquetas": "A",
+        "indice_positivo": "A",
+        "salida_softmax": "A (medido en el grafo)",
+        "metadatos_tflite": "A (medido)"
+      },
+      "fuentes": [
+        "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/model_settings.h:24-32 y model_settings.cc:18-21",
+        "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/main_functions.cc:33-38 (restar 128) y :105-106 (índices)",
+        "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/training_a_model.md:9-12, 95-97, 116-117, 190-192, 234-235, 284-311 (comandos slim y representative_dataset_gen)",
+        "espressif/esp-tflite-micro@131773e66a9860ae88a32bde952676af4615f338 examples/person_detection/main/image_provider.cc:84-117 (ruta RGB565) y :177-183 (ruta gris, XOR 0x80)",
+        "ídem: main/app_camera_esp.h:36-39 y :55 (GRAYSCALE, FRAMESIZE_96X96); main/app_camera_esp.c:86-100 (formato y set_vflip); main/main_functions.cc:40-46 y :139-148",
+        "tensorflow/models@bdd08ddf6f23b0ee43f18dc3c531b0ca3daff9cd research/slim/preprocessing/preprocessing_factory.py:53 (mobilenet_v1 -> inception_preprocessing); inception_preprocessing.py:258-305 (eval: convert_image_dtype, rgb_to_grayscale, central_crop 0.875, resize_bilinear, -0.5, *2)",
+        "ídem: research/slim/datasets/download_and_convert_visualwakewords_lib.py:81 y :181 (0 = background, 1 = person)"
+      ]
+    }
+  },
+  "sin_determinar": [
+    "Versiones exactas de TensorFlow que convirtieron los tres modelos (no hay CONVERSION_METADATA).",
+    "Versiones de torchvision y Pillow de la evaluación de MCUNet (requirements.txt sin fijar).",
+    "Preprocesado de entrenamiento de MicroNet VWW-2: el paper habla de 'standard ImageNet data preprocessing pipeline' y no hay código de entrenamiento publicado.",
+    "Si la normalización [0,1] del despliegue de Arm para vww4 es la del entrenamiento de vww2 (el rango del tensor de entrada, [-0.42, 1.50], es compatible pero no la demuestra).",
+    "Interpolación y recorte que aplica el sensor de la cámara del ESP32 al entregar 96x96.",
+    "Si person_detect.tflite distribuido se generó exactamente con los comandos de training_a_model.md."
+  ]
+}

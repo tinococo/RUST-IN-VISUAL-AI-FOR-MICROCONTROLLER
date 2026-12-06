@@ -63,14 +63,30 @@ def test_comparar_motores():
     assert c["activaciones"] is None and c["motivo_activaciones"] == NO_DISPONIBLE
 
 
-def test_registro_tres_modelos_pendientes():
+VALIDADOS_PR68 = {"mcunet-in0", "micronets-vww2-oficial", "person-detect-tflm"}
+
+
+def test_registro_de_modelos():
     reg = {c.id: c for c in cargar_registro()}
-    assert len(reg) >= 3
+    assert VALIDADOS_PR68 <= set(reg)
     for c in reg.values():
-        assert c.validacion["estado"] == "pendiente" and c.validacion["por"] is None
         assert c.entrada["escala"] and c.entrada["dtype"]
         if c.presente:
             assert c.hash_coincide is True
+        if c.ruta_host and c.ruta_referencia_host.is_file():
+            assert c.hash_host_coincide is True
+        if c.id in VALIDADOS_PR68:
+            # Validación numérica de 1chan (PR #68) y semántica pendiente: no se mezclan.
+            assert c.validacion["numerica"]["estado"] == "validada"
+            assert c.validacion["numerica"]["pr"] == 68
+            assert c.validacion["semantica"]["estado"] == "pendiente"
+            assert len(c.salida["etiquetas"]) == c.salida["forma"][-1]
+            assert c.id_dispositivo == c.id
+            bytes_ = int(np.prod(c.entrada["forma"]))
+            assert c.entrada["bytes"] == bytes_
+        else:
+            assert c.validacion["estado"] == "pendiente" and c.validacion["por"] is None
+    assert reg["micronets-vww2-oficial"].entrada["estado_preprocesado"] == "hipotesis"
 
 
 MODELO = "mcunet-vww-10fps"
@@ -118,3 +134,35 @@ def test_saturacion_no_cuenta_el_cero_real_tras_relu():
     assert s["frac_saturada"] == 1 / 6  # solo el 127
     s = _saturacion(a, "int8", [0])
     assert not s["cero_real_en_qmin"] and s["frac_saturada"] == 4 / 6
+
+
+def test_reinicio_silencioso_se_detecta_por_sesion_y_se_reconfigura():
+    """Un reinicio del ESP32-S3 por RTS no retira el puerto USB (observado el 2026-12-06):
+    la primera trama con otra sesión debe provocar HOLA y la reconfiguración del motor."""
+    import time
+
+    from neuroyams_lab.protocolo import VERSION, Bandera, Tipo, Trama
+    estados = []
+    c = Cliente(TransporteSimulado(), reconectar=False, al_estado=estados.append)
+    c.conectar()
+    try:
+        m = MotorDispositivo(c, "identidad")
+        m.cargar(None)
+        llamadas = []
+        original = c.configurar
+        c.configurar = lambda *a, **k: llamadas.append(a) or original(*a, **k)
+        x = np.arange(12, dtype=np.int8).reshape(1, 2, 2, 3)
+        m.inferir(x, "observacion")
+        m.inferir(x, "observacion")
+        assert len(llamadas) == 1  # sin reinicio no se reconfigura
+        otra = c.sesion % 0xFFFE + 1
+        c._entregar(Trama(Tipo.PONG, b"x", Bandera.RESPUESTA, otra, 1, 0, VERSION))
+        limite = time.monotonic() + 5
+        while c.conexiones < 2 and time.monotonic() < limite:
+            time.sleep(0.02)
+        assert c.reinicios_detectados == 1 and c.conexiones == 2
+        assert any(e.startswith("dispositivo reiniciado") for e in estados)
+        assert np.array_equal(m.inferir(x, "observacion").salida, x)
+        assert len(llamadas) == 2  # reconfigurado tras el reinicio
+    finally:
+        c.cerrar()

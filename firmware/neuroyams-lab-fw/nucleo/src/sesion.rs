@@ -4,18 +4,23 @@
 //! con las diferencias documentadas en el README del firmware.
 use alloc::{boxed::Box, collections::BTreeMap, format, string::{String, ToString}, vec::Vec};
 use core::fmt::Display;
-use esp_alloc::ExternalMemory;
 use neuroyams_lab_protocolo::{
     Decodificador, Emisor, Evento, MAX_CARGA, TAM_CABECERA, TAM_CRC, Trama, bandera, crc32, tipo,
 };
 use serde::{Deserialize, Serialize};
 
-use crate::hw::{self, CiclosTotales, Enlace};
-use crate::motor::{Datos, Dtype, ErrorMotor, Estadisticas, Identidad, Modo, Motor, Salida, Tensor};
+use crate::motor::{
+    Dtype, InfoTensor, MemoriaMotor, Modo, Motor, OpPerfil, Preparado, Salida, Tensor,
+    datos_vacios,
+};
+use crate::plataforma::{CiclosTotales, InfoPlataforma, Plataforma};
 
-pub const VERSION_FW: &str = env!("CARGO_PKG_VERSION");
-pub const COMMIT: &str = env!("NEUROYAMS_COMMIT");
 pub const MAX_TENSOR_BYTES: usize = 4 * 1024 * 1024;
+/// Tensores recibidos que se conservan a la vez. Al llegar uno nuevo con la sesión llena se
+/// libera el más antiguo. Sin este límite, cada inferencia dejaba su entrada en la PSRAM hasta
+/// el siguiente HOLA (el host usa un id nuevo por tensor): medido el 2026-12-06, la PSRAM libre
+/// bajaba en el tamaño de la entrada tras cada inferencia.
+pub const MAX_TENSORES_RETENIDOS: usize = 4;
 /// Datos por `TENSOR_FRAGMENTO`: `MAX_CARGA` menos `id_tensor` y `desplazamiento`.
 const FRAGMENTO: usize = MAX_CARGA - 8;
 /// Límite de repeticiones por `INFERIR`: `ciclos` y `tiempo_us` deben caber en una carga
@@ -67,6 +72,36 @@ struct JAck {
 }
 
 #[derive(Serialize)]
+struct JTensorInfo<'a> {
+    dtype: Option<&'a str>,
+    forma: &'a [usize],
+    escala: Option<f64>,
+    punto_cero: Option<i64>,
+    bytes: usize,
+}
+
+impl<'a> JTensorInfo<'a> {
+    fn de(t: &'a InfoTensor) -> Self {
+        JTensorInfo { dtype: t.dtype.map(Dtype::nombre), forma: &t.forma, escala: t.escala,
+                      punto_cero: t.punto_cero, bytes: t.bytes }
+    }
+}
+
+/// `ACK` de `CONFIGURAR`: añade el modelo preparado por un motor neuronal.
+#[derive(Serialize)]
+struct JAckConfigurar<'a> {
+    secuencia_ref: u32,
+    motor: &'a str,
+    modelo: Option<&'a str>,
+    modo: &'a str,
+    entrada: Option<JTensorInfo<'a>>,
+    salida: Option<JTensorInfo<'a>>,
+    operadores: Option<u32>,
+    perfil_por_operador: bool,
+    memoria: JMemoria,
+}
+
+#[derive(Serialize)]
 struct JError<'a> {
     secuencia_ref: u32,
     codigo: &'a str,
@@ -77,7 +112,16 @@ struct JError<'a> {
 struct JMotor<'a> {
     nombre: &'a str,
     tipo: &'a str,
-    modelos: &'a [&'static str],
+    modelos: Vec<String>,
+}
+
+/// Modelo disponible, con el SHA-256 calculado en el dispositivo.
+#[derive(Serialize)]
+struct JModelo<'a> {
+    motor: &'a str,
+    nombre: String,
+    bytes: usize,
+    sha256: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -95,6 +139,9 @@ struct JIdentidad<'a> {
     max_carga: usize,
     max_tensor_bytes: usize,
     motores: Vec<JMotor<'a>>,
+    plataforma: &'a str,
+    componentes: BTreeMap<&'a str, &'a str>,
+    modelos: Vec<JModelo<'a>>,
     secuencia_ref: u32,
 }
 
@@ -124,10 +171,18 @@ struct JTensorRecibido {
 struct JMemoria {
     sram_libre: usize,
     psram_libre: usize,
-    // El motor de diagnóstico no mide estos tres: van a null (nunca estimados).
+    // Medidos por el runtime del motor; lo que no mide va a null (nunca estimado).
+    arena_total: Option<u64>,
     arena_bytes: Option<u64>,
     scratch_bytes: Option<u64>,
     persistente_bytes: Option<u64>,
+}
+
+#[derive(Serialize)]
+struct JOp<'a> {
+    indice: u32,
+    operador: &'a str,
+    ciclos: u64,
 }
 
 #[derive(Serialize)]
@@ -141,10 +196,13 @@ struct JResultado<'a> {
     origen: &'a str,
     sintetico: bool,
     repeticiones: u32,
+    /// Ciclos de cada llamada completa al motor (copia de entrada, runtime y copia de salida).
     ciclos: &'a [u64],
     tiempo_us: &'a [u64],
-    /// Siempre `null`: el motor de diagnóstico no mide por operador.
-    por_operador: Option<u8>,
+    /// Ciclos medidos por el motor solo para el runtime (p. ej. `Invoke()`); null si no los mide.
+    ciclos_motor: Option<&'a [u64]>,
+    /// Ciclos por operador de la última repetición; null si el motor no los midió.
+    por_operador: Option<Vec<JOp<'a>>>,
     memoria: JMemoria,
 }
 
@@ -186,21 +244,23 @@ struct TensorRx {
     dtype_valido: bool,
     crc_esperado: u32,
     correcto: bool,
+    /// Orden de llegada, para liberar el más antiguo.
+    orden: u64,
 }
 
-pub struct Sesion {
-    enlace: Enlace,
+pub struct Sesion<P: Plataforma> {
+    plat: P,
+    info: InfoPlataforma,
     emisor: Emisor,
     dec: Decodificador,
     tensores: BTreeMap<u32, TensorRx>,
+    orden_tensores: u64,
     motores: Vec<Box<dyn Motor>>,
     motor_actual: usize,
     modo: Modo,
     modelo: Option<String>,
     siguiente_id: u32,
     ciclos: CiclosTotales,
-    psram_bytes: Option<usize>,
-    revision: String,
     bytes_rx: u64,
     bytes_tx: u64,
     sumidero_bytes: u64,
@@ -208,24 +268,26 @@ pub struct Sesion {
     crc_avisados: u64,
 }
 
-impl Sesion {
-    pub fn new(enlace: Enlace, psram_bytes: Option<usize>) -> Self {
-        // Registro de motores: aquí se añadirán los neuronales (véase `motor.rs`).
-        let motores: Vec<Box<dyn Motor>> = alloc::vec![Box::new(Identidad), Box::new(Estadisticas)];
+impl<P: Plataforma> Sesion<P> {
+    /// Crea la sesión con los motores que registra cada firmware (el primero es el inicial).
+    pub fn new(plat: P, motores: Vec<Box<dyn Motor>>) -> Self {
+        assert!(!motores.is_empty(), "hace falta al menos un motor");
+        let info = plat.info();
+        let ccount = plat.ccount();
         let mut s = Sesion {
-            enlace,
+            plat,
+            info,
             emisor: Emisor::new(0, 0), // el firmware nunca activa SIMULADO
             // Capacidad fija: sin reasignaciones del búfer de recepción (ver diario 2026-12-06).
             dec: Decodificador::con_capacidad(2 * (TAM_CABECERA + MAX_CARGA + TAM_CRC) + 256),
             tensores: BTreeMap::new(),
+            orden_tensores: 0,
             motores,
             motor_actual: 0,
             modo: Modo::Observacion,
             modelo: None,
             siguiente_id: ID_SALIDA_INICIAL,
-            ciclos: CiclosTotales::new(),
-            psram_bytes,
-            revision: hw::revision_chip(),
+            ciclos: CiclosTotales::new(ccount),
             bytes_rx: 0,
             bytes_tx: 0,
             sumidero_bytes: 0,
@@ -236,9 +298,21 @@ impl Sesion {
         s
     }
 
-    /// Lectura no bloqueante del enlace.
-    pub fn enlace_leer(&mut self, buf: &mut [u8]) -> usize {
-        self.enlace.leer(buf)
+    /// Un paso del bucle principal: lee del enlace y procesa; si no llega nada, aplica el
+    /// timeout de trama incompleta y muestrea la memoria.
+    pub fn paso(&mut self, buf: &mut [u8]) {
+        let n = self.plat.leer(buf);
+        if n > 0 {
+            self.recibir(&buf[..n]);
+        } else {
+            self.vencer();
+            self.muestrear_memoria();
+        }
+    }
+
+    /// Plataforma (para las pruebas en el host).
+    pub fn plataforma(&mut self) -> &mut P {
+        &mut self.plat
     }
 
     fn reiniciar(&mut self) {
@@ -251,7 +325,7 @@ impl Sesion {
 
     /// Actualiza el mínimo observado de SRAM libre (solo en los puntos de muestreo).
     pub fn muestrear_memoria(&mut self) {
-        self.sram_minima = self.sram_minima.min(hw::sram_libre());
+        self.sram_minima = self.sram_minima.min(self.plat.sram_libre());
     }
 
     // ---- entrada ----
@@ -261,7 +335,8 @@ impl Sesion {
         self.bytes_rx += datos.len() as u64;
         let mut tramas = Vec::new();
         // El texto que no forma trama se cuenta en `Estadisticas::bytes_consola`.
-        self.dec.alimentar(datos, hw::uptime_us(), |e| {
+        let ahora = self.plat.uptime_us();
+        self.dec.alimentar(datos, ahora, |e| {
             if let Evento::Trama(t) = e {
                 tramas.push(t);
             }
@@ -272,7 +347,8 @@ impl Sesion {
     /// Aplica el timeout de trama incompleta (250 ms).
     pub fn vencer(&mut self) {
         let mut tramas = Vec::new();
-        self.dec.vencer(hw::uptime_us(), |e| {
+        let ahora = self.plat.uptime_us();
+        self.dec.vencer(ahora, |e| {
             if let Evento::Trama(t) = e {
                 tramas.push(t);
             }
@@ -298,14 +374,14 @@ impl Sesion {
     // ---- salida ----
 
     fn enviar(&mut self, tp: u8, banderas: u8, partes: &[&[u8]]) {
-        let ts = hw::uptime_us();
-        let enlace = &mut self.enlace;
+        let ts = self.plat.uptime_us();
+        let plat = &mut self.plat;
         let bytes_tx = &mut self.bytes_tx;
         // La carga ya se validó contra MAX_CARGA al construirla; si no cupiera, se omite.
         let _ = self.emisor.trama_partes(tp, banderas, ts, partes, |b| {
-            *bytes_tx += enlace.escribir(b) as u64;
+            *bytes_tx += plat.escribir(b) as u64;
         });
-        self.enlace.vaciar();
+        self.plat.vaciar();
     }
 
     fn resp(&mut self, tp: u8, carga: &[u8]) {
@@ -380,10 +456,32 @@ impl Sesion {
         let Some(idx) = self.motores.iter().position(|m| m.nombre() == c.motor) else {
             return Err(("motor_desconocido", c.motor));
         };
+        let preparado: Option<Preparado> = match self.motores[idx].configurar(c.modelo.as_deref(), modo) {
+            Ok(p) => p,
+            Err(e) => {
+                self.reenviar_mensajes(idx); // en el modo vigente
+                return Err(e.codigo());
+            }
+        };
         self.modo = modo;
         self.motor_actual = idx;
         self.modelo = c.modelo;
-        self.ack(t.secuencia);
+        // Después de fijar el modo: en `benchmark` los mensajes no se emiten.
+        self.reenviar_mensajes(idx);
+        let memoria = self.memoria(idx);
+        let p = preparado.as_ref();
+        let carga = json(&JAckConfigurar {
+            secuencia_ref: t.secuencia,
+            motor: self.motores[idx].nombre(),
+            modelo: self.modelo.as_deref(),
+            modo: modo.nombre(),
+            entrada: p.map(|p| JTensorInfo::de(&p.entrada)),
+            salida: p.map(|p| JTensorInfo::de(&p.salida)),
+            operadores: p.map(|p| p.operadores),
+            perfil_por_operador: p.is_some_and(|p| p.perfil_por_operador),
+            memoria,
+        })?;
+        self.resp(tipo::ACK, &carga);
         Ok(())
     }
 
@@ -394,10 +492,16 @@ impl Sesion {
         }
         // Si el id ya existe se sustituye; se libera antes para no duplicar PSRAM.
         self.tensores.remove(&d.id_tensor);
-        let mut datos: Datos = Vec::new_in(ExternalMemory);
-        if datos.try_reserve_exact(d.bytes).is_err() {
-            return Err(("memoria_insuficiente", format!("{} B de PSRAM", d.bytes)));
+        // Se libera antes de reservar el nuevo, para que la PSRAM liberada sirva para él.
+        while self.tensores.len() >= MAX_TENSORES_RETENIDOS {
+            let Some(viejo) = self.tensores.iter().min_by_key(|(_, t)| t.orden).map(|(id, _)| *id) else {
+                break;
+            };
+            self.tensores.remove(&viejo);
         }
+        let Ok(mut datos) = datos_vacios(d.bytes) else {
+            return Err(("memoria_insuficiente", format!("{} B para el tensor", d.bytes)));
+        };
         datos.resize(d.bytes, 0);
         // Un `dtype` desconocido no se rechaza aquí sino en INFERIR, como el simulador.
         let dtype = Dtype::desde_nombre(&d.dtype);
@@ -407,7 +511,9 @@ impl Sesion {
             dtype_valido: dtype.is_some(),
             crc_esperado: d.crc32,
             correcto: false,
+            orden: self.orden_tensores,
         });
+        self.orden_tensores += 1;
         self.ack_si_pide(t);
         Ok(())
     }
@@ -478,26 +584,38 @@ impl Sesion {
         let motor = &mut self.motores[self.motor_actual];
         let (mut ciclos, mut tiempos) = (Vec::with_capacity(rep), Vec::with_capacity(rep));
         let mut ultima: Option<Salida> = None;
+        let mut ciclos_motor: Vec<u64> = Vec::with_capacity(rep);
+        let mut todos_con_ciclos_motor = true;
         for _ in 0..rep {
-            let t0 = hw::uptime_us();
-            let c0 = hw::ccount();
+            let t0 = self.plat.uptime_us();
+            let c0 = self.plat.ccount();
             let r = motor.inferir(entrada, self.modo);
-            let c1 = hw::ccount();
-            let t1 = hw::uptime_us();
+            let c1 = self.plat.ccount();
+            let t1 = self.plat.uptime_us();
             let s = match r {
                 Ok(s) => s,
-                Err(ErrorMotor::DtypeNoAdmitido(d)) => return Err(("dtype_no_admitido", d.to_string())),
-                Err(ErrorMotor::PeticionInvalida(m)) => return Err(invalida(m)),
-                Err(ErrorMotor::Memoria) => return Err(("memoria_insuficiente", "salida del motor".to_string())),
+                Err(e) => {
+                    let idx = self.motor_actual;
+                    self.reenviar_mensajes(idx);
+                    return Err(e.codigo());
+                }
             };
             // Los ciclos son la diferencia de CCOUNT de 32 bits (válida por debajo de ~17 s).
             ciclos.push(c1.wrapping_sub(c0) as u64);
             tiempos.push(t1 - t0);
+            match s.ciclos_motor {
+                Some(c) => ciclos_motor.push(c),
+                None => todos_con_ciclos_motor = false,
+            }
             ultima = Some(s); // la salida anterior se libera aquí, fuera de lo medido
         }
         let salida = ultima.expect("rep >= 1");
-        self.ciclos.leer(); // mantiene al día el contador de 64 bits
+        self.ciclos.actualizar(self.plat.ccount()); // mantiene al día el contador de 64 bits
         self.muestrear_memoria();
+        let idx = self.motor_actual;
+        self.reenviar_mensajes(idx);
+        let perfil: Option<Vec<OpPerfil>> = self.motores[idx].por_operador();
+        let memoria = self.memoria(idx);
 
         let id_sal = self.siguiente_id;
         self.siguiente_id = self.siguiente_id.wrapping_add(1);
@@ -514,9 +632,11 @@ impl Sesion {
             repeticiones: rep as u32,
             ciclos: &ciclos,
             tiempo_us: &tiempos,
-            por_operador: None,
-            memoria: JMemoria { sram_libre: hw::sram_libre(), psram_libre: hw::psram_libre(),
-                                arena_bytes: None, scratch_bytes: None, persistente_bytes: None },
+            ciclos_motor: todos_con_ciclos_motor.then_some(ciclos_motor.as_slice()),
+            por_operador: perfil.as_ref().map(|v| v.iter()
+                .map(|o| JOp { indice: o.indice, operador: &o.operador, ciclos: o.ciclos })
+                .collect()),
+            memoria,
         })?;
         if resultado.len() > MAX_CARGA {
             return Err(("carga_demasiado_grande", format!("RESULTADO de {} B", resultado.len())));
@@ -548,23 +668,49 @@ impl Sesion {
     // ---- cargas de identidad y telemetría ----
 
     fn identidad(&self, ref_: u32) -> JIdentidad<'_> {
+        let i = &self.info;
+        let mut modelos = Vec::new();
+        let motores = self.motores.iter().map(|m| {
+            let ms = m.modelos();
+            let nombres = ms.iter().map(|x| x.nombre.clone()).collect();
+            modelos.extend(ms.into_iter().map(|x| JModelo { motor: m.nombre(), nombre: x.nombre,
+                                                             bytes: x.bytes, sha256: x.sha256 }));
+            JMotor { nombre: m.nombre(), tipo: m.tipo(), modelos: nombres }
+        }).collect();
         JIdentidad {
             protocolo: 1,
             origen: "esp32s3",
-            firmware: "neuroyams-lab-fw",
-            version: VERSION_FW,
-            commit: if COMMIT.is_empty() { None } else { Some(COMMIT) },
+            firmware: i.firmware,
+            version: i.version,
+            commit: if i.commit.is_empty() { None } else { Some(i.commit) },
             chip: "esp32s3",
-            revision: Some(self.revision.clone()),
-            flash_bytes: None, // esp-hal no expone el tamaño de flash: no se inventa
-            psram_bytes: self.psram_bytes,
-            cpu_mhz: hw::cpu_mhz(),
+            revision: i.revision.clone(),
+            flash_bytes: i.flash_bytes, // None si la plataforma no lo lee: no se inventa
+            psram_bytes: i.psram_bytes,
+            cpu_mhz: self.plat.cpu_mhz(),
             max_carga: MAX_CARGA,
             max_tensor_bytes: MAX_TENSOR_BYTES,
-            motores: self.motores.iter()
-                .map(|m| JMotor { nombre: m.nombre(), tipo: m.tipo(), modelos: m.modelos() })
-                .collect(),
+            motores,
+            plataforma: i.plataforma,
+            componentes: i.componentes.iter().map(|(k, v)| (*k, v.as_str())).collect(),
+            modelos,
             secuencia_ref: ref_,
+        }
+    }
+
+    /// Memoria actual de la plataforma y del motor `idx`.
+    fn memoria(&self, idx: usize) -> JMemoria {
+        let m: MemoriaMotor = self.motores[idx].memoria();
+        JMemoria { sram_libre: self.plat.sram_libre(), psram_libre: self.plat.psram_libre(),
+                   arena_total: m.arena_total, arena_bytes: m.arena_bytes,
+                   scratch_bytes: m.scratch_bytes, persistente_bytes: m.persistente_bytes }
+    }
+
+    /// Reenvía como `LOG` los mensajes del runtime del motor `idx` (suprimidos en benchmark).
+    fn reenviar_mensajes(&mut self, idx: usize) {
+        for m in self.motores[idx].mensajes() {
+            let texto = format!("{}: {}", self.motores[idx].nombre(), m.trim_end());
+            self.log(&texto);
         }
     }
 
@@ -573,12 +719,12 @@ impl Sesion {
         JTelemetria {
             origen: "esp32s3",
             sintetico: false,
-            uptime_us: hw::uptime_us(),
-            ciclos: self.ciclos.leer(),
-            cpu_mhz: hw::cpu_mhz(),
-            sram_libre: hw::sram_libre(),
+            uptime_us: self.plat.uptime_us(),
+            ciclos: self.ciclos.actualizar(self.plat.ccount()),
+            cpu_mhz: self.plat.cpu_mhz(),
+            sram_libre: self.plat.sram_libre(),
             sram_minima: self.sram_minima,
-            psram_libre: hw::psram_libre(),
+            psram_libre: self.plat.psram_libre(),
             tramas_rx: self.dec.stats.tramas,
             tramas_tx: self.emisor.secuencia,
             errores_crc: self.dec.stats.errores_crc,
