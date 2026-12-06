@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-05",
+  "host": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "compilador": "clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)",
+  "commits": {
+    "tflite-micro": "c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0",
+    "esp-tflite-micro": "131773e66a9860ae88a32bde952676af4615f338",
+    "esp-nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6"
+  },
+  "sha256_fuentes": {
+    "shim_scratch": "0f9dc0d2f94b95c656bd05959e0ecfb21d4c3cdf2e7fcbde5d9d72b55510abe9",
+    "shim_planificador": "917aeb5aec7d5b8ce1ea724413a75ea93c9a3e97ca4a0d10e82384c2c87de59a",
+    "esp_nn_scratch_sizes_esp32s3.c": "9a4e2ce43c7f4bb7e11bd7813d6a946c3e8624547697d5f79efabdeee5a7c740",
+    "esp_nn_conv_dispatch_esp32s3.h": "8d88ff64b94b0a7b42d31c462287d57f549fca001b0e2569e949b093da543faf",
+    "esp_nn_conv_1x1_panel_esp32s3.h": "fb507735698f363edddbcfbb17e9ce123ba7207e3a33e56bbb1ee148efa4e1ba",
+    "greedy_memory_planner.cc": "3ecf2b6e2561dc58218eb1f8a294ec0a3da35f40f4b2ebf877093cdf1a5a30e4",
+    "greedy_memory_planner.h": "aa58f184fb63e3e1a2308c0e6d157f7addd95ab786b44789432642717332c22f",
+    "glue_conv.cc": "ed575b57c53425c13babb7be8a2db8766ded3df80f69fe47e68cb6054cd873c7",
+    "glue_depthwise_conv.cc": "a8dbfd3804d11979eda7e4a2f990e555daaa2720879ef73520d704c656cc3b46",
+    "glue_softmax.cc": "216f20541d775b19c2faf0ce2b1e32b45747da8d2a662b076d5c29729255f239",
+    "reduce_common.cc": "09256c70c33453e74fa81d3177368cc906434cc0f67172fa9bd82785831623df"
+  },
+  "comandos": {
+    "64K": "clang -O1 -shared -I <LAB>\\upstream\\esp-nn\\include -I <LAB>\\upstream\\esp-nn\\src\\convolution -I <LAB>\\upstream\\esp-nn\\src\\common -DCONFIG_ESP32S3_DATA_CACHE_SIZE=65536 <LAB>\\CLAUDE1-WORKSPACE\\scripts\\vision\\arena_tflm_esp_nn_scratch.c <LAB>\\upstream\\esp-nn\\src\\convolution\\esp_nn_scratch_sizes_esp32s3.c -o <COMPILACION>\\scratch_64K.dll",
+    "32K": "clang -O1 -shared -I <LAB>\\upstream\\esp-nn\\include -I <LAB>\\upstream\\esp-nn\\src\\convolution -I <LAB>\\upstream\\esp-nn\\src\\common -DCONFIG_ESP32S3_DATA_CACHE_SIZE=32768 <LAB>\\CLAUDE1-WORKSPACE\\scripts\\vision\\arena_tflm_esp_nn_scratch.c <LAB>\\upstream\\esp-nn\\src\\convolution\\esp_nn_scratch_sizes_esp32s3.c -o <COMPILACION>\\scratch_32K.dll",
+    "host": "clang -O1 -shared -I <LAB>\\upstream\\esp-nn\\include -I <LAB>\\upstream\\esp-nn\\src\\convolution -I <LAB>\\upstream\\esp-nn\\src\\common <LAB>\\CLAUDE1-WORKSPACE\\scripts\\vision\\arena_tflm_esp_nn_scratch.c <LAB>\\upstream\\esp-nn\\src\\convolution\\esp_nn_scratch_sizes_esp32s3.c -o <COMPILACION>\\scratch_host.dll",
+    "planificador": "clang++ -std=c++17 -O1 -shared -I <LAB>\\upstream\\tflite-micro <LAB>\\CLAUDE1-WORKSPACE\\scripts\\vision\\arena_tflm_esp_nn_planner.cc <LAB>\\upstream\\tflite-micro\\tensorflow\\lite\\micro\\memory_planner\\greedy_memory_planner.cc -o <COMPILACION>\\planificador.dll"
+  },
+  "alineacion": 16,
+  "variantes_cache": {
+    "64K": 65536,
+    "32K": 32768,
+    "host": null
+  },
+  "modelos": {
+    "mcunet-in0": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+    "mcunet-in1": "bf14b8de64caba8630086250b4c6ee660c222d8e48ce3e8c791d0a402e15ef73",
+    "mcunet-in2": "38c5d0794fa40196cb5c8da4fc64b116a33f448f3db721458916b54b1e4a11fb",
+    "mcunet-in3": "780563f544bccba413b1ee4e051159996ac8b5be39eba8bb38761a51b58a07d1",
+    "mcunet-in4": "1ad36261efdc5185d5236e7f8306a9481d9044c56cbb72f9230fbc67ba13545e",
+    "mcunet-vww0-oficial": "4676b97e2fe775929b1538446a120173ab0e1a0f94a1d81e7322f09fee9b3d1d",
+    "mcunet-vww1-oficial": "d878916e93f59e63949ce9b8e1a585382d466d3b94d751b9f1628a7753e03c24",
+    "mcunet-vww2-oficial": "5180674a058b7c7b627a4142b4c6b194382e6df05ad8c8eb40a86aab8c1c7986",
+    "mbv2-w035-r144": "00c87d2a5f2d96deb7a7e8afe000b786e5198384ab66f21c714dd3ed43d00f8c",
+    "proxyless-w03-r176": "8cfa09445a43c8eb51b94685b72a4aa1c0318865af03636f3f81bcf7042dacc7",
+    "micronets-vww2-oficial": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+    "micronets-vww3-oficial": "121956b236b8567a723179e1a53ad4baf5253199b7b5be0268260814d9901d2c",
+    "micronets-vww4-oficial": "5e76364e80c45776b735563679d45f611cab7ce7fef2ec4e2db088afe009ccae",
+    "nanou-botanicgarden": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+    "nanou-tinyagri": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+    "person-detect-tflm": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+    "mobilenetv2-wv": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+    "tinyengine-mcunetv2-large": "3dedeab64f5a2c03455e9af783a0195f7e4aad47e67b42c383c6954944a4e4af"
+  }
+}
