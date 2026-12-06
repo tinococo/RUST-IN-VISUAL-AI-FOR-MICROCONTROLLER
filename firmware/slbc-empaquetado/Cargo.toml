@@ -1,0 +1,8 @@
+[package]
+name = "slbc-empaquetado"
+version = "0.1.0"
+edition = "2021"
+description = "Experimento aislado: condiciones de exactitud del empaquetado de operandos de baja precisión en una multiplicación entera (SLBC de MCU-MixQ, paper #17)"
+publish = false
+
+[dependencies]
