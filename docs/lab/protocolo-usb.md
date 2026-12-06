@@ -189,7 +189,16 @@ El host envía cada `TENSOR_FRAGMENTO` con `REQUIERE_ACK` y no envía el siguien
 - Si la alteración caía en el `inicio`, la trama entera se perdía sin error de CRC; si caía a mitad de trama, el CRC la rechazaba.
 - Se perdió entre el 1 y el 11 % de las tramas de 16 KB.
 - Con un ACK por trama no se perdió ninguna de 600, y el caudal fue el mismo (unos 750 kB/s).
-- La causa no está determinada. Se descartaron la PSRAM, la RAM *reclaimed* y la reasignación del búfer de recepción (ver el diario del 2026-12-06).
+- Se descartaron la PSRAM, la RAM *reclaimed* y la reasignación del búfer de recepción (ver el diario del 2026-12-06).
+
+**Causa, investigada el mismo día ([Causa del fallo USB](causa-fallo-usb.md)):**
+
+- 2601 de los 2602 prefijos alterados son paquetes de transferencias de control USB con su CRC16 válido: SETUP de `GET_LINE_CODING`, `SET_LINE_CODING` y `SET_CONTROL_LINE_STATE`, datos de line coding y paquetes de longitud cero.
+- Los generaba el host. En Windows, pyserial 3.5 llama a `SetCommState` en cada asignación de `ser.timeout`, y el transporte la hacía en cada lectura.
+- Con el firmware esp-hal en ráfaga, las pérdidas aparecen solo con transferencias de control: 0/300 sin ellas frente a 22, 60 y 10 de 300 con ellas.
+- Con el firmware ESP-IDF no hubo pérdidas en ninguna condición.
+
+El transporte ya no reconfigura el puerto al leer. El ACK por fragmento y el CRC siguen siendo obligatorios, porque otras transferencias de control (de otro programa, de DTR/RTS o del sistema) pueden seguir llegando.
 
 Los contadores del decodificador del dispositivo (`errores_crc`, `tramas_perdidas`, `cabeceras_invalidas`, `timeouts` y `bytes_consola` en `TELEMETRIA`) permiten detectar el fenómeno.
 

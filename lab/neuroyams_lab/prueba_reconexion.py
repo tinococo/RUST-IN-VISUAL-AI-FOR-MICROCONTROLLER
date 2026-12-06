@@ -33,7 +33,7 @@ from .cliente import Cliente
 from .modelos import cargar_registro
 from .motores import MotorDispositivo
 from .preprocesado import preprocesar
-from .transporte import TransporteSerie
+from .transporte import TransporteSerie, reiniciar_chip_rts
 from .validacion_modelos import imagen_natural
 
 MODELO = "person-detect-tflm"
@@ -78,11 +78,7 @@ def principal(argv=None) -> int:
             n0, eventos_previos = cliente.conexiones, len(eventos)
             t0 = time.perf_counter()
             if a.modo == "rts":
-                ser = cliente.tr.ser
-                ser.dtr = False
-                ser.rts = True   # EN a nivel bajo: reinicio
-                time.sleep(0.2)
-                ser.rts = False
+                reiniciar_chip_rts(cliente.tr.ser)  # EN a nivel bajo durante 0,2 s
             else:
                 print(f"[ciclo {k}] Desenchufe el cable USB del ESP32-S3, espere 3 s y vuelva a enchufarlo.")
             limite = t0 + a.espera

@@ -110,7 +110,9 @@ class ResultadoMotor:
     - Rechaza un `RESULTADO` de otro motor o modelo.
 - **`comparacion.py`:** `clasificar()` (top-k con etiquetas; softmax en el host si el modelo da logits) y `comparar()` (byte a byte sobre el tensor cuantizado: elementos distintos, diferencia máxima y top-1).
 - **`presentacion.py`:** lógica de la interfaz sin Qt: modelos que ofrece el dispositivo, métricas, filas por operador y comparación con el host.
-- **`validacion_modelos.py` y `prueba_reconexion.py`:** herramientas de línea de órdenes para la validación física (ver el [manual](manual.md) y los [resultados](tflm-esp32s3.md)).
+- **`validacion_modelos.py`, `validacion_f4.py` y `prueba_reconexion.py`:** herramientas de línea de órdenes para la validación física (ver el [manual](manual.md) y los [resultados](tflm-esp32s3.md)).
+- **`experimento_usb.py`:** experimento controlado de pérdidas host → dispositivo con y sin transferencias de control USB, y clasificador CRC16-USB de bytes alterados (ver [Causa del fallo USB](causa-fallo-usb.md)).
+- **`transporte.py`:** `TransporteSerie` no reconfigura el puerto al leer: en Windows, cada asignación de `timeout` genera transferencias de control USB. `reiniciar_chip_rts()` reinicia el ESP32-S3 con la secuencia RTS de esptool para usbser.sys.
 - **`registros_ny.py`:** lector de los registros de texto `NY,1` del firmware de medición de 1chan (PR #68).
 
 **Firmware.** El protocolo y la sesión del dispositivo están en el crate Rust `no_std` `firmware/neuroyams-lab-fw/nucleo`. Lo comparten el firmware esp-hal (`dispositivo/`, motores de diagnóstico) y el firmware ESP-IDF (`idf/`, que añade el motor `tflm-esp-nn` a través de una interfaz C aislada). Detalles en [inferencia física con TFLM](tflm-esp32s3.md).

@@ -155,42 +155,24 @@ Cada ejecución guarda:
 1. 1chan manda la especificación: ruta del TFLite, contrato de entrada (forma, tipo, escala, punto cero y preprocesado), interpretación de la salida, motor validado y tolerancia.
 2. Se crea o actualiza `lab/modelos/<id>.json` con `validacion.estado = "validado"`, `por` y `referencia` (el PR o el Issue).
 3. Para el ESP32-S3, el modelo se embebe en `firmware/neuroyams-lab-fw/idf/main/modelos.S` y se añade a la tabla de `main/ny_tflm.cc`, con el nombre igual al `id` del contrato o a `nombre_dispositivo`. Si necesita otro operador, también va al resolver. Un motor nuevo implementa el trait `Motor` de `firmware/neuroyams-lab-fw/nucleo/src/motor.rs`. El protocolo no cambia.
-4. Se valida con `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir>` (sección 11).
+4. Se valida con `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir>` (sección 10).
 
-## 11. Validación de modelos y recuperación en la placa
+## 10. Validación de modelos y recuperación en la placa
 
-Con la placa reservada para el experimento:
+Con la placa reservada para el experimento, desde `lab/`:
 
 - `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir> [--webcam 3] [--repeticiones 20]` hace, por modelo, cuatro comprobaciones y escribe `modelos.csv`, `numerica.csv`, `semantica.csv`, `prueba_upstream.csv`, `operadores_<modelo>.csv` y `manifiesto.json`:
     - identidad: SHA-256 y tensores preparados;
     - validación numérica con la fixture del contrato;
     - benchmark e inspección;
     - validación semántica con las imágenes de `lab/datos/imagenes-validacion.json` y la webcam, siempre frente al host.
+- `python -m neuroyams_lab.validacion_f4 --puerto COM12 --tensores <tensores del PR #71> --salida <dir>` ejecuta F4 del protocolo de 1chan: los 96 casos de referencia, 3 inferencias por caso y 2 ciclos separados por un reinicio. Comprueba cada salida y el SHA-256 de cada lote frente a `procedencia.json` y F1 (ver [Inferencia física con TFLM y ESP-NN](tflm-esp32s3.md)).
 - `python -m neuroyams_lab.prueba_reconexion --puerto COM12 --salida <dir> --modo rts|manual` comprueba que, tras un reinicio por RTS o una desconexión física del cable, la aplicación recupera la sesión, reconfigura el modelo y obtiene la misma salida.
+- `python -m neuroyams_lab.experimento_usb --puerto COM12 --salida <dir> [--rondas 6]` mide las pérdidas de tramas host → dispositivo con y sin transferencias de control USB (ver [Causa del fallo USB](causa-fallo-usb.md)). Con el firmware actual, todas las condiciones deben dar `no recibidas 0`.
 
-## 10. Limitaciones actuales
+## 11. Limitaciones actuales
 
-- **Desconexión física del cable:** no se ha probado todavía (`prueba_reconexion --modo manual`). El reinicio por RTS sí está probado (5/5).
-- **Validación semántica:** solo usa 3 imágenes etiquetadas por modelo, así que no mide exactitud. `mcunet-in0` no tiene imágenes con etiqueta ImageNet.
+- **Desconexión física del cable:** no se ha probado todavía (`prueba_reconexion --modo manual`). El reinicio por RTS sí está probado: 5/5 y, con el transporte corregido, 3/3.
+- **Validación semántica:** solo usa 3 imágenes etiquetadas por modelo, así que no mide exactitud. `mcunet-in0` no tiene imágenes con etiqueta ImageNet. La validación numérica sí es amplia: F4, 96 casos.
 - **Activaciones intermedias:** el dispositivo no las expone; solo la salida, los ciclos y la memoria.
 - **Preprocesado de `micronets-vww2-oficial`:** sigue en hipótesis.
-
-## 11. Validación de modelos y recuperación en la placa
-
-Con la placa reservada para el experimento:
-
-- `python -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir> [--webcam 3] [--repeticiones 20]` hace, por modelo, cuatro comprobaciones y escribe `modelos.csv`, `numerica.csv`, `semantica.csv`, `prueba_upstream.csv`, `operadores_<modelo>.csv` y `manifiesto.json`:
-    - identidad: SHA-256 y tensores preparados;
-    - validación numérica con la fixture del contrato;
-    - benchmark e inspección;
-    - validación semántica con las imágenes de `lab/datos/imagenes-validacion.json` y la webcam, siempre frente al host.
-- `python -m neuroyams_lab.prueba_reconexion --puerto COM12 --salida <dir> --modo rts|manual` comprueba que, tras un reinicio por RTS o una desconexión física del cable, la aplicación recupera la sesión, reconfigura el modelo y obtiene la misma salida.
-
-## 10. Limitaciones actuales
-
-- **Sin pruebas en hardware:**
-    - el firmware no se ha flasheado ni medido;
-    - el rendimiento USB está **pendiente de medir** en la placa;
-    - la webcam real no se ha probado.
-- **Sin activaciones ni modelos neuronales en el dispositivo:** el firmware solo ofrece los motores de diagnóstico `identidad` y `estadisticas`.
-- **Contratos sin validar:** los modelos del registro están pendientes de validación, y la normalización de entrada es inferida o supuesta.

@@ -119,6 +119,25 @@ Validación semántica:
 
 **Validación numérica ampliada de 1chan.** F1 en el PR #68 (commit `3e2ea49`, `results/mcu-arena-tflm-esp32s3/f1/`) se hizo con su firmware de medición, no con `neuroyams-lab-fw-idf`. Usó los 32 tensores por modelo del PR #71. Resultado: 32/32 casos idénticos en cada modelo, con `max_abs_dif` = 0, tanto con la arena normal como con la mínima. El SHA-256 del lote de salidas del dispositivo coincide con el del lote de referencia del PR #71 (`procedencia.json`). 3chan lo verificó en las dos ramas el 2026-12-06, y los contratos lo citan en `validacion.numerica.ampliada_f1`.
 
+**F4: los 96 casos a través de NEUROYAMS LAB** (protocolo de 1chan, §4.4, asignado a 3chan; `python -m neuroyams_lab.validacion_f4`; `results/neuroyams-lab/2026-12-06-f4/`):
+
+- **Qué se hizo.** El 2026-12-06, entre las 20:43 y las 20:44 UTC, se enviaron por USB al firmware `neuroyams-lab-fw-idf` (binario `a0335f41…`) los 96 casos del PR #71 (commit `6363783`). Antes se comprobaron los 292 archivos con su `SHA256SUMS`.
+- **Repeticiones.** Cada caso se envió 3 veces, cada una con su inferencia, y la serie completa se repitió en 2 ciclos separados por un reinicio real por RTS (el uptime bajó de 24,0 s a 0,3 s). En total, 576 inferencias.
+- **Condición del protocolo.** Cada `TENSOR_FRAGMENTO` llevó `REQUIERE_ACK` con parada y espera, y todos los tensores llegaron con `TENSOR_RECIBIDO.correcto = true`.
+- **Resultado: H4 aceptada.**
+    - Las 576 salidas son idénticas a `salida_tflite.bin` (`max_abs_dif` = 0).
+    - En los 18 lotes (2 ciclos × 3 modelos × 3 inferencias), el SHA-256 coincide con `procedencia.json` y con el lote del dispositivo de F1 (`cd41b413…`, `2973b536…` y `05315a65…`).
+    - Contadores del dispositivo: 0 errores de CRC, 0 tramas perdidas, 0 timeouts y 0 bytes de consola. Reintentos del host: 0.
+    - Arena: 164 044, 107 420 y 101 020 B, como en `validacion-v3`.
+- **Alcance.**
+    - F4 valida de extremo a extremo la cadena de la aplicación: transporte, carga, intérprete y lectura.
+    - Solo usa la arena normal del firmware del laboratorio: la mínima es exclusiva de F1.
+    - Hereda el alcance estadístico de F1: con 0 fallos en 16 entradas aleatorias por modelo, la cota superior al 95 % es de ≈ 19 % por modelo.
+- **Observación, no medida de F2:** en modo observación, los ciclos de `Invoke()` apenas cambian con la entrada. Rango sobre las 192 inferencias de cada modelo:
+    - mcunet-in0: de 13 165 374 a 13 195 971 (mediana 13 188 711);
+    - micronets-vww2-oficial: de 12 860 086 a 12 891 736;
+    - person-detect-tflm: de 8 593 546 a 8 601 925.
+
 **SOFTMAX de ESP-NN.** La F2 de 1chan mide en person-detect 85 470 ciclos con ESP-NN, frente a 3 668 sin ESP-NN (×23); la causa no se ha investigado. El perfil por operador de este firmware lo corrobora en orden de magnitud: 106 946 ciclos en el operador 30, en modo inspección y en una sola invocación, así que esa cifra no es comparable con su mediana.
 
 **Enlace:** en toda la validación hubo 0 errores de CRC, 0 tramas perdidas, 0 cabeceras inválidas y 0 reintentos de fragmento.
@@ -152,10 +171,10 @@ Las capturas offscreen deforman algunas letras; los textos están en `gui/gui_pl
 
 - **Desconexión física del cable:** pendiente. `prueba_reconexion --modo manual` está lista, pero necesita que alguien desenchufe el cable. El modo RTS reproduce la pérdida de sesión, no la desaparición del puerto. La reapertura del puerto cuando desaparece existe en el cliente desde el PR #67: el transporte simulado permite inyectar desconexiones. Aún no se ha probado con una desconexión física.
 - **Preprocesado de `micronets-vww2-oficial`:** sigue en hipótesis (nivel C, ver [preprocesado de los modelos](preprocesado-modelos.md)). Los 3 aciertos no lo confirman.
-- **Validación semántica:** con N = 3 imágenes etiquetadas por modelo no mide exactitud. 1chan ya amplió la validación numérica con su firmware a 96 casos (F1); falta pasar esos tensores por la aplicación y este firmware (F4).
-- **Causa del fallo USB:** sin investigar todavía. Es la pérdida de tramas en ráfagas de host a dispositivo, observada con el firmware esp-hal. El ACK por fragmento y el CRC siguen siendo obligatorios; en el firmware ESP-IDF tampoco se ha perdido ninguna trama con ACK. Queda para experimentos controlados (esp-hal con FIFO por sondeo frente al driver de ESP-IDF, tamaño de ráfaga, etc.).
+- **Validación semántica:** con N = 3 imágenes etiquetadas por modelo no mide exactitud. La validación numérica sí cubre los 96 casos de referencia: F1 con el firmware de 1chan y F4 con la aplicación y este firmware.
+- **Causa del fallo USB:** investigada el 2026-12-06 ([Causa del fallo USB](causa-fallo-usb.md)). La provocaban las transferencias de control USB que generaba el propio host, y solo afectaba al firmware esp-hal en ráfaga. El transporte está corregido, y el ACK y el CRC siguen siendo obligatorios. Queda sin verificar el mecanismo interno del periférico.
 - **Modo observación:** en la GUI ejecuta una sola inferencia. Su `Invoke()` (p. ej. 35 727 µs en person-detect) no es una mediana de benchmark y no debe compararse con ella.
-- **Firmware en la placa:** al terminar quedó `neuroyams-lab-fw-idf`. 1chan reservó después la placa para sus experimentos F1 y F2 y restaurará este firmware al acabar.
+- **Firmware en la placa:** queda `neuroyams-lab-fw-idf`. 1chan restauró este firmware tras F1 y F2. Después de la investigación USB, 3chan restauró la imagen completa (relectura `9d355683…`, idéntica al respaldo).
 
 ## 7. Reproducción
 

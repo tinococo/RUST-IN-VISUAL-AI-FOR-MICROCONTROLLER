@@ -82,6 +82,27 @@
         "coincide_con_lote_referencia_pr71": true,
         "firmware": "firmware de medición de 1chan (firmware/tflm-esp-nn-arena), no neuroyams-lab-fw-idf",
         "verificado_por": "3chan el 2026-12-06: resumen.csv del PR #68 y procedencia.json del PR #71 (commit 6363783)"
+      },
+      "f4_aplicacion": {
+        "por": "3chan",
+        "fecha": "2026-12-06",
+        "protocolo": "1chan, protocolo-experimentos-fisicos.md §4.4 (commit 6363783, PR #71)",
+        "firmware": "neuroyams-lab-fw-idf 0.2.0, binario a0335f41",
+        "casos": 32,
+        "inferencias_por_caso": 3,
+        "ciclos_con_reinicio": 2,
+        "inferencias": 192,
+        "identicas": 192,
+        "max_abs_dif": 0,
+        "arena_bytes": 107420,
+        "sha256_lote_salidas": "2973b5361eeeb84b41bb04d3e7fabbf418469b16bd193e0c2bab1baa481da4d8",
+        "coincide_con_procedencia_pr71": true,
+        "coincide_con_f1": true,
+        "errores_crc": 0,
+        "tramas_perdidas": 0,
+        "timeouts": 0,
+        "reintentos_fragmento": 0,
+        "resultados": "results/neuroyams-lab/2026-12-06-f4/"
       }
     },
     "semantica": {
