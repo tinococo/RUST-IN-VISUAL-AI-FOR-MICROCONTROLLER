@@ -87,15 +87,16 @@ Se contrastó a mano con la Tabla I del paper, renderizada desde el PDF:
 | Canales del decoder | 16→8, 8→4 y 4→1 | 16, 8 y 4 a 15×20, 30×40 y 60×80, más una 1×1 de 4→1 | **No** |
 | Parámetros (Tabla IV) | 3357 | 3351 entrenables + 6 constantes de `RESIZE` = 3357 | Sí |
 
-El TFLite publicado coincide con la Tabla IV, pero sus canales del decoder están desplazados una etapa respecto a la Tabla I. Los presets oficiales del paper (`config/presets/botanicgarden-paper.yaml` y `tinyagri-paper.yaml`) declaran `filters: [4, 8, 16]`, `bottleneck: 16` y `decoder_filters: [16, 8, 4]`, igual que el TFLite. **La discrepancia está, por tanto, en la columna de canales del decoder de la Tabla I**, no en el modelo publicado.
+El TFLite publicado coincide con la Tabla IV, pero sus canales del decoder están desplazados una etapa respecto a la Tabla I. Los presets oficiales del paper (`config/presets/botanicgarden-paper.yaml` y `tinyagri-paper.yaml`) declaran `filters: [4, 8, 16]`, `bottleneck: 16` y `decoder_filters: [16, 8, 4]`, igual que el TFLite. Además, `create_nano_u` (`src/nanou/architectures.py`) construye exactamente la secuencia reconstruida: dos DW-sep por etapa, MaxPool 2×2, 2×2 y 3×2, UpSampling 3×2, 2 y 2, y un decoder con `filters[2]`, `filters[1]` y `filters[0]`. Ni siquiera usa `decoder_filters`. **La arquitectura queda validada contra el código y el preset oficiales; la discrepancia está en la columna de canales del decoder de la Tabla I.**
 
 **Salida.** El grafo termina en logits, sin `LOGISTIC`. El código evalúa con `from_logits=True` y umbral 0,5 (`src/nanou/distill.py`). Como σ es monótona, $\sigma(x) > 0{,}5 \iff x > 0 \iff q > z_{out}$: en el dispositivo, la máscara binaria es una comparación entera con el punto cero, sin evaluar la sigmoide.
 
 ### MicroNets, `mobilenetv2-wv` y MCUNetV2
 
-No hay configuración legible por máquina. La arquitectura queda reconstruida, pero «parcial»:
+No hay configuración legible por máquina:
 
-- **MicroNet-VWW-2/3/4:** 17 bloques con 7, 8 y 5 residuales.
+- **MicroNet-VWW-2: validada a mano contra la Figura 6(b) del paper**, renderizada desde el PDF. La figura describe la arquitectura para la MCU pequeña, con entrada 50×50×1: conv 3×3×12, 19 IBN, conv 1×1×128, AvgPool 2×2 y conv 1×1×2. Coinciden los filtros de expansión y compresión de los 19 IBN y todas las dimensiones de tensor. Esto incluye los residuales con relleno de canales, como IBN 28,20 → 13×13×24. Del archivo del ML-zoo (`vww2_50_50_INT8`) también coincide el SHA-1 con su README (`5d887ca4…`).
+- **MicroNet-VWW-3 y VWW-4:** no aparecen en la Figura 6. Quedan reconstruidas, pero «parciales». Tienen 17 bloques con 8 y 5 residuales.
 - **`mobilenetv2-wv`:** 17 bloques con 11 residuales. Uno más que la MobileNetV2 estándar porque, con anchura 0,25 y canales múltiplos de 8, el primer bloque pasa de 8 a 8 canales con stride 1 y admite atajo.
 - **`tinyengine-mcunetv2-large`:** 16 bloques, 10 residuales y 13 con SE. El SE está implementado como:
     1. Dos `MEAN` separables: primero sobre W y después sobre H.
@@ -144,7 +145,7 @@ Con esa convención, las cifras de la Tabla IV de Nano-U se reproducen exactamen
 
 ### MicroNets: Mops = 2×MAC
 
-La definición se infiere de VWW-3 y VWW-4: una multiplicación y una suma por MAC. VWW-2, en cambio, discrepa un 18,6 %. El archivo de `ARM-software/ML-zoo` es `vww2_50_50_INT8`, con entrada de 50×50×1. Puede ser una versión distinta de la del paper. No se resuelve aquí.
+La definición se infiere de VWW-3 y VWW-4: una multiplicación y una suma por MAC. VWW-2, en cambio, discrepa un 18,6 %, aunque su arquitectura es idéntica a la de la Figura 6(b). Por tanto, la discrepancia no es arquitectónica. Dos veces los MAC de las convoluciones 1×1 de VWW-2 dan 5,35 M, que redondea a los 5,3 publicados. Es **compatible** con que esa fila omita las depthwise y la primera convolución, pero no está verificado.
 
 ## 4. Campo receptivo y distribución de la memoria
 

@@ -37,6 +37,11 @@ date: 2026-12-05
     - El checkpoint publicado como «imagenet» es un detector SSD de dos escalas con backbone EtinyNet-1.0, verificado por formas: 438 272 pesos de backbone, idénticos al análisis.
     - La cifra «477 K» no se reproduce.
 
+## Contraste manual
+
+- **MicroNet-VWW-2** coincide bloque a bloque con la Figura 6(b) del paper. Su discrepancia de Mops no es, por tanto, arquitectónica: 2× los MAC de las 1×1 dan 5,35 M frente a los 5,3 publicados, una hipótesis compatible sin verificar.
+- **Nano-U** coincide con `create_nano_u` y con el preset oficial: arquitectura validada.
+
 ## Estado actualizado
 
 `estado-modelos.csv` pasa a «validado» en arquitectura para 14 modelos, y en matemática para MbV2, Proxyless, Nano-U y MicroNet-VWW-4. El HTML no se regeneró: `estado_modelos.py` solo lo escribe si se pasa `--html`.

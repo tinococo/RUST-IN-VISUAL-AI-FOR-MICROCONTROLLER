@@ -75,6 +75,8 @@ def arquitectura_y_matematica(nombre, recon, cifras, previa_arq, previa_mat):
     if coinc and coinc.split("/")[0] == coinc.split("/")[1]:
         arq = ("validado", f"Secuencia de {coinc.split('/')[1]} unidades igual a la configuración JSON oficial "
                            f"{r['config_oficial']} (reconstruccion-arquitecturas)")
+    elif r.get("contraste_manual_valida") == "True":
+        arq = ("validado", "Secuencia de bloques contrastada a mano: " + r["contraste_manual"])
     elif r and r.get("clase", "").startswith(("directa", "familia")):
         arq = ("parcial", f"{r['bloques']} bloques, {r['residuales']} residuales, {r['bloques_se']} SE y campo receptivo "
                           "reconstruidos; " + (r.get("contraste_manual") or "sin configuración oficial con la que contrastar"))

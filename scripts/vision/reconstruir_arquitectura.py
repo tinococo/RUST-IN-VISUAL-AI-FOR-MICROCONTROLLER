@@ -67,16 +67,24 @@ PUBLICADO = [
     ("person-detect-tflm", "capas", 30, "", "MicroFlow, Tabla 3"),
 ]
 
-# Contraste manual de la secuencia reconstruida con las tablas o figuras del paper (sin configuración legible).
+# Contraste manual de la secuencia reconstruida con el código, los presets o las figuras del paper cuando no hay
+# configuración legible por máquina: (texto, ¿valida la arquitectura completa?).
 CONTRASTE_MANUAL = {
-    "nanou-botanicgarden": "Tabla I de Nano-U: coinciden encoder (3→4→8→16, MaxPool 2×2, 2×2 y 3×2), bottleneck "
-                           "(16→16 a 5×10, DW-sep) y upsampling NN (3×2, 2×2, 2×2); no coinciden los canales del decoder "
-                           "(TFLite 16, 8 y 4 a 15×20, 30×40 y 60×80, más 1×1 de 4→1; Tabla I: 16→8, 8→4 y 4→1). La Tabla IV "
-                           "(3357 parámetros) sí coincide con el TFLite. Salida en logits: sin LOGISTIC en el grafo",
-    "person-detect-tflm": "mobilenet-v1.md: 14 DEPTHWISE_CONV_2D y 14 CONV_2D 1×1; la primera depthwise (multiplicador 8 "
-                          "sobre 1 canal) equivale a una convolución estándar 3×3 de 1→8",
+    "nanou-botanicgarden": (
+        "Igual a create_nano_u (upstream/Nano-U@db997ca, src/nanou/architectures.py) con el preset del paper "
+        "(filters [4, 8, 16], bottleneck 16): dos DW-sep por etapa, MaxPool 2×2, 2×2 y 3×2, UpSampling 3×2, 2 y 2, decoder "
+        "16, 8 y 4 y salida 1×1 de 4→1 en logits. La Tabla I del paper difiere en los canales del decoder (16→8, 8→4, 4→1)",
+        True),
+    "micronets-vww2-oficial": (
+        "Igual a la Figura 6(b) de MicroNets (VWW-2, MCU pequeña): conv 3×3×12, 19 IBN con sus filtros de expansión y "
+        "compresión, residuales con relleno de canales, conv 1×1×128, AvgPool 2×2 y conv 1×1×2, con todas las dimensiones "
+        "de tensor iguales", True),
+    "person-detect-tflm": (
+        "mobilenet-v1.md: 14 DEPTHWISE_CONV_2D y 14 CONV_2D 1×1; la primera depthwise (multiplicador 8 sobre 1 canal) "
+        "equivale a una convolución estándar 3×3 de 1→8", False),
 }
 CONTRASTE_MANUAL["nanou-tinyagri"] = CONTRASTE_MANUAL["nanou-botanicgarden"]
+CONTRASTE_MANUAL["micronets-vww2-50"] = CONTRASTE_MANUAL["micronets-vww2-oficial"]
 
 INTERFAZ = {"QUANTIZE", "DEQUANTIZE"}
 POOLS = {"AVERAGE_POOL_2D", "MAX_POOL_2D"}
@@ -482,7 +490,8 @@ def principal():
                  frac_paso_pico=round(pico["paso"] / len(g["ops"]), 3),
                  paso_rf_cubre_entrada=cubre["paso"] if cubre else "", frac_MAC_tras_cubrir=round(mac_tras, 3), frac_parametros_2a_mitad=round(frac_p_2a_mitad, 3),
                  bloques_se=sum(1 for f in filas_u if f["tipo"].endswith("+SE")),
-                 firma=firma, firma_arquitectonica=firma_arq, contraste_manual=CONTRASTE_MANUAL.get(nombre, ""),
+                 firma=firma, firma_arquitectonica=firma_arq, contraste_manual=CONTRASTE_MANUAL.get(nombre, ("", False))[0],
+                 contraste_manual_valida=CONTRASTE_MANUAL.get(nombre, ("", False))[1],
                  secuencia=firma_txt)
         if nombre in CONFIG_OFICIAL:
             seq_o, res_o = secuencia_oficial(CONFIG_OFICIAL[nombre])
