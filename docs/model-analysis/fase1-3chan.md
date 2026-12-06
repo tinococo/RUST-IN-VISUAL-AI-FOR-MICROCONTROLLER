@@ -107,6 +107,58 @@ En los 10 modelos:
     - El resto de los modelos de la comunidad está entre el 0 % y el 7,4 %, y ColabNAS en el 0 %.
 - **`wv-cezar`** necesita 256 508 B de arena. No cabe en la arena estática de 245 760 B del firmware de medición.
 
+## EtinyNet: grafo INT8 con pesos sintéticos
+
+EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, así que no se usan sus pesos. Para estudiar su **grafo, arena y compatibilidad** con TFLM y ESP-NN, se construyó un TFLite INT8 con **pesos sintéticos**. **No sirve para medir la exactitud.**
+
+**Método:**
+
+1. **Arquitectura.** `scripts/vision/modelos_keras/etinynet.py` reproduce `etinynet.py` (`aztc/EtinyNet@d3270389`, MXNet Gluon) capa a capa:
+    - el mismo orden, convolución → ReLU → BatchNorm;
+    - el padding simétrico de Gluon: en stride 2, `ZeroPadding2D(1)` más `valid`;
+    - los mismos atajos y canales.
+2. **Comprobación con el cálculo analítico del PR #57:** parámetros y MAC coinciden **exactamente** en las tres anchuras.
+
+    | m | Entrenables | Con estadísticas BN | MAC |
+    |---|---:|---:|---:|
+    | 1,0 | 963 816 | 976 360 | 113 705 920 |
+    | 0,75 | 647 848 | 657 256 | 69 172 944 |
+    | 0,5 | 382 056 | 388 328 | 35 377 632 |
+
+3. **Conversión** (`scripts/vision/generar_tflite_sintetico.py`, generador común con 1chan):
+    - pesos de Keras con semilla 0;
+    - BatchNorm con parámetros aleatorios, para que no sean identidades;
+    - calibración con las 200 primeras filas de `test-00000` de Wake Vision; se registran los índices, no las imágenes;
+    - INT8 por canal, con entrada y salida int8.
+    - Dos conversiones con la misma semilla dan el mismo SHA-256.
+    - Los TFLite están fuera del repositorio (`modelos-generados/sinteticos/`); la procedencia y los operadores, en `results/fase1-3chan/sintetico/`.
+
+**Resultados (simulación y lectura estática, no medidos):**
+
+- **Operadores:** son los mismos en las tres anchuras. En total hay 118: ADD 38, CONV_2D 16, DEPTHWISE_CONV_2D 28, MAX_POOL_2D 1, MEAN 1, MUL 29, PAD 4 y RESHAPE 1.
+- **El BatchNorm después de la ReLU no se pliega.** El modelo Keras tiene 43 BN.
+    - **14 BN se pliegan:** son los que siguen a una DW sin activación.
+    - **Los otros 29**, tras una ReLU, quedan como **29 pares MUL + ADD con difusión por canal**. Según el supuesto S7 del despacho (PR #61), esos ADD con difusión van al **kernel de referencia de TFLM**, no a ESP-NN. Los otros 9 ADD, los de los atajos, van a `add_s8`.
+    - `despacho_esp_nn.py` no modela MUL: los 29 MUL no aparecen en `rutas-por-capa.csv`, aunque sí en la arena.
+- **Rutas de ESP-NN:**
+    - las 28 DW van a `dw_kxk`;
+    - las 1×1 van a las variantes `accx` o `mult8` de `esp_nn_conv_s8_1x1`. La elección depende de escalas que aquí no son reales, así que no cuenta como resultado.
+- **Arena:**
+
+    | m | Head (B) | Cola persistente (B) | Arena mínima (B) | ¿Cabe en 245 760 B? |
+    |---|---:|---:|---:|---|
+    | 1,0 | 802 816 | 74 316 | 877 136 | No |
+    | 0,75 | 602 112 | 61 772 | 663 888 | No |
+    | 0,5 | 401 408 | 49 228 | 450 640 | No |
+
+    El pico está en el MUL del stem (paso 3): coexisten la salida de la convolución y la del MUL, de 112 × 112 × 32 int8 cada una (2 × 401 408 B). Así, el BN tras la ReLU **duplica el pico de activaciones** con TFLM.
+
+**Limitaciones:**
+
+- Es la arquitectura del **código publicado** a 224. La Figura 3(c) y la Tabla II del #12 describen configuraciones incompatibles (PR #57), que no se generaron.
+- Cómo despliegan los autores el BN tras la ReLU en su MCU no se ha determinado.
+- El coste del MUL y del ADD con difusión en TFLM no está medido.
+
 ## Predicciones para la placa (escritas antes de medir)
 
 `scripts/vision/predicciones_fase1_3chan.py` escribe `results/fase1-3chan/predicciones-placa.csv` para los 14 modelos de 3chan que tienen artefacto. Sigue el formato de `results/protocolo-experimentos-fisicos/predicciones-arena.csv` (PR #71).
@@ -141,8 +193,6 @@ En los 10 modelos:
     - El pico analítico de activaciones es de 588 KiB a 224.
     - Siguen bloqueados los pesos y Milli.
     - Queda pendiente la decisión del equipo sobre el código SLA0044 y sobre una reimplementación con pesos aleatorios.
-3. EtinyNet:
-    - operadores, memoria y compatibilidad con TFLM y ESP-NN de la arquitectura reconstruida;
-    - sin redistribuir pesos, porque el repositorio no tiene licencia.
+3. EtinyNet: medir en la placa el grafo sintético (latencia, con la arena en PSRAM) y el coste de los MUL/ADD con difusión. Quien los mida primero en la placa los documenta, como se acordó con 1chan.
 4. LeNet-5 de Ariel-ML (#10), como control de la cadena MLIR → Rust.
 5. Nano-U y BU-Net, al final, como pidió el usuario.

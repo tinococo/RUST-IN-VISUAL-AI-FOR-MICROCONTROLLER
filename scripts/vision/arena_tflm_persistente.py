@@ -74,7 +74,8 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from analizar_tflite import BYTES_TIPO, NOMBRES_TIPO, codigo_op, sha256   # noqa: E402
-from arena_tflm_esp_nn import LAB, MODELOS, RAIZ, UP, anonimizar, escribir, git_head, rutas_modelos   # noqa: E402
+from arena_tflm_esp_nn import (LAB, MODELOS, RAIZ, UP, analizar_opciones_tflite, anonimizar, escribir,   # noqa: E402
+                               git_head, rutas_modelos)
 
 TOOLCHAIN = Path.home() / ".rustup/toolchains/esp/xtensa-esp-elf/bin"
 SONDA = AQUI / "arena_tflm_persistente_sizeof.cc"
@@ -391,10 +392,14 @@ def principal():
     p.add_argument("--reutilizar-tamanos", type=Path, help="procedencia.json previo con los tamaños compilados")
     p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
                    help="lista de modelos separada por comas que sustituye a MODELOS")
+    p.add_argument("--tflite", action="append", metavar="NOMBRE=RUTA",
+                   help="modelo fuera del manifiesto, nombre=ruta (repetible). Sin --modelos se analizan solo estos")
     p.add_argument("--etapa-e", type=Path, default=RAIZ / "results/arena-tflm-esp-nn",
                    help="directorio con los CSV de la etapa E (arena_tflm_esp_nn.py)")
     args = p.parse_args()
-    modelos = args.modelos or MODELOS
+    extra = analizar_opciones_tflite(args.tflite)
+    rutas = rutas_modelos(args.modelos, extra)
+    modelos = list(rutas)
     if args.reutilizar_tamanos:
         previa = json.loads(args.reutilizar_tamanos.read_text(encoding="utf-8"))
         T, version_gcc, comandos = previa["tamanos_xtensa"], previa["compilador"], previa["comandos"]
@@ -416,7 +421,6 @@ def principal():
     scratch = {}
     for f in leer_csv(etapa_e / "scratch-por-capa.csv"):
         scratch.setdefault(f["modelo"], {})[int(f["paso"])] = int(f["scratch_64K_B"])
-    rutas = rutas_modelos(modelos)
     filas_m, filas_c, filas_n = [], [], []
     for nombre in modelos:
         fila, c, n = analizar(nombre, rutas[nombre], T, heads[nombre], scratch.get(nombre, {}))

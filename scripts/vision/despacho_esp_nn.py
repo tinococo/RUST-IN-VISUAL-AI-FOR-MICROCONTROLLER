@@ -552,12 +552,27 @@ RUTAS_EXTRA = {"person-detect-tflm": RAIZ.parent / "RUST-IN-VISUAL-AI-FOR-MICROC
                / "person_detect.tflite"}
 
 
-def rutas_modelos(modelos=None):
+def analizar_opciones_tflite(pares):
+    """Convierte las opciones repetibles --tflite nombre=ruta en un diccionario {nombre: Path}."""
+    extra = {}
+    for par in pares or []:
+        nombre, sep, ruta = par.partition("=")
+        if not sep or not nombre or not ruta:
+            raise SystemExit(f"--tflite espera nombre=ruta, recibido: {par!r}")
+        extra[nombre] = Path(ruta)
+    return extra
+
+
+def rutas_modelos(modelos=None, extra=None):
+    """Rutas de los modelos del manifiesto; `extra` ({nombre: ruta}) añade modelos fuera de él."""
+    extra = extra or {}
     filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
                                                          encoding="utf-8"))}
     res = {}
-    for n in (modelos or MODELOS):
-        res[n] = RUTAS_EXTRA.get(n) or (LAB / filas[n]["ruta"])
+    for n in (modelos or ([] if extra else MODELOS)):
+        res[n] = extra.get(n) or RUTAS_EXTRA.get(n) or (LAB / filas[n]["ruta"])
+    for n, ruta in extra.items():
+        res.setdefault(n, ruta)
     return res
 
 
@@ -680,14 +695,18 @@ def principal():
     p.add_argument("--salida", type=Path, default=RAIZ / "results/kernels-esp-nn")
     p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
                    help="lista de modelos separada por comas que sustituye a MODELOS")
+    p.add_argument("--tflite", action="append", metavar="NOMBRE=RUTA",
+                   help="modelo fuera del manifiesto, nombre=ruta (repetible). Sin --modelos se analizan solo estos")
     args = p.parse_args()
-    modelos = args.modelos or MODELOS
+    extra = analizar_opciones_tflite(args.tflite)
+    rutas = rutas_modelos(args.modelos, extra)
+    modelos = list(rutas)
     args.salida.mkdir(parents=True, exist_ok=True)
     base = Escenario()
     variantes = {"doble_nucleo": Escenario(doble_nucleo=True), "cache_32KB": Escenario(dcache=32 * 1024)}
     filas, resumen = [], defaultdict(lambda: dict(capas=0, MAC=0.0, elementos=0))
     tot_mac = defaultdict(float)
-    for nombre, ruta in rutas_modelos(modelos).items():
+    for nombre, ruta in rutas.items():
         for fila, capa in leer_modelo(ruta):
             tr = despachar(capa, base)
             rep = tr.reparto()
