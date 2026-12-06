@@ -1,0 +1,21 @@
+posicion,reconstruida,oficial,coincide
+0,"('conv', 3, 2, None, 16, False)","('conv', 3, 2, None, 16, False)",True
+1,"('DW-sep lineal', 3, 1, None, 8, False)","('DW-sep lineal', 3, 1, 1.0, 8, False)",True
+2,"('MBConv', 3, 2, 6.0, 8, False)","('MBConv', 3, 2, 6.0, 8, False)",True
+3,"('MBConv', 3, 1, 6.0, 8, True)","('MBConv', 3, 1, 6.0, 8, True)",True
+4,"('MBConv', 3, 2, 6.0, 16, False)","('MBConv', 3, 2, 6.0, 16, False)",True
+5,"('MBConv', 3, 1, 6.0, 16, True)","('MBConv', 3, 1, 6.0, 16, True)",True
+6,"('MBConv', 3, 1, 6.0, 16, True)","('MBConv', 3, 1, 6.0, 16, True)",True
+7,"('MBConv', 3, 2, 6.0, 24, False)","('MBConv', 3, 2, 6.0, 24, False)",True
+8,"('MBConv', 3, 1, 6.0, 24, True)","('MBConv', 3, 1, 6.0, 24, True)",True
+9,"('MBConv', 3, 1, 6.0, 24, True)","('MBConv', 3, 1, 6.0, 24, True)",True
+10,"('MBConv', 3, 1, 6.0, 24, True)","('MBConv', 3, 1, 6.0, 24, True)",True
+11,"('MBConv', 3, 1, 6.0, 32, False)","('MBConv', 3, 1, 6.0, 32, False)",True
+12,"('MBConv', 3, 1, 6.0, 32, True)","('MBConv', 3, 1, 6.0, 32, True)",True
+13,"('MBConv', 3, 1, 6.0, 32, True)","('MBConv', 3, 1, 6.0, 32, True)",True
+14,"('MBConv', 3, 2, 6.0, 56, False)","('MBConv', 3, 2, 6.0, 56, False)",True
+15,"('MBConv', 3, 1, 6.0, 56, True)","('MBConv', 3, 1, 6.0, 56, True)",True
+16,"('MBConv', 3, 1, 6.0, 56, True)","('MBConv', 3, 1, 6.0, 56, True)",True
+17,"('MBConv', 3, 1, 6.0, 112, False)","('MBConv', 3, 1, 6.0, 112, False)",True
+18,"('conv', 1, 1, None, 448, False)","('conv', 1, 1, None, 448, False)",True
+19,"('fc', None, None, None, 1000, False)","('fc', None, None, None, 1000, False)",True

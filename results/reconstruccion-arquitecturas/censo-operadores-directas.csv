@@ -1,0 +1,28 @@
+operador,kernel,stride,apariciones,MAC,n_modelos,modelos,frac_MAC
+CONV_2D,1x1,1,588,562518784,18,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv nanou-botanicgarden nanou-tinyagri person-detect-tflm proxyless-w03-r176 tinyengine-mcunetv2-large,0.7618
+DEPTHWISE_CONV_2D,5x5,1,51,46072600,10,mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial proxyless-w03-r176 tinyengine-mcunetv2-large,0.0624
+DEPTHWISE_CONV_2D,7x7,1,22,36096928,9,mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial proxyless-w03-r176 tinyengine-mcunetv2-large,0.0489
+DEPTHWISE_CONV_2D,3x3,1,158,33857280,18,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv nanou-botanicgarden nanou-tinyagri person-detect-tflm proxyless-w03-r176 tinyengine-mcunetv2-large,0.0459
+CONV_2D,3x3,2,15,30789036,15,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv proxyless-w03-r176 tinyengine-mcunetv2-large,0.0417
+DEPTHWISE_CONV_2D,7x7,2,18,15256248,10,mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial proxyless-w03-r176 tinyengine-mcunetv2-large,0.0207
+DEPTHWISE_CONV_2D,3x3,2,39,8409348,14,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv person-detect-tflm tinyengine-mcunetv2-large,0.0114
+DEPTHWISE_CONV_2D,5x5,2,8,5037200,7,mcunet-in0 mcunet-in2 mcunet-in3 mcunet-vww0-oficial mcunet-vww1-oficial proxyless-w03-r176 tinyengine-mcunetv2-large,0.0068
+FULLY_CONNECTED,,,2,386560,2,mobilenetv2-wv tinyengine-mcunetv2-large,0.0005
+PAD,,,539,0,15,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv proxyless-w03-r176 tinyengine-mcunetv2-large,0.0
+ADD,,,164,0,15,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial mobilenetv2-wv proxyless-w03-r176 tinyengine-mcunetv2-large,0.0
+MEAN,,,29,0,2,mobilenetv2-wv tinyengine-mcunetv2-large,0.0
+MUL,,,26,0,1,tinyengine-mcunetv2-large,0.0
+RESHAPE,,,14,0,14,mbv2-w035-r144 mcunet-in0 mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial micronets-vww2-oficial micronets-vww3-oficial micronets-vww4-oficial person-detect-tflm proxyless-w03-r176,0.0
+RESIZE_NEAREST_NEIGHBOR,,,6,0,2,nanou-botanicgarden nanou-tinyagri,0.0
+MAX_POOL_2D,2x2,2,4,0,2,nanou-botanicgarden nanou-tinyagri,0.0
+AVERAGE_POOL_2D,5x5,5,4,0,4,mbv2-w035-r144 mcunet-in2 mcunet-in4 mcunet-vww2-oficial,0.0
+QUANTIZE,,,3,0,2,mobilenetv2-wv tinyengine-mcunetv2-large,0.0
+AVERAGE_POOL_2D,2x2,2,3,0,3,mcunet-in0 mcunet-vww0-oficial micronets-vww2-oficial,0.0
+SOFTMAX,,,2,0,2,mobilenetv2-wv person-detect-tflm,0.0
+AVERAGE_POOL_2D,4x4,4,2,0,2,micronets-vww3-oficial micronets-vww4-oficial,0.0
+AVERAGE_POOL_2D,3x3,3,2,0,2,mcunet-in1 mcunet-vww1-oficial,0.0
+AVERAGE_POOL_2D,6x6,6,2,0,2,mcunet-in3 proxyless-w03-r176,0.0
+MAX_POOL_2D,3x2,3,2,0,2,nanou-botanicgarden nanou-tinyagri,0.0
+TRANSPOSE,,,1,0,1,tinyengine-mcunetv2-large,0.0
+DEQUANTIZE,,,1,0,1,tinyengine-mcunetv2-large,0.0
+AVERAGE_POOL_2D,3x3,2,1,0,1,person-detect-tflm,0.0

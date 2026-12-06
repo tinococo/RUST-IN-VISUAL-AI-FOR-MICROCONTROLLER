@@ -1,0 +1,15 @@
+unidad,etiqueta,tipo,papel,pasos,cin,cexp,cout,e,k,s,residual,salida,parametros,MAC,pico_act_B,rf
+0,quantize,QUANTIZE,interfaz de cuantización,1,3,,3,,,,False,50x50,0,0,15000,1
+1,conv1x1 s1 c12,CONV_2D,convolución inicial,2,3,,12,,1,1,False,50x50,48,90000,37500,1.0
+2,maxpool2x2 s2x2,MAX_POOL_2D,pooling,3,12,,12,,2,2,False,25x25,0,0,37500,2.0
+3,conv1x1 s1 c26,CONV_2D,convolución inicial,4,12,,26,,1,1,False,25x25,338,195000,23750,2.0
+4,maxpool2x2 s2x2,MAX_POOL_2D,pooling,5,26,,26,,2,2,False,12x12,0,0,19994,4.0
+5,DW k3 s2 c3,DW,,6,3,3,3,1.0,3,2,False,24x24,30,15552,9228,3.0
+6,maxpool2x2 s2x2,MAX_POOL_2D,pooling,7,3,,3,,2,2,False,12x12,0,0,2160,5.0
+7,conv1x1 s1 c26,CONV_2D,convolución intermedia,8,3,,26,,1,1,False,12x12,104,11232,4176,5.0
+8,add,ADD,,9,26,,26,,,,False,12x12,0,0,11232,5.0
+9,DW k5 s1 c26,DW,,10,26,26,26,1.0,5,1,False,8x8,676,41600,5408,21.0
+10,reshape,RESHAPE,,11,26,,1664,,,,False,1x1,0,0,3328,21.0
+11,fc c165,FULLY_CONNECTED,clasificador,12,1664,,165,,,,False,1x1,274725,274560,1829,21.0
+12,fc c1,FULLY_CONNECTED,clasificador,13,165,,1,,,,False,1x1,166,165,166,21.0
+13,quantize,QUANTIZE,interfaz de cuantización,14,1,,1,,,,False,1x1,0,0,2,21.0

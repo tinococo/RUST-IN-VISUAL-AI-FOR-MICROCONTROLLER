@@ -1,0 +1,21 @@
+unidad,etiqueta,tipo,papel,pasos,cin,cexp,cout,e,k,s,residual,salida,parametros,MAC,pico_act_B,rf
+0,quantize,QUANTIZE,interfaz de cuantización,1,3,,3,,,,False,50x50,0,0,15000,1
+1,conv5x5 s2 c24,CONV_2D,convolución inicial,2,3,,24,,5,2,False,25x25,1824,1125000,22500,5.0
+2,DW-sep k5 s1 c24,DW-sep,,3 4,24,24,24,1.0,5,1,False,25x25,1224,735000,30000,13.0
+3,DW-sep k5 s1 c24,DW-sep,,5 6,24,24,24,1.0,5,1,False,25x25,1224,735000,30000,21.0
+4,DW-sep k5 s2 c48,DW-sep,,7 8,24,24,48,1.0,5,2,False,13x13,1824,296088,19056,29.0
+5,DW-sep k5 s1 c48,DW-sep,,9 10,48,48,48,1.0,5,1,False,13x13,3600,592176,16224,45.0
+6,DW-sep k5 s1 c48,DW-sep,,11 12,48,48,48,1.0,5,1,False,13x13,3600,592176,16224,61.0
+7,DW-sep lineal k5 s2 c24,DW-sep lineal,,13 14,48,48,24,1.0,5,2,False,7x7,2424,115248,10464,77.0
+8,DW-sep k5 s1 c96,DW-sep,,15 16,24,24,96,1.0,5,1,False,7x7,3024,142296,5880,109.0
+9,DW-sep lineal k5 s1 c24,DW-sep lineal,,17 18,96,96,24,1.0,5,1,False,7x7,4824,230496,9408,141.0
+10,DW-sep k5 s1 c96,DW-sep,,19 20,24,24,96,1.0,5,1,False,7x7,3024,142296,5880,173.0
+11,DW-sep lineal k5 s2 c24,DW-sep lineal,,21 22,96,96,24,1.0,5,2,False,4x4,4824,75264,6240,205.0
+12,DW-sep k5 s1 c96,DW-sep,,23 24,24,24,96,1.0,5,1,False,4x4,3024,46464,1920,269.0
+13,DW-sep lineal k5 s2 c24,DW-sep lineal,,25 26,96,96,24,1.0,5,2,False,2x2,4824,18816,1920,333.0
+14,DW-sep k5 s1 c96,DW-sep,,27 28,24,24,96,1.0,5,1,False,2x2,3024,11616,480,461.0
+15,conv1x1 s1 c64,CONV_2D,cabeza (mezcla de canales),29,96,,64,,1,1,False,2x2,6208,24576,640,461.0
+16,mean,MEAN,pooling,30,64,,64,,,,False,1x1,0,0,320,493.0
+17,fc c2,FULLY_CONNECTED,clasificador,31,64,,2,,,,False,1x1,130,128,66,493.0
+18,softmax,SOFTMAX,,32,2,,2,,,,False,1x1,0,0,4,493.0
+19,quantize,QUANTIZE,interfaz de cuantización,33,2,,2,,,,False,1x1,0,0,4,493.0

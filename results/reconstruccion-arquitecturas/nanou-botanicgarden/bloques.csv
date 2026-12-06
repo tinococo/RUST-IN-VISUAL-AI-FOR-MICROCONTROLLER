@@ -1,0 +1,22 @@
+unidad,etiqueta,tipo,papel,pasos,cin,cexp,cout,e,k,s,residual,salida,parametros,MAC,pico_act_B,rf
+0,DW-sep k3 s1 c4,DW-sep,,1 2,3,3,4,1.0,3,1,False,60x80,46,187200,33600,3.0
+1,DW-sep k3 s1 c4,DW-sep,,3 4,4,4,4,1.0,3,1,False,60x80,60,249600,38400,5.0
+2,maxpool2x2 s2x2,MAX_POOL_2D,pooling,5,4,,4,,2,2,False,30x40,0,0,24000,6.0
+3,DW-sep k3 s1 c8,DW-sep,,6 7,4,4,8,1.0,3,1,False,30x40,80,81600,14400,10.0
+4,DW-sep k3 s1 c8,DW-sep,,8 9,8,8,8,1.0,3,1,False,30x40,152,163200,19200,14.0
+5,maxpool2x2 s2x2,MAX_POOL_2D,pooling,10,8,,8,,2,2,False,15x20,0,0,12000,16.0
+6,DW-sep k3 s1 c16,DW-sep,,11 12,8,8,16,1.0,3,1,False,15x20,224,60000,7200,24.0
+7,DW-sep k3 s1 c16,DW-sep,,13 14,16,16,16,1.0,3,1,False,15x20,432,120000,9600,32.0
+8,maxpool3x2 s3x2,MAX_POOL_2D,pooling,15,16,,16,,3,3,False,5x10,0,0,5600,40.0
+9,DW-sep k3 s1 c16,DW-sep,,16 17,16,16,16,1.0,3,1,False,5x10,432,20000,1600,64.0
+10,DW-sep k3 s1 c16,DW-sep,,18 19,16,16,16,1.0,3,1,False,5x10,432,20000,1600,88.0
+11,resize_nearest_neighbor,RESIZE_NEAREST_NEIGHBOR,,20,16,,16,,,,False,15x20,0,0,5600,88.0
+12,DW-sep k3 s1 c16,DW-sep,,21 22,16,16,16,1.0,3,1,False,15x20,432,120000,9600,96.0
+13,DW-sep k3 s1 c16,DW-sep,,23 24,16,16,16,1.0,3,1,False,15x20,432,120000,9600,104.0
+14,resize_nearest_neighbor,RESIZE_NEAREST_NEIGHBOR,,25,16,,16,,,,False,30x40,0,0,24000,104.0
+15,DW-sep k3 s1 c8,DW-sep,,26 27,16,16,8,1.0,3,1,False,30x40,296,326400,38400,108.0
+16,DW-sep k3 s1 c8,DW-sep,,28 29,8,8,8,1.0,3,1,False,30x40,152,163200,19200,112.0
+17,resize_nearest_neighbor,RESIZE_NEAREST_NEIGHBOR,,30,8,,8,,,,False,60x80,0,0,48000,112.0
+18,DW-sep k3 s1 c4,DW-sep,,31 32,8,8,4,1.0,3,1,False,60x80,116,499200,76800,114.0
+19,DW-sep k3 s1 c4,DW-sep,,33 34,4,4,4,1.0,3,1,False,60x80,60,249600,38400,116.0
+20,conv1x1 s1 c1,CONV_2D,cabeza (mezcla de canales),35,4,,1,,1,1,False,60x80,5,19200,24000,116.0

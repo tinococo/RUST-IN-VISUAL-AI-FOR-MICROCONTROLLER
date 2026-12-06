@@ -1,0 +1,15 @@
+modelo,config,unidades_coinciden,unidades_total,resolucion_config,resolucion_tflite
+mcunet-10fps-vww,mcunet-10fps_vww,16,16,64,64
+mcunet-5fps-vww,mcunet-5fps_vww,17,17,80,80
+mcunet-320kb-1mb-vww,mcunet-320kb-1mb_vww,24,24,144,144
+tinyengine-vww,mcunet-5fps_vww,17,17,80,80
+mcunet-in0,mcunet-10fps_imagenet,17,17,48,48
+mcunet-in1,mcunet-5fps_imagenet,16,16,96,96
+mcunet-in2,mcunet-256kb-1mb_imagenet,20,20,160,160
+mcunet-in3,mcunet-320kb-1mb_imagenet,20,20,176,176
+mcunet-in4,mcunet-512kb-2mb_imagenet,19,19,160,160
+mbv2-w035-r144,mbv2-w0.35-r144_imagenet,20,20,144,144
+proxyless-w03-r176,proxyless-w0.3-r176_imagenet,23,23,176,176
+mcunet-vww0-oficial,mcunet-10fps_vww,16,16,64,64
+mcunet-vww1-oficial,mcunet-5fps_vww,17,17,80,80
+mcunet-vww2-oficial,mcunet-320kb-1mb_vww,24,24,144,144

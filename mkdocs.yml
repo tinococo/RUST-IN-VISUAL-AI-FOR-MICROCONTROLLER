@@ -65,6 +65,7 @@ nav:
           - Por qué cuesta cada operador (perfil sin instrumentar): model-analysis/tinyissimo-perfil-sin-instrumentar.md
           - Inventario físico de modelos: model-analysis/inventario-modelos.md
           - Estado de los modelos: model-analysis/estado-modelos.md
+          - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Validación en Rust de los TFLite: model-analysis/validacion-rust-tflite.md
           - Universo de arquitecturas de los 20 papers: model-analysis/universo-arquitecturas.md
