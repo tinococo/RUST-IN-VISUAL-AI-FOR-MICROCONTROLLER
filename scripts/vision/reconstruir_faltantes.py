@@ -11,16 +11,33 @@
 - Checkpoint de EtinyNet: se leen solo nombres y formas del `.params` (formato NDArray V2 de MXNet) con `struct`,
   sin MXNet ni pickle. Los pesos no se copian ni se redistribuyen.
 
+- Papers #2, #6 y #16 (añadido el 2026-12-06; filas al final de `faltantes.csv`, sin cambiar las anteriores):
+  - #2: familia MobileNetV1 (Howard et al., 2017) a 96×96×3 y 2 clases, con el redondeo `int(c·α)` de
+    `keras/src/applications/mobilenet.py:375,437` (Keras 2.15) y la cabeza GAP + 1×1 (líneas 283-287). Se valida con
+    α = 0,25 y una entrada de 1 canal frente a `person_detect` (210 706 parámetros TFLite, medido en el PR #56).
+  - #6, Tabla 5: MobileNetV2 de `mcunet/tinynas/nn/networks/mobilenet_v2.py@9c164f8` (+ `make_divisible` de
+    `mcunet/utils/pytorch_modules.py:17-34`) a 128×128 con la última capa de YOLOv2 para VOC (1×1 a 125 filtros,
+    Redmon y Farhadi, 2017, «Training for detection»), y los 10 backbones del zoo de MCUNet a 224×224 con esa cabeza.
+  - #16: barrido de resolución de los MAC de `tinyengine-mcunetv2-large` desde su `capas.csv` (convención de MAC del
+    PR #56) y contraste con las Tablas 2 y 3 y con `tinyengine-detection`.
+
 Uso: python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas
 """
 import argparse
+import ast
 import csv
+import json
+import math
 import struct
+import sys
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[3]
 ETINY = LAB / "upstream/etinynet-aztc"
 CHECKPOINT = ETINY / "0.6662_imagenet_etinynet_477k-294-best.params"
+REPO = Path(__file__).resolve().parents[2]
+CONFIGS = LAB / "upstream/mcunet-release/configs"
+RECON = REPO / "results/reconstruccion-arquitecturas"
 
 
 def bu_net(filtros=(64, 128, 256, 512, 1024), cuello=1024, cin=3):
@@ -121,10 +138,201 @@ def leer_params(ruta):
     return list(zip(nombres, formas))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Papers #2, #6 y #16 (2026-12-06)
+# ---------------------------------------------------------------------------------------------------------------
+MBV1_CFG = [(64, 1), (128, 2), (128, 1), (256, 2), (256, 1), (512, 2)] + [(512, 1)] * 5 + [(1024, 2), (1024, 1)]
+
+
+def mobilenet_v1(alfa, r=96, cin=3, clases=2):
+    """MobileNetV1 de Howard et al. (2017) con BN plegada (un sesgo por canal), como en TFLite.
+
+    Anchuras `int(c·α)` como en Keras 2.15 (mobilenet.py:375 y 437) y cabeza GAP + conv 1×1 con sesgo (283-287).
+    `pico_int8_entrada_salida_B` es el máximo de entrada + salida de un operador en INT8: no es la arena de TFLM.
+    """
+    c = int(32 * alfa)
+    h = math.ceil(r / 2)
+    pesos, sesgos, mac, pico = 9 * cin * c, c, h * h * 9 * cin * c, r * r * cin + h * h * c
+    for f, s in MBV1_CFG:
+        co, h0 = int(f * alfa), h
+        h = math.ceil(h / s)
+        pesos += 9 * c + c * co
+        sesgos += c + co
+        mac += h * h * (9 * c + c * co)
+        pico = max(pico, h0 * h0 * c + h * h * c, h * h * (c + co))
+        c = co
+    pesos += c * clases
+    sesgos += clases
+    mac += c * clases
+    return dict(parametros_tflite=pesos + sesgos, pesos=pesos, sesgos=sesgos, MAC=mac,
+                pico_int8_entrada_salida_B=pico, canales_finales=c)
+
+
+def make_divisible(v, d=8):
+    """`make_divisible` de mcunet/utils/pytorch_modules.py:17-34."""
+    n = max(d, int(v + d / 2) // d * d)
+    return n + d if n < 0.9 * v else n
+
+
+def unidades_mbv2(w, ultima_escalada):
+    """Unidades de `MobileNetV2` (mcunet/tinynas/nn/networks/mobilenet_v2.py:19-92).
+
+    `ultima_escalada=False` es el valor por defecto del código (1280 canales si w ≤ 1, líneas 23-27); el zoo usa
+    `True` en `mbv2-w0.35-r144` (448 canales en su JSON).
+    """
+    cin = make_divisible(32 * w)
+    u = [("conv", 3, cin, 3, 2)]
+    for t, c, n, s in [[1, 16, 1, 1], [6, 24, 2, 2], [6, 32, 3, 2], [6, 64, 4, 2], [6, 96, 3, 1], [6, 160, 3, 2],
+                       [6, 320, 1, 1]]:
+        co = make_divisible(c * w)
+        for i in range(n):
+            u.append(("mb", cin, round(cin * t), co, 3, s if i == 0 else 1))
+            cin = co
+    ultima = make_divisible(1280 * w) if (ultima_escalada or w > 1) else 1280
+    u.append(("conv", cin, ultima, 1, 1))
+    return u
+
+
+def unidades_json(nombre):
+    """Unidades de una configuración JSON oficial de MCUNet (sin el clasificador)."""
+    c = json.loads((CONFIGS / f"{nombre}.json").read_text(encoding="utf-8"))
+    f = c["first_conv"]
+    u = [("conv", f["in_channels"], f["out_channels"], f["kernel_size"], f["stride"])]
+    for b in c["blocks"]:
+        m = b["mobile_inverted_conv"]
+        if not m or m.get("name") == "ZeroLayer":
+            continue
+        u.append(("mb", m["in_channels"], m.get("mid_channels") or round(m["in_channels"] * m["expand_ratio"]),
+                  m["out_channels"], m["kernel_size"], m["stride"]))
+    if c.get("feature_mix_layer"):
+        x = c["feature_mix_layer"]
+        u.append(("conv", x["in_channels"], x["out_channels"], x["kernel_size"], 1))
+    return u
+
+
+def contar_unidades(u, r):
+    """Pesos, canales con BN, parámetros PyTorch (pesos + γ, β), MAC y pico INT8 entrada+salida a resolución r."""
+    pesos = bn = mac = pico = 0
+    h = r
+    for x in u:
+        if x[0] == "conv":
+            _, ci, co, k, s = x
+            h0, h = h, math.ceil(h / s)
+            pesos += k * k * ci * co
+            bn += co
+            mac += h * h * k * k * ci * co
+            pico = max(pico, h0 * h0 * ci + h * h * co)
+            c = co
+        else:
+            _, ci, mid, co, k, s = x
+            if mid != ci:
+                pesos += ci * mid
+                bn += mid
+                mac += h * h * ci * mid
+                pico = max(pico, h * h * (ci + mid))
+            h0, h = h, math.ceil(h / s)
+            pesos += k * k * mid + mid * co
+            bn += mid + co
+            mac += h * h * (k * k * mid + mid * co)
+            pico = max(pico, h0 * h0 * mid + h * h * mid, h * h * (mid + co))
+            c = co
+    return dict(pesos=pesos, canales_bn=bn, parametros_pytorch=pesos + 2 * bn, MAC=mac, pico=pico, h=h, c=c)
+
+
+def con_cabeza_yolov2(cuenta, salidas=125):
+    """Añade la última capa de YOLOv2 para VOC: 1×1 con sesgo a 5·(5 + 20) = 125 filtros."""
+    p = cuenta["c"] * salidas + salidas
+    m = cuenta["h"] ** 2 * cuenta["c"] * salidas
+    return dict(parametros_pytorch=cuenta["parametros_pytorch"] + p,
+                parametros_con_estadisticas_bn=cuenta["parametros_pytorch"] + 2 * cuenta["canales_bn"] + p,
+                MAC=cuenta["MAC"] + m, pico_int8_entrada_salida_B=cuenta["pico"], rejilla=f'{cuenta["h"]}x{cuenta["h"]}',
+                canales_backbone=cuenta["c"])
+
+
+def mac_tflite_a_resolucion(capas, r, r0=224):
+    """MAC de un grafo TFLite (capas.csv) reescalado a r×r. Las capas 1×1 espaciales (SE, FC) no cambian."""
+    total = muls = 0
+    for x in capas:
+        if not int(x["MAC"]) and x["operador"] != "MUL":
+            continue                                   # PAD, MEAN, ADD…: sin MAC
+        o = ast.literal_eval(x["salida"])
+        espacial = len(o) == 4 and o[1] * o[2] > 1
+        h = math.ceil(r / (r0 // o[1])) if espacial else 1
+        if int(x["MAC"]):
+            total += int(x["MAC"]) // (o[1] * o[2]) * h * h if espacial else int(x["MAC"])
+        if x["operador"] == "MUL" and espacial:
+            muls += h * h * o[3]
+    return total, muls
+
+
+def filas_6_2_16():
+    filas = []
+
+    def f(arq, var, met, val, ref=""):
+        filas.append(dict(arquitectura=arq, variante=var, metrica=met, valor=val, referencia=ref))
+
+    # #2: MobileNetV1 96×96×3, 2 clases (Edge Impulse; α no indicado en el paper)
+    ei = {0.25: "Edge Impulse: «around 105.9K RAM and 301.6K ROM»", 0.2: "Edge Impulse: «around 83.1K RAM and 218.3K ROM»",
+          0.1: "Edge Impulse: «around 53.2K RAM and 101K ROM»"}
+    for a in (0.1, 0.2, 0.25, 0.35, 0.5, 0.75, 1.0):
+        for k, v in mobilenet_v1(a).items():
+            f("MobileNetV1 del paper #2 (candidatos)", f"α={a:g}, 96×96×3, 2 clases", k, v,
+              ei.get(a, "") if k == "parametros_tflite" else "")
+    f("MobileNetV1 del paper #2 (candidatos)", "validación: α=0.25, 96×96×1, 2 clases", "parametros_tflite",
+      mobilenet_v1(0.25, cin=1)["parametros_tflite"], "210 706 en person_detect.tflite (PR #56)")
+    # #6, Tabla 5: MbV2 + YOLOv2 a 128 y MCUNet + YOLOv2 a 224
+    val = contar_unidades(unidades_json("mbv2-w0.35-r144_imagenet"), 144)
+    f("MobileNetV2 (generador de mobilenet_v2.py)", "validación: w=0.35, r=144, última 448, clasificador 1000",
+      "parametros_pytorch", val["parametros_pytorch"] + 448 * 1000 + 1000, "0,75 M (README de mcunet@9c164f8)")
+    f("MobileNetV2 (generador de mobilenet_v2.py)", "validación: w=0.35, r=144, última 448, clasificador 1000",
+      "MAC", val["MAC"] + 448 * 1000, "23,5 M (README de mcunet@9c164f8)")
+    f("MobileNetV2 (generador de mobilenet_v2.py)", "validación: igualdad con el JSON mbv2-w0.35-r144", "unidades_iguales",
+      unidades_mbv2(0.35, True) == unidades_json("mbv2-w0.35-r144_imagenet"))
+    for w in (0.35, 0.5, 0.75, 1.0):
+        for esc in (False, True):
+            if w == 1.0 and esc:
+                continue
+            d = con_cabeza_yolov2(contar_unidades(unidades_mbv2(w, esc), 128))
+            var = f"w={w:g}, r=128, última {'escalada' if esc else '1280'}, 1×1→125"
+            for k, v in d.items():
+                ref = {"parametros_pytorch": "0,87 M (#6 Tabla 5; #16 Tabla 3)", "MAC": "34 M (#6 «FLOPs»; #16 «MACs»)",
+                       "pico_int8_entrada_salida_B": "519 kB con CMSIS-NN, OOM (#6 Tabla 5)"}.get(k, "")
+                f("MbV2 + YOLOv2 del paper #6 (candidatos)", var, k, v, ref)
+    for nombre in sorted(p.stem for p in CONFIGS.glob("*.json")):
+        d = con_cabeza_yolov2(contar_unidades(unidades_json(nombre), 224))
+        for k in ("parametros_pytorch", "MAC"):
+            f("MCUNet + YOLOv2 del paper #6 (hipótesis: backbone del zoo)", f"{nombre}, r=224, 1×1→125", k, d[k],
+              {"parametros_pytorch": "1,20 M", "MAC": "168 M"}[k] + " (#6 Tabla 5)")
+    # #16: tinyengine-mcunetv2-large frente a las Tablas 2 y 3
+    ruta = RECON / "tinyengine-mcunetv2-large/capas.csv"
+    if ruta.exists():
+        capas = list(csv.DictReader(open(ruta, encoding="utf-8")))
+        f("tinyengine-mcunetv2-large", "TFLite 224×224", "parametros_tflite", sum(int(x["parametros"]) for x in capas),
+          "Flash: M4 1010 kB, H7 2032 kB (#16 Tabla 2)")
+        for r in (224, 232, 236, 240, 248, 256):
+            mac, muls = mac_tflite_a_resolucion(capas, r)
+            f("tinyengine-mcunetv2-large", f"arquitectura reescalada a {r}×{r}", "MAC", mac,
+              "M4 119 M, H7 256 M (#16 Tabla 2)" if r == 224 else "")
+            f("tinyengine-mcunetv2-large", f"arquitectura reescalada a {r}×{r}", "MAC_mas_MUL_del_SE", mac + muls)
+        se = [(x["entrada"], x["salida"]) for x in capas if x["operador"] == "CONV_2D" and x["entrada"].startswith("[1, 1, 1")]
+        f("tinyengine-mcunetv2-large", "SE: canales de la 1×1 de reducción", "pares_entrada_salida",
+          ";".join(f"{ast.literal_eval(a)[3]}->{ast.literal_eval(b)[3]}" for a, b in se[::2]),
+          "SEModule de mcunet: make_divisible(C_expandido // 4) (pytorch_modules.py:115-136)")
+    resumen = RECON / "resumen.csv"
+    if resumen.exists():
+        for x in csv.DictReader(open(resumen, encoding="utf-8")):
+            if x["modelo"] == "tinyengine-detection":
+                for k in ("entrada", "parametros", "MAC"):
+                    f("tinyengine-detection", "TFLite de TinyEngine", k, x[k],
+                      "MCUNetV2-M4 0,47 M / 172 M; H7 0,67 M / 343 M (#16 Tabla 3)" if k != "entrada" else "")
+    return filas
+
+
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--salida", type=Path, required=True)
     a = p.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
     filas = []
     bu = bu_net()
     filas += [dict(arquitectura="BU-Net (profesor de Nano-U)", variante="filtros 64-1024, cuello 1024", metrica=k, valor=v,
@@ -164,6 +372,7 @@ def principal():
     for k, v in vgg_tiny_mcu_mixq().items():
         filas.append(dict(arquitectura="VGG-Tiny de MCU-MixQ (MixQTinyVGG)", variante="CIFAR-10, 32×32, cfg_tiny",
                           metrica=k, valor=v, referencia=ref_tabla1.get(k, "")))
+    filas += filas_6_2_16()
     a.salida.mkdir(parents=True, exist_ok=True)
     with open(a.salida / "faltantes.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["arquitectura", "variante", "metrica", "valor", "referencia"])

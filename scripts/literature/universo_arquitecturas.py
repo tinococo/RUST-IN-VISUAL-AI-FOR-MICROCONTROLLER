@@ -68,9 +68,9 @@ P = [
     ("15", "Detectores YOLO con cabeza YOLOv8", "familias YOLOv3/v4/v5/v6s-3/v7/v8 × profundidad × anchura (0,05-0,25) × ReLU/SiLU × entrada (128-224); más de 100 modelos y frentes de Pareto en 7 MCU", "propuesta", "detección de objetos", "Pascal VOC (y ajuste fino)", "MCU real: 7 placas STM32", "bloqueado", "", "PyTorch / TFLite", "https://github.com/Deeplite/deeplite-torch-zoo (eliminado)", "Tablas 1, 3-5"),
     # 16 MCUNetV2
     ("16", "MCUNetV2", "M4 (ImageNet, F412, 119 M MAC, 64,9 %) y H7 (ImageNet, H743)", "propuesta", "clasificación", "ImageNet", "MCU real", "no publicado", "", "", "https://github.com/mit-han-lab/mcunet", "Tabla 2"),
-    ("16", "MCUNetV2", "variante ImageNet a 224×224 con SE del repositorio TinyEngine; correspondencia con una fila del paper sin verificar", "propuesta", "clasificación", "ImageNet", "MCU real (TinyEngine)", "local", "tinyengine-mcunetv2-large", "TFLite (interfaz FLOAT32)", "https://github.com/mit-han-lab/tinyengine", "Tabla 2 y manifiesto"),
+    ("16", "MCUNetV2", "variante ImageNet a 224×224 con SE del repositorio TinyEngine («for testing purpose»); no es M4 (Flash) ni reproduce H7 a 224 (216,8 M frente a 256 M MAC): correspondencia no determinada", "propuesta", "clasificación", "ImageNet", "MCU real (TinyEngine)", "local", "tinyengine-mcunetv2-large", "TFLite (interfaz FLOAT32)", "https://github.com/mit-han-lab/tinyengine", "Tabla 2 y manifiesto"),
     ("16", "MCUNetV2 + detector", "H7 (0,67 M parámetros, 343 M MAC, 68,3 % mAP) y M4 (0,47 M, 172 M MAC, 64,6 %)", "propuesta", "detección de objetos", "Pascal VOC", "MCU real", "no publicado", "", "", "https://github.com/mit-han-lab/mcunet", "Tabla 3"),
-    ("16", "MCUNetV2-L", "detección de caras, 1,10 G MAC", "propuesta", "detección de caras", "WIDER FACE", "perfil analítico (640×480)", "no publicado", "", "", "", "Tabla 4"),
+    ("16", "MCUNetV2-L", "detección de caras, 1,10 G MAC (y MCUNetV2-S, 0,11 G MAC, en la misma tabla)", "propuesta", "detección de caras", "WIDER FACE", "perfil analítico (640×480)", "no publicado", "", "", "", "Tabla 4"),
     ("16", "MCUNetV2 (VWW)", "puntos de la curva exactitud-SRAM", "propuesta", "detección de personas (VWW)", "Visual Wake Words", "MCU real", "no publicado", "", "", "", "Figuras 7 y 9"),
     ("16", "MobileNetV2 redistribuida (MbV2-RD)", "inferencia por parches", "propuesta", "clasificación", "ImageNet", "analítica y MCU real", "no publicado", "", "", "", "Tabla 1 y Figura 4"),
     ("16", "MobileNetV2 0,35× (r=144) y ProxylessNAS 0,3× (r=176)", "bases con TinyEngine", "base ejecutada", "clasificación", "ImageNet", "MCU real", "local", "mbv2-w035-r144;proxyless-w03-r176", "TFLite INT8", "https://github.com/mit-han-lab/mcunet", "Tabla 2"),
@@ -147,6 +147,19 @@ ANALITICO = {
                                          "(4 con +17 280 sin explicar); MAC coherentes con ciclos × MAC/ciclo publicados",
     ("20", "BU-Net (U-Net profesor)"): "reconstrucción analítica desde create_bu_net (PR #57): 12 850 472 = 12,85 M "
                                        "(recuento de Keras con estadísticas de BN)",
+    # Reconstrucción del 2026-12-06 (reconstruccion-arquitecturas-directas.md, §7)
+    ("2", "MobileNetV1"): "α no determinado: candidatos de Edge Impulse a 96×96 α ∈ {0,1; 0,2; 0,25} (36 835, 136 141 y "
+                          "210 850 parámetros TFLite; 1,45, 4,87 y 7,49 M MAC); el paper no publica tamaño, RAM ni α",
+    ("6", "MCUNet + detector YOLOv2"): "backbone no publicado; ningún backbone del zoo + 1×1→125 da 1,20 M / 168 M; "
+                                       "«FLOPs» = MAC (#16 Tabla 3 repite 168 M como MACs)",
+    ("6", "MobileNetV2 + YOLOv2 (CMSIS-NN)"): "anchura y cabeza no publicadas; MbV2 w=0,5 r=128 (última 1280) + 1×1→125: "
+                                              "0,848 M (0,866 M con estadísticas BN) y 33,86 M MAC; no determinado",
+    ("16", "MCUNetV2"): "sin configuración publicada; tinyengine-mcunetv2-large no es M4 (Flash) ni reproduce H7 a 224 "
+                        "(216,8 M frente a 256 M MAC)",
+    ("16", "MCUNetV2 + detector"): "sin configuración publicada; tinyengine-detection (0,16 M, 18,3 M MAC, 128×160) "
+                                   "no corresponde a M4 ni a H7",
+    ("16", "MCUNetV2-L"): "sin configuración publicada (ni L ni S): no determinado",
+    ("16", "MCUNetV2 (VWW)"): "Figura 9: stem y 13 bloques MB a 160×160 sin anchuras; parámetros y MAC no determinados",
 }
 
 

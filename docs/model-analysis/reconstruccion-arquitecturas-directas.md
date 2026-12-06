@@ -385,12 +385,75 @@ Que los 591,12 KB de Flash de MCU-MixQ equivalgan a unos 4 bits de media por par
 
 **Estado:** VGG-Tiny queda **no reproducida con el código público; la configuración evaluada en el paper no está publicada**. MobileNet-Tiny queda «sin artefacto». No se afirma que el paper esté equivocado, ni se infiere ninguna arquitectura que no esté en una fuente. `nas/search.py` solo busca anchos de bits (`--w_bits`/`--a_bits`, líneas 16-17) con la arquitectura fija `cfg=None` (líneas 59-66), así que el código no contiene otra VGG-Tiny. 3chan lo comprobó en su revisión.
 
+### MCUNet, MCUNetV2 y MobileNetV1 de los papers #6, #16 y #2
+
+**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6.
+
+**Alcance.** Las arquitecturas de los papers #6, #16 y #2 que el [universo de arquitecturas](universo-arquitecturas.md) marcaba «sin artefacto», más la correspondencia de `tinyengine-mcunetv2-large`. No se entrena ni se ejecuta nada: solo se reconstruye y se contrasta con cifras publicadas. Las tablas se leyeron sobre las páginas renderizadas (`pdftoppm -r 150`): #6 pág. 8 (Tabla 5) y #16 págs. 7-10 (Tablas 2-4 y Figura 9). Cálculo en `reconstruir_faltantes.py` (función `filas_6_2_16`); las filas nuevas están **al final** de `faltantes.csv` y las 39 anteriores no cambian.
+
+**Convenciones verificadas.**
+
+- **«FLOPs» de #6 = MAC.** La Tabla 3 de #16, de los mismos autores, repite las dos filas de la Tabla 5 de #6 (34 M y 168 M) en una columna titulada «MACs». Es la misma convención que el README del zoo, ya verificada en la sección 3.
+- **Parámetros.** Para MobileNetV2/MCUNet se usa la convención del README (PyTorch: pesos + γ y β de BN), verificada en la sección 3. Como la Tabla 5 de #6 no dice qué cuenta, se informa también el recuento con las estadísticas de BN (como Keras, ver BU-Net).
+- **Validación de los generadores.** El generador de MobileNetV2, copia de la lógica de `mobilenet_v2.py@9c164f8` con su `make_divisible`, produce **exactamente** las unidades del JSON `mbv2-w0.35-r144` y su README: 750 280 parámetros (0,75 M) y 23 499 152 MAC (23,5 M). El de MobileNetV1 da, con α = 0,25 y entrada de 1 canal, **210 706** parámetros: los de `person_detect.tflite`.
+
+#### #6, Tabla 5: los dos detectores YOLOv2 de Pascal VOC
+
+La cabeza de YOLOv2 para VOC termina en una 1×1 de «5 boxes with 5 coordinates each and 20 classes per box so 125 filters» (Redmon y Farhadi, 2017, «Training for detection», ref. [40] de #6). La cabeza completa añade antes tres 3×3 de 1024 filtros: una sola de ellas tiene 9·1024·1024 ≈ 9,4 M pesos, más que cualquiera de los dos detectores. **Por tanto, los autores usaron una cabeza reducida que no publican.** Como cota inferior se prueba solo la 1×1 final (rejilla de 4×4 a 128 px).
+
+| Modelo de la Tabla 5 | Publicado | Hipótesis probada | Calculado | Estado |
+|---|---|---|---|---|
+| MbV2 + CMSIS-NN, 128×128 | 0,87 M parámetros, 34 M MAC, 519 kB (OOM) | MbV2 w = 0,5, última capa de 1280 (valor por defecto de `mobilenet_v2.py:23-27`) + 1×1→125 | 847 805 (0,85 M); 866 349 (0,87 M) con estadísticas de BN; 33 858 560 MAC (34 M) | **No determinado.** Coincide al redondeo solo si se cuentan las estadísticas de BN, convención que #6 no declara |
+| Mismo | Igual | w = 0,35 / 0,75 / 1,0, y última capa escalada como en el JSON de `mbv2-w0.35` | 0,36–2,38 M; 18,3–100,4 M MAC | Descartadas |
+| MCUNet + YOLOv2, 224×224 | 1,20 M, 168 M | Cada uno de los 10 backbones del zoo + 1×1→125 | 0,36–1,45 M; 56–248 M MAC. El más cercano en parámetros, `mcunet-512kb-2mb`, da 1,45 M y 248 M | **No reproducido**: el backbone del detector no está publicado |
+
+El pico INT8 de entrada + salida del candidato MbV2-0,5 es de 245 760 B, en la depthwise del bloque 2. No se compara con los 519 kB de CMSIS-NN, que incluyen buffers de im2col y del runtime que no se modelan aquí.
+
+#### #16: MCUNetV2 y `tinyengine-mcunetv2-large`
+
+Las Tablas 2-4 publican MAC, SRAM, Flash y exactitud, pero **ni anchuras, ni resolución, ni secuencia de bloques**, y no hay configuraciones JSON de MCUNetV2 en `mcunet@9c164f8` (el zoo solo tiene MCUNet, MbV2, Proxyless y `person-det`) ni en `tinyengine@47bb283`. El espacio de búsqueda descrito (§3.3: k ∈ {3, 5, 7}, e ∈ {3, 4, 6}, d ∈ {2, 3, 4}, w[ ] ∈ {0,5; 0,75; 1,0}, r ∈ 96–256, p, n) no basta para fijar una red.
+
+**¿Es `tinyengine-mcunetv2-large` una fila del paper?** Es el `assets/mcunetv2_large.tflite` de TinyEngine (SHA-256 `3dedeab6…`), añadido en `f27eded` («Test for SE module (#56)», 2023-02-15). El ejemplo que lo usa lo describe como «The model with SE blocks for testing purpose» (`examples/mcunetv2_se_large.py:28`) y lo ejecuta con `n_patches = 4` y `split_index = 8` (líneas 31-33).
+
+| Fila del paper | Publicado | `tinyengine-mcunetv2-large` | Resultado |
+|---|---|---|---|
+| MCUNetV2-M4 (Tabla 2) | 119 M MAC, 196 kB SRAM, 1010 kB Flash | 1 799 208 parámetros TFLite: los pesos INT8, aun sin los sesgos, superan 1010 kB | **No corresponde** |
+| MCUNetV2-H7 (Tabla 2) | 256 M MAC, 465 kB SRAM, 2032 kB Flash | 216 815 264 MAC a 224×224 (−15,3 %). Arena de TinyEngine con la configuración del ejemplo: 441 000 B (`contraste-tinyengine.csv`, PR #62) | **No reproducido a 224** |
+| Ídem, reescalando la resolución | 256 M | 240×240: 254 576 848 MAC (255 M); con las multiplicaciones de la compuerta SE, 255 665 152 (256 M). 232 y 248 px: 246,7 y 274,6 M | Coincidencia que exige **dos supuestos sin fuente** (r = 240 y contar los `MUL` del SE): **no determinado** |
+| Detector M4 / H7 (Tabla 3) | 0,47 M / 172 M; 0,67 M / 343 M | `tinyengine-detection`: 163 494 parámetros, 18 296 320 MAC, 128×160 | **No corresponde** |
+| Modelo VWW de la Figura 9 | 160×160; stem 3×3 s2 + 1×1 y 13 bloques MB (MB3 3×3 s2, MB4 3×3 s2, MB4 5×5, MB4 3×3, MB4 7×7 s2, MB4 7×7 ×2, MB6 5×5, MB6 3×3 s2, MB6 5×5, MB3 3×3, MB3 7×7, MB6 5×5) | Entrada 224, 1000 clases, empieza con MB6 3×3 s2 y MB4 3×3 s2, SE en 13 bloques | **No corresponde** |
+
+Dos rasgos más lo alejan del paper: el SE no figura en el espacio de búsqueda descrito en §3.3, y su reducción (240→10, 576→36: un cuarto de la anchura de **entrada** del bloque) no es la del `SEModule` de `mcunet` (`pytorch_modules.py:115-136`: `make_divisible(C_expandido // 4)`, 240→64). La compuerta (`Hsigmoid`, `x.mean(3).mean(2)`) sí coincide con ese código. **Conclusión: no se ha encontrado ninguna fila de #16 que corresponda a `tinyengine-mcunetv2-large`; la etiqueta «familia» sigue siendo la correcta.**
+
+**Resto de #16, no determinado.** Detectores VOC (Tabla 3), MCUNetV2-L (1,10 G MAC) y MCUNetV2-S (0,11 G MAC) de WIDER FACE (Tabla 4) y puntos VWW (Figura 7): ninguna fuente publica anchuras ni resolución. La Figura 9 da la secuencia, pero sin canales, así que no se pueden calcular parámetros ni MAC. Además, #16 entrena sus detectores con YOLOv3 (§4.3) mientras que #6 usaba YOLOv2; las filas de MCUNet y MbV2 de su Tabla 3 son las de #6.
+
+#### #2: MobileNetV1 de Edge Impulse en la ESP32-CAM
+
+El paper (texto de Europe PMC, PMC11945263) solo dice MobileNet v1, entrada 96×96 RGB888, transferencia desde ImageNet en Edge Impulse y exportación a TFLM como biblioteca de Arduino. **No publica α, ni tamaño del modelo, ni RAM, ni Flash.** Del hardware cita 520 KB de SRAM y 4 MB de PSRAM, y en la Figura 12 (opción 2, broker local) el «recognition» se mantiene en torno a 220–228 ms (lectura de la gráfica). La documentación de Edge Impulse (<https://docs.edgeimpulse.com/docs/edge-impulse-studio/learning-blocks/transfer-learning-images>, consultada el 2026-12-06) ofrece tres MobileNetV1 a 96×96 y no describe la cabeza.
+
+Familia calculada: MobileNetV1 de Howard et al. (2017), anchuras `int(c·α)` como `keras/src/applications/mobilenet.py:375,437` (Keras 2.15), cabeza GAP + 1×1 a 2 clases (líneas 283-287) y BN plegada (un sesgo por canal).
+
+| α | Parámetros TFLite | MAC | Pico INT8 entrada + salida | Edge Impulse (RAM / ROM) |
+|---|---:|---:|---:|---|
+| 0,1 | 36 835 | 1 447 035 | 34 560 B | 53,2 K / 101 K |
+| 0,2 | 136 141 | 4 873 566 | 41 472 B | 83,1 K / 218,3 K |
+| 0,25 | 210 850 | 7 489 664 | 55 296 B | 105,9 K / 301,6 K |
+| 0,35 | 403 779 | 13 795 835 | 76 032 B | no ofrecido |
+| 0,5 | 814 146 | 27 365 632 | 110 592 B | no ofrecido |
+| 0,75 | 1 809 890 | 59 627 904 | 165 888 B | no ofrecido |
+| 1,0 | 3 198 082 | 104 276 480 | 221 184 B | no ofrecido |
+
+Con una cabeza `Flatten` + densa en lugar de GAP, los parámetros suben entre 1632 (α = 0,1) y 16 384 (α = 1,0); los MAC apenas cambian.
+
+**Estado: α no determinado.** Todos los candidatos caben en la memoria citada, así que el hardware no discrimina. Si el modelo es uno del catálogo actual de Edge Impulse, quedan α ∈ {0,1; 0,2; 0,25}, pero no se ha verificado que el catálogo de la fecha del experimento fuera el mismo. Los 220–228 ms no se usan para elegir: no consta la versión del SDK ni si usa ESP-NN, ni dónde está el arena, ni si «recognition» incluye el preprocesado. Como referencia, el README de `esp-nn@9f16d67` da 380 ms para `person_detect` (α = 0,25, 1 canal) en un ESP32 con ESP-NN, pero esa comparación mezcla versiones y configuraciones. La comprobación que discriminaría es medir los tres candidatos con el mismo SDK en una ESP32-CAM, o pedir a los autores el α.
+
 ## Limitaciones
 
 - La segmentación es heurística: reconoce MBConv, DW-sep y SE. Los modelos auxiliares con otros patrones, como ColabNAS o los de la comunidad Wake Vision, quedan como operadores sueltos.
 - El campo receptivo es teórico.
 - Las cifras de MicroNets se leyeron de la Tabla 4 renderizada desde el PDF, y las de MCUNet, del README de `mcunet@9c164f8`.
 - Nada de esto es una medición de tiempo ni de memoria en ejecución. Todo es análisis estático contrastado con referencias publicadas.
+- Los candidatos de #2 y #6 son familias calculadas, no arquitecturas identificadas: ninguna fuente fija el α de #2, la cabeza de los detectores de #6 ni las anchuras de MCUNetV2.
 
 ## Reproducción
 
