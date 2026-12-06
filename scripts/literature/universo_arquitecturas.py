@@ -139,10 +139,23 @@ ETAPAS = [("arquitectura", "arq"), ("matematica", "mat"), ("grafo", "grafo"), ("
           ("validacion_rust", "Rust"), ("latencia", "lat"), ("kernels", "kern"), ("ensamblador", "asm")]
 
 
+# Arquitecturas sin modelo local reconstruidas analíticamente desde el código o las figuras oficiales (PR #57).
+ANALITICO = {
+    ("12", "EtinyNet"): "reconstrucción analítica desde etinynet.py (PR #57): 0,98 M = README; el checkpoint publicado "
+                        "es un detector SSD con backbone EtinyNet-1.0 (formas leídas, pesos no redistribuidos); 477 K no reproducido",
+    ("14", "TinyissimoYOLO (original)"): "reconstrucción analítica desde la Figura 1 (PR #57): parámetros 14/18 exactos "
+                                         "(4 con +17 280 sin explicar); MAC coherentes con ciclos × MAC/ciclo publicados",
+    ("20", "BU-Net (U-Net profesor)"): "reconstrucción analítica desde create_bu_net (PR #57): 12 850 472 = 12,85 M "
+                                       "(recuento de Keras con estadísticas de BN)",
+}
+
+
 def estado_fila(fila, estado):
     """Resume el estado de ingeniería inversa del primer modelo local de la fila."""
     locales = [m for m in fila[8].split(";") if m]
     if not locales:
+        if (fila[0], fila[1]) in ANALITICO:
+            return ANALITICO[(fila[0], fila[1])]
         return "sin artefacto" if fila[7] not in ("no aplica",) else ""
     e = estado.get(locales[0])
     if e is None:
