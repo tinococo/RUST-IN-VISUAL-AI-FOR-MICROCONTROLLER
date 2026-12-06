@@ -1,0 +1,20 @@
+[package]
+name = "neuroyams-lab-nucleo"
+version = "0.2.0"
+edition = "2024"
+description = "Núcleo del firmware de NEUROYAMS LAB: sesión del protocolo USB v1 y motores, independiente del hardware (no_std + alloc)"
+publish = false
+
+[features]
+# Tensores en PSRAM con el asignador `ExternalMemory` de esp-alloc (firmware esp-hal).
+# Sin esta característica los tensores usan el asignador global de la plataforma.
+psram-esp-alloc = ["dep:esp-alloc"]
+
+[dependencies]
+neuroyams-lab-protocolo = { path = "../protocolo" }
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+esp-alloc = { version = "0.11.0", features = ["esp32s3", "nightly"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"

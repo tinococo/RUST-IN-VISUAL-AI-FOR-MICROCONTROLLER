@@ -1,7 +1,8 @@
-//! Acceso al hardware: enlace USB-Serial-JTAG, relojes y memoria. Aquí está todo lo que
-//! depende de esp-hal; el resto del firmware solo usa estas funciones.
-use alloc::string::String;
+//! Acceso al hardware con esp-hal: enlace USB-Serial-JTAG, relojes y memoria. Es la
+//! implementación de `Plataforma` del núcleo para este firmware.
+use alloc::{string::String, vec};
 use esp_alloc::MemoryCapability;
+use neuroyams_lab_nucleo::{InfoPlataforma, Plataforma};
 use esp_hal::{
     Blocking,
     time::{Duration, Instant},
@@ -59,25 +60,6 @@ pub fn ccount() -> u32 {
     xtensa_lx::timer::get_cycle_count()
 }
 
-/// Extiende CCOUNT a 64 bits acumulando diferencias; hay que muestrearlo al menos
-/// una vez cada ~17 s para no perder una vuelta.
-pub struct CiclosTotales {
-    ultimo: u32,
-    total: u64,
-}
-
-impl CiclosTotales {
-    pub fn new() -> Self {
-        Self { ultimo: ccount(), total: ccount() as u64 }
-    }
-    pub fn leer(&mut self) -> u64 {
-        let ahora = ccount();
-        self.total += ahora.wrapping_sub(self.ultimo) as u64;
-        self.ultimo = ahora;
-        self.total
-    }
-}
-
 pub fn cpu_mhz() -> u32 {
     (esp_hal::clock::cpu_clock().as_hz() / 1_000_000) as u32
 }
@@ -94,4 +76,52 @@ pub fn sram_libre() -> usize {
 
 pub fn psram_libre() -> usize {
     esp_alloc::HEAP.free_caps(MemoryCapability::External.into())
+}
+
+/// Versión de esp-hal fijada en `Cargo.lock`.
+const VERSION_ESP_HAL: &str = "1.2.3";
+
+/// Plataforma esp-hal: enlace USB-Serial-JTAG con lectura no bloqueante.
+pub struct PlataformaEspHal {
+    pub enlace: Enlace,
+    pub psram_bytes: Option<usize>,
+}
+
+impl Plataforma for PlataformaEspHal {
+    fn leer(&mut self, buf: &mut [u8]) -> usize {
+        self.enlace.leer(buf)
+    }
+    fn escribir(&mut self, datos: &[u8]) -> usize {
+        self.enlace.escribir(datos)
+    }
+    fn vaciar(&mut self) {
+        self.enlace.vaciar()
+    }
+    fn uptime_us(&self) -> u64 {
+        uptime_us()
+    }
+    fn ccount(&self) -> u32 {
+        ccount()
+    }
+    fn cpu_mhz(&self) -> u32 {
+        cpu_mhz()
+    }
+    fn sram_libre(&self) -> usize {
+        sram_libre()
+    }
+    fn psram_libre(&self) -> usize {
+        psram_libre()
+    }
+    fn info(&self) -> InfoPlataforma {
+        InfoPlataforma {
+            firmware: "neuroyams-lab-fw",
+            version: env!("CARGO_PKG_VERSION"),
+            commit: env!("NEUROYAMS_COMMIT"),
+            plataforma: "esp-hal",
+            revision: Some(revision_chip()),
+            flash_bytes: None, // esp-hal no expone el tamaño de flash: no se inventa
+            psram_bytes: self.psram_bytes,
+            componentes: vec![("esp-hal", String::from(VERSION_ESP_HAL))],
+        }
+    }
 }

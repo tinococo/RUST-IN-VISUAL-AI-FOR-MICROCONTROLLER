@@ -1,17 +1,20 @@
 # Firmware experimental de NEUROYAMS LAB (ESP32-S3 N16R8)
 
-Firmware en Rust (`esp-hal`, `no_std`) que implementa el lado dispositivo del protocolo USB v1 de NEUROYAMS LAB (`docs/lab/protocolo-usb.md`) sobre el USB-Serial-JTAG nativo del ESP32-S3. Su comportamiento de referencia es el simulador `lab/neuroyams_lab/simulador.py`.
+Lado dispositivo del protocolo USB v1 de NEUROYAMS LAB (`docs/lab/protocolo-usb.md`) sobre el USB-Serial-JTAG nativo del ESP32-S3. Su comportamiento de referencia es el simulador `lab/neuroyams_lab/simulador.py`. Hay dos firmwares, y los dos comparten el núcleo Rust `nucleo/`:
 
-**Estado:** compila y pasa las pruebas de host. **No se ha flasheado ni ejecutado en la placa**: no existe todavía ninguna medición de este firmware.
+- **`dispositivo/`, `neuroyams-lab-fw` (esp-hal, Rust puro):** motores de diagnóstico `identidad` y `estadisticas`.
+- **`idf/`, `neuroyams-lab-fw-idf` (ESP-IDF v5.5.4):** añade el motor neuronal `tflm-esp-nn` (TFLite Micro + ESP-NN) con `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm`. Reutiliza las dependencias, los operadores, la arena y el `sdkconfig` validados por 1chan (PR #68).
+
+**Estado (2026-12-06):** los dos están validados en la placa, con mediciones en `docs/lab/tflm-esp32s3.md` y `results/neuroyams-lab/2026-12-06-tflm-esp32s3/`.
 
 ## Estructura
 
 | Directorio | Contenido |
 |---|---|
 | `protocolo/` | Crate `neuroyams-lab-protocolo` (`no_std` + `alloc`): CRC-32, `codificar`, `Emisor` y `Decodificador` incremental con resincronización. Compila en host y en Xtensa. |
-| `dispositivo/` | Binario `neuroyams-lab-fw` para `xtensa-esp32s3-none-elf`. Tiene su propio `.cargo/config.toml` y `rust-toolchain.toml` (canal `esp`). Depende de `protocolo` por ruta. |
-
-Módulos de `dispositivo/src`: `bin/main.rs` (arranque, heaps y bucle), `hw.rs` (USB-Serial-JTAG, relojes, memoria), `sesion.rs` (despacho de mensajes y JSON) y `motor.rs` (trait `Motor` y motores de diagnóstico).
+| `nucleo/` | Crate `neuroyams-lab-nucleo` (`no_std` + `alloc`, sin hardware): trait `Plataforma`; `Sesion<P>` (despacho de mensajes, JSON y tensores, con `MAX_TENSORES_RETENIDOS` = 4); trait `Motor` y motores de diagnóstico. La feature `psram-esp-alloc` reserva los tensores en la PSRAM de esp-alloc. Tiene pruebas de host. |
+| `dispositivo/` | Binario `neuroyams-lab-fw` para `xtensa-esp32s3-none-elf`. `hw.rs` implementa `Plataforma` con esp-hal (`PlataformaEspHal`); `bin/main.rs` contiene el arranque, los heaps y el bucle `sesion.paso()`. Tiene su propio `.cargo/config.toml` y `rust-toolchain.toml` (canal `esp`). |
+| `idf/` | Proyecto ESP-IDF `neuroyams_lab_fw_idf`. `main/plataforma.c`: driver USB, heap, reloj y la tabla C `NyPlataformaC`. `main/ny_tflm.cc`: `MicroInterpreter`, perfilador y modelos `.incbin`. `nucleo-ffi/`: el núcleo como biblioteca estática (`ny_nucleo_ejecutar`) y `MotorTflm` en Rust. `herramientas/compilar.ps1`: compilación completa. |
 
 ## Qué hace
 
@@ -32,20 +35,34 @@ xtensa-esp32s3-elf-size target/xtensa-esp32s3-none-elf/release/neuroyams-lab-fw
 
 Requiere el toolchain `esp` (espup) y el GCC de Xtensa en el `PATH` (en Windows, `~/.rustup/toolchains/esp/xtensa-esp-elf/bin`). Para fijar el commit a mano: variable de entorno `NEUROYAMS_COMMIT`.
 
+Firmware ESP-IDF (PowerShell; ESP-IDF v5.5.4 en `C:\Espressif` y clones de esp-tflite-micro `131773e` y esp-nn `9f16d67` en `<NEUROYAMS-LAB>\tmp-mcu`, o en `NY_ESP_TFLITE_MICRO_DIR` y `NY_ESP_NN_DIR`):
+
+```powershell
+cd firmware/neuroyams-lab-fw/idf
+.\herramientas\compilar.ps1 -Build D:\ruta\corta\b-idf
+```
+
+Los modelos se toman por defecto de `<NEUROYAMS-LAB>\upstream\...` y de `.vision-data\person_detect.tflite` (ver `main/CMakeLists.txt`). Al arrancar, el firmware calcula su SHA-256 y lo publica en `IDENTIDAD.modelos`.
+
 ## Probar en host
 
 ```bash
-cd firmware/neuroyams-lab-fw/protocolo
-cargo test
+cd firmware/neuroyams-lab-fw/protocolo && cargo test
+cd ../nucleo && cargo test      # sesión completa con una plataforma y un motor falsos
 ```
 
-Sin la configuración de Xtensa. Las pruebas comprueban: `crc32("123456789") == 0xCBF43926`; igualdad byte a byte de `codificar` con cada `trama_hex` de `lab/pruebas/fixtures/tramas-v1.json`; decodificación de esos vectores; resincronización con texto intercalado y CRC corrupto alimentando el flujo en trozos; timeout de trama incompleta; y límite de `MAX_CARGA`. Los motores y el despacho (`dispositivo/`) dependen de esp-hal y no tienen pruebas de host.
+Sin la configuración de Xtensa. Las pruebas de `nucleo/` comprueban: `IDENTIDAD` con plataforma, componentes y modelos; el ACK de `CONFIGURAR` con el modelo preparado; los errores de modelo desconocido y de entrada incompatible; la supresión de `LOG` y del perfil en `benchmark`; y el límite de tensores retenidos. Las de `protocolo/` comprueban: `crc32("123456789") == 0xCBF43926`; igualdad byte a byte de `codificar` con cada `trama_hex` de `lab/pruebas/fixtures/tramas-v1.json`; decodificación de esos vectores; resincronización con texto intercalado y CRC corrupto alimentando el flujo en trozos; timeout de trama incompleta; y límite de `MAX_CARGA`. Solo la capa de hardware (`dispositivo/src/hw.rs`, `idf/main/*.c|cc`) queda sin pruebas de host.
 
 ## Flashear
 
 > **Advertencia:** flashear requiere la **autorización del usuario** y que la placa **no esté reservada por otro experimento**. No ejecutes `espflash` ni abras el puerto serie (`COM12`) sin comprobarlo.
 
-Con la placa libre y autorizada: `cargo +esp run --release` dentro de `dispositivo/` (usa `espflash flash --monitor --chip esp32s3`, definido en `.cargo/config.toml`). El cliente de `lab/` debe abrir el puerto con `dtr=False` y `rts=False`.
+Con la placa libre y autorizada:
+
+- **esp-hal:** `cargo +esp run --release` dentro de `dispositivo/`. Usa `espflash flash --monitor --chip esp32s3`, definido en `.cargo/config.toml`.
+- **ESP-IDF:** `python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"` desde el directorio de compilación.
+
+Antes de flashear, haz un respaldo de la Flash completa (`espflash read-flash 0 0x1000000`) y comprueba su SHA-256. El cliente de `lab/` debe abrir el puerto con `dtr=False` y `rts=False`. Un reinicio por RTS **no** retira el puerto USB: el cliente lo detecta porque cambia la `sesion` de las tramas.
 
 ## Divergencias respecto al simulador
 

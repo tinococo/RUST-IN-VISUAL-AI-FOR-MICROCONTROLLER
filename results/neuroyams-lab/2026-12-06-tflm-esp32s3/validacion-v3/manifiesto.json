@@ -1,0 +1,157 @@
+{
+ "inicio_utc": "2026-12-06T17:34:24.450775+00:00",
+ "fin_utc": "2026-12-06T17:34:34.255560+00:00",
+ "puerto": "COM12",
+ "identidad": {
+  "protocolo": 1,
+  "origen": "esp32s3",
+  "firmware": "neuroyams-lab-fw-idf",
+  "version": "0.2.0",
+  "commit": "8b4072f5eced-dirty",
+  "chip": "esp32s3",
+  "revision": "v0.2",
+  "flash_bytes": 16777216,
+  "psram_bytes": 8388608,
+  "cpu_mhz": 240,
+  "max_carga": 16384,
+  "max_tensor_bytes": 4194304,
+  "motores": [
+   {
+    "nombre": "identidad",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "estadisticas",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "tflm-esp-nn",
+    "tipo": "neuronal",
+    "modelos": [
+     "mcunet-in0",
+     "micronets-vww2-oficial",
+     "person-detect-tflm"
+    ]
+   }
+  ],
+  "plataforma": "esp-idf",
+  "componentes": {
+   "compilador_c": "14.2.0",
+   "esp_idf": "v5.5.4-dirty",
+   "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+   "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338",
+   "nucleo_rust": "0.2.0",
+   "opciones": "use_esp_nn=1,esp_nn=optimizado,opt=perf(-O2),arena_bytes=245760,dcache_kb=0x10000"
+  },
+  "modelos": [
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "mcunet-in0",
+    "bytes": 998728,
+    "sha256": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "micronets-vww2-oficial",
+    "bytes": 280384,
+    "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "person-detect-tflm",
+    "bytes": 300568,
+    "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+   }
+  ],
+  "secuencia_ref": 0,
+  "simulado": false
+ },
+ "telemetria_final": {
+  "origen": "esp32s3",
+  "sintetico": false,
+  "uptime_us": 21768992,
+  "ciclos": 5457599956,
+  "cpu_mhz": 240,
+  "sram_libre": 57283,
+  "sram_minima": 44459,
+  "psram_libre": 8290936,
+  "tramas_rx": 252,
+  "tramas_tx": 428,
+  "errores_crc": 0,
+  "tramas_perdidas": 0,
+  "cabeceras_invalidas": 0,
+  "timeouts": 0,
+  "bytes_consola": 0,
+  "bytes_rx": 483898,
+  "bytes_tx": 84842,
+  "secuencia_ref": 129,
+  "simulado": false
+ },
+ "decodificador_host": {
+  "tramas": 217,
+  "errores_crc": 0,
+  "cabeceras_invalidas": 0,
+  "textos_ny": 0,
+  "timeouts": 0,
+  "bytes_consola": 0,
+  "perdidas": 0,
+  "ultima_secuencia": 428,
+  "reintentos_fragmento_host": 0
+ },
+ "commit_host": "8b4072f5eced151dad680bf0389a7445f4d3f51a",
+ "arbol_sucio": true,
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "sistema": "Windows-10-10.0.26300-SP0",
+ "repeticiones": 20,
+ "imagenes": [
+  {
+   "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/person.bmp",
+   "sha256": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+   "persona": true,
+   "imagenet": null,
+   "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+   "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera persona)",
+   "formato": "BMP 96x96, 8 bits, gris",
+   "codificacion": "int8_xor_0x80",
+   "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de person.bmp son el tensor int8 (píxel XOR 0x80): leídos como uint8 la imagen muestra el envolvimiento típico en las zonas claras; aplicando XOR 0x80 se ve la foto natural. La imagen natural se obtiene con píxel = byte XOR 0x80.",
+   "prueba_upstream": {
+    "modelo": "person-detect-tflm",
+    "esperado": "person"
+   }
+  },
+  {
+   "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/no_person.bmp",
+   "sha256": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79",
+   "persona": false,
+   "imagenet": null,
+   "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+   "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera no persona)",
+   "formato": "BMP 96x96, 8 bits, gris",
+   "codificacion": "pixeles_uint8",
+   "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de no_person.bmp son píxeles uint8 naturales (con XOR 0x80 aparece el envolvimiento). La prueba upstream los reinterpreta como int8 sin restar 128: su entrada no es la imagen preprocesada, aunque la prueba pasa.",
+   "prueba_upstream": {
+    "modelo": "person-detect-tflm",
+    "esperado": "notperson"
+   }
+  },
+  {
+   "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+   "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af",
+   "persona": true,
+   "imagenet": null,
+   "fuente": "mit-han-lab/mcunet@9c164f8483003a5c6445871d94d30720aecc5918 (MIT)",
+   "etiqueta_origen": "inspección visual de 3chan (dos personas sentadas); no es una etiqueta del upstream",
+   "formato": "JPEG 1000x726, RGB",
+   "codificacion": "pixeles_uint8"
+  }
+ ],
+ "webcam_fotogramas": 3,
+ "contratos": {
+  "mcunet-in0": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+  "micronets-vww2-oficial": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+  "person-detect-tflm": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+ },
+ "nota": "Validación numérica (fixtures) y semántica (imágenes reales) separadas. Ciclos medidos por el dispositivo con CCOUNT; invoke_us = ciclos/240 MHz. Las probabilidades de modelos que dan logits se calculan con softmax en el host. N de imágenes muy pequeño: no es una medida de exactitud del modelo."
+}

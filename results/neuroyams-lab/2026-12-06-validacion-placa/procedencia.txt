@@ -1,0 +1,6 @@
+# Procedencia (SHA-256)
+6a444d35cb3242de440ca4979995a5fef58452eaa6201d825fd7002e383ddc51   comunicacion.bin
+4f29c71923f8281b6330df94b3ace14fd476a06ad32a998ebbc567d63f5ffd08   tramas.jsonl
+020063da53928940cc1657ab11fabdb72fef785d5ea52ac73c2839dc074932b3   firmware-ELF: neuroyams-lab-fw
+  flash respaldo antes = relectura despues: b0adebb99cea4ca817e64f3a50a437e3e1e11542e1d894af94ee7ad430847eee (NEUROYAMS-LAB/respaldos-flash/2026-12-06-3chan/)
+  Los archivos crudos (comunicacion.bin 7,2 MB, tramas.jsonl) quedan en NEUROYAMS-LAB/lab-ejecuciones/esp32s3/validacion/20261206-placa-fw-final/sesion/

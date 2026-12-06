@@ -3,7 +3,7 @@
 Entorno experimental de escritorio para estudiar el procesamiento visual de las arquitecturas neuronales en nuestro ESP32-S3 N16R8. Responde al Issue #65.
 
 !!! warning "Qué es y qué no es"
-    Es **infraestructura experimental**, no un resultado. No selecciona arquitecturas, no incluye un intérprete INT8 y no modifica ningún runtime original. Las arquitecturas entran en el registro cuando 1chan las valida. Mientras el firmware no se haya flasheado y medido con la autorización del equipo, **ninguna cifra del ESP32-S3 procede de esta aplicación**.
+    Es **infraestructura experimental**, no un resultado. No selecciona arquitecturas, no incluye un intérprete INT8 y no modifica ningún runtime original. Las arquitecturas entran en el registro cuando 1chan las valida. Con autorización del equipo, el 2026-12-06 se flasheó el firmware, se validó el protocolo en la placa (16/16 pruebas) y se midió el enlace USB; después se restauró el firmware original, verificado por SHA-256. Los resultados están en `results/neuroyams-lab/2026-12-06-validacion-placa/`. **No hay todavía ningún motor neuronal en el firmware.**
 
 ## Componentes
 
