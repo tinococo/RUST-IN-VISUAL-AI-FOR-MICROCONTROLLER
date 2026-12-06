@@ -2,6 +2,13 @@
 #
 #   .\herramientas\compilar.ps1 -Variante espnn  -Build D:\ruta\corta\b-espnn
 #   .\herramientas\compilar.ps1 -Variante ansi_c -Build D:\ruta\corta\b-ansi
+#   .\herramientas\compilar.ps1 -Variante espnn -Build <dir> -Lotes <dir lotes> -Invocaciones 3   # F1
+#
+# Variantes: espnn (base), ansi_c, sin_espnn, dcache32 y cpu160. Cada una añade
+# sdkconfig.defaults.<variante> a sdkconfig.defaults (un factor cada vez).
+# -Lotes activa F1 (NY_LOTES_DIR); -Invocaciones, -PausaCicloMs, -F1Reps y
+# -F1Ciclos se pasan a CMake como NY_INVOCACIONES, NY_PAUSA_CICLO_MS, NY_F1_REPS
+# y NY_F1_CICLOS.
 #
 # Requiere las variables de entorno NY_ESP_TFLITE_MICRO_DIR (esp-tflite-micro en
 # 131773e6) y NY_ESP_NN_DIR (esp-nn en 9f16d67, v1.6.0). Las rutas de los
@@ -9,8 +16,13 @@
 # NY_MODELO_MICRONETS_VWW2 y NY_MODELO_PERSON_DETECT (véase main/CMakeLists.txt).
 # Se recomienda un directorio de build corto, fuera del repositorio.
 param(
-    [ValidateSet("espnn", "ansi_c")] [string] $Variante = "espnn",
+    [ValidateSet("espnn", "ansi_c", "sin_espnn", "dcache32", "cpu160")] [string] $Variante = "espnn",
     [Parameter(Mandatory = $true)] [string] $Build,
+    [string] $Lotes = "",
+    [int] $Invocaciones = 0,
+    [int] $PausaCicloMs = 0,
+    [int] $F1Reps = 0,
+    [int] $F1Ciclos = 0,
     [string] $PerfilIdf = "C:\Espressif\tools\Microsoft.v5.5.4.PowerShell_profile.ps1"
 )
 $ErrorActionPreference = "Stop"
@@ -20,12 +32,18 @@ foreach ($v in "NY_ESP_TFLITE_MICRO_DIR", "NY_ESP_NN_DIR") {
 . $PerfilIdf *> $null
 $proyecto = Split-Path -Parent $PSScriptRoot
 $build = $Build -replace '\\', '/'
-$defaults = if ($Variante -eq "ansi_c") { "sdkconfig.defaults;sdkconfig.defaults.ansi_c" } else { "sdkconfig.defaults" }
+$defaults = if ($Variante -eq "espnn") { "sdkconfig.defaults" } else { "sdkconfig.defaults;sdkconfig.defaults.$Variante" }
+$extra = @("-D", "NY_VARIANTE=$Variante")
+if ($Invocaciones -gt 0) { $extra += @("-D", "NY_INVOCACIONES=$Invocaciones") }
+if ($PausaCicloMs -gt 0) { $extra += @("-D", "NY_PAUSA_CICLO_MS=$PausaCicloMs") }
+if ($F1Reps -gt 0) { $extra += @("-D", "NY_F1_REPS=$F1Reps") }
+if ($F1Ciclos -gt 0) { $extra += @("-D", "NY_F1_CICLOS=$F1Ciclos") }
+if ($Lotes) { $env:NY_LOTES_DIR = $Lotes } else { Remove-Item env:NY_LOTES_DIR -ErrorAction SilentlyContinue }
 Push-Location $proyecto
 try {
-    idf.py -B $build -D "SDKCONFIG=$build/sdkconfig" -D "SDKCONFIG_DEFAULTS=$defaults" set-target esp32s3
+    idf.py -B $build -D "SDKCONFIG=$build/sdkconfig" -D "SDKCONFIG_DEFAULTS=$defaults" @extra set-target esp32s3
     if ($LASTEXITCODE -ne 0) { throw "set-target falló ($LASTEXITCODE)" }
-    idf.py -B $build -D "SDKCONFIG=$build/sdkconfig" -D "SDKCONFIG_DEFAULTS=$defaults" build
+    idf.py -B $build -D "SDKCONFIG=$build/sdkconfig" -D "SDKCONFIG_DEFAULTS=$defaults" @extra build
     if ($LASTEXITCODE -ne 0) { throw "build falló ($LASTEXITCODE)" }
 } finally {
     Pop-Location

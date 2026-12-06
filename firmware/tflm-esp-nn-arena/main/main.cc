@@ -12,6 +12,12 @@
 //     AllocateTensors() termina bien, e Invoke() con esa arena.
 // Cada salida int8 se compara byte a byte con la referencia de TFLite en host.
 //
+// F1/F2 (protocolo del PR #71): si se compila con NY_F1=1, recorre además los
+// 32 casos de referencia de cada modelo (lotes embebidos con .incbin) con la
+// arena normal y con la mínima, NY_F1_REPS Invoke() por caso, con las mismas
+// CargarEntrada() y Comparar(). NY_INVOCACIONES (tiempos y perfil por operador)
+// es configurable desde CMake.
+//
 // Formato de registro: una línea por evento, "NY,1,<TIPO>,clave=valor,...".
 // Versión 1; está documentado en docs/model-analysis/mcu-arena-tflm-esp32s3.md.
 // El bloque completo se repite en cada ciclo para que no se pierda si el USB
@@ -29,6 +35,8 @@
 #include "esp_heap_caps.h"
 #include "esp_idf_version.h"
 #include "esp_mac.h"
+#include "esp_system.h"
+#include "driver/temperature_sensor.h"
 #include "esp_memory_utils.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -51,9 +59,35 @@
 #include "tensorflow/lite/micro/schema/schema_generated.h"
 
 #define NY_VERSION_FORMATO 1
+#ifndef NY_INVOCACIONES
 #define NY_INVOCACIONES 5
+#endif
 #define NY_PAUSA_ARRANQUE_MS 3000
+#ifndef NY_PAUSA_CICLO_MS
 #define NY_PAUSA_CICLO_MS 10000
+#endif
+#ifndef NY_F1
+#define NY_F1 0
+#endif
+#ifndef NY_F1_REPS
+#define NY_F1_REPS 3
+#endif
+// F1 se ejecuta en los primeros NY_F1_CICLOS ciclos de cada arranque.
+#ifndef NY_F1_CICLOS
+#define NY_F1_CICLOS 1
+#endif
+#ifndef NY_VARIANTE
+#define NY_VARIANTE "desconocida"
+#endif
+#if defined(CONFIG_ESPTOOLPY_FLASHFREQ_120M)
+#define NY_FLASH_MHZ 120
+#elif defined(CONFIG_ESPTOOLPY_FLASHFREQ_80M)
+#define NY_FLASH_MHZ 80
+#elif defined(CONFIG_ESPTOOLPY_FLASHFREQ_40M)
+#define NY_FLASH_MHZ 40
+#else
+#define NY_FLASH_MHZ 0
+#endif
 
 #if defined(CONFIG_COMPILER_OPTIMIZATION_PERF)
 #define NY_OPT "perf(-O2)"
@@ -90,6 +124,14 @@ extern const uint8_t ny_vww2_salida[], ny_vww2_salida_fin[];
 extern const uint8_t ny_pd_modelo[], ny_pd_modelo_fin[];
 extern const uint8_t ny_pd_entrada[], ny_pd_entrada_fin[];
 extern const uint8_t ny_pd_salida[], ny_pd_salida_fin[];
+#if NY_F1
+extern const uint8_t ny_in0_lote_ent[], ny_in0_lote_ent_fin[], ny_in0_lote_sal[], ny_in0_lote_sal_fin[];
+extern const uint8_t ny_in0_casos[], ny_in0_casos_fin[];
+extern const uint8_t ny_vww2_lote_ent[], ny_vww2_lote_ent_fin[], ny_vww2_lote_sal[], ny_vww2_lote_sal_fin[];
+extern const uint8_t ny_vww2_casos[], ny_vww2_casos_fin[];
+extern const uint8_t ny_pd_lote_ent[], ny_pd_lote_ent_fin[], ny_pd_lote_sal[], ny_pd_lote_sal_fin[];
+extern const uint8_t ny_pd_casos[], ny_pd_casos_fin[];
+#endif
 }
 
 namespace {
@@ -102,16 +144,45 @@ struct Modelo {
   const uint8_t* entrada_fin;
   const uint8_t* salida;
   const uint8_t* salida_fin;
+  // Lote de F1 (nullptr si NY_F1=0): entradas y salidas concatenadas en el
+  // orden de casos.csv y tabla "orden,caso,sha256_entrada,sha256_salida".
+  const uint8_t* lote_ent = nullptr;
+  const uint8_t* lote_ent_fin = nullptr;
+  const uint8_t* lote_sal = nullptr;
+  const uint8_t* lote_sal_fin = nullptr;
+  const uint8_t* casos = nullptr;
+  const uint8_t* casos_fin = nullptr;
 };
 
+#if NY_F1
+#define NY_LOTE(p) , p##_lote_ent, p##_lote_ent_fin, p##_lote_sal, p##_lote_sal_fin, p##_casos, p##_casos_fin
+#else
+#define NY_LOTE(p)
+#endif
 const Modelo kModelos[] = {
     {"mcunet-in0", ny_in0_modelo, ny_in0_modelo_fin, ny_in0_entrada, ny_in0_entrada_fin,
-     ny_in0_salida, ny_in0_salida_fin},
+     ny_in0_salida, ny_in0_salida_fin NY_LOTE(ny_in0)},
     {"micronets-vww2-oficial", ny_vww2_modelo, ny_vww2_modelo_fin, ny_vww2_entrada,
-     ny_vww2_entrada_fin, ny_vww2_salida, ny_vww2_salida_fin},
+     ny_vww2_entrada_fin, ny_vww2_salida, ny_vww2_salida_fin NY_LOTE(ny_vww2)},
     {"person-detect-tflm", ny_pd_modelo, ny_pd_modelo_fin, ny_pd_entrada, ny_pd_entrada_fin,
-     ny_pd_salida, ny_pd_salida_fin},
+     ny_pd_salida, ny_pd_salida_fin NY_LOTE(ny_pd)},
 };
+
+// Sensor de temperatura interno (control de F2, no variable).
+temperature_sensor_handle_t g_tsens = nullptr;
+float Temperatura() {
+  float t = -273.0f;
+  if (g_tsens == nullptr) {
+    temperature_sensor_config_t cfg = TEMPERATURE_SENSOR_CONFIG_DEFAULT(10, 50);
+    if (temperature_sensor_install(&cfg, &g_tsens) != ESP_OK ||
+        temperature_sensor_enable(g_tsens) != ESP_OK) {
+      g_tsens = nullptr;
+      return t;
+    }
+  }
+  if (temperature_sensor_get_celsius(g_tsens, &t) != ESP_OK) t = -273.0f;
+  return t;
+}
 
 // Arena estática en RAM interna, alineada a 16 B (MicroArenaBufferAlignment()).
 alignas(16) uint8_t g_arena[NY_ARENA_BYTES];
@@ -144,6 +215,9 @@ class PerfilCiclos : public tflite::MicroProfilerInterface {
 };
 
 PerfilCiclos g_perfil;
+
+// Ciclos por operador de cada invocación de la fase P: [invocación][operador].
+uint32_t g_op_ciclos[NY_INVOCACIONES][PerfilCiclos::kMax];
 
 void Registrar(Resolver& r) {
   r.AddAdd();
@@ -236,6 +310,12 @@ void Cabecera(int ciclo) {
          (unsigned)sizeof(TfLiteTensor), (unsigned)sizeof(tflite::MicroInterpreter),
          (unsigned)tflite::MicroAllocator::GetDefaultTailUsage(false),
          (unsigned)tflite::RecordingMicroAllocator::GetDefaultTailUsage());
+  printf("NY,%d,CABECERA,ciclo=%d,seccion=condiciones,variante=%s,nucleo=%d,"
+         "arena_ubicacion=interna,esp_nn_doble_nucleo=0,flash_mhz=%d,temp_c_inicio=%.1f,"
+         "uptime_us=%" PRId64 ",reset_reason=%d,invocaciones=%d,f1=%d,f1_reps=%d,f1_ciclos=%d\n",
+         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(), NY_FLASH_MHZ, (double)Temperatura(),
+         esp_timer_get_time(), (int)esp_reset_reason(), NY_INVOCACIONES, NY_F1, NY_F1_REPS,
+         NY_F1_CICLOS);
 }
 
 // Copia la entrada, ejecuta Invoke() y compara la salida con la referencia.
@@ -274,7 +354,7 @@ void ImprimirSalida(int ciclo, const Modelo& m, const char* interprete, const Co
          c.sha_ref);
 }
 
-void ImprimirDatos(int ciclo, const Modelo& m, size_t n) {
+void ImprimirDatos(int ciclo, const Modelo& m, size_t n, const char* caso = nullptr) {
   static const char dig[] = "0123456789abcdef";
   char hex[2 * 128 + 1];
   for (size_t off = 0; off < n; off += 128) {
@@ -284,8 +364,13 @@ void ImprimirDatos(int ciclo, const Modelo& m, size_t n) {
       hex[2 * i + 1] = dig[g_salida[off + i] & 15];
     }
     hex[2 * k] = '\0';
-    printf("NY,%d,DATOS,ciclo=%d,modelo=%s,offset=%u,bytes=%u,hex=%s\n", NY_VERSION_FORMATO, ciclo,
-           m.nombre, (unsigned)off, (unsigned)k, hex);
+    if (caso != nullptr) {
+      printf("NY,%d,DATOS,ciclo=%d,modelo=%s,caso=%s,offset=%u,bytes=%u,hex=%s\n",
+             NY_VERSION_FORMATO, ciclo, m.nombre, caso, (unsigned)off, (unsigned)k, hex);
+    } else {
+      printf("NY,%d,DATOS,ciclo=%d,modelo=%s,offset=%u,bytes=%u,hex=%s\n", NY_VERSION_FORMATO,
+             ciclo, m.nombre, (unsigned)off, (unsigned)k, hex);
+    }
   }
 }
 
@@ -315,6 +400,9 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
   uint32_t ciclos[NY_INVOCACIONES];
   bool iguales_entre_si = true;
   Comparacion primera;
+  // No se imprime nada dentro del bucle de medición: la primera salida se copia
+  // y se imprime al terminar (cambio de F2; en el PR #68 se imprimía tras k=0).
+  static uint8_t primera_salida[sizeof(g_salida)];
   for (int k = 0; k < NY_INVOCACIONES; k++) {
     if (!CargarEntrada(m, it.input(0))) {
       Error(ciclo, m.nombre, "A_entrada", "forma_o_tipo_distinto");
@@ -338,12 +426,21 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
     }
     if (k == 0) {
       primera = c;
-      ImprimirSalida(ciclo, m, "MicroInterpreter", c);
-      ImprimirDatos(ciclo, m, c.bytes);
+      memcpy(primera_salida, g_salida, c.bytes);
     } else if (strcmp(c.sha_disp, primera.sha_disp) != 0) {
       iguales_entre_si = false;
     }
     vTaskDelay(1);
+  }
+  memcpy(g_salida, primera_salida, primera.bytes);
+  ImprimirSalida(ciclo, m, "MicroInterpreter", primera);
+  ImprimirDatos(ciclo, m, primera.bytes);
+  int mas_lenta = 0;
+  char lista[NY_INVOCACIONES * 11 + 1];
+  size_t pos = 0;
+  for (int k = 0; k < NY_INVOCACIONES; k++) {
+    if (ciclos[k] > ciclos[mas_lenta]) mas_lenta = k;
+    pos += snprintf(lista + pos, sizeof(lista) - pos, "%s%" PRIu32, k ? "/" : "", ciclos[k]);
   }
   uint32_t ord[NY_INVOCACIONES];
   memcpy(ord, us, sizeof(us));
@@ -353,37 +450,64 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
   std::sort(ordc, ordc + NY_INVOCACIONES);
   printf("NY,%d,TIEMPO,ciclo=%d,modelo=%s,invocaciones=%d,us_min=%" PRIu32 ",us_mediana=%" PRIu32
          ",us_max=%" PRIu32 ",ciclos_min=%" PRIu32 ",ciclos_mediana=%" PRIu32 ",ciclos_max=%" PRIu32
-         ",salidas_identicas_entre_invocaciones=%d\n",
+         ",salidas_identicas_entre_invocaciones=%d,invocacion_fria_ciclos=%" PRIu32
+         ",invocacion_mas_lenta=%d,ciclos_por_invocacion=%s\n",
          NY_VERSION_FORMATO, ciclo, m.nombre, NY_INVOCACIONES, ord[0], ord[NY_INVOCACIONES / 2],
          ord[NY_INVOCACIONES - 1], ordc[0], ordc[NY_INVOCACIONES / 2], ordc[NY_INVOCACIONES - 1],
-         (int)iguales_entre_si);
+         (int)iguales_entre_si, ciclos[0], mas_lenta, lista);
   return true;
 }
 
-// P: ciclos por operador en una invocación.
+// P: ciclos por operador en NY_INVOCACIONES invocaciones del mismo intérprete.
+// OP da la mediana, el mínimo y el máximo de las invocaciones en caliente
+// (1..N-1) y aparte la invocación en frío (0). Con N=1, ciclos = la invocación 0.
 bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r) {
   tflite::MicroInterpreter it(modelo, r, g_arena, sizeof(g_arena), nullptr, &g_perfil);
-  if (it.AllocateTensors() != kTfLiteOk || !CargarEntrada(m, it.input(0))) {
+  if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "P_AllocateTensors", "kTfLiteError");
     return false;
   }
-  g_perfil.n = 0;
-  g_perfil.activo = true;
-  const TfLiteStatus st = it.Invoke();
-  g_perfil.activo = false;
-  if (st != kTfLiteOk) {
-    Error(ciclo, m.nombre, "P_Invoke", "kTfLiteError");
-    return false;
+  int n_ops = -1;
+  for (int k = 0; k < NY_INVOCACIONES; k++) {
+    if (!CargarEntrada(m, it.input(0))) {
+      Error(ciclo, m.nombre, "P_entrada", "forma_o_tipo_distinto");
+      return false;
+    }
+    g_perfil.n = 0;
+    g_perfil.activo = true;
+    const TfLiteStatus st = it.Invoke();
+    g_perfil.activo = false;
+    if (st != kTfLiteOk) {
+      Error(ciclo, m.nombre, "P_Invoke", "kTfLiteError");
+      return false;
+    }
+    if (n_ops >= 0 && n_ops != g_perfil.n) {
+      Error(ciclo, m.nombre, "P_perfil", "operadores_distintos_entre_invocaciones");
+      return false;
+    }
+    n_ops = g_perfil.n;
+    for (int i = 0; i < n_ops; i++) g_op_ciclos[k][i] = g_perfil.fin[i] - g_perfil.ini[i];
+    vTaskDelay(1);
   }
-  uint64_t total = 0;
-  for (int i = 0; i < g_perfil.n; i++) {
-    const uint32_t d = g_perfil.fin[i] - g_perfil.ini[i];
-    total += d;
-    printf("NY,%d,OP,ciclo=%d,modelo=%s,indice=%d,op=%s,ciclos=%" PRIu32 "\n", NY_VERSION_FORMATO,
-           ciclo, m.nombre, i, g_perfil.tag[i], d);
+  uint64_t total_med = 0;
+  uint64_t total_fria = 0;
+  const int calientes = NY_INVOCACIONES > 1 ? NY_INVOCACIONES - 1 : 1;
+  const int desde = NY_INVOCACIONES > 1 ? 1 : 0;
+  for (int i = 0; i < n_ops; i++) {
+    uint32_t v[NY_INVOCACIONES];
+    for (int k = 0; k < calientes; k++) v[k] = g_op_ciclos[desde + k][i];
+    std::sort(v, v + calientes);
+    const uint32_t med = v[calientes / 2];
+    total_med += med;
+    total_fria += g_op_ciclos[0][i];
+    printf("NY,%d,OP,ciclo=%d,modelo=%s,indice=%d,op=%s,ciclos=%" PRIu32 ",ciclos_min=%" PRIu32
+           ",ciclos_max=%" PRIu32 ",invocaciones=%d,ciclos_fria=%" PRIu32 "\n",
+           NY_VERSION_FORMATO, ciclo, m.nombre, i, g_perfil.tag[i], med, v[0], v[calientes - 1],
+           NY_INVOCACIONES, g_op_ciclos[0][i]);
   }
-  printf("NY,%d,OP_TOTAL,ciclo=%d,modelo=%s,operadores=%d,ciclos=%" PRIu64 "\n",
-         NY_VERSION_FORMATO, ciclo, m.nombre, g_perfil.n, total);
+  printf("NY,%d,OP_TOTAL,ciclo=%d,modelo=%s,operadores=%d,ciclos=%" PRIu64
+         ",ciclos_fria=%" PRIu64 ",invocaciones=%d\n",
+         NY_VERSION_FORMATO, ciclo, m.nombre, n_ops, total_med, total_fria, NY_INVOCACIONES);
   return true;
 }
 
@@ -493,6 +617,110 @@ bool FaseMInvoke(int ciclo, const Modelo& m, const tflite::Model* modelo, const 
   return invoke_ok == 1;
 }
 
+#if NY_F1
+// Lee la línea i ("orden,caso,sha256_entrada,sha256_salida") de la tabla de casos.
+bool LeerCaso(const Modelo& m, int i, char* caso, size_t n_caso, char* sha_ent) {
+  const char* p = reinterpret_cast<const char*>(m.casos);
+  const char* fin = reinterpret_cast<const char*>(m.casos_fin);
+  for (int l = 0; l < i && p < fin; l++) {
+    while (p < fin && *p != '\n') p++;
+    p++;
+  }
+  const char* e = p;
+  while (e < fin && *e != '\n') e++;
+  char linea[200];
+  const size_t len = std::min<size_t>(e - p, sizeof(linea) - 1);
+  memcpy(linea, p, len);
+  linea[len] = '\0';
+  char* c1 = strchr(linea, ',');
+  char* c2 = c1 ? strchr(c1 + 1, ',') : nullptr;
+  char* c3 = c2 ? strchr(c2 + 1, ',') : nullptr;
+  if (!c1 || !c2 || !c3 || c3 - c2 - 1 != 64) return false;
+  *c2 = '\0';
+  snprintf(caso, n_caso, "%s", c1 + 1);
+  memcpy(sha_ent, c2 + 1, 64);
+  sha_ent[64] = '\0';
+  return true;
+}
+
+// Salidas del dispositivo de un lote (primera repetición), para su SHA-256.
+uint8_t* g_lote_disp = nullptr;
+
+// F1: los casos del lote con la arena dada, NY_F1_REPS Invoke() por caso.
+bool FaseF1(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
+            size_t arena_b, const char* arena_id) {
+  tflite::MicroInterpreter it(modelo, r, g_arena, arena_b);
+  if (it.AllocateTensors() != kTfLiteOk) {
+    Error(ciclo, m.nombre, "F1_AllocateTensors", arena_id);
+    return false;
+  }
+  const size_t n_in = it.input(0)->bytes;
+  const size_t n_out = it.output(0)->bytes;
+  const int n_casos = static_cast<int>((m.lote_ent_fin - m.lote_ent) / n_in);
+  if (n_casos * n_in != static_cast<size_t>(m.lote_ent_fin - m.lote_ent) ||
+      n_casos * n_out != static_cast<size_t>(m.lote_sal_fin - m.lote_sal)) {
+    Error(ciclo, m.nombre, "F1_lote", "tamano_no_multiplo");
+    return false;
+  }
+  const size_t lote_sal_b = n_casos * n_out;
+  if (g_lote_disp == nullptr) {
+    g_lote_disp = static_cast<uint8_t*>(heap_caps_malloc(32768, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  }
+  int validos = 0, identicos = 0, max_dif = 0;
+  for (int i = 0; i < n_casos; i++) {
+    char caso[48] = "?";
+    char sha_esperado[65] = {0};
+    const bool tabla_ok = LeerCaso(m, i, caso, sizeof(caso), sha_esperado);
+    Modelo mc = m;  // misma estructura apuntando a la porción del caso i
+    mc.entrada = m.lote_ent + i * n_in;
+    mc.entrada_fin = mc.entrada + n_in;
+    mc.salida = m.lote_sal + i * n_out;
+    mc.salida_fin = mc.salida + n_out;
+    bool caso_identico = true;
+    bool caso_valido = true;
+    for (int rep = 0; rep < NY_F1_REPS; rep++) {
+      if (!CargarEntrada(mc, it.input(0))) {
+        Error(ciclo, m.nombre, "F1_entrada", caso);
+        return false;
+      }
+      char sha_cargada[65];
+      ny_sha256(it.input(0)->data.raw, n_in, sha_cargada);
+      const int entrada_ok = tabla_ok && strcmp(sha_cargada, sha_esperado) == 0;
+      Comparacion c;
+      const bool inv = it.Invoke() == kTfLiteOk;
+      if (!inv || !Comparar(mc, it.output(0), &c)) {
+        Error(ciclo, m.nombre, "F1_Invoke", caso);
+        return false;
+      }
+      const int identica = c.coincidencias == c.bytes;
+      if (!entrada_ok) caso_valido = false;
+      if (!identica) caso_identico = false;
+      max_dif = std::max(max_dif, c.max_dif);
+      if (rep == 0 && g_lote_disp != nullptr && lote_sal_b <= 32768) {
+        memcpy(g_lote_disp + i * n_out, g_salida, n_out);
+      }
+      printf("NY,%d,CASO,ciclo=%d,modelo=%s,caso=%s,orden=%d,arena=%s,rep=%d,entrada_ok=%d,"
+             "bytes=%u,coincidencias=%u,max_abs_dif=%d,identica=%d,sha256_disp=%s,sha256_ref=%s\n",
+             NY_VERSION_FORMATO, ciclo, m.nombre, caso, i, arena_id, rep, entrada_ok,
+             (unsigned)c.bytes, (unsigned)c.coincidencias, c.max_dif, identica, c.sha_disp,
+             c.sha_ref);
+      if (!identica) ImprimirDatos(ciclo, m, c.bytes, caso);
+    }
+    if (caso_valido) validos++;
+    if (caso_valido && caso_identico) identicos++;
+    if ((i & 7) == 7) vTaskDelay(1);
+  }
+  char sha_lote[65] = "-";
+  if (g_lote_disp != nullptr && lote_sal_b <= 32768) ny_sha256(g_lote_disp, lote_sal_b, sha_lote);
+  printf("NY,%d,LOTE,ciclo=%d,modelo=%s,arena=%s,arena_B=%u,casos=%d,reps=%d,validos=%d,"
+         "identicos=%d,max_abs_dif_max=%d,sha256_lote_salidas_disp=%s\n",
+         NY_VERSION_FORMATO, ciclo, m.nombre, arena_id, (unsigned)arena_b, n_casos, NY_F1_REPS,
+         validos, identicos, max_dif, sha_lote);
+  fflush(stdout);
+  return validos == n_casos && identicos == n_casos;
+}
+#endif
+
 void Ciclo(int ciclo, const Resolver& r) {
   const int64_t t0 = esp_timer_get_time();
   constexpr int kN = sizeof(kModelos) / sizeof(kModelos[0]);
@@ -549,10 +777,26 @@ void Ciclo(int ciclo, const Resolver& r) {
     }
     fflush(stdout);
   }
+  int f1_ok = -1;
+#if NY_F1
+  // Parte 3: F1 (bit-exactitud con los 32 casos), arena normal y mínima.
+  if (ciclo <= NY_F1_CICLOS) {
+    f1_ok = 1;
+    for (int i = 0; i < kN; i++) {
+      if (modelos[i] == nullptr || !bien[i]) {
+        f1_ok = 0;
+        continue;
+      }
+      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, sizeof(g_arena), "normal")) f1_ok = 0;
+      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, minima[i], "minima")) f1_ok = 0;
+    }
+  }
+#endif
   printf("NY,%d,FIN,ciclo=%d,modelos_ok=%d,errores=%d,duracion_us=%" PRId64
-         ",libre_interna_min_B=%u\n",
+         ",libre_interna_min_B=%u,f1_ok=%d,temp_c_fin=%.1f\n",
          NY_VERSION_FORMATO, ciclo, ok, errores, esp_timer_get_time() - t0,
-         (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL));
+         (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL), f1_ok,
+         (double)Temperatura());
   fflush(stdout);
 }
 

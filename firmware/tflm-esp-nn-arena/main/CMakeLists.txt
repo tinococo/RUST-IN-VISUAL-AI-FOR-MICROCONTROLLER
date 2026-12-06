@@ -2,7 +2,7 @@
 # embebidos con .incbin, alineados a 16 B).
 idf_component_register(SRCS "main.cc" "modelos.S" "sha256.c"
                        INCLUDE_DIRS "."
-                       REQUIRES esp_timer esp_hw_support esp_system esp_psram spi_flash efuse freertos)
+                       REQUIRES esp_timer esp_hw_support esp_system esp_psram spi_flash efuse freertos esp_driver_tsens)
 
 # --- Rutas de los datos embebidos -------------------------------------------
 # NY_LAB_DIR es el directorio que contiene upstream/ y el repositorio. Por
@@ -57,6 +57,39 @@ foreach(i RANGE 0 ${ultimo} 2)
     list(APPEND ny_defs "${macro}=\"${ruta}\"")
     list(APPEND ny_deps "${ruta}")
 endforeach()
+# --- Lotes de F1 (opcional) ----------------------------------------------------
+# NY_LOTES_DIR: directorio con <modelo>_entradas.bin, <modelo>_salidas.bin y
+# <modelo>_casos.txt (herramientas/preparar_lotes.py). Si está definido, se
+# compila con NY_F1=1.
+set(ny_f1 0)
+if(DEFINED ENV{NY_LOTES_DIR})
+    file(TO_CMAKE_PATH "$ENV{NY_LOTES_DIR}" ny_lotes)
+    set(ny_f1 1)
+    foreach(par "IN0;mcunet-in0" "VWW2;micronets-vww2-oficial" "PD;person-detect-tflm")
+        list(GET par 0 corto)
+        list(GET par 1 largo)
+        list(APPEND ny_datos
+            NY_RUTA_${corto}_LOTE_ENT "${ny_lotes}/${largo}_entradas.bin"
+            NY_RUTA_${corto}_LOTE_SAL "${ny_lotes}/${largo}_salidas.bin"
+            NY_RUTA_${corto}_CASOS "${ny_lotes}/${largo}_casos.txt")
+    endforeach()
+    set(ny_defs)
+    set(ny_deps)
+    list(LENGTH ny_datos n)
+    math(EXPR ultimo "${n} - 1")
+    foreach(i RANGE 0 ${ultimo} 2)
+        math(EXPR j "${i} + 1")
+        list(GET ny_datos ${i} macro)
+        list(GET ny_datos ${j} ruta)
+        if(NOT EXISTS "${ruta}")
+            message(FATAL_ERROR "No existe ${ruta}")
+        endif()
+        list(APPEND ny_defs "${macro}=\"${ruta}\"")
+        list(APPEND ny_deps "${ruta}")
+    endforeach()
+endif()
+list(APPEND ny_defs "NY_F1=${ny_f1}")
+
 set_source_files_properties(modelos.S PROPERTIES
     COMPILE_DEFINITIONS "${ny_defs}"
     OBJECT_DEPENDS "${ny_deps}")
@@ -94,10 +127,20 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     NY_TFLM_COMMIT="${tflm_commit}"
     NY_ESPNN_COMMIT="${espnn_commit}"
     NY_ARENA_BYTES=${NY_ARENA_BYTES}
+    NY_F1=${ny_f1}
     # Las mismas definiciones que esp-tflite-micro aplica a su biblioteca
     # (CMakeLists.txt:127-129), para que las cabeceras tengan la misma disposición.
     TF_LITE_STATIC_MEMORY
     TF_LITE_DISABLE_X86_NEON
     FLATBUFFERS_LOCALE_INDEPENDENT=0
     FLATBUFFERS_PREFER_PRINTF=1)
+# Parámetros de ejecución opcionales (idf.py -D NY_INVOCACIONES=11 ...).
+foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS)
+    if(DEFINED ${par})
+        target_compile_definitions(${COMPONENT_LIB} PRIVATE ${par}=${${par}})
+    endif()
+endforeach()
+if(DEFINED NY_VARIANTE)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE NY_VARIANTE="${NY_VARIANTE}")
+endif()
 target_compile_options(${COMPONENT_LIB} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++17 -fno-rtti -fno-exceptions -Wno-unused-parameter>)
