@@ -75,6 +75,9 @@ def principal():
             pred_head_ansi_c_B=a59["arena_greedy_sin_scratch_B"],
             scratch_max_64K_B=a59["scratch_max_64K_B"],
             fase_limitante=a64["fase_limitante"],
+            dominio_validacion=("extrapolación: método validado al byte en 3 modelos INT8 (#68); este modelo, sin medir"
+                                + ("; interfaz UINT8 con QUANTIZE, fuera del dominio validado"
+                                   if m.startswith(("colabnas", "wv-", "mobilenetv2-wv")) else "")),
             cabe_en_arena_estatica=("sí" if req <= ARENA_ESTATICA_B else "no: arena en PSRAM"),
             MAC_conv_dw_add=int(mac),
             frac_MAC_SIMD_asm=round(por_clase.get("SIMD/asm", 0.0), 3),

@@ -56,7 +56,11 @@ El inventario decía de ColabNAS, de la comunidad de Wake Vision y de `mobilenet
 | wv-ymac | Igual en estructura, MAC y activaciones. **El TFLite tiene 123 parámetros más** (8 213 frente a 8 090) |
 | wv-apighetti | **No contrastable.** El script oficial no define el modelo: lo carga con `load_model` desde `aaaabh_quality.h5`, un modelo de uNAS que no está en el repositorio |
 
-- **Los 123 parámetros de más de `wv-ymac`** son los sesgos de las seis `DEPTHWISE_CONV_2D` en que el conversor descompone las `SeparableConv2D` de Keras, que no tienen sesgo: 3 + 8 + 16 + 24 + 32 + 40 = 123. Se comprobó leyendo el TFLite: **los 123 valores son 0**. Por tanto, la arquitectura y el cómputo coinciden, y la diferencia es solo de representación del conversor.
+- **Los 123 parámetros de más de `wv-ymac`** son los sesgos de las seis `DEPTHWISE_CONV_2D` del TFLite (3 + 8 + 16 + 24 + 32 + 40 = 123).
+    - **Hecho comprobado:** no tienen parámetro correspondiente en Keras. En las seis `SeparableConv2D` de `challenge_ymac.py` (líneas 23-48), el sesgo (`use_bias=True` por defecto) se suma después de la 1×1, no en la depthwise.
+    - **Hecho comprobado:** leyendo el TFLite, los 123 valores son 0.
+    - **Probable, sin comprobar en el código del conversor:** los añade la conversión al descomponer cada `SeparableConv2D` en `DEPTHWISE_CONV_2D` más `CONV_2D`.
+    - Sea cual sea el mecanismo, un sesgo nulo no cambia el cómputo, así que la arquitectura y los MAC coinciden con la definición oficial.
 - **MobileNetV2.** Que la configuración por defecto reproduzca el TFLite no demuestra que el modelo del *model zoo* se entrenara con ella. La identificación como MobileNetV2-0.25 se basaba en los parámetros y los MAC; ahora la confirma la estructura completa.
 - **Discrepancia con el #18.** El universo de arquitecturas registra que el #18 usa 160×160 por defecto. El TFLite del *model zoo* y la configuración por defecto del código usan 224×224, con 35,9 M MAC. Las cifras del #18 a 160×160 no se pueden comparar directamente con este artefacto.
 - **`wv-apighetti`** sigue en «parcial». Para contrastarlo hace falta el `.h5` de uNAS o su búsqueda.
@@ -107,6 +111,7 @@ En los 10 modelos:
 
 `scripts/vision/predicciones_fase1_3chan.py` escribe `results/fase1-3chan/predicciones-placa.csv` para los 14 modelos de 3chan que tienen artefacto. Sigue el formato de `results/protocolo-experimentos-fisicos/predicciones-arena.csv` (PR #71).
 
+0. **Qué está validado y qué se extrapola.** El método de arena (#59 y #64) se validó al byte en la placa en tres modelos INT8 (PR #68). Para estos 14 modelos, que no se han medido, es una **extrapolación** del método. En 11 de ellos (ColabNAS, la comunidad de Wake Vision y `mobilenetv2-wv`), con interfaz UINT8 y un `QUANTIZE` de entrada, además queda **fuera del dominio validado**. La columna `dominio_validacion` del CSV lo indica por modelo.
 1. **Arena, al byte:**
     - `requisito_final_B` (el `arena_used_bytes()` esperado);
     - el head con caché de 64 KB;
