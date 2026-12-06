@@ -1,0 +1,4 @@
+modelo,entrada,disp_igual_fixture,host_igual_fixture,disp_vs_host_identica,disp_vs_host_elementos_distintos,disp_vs_host_max_abs_dif_q,disp_vs_host_top1_igual
+mcunet-in0,repositorio:results/tinyai-tflite-auditado/mcunet-in0/fixtures,True,True,True,0,0,True
+micronets-vww2-oficial,repositorio:results/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures,True,True,True,0,0,True
+person-detect-tflm,git:956d0208ff95:results/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures,True,True,True,0,0,True

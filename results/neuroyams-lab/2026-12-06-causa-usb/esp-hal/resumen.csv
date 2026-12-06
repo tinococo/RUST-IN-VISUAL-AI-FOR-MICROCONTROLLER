@@ -1,0 +1,8 @@
+condicion,rafagas,tramas_enviadas,tramas_no_recibidas,tasa_no_recibidas,rafagas_con_perdidas,acks_ausentes,disp_tramas_perdidas,disp_errores_crc,disp_cabeceras_invalidas,disp_bytes_consola,operaciones_control_host,no_recibidas_por_operacion,caudal_kB_s_mediana
+A_lectura_reconfigura_rafaga,6,300,22,0.07333333333333333,3,0,22,0,0,361064,96,0.22916666666666666,780.9488146701998
+B_sin_reconfigurar_rafaga,6,300,0,0.0,0,0,0,0,0,0,0,,785.771624956791
+C_inyeccion_setcommstate_rafaga,6,300,60,0.2,6,0,60,0,0,984720,412,0.14563106796116504,765.7681448116165
+D_inyeccion_clrdtr_rafaga,6,300,10,0.03333333333333333,3,0,10,0,0,164120,407,0.02457002457002457,783.58226800809
+E_lectura_reconfigura_parada,6,300,0,0.0,0,0,0,0,0,0,294,0.0,749.9014564216278
+F_sin_reconfigurar_parada,6,300,0,0.0,0,0,0,0,0,0,0,,766.0102405236419
+G_inyeccion_setcommstate_parada,6,300,0,0.0,0,0,0,0,0,0,426,0.0,743.9968707038256

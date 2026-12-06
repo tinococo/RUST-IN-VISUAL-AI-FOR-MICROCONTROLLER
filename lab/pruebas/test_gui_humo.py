@@ -114,3 +114,71 @@ def test_inspeccion_host_y_secuencia_con_arrastrar_y_soltar(app, tmp_path, monke
         assert v.p_hist.tabla.rowCount() == 3
     finally:
         v.close()
+
+
+def test_ventana_modelo_del_dispositivo_clasifica_y_compara(app, tmp_path, monkeypatch):
+    """Dispositivo falso con motor neuronal: filtra modelos, muestra clasificación y compara con el host."""
+    monkeypatch.setenv("NEUROYAMS_LAB_EJECUCIONES", str(tmp_path / "ejec"))
+    import json
+
+    from neuroyams_lab.experimentos import Almacen
+    from neuroyams_lab.gui.ventana import Ventana
+    from neuroyams_lab.motores import ResultadoMotor
+    from test_presentacion import ClienteFalso
+
+    v = Ventana(Almacen(tmp_path / "ejec"))
+    try:
+        contrato = next(c for c in v.registro if c.id == "mcunet-in0")
+        n_todos = v.c_modelo.count()
+        cli = ClienteFalso(contrato)
+        v.p_usb.cliente = cli
+        v.c_motor.setCurrentIndex(v.c_motor.findData("esp32s3"))
+        v._cambio_conexion()
+        v.c_motor_disp.setCurrentText("identidad")
+        assert v.c_modelo.count() == n_todos                       # diagnóstico: sin cambios
+        v.c_motor_disp.setCurrentText("tflm-esp-nn")
+        assert v.c_modelo.count() == 1 and v.c_modelo.currentData() == "mcunet-in0"
+        assert "SHA-256 coincide" in v.c_modelo.currentText()
+        assert "coincide con el dispositivo" in v.nota_modelo.text()
+
+        img = np.random.Generator(np.random.PCG64(1)).integers(0, 256, (64, 64, 3), dtype=np.uint8)
+        ruta = tmp_path / "f.png"
+        ok, buf = cv2.imencode(".png", cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+        ruta.write_bytes(buf.tobytes())
+        v.p_fuente.abrir(ruta)
+        assert esperar(lambda: v.muestra is not None, app)
+
+        class HostFalso:
+            contrato = grafo = None
+            cerrado = False
+
+            def cargar(self, c):
+                self.contrato, self.grafo = c, {}
+
+            def inferir(self, x, modo):
+                return ResultadoMotor(salida=np.zeros((1, 1000), np.int8), origen="host")
+
+            def cerrar(self):
+                HostFalso.cerrado = True
+        v.motor_host = HostFalso()
+        v.chk_host.setChecked(True)
+        v.c_modo.setCurrentText("inspeccion")
+        v._ejecutar(False)
+        assert esperar(lambda: v.ultima is not None, app)
+        assert v.ultima.origen == "esp32s3"
+        assert v.p_res.t_clase.rowCount() == 5 and v.p_res.t_op.rowCount() == 2
+        assert "(CCOUNT)" in v.p_res.metricas.toPlainText()
+        assert "Idéntica" in v.p_res.comparacion.toPlainText()
+        man = json.loads((v.ultima.ruta / "manifiesto.json").read_text("utf-8"))
+        assert man["analisis_presentado"][0]["clasificacion"] and man["analisis_presentado"][0]["comparacion_host"]
+
+        # SHA distinto: error claro sin caer
+        cli.identidad["modelos"][0]["sha256"] = "0" * 64
+        v.ultima = None
+        v._ejecutar(False)
+        assert esperar(lambda: not v._trabajando, app)
+        assert v.ultima is None and "SHA-256" in v.statusBar().currentMessage()
+    finally:
+        v.p_usb.cliente = None
+        v.close()
+    assert HostFalso.cerrado

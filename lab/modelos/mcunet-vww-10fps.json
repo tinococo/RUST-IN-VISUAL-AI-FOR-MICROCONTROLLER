@@ -15,11 +15,22 @@
     "dtype": "int8",
     "escala": 0.007843137718737125,
     "punto_cero": -1,
+    "bytes": 12288,
     "color": "RGB",
-    "normalizacion": "(x-127.5)/127.5",
-    "normalizacion_origen": "Inferida de la escala y el punto cero del propio modelo (escala 2/255, punto cero -1); no verificada con el entrenamiento ni con la documentación.",
-    "redimension": "bilineal",
-    "convencion": "q = clip(round(x_real/escala) + punto_cero, qmin, qmax); round = redondeo al par más cercano (numpy.rint)"
+    "orden_canales": "R,G,B (NHWC)",
+    "ajuste": "directo",
+    "redimension": "bilineal_pil",
+    "conversion": "p-128",
+    "normalizacion": null,
+    "normalizacion_origen": "eval_tflite.py de mcunet (9c164f8), rama --dataset vww: Resize((64, 64)) sin recorte, ToTensor y (x*255 - 128).astype(int8), es decir q = p - 128 (comprobado en float32 para los 256 valores de p). Ver docs/lab/preprocesado-modelos.md",
+    "nivel_evidencia": {
+      "color": "A",
+      "redimension": "A (Resize((r, r)) de torchvision sobre PIL: bilineal por defecto; versión exacta sin determinar)",
+      "recorte": "A (sin recorte: 'if center crop, the person might be excluded')",
+      "conversion": "A"
+    },
+    "convencion": "q = p - 128 (entera, exacta)",
+    "correccion_2026_12_06": "La versión anterior usaba normalizacion (x-127.5)/127.5 con redondeo al par, inferida solo de la escala y el punto cero. Difiere de q = p - 128 en -1 LSB en 128 de los 256 valores de p (hallazgo de 1chan, PR #71; verificado por 3chan con el código del upstream)."
   },
   "salida": {
     "tipo": "clasificacion",

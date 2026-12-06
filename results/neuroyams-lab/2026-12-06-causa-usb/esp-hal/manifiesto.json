@@ -1,0 +1,161 @@
+{
+  "experimento": "experimento_usb",
+  "inicio_utc": "2026-12-06T20:32:56.983532+00:00",
+  "fin_utc": "2026-12-06T20:33:58.738267+00:00",
+  "argumentos": {
+    "puerto": "COM12",
+    "salida": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\esp32s3\\usb\\20261206-esphal-r1",
+    "rondas": 6,
+    "tramas": 50,
+    "bytes": 16384,
+    "periodo_ms": 10.0,
+    "timeout_ack": 1.0,
+    "condiciones": [
+      "A_lectura_reconfigura_rafaga",
+      "B_sin_reconfigurar_rafaga",
+      "C_inyeccion_setcommstate_rafaga",
+      "D_inyeccion_clrdtr_rafaga",
+      "E_lectura_reconfigura_parada",
+      "F_sin_reconfigurar_parada",
+      "G_inyeccion_setcommstate_parada"
+    ],
+    "semilla": 20261206
+  },
+  "condiciones": {
+    "A_lectura_reconfigura_rafaga": {
+      "modo": "rafaga",
+      "reconfigura_en_lectura": true,
+      "inyeccion": null
+    },
+    "B_sin_reconfigurar_rafaga": {
+      "modo": "rafaga",
+      "reconfigura_en_lectura": false,
+      "inyeccion": null
+    },
+    "C_inyeccion_setcommstate_rafaga": {
+      "modo": "rafaga",
+      "reconfigura_en_lectura": false,
+      "inyeccion": "setcommstate"
+    },
+    "D_inyeccion_clrdtr_rafaga": {
+      "modo": "rafaga",
+      "reconfigura_en_lectura": false,
+      "inyeccion": "clrdtr"
+    },
+    "E_lectura_reconfigura_parada": {
+      "modo": "parada_y_espera",
+      "reconfigura_en_lectura": true,
+      "inyeccion": null
+    },
+    "F_sin_reconfigurar_parada": {
+      "modo": "parada_y_espera",
+      "reconfigura_en_lectura": false,
+      "inyeccion": null
+    },
+    "G_inyeccion_setcommstate_parada": {
+      "modo": "parada_y_espera",
+      "reconfigura_en_lectura": false,
+      "inyeccion": "setcommstate"
+    }
+  },
+  "orden": [
+    "F_sin_reconfigurar_parada",
+    "B_sin_reconfigurar_rafaga",
+    "D_inyeccion_clrdtr_rafaga",
+    "G_inyeccion_setcommstate_parada",
+    "C_inyeccion_setcommstate_rafaga",
+    "A_lectura_reconfigura_rafaga",
+    "E_lectura_reconfigura_parada",
+    "G_inyeccion_setcommstate_parada",
+    "C_inyeccion_setcommstate_rafaga",
+    "E_lectura_reconfigura_parada",
+    "A_lectura_reconfigura_rafaga",
+    "B_sin_reconfigurar_rafaga",
+    "F_sin_reconfigurar_parada",
+    "D_inyeccion_clrdtr_rafaga",
+    "B_sin_reconfigurar_rafaga",
+    "G_inyeccion_setcommstate_parada",
+    "E_lectura_reconfigura_parada",
+    "C_inyeccion_setcommstate_rafaga",
+    "F_sin_reconfigurar_parada",
+    "D_inyeccion_clrdtr_rafaga",
+    "A_lectura_reconfigura_rafaga",
+    "G_inyeccion_setcommstate_parada",
+    "A_lectura_reconfigura_rafaga",
+    "B_sin_reconfigurar_rafaga",
+    "C_inyeccion_setcommstate_rafaga",
+    "E_lectura_reconfigura_parada",
+    "D_inyeccion_clrdtr_rafaga",
+    "F_sin_reconfigurar_parada",
+    "D_inyeccion_clrdtr_rafaga",
+    "F_sin_reconfigurar_parada",
+    "E_lectura_reconfigura_parada",
+    "C_inyeccion_setcommstate_rafaga",
+    "A_lectura_reconfigura_rafaga",
+    "G_inyeccion_setcommstate_parada",
+    "B_sin_reconfigurar_rafaga",
+    "E_lectura_reconfigura_parada",
+    "D_inyeccion_clrdtr_rafaga",
+    "B_sin_reconfigurar_rafaga",
+    "A_lectura_reconfigura_rafaga",
+    "C_inyeccion_setcommstate_rafaga",
+    "G_inyeccion_setcommstate_parada",
+    "F_sin_reconfigurar_parada"
+  ],
+  "identidad": {
+    "protocolo": 1,
+    "origen": "esp32s3",
+    "firmware": "neuroyams-lab-fw",
+    "version": "0.1.0",
+    "commit": "8b4072f5eced-sucio",
+    "chip": "esp32s3",
+    "revision": "v0.2",
+    "flash_bytes": null,
+    "psram_bytes": 8388608,
+    "cpu_mhz": 240,
+    "max_carga": 16384,
+    "max_tensor_bytes": 4194304,
+    "motores": [
+      {
+        "nombre": "identidad",
+        "tipo": "diagnostico",
+        "modelos": []
+      },
+      {
+        "nombre": "estadisticas",
+        "tipo": "diagnostico",
+        "modelos": []
+      }
+    ],
+    "plataforma": "esp-hal",
+    "componentes": {
+      "esp-hal": "1.2.3"
+    },
+    "modelos": [],
+    "secuencia_ref": 0,
+    "simulado": false
+  },
+  "puerto": {
+    "dispositivo": "COM12",
+    "descripcion": "USB Serial Device (COM12)",
+    "vid": 12346,
+    "pid": 4097,
+    "serie": "AC:27:6E:AA:E9:1C",
+    "es_esp32s3": true
+  },
+  "host": {
+    "sistema": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "pyserial": "3.5"
+  },
+  "estadisticas_decodificador_host": {
+    "tramas": 1009,
+    "errores_crc": 0,
+    "cabeceras_invalidas": 0,
+    "textos_ny": 0,
+    "timeouts": 0,
+    "bytes_consola": 64,
+    "perdidas": 0,
+    "ultima_secuencia": 1008
+  }
+}

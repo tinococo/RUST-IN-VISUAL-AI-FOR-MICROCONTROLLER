@@ -22,10 +22,8 @@ critical-section = "1.2.0"
 # Contador de ciclos CCOUNT (la misma versión que usa esp-hal).
 xtensa-lx = "0.13.0"
 
-serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
-serde_json = { version = "1", default-features = false, features = ["alloc"] }
-
-neuroyams-lab-protocolo = { path = "../protocolo" }
+# Sesión del protocolo y motores de diagnóstico (independientes del hardware).
+neuroyams-lab-nucleo = { path = "../nucleo", features = ["psram-esp-alloc"] }
 
 [profile.dev]
 opt-level = "s"

@@ -1,0 +1,69 @@
+{
+ "inicio_utc": "2026-12-06T14:15:14.744640+00:00",
+ "fin_utc": "2026-12-06T14:15:27.422975+00:00",
+ "origen": "esp32s3",
+ "puerto": {
+  "dispositivo": "COM12",
+  "descripcion": "USB Serial Device (COM12)",
+  "vid": 12346,
+  "pid": 4097,
+  "serie": "AC:27:6E:AA:E9:1C",
+  "es_esp32s3": true
+ },
+ "identidad": {
+  "protocolo": 1,
+  "origen": "esp32s3",
+  "firmware": "neuroyams-lab-fw",
+  "version": "0.1.0",
+  "commit": "7be27be0a425",
+  "chip": "esp32s3",
+  "revision": "v0.2",
+  "flash_bytes": null,
+  "psram_bytes": 8388608,
+  "cpu_mhz": 240,
+  "max_carga": 16384,
+  "max_tensor_bytes": 4194304,
+  "motores": [
+   {
+    "nombre": "identidad",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "estadisticas",
+    "tipo": "diagnostico",
+    "modelos": []
+   }
+  ],
+  "secuencia_ref": 0,
+  "simulado": false
+ },
+ "commit_host": "7be27be0a425fd97e5101beff2e1caedc82c5f2f",
+ "arbol_sucio": true,
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "sistema": "Windows-10-10.0.26300-SP0",
+ "semilla": 20261206,
+ "repeticiones_enlace": 50,
+ "tamanos": [
+  16,
+  64,
+  256,
+  1024,
+  4096,
+  8192,
+  16384
+ ],
+ "decodificador_host": {
+  "tramas": 874,
+  "errores_crc": 0,
+  "cabeceras_invalidas": 0,
+  "timeouts": 0,
+  "bytes_consola": 64,
+  "perdidas": 0,
+  "ultima_secuencia": 873,
+  "reintentos_fragmento_host": 0
+ },
+ "pruebas_superadas": 16,
+ "pruebas_total": 16,
+ "nota": "Caudal y latencia del enlace medidos en el host con time.perf_counter; incluyen el procesamiento del firmware y del cliente. Los ciclos de los motores los mide el dispositivo con CCOUNT. Con origen 'simulador' nada es medición de hardware."
+}

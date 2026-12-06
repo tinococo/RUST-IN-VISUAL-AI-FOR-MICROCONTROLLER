@@ -133,6 +133,11 @@ class Estadisticas:
     tramas: int = 0
     errores_crc: int = 0
     cabeceras_invalidas: int = 0
+    # Líneas de texto «NY,» (registros NY,1 del firmware de medición de 1chan, PR #68): empiezan
+    # por el inicio de trama pero el tercer byte es ',' (0x2C), que nunca es una versión válida.
+    # Se entregan como consola y se cuentan aparte para no inflar cabeceras_invalidas, que
+    # mide la corrupción del enlace (propuesta de 1chan, PR #71).
+    textos_ny: int = 0
     timeouts: int = 0
     bytes_consola: int = 0
     perdidas: int = 0
@@ -186,6 +191,12 @@ class Decodificador:
                 self.stats.bytes_consola += i
                 yield Evento(consola=bytes(self.buf[:i]))
                 del self.buf[:i]
+            if len(self.buf) >= 3 and self.buf[2] == 0x2C:
+                self.stats.textos_ny += 1
+                self.stats.bytes_consola += 2
+                yield Evento(consola=bytes(self.buf[:2]))
+                del self.buf[:2]
+                continue
             if len(self.buf) < TAM_CABECERA:
                 self._desde = self._desde or t
                 return

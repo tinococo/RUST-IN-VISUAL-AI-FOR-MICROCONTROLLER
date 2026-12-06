@@ -4,7 +4,6 @@
 //! Bucle principal: lectura no bloqueante -> decodificador -> despacho -> escritura.
 #![no_std]
 #![no_main]
-#![feature(allocator_api)]
 
 extern crate alloc;
 
@@ -13,10 +12,8 @@ use esp_hal::{clock::CpuClock, main, psram::Psram, usb::usb_serial_jtag::UsbSeri
 
 #[path = "../hw.rs"]
 mod hw;
-#[path = "../motor.rs"]
-mod motor;
-#[path = "../sesion.rs"]
-mod sesion;
+
+use neuroyams_lab_nucleo::{Sesion, motor::motores_diagnostico};
 
 // Descriptor de aplicación exigido por el bootloader de ESP-IDF.
 esp_bootloader_esp_idf::esp_app_desc!();
@@ -35,20 +32,15 @@ fn main() -> ! {
     let (_, psram_bytes) = psram.raw_parts();
 
     let (rx, tx) = UsbSerialJtag::new(peripherals.USB_DEVICE).split();
-    let enlace = hw::Enlace { rx, tx };
+    let plataforma = hw::PlataformaEspHal { enlace: hw::Enlace { rx, tx }, psram_bytes: Some(psram_bytes) };
 
     // Única línea de texto; desde aquí todo aviso va como mensaje LOG del protocolo.
-    esp_println::println!("neuroyams-lab-fw {} {} listo", sesion::VERSION_FW, sesion::COMMIT);
+    esp_println::println!("neuroyams-lab-fw {} {} listo", env!("CARGO_PKG_VERSION"), env!("NEUROYAMS_COMMIT"));
 
-    let mut sesion = sesion::Sesion::new(enlace, Some(psram_bytes));
+    // Este firmware solo tiene los motores de diagnóstico; TFLM + ESP-NN está en `idf/`.
+    let mut sesion = Sesion::new(plataforma, motores_diagnostico());
     let mut buf = [0u8; 256];
     loop {
-        let n = sesion.enlace_leer(&mut buf);
-        if n > 0 {
-            sesion.recibir(&buf[..n]);
-        } else {
-            sesion.vencer();
-            sesion.muestrear_memoria();
-        }
+        sesion.paso(&mut buf);
     }
 }

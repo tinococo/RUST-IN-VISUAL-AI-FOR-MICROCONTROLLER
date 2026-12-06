@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDockWidget, QFormLayout, Q
 from .. import pipeline
 from ..experimentos import Almacen
 from ..modelos import cargar_registro
+from .. import presentacion
 from ..motores import MODOS, MotorDispositivo, MotorTFLiteHost
 from ..preprocesado import preprocesar, tensor_a_imagen
 from .panel_consola import PanelConsola
@@ -21,6 +22,7 @@ from .panel_fuente import PanelFuente
 from .panel_historial import PanelHistorial
 from .panel_inspeccion import PanelInspeccion
 from .panel_metricas import PanelMetricas
+from .panel_resultado import PanelResultado
 from .panel_usb import PanelUSB
 from .utilidades import EtiquetaOrigen, ManejadorLog, lanzar
 from .vistas import VistaImagen, VistaSalida
@@ -50,6 +52,7 @@ class Ventana(QMainWindow):
         self.p_est = PanelEstimulos()
         self.p_usb = PanelUSB()
         self.p_insp = PanelInspeccion()
+        self.p_res = PanelResultado()
         self.p_met = PanelMetricas(self.almacen)
         self.p_hist = PanelHistorial(self.almacen)
         self.consola = PanelConsola()
@@ -103,17 +106,14 @@ class Ventana(QMainWindow):
         self.c_modelo.currentIndexChanged.connect(lambda _: self._refrescar_preprocesado())
         self.chk_supuesto.toggled.connect(lambda _: self._refrescar_preprocesado())
         self.c_modo.currentTextChanged.connect(self._cambio_modo)
+        self.c_motor_disp.currentTextChanged.connect(lambda _: self._poblar_modelos())
         self._cambio_motor()
         self._cambio_modo(self.c_modo.currentText())
         log.info("NEUROYAMS LAB iniciado; %d modelos en el registro", len(self.registro))
 
     # ---- construcción ----
     def _montar_control(self):
-        self.c_modelo = QComboBox()
-        self.c_modelo.addItem("(sin modelo: tensor uint8 tal cual)", None)
-        for c in self.registro:
-            marca = "" if c.presente else " [archivo ausente]"
-            self.c_modelo.addItem(f"{c.nombre} · validación {c.validacion.get('estado')}{marca}", c.id)
+        self.c_modelo = QComboBox()   # se rellena en `_poblar_modelos` (al final de __init__)
         self.c_motor = QComboBox()
         for k, n in MOTORES:
             self.c_motor.addItem(n, k)
@@ -125,6 +125,7 @@ class Ventana(QMainWindow):
         self.rep.setRange(1, 10000)
         self.rep.setValue(20)
         self.chk_supuesto = QCheckBox("Permitir normalización supuesta (x/255) si el modelo no la define")
+        self.chk_host = QCheckBox("Comparar con el host (mismo tensor en TFLite del host)")
         self.chk_guardar = QCheckBox("Guardar cada ejecución en el almacén")
         self.chk_guardar.setChecked(True)
         self.eti_motor = EtiquetaOrigen()
@@ -143,6 +144,7 @@ class Ventana(QMainWindow):
         f.addRow("Modo", self.c_modo)
         f.addRow("Repeticiones (benchmark)", self.rep)
         f.addRow(self.chk_supuesto)
+        f.addRow(self.chk_host)
         f.addRow(self.chk_guardar)
         f.addRow(self.nota_modelo)
         w = QWidget()
@@ -167,7 +169,8 @@ class Ventana(QMainWindow):
         g = QGridLayout(w)
         for i, v in enumerate((self.v_orig, self.v_est, self.v_real, self.v_amp)):
             g.addWidget(v, 0, i)
-        g.addWidget(self.v_sal, 1, 0, 1, 4)
+        g.addWidget(self.v_sal, 1, 0, 1, 2)
+        g.addWidget(self.p_res, 1, 2, 1, 2)
         g.setRowStretch(0, 3)
         g.setRowStretch(1, 2)
         self.w_vistas = w
@@ -196,14 +199,49 @@ class Ventana(QMainWindow):
         k = self.c_motor.currentData()
         self.eti_motor.fijar(k)
         self.c_motor_disp.setEnabled(k != "host")
+        self.chk_host.setEnabled(k != "host")
+        self._poblar_modelos()
+
+    def _identidad_activa(self) -> dict | None:
+        """Identidad del dispositivo conectado si el motor elegido es un dispositivo; si no, None."""
+        if self.c_motor.currentData() == "host" or self.p_usb.cliente is None:
+            return None
+        return self.p_usb.cliente.identidad
+
+    def _poblar_modelos(self):
+        """Rellena `c_modelo`: con un motor neuronal, solo los contratos que el dispositivo tiene."""
+        actual = self.c_modelo.currentData()
+        ident = self._identidad_activa()
+        motor = self.c_motor_disp.currentText()
+        self.c_modelo.blockSignals(True)
+        self.c_modelo.clear()
+        if presentacion.motor_es_neuronal(ident, motor):
+            opciones = presentacion.opciones_modelos(self.registro, ident, motor)
+            for o in opciones:
+                self.c_modelo.addItem(f"{o.contrato.nombre} · {o.texto_sha}", o.contrato.id)
+            if not opciones:
+                self.c_modelo.addItem("(el dispositivo no tiene modelos de este motor)", None)
+        else:
+            self.c_modelo.addItem("(sin modelo: tensor uint8 tal cual)", None)
+            for c in self.registro:
+                marca = "" if c.presente else " [archivo ausente]"
+                self.c_modelo.addItem(f"{c.nombre} · validación {c.validacion.get('estado')}{marca}", c.id)
+        i = self.c_modelo.findData(actual)
+        self.c_modelo.setCurrentIndex(max(i, 0))
+        self.c_modelo.blockSignals(False)
+        if hasattr(self, "nota_modelo"):
+            self._refrescar_preprocesado()
 
     def _cambio_conexion(self):
         i = self.p_usb.cliente.identidad if self.p_usb.cliente else None
         if i:
             nombres = [m["nombre"] for m in i.get("motores", [])]
             if nombres:
+                self.c_motor_disp.blockSignals(True)
                 self.c_motor_disp.clear()
                 self.c_motor_disp.addItems(nombres)
+                self.c_motor_disp.blockSignals(False)
+        self._poblar_modelos()
         self.statusBar().showMessage("Dispositivo conectado" if i else "Dispositivo desconectado", 5000)
 
     # ---- muestra y vistas ----
@@ -230,7 +268,8 @@ class Ventana(QMainWindow):
         c = self.contrato()
         self.nota_modelo.setText("" if c is None else
                                  f"{c.nota or ''} Hash del archivo: "
-                                 + {True: "coincide", False: "NO coincide", None: "archivo ausente"}[c.hash_coincide])
+                                 + {True: "coincide", False: "NO coincide", None: "archivo ausente"}[c.hash_coincide]
+                                 + self._nota_sha_dispositivo(c))
         if self.cuadro is None:
             return
         try:
@@ -245,6 +284,19 @@ class Ventana(QMainWindow):
         self.v_real.mostrar(v, nota)
         self.v_amp.mostrar(v, nota)
 
+    def _nota_sha_dispositivo(self, c) -> str:
+        ident, motor = self._identidad_activa(), self.c_motor_disp.currentText()
+        if not presentacion.motor_es_neuronal(ident, motor):
+            return ""
+        o = next((o for o in presentacion.opciones_modelos([c], ident, motor)), None)
+        return " · " + (o.texto_sha if o else "el dispositivo no tiene este modelo")
+
+    def _host_referencia(self) -> MotorTFLiteHost:
+        """Una sola instancia del host, compartida con el motor «host»; se cierra con la ventana."""
+        if self.motor_host is None:
+            self.motor_host = MotorTFLiteHost()
+        return self.motor_host
+
     # ---- motores ----
     def _motor(self):
         """Devuelve (motor, identidad) o lanza ValueError con un mensaje para el usuario."""
@@ -252,9 +304,7 @@ class Ventana(QMainWindow):
         if k == "host":
             if self.contrato() is None:
                 raise ValueError("TFLite host necesita un modelo del registro")
-            if self.motor_host is None:
-                self.motor_host = MotorTFLiteHost()
-            return self.motor_host, None
+            return self._host_referencia(), None
         if k == "simulador":
             if not self.p_usb.es_simulador:
                 self.p_usb.conectar_simulador()
@@ -282,8 +332,15 @@ class Ventana(QMainWindow):
         muestra, fuente = self.muestra, self.fuente
         guardar, almacen = self.chk_guardar.isChecked(), self.almacen
         usb = self.p_usb.cliente if identidad else None
+        host = self._host_referencia() if (self.chk_host.isChecked() and identidad and contrato) else None
+
+        host_error = None
+
+        def presentacion_x(im):
+            return preprocesar(im, contrato, supuesto)[0]
 
         def tarea():
+            nonlocal host_error
             if getattr(motor, "contrato", None) is not contrato or getattr(motor, "grafo", 1) is None:
                 motor.cargar(contrato)
             if muestra.imagen is None:
@@ -295,6 +352,22 @@ class Ventana(QMainWindow):
             else:
                 e = pipeline.ejecutar(motor, fuente, muestra, est["cadena"], None, 1, est["semilla"],
                                       contrato, modo, rep, supuesto, identidad)
+            if host is not None and (host.contrato is not contrato or host.grafo is None):
+                try:
+                    host.cargar(contrato)
+                except Exception as exc:  # noqa: BLE001 - se informa en la comparación
+                    host_error = f"{type(exc).__name__}: {exc}"
+            tensores = ([presentacion_x(im) for im, _ in e.fotogramas] if e.fotogramas
+                        else [muestra.tensor])
+            e.analisis = []
+            for res, x in zip(e.resultados, tensores):
+                if host is not None and host_error:
+                    a = presentacion.analisis_resultado(res, x, contrato, identidad, modo)
+                    a["comparacion_host"] = {"error": host_error}
+                else:
+                    a = presentacion.analisis_resultado(res, x, contrato, identidad, modo, host)
+                e.analisis.append(a)
+            e.manifiesto["analisis_presentado"] = e.analisis   # R6: va al registro del almacén
             if usb is not None:
                 e.dir_comunicacion = usb.dir_sesion
                 usb.vaciar_registros()
@@ -317,6 +390,7 @@ class Ventana(QMainWindow):
         self.ultima = e
         res = e.resultados[-1]
         self.v_sal.mostrar(res, contrato)
+        self.p_res.mostrar(e.analisis[-1] if getattr(e, "analisis", None) else None)
         if e.fotogramas:
             self.v_est.mostrar(e.fotogramas[-1][0], f"· fotograma {len(e.fotogramas)}/{len(e.fotogramas)}")
         self.p_insp.mostrar(grafo, res, contrato)

@@ -3,7 +3,7 @@
   "nombre": "person_detect (TFLM)",
   "familia": "MobileNetV1",
   "paper": "#2",
-  "ruta": "upstream/tflite-micro/tensorflow/lite/micro/models/person_detect.tflite",
+  "ruta": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/.vision-data/person_detect.tflite",
   "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
   "entrada": {
     "forma": [
@@ -15,11 +15,21 @@
     "dtype": "int8",
     "escala": 0.007843137718737125,
     "punto_cero": -1,
+    "bytes": 9216,
     "color": "GRIS",
-    "normalizacion": "(x-127.5)/127.5",
-    "normalizacion_origen": "Inferida de la escala y el punto cero del propio modelo (escala 2/255, punto cero -1); no verificada con el entrenamiento ni con la documentación.",
+    "gris": "bt601_opencv",
+    "ajuste": "directo",
     "redimension": "bilineal",
-    "convencion": "q = clip(round(x_real/escala) + punto_cero, qmin, qmax); round = redondeo al par más cercano (numpy.rint)"
+    "conversion": "p-128",
+    "normalizacion": null,
+    "normalizacion_origen": "Despliegue TFLM/esp-tflite-micro: q = p XOR 0x80 = p - 128 sobre la imagen gris de la cámara (96x96 directa). Entrenamiento: [-1,1]. Para imágenes de la laptop se redimensiona directo a 96x96 (calibración documentada: PIL resize sin recorte). Ver docs/lab/preprocesado-modelos.md",
+    "nivel_evidencia": {
+      "color": "A (slim use_grayscale, calibración convert('L'), cámara en gris en ESP)",
+      "redimension": "B (training_a_model.md documenta los comandos; no se ha demostrado que el archivo distribuido salga exactamente de ellos) y A en el código de slim (commit actual, no el de 2019-2020)",
+      "recorte": "B/A como en redimension; despliegue ESP sin determinar",
+      "conversion": "A (código de despliegue TFLM y esp-tflite-micro; medido)"
+    },
+    "convencion": "q = p - 128 (entera, exacta)"
   },
   "salida": {
     "tipo": "clasificacion",
@@ -30,17 +40,89 @@
     "dtype": "int8",
     "escala": 0.00390625,
     "punto_cero": -128,
-    "etiquetas": null
+    "softmax": true,
+    "etiquetas_archivo": "lab/modelos/etiquetas/person_detect_etiquetas.txt",
+    "indice_positivo": 1
   },
   "validacion": {
-    "estado": "pendiente",
-    "por": null,
+    "estado": "numerica_validada_por_1chan; semantica_pendiente",
+    "numerica": {
+      "por": "1chan",
+      "pr": 68,
+      "commit": "956d0208ff95",
+      "estado_pr": "abierto (sin integrar en main al 2026-12-06)",
+      "runtime": "TFLM esp-tflite-micro 131773e + ESP-NN 9f16d67 (optimizado), ESP-IDF v5.5.4, ESP32-S3 a 240 MHz",
+      "referencia": "TFLite 2.15.1 en host, BUILTIN_REF, 1 hilo (scripts/vision/analizar_tflite.py:referencia) sobre la copia reparada (sha256 77cac99d…)",
+      "registro": "lab/pruebas/fixtures/registros-ny/placa-espnn__2026-12-06-reinicio-espflash-monitor.txt",
+      "estado": "validada",
+      "entrada": "results/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures/entrada.bin",
+      "sha256_entrada": "528f5461fbeb69f82610aa14d6aa9b24194dfae448b605ad08ae69d446cc9a09",
+      "sha256_salida_ref": "1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f",
+      "resultado": "salida del dispositivo idéntica byte a byte a la referencia (NY,1,SALIDA identica=1, ciclos 1-3)",
+      "arena_used_bytes_medida": 101020,
+      "invoke_us_mediana_medida": 34860,
+      "alcance": "una sola entrada pseudoaleatoria (numpy default_rng(0)); no demuestra bit-exactitud para otras entradas",
+      "ampliada_f1": {
+        "por": "1chan",
+        "pr": 68,
+        "commit": "3e2ea49",
+        "resultados": "results/mcu-arena-tflm-esp32s3/f1/resumen.csv y casos.csv (PR #68)",
+        "tensores": "results/protocolo-experimentos-fisicos/tensores/person-detect-tflm/ (PR #71, TFLite 2.15.1 BUILTIN_REF)",
+        "casos": 32,
+        "identicos": 32,
+        "max_abs_dif": 0,
+        "arenas_B": {
+          "normal": 245760,
+          "minima": 101024
+        },
+        "sha256_lote_salidas_disp": "05315a65b170053346b502bb03fe53fb283edbf9cad667d20844e8521d782297",
+        "coincide_con_lote_referencia_pr71": true,
+        "firmware": "firmware de medición de 1chan (firmware/tflm-esp-nn-arena), no neuroyams-lab-fw-idf",
+        "verificado_por": "3chan el 2026-12-06: resumen.csv del PR #68 y procedencia.json del PR #71 (commit 6363783)",
+        "nota_softmax": "F2 (PR #68): el SOFTMAX de ESP-NN cuesta 85 470 ciclos frente a 3 668 sin ESP-NN (x23); causa sin investigar. Corroborado en orden de magnitud por neuroyams-lab-fw-idf: 106 946 ciclos en modo inspección (con perfilador, una sola invocación)."
+      },
+      "f4_aplicacion": {
+        "por": "3chan",
+        "fecha": "2026-12-06",
+        "protocolo": "1chan, protocolo-experimentos-fisicos.md §4.4 (commit 6363783, PR #71)",
+        "firmware": "neuroyams-lab-fw-idf 0.2.0, binario a0335f41",
+        "casos": 32,
+        "inferencias_por_caso": 3,
+        "ciclos_con_reinicio": 2,
+        "inferencias": 192,
+        "identicas": 192,
+        "max_abs_dif": 0,
+        "arena_bytes": 101020,
+        "sha256_lote_salidas": "05315a65b170053346b502bb03fe53fb283edbf9cad667d20844e8521d782297",
+        "coincide_con_procedencia_pr71": true,
+        "coincide_con_f1": true,
+        "errores_crc": 0,
+        "tramas_perdidas": 0,
+        "timeouts": 0,
+        "reintentos_fragmento": 0,
+        "resultados": "results/neuroyams-lab/2026-12-06-f4/"
+      }
+    },
+    "semantica": {
+      "estado": "pendiente",
+      "nota": "requiere imágenes reales etiquetadas y el preprocesado de este contrato"
+    },
+    "por": "1chan (numérica)",
     "referencia": null,
-    "motor": null,
-    "tolerancia": null
+    "motor": "tflm-esp-nn",
+    "tolerancia": "0 (byte a byte)"
   },
-  "nota": "pendiente de validación por 1chan; la aplicación no selecciona arquitecturas",
-  "limitaciones": {
-    "no_ejecutable_en_host": "ValueError: quantized_dimension must be in range [0, 1). Was 3.Tensor 33 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 36 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 40 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 44 has invalid quantization parameters."
+  "nota": "Contrato verificado el 2026-12-06 (hash, forma, cuantización y bytes en el .tflite y en la placa).",
+  "bytes": 300568,
+  "nombre_dispositivo": "person-detect-tflm",
+  "ruta_host": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/firmware/host-smoke/generated/person_detect.tflite",
+  "sha256_host": "77cac99d46416295fc3ec9cf752dec8e0c8aafd9421475da6c86439aee22e1c4",
+  "nota_host": "El original no carga en tf.lite 2.15 (quantized_dimension=3 en 14 sesgos INT32 1-D). La referencia de host usa la copia reparada de scripts/vision/prepare_person_detect.py (solo ese campo a 0; escalas y datos iguales). El firmware embebe el original.",
+  "versiones": {
+    "esquema_tflite": 3,
+    "descripcion": "TOCO Converted.",
+    "min_runtime_version": null,
+    "conversion_metadata": null,
+    "tf_convertidor": "sin determinar"
   }
 }

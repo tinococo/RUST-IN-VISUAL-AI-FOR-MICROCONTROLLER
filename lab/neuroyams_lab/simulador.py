@@ -20,6 +20,7 @@ DTYPES = {"uint8": np.uint8, "int8": np.int8, "int16": np.int16, "int32": np.int
 SATURACION = {"uint8": (0, 255), "int8": (-128, 127)}
 # Modelo de coste sintético (no medido): ciclos = BASE + POR_BYTE · bytes.
 CICLOS_BASE, CICLOS_POR_BYTE, CPU_MHZ = 1000, 4, 240
+MAX_TENSORES_RETENIDOS = 4  # igual que nucleo/src/sesion.rs
 MAX_TENSOR_BYTES = 4 * 1024 * 1024
 FRAGMENTO = MAX_CARGA - 8
 # Igual que el firmware: RESULTADO debe caber en MAX_CARGA.
@@ -118,6 +119,10 @@ class DispositivoSimulado:
             if d["bytes"] > MAX_TENSOR_BYTES:
                 return self._error(ref, "tensor_demasiado_grande", str(d["bytes"]))
             d["datos"] = bytearray(d["bytes"])
+            self.tensores.pop(d["id_tensor"], None)
+            # Como el firmware (MAX_TENSORES_RETENIDOS): se libera el más antiguo.
+            while len(self.tensores) >= MAX_TENSORES_RETENIDOS:
+                del self.tensores[next(iter(self.tensores))]
             self.tensores[d["id_tensor"]] = d
             return ack
         if tipo == Tipo.TENSOR_FRAGMENTO:
@@ -159,7 +164,10 @@ class DispositivoSimulado:
                 "sram_libre": 300_000, "sram_minima": 300_000,
                 "psram_libre": 8 * 2**20 - usados, "tramas_rx": self.dec.stats.tramas,
                 "tramas_tx": self.em.secuencia, "errores_crc": self.dec.stats.errores_crc,
-                "tramas_perdidas": self.dec.stats.perdidas, "bytes_rx": self.bytes_rx,
+                "tramas_perdidas": self.dec.stats.perdidas,
+                "cabeceras_invalidas": self.dec.stats.cabeceras_invalidas,
+                "timeouts": self.dec.stats.timeouts, "bytes_consola": self.dec.stats.bytes_consola,
+                "bytes_rx": self.bytes_rx,
                 "bytes_tx": self.bytes_tx}
 
     def _inferir(self, t) -> bytes:

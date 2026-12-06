@@ -32,8 +32,30 @@ def detectar_puertos() -> list[PuertoDetectado]:
     return sorted(out, key=lambda p: (not p.es_esp32s3, p.dispositivo))
 
 
+def reiniciar_chip_rts(ser, pulso_s: float = 0.2):
+    """Reinicia el ESP32-S3 por la línea RTS del USB-Serial-JTAG, con DTR en bajo (arranca la
+    aplicación, no el bootloader).
+
+    En Windows, usbser.sys solo envía `SET_CONTROL_LINE_STATE` cuando cambia DTR: tras cada
+    cambio de RTS se reasigna DTR, como hace esptool (`esptool/reset.py`, `_setRTS`). Hasta el
+    2026-12-06 el reinicio funcionaba sin esto solo porque `TransporteSerie.leer()` llamaba a
+    `SetCommState` cada 50 ms, y esa llamada también enviaba el estado de las líneas.
+    """
+    import time
+    ser.dtr = False
+    ser.rts = True
+    ser.dtr = False  # fuerza SET_CONTROL_LINE_STATE con RTS=1, DTR=0: EN a nivel bajo
+    time.sleep(pulso_s)
+    ser.rts = False
+    ser.dtr = False
+
+
 class Desconectado(IOError):
     pass
+
+
+class EscrituraBloqueada(TimeoutError):
+    """El puerto está abierto pero el dispositivo no lee: no se reconecta."""
 
 
 class Transporte:
@@ -48,10 +70,21 @@ class Transporte:
 
 
 class TransporteSerie(Transporte):
+    """Puerto serie (USB-Serial-JTAG del ESP32-S3).
+
+    En Windows, pyserial 3.5 llama a `SetCommState` cada vez que se asigna `timeout` con el
+    puerto abierto, y usbser.sys lo traduce en transferencias de control USB
+    (`SET_LINE_CODING`, `SET_CONTROL_LINE_STATE`...). Hasta el 2026-12-06, `leer()` asignaba
+    el timeout en cada llamada, unas 20 veces por segundo y en paralelo con las escrituras.
+    Ahora solo se reconfigura si el timeout cambia. `reconfigurar_en_lectura = True`
+    reproduce el comportamiento anterior para `experimento_usb`.
+    """
     origen = "esp32s3"
+    reconfigurar_en_lectura = False
 
     def __init__(self, puerto: str, baudios: int = 115200):
         self.nombre, self.baudios, self.ser = puerto, baudios, None
+        self.reconfiguraciones = 0  # asignaciones de timeout hechas por leer()
 
     def abrir(self):
         import serial
@@ -67,13 +100,22 @@ class TransporteSerie(Transporte):
         import serial
         try:
             self.ser.write(datos)
+        except serial.SerialTimeoutException as e:
+            # Observado el 2026-12-06 en COM12 con vision_bench.rs: si el firmware no vacía
+            # la FIFO de recepción del USB-Serial-JTAG, la escritura se bloquea. No es una
+            # desconexión: el puerto sigue abierto, pero nadie consume los datos.
+            raise EscrituraBloqueada(
+                f"escritura bloqueada en {self.nombre}: el dispositivo no consume datos "
+                "(¿el firmware cargado no implementa el protocolo NEUROYAMS LAB?)") from e
         except (serial.SerialException, OSError, AttributeError) as e:
             raise Desconectado(str(e)) from e
 
     def leer(self, timeout: float) -> bytes:
         import serial
         try:
-            self.ser.timeout = timeout
+            if self.reconfigurar_en_lectura or self.ser.timeout != timeout:
+                self.ser.timeout = timeout
+                self.reconfiguraciones += 1
             primero = self.ser.read(1)
             if not primero:
                 return b""

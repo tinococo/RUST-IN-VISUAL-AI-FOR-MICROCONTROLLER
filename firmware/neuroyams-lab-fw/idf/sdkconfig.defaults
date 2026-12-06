@@ -1,0 +1,47 @@
+# NEUROYAMS LAB, firmware ESP-IDF con TFLM + ESP-NN.
+# Copia de firmware/tflm-esp-nn-arena/sdkconfig.defaults (1chan, PR #68, commit 956d0208ff95),
+# validada en esta placa. Solo cambia la consola (ver abajo).
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash de 16 MB y tabla de particiones propia (aplicación de 3 MB: los tres
+# modelos ocupan ~1,58 MB).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# CPU a 240 MHz y caché de datos de 64 KB, la configuración de bench_app y
+# test_app de ESP-NN (sdkconfig.defaults.esp32s3:5) y la variante 64K del PR #59.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_32B=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+
+# PSRAM octal de 8 MB habilitada (la arena NO usa PSRAM: es estática en RAM
+# interna). Si no se detecta (p. ej., en QEMU), el arranque continúa.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+# Optimización de la aplicación; esp-tflite-micro fuerza -O3 y esp-nn -O2 en
+# sus propias fuentes (CMakeLists.txt de cada componente).
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# ESP-NN optimizado (ensamblador del ESP32-S3), requantize bit-exacto.
+CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN=y
+CONFIG_NN_OPTIMIZED=y
+# CONFIG_NN_SKIP_NUDGE is not set
+
+# Consola solo en UART0. CAMBIO respecto a 1chan: el USB-Serial-JTAG (COM12) queda en
+# exclusiva para el protocolo binario v1 con el driver de ESP-IDF. Con la consola
+# secundaria, otra tarea podría escribir en el mismo FIFO a mitad de una trama.
+# Los mensajes de TFLM (DebugLog -> stderr) se capturan y llegan al host como LOG.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# La tarea principal ejecuta los kernels; pila holgada y sin watchdog de tareas
+# (la búsqueda de arena mínima y QEMU pueden tardar varios segundos).
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# CONFIG_ESP_TASK_WDT_INIT is not set

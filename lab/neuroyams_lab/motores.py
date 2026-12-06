@@ -56,8 +56,8 @@ class MotorTFLiteHost:
         if contrato is None:
             raise ValueError("MotorTFLiteHost necesita un modelo")
         if not contrato.presente:
-            raise FileNotFoundError(f"No existe el modelo: {contrato.ruta_absoluta}")
-        g = self.proceso.cargar(contrato.ruta_absoluta)
+            raise FileNotFoundError(f"No existe el modelo: {contrato.ruta_referencia_host}")
+        g = self.proceso.cargar(contrato.ruta_referencia_host)
         g["tensores"] = {t["indice"]: t for t in g["tensores"]}
         self.contrato, self.grafo = contrato, g
         return g
@@ -78,7 +78,7 @@ class MotorTFLiteHost:
             raise RuntimeError("TFLite del host no puede ejecutar este modelo: "
                                + str(self.grafo.get("motivo_ejecucion")))
         resp, salida, acts = self.proceso.inferir(
-            self.contrato.ruta_absoluta, x, modo, repeticiones if modo == "benchmark" else 1,
+            self.contrato.ruta_referencia_host, x, modo, repeticiones if modo == "benchmark" else 1,
             self._producidos() if modo == "inspeccion" else None)
         return ResultadoMotor(
             salida=salida, activaciones=acts, tiempos_us=resp["tiempos_us"], origen="host",
@@ -91,8 +91,18 @@ class MotorTFLiteHost:
         self.proceso.cerrar()
 
 
+class ModeloNoCoincide(ValueError):
+    """El modelo del dispositivo no es el del contrato (hash, forma o cuantización)."""
+
+
 class MotorDispositivo:
-    """Motor sobre un `Cliente` (ESP32-S3 real o simulador). El origen lo dicta la identidad."""
+    """Motor sobre un `Cliente` (ESP32-S3 real o simulador). El origen lo dicta la identidad.
+
+    Con un motor neuronal del firmware (p. ej. `tflm-esp-nn`), antes de inferir comprueba
+    que el SHA-256 que calculó el dispositivo sobre su modelo embebido coincide con el del
+    contrato, y que la entrada y la salida preparadas por el runtime coinciden con las del
+    contrato. Solo reconfigura el dispositivo cuando cambian el modo, el motor o el modelo.
+    """
     nombre = "Dispositivo"
     capacidades = {"salida", "tiempo_total", "ciclos", "memoria"}
 
@@ -100,6 +110,8 @@ class MotorDispositivo:
         self.cliente = cliente
         self.motor_dispositivo = motor_dispositivo
         self.contrato: ContratoModelo | None = None
+        self._configurado: tuple | None = None
+        self.preparado: dict | None = None
 
     @property
     def origen(self) -> str:
@@ -110,19 +122,69 @@ class MotorDispositivo:
             return "simulador"
         return ident["origen"]
 
+    @property
+    def neuronal(self) -> bool:
+        ident = self.cliente.identidad or {}
+        return any(m.get("nombre") == self.motor_dispositivo and m.get("tipo") == "neuronal"
+                   for m in ident.get("motores", []))
+
+    def modelo_en_dispositivo(self) -> dict | None:
+        ident = self.cliente.identidad or {}
+        nombre = self.contrato.id_dispositivo if self.contrato else None
+        return next((m for m in ident.get("modelos", []) if m.get("motor") == self.motor_dispositivo
+                     and m.get("nombre") == nombre), None)
+
     def cargar(self, contrato: ContratoModelo | None) -> dict:
         self.contrato = contrato
+        self._configurado = None
+        self.preparado = None
+        if self.neuronal:
+            if contrato is None:
+                raise ValueError(f"El motor {self.motor_dispositivo} necesita un modelo (contrato)")
+            m = self.modelo_en_dispositivo()
+            if m is None:
+                raise ModeloNoCoincide(f"El dispositivo no tiene el modelo {contrato.id_dispositivo}")
+            if m.get("sha256") != contrato.sha256:
+                raise ModeloNoCoincide(f"SHA-256 del dispositivo {m.get('sha256')} != contrato "
+                                       f"{contrato.sha256} ({contrato.id})")
         return {"ejecutable": True, "tensores": {}, "operadores": None, "entradas": [], "salidas": [],
                 "nota": "el dispositivo no expone el grafo"}
+
+    def _configurar(self, modo: str):
+        modelo = self.contrato.id_dispositivo if self.contrato else None
+        # Incluye el número de HOLA: tras reconectar, el dispositivo puede haber reiniciado.
+        clave = (modo, self.motor_dispositivo, modelo, getattr(self.cliente, "conexiones", 0))
+        if self._configurado == clave:
+            return
+        ack = self.cliente.configurar(modo, self.motor_dispositivo, modelo)
+        if self.neuronal and self.contrato is not None:
+            self._comprobar_preparado(ack)
+        self.preparado = ack
+        self._configurado = clave
+
+    def _comprobar_preparado(self, ack: dict):
+        c = self.contrato
+        for lado, esperado in (("entrada", c.entrada), ("salida", c.salida)):
+            r = ack.get(lado) or {}
+            dif = [k for k in ("forma", "dtype", "punto_cero") if r.get(k) != esperado.get(k)]
+            if r.get("escala") is None or abs(r["escala"] - esperado["escala"]) > 1e-6 * abs(esperado["escala"]):
+                dif.append("escala")
+            if dif:
+                raise ModeloNoCoincide(f"{lado} preparada por el dispositivo distinta del contrato en "
+                                       f"{dif}: {r} frente a {esperado}")
 
     def inferir(self, x: np.ndarray, modo: str, repeticiones: int = 1) -> ResultadoMotor:
         if modo not in MODOS:
             raise ValueError(f"Modo desconocido: {modo}")
         e = self.contrato.entrada if self.contrato else {}
-        self.cliente.configurar(modo, self.motor_dispositivo,
-                                self.contrato.id if self.contrato else None)
+        self._configurar(modo)
         id_t = self.cliente.enviar_tensor(x, escala=e.get("escala"), punto_cero=e.get("punto_cero"))
         r, meta, salida = self.cliente.inferir(id_t, repeticiones if modo == "benchmark" else 1)
+        if self.neuronal and self.contrato is not None and (
+                r.get("motor") != self.motor_dispositivo or r.get("modelo") != self.contrato.id_dispositivo):
+            self._configurado = None
+            raise RuntimeError(f"El dispositivo ejecutó {r.get('motor')}/{r.get('modelo')} en lugar de "
+                               f"{self.motor_dispositivo}/{self.contrato.id_dispositivo}; se reconfigurará")
         simulado = bool(r.get("simulado"))
         sintetico = r.get("sintetico")
         return ResultadoMotor(
@@ -131,7 +193,9 @@ class MotorDispositivo:
             origen="simulador" if simulado else r.get("origen", self.origen),
             sintetico=bool(simulado if sintetico is None else sintetico),
             extra={"motor_dispositivo": r.get("motor"), "modelo": r.get("modelo"),
-                   "modo_dispositivo": r.get("modo"), "meta_salida": meta})
+                   "modo_dispositivo": r.get("modo"), "meta_salida": meta,
+                   "ciclos_motor": r.get("ciclos_motor"),
+                   "preparado": self.preparado})
 
 
 def crear_motor(tipo: str, cliente=None, motor_dispositivo: str = "identidad", proceso=None):

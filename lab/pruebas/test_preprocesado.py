@@ -60,3 +60,43 @@ def test_sin_normalizacion_no_se_inventa():
 def test_sin_contrato_solo_lote():
     t, pasos = preprocesar(np.zeros((4, 4, 3), np.uint8), None)
     assert t.shape == (1, 4, 4, 3) and t.dtype == np.uint8
+
+
+def _contrato(**entrada):
+    class C:  # contrato mínimo
+        id = "prueba"
+    C.entrada = entrada
+    return C
+
+
+def test_p_menos_128_es_exacto_en_los_256_valores():
+    p = np.arange(256, dtype=np.uint8).reshape(16, 16, 1).repeat(3, axis=2)
+    c = _contrato(forma=[1, 16, 16, 3], dtype="int8", escala=2 / 255, punto_cero=-1, color="RGB",
+                  conversion="p-128")
+    t, pasos = preprocesar(p, c)
+    assert t.dtype == np.int8
+    assert np.array_equal(t[0, :, :, 0].astype(int).ravel(), np.arange(256) - 128)
+    assert pasos[-1]["formula"] == "q = p - 128"
+
+
+def test_lado_corto_y_recorte_central_como_torchvision():
+    # 60x80 (alto x ancho): lado corto 60 -> 54, largo int(54*80/60) = 72; recorte 48x48 centrado.
+    img = np.zeros((60, 80, 3), np.uint8)
+    c = _contrato(forma=[1, 48, 48, 3], dtype="int8", escala=2 / 255, punto_cero=-1, color="RGB",
+                  ajuste="lado_corto_y_recorte_central", lado_corto=54, redimension="bilineal_pil",
+                  conversion="p-128")
+    t, pasos = preprocesar(img, c)
+    assert t.shape == (1, 48, 48, 3)
+    red = next(p for p in pasos if p["paso"] == "redimension")
+    rec = next(p for p in pasos if p["paso"] == "recorte")
+    assert red["a"] == [72, 54] and rec["origen"] == [12, 3]
+
+
+def test_trunc_cuantizacion_trunca_hacia_cero():
+    p = np.full((2, 2, 3), 200, np.uint8)
+    c = _contrato(forma=[1, 2, 2, 1], dtype="int8", escala=0.007549178320914507, punto_cero=-72,
+                  color="GRIS", gris="bt601_truncado", normalizacion="x/255",
+                  conversion="trunc_cuantizacion")
+    t, _ = preprocesar(p, c)
+    esperado = int(np.trunc((200 / 255) / 0.007549178320914507 - 72))
+    assert int(t[0, 0, 0, 0]) == esperado

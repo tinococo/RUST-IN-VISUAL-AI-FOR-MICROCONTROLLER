@@ -1,0 +1,45 @@
+{
+  "descripcion": "Imágenes reales para la validación semántica. No se copian al repositorio: se referencian por ruta relativa a NEUROYAMS-LAB y SHA-256. 'persona' es la etiqueta de las tareas VWW y person_detection (índice 1 = persona en los dos contratos). Ninguna tiene etiqueta ImageNet de 1000 clases. 'codificacion' indica cómo obtener la imagen natural a partir de los bytes del archivo; 'prueba_upstream' reproduce person_detection_test.cc (bytes crudos por memcpy, sin preprocesado).",
+  "imagenes": [
+    {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/person.bmp",
+      "sha256": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+      "persona": true,
+      "imagenet": null,
+      "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+      "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera persona)",
+      "formato": "BMP 96x96, 8 bits, gris",
+      "codificacion": "int8_xor_0x80",
+      "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de person.bmp son el tensor int8 (píxel XOR 0x80): leídos como uint8 la imagen muestra el envolvimiento típico en las zonas claras; aplicando XOR 0x80 se ve la foto natural. La imagen natural se obtiene con píxel = byte XOR 0x80.",
+      "prueba_upstream": {
+        "modelo": "person-detect-tflm",
+        "esperado": "person"
+      }
+    },
+    {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/no_person.bmp",
+      "sha256": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79",
+      "persona": false,
+      "imagenet": null,
+      "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+      "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera no persona)",
+      "formato": "BMP 96x96, 8 bits, gris",
+      "codificacion": "pixeles_uint8",
+      "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de no_person.bmp son píxeles uint8 naturales (con XOR 0x80 aparece el envolvimiento). La prueba upstream los reinterpreta como int8 sin restar 128: su entrada no es la imagen preprocesada, aunque la prueba pasa.",
+      "prueba_upstream": {
+        "modelo": "person-detect-tflm",
+        "esperado": "notperson"
+      }
+    },
+    {
+      "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+      "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af",
+      "persona": true,
+      "imagenet": null,
+      "fuente": "mit-han-lab/mcunet@9c164f8483003a5c6445871d94d30720aecc5918 (MIT)",
+      "etiqueta_origen": "inspección visual de 3chan (dos personas sentadas); no es una etiqueta del upstream",
+      "formato": "JPEG 1000x726, RGB",
+      "codificacion": "pixeles_uint8"
+    }
+  ]
+}

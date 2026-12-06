@@ -1,0 +1,31 @@
+[OK] identidad {'origen': 'esp32s3', 'commit': '7be27be0a425', 'psram_bytes': 8388608, 'simulado': False}
+[OK] ping 
+[OK] eco_16384 
+[OK] identidad_int8_1x8x8x3 {'bytes': 192, 'ciclos_mediana': 872, 'tiempo_us_mediana': 5.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] identidad_int8_1x96x96x3 {'bytes': 27648, 'ciclos_mediana': 300671, 'tiempo_us_mediana': 1254.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] identidad_uint8_1x64x64x3 {'bytes': 12288, 'ciclos_mediana': 8772, 'tiempo_us_mediana': 38.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] identidad_int8_1x160x160x3 {'bytes': 76800, 'ciclos_mediana': 1534270, 'tiempo_us_mediana': 6394.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] identidad_uint8_1x320x240x3 {'bytes': 230400, 'ciclos_mediana': 4601281, 'tiempo_us_mediana': 19173.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] estadisticas_int8_1x8x8x3 {'bytes': 192, 'ciclos_mediana': 23836, 'tiempo_us_mediana': 100.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] estadisticas_int8_1x96x96x3 {'bytes': 27648, 'ciclos_mediana': 3080833, 'tiempo_us_mediana': 12838.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] estadisticas_uint8_1x64x64x3 {'bytes': 12288, 'ciclos_mediana': 1358370, 'tiempo_us_mediana': 5661.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] estadisticas_int8_1x160x160x3 {'bytes': 76800, 'ciclos_mediana': 8805784, 'tiempo_us_mediana': 36691.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] estadisticas_uint8_1x320x240x3 {'bytes': 230400, 'ciclos_mediana': 26439120, 'tiempo_us_mediana': 110163.0, 'sintetico': False, 'origen': 'esp32s3'}
+[OK] error_dtype_no_admitido 
+[OK] error_motor_desconocido 
+[OK] telemetria {'origen': 'esp32s3', 'uptime_us': 56819462, 'sram_libre': 39488, 'sram_minima': 23120, 'psram_libre': 7693824, 'tramas_rx': 90, 'tramas_tx': 138, 'errores_crc': 0, 'tramas_perdidas': 0}
+enlace parada_y_espera     16 B: H→D       9.5 kB/s · perdidas 0 · ECO mediana   1.710 ms
+enlace parada_y_espera     64 B: H→D      35.5 kB/s · perdidas 0 · ECO mediana   1.724 ms
+enlace parada_y_espera    256 B: H→D     129.4 kB/s · perdidas 0 · ECO mediana   1.935 ms
+enlace parada_y_espera   1024 B: H→D     401.1 kB/s · perdidas 0 · ECO mediana   4.171 ms
+enlace parada_y_espera   4096 B: H→D     650.7 kB/s · perdidas 0 · ECO mediana  14.455 ms
+enlace parada_y_espera   8192 B: H→D     695.8 kB/s · perdidas 0 · ECO mediana  27.673 ms
+enlace parada_y_espera  16384 B: H→D     734.5 kB/s · perdidas 0 · ECO mediana  54.084 ms
+enlace rafaga              16 B: H→D      76.3 kB/s · perdidas 0
+enlace rafaga              64 B: H→D     234.4 kB/s · perdidas 0
+enlace rafaga             256 B: H→D     412.2 kB/s · perdidas 0
+enlace rafaga            1024 B: H→D     622.2 kB/s · perdidas 0
+enlace rafaga            4096 B: H→D     748.7 kB/s · perdidas 0
+enlace rafaga            8192 B: H→D     774.7 kB/s · perdidas 1
+enlace rafaga           16384 B: H→D     780.1 kB/s · perdidas 0
+pruebas 16/16 · D:\investigacion\NEUROYAMS-LAB\lab-ejecuciones\esp32s3\validacion\20261206-placa-fw-final

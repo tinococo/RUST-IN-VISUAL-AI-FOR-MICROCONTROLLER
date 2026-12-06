@@ -260,8 +260,11 @@ class PanelUSB(QWidget):
             txt = ["Medición del enlace" + (" — SIMULADA (no es una medición del hardware)"
                                            if origen == "simulador" else " (host ↔ dispositivo)")]
             for f in filas:
-                txt.append(f"  {f['bytes_carga']:>6} B: {f['sumidero_bytes_s']/1e3:9.1f} kB/s H→D · "
-                           f"RTT eco mediana {f['eco_rtt_s_mediana']*1e3:.2f} ms")
+                eco = (f" · RTT eco mediana {f['eco_rtt_s_mediana']*1e3:.2f} ms"
+                       if f.get("eco_rtt_s_mediana") is not None else "")
+                txt.append(f"  {f.get('modo', ''):<15} {f['bytes_carga']:>6} B: "
+                           f"{f['sumidero_bytes_s']/1e3:9.1f} kB/s H→D · "
+                           f"tramas perdidas {f.get('tramas_perdidas_disp')}{eco}")
             self.salida.setPlainText("\n".join(txt))
             self.enlace_medido.emit(filas, origen)
 

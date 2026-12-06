@@ -237,6 +237,13 @@ impl Decodificador {
         Self::default()
     }
 
+    /// Decodificador con el búfer reservado de antemano, para que no se reasigne al crecer.
+    /// Con `2 * (TAM_CABECERA + MAX_CARGA + TAM_CRC) + lectura` cabe la peor ráfaga posible:
+    /// una trama máxima incompleta más una lectura.
+    pub fn con_capacidad(capacidad: usize) -> Self {
+        Self { buf: Vec::with_capacity(capacidad), ..Self::default() }
+    }
+
     /// Bytes retenidos a la espera de completar una trama.
     pub fn pendientes(&self) -> usize {
         self.buf.len()

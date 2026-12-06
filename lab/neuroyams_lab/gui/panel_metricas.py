@@ -74,6 +74,8 @@ class PanelMetricas(QWidget):
                symbol="o", symbolSize=6, symbolBrush=COLOR_ORIGEN.get(origen, "#555"))
 
     def registrar_enlace(self, filas: list[dict], origen: str):
+        # Solo parada y espera: es el modo que usa la transferencia de tensores.
+        filas = [f for f in filas if f.get("modo", "parada_y_espera") == "parada_y_espera"]
         d = self.enlaces.setdefault(origen, {"x": [], "y": []})
         d["x"] = [f["bytes_carga"] for f in filas]
         d["y"] = [f["sumidero_bytes_s"] / 1e3 for f in filas]
