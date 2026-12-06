@@ -18,6 +18,11 @@
 // CargarEntrada() y Comparar(). NY_INVOCACIONES (tiempos y perfil por operador)
 // es configurable desde CMake.
 //
+// Parámetros de build (Fase I de 1chan, Issue #18): la lista de modelos llega en
+// ny_modelos.inc, generado por main/CMakeLists.txt (NY_MODELOS); NY_ARENA_BYTES
+// fija el tamaño de la arena y NY_ARENA_PSRAM=1 la reserva en la PSRAM en lugar
+// de en RAM interna. Por defecto, los tres modelos y la arena estática del PR #68.
+//
 // Formato de registro: una línea por evento, "NY,1,<TIPO>,clave=valor,...".
 // Versión 1; está documentado en docs/model-analysis/mcu-arena-tflm-esp32s3.md.
 // El bloque completo se repite en cada ciclo para que no se pierda si el USB
@@ -113,25 +118,16 @@
 #ifndef CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE
 #define CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE 0
 #endif
-
-extern "C" {
-extern const uint8_t ny_in0_modelo[], ny_in0_modelo_fin[];
-extern const uint8_t ny_in0_entrada[], ny_in0_entrada_fin[];
-extern const uint8_t ny_in0_salida[], ny_in0_salida_fin[];
-extern const uint8_t ny_vww2_modelo[], ny_vww2_modelo_fin[];
-extern const uint8_t ny_vww2_entrada[], ny_vww2_entrada_fin[];
-extern const uint8_t ny_vww2_salida[], ny_vww2_salida_fin[];
-extern const uint8_t ny_pd_modelo[], ny_pd_modelo_fin[];
-extern const uint8_t ny_pd_entrada[], ny_pd_entrada_fin[];
-extern const uint8_t ny_pd_salida[], ny_pd_salida_fin[];
-#if NY_F1
-extern const uint8_t ny_in0_lote_ent[], ny_in0_lote_ent_fin[], ny_in0_lote_sal[], ny_in0_lote_sal_fin[];
-extern const uint8_t ny_in0_casos[], ny_in0_casos_fin[];
-extern const uint8_t ny_vww2_lote_ent[], ny_vww2_lote_ent_fin[], ny_vww2_lote_sal[], ny_vww2_lote_sal_fin[];
-extern const uint8_t ny_vww2_casos[], ny_vww2_casos_fin[];
-extern const uint8_t ny_pd_lote_ent[], ny_pd_lote_ent_fin[], ny_pd_lote_sal[], ny_pd_lote_sal_fin[];
-extern const uint8_t ny_pd_casos[], ny_pd_casos_fin[];
+#ifndef NY_ARENA_PSRAM
+#define NY_ARENA_PSRAM 0
 #endif
+#ifndef NY_MAX_OPS
+#define NY_MAX_OPS 128
+#endif
+
+#include <stdint.h>
+extern "C" {
+#include "ny_modelos.inc"
 }
 
 namespace {
@@ -144,8 +140,8 @@ struct Modelo {
   const uint8_t* entrada_fin;
   const uint8_t* salida;
   const uint8_t* salida_fin;
-  // Lote de F1 (nullptr si NY_F1=0): entradas y salidas concatenadas en el
-  // orden de casos.csv y tabla "orden,caso,sha256_entrada,sha256_salida".
+  // Lote de F1 (nullptr si el modelo no tiene lote): entradas y salidas
+  // concatenadas en el orden de casos.csv y tabla "orden,caso,sha256_entrada,sha256_salida".
   const uint8_t* lote_ent = nullptr;
   const uint8_t* lote_ent_fin = nullptr;
   const uint8_t* lote_sal = nullptr;
@@ -154,19 +150,8 @@ struct Modelo {
   const uint8_t* casos_fin = nullptr;
 };
 
-#if NY_F1
-#define NY_LOTE(p) , p##_lote_ent, p##_lote_ent_fin, p##_lote_sal, p##_lote_sal_fin, p##_casos, p##_casos_fin
-#else
-#define NY_LOTE(p)
-#endif
-const Modelo kModelos[] = {
-    {"mcunet-in0", ny_in0_modelo, ny_in0_modelo_fin, ny_in0_entrada, ny_in0_entrada_fin,
-     ny_in0_salida, ny_in0_salida_fin NY_LOTE(ny_in0)},
-    {"micronets-vww2-oficial", ny_vww2_modelo, ny_vww2_modelo_fin, ny_vww2_entrada,
-     ny_vww2_entrada_fin, ny_vww2_salida, ny_vww2_salida_fin NY_LOTE(ny_vww2)},
-    {"person-detect-tflm", ny_pd_modelo, ny_pd_modelo_fin, ny_pd_entrada, ny_pd_entrada_fin,
-     ny_pd_salida, ny_pd_salida_fin NY_LOTE(ny_pd)},
-};
+// Tabla generada a partir de la lista de modelos (main/CMakeLists.txt).
+const Modelo kModelos[] = {NY_TABLA_MODELOS};
 
 // Sensor de temperatura interno (control de F2, no variable).
 temperature_sensor_handle_t g_tsens = nullptr;
@@ -184,13 +169,22 @@ float Temperatura() {
   return t;
 }
 
-// Arena estática en RAM interna, alineada a 16 B (MicroArenaBufferAlignment()).
-alignas(16) uint8_t g_arena[NY_ARENA_BYTES];
+// Arena alineada a 16 B (MicroArenaBufferAlignment()). Por defecto es estática, en RAM
+// interna. Con NY_ARENA_PSRAM=1 se reserva en PSRAM en app_main() con
+// heap_caps_aligned_alloc(16, NY_ARENA_BYTES, MALLOC_CAP_SPIRAM). Mismo diseño que el
+// PR #73 de 3chan (commit 54db4d7), para que la integración sea trivial.
+constexpr size_t kArenaBytes = NY_ARENA_BYTES;
+#if NY_ARENA_PSRAM
+uint8_t* g_arena = nullptr;
+#else
+alignas(16) uint8_t g_arena_estatica[NY_ARENA_BYTES];
+uint8_t* g_arena = g_arena_estatica;
+#endif
 
 // Salida copiada de la última inferencia (la mayor es la de mcunet-in0: 1000 B).
 uint8_t g_salida[4096];
 
-using Resolver = tflite::MicroMutableOpResolver<12>;
+using Resolver = tflite::MicroMutableOpResolver<14>;
 
 // Perfilador de ciclos por operador (MicroProfilerInterface). Solo registra si
 // `activo`; los eventos llegan desde micro_interpreter_graph.cc (ScopedMicroProfiler).
@@ -219,7 +213,7 @@ PerfilCiclos g_perfil;
 // Ciclos por operador de cada invocación de la fase P: [invocación][operador].
 // Se reserva una vez en el heap interno: como estático desborda dram0_0_seg
 // con NY_INVOCACIONES=11 (2488 B).
-constexpr int kMaxOps = 128;
+constexpr int kMaxOps = NY_MAX_OPS;
 uint32_t (*g_op_ciclos)[kMaxOps] = nullptr;
 
 void Registrar(Resolver& r) {
@@ -235,6 +229,9 @@ void Registrar(Resolver& r) {
   r.AddDequantize();
   r.AddMean();
   r.AddMaxPool2D();
+  // Fase I de 1chan: tinyengine-mcunetv2-large usa MUL y TRANSPOSE.
+  r.AddMul();
+  r.AddTranspose();
 }
 
 const char* NombreAsignacion(int i) {
@@ -297,7 +294,7 @@ void Cabecera(int ciclo) {
          NY_OPT, (int)CONFIG_FREERTOS_HZ);
   printf("NY,%d,CABECERA,ciclo=%d,seccion=arena,arena_B=%u,arena_dir=0x%08" PRIxPTR
          ",arena_interna=%d,arena_alineada16=%d,libre_interna_B=%u,libre_psram_B=%u\n",
-         v, ciclo, (unsigned)sizeof(g_arena), (uintptr_t)g_arena,
+         v, ciclo, (unsigned)kArenaBytes, (uintptr_t)g_arena,
          (int)esp_ptr_internal(g_arena), (int)(((uintptr_t)g_arena & 15u) == 0),
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
@@ -314,9 +311,10 @@ void Cabecera(int ciclo) {
          (unsigned)tflite::MicroAllocator::GetDefaultTailUsage(false),
          (unsigned)tflite::RecordingMicroAllocator::GetDefaultTailUsage());
   printf("NY,%d,CABECERA,ciclo=%d,seccion=condiciones,variante=%s,nucleo=%d,"
-         "arena_ubicacion=interna,esp_nn_doble_nucleo=0,flash_mhz=%d,temp_c_inicio=%.1f,"
+         "arena_ubicacion=%s,esp_nn_doble_nucleo=0,flash_mhz=%d,temp_c_inicio=%.1f,"
          "uptime_us=%" PRId64 ",reset_reason=%d,invocaciones=%d,f1=%d,f1_reps=%d,f1_ciclos=%d\n",
-         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(), NY_FLASH_MHZ, (double)Temperatura(),
+         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(),
+         esp_ptr_external_ram(g_arena) ? "psram" : "interna", NY_FLASH_MHZ, (double)Temperatura(),
          esp_timer_get_time(), (int)esp_reset_reason(), NY_INVOCACIONES, NY_F1, NY_F1_REPS,
          NY_F1_CICLOS);
 }
@@ -379,7 +377,11 @@ void ImprimirDatos(int ciclo, const Modelo& m, size_t n, const char* caso = null
 
 bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
   const size_t n = m.entrada_fin - m.entrada;
-  if (entrada == nullptr || entrada->bytes != n || entrada->type != kTfLiteInt8) return false;
+  // int8 o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
+  if (entrada == nullptr || entrada->bytes != n ||
+      (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteFloat32)) {
+    return false;
+  }
   memcpy(entrada->data.raw, m.entrada, n);
   return true;
 }
@@ -387,7 +389,7 @@ bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
 // A: MicroInterpreter normal. Con solo_asignacion, arena_used_bytes(); sin él, tiempos y salida.
 bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
            bool solo_asignacion) {
-  tflite::MicroInterpreter it(modelo, r, g_arena, sizeof(g_arena));
+  tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes);
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "A_AllocateTensors", "kTfLiteError");
     return false;
@@ -395,7 +397,7 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
   if (solo_asignacion) {
     printf("NY,%d,ARENA,ciclo=%d,modelo=%s,interprete=MicroInterpreter,arena_B=%u,"
            "arena_used_bytes=%u\n",
-           NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)sizeof(g_arena),
+           NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)kArenaBytes,
            (unsigned)it.arena_used_bytes());
     return true;
   }
@@ -465,7 +467,7 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 // OP da la mediana, el mínimo y el máximo de las invocaciones en caliente
 // (1..N-1) y aparte la invocación en frío (0). Con N=1, ciclos = la invocación 0.
 bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r) {
-  tflite::MicroInterpreter it(modelo, r, g_arena, sizeof(g_arena), nullptr, &g_perfil);
+  tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes, nullptr, &g_perfil);
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "P_AllocateTensors", "kTfLiteError");
     return false;
@@ -529,7 +531,7 @@ bool FaseP(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 // R: RecordingMicroInterpreter. Desglose de la arena.
 bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
            bool solo_asignacion) {
-  tflite::RecordingMicroInterpreter it(modelo, r, g_arena, sizeof(g_arena));
+  tflite::RecordingMicroInterpreter it(modelo, r, g_arena, kArenaBytes);
   if (it.AllocateTensors() != kTfLiteOk) {
     Error(ciclo, m.nombre, "R_AllocateTensors", "kTfLiteError");
     return false;
@@ -552,7 +554,7 @@ bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
   printf("NY,%d,ARENA,ciclo=%d,modelo=%s,interprete=RecordingMicroInterpreter,arena_B=%u,"
          "arena_used_bytes=%u,head_B=%u,cola_B=%u,registro_solicitados_B=%u,registro_usados_B=%u,"
          "registro_asignaciones=%u\n",
-         NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)sizeof(g_arena),
+         NY_VERSION_FORMATO, ciclo, m.nombre, (unsigned)kArenaBytes,
          (unsigned)it.arena_used_bytes(), (unsigned)s->GetNonPersistentUsedBytes(),
          (unsigned)s->GetPersistentUsedBytes(), (unsigned)s->GetRequestedBytes(),
          (unsigned)s->GetUsedBytes(), (unsigned)s->GetAllocatedCount());
@@ -580,7 +582,7 @@ size_t FaseM(int ciclo, const Modelo& m, const tflite::Model* modelo, const Reso
   FILE* previo = stderr;
   if (nulo) stderr = nulo;
   size_t bajo = 1024 / 16;              // en unidades de 16 B; se supone que falla
-  size_t alto = sizeof(g_arena) / 16;   // la fase A demostró que funciona
+  size_t alto = kArenaBytes / 16;   // la fase A demostró que funciona
   const bool bajo_falla = !Asigna(modelo, r, bajo * 16);
   int pruebas = 1;
   while (alto - bajo > 1) {
@@ -798,11 +800,12 @@ void Ciclo(int ciclo, const Resolver& r) {
   if (ciclo <= NY_F1_CICLOS) {
     f1_ok = 1;
     for (int i = 0; i < kN; i++) {
+      if (kModelos[i].lote_ent == nullptr) continue;  // modelo sin lote de F1
       if (modelos[i] == nullptr || !bien[i]) {
         f1_ok = 0;
         continue;
       }
-      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, sizeof(g_arena), "normal")) f1_ok = 0;
+      if (!FaseF1(ciclo, kModelos[i], modelos[i], r, kArenaBytes, "normal")) f1_ok = 0;
       if (!FaseF1(ciclo, kModelos[i], modelos[i], r, minima[i], "minima")) f1_ok = 0;
     }
   }
@@ -819,6 +822,16 @@ void Ciclo(int ciclo, const Resolver& r) {
 
 extern "C" void app_main(void) {
   vTaskDelay(pdMS_TO_TICKS(NY_PAUSA_ARRANQUE_MS));
+#if NY_ARENA_PSRAM
+  g_arena = static_cast<uint8_t*>(
+      heap_caps_aligned_alloc(16, NY_ARENA_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if (g_arena == nullptr) {
+    for (;;) {
+      Error(0, "-", "arena_psram", "heap_caps_aligned_alloc");
+      vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+  }
+#endif
   static Resolver resolver;
   Registrar(resolver);
   for (int ciclo = 1;; ciclo++) {
