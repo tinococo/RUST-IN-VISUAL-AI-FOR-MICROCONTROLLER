@@ -86,7 +86,7 @@ Cuando una capa reparte su trabajo entre hojas, el reparto se hace en proporció
 - transpone y multiplica con SIMD en grupos de 8 canales × 8 posiciones;
 - los canales restantes (`in_ch % 8`, `:242`) y las posiciones sobrantes (< 8, `:262-283`) se calculan en C escalar;
 - si `in_ch < 8`, **todo** el cálculo es C escalar.
-- *Precisión añadida el 6 de diciembre de 2026 (PR #PRNUM).* La transposición solo es SIMD si `in_ch % 8 == 0` y la entrada está alineada a 8 B (`esp_nn_conv_s8_1x1_esp32s3.c:176-177`). En todas las capas `1x1_fallback` de este censo, `in_ch % 8 != 0`, así que la transposición es en C y solo el MAC es SIMD. El desensamblado y el coste están en [Kernels de ESP-NN, «Ruta `esp_nn_conv_s8_1x1`»](kernels-esp-nn.md#ruta-esp_nn_conv_s8_1x1-1x1_fallback).
+- *Precisión añadida el 6 de diciembre de 2026 (PR #77).* La transposición solo es SIMD si `in_ch % 8 == 0` y la entrada está alineada a 8 B (`esp_nn_conv_s8_1x1_esp32s3.c:176-177`). En todas las capas `1x1_fallback` de este censo, `in_ch % 8 != 0`, así que la transposición es en C y solo el MAC es SIMD. El desensamblado y el coste están en [Kernels de ESP-NN, «Ruta `esp_nn_conv_s8_1x1`»](kernels-esp-nn.md#ruta-esp_nn_conv_s8_1x1-1x1_fallback).
 
 ### `esp_nn_depthwise_conv_s8_esp32s3` (`src/convolution/esp_nn_depthwise_conv_s8_esp32s3.c`)
 
