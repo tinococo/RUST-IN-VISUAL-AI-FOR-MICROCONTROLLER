@@ -1,0 +1,118 @@
+{
+  "script": "scripts/vision/tensores_referencia_fisicos.py",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "interprete": "tf.lite.Interpreter(num_threads=1, OpResolverType.BUILTIN_REF)",
+  "formato_caso": "entrada.bin y salida_tflite.bin: int8 crudo en orden C (NHWC); formato.json como scripts/vision/analizar_tflite.py:referencia (valores = 64 primeros)",
+  "fuentes_naturales": {
+    "tflite-micro testdata": {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata",
+      "licencia": "Apache-2.0",
+      "person.bmp": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+      "no_person.bmp": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79"
+    },
+    "mcunet person_det.jpg": {
+      "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+      "licencia": "MIT",
+      "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af"
+    }
+  },
+  "modelos": {
+    "mcunet-in0": {
+      "ruta_modelo": "upstream/mcunet-release/mcunet-10fps_imagenet.tflite",
+      "sha256_modelo": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+      "sha256_modelo_host": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          48,
+          48,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.1465642899274826,
+        "punto_cero": -32
+      },
+      "casos": 32,
+      "a00_igual_fixture_pr68": true,
+      "salidas_distintas": 32,
+      "sha256_lote_entradas": "34515e14d1fac59680caa0d1a5f9ac0214486f1dec8acdda4c92012832e96e7f",
+      "sha256_lote_salidas": "cd41b413fce17d754d94ab9eb9ad0c9994158c34935878e1f7995dafb8a6a501",
+      "bytes_lote_entradas": 221184,
+      "bytes_lote_salidas": 32000,
+      "bytes_lote_gzip": 170623
+    },
+    "micronets-vww2-oficial": {
+      "ruta_modelo": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",
+      "sha256_modelo": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+      "sha256_modelo_host": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          1
+        ],
+        "escala": 0.007549178320914507,
+        "punto_cero": -72
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.05457817763090134,
+        "punto_cero": 34
+      },
+      "casos": 32,
+      "a00_igual_fixture_pr68": true,
+      "salidas_distintas": 25,
+      "sha256_lote_entradas": "ec2b5308f035e4b6562926f9753f6ecfbc94015e51cdaa98c9219e4540a12e0b",
+      "sha256_lote_salidas": "2973b5361eeeb84b41bb04d3e7fabbf418469b16bd193e0c2bab1baa481da4d8",
+      "bytes_lote_entradas": 80000,
+      "bytes_lote_salidas": 64,
+      "bytes_lote_gzip": 55099
+    },
+    "person-detect-tflm": {
+      "ruta_modelo": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/.vision-data/person_detect.tflite",
+      "sha256_modelo": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "sha256_modelo_host": "77cac99d46416295fc3ec9cf752dec8e0c8aafd9421475da6c86439aee22e1c4",
+      "nota_host": "copia reparada temporal (quantized_dimension 3->0 en 14 sesgos INT32 1-D)",
+      "entrada": {
+        "forma": [
+          1,
+          96,
+          96,
+          1
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": -128
+      },
+      "casos": 32,
+      "a00_igual_fixture_pr68": true,
+      "salidas_distintas": 21,
+      "sha256_lote_entradas": "c29e5a257d876ad204b0cbbb2783a81f8cc3009cae9b51360e4558c344dceaa2",
+      "sha256_lote_salidas": "05315a65b170053346b502bb03fe53fb283edbf9cad667d20844e8521d782297",
+      "bytes_lote_entradas": 294912,
+      "bytes_lote_salidas": 64,
+      "bytes_lote_gzip": 198822
+    }
+  }
+}
