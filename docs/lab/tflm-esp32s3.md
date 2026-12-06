@@ -117,6 +117,10 @@ Validación semántica:
 - `mcunet-in0` clasifica ImageNet-1k y ninguna de estas imágenes tiene etiqueta ImageNet: **no se evalúa su acierto**.
 - **Prueba de upstream reproducida:** `person_detection_test.cc` copia con `memcpy` los bytes de los BMP sin convertirlos. En el dispositivo da `person` [−113, 113] y `notperson` [57, −57], 2/2, ambos idénticos al host.
 
+**Validación numérica ampliada de 1chan.** F1 en el PR #68 (commit `3e2ea49`, `results/mcu-arena-tflm-esp32s3/f1/`) se hizo con su firmware de medición, no con `neuroyams-lab-fw-idf`. Usó los 32 tensores por modelo del PR #71. Resultado: 32/32 casos idénticos en cada modelo, con `max_abs_dif` = 0, tanto con la arena normal como con la mínima. El SHA-256 del lote de salidas del dispositivo coincide con el del lote de referencia del PR #71 (`procedencia.json`). 3chan lo verificó en las dos ramas el 2026-12-06, y los contratos lo citan en `validacion.numerica.ampliada_f1`.
+
+**SOFTMAX de ESP-NN.** La F2 de 1chan mide en person-detect 85 470 ciclos con ESP-NN, frente a 3 668 sin ESP-NN (×23); la causa no se ha investigado. El perfil por operador de este firmware lo corrobora en orden de magnitud: 106 946 ciclos en el operador 30, en modo inspección y en una sola invocación, así que esa cifra no es comparable con su mediana.
+
 **Enlace:** en toda la validación hubo 0 errores de CRC, 0 tramas perdidas, 0 cabeceras inválidas y 0 reintentos de fragmento.
 
 **Interfaz gráfica:** la ejecución `gui` usa la ventana real en modo offscreen contra la placa, con person-detect en observación, vww2 en inspección y mcunet-in0 en benchmark de 10 repeticiones. En los tres casos muestra:
@@ -148,7 +152,7 @@ Las capturas offscreen deforman algunas letras; los textos están en `gui/gui_pl
 
 - **Desconexión física del cable:** pendiente. `prueba_reconexion --modo manual` está lista, pero necesita que alguien desenchufe el cable. El modo RTS reproduce la pérdida de sesión, no la desaparición del puerto. La reapertura del puerto cuando desaparece existe en el cliente desde el PR #67: el transporte simulado permite inyectar desconexiones. Aún no se ha probado con una desconexión física.
 - **Preprocesado de `micronets-vww2-oficial`:** sigue en hipótesis (nivel C, ver [preprocesado de los modelos](preprocesado-modelos.md)). Los 3 aciertos no lo confirman.
-- **Validación semántica:** con N = 3 imágenes etiquetadas por modelo no mide exactitud. Los tensores de referencia del PR #71 (32 por modelo) permiten ampliar la validación numérica.
+- **Validación semántica:** con N = 3 imágenes etiquetadas por modelo no mide exactitud. 1chan ya amplió la validación numérica con su firmware a 96 casos (F1); falta pasar esos tensores por la aplicación y este firmware (F4).
 - **Causa del fallo USB:** sin investigar todavía. Es la pérdida de tramas en ráfagas de host a dispositivo, observada con el firmware esp-hal. El ACK por fragmento y el CRC siguen siendo obligatorios; en el firmware ESP-IDF tampoco se ha perdido ninguna trama con ACK. Queda para experimentos controlados (esp-hal con FIFO por sondeo frente al driver de ESP-IDF, tamaño de ráfaga, etc.).
 - **Modo observación:** en la GUI ejecuta una sola inferencia. Su `Invoke()` (p. ej. 35 727 µs en person-detect) no es una mediana de benchmark y no debe compararse con ella.
 - **Firmware en la placa:** al terminar quedó `neuroyams-lab-fw-idf`. 1chan reservó después la placa para sus experimentos F1 y F2 y restaurará este firmware al acabar.

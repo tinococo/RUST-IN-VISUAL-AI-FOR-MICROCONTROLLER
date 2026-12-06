@@ -61,7 +61,26 @@
       "resultado": "salida del dispositivo idéntica byte a byte a la referencia (NY,1,SALIDA identica=1, ciclos 1-3)",
       "arena_used_bytes_medida": 101020,
       "invoke_us_mediana_medida": 34860,
-      "alcance": "una sola entrada pseudoaleatoria (numpy default_rng(0)); no demuestra bit-exactitud para otras entradas"
+      "alcance": "una sola entrada pseudoaleatoria (numpy default_rng(0)); no demuestra bit-exactitud para otras entradas",
+      "ampliada_f1": {
+        "por": "1chan",
+        "pr": 68,
+        "commit": "3e2ea49",
+        "resultados": "results/mcu-arena-tflm-esp32s3/f1/resumen.csv y casos.csv (PR #68)",
+        "tensores": "results/protocolo-experimentos-fisicos/tensores/person-detect-tflm/ (PR #71, TFLite 2.15.1 BUILTIN_REF)",
+        "casos": 32,
+        "identicos": 32,
+        "max_abs_dif": 0,
+        "arenas_B": {
+          "normal": 245760,
+          "minima": 101024
+        },
+        "sha256_lote_salidas_disp": "05315a65b170053346b502bb03fe53fb283edbf9cad667d20844e8521d782297",
+        "coincide_con_lote_referencia_pr71": true,
+        "firmware": "firmware de medición de 1chan (firmware/tflm-esp-nn-arena), no neuroyams-lab-fw-idf",
+        "verificado_por": "3chan el 2026-12-06: resumen.csv del PR #68 y procedencia.json del PR #71 (commit 6363783)",
+        "nota_softmax": "F2 (PR #68): el SOFTMAX de ESP-NN cuesta 85 470 ciclos frente a 3 668 sin ESP-NN (x23); causa sin investigar. Corroborado en orden de magnitud por neuroyams-lab-fw-idf: 106 946 ciclos en modo inspección (con perfilador, una sola invocación)."
+      }
     },
     "semantica": {
       "estado": "pendiente",
