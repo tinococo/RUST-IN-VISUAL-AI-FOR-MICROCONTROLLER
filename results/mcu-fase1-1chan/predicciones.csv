@@ -1,0 +1,12 @@
+modelo,configuracion,arena_B_firmware,pred59_head_64K_B,pred64_requisito_final_B,pred64_cola_persistente_final_B,pred64_arena_minima_estimada_B,prediccion_salida_F1
+mcunet-in1,interna,256000,153728,223180,69452,223184,identica a BUILTIN_REF en todos los casos
+mcunet-vww0-oficial,interna,256000,111360,165676,54316,165680,identica a BUILTIN_REF en todos los casos
+mcunet-vww1-oficial,interna,256000,161472,224748,63276,224752,identica a BUILTIN_REF en todos los casos
+micronets-vww3-oficial,interna,256000,194032,252796,58764,252800,identica a BUILTIN_REF en todos los casos
+micronets-vww4-oficial,interna,256000,131328,185564,54236,185568,identica a BUILTIN_REF en todos los casos
+mcunet-in2,psram,3145728,453600,540812,87212,540816,identica a BUILTIN_REF en todos los casos
+mcunet-in3,psram,3145728,449728,536492,86764,536496,identica a BUILTIN_REF en todos los casos
+mcunet-in4,psram,3145728,662208,772140,109932,772144,identica a BUILTIN_REF en todos los casos
+mcunet-vww2-oficial,psram,3145728,304064,398124,94060,398128,identica a BUILTIN_REF en todos los casos
+proxyless-w03-r176,psram,3145728,388992,462876,73884,462880,identica a BUILTIN_REF en todos los casos
+tinyengine-mcunetv2-large,psram,3145728,2451840,2602840,151000,2602848,identica a BUILTIN_REF en todos los casos
