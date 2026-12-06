@@ -124,6 +124,9 @@ Con un motor que no expone activaciones, como el simulador o el firmware actual,
     - Con el ESP32-S3 real es una **medición del enlace**.
     - Con el simulador, solo prueba el software.
 6. Si la placa se desconecta, el cliente reintenta abrir el puerto cada segundo y vuelve a enviar `HOLA`.
+7. **Firmware sin el protocolo.** Si la placa tiene cargado otro firmware que no lee el puerto, *Conectar* falla con «escritura bloqueada: el dispositivo no consume datos». No es una desconexión, y la aplicación no intenta reconectar.
+
+    Se observó el 2026-12-06 en COM12 con `vision_bench.rs`: el USB-Serial-JTAG deja de aceptar datos cuando el firmware no vacía su FIFO de recepción, y la escritura del `HOLA` agota el timeout de 2 s.
 
 Cada sesión USB guarda `comunicacion.bin` (todos los bytes, con timestamp y sentido), `consola.log` y `tramas.jsonl`. El formato está en la sección 7 del [protocolo](protocolo-usb.md).
 

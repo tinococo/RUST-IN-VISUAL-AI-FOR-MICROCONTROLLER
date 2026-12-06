@@ -36,6 +36,10 @@ class Desconectado(IOError):
     pass
 
 
+class EscrituraBloqueada(TimeoutError):
+    """El puerto está abierto pero el dispositivo no lee: no se reconecta."""
+
+
 class Transporte:
     """Interfaz mínima: escribir, leer (con timeout) y cerrar."""
     origen = "desconocido"
@@ -67,6 +71,13 @@ class TransporteSerie(Transporte):
         import serial
         try:
             self.ser.write(datos)
+        except serial.SerialTimeoutException as e:
+            # Observado el 2026-12-06 en COM12 con vision_bench.rs: si el firmware no vacía
+            # la FIFO de recepción del USB-Serial-JTAG, la escritura se bloquea. No es una
+            # desconexión: el puerto sigue abierto, pero nadie consume los datos.
+            raise EscrituraBloqueada(
+                f"escritura bloqueada en {self.nombre}: el dispositivo no consume datos "
+                "(¿el firmware cargado no implementa el protocolo NEUROYAMS LAB?)") from e
         except (serial.SerialException, OSError, AttributeError) as e:
             raise Desconectado(str(e)) from e
 

@@ -63,6 +63,15 @@ Comprobación visual con la plataforma de Windows: la inspección de MCUNet VWW 
     - los tres modelos del registro están **pendientes de validación por 1chan**;
     - el firmware no contiene ninguna red neuronal ni ningún intérprete INT8.
 
+## Primera prueba con la placa, sin flashear (13:2x UTC)
+
+1chan liberó COM12 y dejó restaurado el firmware original, `vision_bench.rs`. Hice dos comprobaciones:
+
+- **Detección:** COM12 aparece con VID `0x303A` y PID `0x1001`, y se marca como ESP32-S3. Los demás COM son enlaces Bluetooth.
+- **`HOLA` contra `vision_bench.rs`:** la escritura se bloquea y salta el timeout de 2 s (`SerialTimeoutException`). Ese firmware no lee el puerto, así que el USB-Serial-JTAG deja de aceptar datos. El cliente lo clasificaba como desconexión, lo que habría activado reconexiones inútiles. Ahora lanza `EscrituraBloqueada` con la causa probable. Hay una prueba nueva; pytest pasa 48/48.
+
+No se flasheó nada.
+
 ## Próximos pasos
 
 1. Con la placa libre y la autorización del equipo, flashear `neuroyams-lab-fw` y medir el enlace USB (caudal y latencia por tamaño de trama).

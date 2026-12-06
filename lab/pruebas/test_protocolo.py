@@ -118,3 +118,19 @@ def test_desconexion_falla_las_peticiones():
         for _ in range(20):
             c.ping(b"x" * 64)
     c.cerrar()
+
+
+def test_escritura_bloqueada_no_es_desconexion(monkeypatch):
+    """Comportamiento observado en COM12 con un firmware que no lee el puerto."""
+    import serial
+    from neuroyams_lab.transporte import EscrituraBloqueada, TransporteSerie
+
+    class SerieFalsa:
+        def write(self, datos):
+            raise serial.SerialTimeoutException("Write timeout")
+
+    t = TransporteSerie("COM_FALSO")
+    t.ser = SerieFalsa()
+    with pytest.raises(EscrituraBloqueada) as e:
+        t.escribir(b"NY")
+    assert not isinstance(e.value, Desconectado) and "no consume datos" in str(e.value)
