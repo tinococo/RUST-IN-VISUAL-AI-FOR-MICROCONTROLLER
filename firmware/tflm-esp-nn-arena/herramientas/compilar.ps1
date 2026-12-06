@@ -4,7 +4,7 @@
 #   .\herramientas\compilar.ps1 -Variante ansi_c -Build D:\ruta\corta\b-ansi
 #   .\herramientas\compilar.ps1 -Variante espnn -Build <dir> -Lotes <dir lotes> -Invocaciones 3   # F1
 #
-# Variantes: espnn (base), ansi_c, sin_espnn, dcache32 y cpu160. Cada una añade
+# Variantes: espnn (base), ansi_c, sin_espnn, dcache32, cpu160 y cpu1. Cada una añade
 # sdkconfig.defaults.<variante> a sdkconfig.defaults (un factor cada vez).
 # -Lotes activa F1 (NY_LOTES_DIR); -Invocaciones, -PausaCicloMs, -F1Reps y
 # -F1Ciclos se pasan a CMake como NY_INVOCACIONES, NY_PAUSA_CICLO_MS, NY_F1_REPS
@@ -16,7 +16,7 @@
 # NY_MODELO_MICRONETS_VWW2 y NY_MODELO_PERSON_DETECT (véase main/CMakeLists.txt).
 # Se recomienda un directorio de build corto, fuera del repositorio.
 param(
-    [ValidateSet("espnn", "ansi_c", "sin_espnn", "dcache32", "cpu160")] [string] $Variante = "espnn",
+    [ValidateSet("espnn", "ansi_c", "sin_espnn", "dcache32", "cpu160", "cpu1")] [string] $Variante = "espnn",
     [Parameter(Mandatory = $true)] [string] $Build,
     [string] $Lotes = "",
     [int] $Invocaciones = 0,
