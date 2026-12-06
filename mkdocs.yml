@@ -68,6 +68,7 @@ nav:
           - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
+          - Inferencia por parches (MCUNetV2/TinyEngine): model-analysis/inferencia-por-parches.md
           - Validación en Rust de los TFLite: model-analysis/validacion-rust-tflite.md
           - Universo de arquitecturas de los 20 papers: model-analysis/universo-arquitecturas.md
       - Comparaciones: comparisons/index.md
