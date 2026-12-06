@@ -67,6 +67,55 @@ El inventario decía de ColabNAS, de la comunidad de Wake Vision y de `mobilenet
 
 Salidas: `results/fase1-3chan/contraste-wake-vision/`, con `contraste.csv`, un `capas-<modelo>.csv` por modelo y `procedencia.json`.
 
+## Exactitud en la partición test de Wake Vision (host)
+
+**Datos.** La partición `test` de `Harvard-Edge/Wake-Vision` (CC BY 4.0, revisión `bfa4325b`) tiene 32 parquet y 15,8 GB.
+
+- Cada archivo se verificó con el SHA-256 de su objeto LFS (`scripts/datasets/descargar_wake_vision.py`). Los hashes están en `results/fase1-3chan/exactitud-wake-vision/parquet-sha256.txt`.
+- Hay 55 763 filas: 27 881 de persona, 27 881 sin persona y **1 con `person = -1`**, que se excluye (n = 55 762). El `test.py` oficial descarta la última fila de su CSV (`data[1:-1]`); no se comprobó si es la misma.
+- Las imágenes se quedan **fuera del repositorio**, porque contienen personas.
+
+**Protocolos** (`scripts/vision/evaluar_wake_vision.py`, intérprete de TFLite de TF 2.15.1 en el host):
+
+| Protocolo | Qué replica | Geometría | Entrada uint8 | Decisión |
+|---|---|---|---|---|
+| `zoo` | `model_zoo/test.py` oficial (`upstream/Wake_Vision@bab1ce4`), línea a línea | `image_dataset_from_directory`: bilinear al tamaño exacto, sin conservar el aspecto | `image/scale + zp` y `cast` (truncamiento) | `argmax` si hay 2 salidas; `pred/255 ≥ 0,5` si hay 1 |
+| `articulo` | Apéndice G del #18 | Lado corto igual a la entrada y recorte central | Igual que `zoo` | Igual que `zoo` |
+
+El protocolo `articulo` solo cambia la geometría. El paso 4 del artículo, normalizar a [−1, 1], no se aplica: estos TFLite uint8 reciben píxeles en [0, 255], porque su escala de entrada es 1,0 (por ejemplo, la de `mobilenetv2-wv` es (1,0; 0)).
+
+Tamaños y canales coinciden con los que declara `test.py` en los 11 modelos. Ninguna imagen falló al decodificarse y ninguna entrada salió del rango uint8. El resultado es determinista: dos ejecuciones dan los mismos CSV.
+
+| Modelo | Exactitud `zoo` (IC 95 % de Wilson) | Exactitud `articulo` | Discordancias | Sensibilidad / especificidad (`zoo`) |
+|---|---|---|---:|---|
+| colabnas-k2-c3 | 0,7169 (0,7132–0,7206) | 0,7134 | 11,8 % | 0,656 / 0,777 |
+| colabnas-k4-c5 | 0,7588 (0,7552–0,7623) | 0,7522 | 10,4 % | 0,703 / 0,815 |
+| colabnas-k8-c5 | 0,7773 (0,7738–0,7807) | 0,7708 | 10,6 % | 0,716 / 0,839 |
+| wv-anas-benalla | 0,7999 (0,7966–0,8032) | 0,7907 | 9,0 % | 0,692 / 0,908 |
+| wv-apighetti | 0,7447 (0,7411–0,7483) | 0,7428 | 10,3 % | 0,826 / 0,664 |
+| wv-benx13 | 0,7985 (0,7952–0,8018) | 0,7905 | 10,3 % | 0,747 / 0,850 |
+| wv-cezar | 0,7949 (0,7915–0,7982) | 0,7864 | 9,0 % | 0,704 / 0,885 |
+| wv-mohammad-hallaq | 0,7778 (0,7743–0,7812) | 0,7735 | 9,2 % | 0,714 / 0,842 |
+| wv-samy | 0,7990 (0,7957–0,8023) | 0,7905 | 9,3 % | 0,711 / 0,887 |
+| wv-ymac | 0,7722 (0,7687–0,7756) | 0,7678 | 10,4 % | 0,735 / 0,810 |
+| mobilenetv2-wv | 0,8471 (0,8441–0,8501) | 0,8429 | 6,5 % | 0,762 / 0,932 |
+
+**Lectura (medido en el host, no en la MCU):**
+
+- **El protocolo del artículo queda por debajo del oficial en los 11 modelos,** entre 0,2 y 0,9 puntos. En exactitud, los intervalos de Wilson apenas se separan.
+- **Las predicciones sí cambian:** entre el 6,5 % y el 11,8 % de las imágenes cambian de clase entre un protocolo y otro, en ambos sentidos. **Así, la geometría del preprocesado es parte del modelo desplegado.** Una cámara que entregue otro recorte o aspecto no reproduce la cifra oficial, y la comparación entre implementaciones (Fase III) debe fijar el preprocesado.
+- **`mobilenetv2-wv` obtiene 84,71 % a 224×224.** La Tabla 2 del #18 da 88,65 % para MobileNetV2-0,25 entrenada con Wake Vision (Quality), con 160×160 por defecto. **No se reproduce la cifra publicada.** Este artefacto difiere en resolución y no consta que el entrenamiento ni el preprocesado sean los mismos, así que no se atribuye una causa.
+- **`wv-apighetti` es el único modelo con más sensibilidad que especificidad** (0,826 frente a 0,664).
+    - **Hecho comprobado:** su grafo termina en FULLY_CONNECTED → QUANTIZE, sin LOGISTIC, con una sola salida uint8 (escala 0,005182 y zp 62). Su script se entrena con `BinaryCrossentropy()` sobre esa salida.
+    - **Aritmética:** la regla de `test.py`, `pred/255 ≥ 0,5`, equivale a un umbral de (127,5 − 62) × 0,005182 ≈ 0,34 sobre la salida descuantizada, no de 0,5.
+    - **Hipótesis, no comprobada:** un umbral efectivo más bajo produce más positivos, lo que es coherente con su exceso de falsos positivos.
+- **Ninguna cifra publicada para los modelos de la comunidad y ColabNAS** se encontró en las fuentes locales. Estas son las primeras exactitudes registradas en el proyecto para esos artefactos.
+
+**Limitaciones:**
+
+- El intérprete de TFLite de Python aplica por defecto el delegado XNNPACK, como el `test.py` oficial: aparece un operador `DELEGATE` en el grafo. En la placa se ejecutan TFLM y ESP-NN, que pueden diferir en el redondeo. La exactitud en la MCU no está medida.
+- Los datos provienen de los parquet de Hugging Face, no de los JPEG del Dataverse que usa el script oficial. No se comprobó que los bytes de imagen sean idénticos.
+
 ## Análisis estático ampliado a ColabNAS y Wake Vision (comunidad)
 
 Hasta ahora, el despacho de ESP-NN y la arena solo cubrían los 18 modelos de la etapa E. Se aplicaron los **mismos scripts, sin cambiar su lógica**, a los 10 modelos de ColabNAS y de la comunidad de Wake Vision.
@@ -182,7 +231,7 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
 
 - Nada de esta página se midió en el ESP32-S3. Son lecturas estáticas del código y simulaciones del planificador en el host.
 - La cola persistente usa los tamaños de estructura compilados en el PR #64.
-- La exactitud sobre el dataset sigue pendiente en todos los modelos de 3chan.
+- La exactitud sobre el dataset se midió en el host para los 11 modelos de Wake Vision. Siguen pendientes `mbv2-w035-r144`, que necesita ImageNet, y Nano-U, que va al final.
 
 ## Próximos pasos
 
