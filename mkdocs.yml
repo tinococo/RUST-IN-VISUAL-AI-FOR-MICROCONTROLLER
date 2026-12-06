@@ -75,6 +75,11 @@ nav:
           - General: methodology/index.md
           - De Python a Rust: methodology/python-to-rust-inference.md
           - Empaquetado de baja precisión (SLBC): methodology/empaquetado-slbc.md
+  - NEUROYAMS LAB:
+      - Presentación: lab/index.md
+      - Manual de utilización: lab/manual.md
+      - Protocolo USB v1: lab/protocolo-usb.md
+      - Arquitectura de módulos: lab/arquitectura.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md

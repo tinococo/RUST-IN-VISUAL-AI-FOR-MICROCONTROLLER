@@ -1,0 +1,150 @@
+"""Transportes de bytes: puerto serie real (pyserial) y dispositivo simulado en proceso."""
+from __future__ import annotations
+
+import random
+import threading
+from dataclasses import dataclass
+
+from .simulador import DispositivoSimulado
+
+# USB-Serial-JTAG nativo del ESP32-S3 (Espressif).
+VID_ESPRESSIF = 0x303A
+PID_USB_SERIAL_JTAG = 0x1001
+
+
+@dataclass
+class PuertoDetectado:
+    dispositivo: str
+    descripcion: str
+    vid: int | None
+    pid: int | None
+    serie: str | None
+    es_esp32s3: bool
+
+
+def detectar_puertos() -> list[PuertoDetectado]:
+    from serial.tools import list_ports
+    out = []
+    for p in list_ports.comports():
+        out.append(PuertoDetectado(p.device, p.description or "", p.vid, p.pid,
+                                   p.serial_number,
+                                   p.vid == VID_ESPRESSIF and p.pid == PID_USB_SERIAL_JTAG))
+    return sorted(out, key=lambda p: (not p.es_esp32s3, p.dispositivo))
+
+
+class Desconectado(IOError):
+    pass
+
+
+class Transporte:
+    """Interfaz mínima: escribir, leer (con timeout) y cerrar."""
+    origen = "desconocido"
+    nombre = ""
+
+    def abrir(self): ...
+    def escribir(self, datos: bytes): raise NotImplementedError
+    def leer(self, timeout: float) -> bytes: raise NotImplementedError
+    def cerrar(self): ...
+
+
+class TransporteSerie(Transporte):
+    origen = "esp32s3"
+
+    def __init__(self, puerto: str, baudios: int = 115200):
+        self.nombre, self.baudios, self.ser = puerto, baudios, None
+
+    def abrir(self):
+        import serial
+        s = serial.Serial()
+        s.port, s.baudrate, s.timeout, s.write_timeout = self.nombre, self.baudios, 0.05, 2.0
+        # Evita reiniciar la placa o dejarla en modo bootloader al abrir.
+        s.dtr = False
+        s.rts = False
+        s.open()
+        self.ser = s
+
+    def escribir(self, datos: bytes):
+        import serial
+        try:
+            self.ser.write(datos)
+        except (serial.SerialException, OSError, AttributeError) as e:
+            raise Desconectado(str(e)) from e
+
+    def leer(self, timeout: float) -> bytes:
+        import serial
+        try:
+            self.ser.timeout = timeout
+            primero = self.ser.read(1)
+            if not primero:
+                return b""
+            return primero + self.ser.read(self.ser.in_waiting)
+        except (serial.SerialException, OSError, AttributeError, TypeError) as e:
+            raise Desconectado(str(e)) from e
+
+    def cerrar(self):
+        if self.ser is not None:
+            try:
+                self.ser.close()
+            finally:
+                self.ser = None
+
+
+@dataclass
+class Fallos:
+    """Fallos inyectables en el simulador, con semilla registrada."""
+    semilla: int = 0
+    prob_bit_invertido: float = 0.0   # por bloque escrito hacia el host
+    prob_ruido_texto: float = 0.0     # texto de consola intercalado
+    desconectar_tras_bytes: int | None = None
+
+
+class TransporteSimulado(Transporte):
+    """Conecta el cliente con `DispositivoSimulado` sin hardware."""
+    origen = "simulador"
+    nombre = "SIMULADOR"
+
+    def __init__(self, dispositivo: DispositivoSimulado | None = None, fallos: Fallos | None = None,
+                 emitir_arranque: bool = True):
+        self.disp = dispositivo or DispositivoSimulado()
+        self.fallos = fallos or Fallos()
+        self.rng = random.Random(self.fallos.semilla)
+        self.pendiente = bytearray(self.disp.arranque if emitir_arranque else b"")
+        self.cv = threading.Condition()
+        self.abierto = False
+        self.bytes_escritos = 0
+
+    def abrir(self):
+        self.abierto = True
+
+    def escribir(self, datos: bytes):
+        if not self.abierto:
+            raise Desconectado("simulador cerrado")
+        self.bytes_escritos += len(datos)
+        lim = self.fallos.desconectar_tras_bytes
+        if lim is not None and self.bytes_escritos > lim:
+            self.abierto = False
+            raise Desconectado("desconexión simulada")
+        resp = bytearray(self.disp.recibir(datos))
+        if resp and self.rng.random() < self.fallos.prob_bit_invertido:
+            i = self.rng.randrange(len(resp))
+            resp[i] ^= 1 << self.rng.randrange(8)
+        if self.rng.random() < self.fallos.prob_ruido_texto:
+            resp = bytearray(b"[ruido simulado] I (123) wifi: N\r\n") + resp
+        with self.cv:
+            self.pendiente += resp
+            self.cv.notify_all()
+
+    def leer(self, timeout: float) -> bytes:
+        if not self.abierto:
+            raise Desconectado("simulador cerrado")
+        with self.cv:
+            if not self.pendiente:
+                self.cv.wait(timeout)
+            datos = bytes(self.pendiente)
+            self.pendiente.clear()
+            return datos
+
+    def cerrar(self):
+        self.abierto = False
+        with self.cv:
+            self.cv.notify_all()
