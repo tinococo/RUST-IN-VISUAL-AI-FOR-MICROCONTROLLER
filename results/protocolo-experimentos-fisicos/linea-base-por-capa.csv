@@ -1,0 +1,147 @@
+modelo,paso,operador,MAC,kernel,stride,ruta,funcion_final,clase,funcion_doble_nucleo,funcion_cache_32KB,ciclos_medidos_pr68,ciclo_registro_pr68,ciclos_por_MAC_pr68,fraccion_ciclos_modelo
+mcunet-in0,2,CONV_2D,373248,3x3,2x2,CONV_2D:im2col_s3,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,366604,4,0.982,0.02788
+mcunet-in0,4,DEPTHWISE_CONV_2D,124416,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,479436,4,3.853,0.03646
+mcunet-in0,6,CONV_2D,221184,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,211208,4,0.955,0.01606
+mcunet-in0,8,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,576677,4,0.978,0.04386
+mcunet-in0,10,DEPTHWISE_CONV_2D,230400,5x5,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,238435,4,1.035,0.01813
+mcunet-in0,12,CONV_2D,147456,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,57609,4,0.391,0.00438
+mcunet-in0,14,CONV_2D,110592,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,115097,4,1.041,0.00875
+mcunet-in0,16,DEPTHWISE_CONV_2D,62208,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,150873,4,2.425,0.01147
+mcunet-in0,18,CONV_2D,110592,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,50792,4,0.459,0.00386
+mcunet-in0,19,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,103600,4,,0.00788
+mcunet-in0,21,CONV_2D,147456,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,181159,4,1.229,0.01378
+mcunet-in0,23,DEPTHWISE_CONV_2D,82944,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,199490,4,2.405,0.01517
+mcunet-in0,25,CONV_2D,147456,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,53423,4,0.362,0.00406
+mcunet-in0,26,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,84520,4,,0.00643
+mcunet-in0,28,CONV_2D,184320,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,223716,4,1.214,0.01701
+mcunet-in0,30,DEPTHWISE_CONV_2D,141120,7x7,2x2,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3 100.0%,SIMD/asm,igual,igual,341418,4,2.419,0.02596
+mcunet-in0,32,CONV_2D,69120,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,41339,4,0.598,0.00314
+mcunet-in0,34,CONV_2D,82944,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,106142,4,1.28,0.00807
+mcunet-in0,36,DEPTHWISE_CONV_2D,86400,5x5,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,110520,4,1.279,0.00841
+mcunet-in0,38,CONV_2D,82944,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,43766,4,0.528,0.00333
+mcunet-in0,39,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,33538,4,,0.00255
+mcunet-in0,41,CONV_2D,103680,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,130554,4,1.259,0.00993
+mcunet-in0,43,DEPTHWISE_CONV_2D,108000,5x5,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,156570,4,1.45,0.01191
+mcunet-in0,45,CONV_2D,103680,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,69944,4,0.675,0.00532
+mcunet-in0,46,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,33658,4,,0.00256
+mcunet-in0,48,CONV_2D,103680,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,128696,4,1.241,0.00979
+mcunet-in0,50,DEPTHWISE_CONV_2D,52920,7x7,2x2,DEPTHWISE_CONV_2D:dw_s16,esp_nn_depthwise_conv_s16_mult1_esp32s3 100.0%,SIMD/asm,igual,igual,164445,4,3.107,0.01251
+mcunet-in0,52,CONV_2D,51840,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,92039,4,1.775,0.007
+mcunet-in0,54,CONV_2D,82944,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,188315,4,2.27,0.01432
+mcunet-in0,56,DEPTHWISE_CONV_2D,43200,5x5,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,103588,4,2.398,0.00788
+mcunet-in0,58,CONV_2D,82944,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,111134,4,1.34,0.00845
+mcunet-in0,59,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,17848,4,,0.00136
+mcunet-in0,61,CONV_2D,103680,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,190625,4,1.839,0.0145
+mcunet-in0,63,DEPTHWISE_CONV_2D,19440,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,84456,4,4.344,0.00642
+mcunet-in0,65,CONV_2D,120960,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,163115,4,1.349,0.0124
+mcunet-in0,67,CONV_2D,112896,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,247473,4,2.192,0.01882
+mcunet-in0,69,DEPTHWISE_CONV_2D,50400,5x5,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,122547,4,2.431,0.00932
+mcunet-in0,71,CONV_2D,112896,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,156560,4,1.387,0.01191
+mcunet-in0,72,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,21040,4,,0.0016
+mcunet-in0,74,CONV_2D,141120,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,290034,4,2.055,0.02206
+mcunet-in0,76,DEPTHWISE_CONV_2D,22680,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,124378,4,5.484,0.00946
+mcunet-in0,78,CONV_2D,141120,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,188873,4,1.338,0.01436
+mcunet-in0,79,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,20572,4,,0.00156
+mcunet-in0,81,CONV_2D,169344,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,365211,4,2.157,0.02777
+mcunet-in0,83,DEPTHWISE_CONV_2D,12096,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,80187,4,6.629,0.0061
+mcunet-in0,85,CONV_2D,150528,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,390413,4,2.594,0.02969
+mcunet-in0,87,CONV_2D,200704,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,553421,4,2.757,0.04209
+mcunet-in0,89,DEPTHWISE_CONV_2D,44800,5x5,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,178365,4,3.981,0.01356
+mcunet-in0,91,CONV_2D,200704,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,500540,4,2.494,0.03807
+mcunet-in0,92,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,18944,4,,0.00144
+mcunet-in0,94,CONV_2D,301056,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,823550,4,2.736,0.06263
+mcunet-in0,96,DEPTHWISE_CONV_2D,24192,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,155790,4,6.44,0.01185
+mcunet-in0,98,CONV_2D,516096,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,1272819,4,2.466,0.0968
+mcunet-in0,100,CONV_2D,192000,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,1942423,4,10.117,0.14772
+micronets-vww2-oficial,1,CONV_2D,67500,3x3,2x2,CONV_2D:general_asm,esp_nn_conv_s8_filter_aligned_input_padded_esp32s3 100.0%,SIMD/asm,igual,igual,1145549,4,16.971,0.08935
+micronets-vww2-oficial,2,CONV_2D,30000,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,440140,4,14.671,0.03433
+micronets-vww2-oficial,3,DEPTHWISE_CONV_2D,22500,3x3,1x1,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C) 100.0%",mixto SIMD + C escalar,igual,igual,370782,4,16.479,0.02892
+micronets-vww2-oficial,4,CONV_2D,20000,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,692332,4,34.617,0.054
+micronets-vww2-oficial,5,CONV_2D,140000,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,372854,4,2.663,0.02908
+micronets-vww2-oficial,6,DEPTHWISE_CONV_2D,42588,3x3,2x2,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C) 100.0%",mixto SIMD + C escalar,igual,igual,454693,4,10.677,0.03547
+micronets-vww2-oficial,7,CONV_2D,113568,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,709867,4,6.251,0.05537
+micronets-vww2-oficial,8,CONV_2D,113568,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,127587,4,1.123,0.00995
+micronets-vww2-oficial,9,DEPTHWISE_CONV_2D,42588,3x3,1x1,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C) 100.0%",mixto SIMD + C escalar,igual,igual,362486,4,8.511,0.02827
+micronets-vww2-oficial,10,CONV_2D,94640,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,598619,4,6.325,0.04669
+micronets-vww2-oficial,12,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,165882,4,,0.01294
+micronets-vww2-oficial,13,CONV_2D,519168,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,514976,4,0.992,0.04017
+micronets-vww2-oficial,14,DEPTHWISE_CONV_2D,56448,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,195203,4,3.458,0.01523
+micronets-vww2-oficial,15,CONV_2D,175616,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,93114,4,0.53,0.00726
+micronets-vww2-oficial,16,CONV_2D,208544,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,1263985,4,6.061,0.09859
+micronets-vww2-oficial,17,DEPTHWISE_CONV_2D,67032,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,193554,4,2.887,0.0151
+micronets-vww2-oficial,18,CONV_2D,119168,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,69131,4,0.58,0.00539
+micronets-vww2-oficial,20,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 99.7% + esp_nn_add_elementwise_s8_esp32s3 (.process_leftover escalar) 0.3%,SIMD/asm + asm escalar,igual,igual,53934,4,,0.00421
+micronets-vww2-oficial,21,CONV_2D,208544,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,1264253,4,6.062,0.09861
+micronets-vww2-oficial,22,DEPTHWISE_CONV_2D,67032,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,192882,4,2.877,0.01505
+micronets-vww2-oficial,23,CONV_2D,208544,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,120152,4,0.576,0.00937
+micronets-vww2-oficial,24,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 99.7% + esp_nn_add_elementwise_s8_esp32s3 (.process_leftover escalar) 0.3%,SIMD/asm + asm escalar,igual,igual,51361,4,,0.00401
+micronets-vww2-oficial,25,CONV_2D,208544,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,1262510,4,6.054,0.09848
+micronets-vww2-oficial,26,DEPTHWISE_CONV_2D,21888,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,81962,4,3.745,0.00639
+micronets-vww2-oficial,27,CONV_2D,58368,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,52673,4,0.902,0.00411
+micronets-vww2-oficial,28,CONV_2D,43008,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,64142,4,1.491,0.005
+micronets-vww2-oficial,29,DEPTHWISE_CONV_2D,16128,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,57488,4,3.564,0.00448
+micronets-vww2-oficial,30,CONV_2D,43008,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,39386,4,0.916,0.00307
+micronets-vww2-oficial,31,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,15934,4,,0.00124
+micronets-vww2-oficial,32,CONV_2D,43008,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,66050,4,1.536,0.00515
+micronets-vww2-oficial,33,DEPTHWISE_CONV_2D,16128,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,57676,4,3.576,0.0045
+micronets-vww2-oficial,34,CONV_2D,21504,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,21265,4,0.989,0.00166
+micronets-vww2-oficial,36,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,16098,4,,0.00126
+micronets-vww2-oficial,37,CONV_2D,29184,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,47508,4,1.628,0.00371
+micronets-vww2-oficial,38,DEPTHWISE_CONV_2D,10944,3x3,1x1,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C) 100.0%",mixto SIMD + C escalar,igual,igual,98660,4,9.015,0.0077
+micronets-vww2-oficial,39,CONV_2D,38912,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,132221,4,3.398,0.01031
+micronets-vww2-oficial,41,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,20626,4,,0.00161
+micronets-vww2-oficial,42,CONV_2D,38912,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,57690,4,1.483,0.0045
+micronets-vww2-oficial,43,DEPTHWISE_CONV_2D,10944,3x3,1x1,DEPTHWISE_CONV_2D:dw_s16_chpad,"esp_nn_depthwise_conv_s16_mult1_esp32s3 (canales a 8, conversión en C) 100.0%",mixto SIMD + C escalar,igual,igual,98697,4,9.018,0.0077
+micronets-vww2-oficial,44,CONV_2D,19456,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,74501,4,3.829,0.00581
+micronets-vww2-oficial,45,CONV_2D,14336,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,33101,4,2.309,0.00258
+micronets-vww2-oficial,46,DEPTHWISE_CONV_2D,8064,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,34538,4,4.283,0.00269
+micronets-vww2-oficial,47,CONV_2D,25088,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,30482,4,1.215,0.00238
+micronets-vww2-oficial,49,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,18419,4,,0.00144
+micronets-vww2-oficial,50,CONV_2D,25088,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,158754,4,6.328,0.01238
+micronets-vww2-oficial,51,DEPTHWISE_CONV_2D,8064,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,34559,4,4.286,0.0027
+micronets-vww2-oficial,52,CONV_2D,25088,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,30579,4,1.219,0.00239
+micronets-vww2-oficial,53,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,18371,4,,0.00143
+micronets-vww2-oficial,54,CONV_2D,25088,1x1,1x1,CONV_2D:1x1_fallback,esp_nn_conv_s8_1x1 100.0%,mixto SIMD + C escalar,igual,igual,158634,4,6.323,0.01237
+micronets-vww2-oficial,55,DEPTHWISE_CONV_2D,2016,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,19346,4,9.596,0.00151
+micronets-vww2-oficial,56,CONV_2D,3584,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,16520,4,4.609,0.00129
+micronets-vww2-oficial,57,CONV_2D,6144,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,34418,4,5.602,0.00268
+micronets-vww2-oficial,58,DEPTHWISE_CONV_2D,3456,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,25799,4,7.465,0.00201
+micronets-vww2-oficial,59,CONV_2D,6144,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,23675,4,3.853,0.00185
+micronets-vww2-oficial,60,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,4287,4,,0.00033
+micronets-vww2-oficial,61,CONV_2D,6144,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,34491,4,5.614,0.00269
+micronets-vww2-oficial,62,DEPTHWISE_CONV_2D,3456,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,26891,4,7.781,0.0021
+micronets-vww2-oficial,63,CONV_2D,6144,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,21188,4,3.449,0.00165
+micronets-vww2-oficial,64,ADD,0,,,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial) 100.0%,SIMD/asm,igual,igual,4237,4,,0.00033
+micronets-vww2-oficial,65,CONV_2D,6144,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,34638,4,5.638,0.0027
+micronets-vww2-oficial,66,DEPTHWISE_CONV_2D,3456,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,26696,4,7.725,0.00208
+micronets-vww2-oficial,67,CONV_2D,12288,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,38600,4,3.141,0.00301
+micronets-vww2-oficial,68,CONV_2D,16384,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,57761,4,3.525,0.00451
+micronets-vww2-oficial,70,CONV_2D,256,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,6987,4,27.293,0.00054
+person-detect-tflm,1,DEPTHWISE_CONV_2D,165888,3x3,2x2,DEPTHWISE_CONV_2D:dw_s16_mult8,esp_nn_depthwise_conv_s16_mult8(_3x3)_esp32s3 100.0%,SIMD/asm,igual,igual,1080218,4,6.512,0.12716
+person-detect-tflm,2,DEPTHWISE_CONV_2D,165888,3x3,1x1,DEPTHWISE_CONV_2D:dw_s16_3x3,esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3 100.0%,SIMD/asm,igual,igual,982294,4,5.921,0.11563
+person-detect-tflm,3,CONV_2D,294912,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,684211,4,2.32,0.08054
+person-detect-tflm,4,DEPTHWISE_CONV_2D,82944,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,235130,4,2.835,0.02768
+person-detect-tflm,5,CONV_2D,294912,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,298646,4,1.013,0.03515
+person-detect-tflm,6,DEPTHWISE_CONV_2D,165888,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,390472,4,2.354,0.04596
+person-detect-tflm,7,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,312540,4,0.53,0.03679
+person-detect-tflm,8,DEPTHWISE_CONV_2D,41472,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,107624,4,2.595,0.01267
+person-detect-tflm,9,CONV_2D,294912,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,168059,4,0.57,0.01978
+person-detect-tflm,10,DEPTHWISE_CONV_2D,82944,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,203729,4,2.456,0.02398
+person-detect-tflm,11,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,222014,4,0.376,0.02613
+person-detect-tflm,12,DEPTHWISE_CONV_2D,20736,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,62720,4,3.025,0.00738
+person-detect-tflm,13,CONV_2D,294912,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,170705,4,0.579,0.02009
+person-detect-tflm,14,DEPTHWISE_CONV_2D,41472,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,118907,4,2.867,0.014
+person-detect-tflm,15,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,319025,4,0.541,0.03755
+person-detect-tflm,16,DEPTHWISE_CONV_2D,41472,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,119450,4,2.88,0.01406
+person-detect-tflm,17,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,283436,4,0.481,0.03336
+person-detect-tflm,18,DEPTHWISE_CONV_2D,41472,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,120676,4,2.91,0.01421
+person-detect-tflm,19,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,305587,4,0.518,0.03597
+person-detect-tflm,20,DEPTHWISE_CONV_2D,41472,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,118803,4,2.865,0.01398
+person-detect-tflm,21,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,280793,4,0.476,0.03305
+person-detect-tflm,22,DEPTHWISE_CONV_2D,41472,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,119078,4,2.871,0.01402
+person-detect-tflm,23,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3 100.0%,SIMD/asm,igual,igual,283718,4,0.481,0.0334
+person-detect-tflm,24,DEPTHWISE_CONV_2D,10368,3x3,2x2,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,53666,4,5.176,0.00632
+person-detect-tflm,25,CONV_2D,294912,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,435651,4,1.477,0.05128
+person-detect-tflm,26,DEPTHWISE_CONV_2D,20736,3x3,1x1,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3 100.0%,SIMD/asm,igual,igual,94665,4,4.565,0.01114
+person-detect-tflm,27,CONV_2D,589824,1x1,1x1,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,779211,4,1.321,0.09172
+person-detect-tflm,29,CONV_2D,512,1x1,1x1,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos) 100.0%,SIMD/asm,igual,igual,9539,4,18.631,0.00112

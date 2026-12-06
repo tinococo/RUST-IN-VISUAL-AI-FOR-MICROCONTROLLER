@@ -1,0 +1,21 @@
+modelo,operador,ruta,capas,MAC,ciclos_medidos_pr68,ciclos_por_MAC_pr68,fraccion_ciclos_modelo
+mcunet-in0,CONV_2D,CONV_2D:1x1_oc_panel,6,1561088,5483166,3.512,0.417
+mcunet-in0,CONV_2D,CONV_2D:1x1_batched,24,3324672,3983501,1.198,0.3029
+mcunet-in0,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,13,911176,2184635,2.398,0.1661
+mcunet-in0,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16,2,194040,505863,2.607,0.0385
+mcunet-in0,CONV_2D,CONV_2D:im2col_s3,1,373248,366604,0.982,0.0279
+mcunet-in0,ADD,ADD:add_s8,8,0,333720,,0.0254
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_fallback,11,992384,6755816,6.808,0.527
+micronets-vww2-oficial,CONV_2D,CONV_2D:1x1_batched,25,1680800,2008968,1.195,0.1567
+micronets-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_chpad,5,129564,1385318,10.692,0.1081
+micronets-vww2-oficial,CONV_2D,CONV_2D:general_asm,1,67500,1145549,16.971,0.0894
+micronets-vww2-oficial,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,12,273168,946594,3.465,0.0738
+micronets-vww2-oficial,ADD,ADD:add_s8,10,0,369149,,0.0288
+person-detect-tflm,CONV_2D,CONV_2D:1x1_batched,12,5308928,3338273,0.629,0.393
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,12,632448,1744920,2.759,0.2054
+person-detect-tflm,CONV_2D,CONV_2D:1x1_oc_panel,2,884736,1214862,1.373,0.143
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_mult8,1,165888,1080218,6.512,0.1272
+person-detect-tflm,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_s16_3x3,1,165888,982294,5.921,0.1156
+mcunet-in0,RESTO,operadores fuera de rutas-por-capa.csv,,,291737,,0.0222
+micronets-vww2-oficial,RESTO,operadores fuera de rutas-por-capa.csv,,,208914,,0.0163
+person-detect-tflm,RESTO,operadores fuera de rutas-por-capa.csv,,,134595,,0.0158

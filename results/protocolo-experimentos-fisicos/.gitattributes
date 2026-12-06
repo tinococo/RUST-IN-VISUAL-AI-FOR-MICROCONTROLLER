@@ -1,0 +1,2 @@
+# Los tensores de referencia y sus metadatos se guardan byte a byte (SHA256SUMS los cubre).
+tensores/** -text
