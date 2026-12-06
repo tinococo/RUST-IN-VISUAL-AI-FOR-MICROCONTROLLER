@@ -289,6 +289,46 @@ La cifra «477 K» (nombre del archivo y #12) **no se reproduce** con ninguna co
 | Con estadísticas BN | 463 360 |
 | Con cabezas | 480 256 |
 
+### TinyissimoYOLO original (#14)
+
+Las 18 configuraciones `TY:C-k-R` del paper no tienen pesos ni código publicados. Son distintas de las variantes V8, V5 y V1-small que ya estudió el proyecto. `scripts/vision/reconstruir_tinyissimo_original.py` las reconstruye desde la **Figura 1**, renderizada del PDF:
+
+- 10 convoluciones 3×3 con canales 3→16→16→16→32→32→64→64→64→128→128. La primera puede ser de 3×3 o de 7×7.
+- ReLU y max-pool 2×2 s2 detrás de las convoluciones 1, 3, 5, 7 y 10.
+- Una capa FC a $S \times S \times (B \cdot 5 + C)$, con $S = 4$ y $B = 2$.
+
+**Parámetros.** Con 3 parámetros por canal además de los pesos (sesgo, γ y β):
+
+$$P(C, k, R) = \underbrace{332\,208 + 48(k^2 - 9)}_{\text{pesos conv}} + \underbrace{3 \cdot 560}_{\text{por canal}} + \underbrace{128 f^2 \cdot 16(10 + C) + 16(10 + C)}_{\text{FC}}, \qquad f = \lfloor R / 32 \rfloor$$
+
+| Contraste con la Tabla 2 | Resultado |
+|---|---|
+| Configuraciones con primera capa 3×3 | **9 de 9 exactas** |
+| Configuraciones con primera capa 7×7 | 5 de 9 exactas. TY:3-7-224, TY:10-7-112, TY:10-7-224 y TY:20-7-112 publican **17 280 parámetros más**: el mismo desfase en las cuatro, sin explicar |
+
+El texto del paper da un intervalo de «441 K a 888 K» parámetros para las redes desplegadas. 441 K corresponde a TY:3-3-88. Ninguna configuración da 888 K: la más cercana es TY:20-3-112, con 887 328.
+
+**MAC.** La posición de los max-pool no cambia los parámetros, pero sí los MAC. Se contrastan con las cifras de rendimiento publicadas (ciclos × MAC/ciclo):
+
+| Configuración | Fuente | MAC derivados | MAC reconstruidos | Dentro del redondeo |
+|---|---|---|---|---|
+| TY:3-3-88 | Un núcleo: 26 Mciclos × 1,25 | 32,50 M ± 0,63 M | 32,21 M | Sí |
+| TY:10-3-112 | Un núcleo: 42 Mciclos × 1,29 | 54,18 M ± 0,65 M | 54,56 M | Sí |
+| TY:3-3-88 | Acelerador: 785 kciclos × 41,22 | 32,36 M | 32,21 M | No (+0,5 %) |
+| TY:10-3-112 | Acelerador: 3,46 ms × 370 MHz × 42,84 | 54,84 M | 54,56 M | No (+0,5 %) |
+
+Las cifras del acelerador quedan un 0,5 % por encima en los dos casos, una diferencia sistemática que no se explica con el redondeo publicado. Los «57 MMAC» que da el texto como máximo de las redes desplegadas no se reproducen: las de 112×112 con primera capa 3×3 dan entre 54,4 y 54,7 M.
+
+**Memoria de activaciones INT8 (simulación, no medición).** Se calcula el máximo de entrada + salida por operador:
+
+| Resolución | Max-pool como operador aparte | Max-pool fusionado en la convolución anterior |
+|---|---|---|
+| 88 | 154 880 B, en `pool1` | 61 952 B, en `conv2` |
+| 112 | 250 880 B | 100 352 B |
+| 224 | 1 003 520 B | 401 408 B |
+
+La fusión de la convolución con el max-pool es una política conocida, no propia. Aquí solo se cuantifica. Resultados en `results/reconstruccion-arquitecturas/tinyissimo-original*.csv`.
+
 ## Limitaciones
 
 - La segmentación es heurística: reconoce MBConv, DW-sep y SE. Los modelos auxiliares con otros patrones, como ColabNAS o los de la comunidad Wake Vision, quedan como operadores sueltos.
@@ -301,6 +341,7 @@ La cifra «477 K» (nombre del archivo y #12) **no se reproduce** con ninguna co
 ```text
 .tflite-venv/Scripts/python.exe -I scripts/vision/reconstruir_arquitectura.py --salida results/reconstruccion-arquitecturas
 python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas
+python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/reconstruccion-arquitecturas
 python -I scripts/vision/estado_modelos.py --raiz . --csv results/inventario-modelos/estado-modelos.csv
 ```
 

@@ -42,6 +42,14 @@ date: 2026-12-05
 - **MicroNet-VWW-2** coincide bloque a bloque con la Figura 6(b) del paper. Su discrepancia de Mops no es, por tanto, arquitectónica: 2× los MAC de las 1×1 dan 5,35 M frente a los 5,3 publicados, una hipótesis compatible sin verificar.
 - **Nano-U** coincide con `create_nano_u` y con el preset oficial: arquitectura validada.
 
+## TinyissimoYOLO original (#14)
+
+- **Fuente:** las 18 configuraciones de la Figura 1 y de la Tabla 2 del paper, que no tienen pesos publicados.
+- **Parámetros:**
+    - 9 de 9 configuraciones exactas con la primera capa de 3×3.
+    - 5 de 9 exactas con la primera capa de 7×7. Las 4 restantes publican el mismo desfase de +17 280, sin explicar.
+- **MAC:** coherentes con los ciclos × MAC/ciclo publicados para un núcleo. Las cifras del acelerador quedan un 0,5 % por encima.
+
 ## Estado actualizado
 
 `estado-modelos.csv` pasa a «validado» en arquitectura para 14 modelos, y en matemática para MbV2, Proxyless, Nano-U y MicroNet-VWW-4. El HTML no se regeneró: `estado_modelos.py` solo lo escribe si se pasa `--html`.

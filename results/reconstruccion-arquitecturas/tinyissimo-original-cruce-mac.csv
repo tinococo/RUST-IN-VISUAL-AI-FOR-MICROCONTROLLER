@@ -1,0 +1,5 @@
+configuracion,fuente,MAC_derivado,semiintervalo_redondeo,MAC_reconstruido,dentro
+TY:3-3-88,"un núcleo: 26 Mciclos × 1,25 MAC/ciclo (Figura 6)",32500000,625000,32205824,True
+TY:10-3-112,"un núcleo: 42 Mciclos × 1,29 MAC/ciclo (Figura 6)",54180000,645000,54558720,True
+TY:3-3-88,"acelerador: 785 kciclos × 41,22 MAC/ciclo (Figura 13)",32357700,20610,32205824,False
+TY:10-3-112,"acelerador: 3,46 ms × 370 MHz × 42,84 MAC/ciclo",54843768,79254,54558720,False
