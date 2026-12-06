@@ -1,0 +1,46 @@
+{
+  "id": "person-detect-tflm",
+  "nombre": "person_detect (TFLM)",
+  "familia": "MobileNetV1",
+  "paper": "#2",
+  "ruta": "upstream/tflite-micro/tensorflow/lite/micro/models/person_detect.tflite",
+  "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+  "entrada": {
+    "forma": [
+      1,
+      96,
+      96,
+      1
+    ],
+    "dtype": "int8",
+    "escala": 0.007843137718737125,
+    "punto_cero": -1,
+    "color": "GRIS",
+    "normalizacion": "(x-127.5)/127.5",
+    "normalizacion_origen": "Inferida de la escala y el punto cero del propio modelo (escala 2/255, punto cero -1); no verificada con el entrenamiento ni con la documentación.",
+    "redimension": "bilineal",
+    "convencion": "q = clip(round(x_real/escala) + punto_cero, qmin, qmax); round = redondeo al par más cercano (numpy.rint)"
+  },
+  "salida": {
+    "tipo": "clasificacion",
+    "forma": [
+      1,
+      2
+    ],
+    "dtype": "int8",
+    "escala": 0.00390625,
+    "punto_cero": -128,
+    "etiquetas": null
+  },
+  "validacion": {
+    "estado": "pendiente",
+    "por": null,
+    "referencia": null,
+    "motor": null,
+    "tolerancia": null
+  },
+  "nota": "pendiente de validación por 1chan; la aplicación no selecciona arquitecturas",
+  "limitaciones": {
+    "no_ejecutable_en_host": "ValueError: quantized_dimension must be in range [0, 1). Was 3.Tensor 33 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 36 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 40 has invalid quantization parameters.quantized_dimension must be in range [0, 1). Was 3.Tensor 44 has invalid quantization parameters."
+  }
+}

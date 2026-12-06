@@ -1,0 +1,43 @@
+{
+  "id": "micronet-vww2-50",
+  "nombre": "MicroNet VWW2 50x50 INT8 (ML-zoo)",
+  "familia": "MicroNets",
+  "paper": null,
+  "ruta": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",
+  "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+  "entrada": {
+    "forma": [
+      1,
+      50,
+      50,
+      1
+    ],
+    "dtype": "int8",
+    "escala": 0.007549178320914507,
+    "punto_cero": -72,
+    "color": "GRIS",
+    "normalizacion": null,
+    "normalizacion_origen": "No documentada en el repositorio y no deducible de la escala (0.00755) y el punto cero (-72): debe definirla quien valide el modelo.",
+    "redimension": "bilineal",
+    "convencion": "q = clip(round(x_real/escala) + punto_cero, qmin, qmax); round = redondeo al par más cercano (numpy.rint)"
+  },
+  "salida": {
+    "tipo": "clasificacion",
+    "forma": [
+      1,
+      2
+    ],
+    "dtype": "int8",
+    "escala": 0.05457817763090134,
+    "punto_cero": 34,
+    "etiquetas": null
+  },
+  "validacion": {
+    "estado": "pendiente",
+    "por": null,
+    "referencia": null,
+    "motor": null,
+    "tolerancia": null
+  },
+  "nota": "pendiente de validación por 1chan; la aplicación no selecciona arquitecturas"
+}

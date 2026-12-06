@@ -1,0 +1,11 @@
+[package]
+name = "neuroyams-lab-protocolo"
+version = "0.1.0"
+edition = "2024"
+description = "Protocolo USB v1 de NEUROYAMS LAB: tramas, CRC-32 y decodificador incremental (no_std + alloc)"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"
