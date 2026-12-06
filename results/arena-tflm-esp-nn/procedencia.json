@@ -11,6 +11,7 @@
   "sha256_fuentes": {
     "shim_scratch": "0f9dc0d2f94b95c656bd05959e0ecfb21d4c3cdf2e7fcbde5d9d72b55510abe9",
     "shim_planificador": "917aeb5aec7d5b8ce1ea724413a75ea93c9a3e97ca4a0d10e82384c2c87de59a",
+    "planificador_tflm.py": "79c1ca628490535f9c28d598f01f71a11e4ec8f6f120d9adc9d955066e267b05",
     "esp_nn_scratch_sizes_esp32s3.c": "9a4e2ce43c7f4bb7e11bd7813d6a946c3e8624547697d5f79efabdeee5a7c740",
     "esp_nn_conv_dispatch_esp32s3.h": "8d88ff64b94b0a7b42d31c462287d57f549fca001b0e2569e949b093da543faf",
     "esp_nn_conv_1x1_panel_esp32s3.h": "fb507735698f363edddbcfbb17e9ce123ba7207e3a33e56bbb1ee148efa4e1ba",

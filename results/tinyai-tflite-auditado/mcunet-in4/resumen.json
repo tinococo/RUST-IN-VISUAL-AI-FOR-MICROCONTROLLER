@@ -42,6 +42,7 @@
     "blocks/1/mobile_inverted_conv/inverted_bottleneck/Relu6"
   ],
   "arena_greedy_alineada_B": 662208,
+  "arena_tflm_B": 662208,
   "pads_total": 51,
   "pads_espaciales_fusionables": 51,
   "pads_compatibles_tinyengine": 51,

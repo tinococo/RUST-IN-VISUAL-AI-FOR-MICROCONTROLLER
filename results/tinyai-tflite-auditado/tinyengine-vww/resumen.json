@@ -45,6 +45,7 @@
     "input.17_te_transform"
   ],
   "arena_greedy_alineada_B": 161472,
+  "arena_tflm_B": 161472,
   "pads_total": 4,
   "pads_espaciales_fusionables": 4,
   "pads_compatibles_tinyengine": 4,

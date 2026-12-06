@@ -42,6 +42,7 @@
     "model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_11/Conv2D;model/depthwise_conv2d/depthwise"
   ],
   "arena_greedy_alineada_B": 102400,
+  "arena_tflm_B": 102400,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,

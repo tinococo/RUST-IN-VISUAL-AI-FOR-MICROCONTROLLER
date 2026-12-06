@@ -42,6 +42,7 @@
     "Relu6;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_37/PartitionedCall/Relu6;FusedBatchNormV3;StatefulPartitionedCall/StatefulPartitionedCall/StatefulPartitionedCall_23/StatefulPartitionedCall/FusedBatchNormV3;depthwise;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_36/PartitionedCall/depthwise;Conv2D;StatefulPartitionedCall/StatefulPartitionedCall/PartitionedCall_172/PartitionedCall/Conv2D"
   ],
   "arena_greedy_alineada_B": 27904,
+  "arena_tflm_B": 27904,
   "pads_total": 5,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,

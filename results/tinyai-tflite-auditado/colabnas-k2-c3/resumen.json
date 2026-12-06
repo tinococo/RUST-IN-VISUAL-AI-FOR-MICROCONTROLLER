@@ -42,6 +42,7 @@
     "tfl.quantize"
   ],
   "arena_greedy_alineada_B": 15008,
+  "arena_tflm_B": 15008,
   "pads_total": 0,
   "pads_espaciales_fusionables": 0,
   "pads_compatibles_tinyengine": 0,
