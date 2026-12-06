@@ -1,0 +1,13 @@
+modelo,replica,asignador,media_ms,fallos_pagina_por_inferencia
+v8,1,sistema,4.814708,324.6
+v8,1,mimalloc,4.361458,1.2
+v8,2,sistema,4.703048,337.1
+v8,2,mimalloc,4.236648,1.1
+v8,3,sistema,4.906365,340.6
+v8,3,mimalloc,4.151906,0.3
+v1,1,sistema,9.685425,1462.2
+v1,1,mimalloc,7.914607,7.6
+v1,2,sistema,10.270414,1366.5
+v1,2,mimalloc,8.481897,8.0
+v1,3,sistema,9.248093,1430.1
+v1,3,mimalloc,7.850809,8.0

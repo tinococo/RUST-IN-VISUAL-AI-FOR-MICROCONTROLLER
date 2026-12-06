@@ -1,0 +1,24 @@
+[package]
+name = "perfil-tinyissimo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Mismo motor que las mediciones del PR #45 (tract-onnx 0.21.18 con tract-core/linalg 0.21.20,
+# fijados por el Cargo.lock copiado de results/runtime-v8/compilacion/fuente).
+[dependencies]
+tract-onnx = "=0.21.18"
+anyhow = "=1.0.105"
+# Contador de fallos de página del proceso (GetProcessMemoryInfo).
+windows-sys = { version = "=0.61.2", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }
+# Control solo de host: asignador alternativo para separar el coste del heap de Windows.
+# No cambia Tract; se activa con --features mimalloc.
+mimalloc = { version = "=0.1.52", optional = true }
+
+[features]
+mimalloc = ["dep:mimalloc"]
+
+# Solo tablas de líneas: el .pdb permite atribuir muestras a funciones y líneas sin cambiar
+# las opciones de optimización del perfil release.
+[profile.release]
+debug = "line-tables-only"

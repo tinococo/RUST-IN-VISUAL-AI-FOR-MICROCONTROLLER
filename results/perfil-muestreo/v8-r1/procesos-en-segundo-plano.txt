@@ -1,0 +1,18 @@
+
+Name              Id CPU_s
+----              -- -----
+MsMpEng         5564  1149
+brave          26652  1051
+System             4   944
+brave          30100   788
+svchost         5104   730
+SearchIndexer   9672   582
+brave          26868   350
+dwm             2148   345
+msedgewebview2 20100   301
+msedgewebview2 31272   295
+WmiPrvSE       13516   189
+brave          22564   176
+
+
+

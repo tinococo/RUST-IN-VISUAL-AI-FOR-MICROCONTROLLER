@@ -1,0 +1,1 @@
+forma_entrada=[1, 3, 128, 128] media_ms=4.136310 fallos_pagina_por_inferencia=683.3 asignador=sistema afinidad=0xfff
