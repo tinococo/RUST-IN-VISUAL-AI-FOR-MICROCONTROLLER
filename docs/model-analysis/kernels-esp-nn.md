@@ -609,7 +609,7 @@ micronets-vww2-oficial, el modelo de la familia medido en F2 (PR #68), ya tiene 
 
 ### Predicción refutable para la placa (micronets-vww4-oficial)
 
-**Registro.** La predicción se escribe el 6 de diciembre de 2026, antes de cualquier medición de vww3 o vww4: ni F2 (PR #68) ni el PR #73 los incluyen. El modelo de conteo sale solo del desensamblado. La calibración ($a$, $b$, $O$) usa solo las 11 capas de vww2 y queda fija antes de ver ninguna medición de vww4.
+**Registro.** La predicción se escribió el 6 de diciembre de 2026 **en paralelo** a la medición de vww3 y vww4 del PR #78 y **sin acceso a sus registros**. Su commit (`afcc9f8`, 23:25:47 UTC) es, sin embargo, unos 21 minutos posterior a esa captura (23:04:42-23:08:10 UTC). Es una predicción ciega, pero no prerregistrada, y Git no puede demostrar que fuera ciega, así que su confirmación tiene menos peso probatorio (corrección de la revisión mutua de 3chan). Ni F2 (PR #68) ni el PR #73 incluyen vww3 ni vww4. El modelo de conteo sale solo del desensamblado. La calibración ($a$, $b$, $O$) usa solo las 11 capas de vww2 y queda fija antes de ver ninguna medición de vww4.
 
 **Método.** Para cada capa, la predicción central es $a\,I_g+b\,I_r+O$. El intervalo va desde el mínimo hasta el máximo de las predicciones de los 8 ajustes que dejan fuera una forma, ensanchado por el residuo máximo del ajuste (±1,58 %).
 
@@ -650,9 +650,24 @@ micronets-vww2-oficial, el modelo de la familia medido en F2 (PR #68), ya tiene 
 
 **vww3, como referencia secundaria** (`conv-s8-1x1-prediccion.csv`). La predicción es de 48 183 426 a 50 617 815 ciclos para sus 20 capas (4,02-4,22 ciclos/MAC). Es menos fiable por dos motivos. Con $C$ impar, el 74 % de las llamadas a `memcpy` siguen el camino no alineado, de 30 instrucciones, que vww2 no ejercita (el 61 % de las llamadas de vww3). Y la fracción del grupo llega al 60,6 %.
 
+### Contraste con la medición del PR #78 (revisión de 3chan)
+
+En la configuración `interna` del PR #78, micronets-vww4-oficial se midió con arena estática de 254 448 B en SRAM, a 240 MHz y con 64 KB de caché de datos. Cumple las condiciones de validez, con una salvedad: el binario no es el de F2 base. Las fuentes, el compilador y las banderas son los mismos, pero no se comparó el código máquina. Las cifras medidas son medianas en caliente del perfil por operador.
+
+| Punto | Predicho | Medido | Resultado |
+|---|---|---|---|
+| P1 | 39 250 659-41 180 463 ciclos (3,84-4,03 ciclos/MAC) | 40 183 714 ciclos (−0,65 % del centro), 3,929 ciclos/MAC | se confirma |
+| P2 | cada capa en su intervalo | 17 de 17 dentro | se confirma |
+| P3 | 2,61-2,74 veces `mult8` | 2,669 | se confirma |
+| P4 | `Invoke()` ≥ 39,25 M ciclos | 63 471 230 ciclos (264,46 ms) | se confirma; la cota es muy holgada |
+
+- **Error sistemático por capa según $C$:** de +0,4 % con $C$ pequeño a −1,9 % con $C$ grande. *Inferencia:* el coeficiente $a$ está algo sobrestimado.
+- **vww3, referencia secundaria:** el agregado medido, 49 430 306 ciclos (4,122 ciclos/MAC), cae dentro del intervalo. Una de sus 20 capas, el paso 2 con $C=9$ y 1 817 246 ciclos, queda un 1,28 % por encima de su límite superior. Para vww3 no se registró una predicción formal por capa.
+- **Detalle completo:** el comentario de revisión de 3chan en el PR #77.
+
 ### Limitaciones de este apartado
 
-- **Ciclos.** Los ciclos de vww3 y vww4 son una predicción calibrada, no una medición. Las 11 capas de vww2 tienen 8 formas distintas, y en ellas el grupo pesa como mucho el 26 % de las instrucciones. El ajuste no separa el coste de la llamada con ventana, el de `memcpy` y el de las cargas PIE. Tampoco se consultaron latencias en el TRM.
+- **Ciclos.** Los ciclos de vww3 y vww4 de la tabla son una predicción calibrada, no una medición. La medición del PR #78 está en el contraste anterior. Las 11 capas de vww2 tienen 8 formas distintas, y en ellas el grupo pesa como mucho el 26 % de las instrucciones. El ajuste no separa el coste de la llamada con ventana, el de `memcpy` y el de las cargas PIE. Tampoco se consultaron latencias en el TRM.
 - **Desbordes de la ventana de registros.** Se supone que las llamadas repetidas a `memcpy`, siempre a la misma profundidad, no provocan desbordes ni recargas de la ventana tras la primera. No se ha comprobado.
 - **Semántica PIE.** Los 8 MAC por `ee.vsmulas.s16.*` y los carriles de 40 bits se toman, como en el PR #61, de los comentarios de ESP-NN y de `tie.h`, no del TRM.
 - **Supuestos de forma.** El recuento supone sesgo presente (verificado en los flatbuffers de MicroNets), ningún caso min·min y filtros alineados a 16 en el flatbuffer (verificado). La alineación de `memcpy` en el firmware de la medición futura es un supuesto.
