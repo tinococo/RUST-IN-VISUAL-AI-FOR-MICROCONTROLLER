@@ -1,0 +1,2 @@
+# Conserva byte a byte las entradas generadas para que sus SHA-256 coincidan con el manifest.
+generated/* -text
