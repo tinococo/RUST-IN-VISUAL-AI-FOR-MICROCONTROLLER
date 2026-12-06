@@ -360,7 +360,9 @@ Resumen: `f2/sesion2-modelos.csv` y `f2/sesion2-operadores.csv` (`scripts/vision
 
 - **Reproducibilidad entre sesiones.** `6-base-s2` es el mismo binario que la base de 1chan, medido unas tres horas después. Repite sus medianas **exactamente**: 13 033 032, 12 702 417 y 8 345 484 ciclos.
 - **Deriva dentro de la sesión.** `12-base-fin-s2` frente a `6-base-s2`: cociente de 1,000000 en los tres modelos y de 1,0000 en todos los operadores que suman más del 1 % de los ciclos.
-- **Efecto de cambiar solo el binario.** `9-base-f3` añade el bloque F3 **fuera** del bucle de medición. Aun así, los ciclos totales cambian un −0,005 %, un +0,009 % y un −0,027 %, y los de los operadores relevantes entre −1,0 % y +0,9 %. Probablemente es un efecto de la disposición del código y de los datos en la caché, pero no se ha demostrado. Es el **umbral** por debajo del cual un efecto no se puede atribuir al factor estudiado.
+- **Efecto de cambiar solo el binario.** `9-base-f3` añade el bloque F3 **fuera** del bucle de medición. Aun así, los ciclos totales cambian un −0,005 %, un +0,009 % y un −0,027 %, y los de los operadores relevantes entre −1,0 % y +0,9 %. Probablemente es un efecto de la disposición del código y de los datos en la caché, pero no se ha demostrado.
+
+    Es la **magnitud observada de un cambio de binario en una sola comparación**: ≈ 0,03 % en el total y ±1 % por operador. No es un umbral estadístico. Un efecto de ese orden no se puede atribuir al factor estudiado (revisión de 1chan en el PR #73).
 
 Por eso cada factor se compara con un control del mismo código: `7-cpu1` y `8-ansi-c` con `6-base-s2`, y `10-psram` y `11-doble-nucleo` con `9-base-f3`.
 
@@ -385,7 +387,7 @@ La temperatura del sensor interno estuvo entre 37,5 y 42,5 °C. La invocación 0
 
 La arena de la base es 164 044 / 87 040 / 164 048 B en mcunet-in0, 107 420 / 68 624 / 107 424 B en micronets-vww2-oficial y 101 020 / 73 904 / 101 024 B en person-detect-tflm. Los cocientes por operador de esta tabla salen de `f2/sesion2-operadores.csv`, con los operadores que suman al menos el 1 % de los ciclos del control.
 
-- **H2d, núcleo 1: no se detecta ningún efecto.** La `CABECERA` confirma `nucleo=1`. Los ciclos totales bajan un 0,014 % y ningún operador relevante cambia más del 0,23 %. Las dos cifras están por debajo del umbral de la §10.2, y el cambio de `sdkconfig` también cambia el binario. Si la interferencia del núcleo 0 existe, es menor que ese umbral, ≈ 0,03 % del total.
+- **H2d, núcleo 1: no se detecta ningún efecto.** La `CABECERA` confirma `nucleo=1`. Los ciclos totales bajan un 0,014 % y ningún operador relevante cambia más del 0,23 %. Las dos cifras no se distinguen de la variación por cambio de binario de la §10.2 (≈ 0,03 % en el total y ±1 % por operador), y el cambio de `sdkconfig` también cambia el binario.
 - **H2f, ANSI C en la placa: se acepta la predicción del *head*.** El *head* es igual al byte a `arena_greedy_sin_scratch_B` del PR #59: 87 040, 27 904 y 55 296 B. `Invoke()` es 7,8, 4,5 y 12,7 veces más lento que con ESP-NN optimizado. Sin ESP-NN (§9.3) era 54,4, 27,6 y 92,4 veces más lento, así que los kernels ANSI C de ESP-NN son entre 6,1 y 7,3 veces más rápidos que los de referencia de TFLM. F1: 192/192. Para la arena total no había predicción. Mide 163 868, 66 492 y 82 300 B, iguales al byte que en QEMU con ANSI C.
 - **H2e, arena en PSRAM: se acepta la predicción de la arena.** La `CABECERA` confirma `arena_ubicacion=psram`, `arena_interna=0` y la dirección `0x3c2909b0`, en la PSRAM mapeada por la caché. La arena es igual al byte que la base, que era la predicción de la §3.1 del protocolo. Los tiempos no tenían predicción:
     - `Invoke()` es un 23,0 %, un 5,4 % y un 10,5 % más lento.
@@ -395,7 +397,9 @@ La arena de la base es 164 044 / 87 040 / 164 048 B en mcunet-in0, 107 420 / 68 
 - **H2h, ESP-NN de doble núcleo.** La `CABECERA` confirma `esp_nn_doble_nucleo=1`. La arena es igual que la base y F1 da 192/192, coherente con que esp-nn promete salidas idénticas a las de un núcleo (`esp_nn_multicore.h`). No se comprobó «rutas iguales (146/146)», porque el firmware no registra la ruta de cada capa. Los tiempos no tenían predicción:
     - `Invoke()` es entre 1,035 y 1,226 veces más rápido.
     - Por operador, el efecto cambia de signo. Las primeras capas, de mayor tamaño espacial, se aceleran hasta 1,86 veces: ×0,544 en la CONV_2D 7 de mcunet-in0 y ×0,538 en la CONV_2D 4 de person-detect-tflm.
-    - Algunas CONV_2D finales se **ralentizan** hasta un 9 %: ×1,089 en la 97 de mcunet-in0 y ×1,094 en la 20 de person-detect-tflm. Son las mismas que en la §10.6 leen más bytes de pesos por ciclo. La causa no se ha investigado.
+    - Algunas CONV_2D finales se **ralentizan** hasta un 9 %: ×1,089 en la 97 de mcunet-in0 y ×1,094 en la 20 de person-detect-tflm. Son las mismas que en la §10.6 leen más bytes de pesos por ciclo.
+    - **Factor de confusión** (señalado por 1chan en la revisión del PR #73): en esta configuración el scratch del *worker* quedó en PSRAM (§10.4). Los tiempos de H2h miden, por tanto, el doble núcleo **con** el scratch del *worker* en PSRAM. La ralentización de las CONV_2D finales podría deberse a eso y no al reparto entre núcleos.
+    - El experimento limpio queda propuesto para 1chan (Fase I): doble núcleo con la arena mínima (164 048 B en mcunet-in0), que libera ≈ 80 KB internos, frente a su control.
 
 ### 10.4 F3: memoria fuera de la arena
 
@@ -405,7 +409,9 @@ Registros: líneas `HEAP` de `f2/registros/{9-base-f3,10-psram,11-doble-nucleo}_
 - **Reservas del propio firmware.** Entre la fase A de mcunet-in0 y la de micronets-vww2-oficial del ciclo 1, el heap interno baja 5 636 B una sola vez. Es la tabla de ciclos por operador de la fase P, `g_op_ciclos`, reservada en la primera llamada: 4 × 128 × 11 = 5 632 B más 4 B de cabecera del heap. No es TFLM.
 - **H2h: memoria del *worker* fuera de la arena,** igual en los 3 arranques.
     - `esp_nn_dual_core_enable()` reserva 4 632 B de heap interno. Según `sdkconfig`, la pila del *worker* es de 4 096 B, y el resto es coherente con su TCB y sus semáforos (`esp_nn_multicore.c:105-140`).
-    - Durante la **primera** fase A de mcunet-in0 (ciclo 1), entre `tras_allocate` y `tras_invoke`, se reservan además **37 060 B en PSRAM**; el heap interno no cambia. Es coherente con `esp_nn_dual_core_scratch()` (`esp_nn_multicore.c:249-271`): hace crecer bajo demanda el scratch del *worker*, primero en RAM interna con `MALLOC_CAP_SIMD` y, si falla, en PSRAM. No se comprobó con un trazado del heap qué reserva es ni por qué falló la interna.
+    - Durante la **primera** fase A de mcunet-in0 (ciclo 1), entre `tras_allocate` y `tras_invoke`, se reservan además **37 060 B en PSRAM**; el heap interno no cambia. Es coherente con `esp_nn_dual_core_scratch()` (`esp_nn_multicore.c:249-271`): hace crecer bajo demanda el scratch del *worker*, primero en RAM interna con `MALLOC_CAP_SIMD` y, si falla, en PSRAM.
+    - Justo antes, en `tras_allocate`, quedaban **61 719 B libres de heap interno**, más que los 37 060 B pedidos. Por tanto, la caída a PSRAM no se explica por el heap libre total. Lo probable es que ningún bloque interno contiguo con esas capacidades llegara a 37 KB, porque la RAM interna está repartida en varias regiones, pero `HEAP` no registra el mayor bloque libre (`heap_caps_get_largest_free_block()`).
+    - Durante esa misma `Invoke()`, el mínimo histórico del heap interno baja de 61 499 a 51 727 B: hay 9 772 B de reservas internas transitorias. No se comprobó con un trazado del heap qué reservas son.
     - En total son ≈ 41,7 KB fuera de la arena, que ninguna predicción de arena incluye.
 - **H3b, pila (exploratorio).** La marca de agua mínima de la tarea principal es de 12 160 B libres de 16 384 en `9-base-f3`, 12 172 en `10-psram` y 12 168 en `11-doble-nucleo`: se usan ≈ 4,2 KB como máximo. Es la marca de toda la vida de la tarea, que incluye `printf` y F1, no solo los kernels.
 - **H3c, arena por configuración: se acepta en H2c (§9.3), H2e y H2f.** Coincide al byte con las predicciones (*head* y arena total de H2e; *head* de H2f).
@@ -450,6 +456,19 @@ La arena estática ocupa 245 760 B de `.bss`. Con la arena en PSRAM, la RAM inte
 | micronets-vww2-oficial | 21 | 0,753 |
 | person-detect-tflm | 26 | 0,933 |
 
+**Robustez** (revisión de 1chan en el PR #73; `f2/frecuencia-vs-pesos-robustez.csv`). La medida principal, pesos/c240, comparte c240 con r = c240/c160, lo que induce una correlación espuria **negativa**. Por eso la ρ positiva es conservadora. Se repitió con otras variables:
+
+| Modelo | pesos/c240 | pesos absolutos | pesos/c160 | solo CONV_2D 1×1 (pesos/c240) |
+|---|---:|---:|---:|---:|
+| mcunet-in0 | 0,983 | 0,949 | 0,987 | 0,986 (n = 19) |
+| micronets-vww2-oficial | 0,753 | 0,459 | 0,755 | 0,784 (n = 13) |
+| person-detect-tflm | 0,933 | 0,936 | 0,943 | 0,901 (n = 13) |
+
+- **pesos/c160** comparte c160 con el denominador de r, lo que induce un sesgo **positivo**. Se informa, pero no cuenta como apoyo.
+- **Pesos absolutos**, que no comparten ningún término con r, mantienen la relación en mcunet-in0 y person-detect-tflm. Es más débil en micronets-vww2-oficial, cuyos pesos son pequeños.
+- **Solo dentro de las CONV_2D 1×1** se controla en parte el tipo de operador.
+- **No se dan p-valores:** los operadores de un mismo modelo no son independientes.
+
 Los operadores con r ≈ 1,40 leen unos 100 B de pesos por cada 1000 ciclos: las CONV_2D 99, 97 y 90 de mcunet-in0. La 99 lee 196 000 B, más que los 64 KB de la caché de datos. Los que leen menos de 3 B por cada 1000 ciclos tienen r ≈ 1,00.
 
 Esto es coherente con H1, una latencia fija en ns de la flash que, a 240 MHz, cuesta más ciclos, pero **no la demuestra**. Es una correlación sin contadores de fallos de caché. Además, los operadores con más pesos son también las CONV_2D finales, de menor tamaño espacial, un factor de confusión no controlado.
@@ -475,7 +494,8 @@ Se repitió la configuración sin ESP-NN (`13-sin-espnn-s2`), con el mismo binar
 
 - El mecanismo físico de H2b. La correlación con los pesos no sustituye a contadores de fallos de caché.
 - La causa de que la arena en PSRAM penalice más las DEPTHWISE_CONV_2D y de que el doble núcleo ralentice las CONV_2D finales.
-- Qué reserva exacta son los 37 060 B en PSRAM con doble núcleo, y por qué no fueron a RAM interna.
+- Qué reserva exacta son los 37 060 B en PSRAM con doble núcleo, y por qué no fueron a RAM interna con 61 719 B libres: falta el mayor bloque libre.
+- El efecto del doble núcleo sin el factor de confusión del scratch en PSRAM. El experimento con la arena mínima queda propuesto para 1chan (Fase I).
 - «Rutas iguales (146/146)» en H2h: el firmware no registra la ruta de cada capa.
 - El origen de la diferencia de ciclos al cambiar solo el binario, que se atribuye a la disposición en caché sin demostrarlo.
 - La causa exacta de los 16 B de arena entre ANSI C y TFLM en micronets-vww2-oficial. Ahora se sabe que vienen de los kernels y no del emulador.

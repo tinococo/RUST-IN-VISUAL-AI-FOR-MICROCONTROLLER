@@ -49,14 +49,14 @@ espflash write-bin --chip esp32s3 --port COM12 0x0 flash-antes.bin              
 | Arena en PSRAM (H2e) | ×1,230 | ×1,054 | ×1,105 | arena igual al byte: **se acepta** |
 | Doble núcleo (H2h) | ×0,910 | ×0,966 | ×0,816 | F1 192/192 y arena igual |
 
-- **Controles.** La base repite **exactamente** las medianas de 1chan, medidas unas tres horas antes. La base final repite la inicial. Cambiar solo el binario mueve el total hasta un 0,027 %: ese es el umbral para interpretar efectos pequeños.
+- **Controles.** La base repite **exactamente** las medianas de 1chan, medidas unas tres horas antes. La base final repite la inicial. En una comparación, cambiar solo el binario movió el total ≈ 0,03 % y cada operador ±1 %: un efecto de ese orden no se puede atribuir a un factor.
 - **F1.** 192/192 por modelo en todas las configuraciones.
 - **F3:**
     - **H3a se acepta:** construir el intérprete, `AllocateTensors()` y 11 `Invoke()` no reservan heap (0 B en 27 grupos).
-    - Con doble núcleo, el *worker* de ESP-NN reserva 4 632 B internos más 37 060 B en PSRAM en la primera inferencia de mcunet-in0.
+    - Con doble núcleo, el *worker* de ESP-NN reserva 4 632 B internos más 37 060 B en PSRAM en la primera inferencia de mcunet-in0, aunque quedaban 61 719 B internos libres. Ese scratch en PSRAM confunde los tiempos de H2h (revisión de 1chan).
     - La pila usa ≈ 4,2 KB de 16 KB.
 - **SOFTMAX lento.** `esp_nn_softmax_s8_esp32s3()` construye en cada llamada dos tablas de 256 exponenciales, aunque la fila tenga 2 elementos. Antes de medir se predijo que ANSI C costaría del orden de TFLM; costó 3 322 ciclos frente a 85 470 con ESP-NN optimizado.
-- **160 frente a 240 MHz.** El cociente r crece con los bytes de pesos leídos de la flash por ciclo (Spearman 0,983, 0,753 y 0,933). Es una correlación, no una demostración.
+- **160 frente a 240 MHz.** El cociente r crece con los bytes de pesos leídos de la flash por ciclo (Spearman 0,983, 0,753 y 0,933). Se mantiene con los pesos absolutos y dentro de las CONV_2D 1×1. Es una correlación, no una demostración.
 - **Reinicio sin ESP-NN.** No se reprodujo en 1 259 s con una captura que no toca DTR ni RTS. La causa sigue sin identificar.
 
 ## Explicación técnica
@@ -83,5 +83,5 @@ espflash write-bin --chip esp32s3 --port COM12 0x0 flash-antes.bin              
 ## Limitaciones y próximos pasos
 
 - Los mecanismos de H2b, H2e y H2h siguen sin demostrar: faltan contadores de fallos de caché y el registro de la ruta de cada capa.
-- La reserva exacta de los 37 060 B en PSRAM está sin verificar.
+- La reserva exacta de los 37 060 B en PSRAM está sin verificar. El experimento de doble núcleo con la arena mínima queda propuesto para 1chan.
 - Este trabajo vuelve a 1chan (Fase I), con el orden científico que fijó el usuario: no se optimiza nada hasta terminar el análisis y obtener la aprobación del equipo.
