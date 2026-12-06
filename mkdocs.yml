@@ -70,6 +70,7 @@ nav:
       - Metodología:
           - General: methodology/index.md
           - De Python a Rust: methodology/python-to-rust-inference.md
+          - Empaquetado de baja precisión (SLBC): methodology/empaquetado-slbc.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md
