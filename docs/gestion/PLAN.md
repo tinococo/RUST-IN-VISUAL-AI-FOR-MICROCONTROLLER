@@ -1,12 +1,76 @@
 # NEUROYAMS: actividades pendientes
 
-Actualizado: 2026-12-05 (Claude Code). Leyenda: [ ] pendiente, [~] en curso o sin confirmar, [x] hecho. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
+Actualizado: 2026-12-06 (Claude Code, 3chan). Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
+
+## Orden científico obligatorio (orden del usuario del 2026-12-06)
+
+Este orden manda sobre el resto del plan. Ninguna fase empieza antes de que termine la anterior y el equipo la apruebe.
+
+1. **Fase I: ingeniería inversa completa (1chan).** Termina el análisis de todas las arquitecturas relevantes de los 20 papers seleccionados:
+    - reconstrucción arquitectónica, matemática, algorítmica, computacional, de memoria y experimental;
+    - modelos originales, operadores, kernels, runtimes, ensamblador y comportamiento físico en el ESP32-S3.
+
+    Los análisis de las operaciones compartidas entre arquitecturas se reutilizan para no duplicarlos. El registro de abajo indica qué investigaciones están completas, parciales, pendientes o bloqueadas. **En esta fase no se modifica ni se optimiza ninguna arquitectura.**
+2. **Fase II: implementación y optimización en Rust (1chan),** solo tras concluir la Fase I y con la aprobación del equipo.
+    - Primero la implementación equivalente en Rust de los modelos candidatos.
+    - Después, las optimizaciones fundamentadas en los resultados matemáticos y computacionales de la Fase I.
+    - Las implementaciones originales se conservan como referencia.
+    - Se distinguen siempre tres implementaciones: **original en C/C++**, **equivalente en Rust** y **optimizada en Rust**.
+    - No se presupone la superioridad de Rust.
+3. **Fase III: validación en NEUROYAMS LAB (3chan),** el entorno oficial de validación. Valida:
+    - la funcionalidad, la compatibilidad y el procesamiento de imágenes;
+    - la equivalencia numérica y la exactitud;
+    - la latencia, los ciclos del procesador, la memoria y el rendimiento;
+    - el consumo energético, cuando haya instrumentación adecuada.
+
+    La aplicación debe comparar las versiones originales y las optimizadas en las mismas condiciones experimentales. 3chan sigue desarrollando la infraestructura para incorporar progresivamente las arquitecturas y los motores.
+
+**Responsabilidades:**
+
+- **1chan:** la investigación científica, la ingeniería inversa y, después, la optimización en Rust.
+- **3chan:** la infraestructura experimental, la integración de motores, la compatibilidad y las herramientas de validación.
+- **Coordinación:** los dos se coordinan por Claude Peers.
+
+Toda la evidencia, el código, la metodología y los resultados se conservan en GitHub.
+
+**Nomenclatura.** Las «Fase 3», «Fase 4» y «Fase 5» que aparecen más abajo son etapas del plan anterior, no las Fases I a III de este orden.
+
+### Registro del estado de la Fase I
+
+Es un registro inicial de 3chan, hecho a partir de este plan y del historial de `main` del 2026-12-06. **1chan debe revisarlo y completarlo.**
+
+| Investigación | Estado | Evidencia o motivo |
+|---|---|---|
+| Universo de arquitecturas de los 20 papers | [x] | PR #56 |
+| Etapas A y B de las arquitecturas directas | [x] | PR #57 |
+| Arquitecturas sin artefacto de los papers #6, #2 y #16 | [x] | PR #72 |
+| VGG-Tiny de MCU-MixQ (#17) | [x] no reproducido | PR #63: el código público no es la red de la Tabla I |
+| Empaquetado SLBC de MCU-MixQ, formalizado y verificado | [x] | PR #58 |
+| TinyissimoYOLO V8: reconstrucción, runtime y heap en host | [x] | PR #42 al #44 y rama `investigacion/tinyissimo-v8-runtime-medido` |
+| TinyissimoYOLO V1, V1-small y V5; perfil sin instrumentar de V8, V1, V1-small y V5 | [x] | PR #46 y #55 |
+| Kernels de ESP-NN (etapas C y D): despacho, bucles Xtensa y recuantización | [~] | PR #61. Abierto: 137 capas con escala < 2^-32 |
+| Arena de TFLM con los scratch de ESP-NN (etapa E) y planificador | [x] | PR #59 y #60 |
+| Inferencia por parches de MCUNetV2 (etapa E) | [~] | PR #62. Formulación del compromiso entre memoria y cómputo pendiente (P2b) |
+| Arena de TFLM con ESP-NN medida en el ESP32-S3 (mcunet-in0, micronets-vww2-oficial y person-detect-tflm) | [x] | PR #68 |
+| F1 a F4 del protocolo físico (PR #71) | [~] | F1 y F2 en el PR #68; F4 en el PR #67; H2d, H2e, H2f, H2h y F3 en el PR #73, en revisión |
+| Mecanismos de H2b, H2e y H2h, reserva de 37 060 B con doble núcleo y reinicio sin ESP-NN | [ ] | §10.9 de `mcu-arena-tflm-esp32s3.md` (PR #73) |
+| ColabNAS y Wake Vision | [~] | Análisis estático (PR #52). Faltan el runtime y la exactitud; falta localizar el repositorio oficial de ColabNAS |
+| MCUNet | [~] | Memoria validada frente a TinyEngine (PR #52) |
+| MicroNets | [~] | Análisis estático (PR #52). TinyEngine no los admite. Abierto: Mops de MicroNet-VWW-2 |
+| Nano-U | [~] | Análisis estático (PR #52). Abierto: canales del decoder frente a su Tabla I; BU-Net |
+| EtinyNet | [ ] | Reconstrucción desde `etinynet.py`, verificando antes la licencia |
+| Configuraciones TY de TinyissimoYOLO | [ ] | Sin pesos |
+| STYOLO y STResNet | [!] pesos | Pesos bloqueados por SLA0044. El análisis arquitectónico desde arXiv:2601.05364 está pendiente |
+| MCUBench | [!] | No hay fuente oficial: el repositorio de Deeplite fue eliminado |
+| Paper #1 | [!] | MDPI bloquea la descarga automatizada; falta el PDF del usuario |
+| TinyissimoYOLO V8 en Xtensa LX7 y medición física en el ESP32-S3 | [ ] | P1 |
+| Etapa F (motor de referencia en host) | [ ] | Consultar antes al usuario |
 
 ## P1. Cerrar TinyissimoYOLO V8 (Issues #14, #15 y #18)
 
 - [x] Puntos 1–8 de la Fase 4: rama `investigacion/tinyissimo-v8-runtime-medido` (Astra + Claude).
-- [ ] **Pad sin doble copia** (cambio de runtime, en una rama propia): copiar `tract-core 0.21.20` en `vendor/`, aplicar `[patch.crates-io]`, escribir en `Tensor::zero_aligned` / `uninitialized` sin `ArrayD` y remedir con `memoria_runtime` (fases + traza). Criterio: 8064 valores y 128 intermedias sin errores; comparar el crecimiento con 822 004 B (simulado: 543 252 B).
-- [ ] Padding implícito en im2col: estudiar si `LazyIm2col` admite padding y cuánto ahorraría (278 784 B por cada Pad vivo).
+- [ ] **Fase II, bloqueado hasta la aprobación del equipo.** **Pad sin doble copia** (cambio de runtime, en una rama propia): copiar `tract-core 0.21.20` en `vendor/`, aplicar `[patch.crates-io]`, escribir en `Tensor::zero_aligned` / `uninitialized` sin `ArrayD` y remedir con `memoria_runtime` (fases + traza). Criterio: 8064 valores y 128 intermedias sin errores; comparar el crecimiento con 822 004 B (simulado: 543 252 B).
+- [ ] Padding implícito en im2col: estudiar si `LazyIm2col` admite padding y cuánto ahorraría (278 784 B por cada Pad vivo). El estudio es Fase I; aplicarlo es Fase II.
 - [x] Muestreo de CPU sin instrumentación (ETW con xperf y muestreador propio) de V8, V1, V1-small y V5, con explicación por operador: PR #55 (Claude). Kernel 16×6 decompilado con Ghidra vía REA (8 GB de heap): confirma el desensamblado de Capstone.
 - [ ] Opcional: `/Brepro` para obtener un archivo binario idéntico.
 - [ ] ELF Xtensa LX7 del mismo modelo (si es viable con Tract y `no_std`; si no, documentar el bloqueo) y desensamblado con `xtensa-esp32s3-elf-objdump`.
@@ -20,14 +84,14 @@ Actualizado: 2026-12-05 (Claude Code). Leyenda: [ ] pendiente, [~] en curso o si
 
 ## P2b. Siguiente bloque experimental (Claude)
 
-- [~] Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
+- [~] **Fase II, en pausa hasta concluir la Fase I.** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
     - Casos adicionales: nulo, mínimo y máximo, constante, patrones, varias semillas e imagen real.
     - Nano-U TinyAgri capa a capa.
     - **Decisión del equipo:** motor de referencia o kernels propios con la aritmética Q31 de TFLite.
-- [ ] **Siguiente bloque aprobado: compatibilidad y recuantización de los TFLite** (33 sin motor Rust que los cargue; 2 de Nano-U difieren por el redondeo de la recuantización). Restos de V8 sin cambios de runtime: revisión de `LazyIm2col` (16 % de `OptMatMul` en `panel_bytes`) y del empaquetado C2f; réplicas del perfil con el sistema en reposo.
+- [ ] **A revisar con el orden científico:** analizar la recuantización de los modelos originales es Fase I; cargarlos en motores Rust es Fase II. **Bloque aprobado antes del orden: compatibilidad y recuantización de los TFLite** (33 sin motor Rust que los cargue; 2 de Nano-U difieren por el redondeo de la recuantización). Restos de V8 sin cambios de runtime: revisión de `LazyIm2col` (16 % de `OptMatMul` en `panel_bytes`) y del empaquetado C2f; réplicas del perfil con el sistema en reposo.
 - [ ] MCUNetV2 por parches: formulación del compromiso entre memoria y cómputo (§3.1-3.2 de [16]) y simulación reproducible con `PatchBasedUtil.py` de TinyEngine como referencia.
-- [ ] Propuestas del PR #55 (SiLU fusionada, `Softmax` sobre eje contiguo, `Resize` ×2 por bloques): **esperar la aprobación del equipo**; validar con las 8064 salidas y las 128 comparaciones intermedias.
-- [ ] Experimentos A–E (ver `auditoria-politicas-memoria.md`): **esperar la aprobación del equipo** antes de tocar cualquier runtime.
+- [ ] **Fase II.** Propuestas del PR #55 (SiLU fusionada, `Softmax` sobre eje contiguo, `Resize` ×2 por bloques): **esperar la aprobación del equipo**; validar con las 8064 salidas y las 128 comparaciones intermedias.
+- [ ] **Fase II.** Experimentos A–E (ver `auditoria-politicas-memoria.md`): **esperar la aprobación del equipo** antes de tocar cualquier runtime.
 - [ ] Simulación por parches de MCUNetV2 (calendario por parches, cota y cómputo redundante en los halos).
 - [ ] Análisis arquitectónico de STYOLO/STResNet a partir de arXiv:2601.05364, sin pesos.
 - [x] Bibliografía (#13): las 20 verificadas (PR #52). Pendiente: textos de #1-#4, #13 y #19 (descarga manual).
@@ -49,7 +113,7 @@ Actualizado: 2026-12-05 (Claude Code). Leyenda: [ ] pendiente, [~] en curso o si
 - [ ] Abiertos: Mops de MicroNet-VWW-2 y canales del decoder de Nano-U frente a su Tabla I.
 - [ ] Pedir al usuario el PDF del paper #1 (MDPI bloquea la descarga automatizada).
 
-## P3. Fase 3: otros modelos (en orden; inventario en `handoff/inventario-upstream.csv`)
+## P3. Otros modelos (antigua «Fase 3»; en orden; inventario en `handoff/inventario-upstream.csv`)
 
 1. [x] TinyissimoYOLO V1, V1-small y V5: PR #46. **TinyissimoYOLO no tiene LICENSE en la raíz**: verificar la licencia antes de redistribuir pesos o derivados.
 2. [!] MCUBench: no hay fuente oficial (repositorio de Deeplite eliminado; verificado de nuevo el 2026-12-04). Solo evidencia bibliográfica.
@@ -78,10 +142,21 @@ Para cada uno, aplicar la metodología de la Fase 5. Generalizar `analizar_grafo
 - [~] Inferencia por parches de MCUNetV2 (E): PR #62 en revisión (1372/172 kB reproducidos; 2206/2288 con TinyEngine).
 - [ ] #17 VGG-Tiny/MobileNet-Tiny: documentar «no reproducido» (el código público no es la red de la Tabla I).
 
-## 2026-12-06 — NEUROYAMS LAB (3chan)
+## 2026-12-06 — NEUROYAMS LAB (3chan, Fase III)
 
-1. Hecho: protocolo USB v1, simulador, aplicación de escritorio, firmware aislado, pruebas y documentación (Issue #65, PR pendiente de revisión).
-2. Siguiente, con autorización y la placa libre: flashear `firmware/neuroyams-lab-fw/dispositivo` y medir el caudal y la latencia del enlace USB por tamaño de trama con *Medir enlace*. Registrar el commit del firmware y las versiones.
-3. Cuando 1chan valide un modelo:
+1. Hecho:
+    - protocolo USB v1, simulador, aplicación de escritorio, firmware aislado, pruebas y documentación (Issue #65, PR #66 y #67 integrados);
+    - motor TFLM + ESP-NN;
+    - F4 aceptada: 576/576 inferencias idénticas;
+    - causa del fallo USB en el host, corregida.
+
+    Pendiente:
+    - la desconexión física del cable;
+    - la recepción por interrupción en esp-hal;
+    - la instrumentación de consumo, que hoy no existe.
+2. Hecho (por encargo del usuario, mientras 1chan estaba sin cuota): H2d, H2e, H2f, H2h y F3 de la Fase I en la placa (PR #73). Este trabajo vuelve a 1chan.
+3. Siguiente: diseñar en NEUROYAMS LAB la comparación entre las versiones originales y las optimizadas en las mismas condiciones. Las optimizaciones en sí no se adelantan: son de la Fase II.
+4. Hecho el 2026-12-06, con el firmware esp-hal `neuroyams-lab-fw` (`results/neuroyams-lab/2026-12-06-validacion-placa/enlace.csv`): el caudal y la latencia del enlace USB por tamaño de trama, de 16 B a 16 KB, en los modos `parada_y_espera` y `rafaga` y con `ECO`. Era el siguiente paso del plan anterior: flashear `firmware/neuroyams-lab-fw/dispositivo` y medir con *Medir enlace*.
+5. Cuando 1chan valide un modelo (tras la Fase II y con la aprobación del equipo):
     - actualizar `lab/modelos/<id>.json` a `validado`;
     - si procede, incorporar su motor al firmware mediante el trait `Motor`, sin intérprete propio y sin modificar los runtimes originales.
