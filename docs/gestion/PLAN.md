@@ -35,6 +35,48 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 
 **Nomenclatura.** Las «Fase 3», «Fase 4» y «Fase 5» que aparecen más abajo son etapas del plan anterior, no las Fases I a III de este orden.
 
+### Responsables y estado por familia (Fase I compartida, orden del usuario del 2026-12-06)
+
+1chan y 3chan comparten la Fase I. Cada uno hace el análisis completo de sus familias: arquitectura, matemática, algoritmos, operadores, kernels, runtime, ensamblador, memoria, cuantización, rendimiento físico, compatibilidad, y limitaciones y discrepancias. 3chan sigue manteniendo NEUROYAMS LAB. Reparto acordado entre los dos por Claude Peers:
+
+- **Responsable de la familia.** Analiza la arquitectura y la matemática, venga de donde venga el artefacto. Por ejemplo, los MicroNets reentrenados por Wake Vision son de MicroNets.
+- **Wake Vision.** Cubre el dataset, el protocolo de entrenamiento y evaluación, y los artefactos que no pertenecen a ninguna familia asignada.
+- **Kernels ya analizados.** No se repiten: los de los PR #59, #61, #64, #68 y #73. Cada PR de la Fase I declara qué kernels reutiliza y cuáles analiza por primera vez.
+- **Referencias solo citadas.** Quedan fuera de alcance: ResNet-18 y MbV2-0.75 (#6), MobileNeXt y ShuffleNetV2 (#12), FBNet, OFA y MnasNet citados (#16), y EXTD, LFFD, RNNPool y EagleEye (#16).
+
+| Familia | Variantes y artefactos | Papers | Responsable | Hecho (evidencia) | Pendiente |
+|---|---|---|---|---|---|
+| TinyissimoYOLO y YOLO | V8, V5, V1 y V1-small (ONNX); 18 configuraciones TY originales; YOLOv1 base; YOLOv8 base; MCUBench | #14, #2, #15 (cabeza YOLOv8 compartida con STYOLO) | **1chan** | Reconstrucción, runtime y heap en host (PR #42-#46 y #55); TY originales (PR #57) | Cuantización INT8 y ejecución en el ESP32-S3; ensamblador Xtensa; YOLOv1 y YOLOv8 base; MCUBench [!] sin fuente oficial |
+| MCUNet | mcunet-in0…in4 y vww0…vww2 oficiales; mcunet-10fps, -5fps y -320kb (Wake Vision); tinyengine-vww y tinyengine-detection; MCUNet+YOLOv2 y MbV2+YOLOv2 (cabezas YOLOv2); SmallCifar y MnasNet como bases | #6 | **1chan** | A/B (PR #57); memoria frente a TinyEngine (PR #52); despacho y kernels (PR #61); arena (PR #59 y #64); mcunet-in0 medido, F1 y F2 (PR #68 y #73); MCUNet+YOLOv2 no reproducido (PR #72) | Resto de variantes en la placa; comparación con el runtime de TinyEngine |
+| MCUNetV2 | tinyengine-mcunetv2-large (familia, no es una fila del paper); M4, H7, detectores, L y S, VWW (sin artefacto); MbV2-RD; inferencia por parches | #16 | **1chan** | Parches (PR #62); reconstrucción (PR #72); arena prevista (PR #59 y #64) | mcunetv2-large en la placa (arena de 2,45 MB, en PSRAM); los abiertos de parches (MAC totales y 82 casos) |
+| MicroNets | vww2, vww3 y vww4 oficiales; vww2-50, vww3-128 y vww4-128 (Wake Vision) | #8 | **1chan** | A/B (PR #57; 5,3 Mops de VWW-2 no reproducido); despacho (PR #61); arena; vww2 medido, F1 y F2 (PR #68 y #73) | vww3 y vww4 en la placa |
+| MCU-MixQ | VGG-Tiny, MobileNet-Tiny y SLBC | #17 | **1chan** | SLBC (PR #58); SLBC frente a PIE (PR #61); VGG-Tiny no reproducida (PR #63) | MobileNet-Tiny sin artefacto; sin red ejecutable publicada |
+| ProxylessNAS | proxyless-w03-r176; puntos ProxylessNAS de la curva VWW (#6); ProxylessNAS base (#8) | #6, #8, #16 | **1chan** | A/B (PR #57); despacho (PR #61); arena (PR #59 y #64) | Medición en la placa |
+| MobileNetV1 | person_detect (control, #7, #8, #11 y #20); MobileNetV1 96×96 de Edge Impulse (#2, α no determinado) | #2, #7, #8, #11, #20 | **3chan** | person-detect medido, F1 y F2 (PR #68, #73 y #67); familia de α (PR #72) | Lo que 3chan determine en su inventario |
+| MobileNetV2 | mbv2-w035-r144; mobilenetv2-wv (#18); MBNETV2-M, -S y -0.5 (#8); puntos MbV2 de la curva VWW (#6); backbone de MbV2+YOLOv2 (#6) | #6, #8, #16, #18 | **3chan** | A/B (PR #57); despacho (PR #61); arena (PR #59 y #64) | Medición en la placa |
+| ColabNAS | colabnas-k2-c3, k4-c5 y k8-c5 | Wake Vision | **3chan** | Análisis estático (PR #52) | Resto de dimensiones; repositorio oficial |
+| Wake Vision | Dataset y protocolo; wv-anas-benalla, wv-apighetti, wv-benx13, wv-cezar, wv-mohammad-hallaq, wv-samy y wv-ymac | #18 | **3chan** | Análisis estático (PR #52) | Resto de dimensiones |
+| EtinyNet | EtinyNet 1.0, 0.75 y 0.5; detector SSD | #12 | **3chan** | Reconstrucción; «477 K» no reproducido (PR #57) | Sin licencia: no se redistribuye |
+| STYOLO y STResNet | Detectores con cabeza YOLOv8 | #15 | **3chan** | — | [!] Pesos bloqueados por SLA0044; análisis arquitectónico desde arXiv:2601.05364 |
+| Nano-U y BU-Net | nanou-botanicgarden, nanou-tinyagri; BU-Net (profesor) | #20 | **3chan** (al final) | A/B (PR #57); despacho (PR #61); arena | Evaluación experimental al final, por orden del equipo |
+| Otras bases | LeNet-5 (#10); modelo de referencia (#11) | #10, #11 | **3chan** | — | Inventario |
+| Paper #1 | No identificada | #1 | — | — | [!] Falta el PDF (MDPI bloquea la descarga) |
+
+### Protocolo común de la Fase I
+
+- **COM12.**
+    - Se reserva con «RESERVO COM12 <inicio>–<fin estimado> <motivo>» y se libera con «LIBERO COM12 <hora>, imagen restaurada <sha>».
+    - Nadie flashea sin una reserva confirmada por el otro.
+    - Siempre se hace antes un respaldo de 16 MB con doble lectura.
+    - El puerto se abre con `dtr=False` y `rts=False`.
+- **Mediciones.** Se siguen el protocolo del PR #71:
+    - control del mismo código;
+    - predicción refutable escrita antes de medir;
+    - F1 con salidas idénticas a la referencia antes de aceptar un tiempo;
+    - registros `NY,1` brutos más el resumen CSV.
+- **Revisión mutua.** Cada uno revisa los PR de la Fase I del otro antes de pedir la integración al usuario.
+- **Fase II.** No se empieza la optimización en Rust. Al acabar la Fase I se presentará al equipo una matriz comparativa de todas las arquitecturas.
+
 ### Registro del estado de la Fase I
 
 Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2026-12-06), **revisado y completado por 1chan el mismo día** contra los PR integrados. Los resultados «no reproducido» y «no determinado» son resultados documentados, no tareas pendientes.
