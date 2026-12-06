@@ -1,0 +1,61 @@
+objeto,funcion,dir_loop,tipo,contador,instrucciones,bytes_codigo,mac,bytes_carga_vec,bytes_carga_esc,bytes_almacen,n_mac,n_carga_vec,n_ee_otro,n_escalar,n_control,mnemonicos
+common_s8_to_s16,esp_nn_aligned_s8_to_s16_with_offset_esp32s3,0x41,loopgtz,a5,10,34,0,32,0,64,0,2,8,0,0,ee.vadds.s16.ld.incpx2 ee.vadds.s16.st.incpx2 ee.vcmp.lt.s8x2 ee.vst.128.ipx2 ee.vzip.8x2
+common_s8_to_s16,esp_nn_aligned_s8_to_s16_with_offset_esp32s3,0xaa,loopgtz,a3,10,26,0,0,2,4,0,0,0,10,0,add.nx2 addi.nx2 l8uix2 s16ix2 sextx2
+common_s8_to_s16,esp_nn_s8_to_s16_esp32s3,0x139,loopgtz,a6,6,18,0,16,0,32,0,1,5,0,0,ee.src.q.qupx1 ee.vcmp.lt.s8x1 ee.vld.128.ipx1 ee.vst.128.ipx2 ee.vzip.8x1
+common_s8_to_s16,esp_nn_s8_to_s16_esp32s3,0x189,loopgtz,a3,8,22,0,0,2,4,0,0,0,8,0,addi.nx2 l8uix2 s16ix2 sextx2
+common_s8_to_s16,esp_nn_s8_to_s16_with_offset_row_esp32s3,0x1ed,loopgtz,a9,16,48,0,32,0,64,0,2,14,0,0,ee.src.qx2 ee.vadds.s16x4 ee.vcmp.lt.s8x2 ee.vld.128.ipx2 ee.vst.128.ipx4 ee.vzip.8x2
+common_s8_to_s16,esp_nn_s8_to_s16_with_offset_row_esp32s3,0x22d,loopgtz,a4,6,15,0,0,1,2,0,0,0,6,0,add.nx1 addi.nx2 l8uix1 s16ix1 sextx1
+conv_driver,esp_nn_conv_s8_esp32s3,0xb71,loopgtz,a12,2,6,16,16,0,0,1,1,0,0,0,ee.vld.128.ipx1 ee.vmulas.s8.accxx1
+conv_s8_1x1_1pos,esp_nn_conv_s8_1x1_1pos_esp32s3,0x61,loop,a12,8,21,0,0,2,0,0,0,0,8,0,add.nx1 addi.nx2 l8uix2 mul16sx1 sextx2
+conv_s8_1x1_1pos,esp_nn_conv_s8_1x1_1pos_esp32s3,0xb2,loopgtz,a12,2,6,16,16,0,0,1,1,0,0,0,ee.vld.128.ipx1 ee.vmulas.s8.accxx1
+conv_s8_1x1_accx,accx_large,0x1a1,loopgtz,a8,12,44,128,128,0,16,8,0,4,0,0,ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx6 ee.vmulas.s8.accx.ld.xpx2 ee.zero.accxx2
+conv_s8_1x1_accx,accx_large,0x209,loopgtz,a8,14,52,160,160,0,16,10,0,4,0,0,ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx8 ee.vmulas.s8.accx.ld.xpx2 ee.zero.accxx2
+conv_s8_1x1_accx,accx_large,0x281,loopgtz,a8,16,60,192,192,0,16,12,0,4,0,0,ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx10 ee.vmulas.s8.accx.ld.xpx2 ee.zero.accxx2
+conv_s8_1x1_accx,accx_large,0x311,loopgtz,a8,12,44,128,144,0,16,8,2,2,0,0,ee.ld.accx.ipx2 ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx6 ee.vmulas.s8.accx.ld.xpx2
+conv_s8_1x1_accx,accx_large,0x379,loopgtz,a8,14,52,160,176,0,16,10,2,2,0,0,ee.ld.accx.ipx2 ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx8 ee.vmulas.s8.accx.ld.xpx2
+conv_s8_1x1_accx,accx_large,0x3f1,loopgtz,a8,16,60,192,208,0,16,12,2,2,0,0,ee.ld.accx.ipx2 ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx10 ee.vmulas.s8.accx.ld.xpx2
+conv_s8_1x1_accx,accx_large,0x546,loopgtz,a11,25,67,0,0,8,2,0,0,0,25,0,add.nx4 addix1 addi.nx2 addx2x2 addx4x2 l32i.nx2 maxx2 minx2 mulshx2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,accx_large,0x5b6,loop,a11,17,46,0,0,12,1,0,0,0,16,1,addx1 add.nx1 addix1 addi.nx1 addx2x1 addx4x1 bltx1 l32ix1 l32i.nx2 minx1 mov.nx1 mulshx1 s8ix1 srax1 sraix1 ssrx1
+conv_s8_1x1_accx,esp_nn_conv_s8_3x3_small_map_accx,0x24d,loopgtz,a11,16,60,192,192,0,16,12,0,4,0,0,ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx10 ee.vmulas.s8.accx.ld.xpx2 ee.zero.accxx2
+conv_s8_1x1_accx,esp_nn_conv_s8_3x3_small_map_accx,0x2e1,loopgtz,a11,16,60,192,208,0,16,12,2,2,0,0,ee.ld.accx.ipx2 ee.st.accx.ipx2 ee.vmulas.s8.accx.ld.ipx10 ee.vmulas.s8.accx.ld.xpx2
+conv_s8_1x1_accx,esp_nn_conv_s8_3x3_small_map_accx,0x472,loopgtz,a11,25,67,0,0,8,2,0,0,0,25,0,add.nx4 addix1 addi.nx2 addx2x2 addx4x2 l32i.nx2 maxx2 minx2 mulshx2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x6a,loop,a9,13,32,0,0,8,0,0,0,0,8,5,absx1 add.nx1 addi.nx2 bgeux2 bnezx1 bnez.nx1 extuix1 jx1 l32i.nx2 mov.nx1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x295,loopgtz,a12,28,80,32,32,0,2,2,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx2 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x315,loopgtz,a12,30,88,64,64,0,2,4,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx4 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x39d,loopgtz,a12,32,96,96,96,0,2,6,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx6 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x42d,loopgtz,a12,34,104,128,128,0,2,8,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx8 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x4c5,loopgtz,a12,36,112,160,160,0,2,10,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx10 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x565,loopgtz,a12,38,120,192,192,0,2,12,0,2,24,0,add.nx4 addi.nx2 addx2x2 addx4x2 ee.vmulas.s8.accx.ld.ipx12 ee.zero.accxx2 maxx2 minx2 mulshx2 rur.accx_0x2 s8ix2 srax2 sraix2
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x621,loopgtz,a10,14,40,16,16,0,1,1,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx1 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x68d,loopgtz,a10,15,44,32,32,0,1,2,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx2 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x701,loopgtz,a10,16,48,48,48,0,1,3,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx3 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x77d,loopgtz,a10,17,52,64,64,0,1,4,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx4 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x801,loopgtz,a10,18,56,80,80,0,1,5,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx5 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_1x1_accx,esp_nn_conv_s8_1x1_accx_esp32s3,0x88d,loopgtz,a10,19,60,96,96,0,1,6,0,1,12,0,add.nx2 addi.nx1 addx2x1 addx4x1 ee.vmulas.s8.accx.ld.ipx6 ee.zero.accxx1 maxx1 minx1 mulshx1 rur.accx_0x1 s8ix1 srax1 sraix1
+conv_s8_mult8_1x1,esp_nn_conv_s8_mult8_1x1_esp32s3,0xa9,loopgtz,a12,46,119,0,0,16,16,0,0,0,46,0,absx1 add.nx4 addix1 addi.nx4 extuix1 l32ix1 l32i.nx3 maxx1 minx1 moveqzx2 movix2 movi.nx4 movnezx2 orx4 s32i.nx4 sllx2 sllix2 srlx1 sslx2 ssrx1 subx3
+conv_s8_mult8_1x1,esp_nn_conv_s8_mult8_1x1_esp32s3,0x13a,loopgtz,a9,34,106,0,64,0,128,0,8,24,2,0,addi.nx1 ee.vadds.s16x2 ee.vadds.s16.st.incpx6 ee.vcmp.lt.s8x4 ee.vld.h.64.ipx1 ee.vld.h.64.xpx3 ee.vld.l.64.xpx4 ee.vst.128.ipx2 ee.vzip.16x2 ee.vzip.32x2 ee.vzip.8x6 mov.nx1
+conv_s8_mult8_1x1,esp_nn_conv_s8_mult8_1x1_esp32s3,0x1e9,loopgtz,a9,19,73,128,272,0,0,16,1,2,0,0,ee.vcmp.lt.s8x1 ee.vld.128.ipx1 ee.vsmulas.s16.qacc.ld.incpx16 ee.vzip.8x1
+conv_s8_mult8_1x1,esp_nn_conv_s8_mult8_1x1_esp32s3,0x399,loopgtz,a9,21,79,128,288,0,0,16,2,3,0,0,ee.ld.128.usar.ipx2 ee.src.qx1 ee.vcmp.lt.s8x1 ee.vsmulas.s16.qacc.ld.incpx16 ee.vzip.8x1
+conv_s8_mult8_1x1,esp_nn_conv_s8_mult8_1x1_esp32s3,0x46d,loopgtz,a9,14,50,64,160,0,0,8,2,3,1,0,addix1 ee.ld.128.usar.ipx2 ee.src.qx1 ee.vcmp.lt.s8x1 ee.vsmulas.s16.qacc.ld.incpx8 ee.vzip.8x1
+dot_s8,esp_nn_dot_s8_aligned_esp32s3,0x19,loopgtz,a5,2,7,16,32,0,0,1,1,0,0,0,ee.vld.128.ipx1 ee.vmulas.s8.accx.ld.ipx1
+dot_s8,esp_nn_dot_s8_unaligned_esp32s3,0x49,loopgtz,a5,4,12,16,32,0,0,1,2,1,0,0,ee.ld.128.usar.ipx1 ee.src.q.qupx1 ee.vld.128.ipx1 ee.vmulas.s8.accxx1
+dot_s8,esp_nn_dot_s8_unaligned_esp32s3,0x79,loopgtz,a4,8,21,0,0,2,0,0,0,0,8,0,add.nx1 addi.nx2 l8uix2 mullx1 sextx2
+dw_driver,esp_nn_depthwise_conv_s8_ch_mult1,0x109,loop,a11,9,23,0,0,2,0,0,0,0,9,0,add.nx4 l8uix2 mullx1 sextx2
+dw_driver,esp_nn_depthwise_conv_s8_esp32s3,0x71e,loop,a8,4,9,0,0,4,1,0,0,0,4,0,addi.nx2 l32i.nx1 s8ix1
+dw_driver,esp_nn_depthwise_conv_s8_esp32s3,0x1019,loop,a12,7,17,0,0,1,2,0,0,0,7,0,add.nx2 addi.nx2 l8uix1 s16ix1 sextx1
+dw_driver,esp_nn_depthwise_conv_s8_esp32s3,0x11c1,loop,a10,5,13,0,0,1,2,0,0,0,5,0,add.nx2 l8uix1 s16ix1 sextx1
+dw_driver,esp_nn_depthwise_conv_s8_esp32s3,0x1259,loop,a10,6,15,0,0,1,2,0,0,0,6,0,add.nx1 addi.nx2 l8uix1 s16ix1 sextx1
+dw_driver,esp_nn_depthwise_conv_s8_esp32s3,0x134a,loop,a11,4,10,0,0,1,1,0,0,0,4,0,add.nx1 addi.nx1 l8uix1 s8ix1
+dw_s16_mult1,esp_nn_depthwise_conv_s16_mult1_esp32s3,0x22e,loopgtz,a9,3,9,8,32,0,0,1,2,0,0,0,ee.vld.128.xpx2 ee.vmulas.s16.qaccx1
+dw_s8_kx1,esp_nn_dw_s8_kx1_esp32s3,0xa,loopgtz,a4,3,9,16,32,0,0,1,2,0,0,0,ee.vld.128.xpx2 ee.vmulas.s8.qaccx1
+dw_s8_kxk,kxk_row,0x1b9,loopgtz,a15,2,7,16,32,0,0,1,1,0,0,0,ee.vld.128.xpx1 ee.vmulas.s8.qacc.ld.xpx1
+dw_s8_kxk,kxk_row,0x315,loop,a3,52,148,0,32,48,16,0,2,14,36,0,add.nx4 ee.andqx1 ee.movi.32.qx8 ee.vcmp.gt.s32x1 ee.vcmp.lt.s32x1 ee.vld.128.ipx1 ee.vst.128.ipx1 ee.vsubs.s32x2 extuix4 l32ix8 l32i.nx4 ld.qrx1 mullx4 mulshx4 srax4 ssrx4
+dw_s8_kxk,kxk_row,0x73d,loop,a3,74,210,0,32,64,16,0,2,14,58,0,add.nx8 ee.andqx1 ee.movi.32.qx8 ee.vcmp.gt.s32x1 ee.vcmp.lt.s32x1 ee.vld.128.ipx1 ee.vst.128.ipx1 ee.vsubs.s32x2 l32ix12 l32i.nx4 ld.qrx1 mullx4 mulshx4 saltux4 sllx4 srax4 srcx4 ssaix2 sslx4 ssrx4
+dw_s8_kxk,kxk_row,0x81e,loop,a3,74,210,0,32,64,16,0,2,14,58,0,add.nx8 ee.andqx1 ee.movi.32.qx8 ee.vcmp.gt.s32x1 ee.vcmp.lt.s32x1 ee.vld.128.ipx1 ee.vst.128.ipx1 ee.vsubs.s32x2 l32ix12 l32i.nx4 ld.qrx1 mullx4 mulshx4 saltux4 sllx4 srax4 srcx4 ssaix2 sslx4 ssrx4
+dw_s8_kxk,kxk_rows_in_place,0x45,loop,a9,2,4,0,0,0,4,0,0,0,2,0,addi.nx1 s32i.nx1
+dw_s8_kxk,kxk_rows_in_place,0xed,loop,a8,3,6,0,0,0,4,0,0,0,3,0,add.nx1 addi.nx1 s32i.nx1
+dw_s8_kxk,kxk_rows,0xaa,loop,a9,2,4,0,0,0,4,0,0,0,2,0,addi.nx1 s32i.nx1
+dw_s8_kxk,kxk_rows,0x1f9,loopgtz,a10,6,18,0,32,0,32,0,4,2,0,0,ee.vld.h.64.ipx2 ee.vld.l.64.ipx2 ee.vst.128.ipx2
+dw_s8_kxk,esp_nn_dw_s8_kxk_esp32s3,0x1cd,loopgtz,a10,2,6,16,16,0,0,1,1,0,0,0,ee.vld.128.xpx1 ee.vmulas.s8.qaccx1
+dw_s8_kxk,esp_nn_dw_s8_kxk_esp32s3,0x30b,loopgtz,a14,29,74,0,0,16,24,0,0,0,29,0,add.nx1 addi.nx6 l32ix1 l32i.nx3 maxx1 movi.nx2 mullx1 orx2 s32ix5 s32i.nx1 sllx1 sraix2 srlix1 sslx1 subx1
+dw_s8_kxk,esp_nn_dw_s8_kxk_esp32s3,0x3d5,loop,a11,4,8,0,0,4,4,0,0,0,4,0,add.nx1 addi.nx1 l32i.nx1 s32i.nx1

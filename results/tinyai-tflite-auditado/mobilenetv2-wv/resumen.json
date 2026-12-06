@@ -44,6 +44,7 @@
     "mobilenetv2_0.25_224/block_1_pad/Pad"
   ],
   "arena_greedy_alineada_B": 1215024,
+  "arena_tflm_B": 1215024,
   "pads_total": 4,
   "pads_espaciales_fusionables": 4,
   "pads_compatibles_tinyengine": 0,

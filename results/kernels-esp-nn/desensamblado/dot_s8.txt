@@ -1,0 +1,80 @@
+# src/common/esp_nn_dot_s8_esp32s3.S (dot_s8) — ESP-NN 9f16d67
+# banderas: -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_dot_s8_esp32s3.S -o <build>/dot_s8.o
+
+
+dot_s8.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .text:
+
+00000000 <esp_nn_dot_s8_aligned_esp32s3>:
+   0:	004136        	entry	a1, 32
+   3:	250804        	ee.zero.accx
+   6:	c49c      	beqz.n	a4, 26 <esp_nn_dot_s8_aligned_esp32s3+0x26>
+			6: R_XTENSA_SLOT0_OP	.text+0x26
+   8:	415440        	srli	a5, a4, 4
+   b:	759c      	beqz.n	a5, 26 <esp_nn_dot_s8_aligned_esp32s3+0x26>
+			b: R_XTENSA_SLOT0_OP	.text+0x26
+   d:	830124        	ee.vld.128.ip	q0, a2, 16
+  10:	838134        	ee.vld.128.ip	q1, a3, 16
+  13:	ffc552        	addi	a5, a5, -1
+  16:	009516        	beqz	a5, 23 <esp_nn_dot_s8_aligned_esp32s3+0x23>
+			16: R_XTENSA_SLOT0_OP	.text+0x23
+  19:	06a576        	loopgtz	a5, 23 <esp_nn_dot_s8_aligned_esp32s3+0x23>
+			19: R_XTENSA_SLOT0_OP	.text+0x23
+  1c:	f082012e 	ee.vmulas.s8.accx.ld.ip	q0, a2, 16, q0, q1
+  20:	838134        	ee.vld.128.ip	q1, a3, 16
+  23:	1a08c4        	ee.vmulas.s8.accx	q0, q1
+  26:	f03d      	nop.n
+  28:	f03d      	nop.n
+  2a:	e32000        	rur.accx_0	a2
+  2d:	f01d      	retw.n
+	...
+
+00000030 <esp_nn_dot_s8_unaligned_esp32s3>:
+  30:	004136        	entry	a1, 32
+  33:	250804        	ee.zero.accx
+  36:	347020        	extui	a7, a2, 0, 4
+  39:	346030        	extui	a6, a3, 0, 4
+  3c:	07fc      	bnez.n	a7, 70 <esp_nn_dot_s8_unaligned_esp32s3+0x40>
+			3c: R_XTENSA_SLOT0_OP	.text+0x70
+  3e:	44ac      	beqz.n	a4, 66 <esp_nn_dot_s8_unaligned_esp32s3+0x36>
+			3e: R_XTENSA_SLOT0_OP	.text+0x66
+  40:	810134        	ee.ld.128.usar.ip	q0, a3, 16
+  43:	ffc452        	addi	a5, a4, -1
+  46:	00e516        	beqz	a5, 58 <esp_nn_dot_s8_unaligned_esp32s3+0x28>
+			46: R_XTENSA_SLOT0_OP	.text+0x58
+  49:	0ba576        	loopgtz	a5, 58 <esp_nn_dot_s8_unaligned_esp32s3+0x28>
+			49: R_XTENSA_SLOT0_OP	.text+0x58
+  4c:	838124        	ee.vld.128.ip	q1, a2, 16
+  4f:	910134        	ee.ld.128.usar.ip	q2, a3, 16
+  52:	dc0744        	ee.src.q.qup	q4, q0, q2
+  55:	1a0cc4        	ee.vmulas.s8.accx	q4, q1
+  58:	838124        	ee.vld.128.ip	q1, a2, 16
+  5b:	168c      	beqz.n	a6, 60 <esp_nn_dot_s8_unaligned_esp32s3+0x30>
+			5b: R_XTENSA_SLOT0_OP	.text+0x60
+  5d:	910134        	ee.ld.128.usar.ip	q2, a3, 16
+  60:	dc0744        	ee.src.q.qup	q4, q0, q2
+  63:	1a0cc4        	ee.vmulas.s8.accx	q4, q1
+  66:	030c      	movi.n	a3, 0
+  68:	f03d      	nop.n
+  6a:	7e1234        	ee.srs.accx	a2, a3, 0
+  6d:	f01d      	retw.n
+  6f:	00          	.byte	00
+  70:	1144c0        	slli	a4, a4, 4
+  73:	070c      	movi.n	a7, 0
+  75:	849c      	beqz.n	a4, 91 <esp_nn_dot_s8_unaligned_esp32s3+0x61>
+			75: R_XTENSA_SLOT0_OP	.text+0x91
+  77:	f03d      	nop.n
+  79:	14a476        	loopgtz	a4, 91 <esp_nn_dot_s8_unaligned_esp32s3+0x61>
+			79: R_XTENSA_SLOT0_OP	.text+0x91
+  7c:	000252        	l8ui	a5, a2, 0
+  7f:	000362        	l8ui	a6, a3, 0
+  82:	235500        	sext	a5, a5, 7
+  85:	236600        	sext	a6, a6, 7
+  88:	825560        	mull	a5, a5, a6
+  8b:	775a      	add.n	a7, a7, a5
+  8d:	221b      	addi.n	a2, a2, 1
+  8f:	331b      	addi.n	a3, a3, 1
+  91:	072d      	mov.n	a2, a7
+  93:	f01d      	retw.n

@@ -1,0 +1,40 @@
+# Compilación de kernels ESP-NN para ESP32-S3
+fecha_utc: 2026-12-06T01:11:42Z
+esp_nn_commit: 9f16d67ff3fd238976f39904f8afcd8f6a1f43f6
+esp_idf: v5.5.4
+gcc: xtensa-esp-elf-gcc.exe (crosstool-NG esp-16.1.0_20260609) 16.1.0
+objdump: GNU objdump (crosstool-NG esp-16.1.0_20260609) 2.46
+cflags: -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h
+sflags: -O2 -mlongcalls
+
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_multiply_by_quantized_mult_esp32s3.S -o <build>/mqm_asm.o
+ok mqm_asm da573e8f88a83ec6
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -DSKIP_NUDGE -c <esp-nn>/src/common/esp_nn_multiply_by_quantized_mult_esp32s3.S -o <build>/mqm_asm_skip_nudge.o
+ok mqm_asm_skip_nudge ccf14c4edd62fa89
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_multiply_by_quantized_mult_ver1_esp32s3.S -o <build>/mqm_ver1_asm.o
+ok mqm_ver1_asm f9e43de7330452ba
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_conv_s8_mult8_1x1_esp32s3.S -o <build>/conv_s8_mult8_1x1.o
+ok conv_s8_mult8_1x1 0f35527c534a6bd6
+$ <toolchain>/xtensa-esp32s3-elf-gcc -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_conv_s8_1x1_accx_esp32s3.c -o <build>/conv_s8_1x1_accx.o
+ok conv_s8_1x1_accx 0d65dbd08e31dc31
+$ <toolchain>/xtensa-esp32s3-elf-gcc -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_conv_s8_1x1_1pos_esp32s3.c -o <build>/conv_s8_1x1_1pos.o
+ok conv_s8_1x1_1pos 277c36124a516260
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_dot_s8_esp32s3.S -o <build>/dot_s8.o
+ok dot_s8 54b7a9dfc374bbbb
+$ <toolchain>/xtensa-esp32s3-elf-gcc -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -I<esp-idf>/components/esp_hw_support/include -I<esp-idf>/components/heap/include -I<esp-idf>/components/soc/esp32s3/include -I<esp-idf>/components/soc/esp32s3/register -I<esp-idf>/components/soc/include -I<esp-idf>/components/esp_common/include -I<esp-idf>/components/esp_rom/include -I<esp-idf>/components/xtensa/include -I<esp-idf>/components/xtensa/esp32s3/include -c <esp-nn>/src/convolution/esp_nn_conv_esp32s3.c -o <build>/conv_driver.o
+ok conv_driver 8e42a4d69b97821b
+$ <toolchain>/xtensa-esp32s3-elf-gcc -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s8_kxk_esp32s3.c -o <build>/dw_s8_kxk.o
+ok dw_s8_kxk be43023f0a5dd28d
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s16_mult1_esp32s3.S -o <build>/dw_s16_mult1.o
+ok dw_s16_mult1 49b08aecce6bf395
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s8_mult1_3x3_padded_esp32s3.S -o <build>/dw_s8_mult1_3x3_padded.o
+ok dw_s8_mult1_3x3_padded 2afe68247bf1d373
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s8_kx1_esp32s3.S -o <build>/dw_s8_kx1.o
+ok dw_s8_kx1 31c3f8988f753886
+$ <toolchain>/xtensa-esp32s3-elf-gcc -std=gnu17 -O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla -ffunction-sections -fdata-sections -DESP_PLATFORM -include sdkconfig.h -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/convolution/esp_nn_depthwise_conv_s8_esp32s3.c -o <build>/dw_driver.o
+ok dw_driver 82897d8a87296a19
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/common/esp_nn_common_functions_esp32s3.S -o <build>/common_s8_to_s16.o
+ok common_s8_to_s16 5785ee8fa50ce9ed
+$ <toolchain>/xtensa-esp32s3-elf-gcc -O2 -mlongcalls -I<build>/stub -I<esp-nn>/include -I<esp-nn>/src/common -c <esp-nn>/src/basic_math/esp_nn_add_s8_esp32s3.S -o <build>/add_s8.o
+ok add_s8 6b0aca77ee363813
+fallos: 0
