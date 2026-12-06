@@ -1,0 +1,653 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1668
+load:0x403c8700,len:0xec0
+load:0x403cb700,len:0x317c
+entry 0x403c894c
+I (15) boot: ESP-IDF v5.5.4-dirty 2nd stage bootloader
+I (16) boot: compile time Dec  6 2026 07:53:48
+I (16) boot: Multicore bootloader
+I (19) boot: chip revision: v0.3
+I (20) boot: efuse block revision: v0.0
+I (21) qio_mode: Enabling QIO for flash chip ISSI
+I (22) boot.esp32s3: Boot SPI Speed : 80MHz
+I (22) boot.esp32s3: SPI Mode       : SLOW READ
+I (22) boot.esp32s3: SPI Flash Size : 16MB
+I (24) boot: Enabling RNG early entropy source...
+I (27) boot: Partition Table:
+I (27) boot: ## Label            Usage          Type ST Offset   Length
+I (27) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (28) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (28) boot:  2 factory          factory app      00 00 00010000 00300000
+I (29) boot: End of partition table
+I (29) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=195650h (1660496) map
+I (189) esp_image: segment 1: paddr=001a5678 vaddr=3fc96600 size=03298h ( 12952) load
+I (191) esp_image: segment 2: paddr=001a8918 vaddr=40378000 size=07700h ( 30464) load
+I (194) esp_image: segment 3: paddr=001b0020 vaddr=42000020 size=2ee08h (192008) map
+I (210) esp_image: segment 4: paddr=001dee30 vaddr=4037f700 size=06e98h ( 28312) load
+I (213) esp_image: segment 5: paddr=001e5cd0 vaddr=50000000 size=00020h (    32) load
+I (214) boot: Loaded app from partition at offset 0x10000
+I (214) boot: Disabling RNG early entropy source...
+W (450) rtcinit: o_code calibration fail
+
+I (230) octal_psram: vendor id    : 0x0d (AP)
+I (230) octal_psram: dev id       : 0x02 (generation 3)
+I (230) octal_psram: density      : 0x07 (256 Mbit)
+I (230) octal_psram: good-die     : 0x01 (Pass)
+I (230) octal_psram: Latency      : 0x01 (Fixed)
+I (230) octal_psram: VCC          : 0x00 (1.8V)
+I (231) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (231) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (231) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (231) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (231) octal_psram: DriveStrength: 0x00 (1/1)
+I (231) MSPI Timing: Enter psram timing tuning
+W MSPI Timing: tuning fail, best point is fallen back to index 5
+I (234) esp_psram: Found 32MB PSRAM device
+I (234) esp_psram: Speed: 80MHz
+W (234) esp_psram: Virtual address not enough for PSRAM, map as much as we can. 30MB is mapped
+I (235) cpu_start: Multicore app
+I (245) esp_psram: SPI SRAM memory test OK
+I (254) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (255) cpu_start: Pro cpu start user code
+I (255) cpu_start: cpu freq: 240000000 Hz
+I (255) app_init: Application information:
+I (255) app_init: Project name:     tflm_esp_nn_arena
+I (255) app_init: App version:      a1d3df8
+I (255) app_init: Compile time:     Dec  6 2026 07:55:07
+I (255) app_init: ELF file SHA256:  deaf35bb8...
+I (255) app_init: ESP-IDF:          v5.5.4-dirty
+I (255) efuse_init: Min chip rev:     v0.0
+I (255) efuse_init: Max chip rev:     v0.99 
+I (255) efuse_init: Chip rev:         v0.3
+I (256) heap_init: Initializing. RAM available for dynamic allocation:
+I (256) heap_init: At 3FCD8180 len 00011590 (69 KiB): RAM
+I (256) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (256) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (256) esp_psram: Adding pool of 30912K of PSRAM memory to heap allocator
+I (258) spi_flash: detected chip: issi
+I (258) spi_flash: flash io: qio
+I (258) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (258) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (260) main_task: Started on CPU0
+I (270) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (270) main_task: Calling app_main()
+NY,1,CABECERA,ciclo=1,seccion=firmware,fw_git=a1d3df88f81a,fw_commit=a1d3df88f81ab45d9ac614b3413f7090534a20f2,idf=v5.5.4-dirty,compilador=14.2.0
+NY,1,CABECERA,ciclo=1,seccion=dependencias,esp_tflite_micro=131773e66a9860ae88a32bde952676af4615f338,esp_nn=9f16d67ff3fd238976f39904f8afcd8f6a1f43f6,use_esp_nn=1,nn_optimizations=0,nn_skip_nudge=0
+NY,1,CABECERA,ciclo=1,seccion=chip,modelo_chip=9,revision=3,nucleos=2,mac=00:00:00:00:00:00,flash_B=16777216,psram_B=33554432
+NY,1,CABECERA,ciclo=1,seccion=sdkconfig,cpu_mhz=240,cache_datos_B=65536,cache_instr_B=32768,spiram=1,optimizacion=perf(-O2),freertos_hz=100
+NY,1,CABECERA,ciclo=1,seccion=arena,arena_B=245760,arena_dir=0x3fc9be10,arena_interna=1,arena_alineada16=1,libre_interna_B=71843,libre_psram_B=31651172
+NY,1,CABECERA,ciclo=1,seccion=sizeof,MicroAllocator=36,RecordingMicroAllocator=124,SingleArenaBufferAllocator=36,RecordingSingleArenaBufferAllocator=52,GreedyMemoryPlanner=44,TfLiteEvalTensor=12,TfLiteTensor=40,MicroInterpreter=128,cola_defecto_B=132,cola_defecto_recording_B=236
+NY,1,MODELO,ciclo=1,modelo=mcunet-in0,bytes=998728,sha256=4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8,dir=0x3c03cc90,alineado16=1,version_esquema=3,entrada_B=6912,salida_ref_B=1000
+NY,1,ARENA,ciclo=1,modelo=mcunet-in0,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=163868
+NY,1,ARENA,ciclo=1,modelo=mcunet-in0,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=163980,head_B=87040,cola_B=76940,registro_solicitados_B=163392,registro_usados_B=163980,registro_asignaciones=263
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=TfLiteEvalTensorData,solicitados_B=2880,usados_B=2880,cuenta=240
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=PersistentBufferData,solicitados_B=68456,usados_B=69044,cuenta=194
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=NodeAndRegistrationArray,solicitados_B=3232,usados_B=3232,cuenta=101
+NY,1,ASIGNACION,ciclo=1,modelo=mcunet-in0,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=mcunet-in0,arena_B=163856,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=mcunet-in0,arena_minima_B=163872,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=163868
+NY,1,MODELO,ciclo=1,modelo=micronets-vww2-oficial,bytes=280384,sha256=0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c,dir=0x3c1328d0,alineado16=1,version_esquema=3,entrada_B=2500,salida_ref_B=2
+NY,1,ARENA,ciclo=1,modelo=micronets-vww2-oficial,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=66492
+NY,1,ARENA,ciclo=1,modelo=micronets-vww2-oficial,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=66588,head_B=27904,cola_B=38684,registro_solicitados_B=66264,registro_usados_B=66588,registro_asignaciones=259
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=TfLiteEvalTensorData,solicitados_B=2208,usados_B=2208,cuenta=184
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=PersistentBufferData,solicitados_B=31856,usados_B=32180,cuenta=180
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=NodeAndRegistrationArray,solicitados_B=2272,usados_B=2272,cuenta=71
+NY,1,ASIGNACION,ciclo=1,modelo=micronets-vww2-oficial,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=micronets-vww2-oficial,arena_B=66480,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=micronets-vww2-oficial,arena_minima_B=66496,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=66492
+NY,1,MODELO,ciclo=1,modelo=person-detect-tflm,bytes=300568,sha256=808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d,dir=0x3c1779f0,alineado16=1,version_esquema=3,entrada_B=9216,salida_ref_B=2
+NY,1,ARENA,ciclo=1,modelo=person-detect-tflm,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=82300
+NY,1,ARENA,ciclo=1,modelo=person-detect-tflm,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=82412,head_B=55296,cola_B=27116,registro_solicitados_B=82264,registro_usados_B=82412,registro_asignaciones=132
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=TfLiteEvalTensorData,solicitados_B=1068,usados_B=1068,cuenta=89
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=PersistentBufferData,solicitados_B=23688,usados_B=23836,cuenta=88
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=NodeAndRegistrationArray,solicitados_B=992,usados_B=992,cuenta=31
+NY,1,ASIGNACION,ciclo=1,modelo=person-detect-tflm,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=1,modelo=person-detect-tflm,arena_B=82288,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=1,modelo=person-detect-tflm,arena_minima_B=82304,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=82300
+NY,1,FIN_ASIGNACION,ciclo=1
+NY,1,SALIDA,ciclo=1,modelo=mcunet-in0,interprete=MicroInterpreter,bytes=1000,coincidencias=1000,max_abs_dif=0,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918,sha256_ref=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=0,bytes=128,hex=c7eac5c1ebf4d3e3debab8d6c9c7d1bdd5c9daca9dc7b2d1bdc1c1bfc9a1cddbcdc5c6cad4e0c6d6e3cccdd8c2b4dfccd8b6bad0ced2ccd5dac1cfd6dfd6d1d9d7ddccc2c5b8d5cdced9dbd6dad4d8d3d6cec1d1d6d6c3d1d6dbe5d2d0dbdcb4eac4bec1b3d6e5cad8c9d5ceddeaedd6d2ddd1e5c5c9cdd3d5d4cfc2d3cfc1bd
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=128,bytes=128,hex=b5b2bdc3c4c9d7ceccd0d7abbac4b6c6bed1b1bbdfc6bdfbe2e1e3ede7f2ecd7d8ebe6ddd7d8d4ccdddbcfe7d2dedfd4e6c8edd6cfbddde1deddd4ecd2d9c0dce4e0ddf3e7d8ecf1d8efe9e1f0dfcadce5d9c3dee8dde2e0e3dfdee8e2e1ccefe7dfd6dfc1d0e8e1e7d5dbdaddedd9e2ded6e3d0cde2dfe2dddbe5dededeede4
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=256,bytes=128,hex=d9d6c9e7e1dae8eee8ebe8ddd8d3c8ccd4d4d0c3c8dbc8bdc8d2d0dff1d2cfc1cab9cbd0b6d4ddd5d3c9d7cdd0e6e0e2dac2d7d3d4ece4eaf0e8e6f9d9efeccbd2c0b5cec8d1c1dce2c8d9d5cfdfe4cfc5bcccbdc0d5d9d3cacecdd7c2bbbcb9bdccd8d3ccc7ddefc1eccfe6d5cdbdd9ddd1cec9d4dadccccaccd1d2d2ddcdd4
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=384,bytes=128,hex=d4e4d4ddc4c6e4d0e9deb1d8d3e2f4e1dbf2bfdbeff4f204d0f0ef0afbe0f2efdd06ff01d2eedde5f2dfe6e2e8e9d1ddd2ebe3ebdedfe1e5f3f4e600e8e1fdfefac5dff1f4e1ef13e7fdedf5d4ede5f5f9dccddd00f9f8c2d0f3e6d9eadfe4ea03f0e7d3dfe0d7f201fffbd9ebd5e8cfeef8fdead2e3f7edf6f101e5eb08f2d5
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=512,bytes=128,hex=f6ddd6f3e8e0e6deece0f5f2dfc3e8e5e4f4faeedc0dccdadbe105fdd8e9f1dee6f1c8d1ca03e1f2e2e1d3eff5f5eaf0cfbbedfac3cecee3e7e9e8e7f0d5ebc4cbe6daf6eee7f8def5e9cde4ebe8f1fee1f9d7dfe1ded915f7dedacfe3e8f1cffce5ed0bcb05e9e8ecdcf213f1e5eef3ead0fbe6e2f2eae50706ce01ffeaf4f2
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=640,bytes=128,hex=f7f2d0e801fbecf1d9d116e0d6ecdcf2e3e2f2ecdfcdede5f2e5dce9daf2efd6ddecebefceecddebf0e3e3dbebe6e7f1ebe4dae4fcdddfe9f6eceae1f1f4d9f7fdd6e2f5e903f4f3f6eee5cef6ebe0edf602ec12d9e9d4eef9e2dbeae8f60702f2fddedee402d3d5e1e7e5e4f9e200e1f1edf5d1e5ddebe9ebe8f3e3ebe2d008
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=768,bytes=128,hex=e1e5e0ddf4f5ecf0d9ecf7dee6ebf9f2f8fbeaedfed607fdebe309eee8ddd8ea0bd3e5d6ece1eaebf9eddafed1eff4efd5d50cfcbacde4effce0e8e213dfd9ebeed8e9ddff05f6dfe6ebf6e6f2f1f5c5efe9e5f6e9d5f807d1e8f5e0f6e7f7d0e2fad8e30ce9edecfcecc8efead4df1be3eee9f0fbfdebd8cedfcfe4fdfbe4fc
+NY,1,DATOS,ciclo=1,modelo=mcunet-in0,offset=896,bytes=104,hex=eceefae7e1cff4e01a0400f404e6e800e5cecaf6e4f9fa0417f0f6d8dfeedbe6e2f0d3d9ead7ded3d5dfd6d0c6ccbfcbd0e4cce6dbf7f1e6e7d7dbfcc8dfd1d7cfcfd8e1e0c8edf8fffad008daeec8daceeae7d2e7d8e9c9ee0bb7f0d8e3e2cfebb7c2c5ccc2e7ea
+NY,1,TIEMPO,ciclo=1,modelo=mcunet-in0,invocaciones=5,us_min=25727,us_mediana=28579,us_max=30561,ciclos_min=1029020,ciclos_mediana=1143124,ciclos_max=1220492,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=0,op=PAD,ciclos=3096
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=1,op=CONV_2D,ciclos=125380
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=2,op=PAD,ciclos=876
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=3,op=DEPTHWISE_CONV_2D,ciclos=48804
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=4,op=PAD,ciclos=568
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=5,op=CONV_2D,ciclos=33628
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=6,op=PAD,ciclos=504
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=7,op=CONV_2D,ciclos=102268
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=8,op=PAD,ciclos=912
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=9,op=DEPTHWISE_CONV_2D,ciclos=52768
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=10,op=PAD,ciclos=360
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=11,op=CONV_2D,ciclos=27672
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=12,op=PAD,ciclos=1124
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=13,op=CONV_2D,ciclos=51280
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=14,op=PAD,ciclos=1124
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=15,op=DEPTHWISE_CONV_2D,ciclos=28764
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=16,op=PAD,ciclos=480
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=17,op=CONV_2D,ciclos=12484
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=18,op=ADD,ciclos=2700
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=19,op=PAD,ciclos=272
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=20,op=CONV_2D,ciclos=25268
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=21,op=PAD,ciclos=388
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=22,op=DEPTHWISE_CONV_2D,ciclos=32160
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=23,op=PAD,ciclos=348
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=24,op=CONV_2D,ciclos=15772
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=25,op=ADD,ciclos=2636
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=26,op=PAD,ciclos=268
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=27,op=CONV_2D,ciclos=31996
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=28,op=PAD,ciclos=464
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=29,op=DEPTHWISE_CONV_2D,ciclos=26440
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=30,op=PAD,ciclos=196
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=31,op=CONV_2D,ciclos=6844
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=32,op=PAD,ciclos=160
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=33,op=CONV_2D,ciclos=12448
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=34,op=PAD,ciclos=228
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=35,op=DEPTHWISE_CONV_2D,ciclos=20928
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=36,op=PAD,ciclos=212
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=37,op=CONV_2D,ciclos=7576
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=38,op=ADD,ciclos=1148
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=39,op=PAD,ciclos=512
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=40,op=CONV_2D,ciclos=15448
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=41,op=PAD,ciclos=244
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=42,op=DEPTHWISE_CONV_2D,ciclos=32808
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=43,op=PAD,ciclos=328
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=44,op=CONV_2D,ciclos=8960
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=45,op=ADD,ciclos=1192
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=46,op=PAD,ciclos=172
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=47,op=CONV_2D,ciclos=15144
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=48,op=PAD,ciclos=276
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=49,op=DEPTHWISE_CONV_2D,ciclos=9636
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=50,op=PAD,ciclos=124
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=51,op=CONV_2D,ciclos=4548
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=52,op=PAD,ciclos=112
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=53,op=CONV_2D,ciclos=14540
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=54,op=PAD,ciclos=336
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=55,op=DEPTHWISE_CONV_2D,ciclos=10040
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=56,op=PAD,ciclos=144
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=57,op=CONV_2D,ciclos=7776
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=58,op=ADD,ciclos=804
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=59,op=PAD,ciclos=128
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=60,op=CONV_2D,ciclos=11588
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=61,op=PAD,ciclos=172
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=62,op=DEPTHWISE_CONV_2D,ciclos=21124
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=63,op=PAD,ciclos=700
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=64,op=CONV_2D,ciclos=24440
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=65,op=PAD,ciclos=268
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=66,op=CONV_2D,ciclos=17444
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=67,op=PAD,ciclos=360
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=68,op=DEPTHWISE_CONV_2D,ciclos=12732
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=69,op=PAD,ciclos=180
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=70,op=CONV_2D,ciclos=9096
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=71,op=ADD,ciclos=852
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=72,op=PAD,ciclos=124
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=73,op=CONV_2D,ciclos=15184
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=74,op=PAD,ciclos=196
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=75,op=DEPTHWISE_CONV_2D,ciclos=8980
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=76,op=PAD,ciclos=140
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=77,op=CONV_2D,ciclos=10888
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=78,op=ADD,ciclos=788
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=79,op=PAD,ciclos=120
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=80,op=CONV_2D,ciclos=18024
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=81,op=PAD,ciclos=196
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=82,op=DEPTHWISE_CONV_2D,ciclos=5272
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=83,op=PAD,ciclos=264
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=84,op=CONV_2D,ciclos=11796
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=85,op=PAD,ciclos=112
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=86,op=CONV_2D,ciclos=19904
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=87,op=PAD,ciclos=248
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=88,op=DEPTHWISE_CONV_2D,ciclos=10396
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=89,op=PAD,ciclos=116
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=90,op=CONV_2D,ciclos=32708
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=91,op=ADD,ciclos=784
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=92,op=PAD,ciclos=116
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=93,op=CONV_2D,ciclos=28008
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=94,op=PAD,ciclos=236
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=95,op=DEPTHWISE_CONV_2D,ciclos=9456
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=96,op=PAD,ciclos=128
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=97,op=CONV_2D,ciclos=37808
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=98,op=AVERAGE_POOL_2D,ciclos=460
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=99,op=CONV_2D,ciclos=16208
+NY,1,OP,ciclo=1,modelo=mcunet-in0,indice=100,op=RESHAPE,ciclos=172
+NY,1,OP_TOTAL,ciclo=1,modelo=mcunet-in0,operadores=101,ciclos=1131604
+NY,1,SALIDA,ciclo=1,modelo=mcunet-in0,interprete=RecordingMicroInterpreter,bytes=1000,coincidencias=1000,max_abs_dif=0,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918,sha256_ref=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,MINIMA_INVOKE,ciclo=1,modelo=mcunet-in0,arena_B=163872,invoke_ok=1,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,SALIDA,ciclo=1,modelo=micronets-vww2-oficial,interprete=MicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391,sha256_ref=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,DATOS,ciclo=1,modelo=micronets-vww2-oficial,offset=0,bytes=2,hex=5829
+NY,1,TIEMPO,ciclo=1,modelo=micronets-vww2-oficial,invocaciones=5,us_min=14883,us_mediana=15698,us_max=16300,ciclos_min=595124,ciclos_mediana=627880,ciclos_max=651960,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=0,op=CONV_2D,ciclos=52716
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=1,op=CONV_2D,ciclos=6464
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=2,op=DEPTHWISE_CONV_2D,ciclos=9172
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=3,op=CONV_2D,ciclos=10256
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=4,op=CONV_2D,ciclos=37472
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=5,op=DEPTHWISE_CONV_2D,ciclos=15544
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=6,op=CONV_2D,ciclos=26876
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=7,op=CONV_2D,ciclos=17388
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=8,op=DEPTHWISE_CONV_2D,ciclos=16764
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=9,op=CONV_2D,ciclos=13668
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=10,op=PAD,ciclos=948
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=11,op=ADD,ciclos=4324
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=12,op=CONV_2D,ciclos=75452
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=13,op=DEPTHWISE_CONV_2D,ciclos=19852
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=14,op=CONV_2D,ciclos=14628
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=15,op=CONV_2D,ciclos=29760
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=16,op=DEPTHWISE_CONV_2D,ciclos=24572
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=17,op=CONV_2D,ciclos=10120
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=18,op=PAD,ciclos=364
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=19,op=ADD,ciclos=1640
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=20,op=CONV_2D,ciclos=27768
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=21,op=DEPTHWISE_CONV_2D,ciclos=23888
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=22,op=CONV_2D,ciclos=17724
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=23,op=ADD,ciclos=1616
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=24,op=CONV_2D,ciclos=28268
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=25,op=DEPTHWISE_CONV_2D,ciclos=7324
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=26,op=CONV_2D,ciclos=4904
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=27,op=CONV_2D,ciclos=6432
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=28,op=DEPTHWISE_CONV_2D,ciclos=5704
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=29,op=CONV_2D,ciclos=4160
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=30,op=ADD,ciclos=668
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=31,op=CONV_2D,ciclos=7080
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=32,op=DEPTHWISE_CONV_2D,ciclos=6612
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=33,op=CONV_2D,ciclos=2288
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=34,op=PAD,ciclos=164
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=35,op=ADD,ciclos=640
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=36,op=CONV_2D,ciclos=4464
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=37,op=DEPTHWISE_CONV_2D,ciclos=3800
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=38,op=CONV_2D,ciclos=4864
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=39,op=PAD,ciclos=248
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=40,op=ADD,ciclos=6136
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=41,op=CONV_2D,ciclos=5612
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=42,op=DEPTHWISE_CONV_2D,ciclos=4176
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=43,op=CONV_2D,ciclos=2120
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=44,op=CONV_2D,ciclos=2680
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=45,op=DEPTHWISE_CONV_2D,ciclos=2920
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=46,op=CONV_2D,ciclos=2876
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=47,op=PAD,ciclos=232
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=48,op=ADD,ciclos=748
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=49,op=CONV_2D,ciclos=3732
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=50,op=DEPTHWISE_CONV_2D,ciclos=2912
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=51,op=CONV_2D,ciclos=2872
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=52,op=ADD,ciclos=720
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=53,op=CONV_2D,ciclos=3852
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=54,op=DEPTHWISE_CONV_2D,ciclos=936
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=55,op=CONV_2D,ciclos=636
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=56,op=CONV_2D,ciclos=1324
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=57,op=DEPTHWISE_CONV_2D,ciclos=1260
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=58,op=CONV_2D,ciclos=820
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=59,op=ADD,ciclos=332
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=60,op=CONV_2D,ciclos=1320
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=61,op=DEPTHWISE_CONV_2D,ciclos=1292
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=62,op=CONV_2D,ciclos=796
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=63,op=ADD,ciclos=332
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=64,op=CONV_2D,ciclos=1316
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=65,op=DEPTHWISE_CONV_2D,ciclos=1280
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=66,op=CONV_2D,ciclos=1408
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=67,op=CONV_2D,ciclos=2364
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=68,op=AVERAGE_POOL_2D,ciclos=360
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=69,op=CONV_2D,ciclos=264
+NY,1,OP,ciclo=1,modelo=micronets-vww2-oficial,indice=70,op=RESHAPE,ciclos=136
+NY,1,OP_TOTAL,ciclo=1,modelo=micronets-vww2-oficial,operadores=71,ciclos=604360
+NY,1,SALIDA,ciclo=1,modelo=micronets-vww2-oficial,interprete=RecordingMicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391,sha256_ref=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,MINIMA_INVOKE,ciclo=1,modelo=micronets-vww2-oficial,arena_B=66496,invoke_ok=1,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,SALIDA,ciclo=1,modelo=person-detect-tflm,interprete=MicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f,sha256_ref=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,DATOS,ciclo=1,modelo=person-detect-tflm,offset=0,bytes=2,hex=6898
+NY,1,TIEMPO,ciclo=1,modelo=person-detect-tflm,invocaciones=5,us_min=25722,us_mediana=27090,us_max=33171,ciclos_min=1028804,ciclos_mediana=1083500,ciclos_max=1326752,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=0,op=DEPTHWISE_CONV_2D,ciclos=59452
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=1,op=DEPTHWISE_CONV_2D,ciclos=71064
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=2,op=CONV_2D,ciclos=81996
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=3,op=DEPTHWISE_CONV_2D,ciclos=55904
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=4,op=CONV_2D,ciclos=77568
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=5,op=DEPTHWISE_CONV_2D,ciclos=63060
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=6,op=CONV_2D,ciclos=78144
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=7,op=DEPTHWISE_CONV_2D,ciclos=17304
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=8,op=CONV_2D,ciclos=38244
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=9,op=DEPTHWISE_CONV_2D,ciclos=31496
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=10,op=CONV_2D,ciclos=71032
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=11,op=DEPTHWISE_CONV_2D,ciclos=18068
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=12,op=CONV_2D,ciclos=40956
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=13,op=DEPTHWISE_CONV_2D,ciclos=15268
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=14,op=CONV_2D,ciclos=50904
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=15,op=DEPTHWISE_CONV_2D,ciclos=15516
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=16,op=CONV_2D,ciclos=51908
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=17,op=DEPTHWISE_CONV_2D,ciclos=15076
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=18,op=CONV_2D,ciclos=50256
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=19,op=DEPTHWISE_CONV_2D,ciclos=14948
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=20,op=CONV_2D,ciclos=49864
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=21,op=DEPTHWISE_CONV_2D,ciclos=15436
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=22,op=CONV_2D,ciclos=49760
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=23,op=DEPTHWISE_CONV_2D,ciclos=4216
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=24,op=CONV_2D,ciclos=43316
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=25,op=DEPTHWISE_CONV_2D,ciclos=6944
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=26,op=CONV_2D,ciclos=45192
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=27,op=AVERAGE_POOL_2D,ciclos=568
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=28,op=CONV_2D,ciclos=288
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=29,op=RESHAPE,ciclos=156
+NY,1,OP,ciclo=1,modelo=person-detect-tflm,indice=30,op=SOFTMAX,ciclos=472
+NY,1,OP_TOTAL,ciclo=1,modelo=person-detect-tflm,operadores=31,ciclos=1134376
+NY,1,SALIDA,ciclo=1,modelo=person-detect-tflm,interprete=RecordingMicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f,sha256_ref=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,MINIMA_INVOKE,ciclo=1,modelo=person-detect-tflm,arena_B=82304,invoke_ok=1,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,FIN,ciclo=1,modelos_ok=3,errores=0,duracion_us=1387310,libre_interna_min_B=71535
+NY,1,CABECERA,ciclo=2,seccion=firmware,fw_git=a1d3df88f81a,fw_commit=a1d3df88f81ab45d9ac614b3413f7090534a20f2,idf=v5.5.4-dirty,compilador=14.2.0
+NY,1,CABECERA,ciclo=2,seccion=dependencias,esp_tflite_micro=131773e66a9860ae88a32bde952676af4615f338,esp_nn=9f16d67ff3fd238976f39904f8afcd8f6a1f43f6,use_esp_nn=1,nn_optimizations=0,nn_skip_nudge=0
+NY,1,CABECERA,ciclo=2,seccion=chip,modelo_chip=9,revision=3,nucleos=2,mac=00:00:00:00:00:00,flash_B=16777216,psram_B=33554432
+NY,1,CABECERA,ciclo=2,seccion=sdkconfig,cpu_mhz=240,cache_datos_B=65536,cache_instr_B=32768,spiram=1,optimizacion=perf(-O2),freertos_hz=100
+NY,1,CABECERA,ciclo=2,seccion=arena,arena_B=245760,arena_dir=0x3fc9be10,arena_interna=1,arena_alineada16=1,libre_interna_B=71755,libre_psram_B=31651172
+NY,1,CABECERA,ciclo=2,seccion=sizeof,MicroAllocator=36,RecordingMicroAllocator=124,SingleArenaBufferAllocator=36,RecordingSingleArenaBufferAllocator=52,GreedyMemoryPlanner=44,TfLiteEvalTensor=12,TfLiteTensor=40,MicroInterpreter=128,cola_defecto_B=132,cola_defecto_recording_B=236
+NY,1,MODELO,ciclo=2,modelo=mcunet-in0,bytes=998728,sha256=4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8,dir=0x3c03cc90,alineado16=1,version_esquema=3,entrada_B=6912,salida_ref_B=1000
+NY,1,ARENA,ciclo=2,modelo=mcunet-in0,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=163868
+NY,1,ARENA,ciclo=2,modelo=mcunet-in0,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=163980,head_B=87040,cola_B=76940,registro_solicitados_B=163392,registro_usados_B=163980,registro_asignaciones=263
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=TfLiteEvalTensorData,solicitados_B=2880,usados_B=2880,cuenta=240
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=PersistentBufferData,solicitados_B=68456,usados_B=69044,cuenta=194
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=NodeAndRegistrationArray,solicitados_B=3232,usados_B=3232,cuenta=101
+NY,1,ASIGNACION,ciclo=2,modelo=mcunet-in0,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=2,modelo=mcunet-in0,arena_B=163856,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=2,modelo=mcunet-in0,arena_minima_B=163872,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=163868
+NY,1,MODELO,ciclo=2,modelo=micronets-vww2-oficial,bytes=280384,sha256=0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c,dir=0x3c1328d0,alineado16=1,version_esquema=3,entrada_B=2500,salida_ref_B=2
+NY,1,ARENA,ciclo=2,modelo=micronets-vww2-oficial,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=66492
+NY,1,ARENA,ciclo=2,modelo=micronets-vww2-oficial,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=66588,head_B=27904,cola_B=38684,registro_solicitados_B=66264,registro_usados_B=66588,registro_asignaciones=259
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=TfLiteEvalTensorData,solicitados_B=2208,usados_B=2208,cuenta=184
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=PersistentBufferData,solicitados_B=31856,usados_B=32180,cuenta=180
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=NodeAndRegistrationArray,solicitados_B=2272,usados_B=2272,cuenta=71
+NY,1,ASIGNACION,ciclo=2,modelo=micronets-vww2-oficial,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=2,modelo=micronets-vww2-oficial,arena_B=66480,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=2,modelo=micronets-vww2-oficial,arena_minima_B=66496,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=66492
+NY,1,MODELO,ciclo=2,modelo=person-detect-tflm,bytes=300568,sha256=808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d,dir=0x3c1779f0,alineado16=1,version_esquema=3,entrada_B=9216,salida_ref_B=2
+NY,1,ARENA,ciclo=2,modelo=person-detect-tflm,interprete=MicroInterpreter,arena_B=245760,arena_used_bytes=82300
+NY,1,ARENA,ciclo=2,modelo=person-detect-tflm,interprete=RecordingMicroInterpreter,arena_B=245760,arena_used_bytes=82412,head_B=55296,cola_B=27116,registro_solicitados_B=82264,registro_usados_B=82412,registro_asignaciones=132
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=TfLiteEvalTensorData,solicitados_B=1068,usados_B=1068,cuenta=89
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorData,solicitados_B=80,usados_B=80,cuenta=2
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=PersistentTfLiteTensorQuantizationData,solicitados_B=40,usados_B=40,cuenta=4
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=PersistentBufferData,solicitados_B=23688,usados_B=23836,cuenta=88
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=TfLiteTensorVariableBufferData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=NodeAndRegistrationArray,solicitados_B=992,usados_B=992,cuenta=31
+NY,1,ASIGNACION,ciclo=2,modelo=person-detect-tflm,tipo=OpData,solicitados_B=0,usados_B=0,cuenta=0
+NY,1,MINIMA_MOTIVO,ciclo=2,modelo=person-detect-tflm,arena_B=82288,siguen_mensajes_de_TFLM=1
+Failed to allocate tail memory. Requested: 12, available 8, missing: 4
+Unable to allocate TfLiteAffineQuantization.
+
+Failed to populate a persistent TfLiteTensor struct from flatbuffer data!
+Failed to initialize output tensor 0
+NY,1,MINIMA,ciclo=2,modelo=person-detect-tflm,arena_minima_B=82304,paso_B=16,pruebas=15,limite_inferior_falla=1,falla_con_16_B_menos=1,arena_used_bytes=82300
+NY,1,FIN_ASIGNACION,ciclo=2
+NY,1,SALIDA,ciclo=2,modelo=mcunet-in0,interprete=MicroInterpreter,bytes=1000,coincidencias=1000,max_abs_dif=0,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918,sha256_ref=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=0,bytes=128,hex=c7eac5c1ebf4d3e3debab8d6c9c7d1bdd5c9daca9dc7b2d1bdc1c1bfc9a1cddbcdc5c6cad4e0c6d6e3cccdd8c2b4dfccd8b6bad0ced2ccd5dac1cfd6dfd6d1d9d7ddccc2c5b8d5cdced9dbd6dad4d8d3d6cec1d1d6d6c3d1d6dbe5d2d0dbdcb4eac4bec1b3d6e5cad8c9d5ceddeaedd6d2ddd1e5c5c9cdd3d5d4cfc2d3cfc1bd
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=128,bytes=128,hex=b5b2bdc3c4c9d7ceccd0d7abbac4b6c6bed1b1bbdfc6bdfbe2e1e3ede7f2ecd7d8ebe6ddd7d8d4ccdddbcfe7d2dedfd4e6c8edd6cfbddde1deddd4ecd2d9c0dce4e0ddf3e7d8ecf1d8efe9e1f0dfcadce5d9c3dee8dde2e0e3dfdee8e2e1ccefe7dfd6dfc1d0e8e1e7d5dbdaddedd9e2ded6e3d0cde2dfe2dddbe5dededeede4
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=256,bytes=128,hex=d9d6c9e7e1dae8eee8ebe8ddd8d3c8ccd4d4d0c3c8dbc8bdc8d2d0dff1d2cfc1cab9cbd0b6d4ddd5d3c9d7cdd0e6e0e2dac2d7d3d4ece4eaf0e8e6f9d9efeccbd2c0b5cec8d1c1dce2c8d9d5cfdfe4cfc5bcccbdc0d5d9d3cacecdd7c2bbbcb9bdccd8d3ccc7ddefc1eccfe6d5cdbdd9ddd1cec9d4dadccccaccd1d2d2ddcdd4
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=384,bytes=128,hex=d4e4d4ddc4c6e4d0e9deb1d8d3e2f4e1dbf2bfdbeff4f204d0f0ef0afbe0f2efdd06ff01d2eedde5f2dfe6e2e8e9d1ddd2ebe3ebdedfe1e5f3f4e600e8e1fdfefac5dff1f4e1ef13e7fdedf5d4ede5f5f9dccddd00f9f8c2d0f3e6d9eadfe4ea03f0e7d3dfe0d7f201fffbd9ebd5e8cfeef8fdead2e3f7edf6f101e5eb08f2d5
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=512,bytes=128,hex=f6ddd6f3e8e0e6deece0f5f2dfc3e8e5e4f4faeedc0dccdadbe105fdd8e9f1dee6f1c8d1ca03e1f2e2e1d3eff5f5eaf0cfbbedfac3cecee3e7e9e8e7f0d5ebc4cbe6daf6eee7f8def5e9cde4ebe8f1fee1f9d7dfe1ded915f7dedacfe3e8f1cffce5ed0bcb05e9e8ecdcf213f1e5eef3ead0fbe6e2f2eae50706ce01ffeaf4f2
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=640,bytes=128,hex=f7f2d0e801fbecf1d9d116e0d6ecdcf2e3e2f2ecdfcdede5f2e5dce9daf2efd6ddecebefceecddebf0e3e3dbebe6e7f1ebe4dae4fcdddfe9f6eceae1f1f4d9f7fdd6e2f5e903f4f3f6eee5cef6ebe0edf602ec12d9e9d4eef9e2dbeae8f60702f2fddedee402d3d5e1e7e5e4f9e200e1f1edf5d1e5ddebe9ebe8f3e3ebe2d008
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=768,bytes=128,hex=e1e5e0ddf4f5ecf0d9ecf7dee6ebf9f2f8fbeaedfed607fdebe309eee8ddd8ea0bd3e5d6ece1eaebf9eddafed1eff4efd5d50cfcbacde4effce0e8e213dfd9ebeed8e9ddff05f6dfe6ebf6e6f2f1f5c5efe9e5f6e9d5f807d1e8f5e0f6e7f7d0e2fad8e30ce9edecfcecc8efead4df1be3eee9f0fbfdebd8cedfcfe4fdfbe4fc
+NY,1,DATOS,ciclo=2,modelo=mcunet-in0,offset=896,bytes=104,hex=eceefae7e1cff4e01a0400f404e6e800e5cecaf6e4f9fa0417f0f6d8dfeedbe6e2f0d3d9ead7ded3d5dfd6d0c6ccbfcbd0e4cce6dbf7f1e6e7d7dbfcc8dfd1d7cfcfd8e1e0c8edf8fffad008daeec8daceeae7d2e7d8e9c9ee0bb7f0d8e3e2cfebb7c2c5ccc2e7ea
+NY,1,TIEMPO,ciclo=2,modelo=mcunet-in0,invocaciones=5,us_min=25525,us_mediana=26378,us_max=40984,ciclos_min=1020952,ciclos_mediana=1055060,ciclos_max=1639152,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=0,op=PAD,ciclos=2424
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=1,op=CONV_2D,ciclos=280848
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=2,op=PAD,ciclos=1756
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=3,op=DEPTHWISE_CONV_2D,ciclos=114200
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=4,op=PAD,ciclos=1292
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=5,op=CONV_2D,ciclos=66156
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=6,op=PAD,ciclos=1192
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=7,op=CONV_2D,ciclos=118896
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=8,op=PAD,ciclos=1112
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=9,op=DEPTHWISE_CONV_2D,ciclos=64456
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=10,op=PAD,ciclos=1024
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=11,op=CONV_2D,ciclos=34352
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=12,op=PAD,ciclos=628
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=13,op=CONV_2D,ciclos=44268
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=14,op=PAD,ciclos=556
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=15,op=DEPTHWISE_CONV_2D,ciclos=24416
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=16,op=PAD,ciclos=316
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=17,op=CONV_2D,ciclos=12384
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=18,op=ADD,ciclos=2788
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=19,op=PAD,ciclos=264
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=20,op=CONV_2D,ciclos=28128
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=21,op=PAD,ciclos=1660
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=22,op=DEPTHWISE_CONV_2D,ciclos=79888
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=23,op=PAD,ciclos=820
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=24,op=CONV_2D,ciclos=29968
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=25,op=ADD,ciclos=5536
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=26,op=PAD,ciclos=3336
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=27,op=CONV_2D,ciclos=70828
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=28,op=PAD,ciclos=1012
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=29,op=DEPTHWISE_CONV_2D,ciclos=57028
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=30,op=PAD,ciclos=504
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=31,op=CONV_2D,ciclos=13372
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=32,op=PAD,ciclos=368
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=33,op=CONV_2D,ciclos=25012
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=34,op=PAD,ciclos=528
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=35,op=DEPTHWISE_CONV_2D,ciclos=48140
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=36,op=PAD,ciclos=788
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=37,op=CONV_2D,ciclos=15880
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=38,op=ADD,ciclos=2524
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=39,op=PAD,ciclos=384
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=40,op=CONV_2D,ciclos=30372
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=41,op=PAD,ciclos=536
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=42,op=DEPTHWISE_CONV_2D,ciclos=57452
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=43,op=PAD,ciclos=812
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=44,op=CONV_2D,ciclos=20232
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=45,op=ADD,ciclos=2440
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=46,op=PAD,ciclos=380
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=47,op=CONV_2D,ciclos=26504
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=48,op=PAD,ciclos=464
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=49,op=DEPTHWISE_CONV_2D,ciclos=9940
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=50,op=PAD,ciclos=144
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=51,op=CONV_2D,ciclos=13192
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=52,op=PAD,ciclos=432
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=53,op=CONV_2D,ciclos=18500
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=54,op=PAD,ciclos=464
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=55,op=DEPTHWISE_CONV_2D,ciclos=25064
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=56,op=PAD,ciclos=408
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=57,op=CONV_2D,ciclos=13880
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=58,op=ADD,ciclos=1712
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=59,op=PAD,ciclos=304
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=60,op=CONV_2D,ciclos=23908
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=61,op=PAD,ciclos=452
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=62,op=DEPTHWISE_CONV_2D,ciclos=17472
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=63,op=PAD,ciclos=332
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=64,op=CONV_2D,ciclos=20060
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=65,op=PAD,ciclos=340
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=66,op=CONV_2D,ciclos=24880
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=67,op=PAD,ciclos=488
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=68,op=DEPTHWISE_CONV_2D,ciclos=28772
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=69,op=PAD,ciclos=380
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=70,op=CONV_2D,ciclos=18176
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=71,op=ADD,ciclos=1748
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=72,op=PAD,ciclos=284
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=73,op=CONV_2D,ciclos=30252
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=74,op=PAD,ciclos=464
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=75,op=DEPTHWISE_CONV_2D,ciclos=20280
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=76,op=PAD,ciclos=352
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=77,op=CONV_2D,ciclos=22568
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=78,op=ADD,ciclos=1792
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=79,op=PAD,ciclos=408
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=80,op=CONV_2D,ciclos=37620
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=81,op=PAD,ciclos=448
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=82,op=DEPTHWISE_CONV_2D,ciclos=11188
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=83,op=PAD,ciclos=264
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=84,op=CONV_2D,ciclos=23144
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=85,op=PAD,ciclos=244
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=86,op=CONV_2D,ciclos=40036
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=87,op=PAD,ciclos=568
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=88,op=DEPTHWISE_CONV_2D,ciclos=24024
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=89,op=PAD,ciclos=292
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=90,op=CONV_2D,ciclos=73024
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=91,op=ADD,ciclos=1752
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=92,op=PAD,ciclos=320
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=93,op=CONV_2D,ciclos=55892
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=94,op=PAD,ciclos=508
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=95,op=DEPTHWISE_CONV_2D,ciclos=22740
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=96,op=PAD,ciclos=328
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=97,op=CONV_2D,ciclos=79948
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=98,op=AVERAGE_POOL_2D,ciclos=1208
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=99,op=CONV_2D,ciclos=32736
+NY,1,OP,ciclo=2,modelo=mcunet-in0,indice=100,op=RESHAPE,ciclos=316
+NY,1,OP_TOTAL,ciclo=2,modelo=mcunet-in0,operadores=101,ciclos=2002272
+NY,1,SALIDA,ciclo=2,modelo=mcunet-in0,interprete=RecordingMicroInterpreter,bytes=1000,coincidencias=1000,max_abs_dif=0,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918,sha256_ref=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,MINIMA_INVOKE,ciclo=2,modelo=mcunet-in0,arena_B=163872,invoke_ok=1,identica=1,sha256_disp=839fbfe8716b24dc7e149bf0bdbe993ead82b21a1106a034d868627117929918
+NY,1,SALIDA,ciclo=2,modelo=micronets-vww2-oficial,interprete=MicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391,sha256_ref=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,DATOS,ciclo=2,modelo=micronets-vww2-oficial,offset=0,bytes=2,hex=5829
+NY,1,TIEMPO,ciclo=2,modelo=micronets-vww2-oficial,invocaciones=5,us_min=14864,us_mediana=16337,us_max=17157,ciclos_min=594548,ciclos_mediana=653480,ciclos_max=686208,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=0,op=CONV_2D,ciclos=60164
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=1,op=CONV_2D,ciclos=6700
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=2,op=DEPTHWISE_CONV_2D,ciclos=9156
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=3,op=CONV_2D,ciclos=12508
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=4,op=CONV_2D,ciclos=38988
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=5,op=DEPTHWISE_CONV_2D,ciclos=16176
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=6,op=CONV_2D,ciclos=15824
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=7,op=CONV_2D,ciclos=17236
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=8,op=DEPTHWISE_CONV_2D,ciclos=15992
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=9,op=CONV_2D,ciclos=13444
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=10,op=PAD,ciclos=1000
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=11,op=ADD,ciclos=4476
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=12,op=CONV_2D,ciclos=83364
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=13,op=DEPTHWISE_CONV_2D,ciclos=20924
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=14,op=CONV_2D,ciclos=15064
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=15,op=CONV_2D,ciclos=30632
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=16,op=DEPTHWISE_CONV_2D,ciclos=24408
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=17,op=CONV_2D,ciclos=10240
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=18,op=PAD,ciclos=404
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=19,op=ADD,ciclos=1724
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=20,op=CONV_2D,ciclos=30792
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=21,op=DEPTHWISE_CONV_2D,ciclos=26340
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=22,op=CONV_2D,ciclos=17488
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=23,op=ADD,ciclos=1684
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=24,op=CONV_2D,ciclos=28660
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=25,op=DEPTHWISE_CONV_2D,ciclos=8416
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=26,op=CONV_2D,ciclos=4992
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=27,op=CONV_2D,ciclos=6536
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=28,op=DEPTHWISE_CONV_2D,ciclos=5792
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=29,op=CONV_2D,ciclos=3988
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=30,op=ADD,ciclos=664
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=31,op=CONV_2D,ciclos=6552
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=32,op=DEPTHWISE_CONV_2D,ciclos=5564
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=33,op=CONV_2D,ciclos=2104
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=34,op=PAD,ciclos=196
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=35,op=ADD,ciclos=652
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=36,op=CONV_2D,ciclos=4540
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=37,op=DEPTHWISE_CONV_2D,ciclos=3864
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=38,op=CONV_2D,ciclos=3904
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=39,op=PAD,ciclos=192
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=40,op=ADD,ciclos=768
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=41,op=CONV_2D,ciclos=5464
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=42,op=DEPTHWISE_CONV_2D,ciclos=3888
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=43,op=CONV_2D,ciclos=2088
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=44,op=CONV_2D,ciclos=2652
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=45,op=DEPTHWISE_CONV_2D,ciclos=2908
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=46,op=CONV_2D,ciclos=2816
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=47,op=PAD,ciclos=172
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=48,op=ADD,ciclos=720
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=49,op=CONV_2D,ciclos=3660
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=50,op=DEPTHWISE_CONV_2D,ciclos=2928
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=51,op=CONV_2D,ciclos=2816
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=52,op=ADD,ciclos=704
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=53,op=CONV_2D,ciclos=3652
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=54,op=DEPTHWISE_CONV_2D,ciclos=924
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=55,op=CONV_2D,ciclos=604
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=56,op=CONV_2D,ciclos=1284
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=57,op=DEPTHWISE_CONV_2D,ciclos=1240
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=58,op=CONV_2D,ciclos=792
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=59,op=ADD,ciclos=328
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=60,op=CONV_2D,ciclos=1276
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=61,op=DEPTHWISE_CONV_2D,ciclos=1224
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=62,op=CONV_2D,ciclos=988
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=63,op=ADD,ciclos=356
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=64,op=CONV_2D,ciclos=1280
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=65,op=DEPTHWISE_CONV_2D,ciclos=1232
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=66,op=CONV_2D,ciclos=1332
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=67,op=CONV_2D,ciclos=2328
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=68,op=AVERAGE_POOL_2D,ciclos=392
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=69,op=CONV_2D,ciclos=264
+NY,1,OP,ciclo=2,modelo=micronets-vww2-oficial,indice=70,op=RESHAPE,ciclos=120
+NY,1,OP_TOTAL,ciclo=2,modelo=micronets-vww2-oficial,operadores=71,ciclos=612544
+NY,1,SALIDA,ciclo=2,modelo=micronets-vww2-oficial,interprete=RecordingMicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391,sha256_ref=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,MINIMA_INVOKE,ciclo=2,modelo=micronets-vww2-oficial,arena_B=66496,invoke_ok=1,identica=1,sha256_disp=7f2890863e013c9d50ae1505735da5f17be6174738ad7bb7a247ea82ca8d1391
+NY,1,SALIDA,ciclo=2,modelo=person-detect-tflm,interprete=MicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f,sha256_ref=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,DATOS,ciclo=2,modelo=person-detect-tflm,offset=0,bytes=2,hex=6898
+NY,1,TIEMPO,ciclo=2,modelo=person-detect-tflm,invocaciones=5,us_min=26474,us_mediana=27290,us_max=30144,ciclos_min=1058652,ciclos_mediana=1091544,ciclos_max=1205652,salidas_identicas_entre_invocaciones=1
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=0,op=DEPTHWISE_CONV_2D,ciclos=57824
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=1,op=DEPTHWISE_CONV_2D,ciclos=64616
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=2,op=CONV_2D,ciclos=81892
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=3,op=DEPTHWISE_CONV_2D,ciclos=31752
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=4,op=CONV_2D,ciclos=48824
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=5,op=DEPTHWISE_CONV_2D,ciclos=61256
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=6,op=CONV_2D,ciclos=74068
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=7,op=DEPTHWISE_CONV_2D,ciclos=16560
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=8,op=CONV_2D,ciclos=37008
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=9,op=DEPTHWISE_CONV_2D,ciclos=31616
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=10,op=CONV_2D,ciclos=57192
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=11,op=DEPTHWISE_CONV_2D,ciclos=7784
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=12,op=CONV_2D,ciclos=28524
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=13,op=DEPTHWISE_CONV_2D,ciclos=17932
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=14,op=CONV_2D,ciclos=48524
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=15,op=DEPTHWISE_CONV_2D,ciclos=14292
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=16,op=CONV_2D,ciclos=48488
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=17,op=DEPTHWISE_CONV_2D,ciclos=14288
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=18,op=CONV_2D,ciclos=48332
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=19,op=DEPTHWISE_CONV_2D,ciclos=14744
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=20,op=CONV_2D,ciclos=48624
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=21,op=DEPTHWISE_CONV_2D,ciclos=14272
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=22,op=CONV_2D,ciclos=48528
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=23,op=DEPTHWISE_CONV_2D,ciclos=3780
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=24,op=CONV_2D,ciclos=24452
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=25,op=DEPTHWISE_CONV_2D,ciclos=6604
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=26,op=CONV_2D,ciclos=44436
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=27,op=AVERAGE_POOL_2D,ciclos=544
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=28,op=CONV_2D,ciclos=276
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=29,op=RESHAPE,ciclos=132
+NY,1,OP,ciclo=2,modelo=person-detect-tflm,indice=30,op=SOFTMAX,ciclos=420
+NY,1,OP_TOTAL,ciclo=2,modelo=person-detect-tflm,operadores=31,ciclos=997584
+NY,1,SALIDA,ciclo=2,modelo=person-detect-tflm,interprete=RecordingMicroInterpreter,bytes=2,coincidencias=2,max_abs_dif=0,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f,sha256_ref=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,MINIMA_INVOKE,ciclo=2,modelo=person-detect-tflm,arena_B=82304,invoke_ok=1,identica=1,sha256_disp=1d9b8d55b7e25aae3050d7e0e3c7361421761a6bcdd2b00647b952e638db1e6f
+NY,1,FIN,ciclo=2,modelos_ok=3,errores=0,duracion_us=1489156,libre_interna_min_B=71535
+
+# qemu_ejecutar.py: fin=2_ciclos_FIN segundos_reloj_host=20

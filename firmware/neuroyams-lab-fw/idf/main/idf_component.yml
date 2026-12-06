@@ -1,0 +1,15 @@
+# Dependencias locales fijadas por commit: las mismas que firmware/tflm-esp-nn-arena
+# (1chan, PR #68). Las rutas se dan con variables de entorno para no escribir rutas
+# personales en el repositorio:
+#   NY_ESP_TFLITE_MICRO_DIR -> esp-tflite-micro en 131773e66a9860ae88a32bde952676af4615f338
+#   NY_ESP_NN_DIR           -> esp-nn en 9f16d67ff3fd238976f39904f8afcd8f6a1f43f6 (v1.6.0)
+# override_path sustituye también la dependencia espressif/esp-nn ^1.5.0 que
+# declara esp-tflite-micro, de modo que no se descarga nada del registro.
+dependencies:
+  idf: ">=5.1"
+  espressif/esp-tflite-micro:
+    version: "*"
+    override_path: "${NY_ESP_TFLITE_MICRO_DIR}"
+  espressif/esp-nn:
+    version: "*"
+    override_path: "${NY_ESP_NN_DIR}"

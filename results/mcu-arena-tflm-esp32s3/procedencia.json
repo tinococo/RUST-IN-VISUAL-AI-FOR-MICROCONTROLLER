@@ -1,0 +1,142 @@
+{
+  "issue": 15,
+  "fecha": "2026-12-06",
+  "autor": "Claude Code (investigador, subagente de 1chan)",
+  "tipo_evidencia": {
+    "qemu-espnn": "emulación",
+    "qemu-ansi-c": "emulación (diagnóstico, configuración distinta)",
+    "placa-espnn": "medición en ESP32-S3 físico"
+  },
+  "repositorio": {
+    "rama": "investigacion/mcu-arena-tflm-esp32s3",
+    "base_origin_main": "3796e61",
+    "commit_firmware": "a1d3df88f81a (firmware/ idéntico en 23279eb)",
+    "fw_git_impreso": {
+      "qemu": "a1d3df88f81a",
+      "placa": "23279ebe2013-dirty (dirty por mkdocs.yml/docs en edición; firmware/ sin cambios)"
+    }
+  },
+  "dependencias": {
+    "esp-idf": {
+      "version": "v5.5.4",
+      "commit": "735507283d5b2f9fb363a1901172dbd9e847945d",
+      "modificaciones_locales": [
+        "components/esp_http_client/esp_http_client.c",
+        "components/esp_http_client/include/esp_http_client.h",
+        "components/esp_lcd/parl/esp_lcd_panel_io_parl.c",
+        "components/usb/include/usb/usb_types_ch9.h"
+      ]
+    },
+    "toolchain": "xtensa-esp-elf 14.2.0 (crosstool-NG esp-14.2.0_20260121)",
+    "esp-tflite-micro": {
+      "commit": "131773e66a9860ae88a32bde952676af4615f338",
+      "componente": "1.4.4",
+      "origen": "clon completo de https://github.com/espressif/esp-tflite-micro en un directorio temporal fuera del repositorio (upstream/ es un clon parcial y no se tocó)"
+    },
+    "esp-nn": {
+      "commit": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+      "version": "v1.6.0",
+      "origen": "clon local de upstream/esp-nn en un directorio temporal"
+    },
+    "flatbuffers": "25.9.23 (incluido en esp-tflite-micro/third_party)",
+    "sustitucion_componentes": "main/idf_component.yml con override_path=${NY_ESP_TFLITE_MICRO_DIR} y ${NY_ESP_NN_DIR}; el gestor no descargó nada",
+    "qemu": "qemu-system-xtensa 9.2.2 (esp_develop_9.2.2_20250817); libiconv-2.dll de Git para Windows 2.53.0 (SHA-256 ff31fa811f9c07cc7fdaa68c9e8bca3a7b4fdf6e0a079a58175ea58ba139c7ae) en el PATH del proceso",
+    "esptool": "v4.12.0",
+    "espflash": "4.7.0",
+    "tensorflow_host": "2.15.1 (numpy 1.26.4)"
+  },
+  "sdkconfig_relevante": {
+    "CONFIG_IDF_TARGET": "esp32s3",
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": 240,
+    "CONFIG_ESP32S3_DATA_CACHE_SIZE": 65536,
+    "CONFIG_ESP32S3_DATA_CACHE_LINE_SIZE": 32,
+    "CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE": 32768,
+    "CONFIG_SPIRAM": "y (octal, 80 MHz; no usada por la arena)",
+    "CONFIG_COMPILER_OPTIMIZATION_PERF": "y",
+    "CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN": "y",
+    "CONFIG_NN_OPTIMIZED": "y (variante ansi_c: CONFIG_NN_ANSI_C=y)",
+    "CONFIG_NN_SKIP_NUDGE": "n",
+    "CONFIG_ESPTOOLPY_FLASHSIZE": "16MB",
+    "CONFIG_ESP_TASK_WDT_INIT": "n",
+    "CONFIG_ESP_MAIN_TASK_STACK_SIZE": 16384,
+    "archivos": [
+      "sdkconfig-efectivo-espnn.txt",
+      "sdkconfig-efectivo-ansi.txt"
+    ]
+  },
+  "arena": {
+    "bytes": 245760,
+    "alineacion": 16,
+    "ubicacion": "SRAM interna (.bss, 0x3fc9be10)",
+    "nota": "262144 B desbordan dram0_0_seg por 3016 B"
+  },
+  "binarios": {
+    "tflm_esp_nn_arena.bin (espnn, flasheado)": {
+      "bytes": 1984960,
+      "sha256": "94d8f57be13bdfb95d2dfa4ee9496e2b34722d8a9599bd47b8c51f7c93aaa256"
+    },
+    "tflm_esp_nn_arena.bin (ansi_c, solo QEMU)": {
+      "sha256": "b240d3f97966b94c48a9bbd158cfc91827855b0f575aa04c9b5351dd44ded659"
+    }
+  },
+  "modelos": {
+    "mcunet-in0": {
+      "ruta_relativa_lab": "upstream/mcunet-release/mcunet-10fps_imagenet.tflite",
+      "bytes": 998728,
+      "sha256": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8"
+    },
+    "micronets-vww2-oficial": {
+      "ruta_relativa_lab": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",
+      "bytes": 280384,
+      "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c"
+    },
+    "person-detect-tflm": {
+      "ruta_relativa_lab": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/.vision-data/person_detect.tflite",
+      "bytes": 300568,
+      "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+    }
+  },
+  "referencias_numericas": "fixtures/fixtures.json",
+  "predicciones": {
+    "pr59": "origin/main:results/arena-tflm-esp-nn/arena-por-modelo.csv (arena_greedy_64K_B, arena_greedy_sin_scratch_B)",
+    "pr64": "origin/main:results/arena-tflm-persistente/arena-minima-por-modelo.csv (requisito_final_B, cola_persistente_final_B, arena_minima_estimada_B) y persistente-por-concepto.csv"
+  },
+  "hardware": {
+    "placa": "ESP32-S3 WROOM-1",
+    "chip": "ESP32-S3 (QFN56) revisión v0.2",
+    "cristal_MHz": 40,
+    "flash_B": 16777216,
+    "psram_B": 8388608,
+    "mac": "ac:27:6e:aa:e9:1c",
+    "puerto": "COM12 (USB-Serial-JTAG, VID 303A PID 1001)"
+  },
+  "respaldo": {
+    "archivo": "respaldos-firmware/esp32s3-ac276eaae91c-2026-12-06.bin (fuera del repositorio, junto a NEUROYAMS-LAB/)",
+    "bytes": 16777216,
+    "sha256": "b0adebb99cea4ca817e64f3a50a437e3e1e11542e1d894af94ee7ad430847eee",
+    "lecturas_identicas": 2,
+    "relectura_tras_restaurar_sha256": "b0adebb99cea4ca817e64f3a50a437e3e1e11542e1d894af94ee7ad430847eee",
+    "firmware_original": "vision_bench (Rust) del 2026-11-29; BENCH_TEST=PASS (800/800) antes de flashear y después de restaurar"
+  },
+  "comandos": [
+    "python -I scripts/vision/fixtures_mcu_arena.py   # .tflite-venv",
+    "firmware/tflm-esp-nn-arena/herramientas/compilar.ps1 -Variante espnn -Build <dir>/b-espnn",
+    "firmware/tflm-esp-nn-arena/herramientas/compilar.ps1 -Variante ansi_c -Build <dir>/b-ansi",
+    "idf.py -B <build> -D SDKCONFIG=<build>/sdkconfig reconfigure build",
+    "python firmware/tflm-esp-nn-arena/herramientas/qemu_ejecutar.py --build <dir>/b-espnn --salida qemu-espnn.txt --ciclos 1 --ruta-dll <mingw64/bin>",
+    "python firmware/tflm-esp-nn-arena/herramientas/qemu_ejecutar.py --build <dir>/b-ansi --salida qemu-ansi.txt --ciclos 2 --ruta-dll <mingw64/bin>",
+    "espflash read-flash 0 0x1000000 esp32s3-ac276eaae91c-2026-12-06.bin --port COM12   # dos veces",
+    "timeout 25 espflash monitor --port COM12 --non-interactive   # firmware original antes de flashear",
+    "idf.py -B <dir>/b-espnn -D SDKCONFIG=<dir>/b-espnn/sdkconfig -p COM12 flash",
+    "timeout 45 espflash monitor --port COM12 --non-interactive   # ciclos 1-3",
+    "python firmware/tflm-esp-nn-arena/herramientas/capturar_serie.py --puerto COM12 --salida <...> --segundos 90 --ciclos 3   # ciclos 4-6",
+    "espflash write-bin 0x0 esp32s3-ac276eaae91c-2026-12-06.bin --port COM12",
+    "espflash read-flash 0 0x1000000 verificacion-tras-restaurar.bin --port COM12",
+    "timeout 25 espflash monitor --port COM12 --non-interactive   # BENCH_TEST=PASS",
+    "python scripts/vision/contrastar_mcu_arena.py"
+  ],
+  "uso_com12": {
+    "inicio": "2026-12-06T08:12:23-05:00",
+    "fin": "2026-12-06T08:21:23-05:00"
+  }
+}

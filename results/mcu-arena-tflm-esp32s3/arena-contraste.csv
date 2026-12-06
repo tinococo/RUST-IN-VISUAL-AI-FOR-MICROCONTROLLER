@@ -1,0 +1,10 @@
+entorno,modelo,ciclos,arena_used_bytes_MicroInterpreter,arena_used_bytes_Recording,head_B,cola_Recording_B,cola_MicroInterpreter_B,arena_minima_medida_B,falla_con_16_B_menos,pred59_head_64K_B,pred64_requisito_final_B,pred64_cola_persistente_final_B,pred64_arena_minima_estimada_B,dif_head_B,dif_total_B,dif_cola_B,dif_minima_B,prediccion_total_64_exacta,pred59_head_sin_scratch_B
+placa-espnn,mcunet-in0,5,164044,164156,87040,77116,77004,164048,1,87040,164044,77004,164048,0,0,0,0,1,
+placa-espnn,micronets-vww2-oficial,5,107420,107516,68624,38892,38796,107424,1,68624,107420,38796,107424,0,0,0,0,1,
+placa-espnn,person-detect-tflm,5,101020,101132,73904,27228,27116,101024,1,73904,101020,27116,101024,0,0,0,0,1,
+qemu-ansi-c,mcunet-in0,2,163868,163980,87040,76940,76828,163872,1,,,,,0,,,,,87040
+qemu-ansi-c,micronets-vww2-oficial,2,66492,66588,27904,38684,38588,66496,1,,,,,0,,,,,27904
+qemu-ansi-c,person-detect-tflm,2,82300,82412,55296,27116,27004,82304,1,,,,,0,,,,,55296
+qemu-espnn,mcunet-in0,1,164044,164156,87040,77116,77004,164048,1,87040,164044,77004,164048,0,0,0,0,1,
+qemu-espnn,micronets-vww2-oficial,1,107420,107516,68624,38892,38796,107424,1,68624,107420,38796,107424,0,0,0,0,1,
+qemu-espnn,person-detect-tflm,1,101020,101132,73904,27228,27116,101024,1,73904,101020,27116,101024,0,0,0,0,1,

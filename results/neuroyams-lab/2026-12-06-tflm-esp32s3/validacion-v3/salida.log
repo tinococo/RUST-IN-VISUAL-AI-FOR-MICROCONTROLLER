@@ -1,0 +1,27 @@
+== mcunet-in0
+  {"modelo": "mcunet-in0", "sha256_contrato": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8", "sha256_dispositivo_coincide": true, "referencia_host": "upstream/mcunet-release/mcunet-10fps_imagenet.tflite", "arena_bytes": 164044, "operadores": 101, "numerica": "identica", "benchmark_repeticiones": 20, "invoke_ciclos_mediana": 12965407, "invoke_us_mediana": 54022.5, "llamada_ciclos_mediana": 13001858, "salida_benchmark_igual": true, "invoke_us_mediana_1chan_pr68": 54309, "inspeccion_operadores_perfilados": 101, "inspeccion_suma_ops_ciclos": 13137972, "inspeccion_invoke_ciclos": 13152135, "salida_inspeccion_igual": true, "prueba_upstream": null, "semantica_imagenes": 3, "semantica_aciertos": 0, "semantica_con_etiqueta": 0, "disp_vs_host_identicas": "6/6"}
+  les/person_detection/testdata/person.bmp: megalith, megalithic structure [n03743016] (0.0541) esperado=None disp==host=True
+  /person_detection/testdata/no_person.bmp: church, church building [n03028079] (0.082) esperado=None disp==host=True
+  unet/assets/sample_images/person_det.jpg: laptop, laptop computer [n03642806] (0.0656) esperado=None disp==host=True
+                                  webcam:0: barbell [n02790996] (0.1164) esperado=None disp==host=True
+                                  webcam:1: Scotch terrier, Scottish terrier, Scottie [n02097298] (0.1693) esperado=None disp==host=True
+                                  webcam:2: Scotch terrier, Scottish terrier, Scottie [n02097298] (0.1112) esperado=None disp==host=True
+== micronets-vww2-oficial
+  {"modelo": "micronets-vww2-oficial", "sha256_contrato": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c", "sha256_dispositivo_coincide": true, "referencia_host": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite", "arena_bytes": 107420, "operadores": 71, "numerica": "identica", "benchmark_repeticiones": 20, "invoke_ciclos_mediana": 12686318, "invoke_us_mediana": 52859.7, "llamada_ciclos_mediana": 12696313, "salida_benchmark_igual": true, "invoke_us_mediana_1chan_pr68": 52940, "inspeccion_operadores_perfilados": 71, "inspeccion_suma_ops_ciclos": 12836318, "inspeccion_invoke_ciclos": 12846690, "salida_inspeccion_igual": true, "prueba_upstream": null, "semantica_imagenes": 3, "semantica_aciertos": 3, "semantica_con_etiqueta": 3, "disp_vs_host_identicas": "6/6"}
+  les/person_detection/testdata/person.bmp: Person (0.7054) esperado=Person disp==host=True
+  /person_detection/testdata/no_person.bmp: Not Person (0.8771) esperado=Not Person disp==host=True
+  unet/assets/sample_images/person_det.jpg: Person (0.9999) esperado=Person disp==host=True
+                                  webcam:0: Person (0.9321) esperado=None disp==host=True
+                                  webcam:1: Person (0.9286) esperado=None disp==host=True
+                                  webcam:2: Person (0.9475) esperado=None disp==host=True
+== person-detect-tflm
+  {"modelo": "person-detect-tflm", "sha256_contrato": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d", "sha256_dispositivo_coincide": true, "referencia_host": "RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/firmware/host-smoke/generated/person_detect.tflite", "arena_bytes": 101020, "operadores": 31, "numerica": "identica", "benchmark_repeticiones": 20, "invoke_ciclos_mediana": 8347143, "invoke_us_mediana": 34779.8, "llamada_ciclos_mediana": 8391526, "salida_benchmark_igual": true, "invoke_us_mediana_1chan_pr68": 34860, "inspeccion_operadores_perfilados": 31, "inspeccion_suma_ops_ciclos": 8565554, "inspeccion_invoke_ciclos": 8573523, "salida_inspeccion_igual": true, "prueba_upstream": "2/2", "semantica_imagenes": 3, "semantica_aciertos": 3, "semantica_con_etiqueta": 3, "disp_vs_host_identicas": "6/6"}
+  upstream tdata/person.bmp: person [-113 113] esperado=person disp==host=True
+  upstream ta/no_person.bmp: notperson [57 -57] esperado=notperson disp==host=True
+  les/person_detection/testdata/person.bmp: person (0.9414) esperado=person disp==host=True
+  /person_detection/testdata/no_person.bmp: notperson (0.8008) esperado=notperson disp==host=True
+  unet/assets/sample_images/person_det.jpg: person (0.9531) esperado=person disp==host=True
+                                  webcam:0: person (0.9102) esperado=None disp==host=True
+                                  webcam:1: person (0.9062) esperado=None disp==host=True
+                                  webcam:2: person (0.9023) esperado=None disp==host=True
+modelos 3 · numérica identica · D:\investigacion\NEUROYAMS-LAB\lab-ejecuciones\esp32s3\tflm\20261206-validacion-modelos-v3

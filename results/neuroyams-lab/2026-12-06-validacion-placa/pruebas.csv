@@ -1,0 +1,17 @@
+prueba,bytes,ciclos_mediana,commit,correcto,errores_crc,origen,psram_bytes,psram_libre,simulado,sintetico,sram_libre,sram_minima,tiempo_us_mediana,tramas_perdidas,tramas_rx,tramas_tx,uptime_us
+identidad,,,7be27be0a425,True,,esp32s3,8388608,,False,,,,,,,,
+ping,,,,True,,,,,,,,,,,,,
+eco_16384,,,,True,,,,,,,,,,,,,
+identidad_int8_1x8x8x3,192,872,,True,,esp32s3,,,,False,,,5.0,,,,
+identidad_int8_1x96x96x3,27648,300671,,True,,esp32s3,,,,False,,,1254.0,,,,
+identidad_uint8_1x64x64x3,12288,8772,,True,,esp32s3,,,,False,,,38.0,,,,
+identidad_int8_1x160x160x3,76800,1534270,,True,,esp32s3,,,,False,,,6394.0,,,,
+identidad_uint8_1x320x240x3,230400,4601281,,True,,esp32s3,,,,False,,,19173.0,,,,
+estadisticas_int8_1x8x8x3,192,23836,,True,,esp32s3,,,,False,,,100.0,,,,
+estadisticas_int8_1x96x96x3,27648,3080833,,True,,esp32s3,,,,False,,,12838.0,,,,
+estadisticas_uint8_1x64x64x3,12288,1358370,,True,,esp32s3,,,,False,,,5661.0,,,,
+estadisticas_int8_1x160x160x3,76800,8805784,,True,,esp32s3,,,,False,,,36691.0,,,,
+estadisticas_uint8_1x320x240x3,230400,26439120,,True,,esp32s3,,,,False,,,110163.0,,,,
+error_dtype_no_admitido,,,,True,,,,,,,,,,,,,
+error_motor_desconocido,,,,True,,,,,,,,,,,,,
+telemetria,,,,True,0,esp32s3,,7693824,,,39488,23120,,0,90,138,56819462

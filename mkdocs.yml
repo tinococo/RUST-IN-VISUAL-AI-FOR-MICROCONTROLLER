@@ -69,6 +69,7 @@ nav:
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
           - Cola persistente y temporal del arena de TFLM: model-analysis/arena-tflm-persistente.md
+          - Arena de TFLM con ESP-NN en QEMU y ESP32-S3: model-analysis/mcu-arena-tflm-esp32s3.md
           - Inferencia por parches (MCUNetV2/TinyEngine): model-analysis/inferencia-por-parches.md
           - Despacho de ESP-NN por capa: model-analysis/despacho-esp-nn.md
           - Kernels de ESP-NN (bucles y recuantización): model-analysis/kernels-esp-nn.md
@@ -90,6 +91,9 @@ nav:
       - Plan de actividades: gestion/PLAN.md
       - Traspaso entre sesiones: gestion/HANDOFF.md
       - Herramientas y versiones: gestion/ENVIRONMENT.md
+      - Preprocesado de los modelos: lab/preprocesado-modelos.md
+      - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
+      - Causa del fallo USB: lab/causa-fallo-usb.md
   - Recursos:
       - Hardware: hardware.md
       - Datasets: datasets.md

@@ -1,0 +1,3 @@
+modelo,imagen,entrada,esperado,top1_dispositivo,acierto,salida_q_dispositivo,disp_vs_host_identica
+person-detect-tflm,upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/person.bmp,"bytes crudos (memcpy, como person_detection_test.cc)",person,person,True,-113 113,True
+person-detect-tflm,upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/no_person.bmp,"bytes crudos (memcpy, como person_detection_test.cc)",notperson,notperson,True,57 -57,True
