@@ -159,7 +159,10 @@ class DispositivoSimulado:
                 "sram_libre": 300_000, "sram_minima": 300_000,
                 "psram_libre": 8 * 2**20 - usados, "tramas_rx": self.dec.stats.tramas,
                 "tramas_tx": self.em.secuencia, "errores_crc": self.dec.stats.errores_crc,
-                "tramas_perdidas": self.dec.stats.perdidas, "bytes_rx": self.bytes_rx,
+                "tramas_perdidas": self.dec.stats.perdidas,
+                "cabeceras_invalidas": self.dec.stats.cabeceras_invalidas,
+                "timeouts": self.dec.stats.timeouts, "bytes_consola": self.dec.stats.bytes_consola,
+                "bytes_rx": self.bytes_rx,
                 "bytes_tx": self.bytes_tx}
 
     def _inferir(self, t) -> bytes:

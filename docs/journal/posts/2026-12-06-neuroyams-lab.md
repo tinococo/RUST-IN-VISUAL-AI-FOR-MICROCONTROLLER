@@ -55,9 +55,9 @@ Comprobación visual con la plataforma de Windows: la inspección de MCUNet VWW 
 
 ## Evidencia y limitaciones
 
-- **No se usó la placa.** COM12 estaba reservado en exclusiva por 1chan para su experimento de memoria de TFLM. No se abrió el puerto ni se flasheó nada.
+- **Durante el desarrollo no se usó la placa.** COM12 estaba reservado en exclusiva por 1chan para su experimento de memoria de TFLM. La validación en placa se hizo después, con autorización (secciones siguientes).
 - **Mediciones pendientes:**
-    - el rendimiento USB está **por medir**;
+    - el rendimiento USB se midió después, en la validación autorizada (ver más abajo);
     - las cifras de ciclos y tiempos del simulador son sintéticas, de un modelo de coste fijo, y van marcadas.
 - **Modelos y alcance:**
     - los tres modelos del registro están **pendientes de validación por 1chan**;
@@ -72,8 +72,72 @@ Comprobación visual con la plataforma de Windows: la inspección de MCUNet VWW 
 
 No se flasheó nada.
 
+## Validación en el ESP32-S3 con autorización (14:00–14:16 UTC)
+
+El equipo autorizó un flasheo con respaldo y restauración. Procedimiento:
+
+1. Respaldo de la Flash de 16 MB con `espflash read-flash`. SHA-256 `b0adebb9…7eee`, idéntico al respaldo independiente de 1chan (`respaldos-firmware/esp32s3-ac276eaae91c-2026-12-06.bin`).
+2. Flasheo de `neuroyams-lab-fw`: 153 360 B de aplicación.
+3. Validación y diagnóstico.
+4. Restauración con `espflash write-bin 0x0`. La relectura completa tiene el mismo SHA-256 `b0adebb9…7eee`, así que la placa quedó con `vision_bench.rs` intacto.
+
+Los archivos de respaldo están en `NEUROYAMS-LAB/respaldos-flash/2026-12-06-3chan/`.
+
+### Hallazgo: pérdida de tramas en ráfagas de host a dispositivo
+
+La primera validación falló con un tensor de 230 400 B (15 fragmentos): CRC incorrecto en el dispositivo. Los de hasta 76 800 B pasaban. Diagnóstico en la placa:
+
+- **Pausas:** con 20 ms entre fragmentos no se pierde nada.
+- **Tiempos de escritura:** las escrituras del host son regulares (≈ 22 ms por trama de 16 KB, sin bloqueos), así que el timeout de 250 ms no es la causa.
+- **Contenido:** con los mismos datos, la ráfaga pasa unas veces y falla otras. Es estocástico y no depende del contenido.
+- **Contadores nuevos del decodificador del dispositivo** (`TELEMETRIA`):
+    - llegan **todos** los bytes;
+    - tramas enteras (2 × 16 412 B) se clasifican como consola, sin errores de CRC ni cabeceras inválidas.
+- **Contraste con el registro crudo:**
+    - lo que el dispositivo toma como consola es el primer paquete de 64 B de una trama, con sus **10 primeros bytes alterados**;
+    - ejemplo: `4e59 0111 0000 c7d3 1800` llega como `2120 0000 0000 0700 5fd2`;
+    - esos valores no aparecen ni en lo que transmitió el host ni en lo que transmitió el dispositivo.
+- **Hipótesis refutadas en placa:**
+    1. Reasignación del búfer de recepción: con capacidad reservada siguen las pérdidas.
+    2. Escrituras en PSRAM: con `SUMIDERO`, que no escribe en PSRAM, siguen las pérdidas.
+    3. Heap en RAM *reclaimed*: con el heap en `.bss` siguen las pérdidas.
+- **Prueba de alineación:**
+    - si las 15 tramas van en una sola escritura del host, aparecen errores de CRC (2) y pérdidas (2);
+    - si va una escritura por trama, hay 13 pérdidas y 0 errores de CRC;
+    - la alteración va ligada al **inicio de las transferencias USB** del host al dispositivo, no a la memoria del firmware.
+- **Causa: no determinada.** Puede estar en el driver USB de Windows, en el hardware USB-Serial-JTAG o en la lectura de su FIFO. No se afirma ninguna.
+- **Mitigación medida:** un ACK por trama (parada y espera). Resultado: 0 pérdidas en 600 tramas, sin coste de caudal en tramas grandes (748 kB/s). Ahora es obligatoria en el protocolo (sección 6) y la usa `Cliente.enviar_tensor`, con reintentos.
+
+### Resultados de la validación final
+
+Comando: `python -m neuroyams_lab.validacion_placa --puerto COM12 --repeticiones 50` (`results/neuroyams-lab/2026-12-06-validacion-placa/`). **16/16 pruebas superadas** en el ESP32-S3:
+
+- identidad, ping y eco de 16 KB;
+- ida y vuelta exacta de tensores de 192 B a 230 400 B;
+- el motor `estadisticas`, igual a la referencia de numpy;
+- los errores esperados;
+- 0 errores de CRC en el dispositivo y 0 reintentos.
+
+Enlace USB medido en el host (caudal de host a dispositivo con `SUMIDERO`, mediana del eco de ida y vuelta):
+
+| Carga | Parada y espera | Ráfaga | Pérdidas en ráfaga | ECO (mediana) |
+|---|---|---|---|---|
+| 64 B | 35,5 kB/s | 234,4 kB/s | 0 | 1,72 ms |
+| 1 024 B | 401,1 kB/s | 622,2 kB/s | 0 | 4,17 ms |
+| 4 096 B | 650,7 kB/s | 748,7 kB/s | 0 | 14,46 ms |
+| 8 192 B | 695,8 kB/s | 774,7 kB/s | 1 | 27,67 ms |
+| 16 384 B | 734,5 kB/s | 780,1 kB/s | 0 | 54,08 ms |
+
+Ciclos medidos en el dispositivo con CCOUNT (mediana de 5 repeticiones, 240 MHz) para los motores de diagnóstico: `identidad` de 230 400 B, 4,60 M ciclos (19,2 ms); `estadisticas` de 230 400 B, 26,4 M ciclos (110 ms).
+
+Alcance de estas cifras:
+
+- **No son de inferencia neuronal**, solo de los motores de diagnóstico.
+- **El enlace es una única sesión en un equipo concreto** (Windows 11, COM12).
+- **Precisión sobre el binario validado.** El ELF (SHA-256 `020063da…32b3`) se compiló a partir del contenido del commit que publica estos resultados. Su cadena interna `7be27be0a425` quedó obsoleta porque `build.rs` usaba una salida en caché; ya está corregido con `rerun-if-changed`.
+
 ## Próximos pasos
 
-1. Con la placa libre y la autorización del equipo, flashear `neuroyams-lab-fw` y medir el enlace USB (caudal y latencia por tamaño de trama).
+1. Investigar la causa de la alteración al inicio de las transferencias USB: driver de Windows, hardware USB-Serial-JTAG o lectura de la FIFO.
 2. Incorporar los contratos que valide 1chan, y su motor en el firmware cuando proceda.
 3. Probar la webcam real y la recuperación ante una desconexión física.

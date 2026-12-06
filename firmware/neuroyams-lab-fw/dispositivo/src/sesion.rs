@@ -6,7 +6,7 @@ use alloc::{boxed::Box, collections::BTreeMap, format, string::{String, ToString
 use core::fmt::Display;
 use esp_alloc::ExternalMemory;
 use neuroyams_lab_protocolo::{
-    Decodificador, Emisor, Evento, MAX_CARGA, Trama, bandera, crc32, tipo,
+    Decodificador, Emisor, Evento, MAX_CARGA, TAM_CABECERA, TAM_CRC, Trama, bandera, crc32, tipo,
 };
 use serde::{Deserialize, Serialize};
 
@@ -162,6 +162,10 @@ struct JTelemetria<'a> {
     tramas_tx: u32,
     errores_crc: u64,
     tramas_perdidas: u64,
+    // Diagnóstico del decodificador del dispositivo (sección 2.2 del protocolo).
+    cabeceras_invalidas: u64,
+    timeouts: u64,
+    bytes_consola: u64,
     bytes_rx: u64,
     bytes_tx: u64,
     secuencia_ref: u32,
@@ -211,7 +215,8 @@ impl Sesion {
         let mut s = Sesion {
             enlace,
             emisor: Emisor::new(0, 0), // el firmware nunca activa SIMULADO
-            dec: Decodificador::new(),
+            // Capacidad fija: sin reasignaciones del búfer de recepción (ver diario 2026-12-06).
+            dec: Decodificador::con_capacidad(2 * (TAM_CABECERA + MAX_CARGA + TAM_CRC) + 256),
             tensores: BTreeMap::new(),
             motores,
             motor_actual: 0,
@@ -578,6 +583,9 @@ impl Sesion {
             tramas_tx: self.emisor.secuencia,
             errores_crc: self.dec.stats.errores_crc,
             tramas_perdidas: self.dec.stats.perdidas,
+            cabeceras_invalidas: self.dec.stats.cabeceras_invalidas,
+            timeouts: self.dec.stats.timeouts,
+            bytes_consola: self.dec.stats.bytes_consola,
             bytes_rx: self.bytes_rx,
             bytes_tx: self.bytes_tx,
             secuencia_ref: ref_,

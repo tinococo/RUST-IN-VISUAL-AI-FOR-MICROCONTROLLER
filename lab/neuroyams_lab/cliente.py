@@ -19,6 +19,8 @@ from .simulador import DTYPES
 from .transporte import Desconectado, Transporte
 
 FRAGMENTO = MAX_CARGA - 8
+REINTENTOS = 3
+TIMEOUT_FRAGMENTO_S = 1.0
 _RESP_FIFO = {Tipo.PONG, Tipo.ECO_RESPUESTA}
 
 
@@ -50,6 +52,7 @@ class Cliente:
         self.al_estado = al_estado or (lambda s: None)
         self.reconectar = reconectar
         self.identidad: dict | None = None
+        self.reintentos = 0  # fragmentos reenviados por falta de ACK
         self.estado = "cerrado"
         self._lock_tx = threading.Lock()
         self._lock_esp = threading.Lock()
@@ -285,9 +288,21 @@ class Cliente:
             "id_tensor": id_t, "nombre": nombre, "dtype": dt, "forma": list(x.shape),
             "escala": escala, "punto_cero": punto_cero, "bytes": len(datos),
             "crc32": crc32(datos), "destino": destino}), Bandera.REQUIERE_ACK)
+        # Parada y espera: cada fragmento pide ACK y se reenvía si no llega. En el ESP32-S3 real
+        # (2026-12-06), las ráfagas de tramas sin control de flujo perdían entre el 1 y el 11 %
+        # de las tramas por una alteración al inicio de las transferencias USB (ver diario);
+        # con ACK por trama no se perdió ninguna de 600 y el caudal no cambió (748 kB/s).
         for desp in range(0, len(datos), FRAGMENTO):
-            self._enviar(Tipo.TENSOR_FRAGMENTO,
-                         carga_fragmento(id_t, desp, datos[desp:desp + FRAGMENTO]))
+            carga = carga_fragmento(id_t, desp, datos[desp:desp + FRAGMENTO])
+            for intento in range(REINTENTOS + 1):
+                try:
+                    self._peticion(Tipo.TENSOR_FRAGMENTO, carga, Bandera.REQUIERE_ACK,
+                                   timeout=TIMEOUT_FRAGMENTO_S)
+                    break
+                except TimeoutError:
+                    self.reintentos += 1
+                    if intento == REINTENTOS:
+                        raise
         r = self._peticion(Tipo.TENSOR_FIN, carga_fin(id_t), timeout=timeout).json()
         if not r.get("correcto"):
             raise IOError(f"CRC del tensor {id_t} incorrecto en el dispositivo: {r}")
@@ -302,26 +317,45 @@ class Cliente:
         meta, arr = self.tensores_recibidos.pop(r.get("id_tensor_salida"), (None, None))
         return r, meta, arr
 
-    def medir_enlace(self, tamanos=(64, 1024, 4096, 16384), repeticiones: int = 20) -> list[dict]:
-        """Caudal H→D (SUMIDERO) y latencia de ida y vuelta (ECO) medidos en el host."""
+    def medir_enlace(self, tamanos=(64, 1024, 4096, 16384), repeticiones: int = 20,
+                     modos=("parada_y_espera", "rafaga")) -> list[dict]:
+        """Caudal H→D (SUMIDERO) y latencia de ida y vuelta (ECO), medidos en el host.
+
+        - `parada_y_espera`: cada trama pide ACK antes de enviar la siguiente.
+        - `rafaga`: tramas seguidas sin control de flujo; solo la última pide ACK.
+
+        Las pérdidas se leen de los contadores del dispositivo (TELEMETRIA) antes y después.
+        """
         filas = []
-        for n in tamanos:
-            carga = bytes(random.Random(n).randbytes(n))
-            t0 = time.perf_counter()
-            for i in range(repeticiones):
-                ultimo = i == repeticiones - 1
-                if ultimo:
-                    self._peticion(Tipo.SUMIDERO, carga, Bandera.REQUIERE_ACK, timeout=30)
-                else:
-                    self._enviar(Tipo.SUMIDERO, carga)
-            dt = time.perf_counter() - t0
-            rtt = [self.ping_eco(carga) for _ in range(repeticiones)]
-            filas.append({"bytes_carga": n, "repeticiones": repeticiones,
-                          "sumidero_s": dt, "sumidero_bytes_s": n * repeticiones / dt,
-                          "eco_rtt_s_mediana": float(np.median(rtt)),
-                          "eco_rtt_s_min": min(rtt), "eco_rtt_s_max": max(rtt),
-                          "origen": self.tr.origen,
-                          "simulado": bool(self.identidad and self.identidad.get("simulado"))})
+        simulado = bool(self.identidad and self.identidad.get("simulado"))
+        for modo in modos:
+            for n in tamanos:
+                carga = bytes(random.Random(n).randbytes(n))
+                antes = self.telemetria()
+                t0 = time.perf_counter()
+                ack_final = True
+                for i in range(repeticiones):
+                    pide = modo == "parada_y_espera" or i == repeticiones - 1
+                    if pide:
+                        try:
+                            self._peticion(Tipo.SUMIDERO, carga, Bandera.REQUIERE_ACK, timeout=5)
+                        except TimeoutError:
+                            ack_final = False
+                    else:
+                        self._enviar(Tipo.SUMIDERO, carga)
+                dt = time.perf_counter() - t0
+                despues = self.telemetria()
+                rtt = [self.ping_eco(carga) for _ in range(repeticiones)] if modo == modos[0] else []
+                filas.append({
+                    "modo": modo, "bytes_carga": n, "repeticiones": repeticiones,
+                    "sumidero_s": dt, "sumidero_bytes_s": n * repeticiones / dt,
+                    "acks_completos": ack_final,
+                    "tramas_perdidas_disp": despues["tramas_perdidas"] - antes["tramas_perdidas"],
+                    "errores_crc_disp": despues["errores_crc"] - antes["errores_crc"],
+                    "eco_rtt_s_mediana": float(np.median(rtt)) if rtt else None,
+                    "eco_rtt_s_min": min(rtt) if rtt else None,
+                    "eco_rtt_s_max": max(rtt) if rtt else None,
+                    "origen": self.tr.origen, "simulado": simulado})
         return filas
 
     def ping_eco(self, carga: bytes, timeout: float = 5.0) -> float:

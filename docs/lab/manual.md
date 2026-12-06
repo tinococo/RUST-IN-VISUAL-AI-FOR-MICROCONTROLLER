@@ -128,7 +128,7 @@ Con un motor que no expone activaciones, como el simulador o el firmware actual,
 
     Se observó el 2026-12-06 en COM12 con `vision_bench.rs`: el USB-Serial-JTAG deja de aceptar datos cuando el firmware no vacía su FIFO de recepción, y la escritura del `HOLA` agota el timeout de 2 s.
 
-Cada sesión USB guarda `comunicacion.bin` (todos los bytes, con timestamp y sentido), `consola.log` y `tramas.jsonl`. El formato está en la sección 7 del [protocolo](protocolo-usb.md).
+Cada sesión USB guarda `comunicacion.bin` (todos los bytes, con timestamp y sentido), `consola.log` y `tramas.jsonl`. El formato está en la sección 8 del [protocolo](protocolo-usb.md).
 
 ## 8. Métricas, historial y exportación
 

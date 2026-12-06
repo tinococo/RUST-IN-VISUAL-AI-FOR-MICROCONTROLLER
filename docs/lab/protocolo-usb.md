@@ -4,7 +4,7 @@
 
 ## 1. Transporte
 
-- **Enlace:** USB-Serial-JTAG nativo del ESP32-S3 (puerto CDC, en nuestro equipo `COM12`). La velocidad nominal del puerto serie no limita al USB-Serial-JTAG; el rendimiento real se mide con los mensajes de la sección 6.
+- **Enlace:** USB-Serial-JTAG nativo del ESP32-S3 (puerto CDC, en nuestro equipo `COM12`). La velocidad nominal del puerto serie no limita al USB-Serial-JTAG; el rendimiento real se mide con los mensajes de la sección 7.
 - **Apertura del puerto:** el host abre con `dtr=False` y `rts=False`, ya fijados **antes** de `open()`. Las placas con puente USB-UART reinician el chip con esas líneas. En el USB-Serial-JTAG la apertura no suele reiniciarlo, pero el host no debe provocarlo.
 - **Texto mezclado:** el ROM bootloader y los mensajes previos al protocolo llegan como texto ASCII. El receptor trata como **consola** todo byte que no forme parte de una trama válida. Lo registra con su timestamp de llegada y nunca lo descarta en silencio.
 
@@ -124,7 +124,8 @@ Los campos que el motor no puede medir van a `null`; **nunca se rellenan con est
 
 ```json
 {"origen": str, "uptime_us": u64, "ciclos": u64, "cpu_mhz": int, "sram_libre": int, "sram_minima": int,
- "psram_libre": int, "tramas_rx": int, "tramas_tx": int, "errores_crc": int, "tramas_perdidas": int, "bytes_rx": int, "bytes_tx": int}
+ "psram_libre": int, "tramas_rx": int, "tramas_tx": int, "errores_crc": int, "tramas_perdidas": int,
+ "cabeceras_invalidas": int, "timeouts": int, "bytes_consola": int, "bytes_rx": int, "bytes_tx": int}
 ```
 
 ## 5. Motores
@@ -138,10 +139,24 @@ En el `RESULTADO` del simulador, `"sintetico": true` marca que los ciclos y tiem
 
 Los motores neuronales se incorporan a medida que 1chan valida un modelo, sin cambiar el protocolo: solo se añaden entradas a `motores`.
 
-## 6. Medición del enlace
+## 6. Control de flujo (obligatorio de host a dispositivo)
 
-`SUMIDERO` (H→D) mide el caudal del host al dispositivo, y `ECO` el caudal de ida y vuelta y la latencia. La aplicación registra los tamaños, las repeticiones, los bytes y el tiempo del host. Son mediciones **del enlace con el ESP32-S3 real**; las obtenidas con el simulador llevan `SIMULADO` y no se informan como medición.
+El host envía cada `TENSOR_FRAGMENTO` con `REQUIERE_ACK` y no envía el siguiente hasta recibir el `ACK`. Si no llega en 1 s, reenvía el mismo fragmento, hasta 3 veces. Reenviar es idempotente, porque el fragmento se escribe en su desplazamiento.
 
-## 7. Registro crudo
+**Motivo medido el 2026-12-06 en el ESP32-S3 (COM12, USB-Serial-JTAG):**
+
+- En ráfagas de tramas sin control de flujo, los primeros ~10 bytes de algunas transferencias USB llegaban alterados al dispositivo.
+- Si la alteración caía en el `inicio`, la trama entera se perdía sin error de CRC; si caía a mitad de trama, el CRC la rechazaba.
+- Se perdió entre el 1 y el 11 % de las tramas de 16 KB.
+- Con un ACK por trama no se perdió ninguna de 600, y el caudal fue el mismo (unos 750 kB/s).
+- La causa no está determinada. Se descartaron la PSRAM, la RAM *reclaimed* y la reasignación del búfer de recepción (ver el diario del 2026-12-06).
+
+Los contadores del decodificador del dispositivo (`errores_crc`, `tramas_perdidas`, `cabeceras_invalidas`, `timeouts` y `bytes_consola` en `TELEMETRIA`) permiten detectar el fenómeno.
+
+## 7. Medición del enlace
+
+`SUMIDERO` (H→D) mide el caudal del host al dispositivo en dos modos, `parada_y_espera` (ACK por trama) y `rafaga` (sin control de flujo), con las pérdidas que cuenta el dispositivo. `ECO` mide la latencia de ida y vuelta. La aplicación registra los tamaños, las repeticiones, los bytes y el tiempo del host. Son mediciones **del enlace con el ESP32-S3 real**; las obtenidas con el simulador llevan `SIMULADO` y no se informan como medición.
+
+## 8. Registro crudo
 
 El host guarda **todos** los bytes recibidos y enviados en `comunicacion.bin`, con registros `[u8 sentido (0 = TX, 1 = RX)][u64 timestamp_us del host][u32 n][n bytes]`, y la consola de texto en `consola.log`. Así una sesión se puede reprocesar sin el dispositivo.
