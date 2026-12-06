@@ -1,0 +1,106 @@
+{
+  "issue": 18,
+  "fecha": "2026-12-06",
+  "protocolo": {
+    "rama": "investigacion/protocolo-experimentos-fisicos",
+    "commit": "6363783ce86477851b81a7af8662f0ee80cf5540",
+    "pr": 71
+  },
+  "lotes": {
+    "preparacion": "git archive 6363783 results/protocolo-experimentos-fisicos/tensores | tar -x; sha256sum -c SHA256SUMS; firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py",
+    "mcunet-in0": {
+      "entradas": "34515e14d1fac59680caa0d1a5f9ac0214486f1dec8acdda4c92012832e96e7f",
+      "salidas": "cd41b413fce17d754d94ab9eb9ad0c9994158c34935878e1f7995dafb8a6a501",
+      "casos_txt": "7dae33a12ad720c86ae2e02e055bd4ad3fc99d9e517064a4a95ab2ea594d66e6"
+    },
+    "micronets-vww2-oficial": {
+      "entradas": "ec2b5308f035e4b6562926f9753f6ecfbc94015e51cdaa98c9219e4540a12e0b",
+      "salidas": "2973b5361eeeb84b41bb04d3e7fabbf418469b16bd193e0c2bab1baa481da4d8",
+      "casos_txt": "fe4d2df74af3b1e37a976e47e669a78f740b4599e4c77d1156397260da62b7d0"
+    },
+    "person-detect-tflm": {
+      "entradas": "c29e5a257d876ad204b0cbbb2783a81f8cc3009cae9b51360e4558c344dceaa2",
+      "salidas": "05315a65b170053346b502bb03fe53fb283edbf9cad667d20844e8521d782297",
+      "casos_txt": "354336cdf7f65ca0eed922a5742c1b5a73c6ab631f99bc9e13986444864b1fd1"
+    }
+  },
+  "dependencias": "iguales que results/mcu-arena-tflm-esp32s3/procedencia.json (ESP-IDF v5.5.4, esp-tflite-micro 131773e6, esp-nn 9f16d67, xtensa-esp-elf 14.2.0, esptool 4.12.0, espflash 4.7.0)",
+  "imagenes": {
+    "f1": {
+      "fw_git": "69b3f73b8600",
+      "variante": "espnn",
+      "NY_INVOCACIONES": 3,
+      "NY_F1_REPS": 3,
+      "NY_F1_CICLOS": 1,
+      "NY_PAUSA_CICLO_MS": 5000,
+      "bin_sha256": "f675d70c54a7ab20c64ebfa633885a6662660d2e495cdcf4ac28f47b5afdc778",
+      "bytes": 2649008,
+      "sdkconfig": "f1/sdkconfig/sdkconfig-efectivo-base-f1.txt"
+    },
+    "f2-base": {
+      "fw_git": "cb2f3d0b1ed8",
+      "variante": "espnn",
+      "NY_INVOCACIONES": 11,
+      "NY_F1_REPS": 3,
+      "NY_PAUSA_CICLO_MS": 2000,
+      "bin_sha256": "da4f8b7973f5cf078e1c444ce89438e1f7a6223604becb33058234bb9a407fcb",
+      "bytes": 2649168,
+      "sdkconfig": "f2/sdkconfig/sdkconfig-efectivo-base.txt"
+    },
+    "f2-sin-espnn": {
+      "fw_git": "cb2f3d0b1ed8",
+      "variante": "sin_espnn",
+      "NY_INVOCACIONES": 11,
+      "NY_F1_REPS": 1,
+      "NY_PAUSA_CICLO_MS": 2000,
+      "bin_sha256": "c9dc98da770f5f8a9cacd732cedb488efb63b8f3a066736ed51c151116eda595",
+      "bytes": 2576064,
+      "sdkconfig": "f2/sdkconfig/sdkconfig-efectivo-sinespnn.txt"
+    },
+    "f2-dcache32": {
+      "fw_git": "cb2f3d0b1ed8",
+      "variante": "dcache32",
+      "NY_INVOCACIONES": 11,
+      "NY_F1_REPS": 3,
+      "NY_PAUSA_CICLO_MS": 2000,
+      "bin_sha256": "bf09514fab20f88e82704c7f925ef712a22072b1f4050eb401e25e0cbd560803",
+      "bytes": 2649200,
+      "sdkconfig": "f2/sdkconfig/sdkconfig-efectivo-dcache32.txt"
+    },
+    "f2-cpu160": {
+      "fw_git": "cb2f3d0b1ed8-dirty (dirty por docs/results; git diff cb2f3d0 -- firmware vacío)",
+      "variante": "cpu160",
+      "NY_INVOCACIONES": 11,
+      "NY_F1_REPS": 3,
+      "NY_PAUSA_CICLO_MS": 2000,
+      "bin_sha256": "1641e13035fb09fd566a4cf81114b6a0d5090a74067afc61e58c38e088c072e8",
+      "bytes": 2649168,
+      "sdkconfig": "f2/sdkconfig/sdkconfig-efectivo-cpu160.txt"
+    }
+  },
+  "hardware": {
+    "chip": "ESP32-S3 (QFN56) revisión v0.2",
+    "mac": "ac:27:6e:aa:e9:1c",
+    "puerto": "COM12"
+  },
+  "respaldo": {
+    "archivo": "respaldos-firmware/esp32s3-ac276eaae91c-2026-12-06-lab-fw.bin (fuera del repositorio)",
+    "bytes": 16777216,
+    "sha256": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "lecturas_identicas": 2,
+    "relectura_tras_restaurar_sha256": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "firmware": "neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty (3chan); arranque comprobado antes y después"
+  },
+  "uso_com12": {
+    "inicio": "2026-12-06T12:36:59-05:00",
+    "fin": "2026-12-06T13:38:23-05:00"
+  },
+  "comandos": [
+    "espflash read-flash 0 0x1000000 <respaldo> --port COM12  # dos veces",
+    "compilar.ps1 -Variante <espnn|sin_espnn|dcache32|cpu160> -Build <dir> -Lotes <lotes> -Invocaciones <3|11> -F1Reps <3|1> -F1Ciclos 1 -PausaCicloMs <5000|2000>",
+    "python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --after hard_reset write_flash @flash_args",
+    "timeout <T> espflash monitor --port COM12 --non-interactive > <config>__arranque<k>.txt  # cada apertura reinicia el chip",
+    "espflash write-bin 0x0 <respaldo> --port COM12; espflash read-flash 0 0x1000000 <verificación> --port COM12",
+    "python scripts/vision/resumir_f1_f2.py"
+  ]
+}

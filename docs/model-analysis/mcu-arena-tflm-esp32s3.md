@@ -122,7 +122,7 @@ NY,<versión>,<TIPO>,clave=valor,clave=valor,...
 
 | TIPO | Cuándo | Claves |
 |---|---|---|
-| `CABECERA` | Al inicio de cada ciclo, 6 líneas con `seccion=` | `firmware`: `fw_git`, `fw_commit`, `idf`, `compilador`. `dependencias`: `esp_tflite_micro`, `esp_nn`, `use_esp_nn`, `nn_optimizations` (1 optimizado, 0 ANSI C), `nn_skip_nudge`. `chip`: `modelo_chip`, `revision`, `nucleos`, `mac`, `flash_B`, `psram_B`. `sdkconfig`: `cpu_mhz`, `cache_datos_B`, `cache_instr_B`, `spiram`, `optimizacion`, `freertos_hz`. `arena`: `arena_B`, `arena_dir`, `arena_interna`, `arena_alineada16`, `libre_interna_B`, `libre_psram_B`. `sizeof`: tamaños de las clases del allocator y colas por defecto |
+| `CABECERA` | Al inicio de cada ciclo, 6 líneas con `seccion=` (7 desde el commit `69b3f73`) | `firmware`: `fw_git`, `fw_commit`, `idf`, `compilador`. `dependencias`: `esp_tflite_micro`, `esp_nn`, `use_esp_nn`, `nn_optimizations` (1 optimizado, 0 ANSI C), `nn_skip_nudge`. `chip`: `modelo_chip`, `revision`, `nucleos`, `mac`, `flash_B`, `psram_B`. `sdkconfig`: `cpu_mhz`, `cache_datos_B`, `cache_instr_B`, `spiram`, `optimizacion`, `freertos_hz`. `arena`: `arena_B`, `arena_dir`, `arena_interna`, `arena_alineada16`, `libre_interna_B`, `libre_psram_B`. `sizeof`: tamaños de las clases del allocator y colas por defecto. `condiciones` (desde `69b3f73`): `variante`, `nucleo`, `arena_ubicacion`, `esp_nn_doble_nucleo`, `flash_mhz`, `temp_c_inicio`, `uptime_us`, `reset_reason` (`esp_reset_reason()`), `invocaciones`, `f1`, `f1_reps`, `f1_ciclos` |
 | `MODELO` | Una vez por modelo y ciclo | `modelo`, `bytes`, `sha256` (del `.tflite` embebido, calculado en el dispositivo), `dir`, `alineado16`, `version_esquema`, `entrada_B`, `salida_ref_B` |
 | `ARENA` | Fases A y R | `modelo`, `interprete` (`MicroInterpreter` o `RecordingMicroInterpreter`), `arena_B` (reservada), `arena_used_bytes`. Solo en R: `head_B`, `cola_B`, `registro_solicitados_B`, `registro_usados_B`, `registro_asignaciones` |
 | `ASIGNACION` | Fase R, 7 líneas | `modelo`, `tipo` (`RecordedAllocationType` sin la `k`), `solicitados_B`, `usados_B`, `cuenta` |
@@ -130,15 +130,19 @@ NY,<versión>,<TIPO>,clave=valor,clave=valor,...
 | `MINIMA` | Fase M | `modelo`, `arena_minima_B`, `paso_B`, `pruebas`, `limite_inferior_falla`, `falla_con_16_B_menos`, `arena_used_bytes` (con la arena mínima) |
 | `FIN_ASIGNACION` | Fin de la parte 1 | — |
 | `SALIDA` | Primera inferencia de A y de R | `modelo`, `interprete`, `bytes`, `coincidencias`, `max_abs_dif`, `identica` (0/1), `sha256_disp`, `sha256_ref` |
-| `DATOS` | Después de `SALIDA` de A | `modelo`, `offset`, `bytes` (≤128), `hex`: salida int8 cruda del dispositivo |
-| `TIEMPO` | Fase A | `modelo`, `invocaciones`, `us_min`, `us_mediana`, `us_max`, `ciclos_min`, `ciclos_mediana`, `ciclos_max`, `salidas_identicas_entre_invocaciones` |
-| `OP` | Fase P, una por operador | `modelo`, `indice`, `op`, `ciclos` |
-| `OP_TOTAL` | Fase P | `modelo`, `operadores`, `ciclos` |
+| `DATOS` | Después de `SALIDA` de A, y en F1 solo si un caso difiere | `modelo`, `caso` (solo en F1), `offset`, `bytes` (≤128), `hex`: salida int8 cruda del dispositivo |
+| `TIEMPO` | Fase A | `modelo`, `invocaciones`, `us_min`, `us_mediana`, `us_max`, `ciclos_min`, `ciclos_mediana`, `ciclos_max`, `salidas_identicas_entre_invocaciones`. Desde `69b3f73`: `invocacion_fria_ciclos` (invocación 0), `invocacion_mas_lenta` (índice), `ciclos_por_invocacion` (lista separada por `/`) |
+| `OP` | Fase P, una por operador | `modelo`, `indice`, `op`, `ciclos`. Hasta `3d304df`, `ciclos` era la única invocación medida (en frío). Desde `69b3f73`, la fase P hace `NY_INVOCACIONES` invocaciones y `ciclos` es la **mediana en caliente** (invocaciones 1..N−1), con `ciclos_min`, `ciclos_max`, `invocaciones` y `ciclos_fria` (invocación 0) |
+| `OP_TOTAL` | Fase P | `modelo`, `operadores`, `ciclos` (suma de `ciclos` de `OP`). Desde `69b3f73`: `ciclos_fria` e `invocaciones` |
+| `CASO` | F1, una por caso, arena y repetición | `modelo`, `caso`, `orden`, `arena` (`normal`/`minima`), `rep`, `entrada_ok` (SHA-256 de la entrada cargada = `sha256_entrada` de `casos.csv`), `bytes`, `coincidencias`, `max_abs_dif`, `identica`, `sha256_disp`, `sha256_ref` |
+| `LOTE` | F1, al terminar los casos de un modelo y una arena | `modelo`, `arena`, `arena_B`, `casos`, `reps`, `validos`, `identicos` (casos válidos idénticos en todas las repeticiones), `max_abs_dif_max`, `sha256_lote_salidas_disp` (SHA-256 de las salidas concatenadas de la repetición 0; debe ser el `sha256_lote_salidas` del protocolo) |
 | `MINIMA_INVOKE` | `Invoke()` con la arena mínima | `modelo`, `arena_B`, `invoke_ok`, `identica`, `sha256_disp` |
 | `ERROR` | Cualquier fallo de una fase | `modelo`, `etapa` (p. ej., `A_AllocateTensors`), `detalle` |
-| `FIN` | Fin del ciclo | `modelos_ok`, `errores`, `duracion_us`, `libre_interna_min_B` |
+| `FIN` | Fin del ciclo | `modelos_ok`, `errores`, `duracion_us`, `libre_interna_min_B`. Desde `69b3f73`: `f1_ok` (1, 0, o −1 si F1 no se ejecutó en ese ciclo) y `temp_c_fin` |
 
-`scripts/vision/contrastar_mcu_arena.py` es el lector de referencia. Lee los archivos `results/mcu-arena-tflm-esp32s3/registros/<entorno>__<fecha>.txt` y genera los CSV. Para incorporar el formato a NEUROYAMS LAB basta con filtrar las líneas `^NY,1,` y separar los pares `clave=valor`.
+Los tipos `CASO` y `LOTE`, y las claves añadidas al final de otros tipos, no cambian la versión del formato (los lectores ignoran los tipos y las claves que no conocen). La única excepción de significado es `OP.ciclos`, que pasa de una invocación a una mediana: el lector debe distinguirlo por la presencia de `invocaciones` en la misma línea.
+
+`scripts/vision/contrastar_mcu_arena.py` es el lector de referencia del PR #68 y `scripts/vision/resumir_f1_f2.py` el de F1 y F2. Lee los archivos `results/mcu-arena-tflm-esp32s3/registros/<entorno>__<fecha>.txt` y genera los CSV. Para incorporar el formato a NEUROYAMS LAB basta con filtrar las líneas `^NY,1,` y separar los pares `clave=valor`.
 
 ## 6. Medición en el ESP32-S3
 
@@ -217,3 +221,98 @@ python scripts/vision/contrastar_mcu_arena.py
 ```
 
 Archivos de resultados en `results/mcu-arena-tflm-esp32s3/`: `registros/`, `arena-contraste.csv`, `asignaciones-contraste.csv`, `equivalencia.csv`, `tiempos.csv`, `operadores.csv`, `fixtures/`, `sdkconfig-efectivo-{espnn,ansi}.txt` y `procedencia.json`. El respaldo de la flash no se publica: solo se registran su tamaño y su SHA-256.
+
+## 9. F1 y F2 (protocolo del PR #71)
+
+**Fecha:** 6 de diciembre de 2026, de 12:36 a 13:50 (−05:00). **Issue:** #18. Es una medición en la placa de COM12, con el protocolo de `docs/model-analysis/protocolo-experimentos-fisicos.md` de la rama `investigacion/protocolo-experimentos-fisicos` (`6363783`, PR #71). Ese documento está en otra rama y por eso no se enlaza aquí.
+
+### 9.1 Firmware y lotes
+
+Cambios respecto al PR #68, commits `69b3f73` y `cb2f3d0`:
+
+- Los lotes de los 32 casos por modelo se embeben con `.incbin` (`NY_LOTES_DIR`). `herramientas/preparar_lotes.py` los prepara fuera del repositorio a partir de `results/protocolo-experimentos-fisicos/tensores` de `6363783`, extraído con `git archive`. Antes comprueba `SHA256SUMS`, el SHA-256 de cada caso contra `casos.csv` y el de cada lote contra `procedencia.json`. Los tres lotes coinciden: `34515e14…`, `ec2b5308…` y `c29e5a25…` en las entradas, y `cd41b413…`, `2973b536…` y `05315a65…` en las salidas.
+- F1 recorre los casos con las mismas `CargarEntrada()` y `Comparar()`, primero con la arena normal (245 760 B) y después con la mínima de la fase M. El dispositivo calcula el SHA-256 de la entrada cargada y lo compara con el de `casos.csv`. Los registros son `CASO` y `LOTE`, y `DATOS` solo aparece si hay discrepancia (§5).
+- F2: `NY_INVOCACIONES` es configurable. La fase P perfila todas las invocaciones y da la mediana, el mínimo y el máximo en caliente, con la invocación en frío aparte. La fase A ya no imprime dentro del bucle. Se añade `CABECERA seccion=condiciones`.
+- Con 11 invocaciones, la tabla estática de ciclos por operador desbordaba `dram0_0_seg` por 2488 B. `cb2f3d0` la pasa al heap interno.
+
+Imágenes medidas (SHA-256 del `.bin`; `sdkconfig` efectivo en `f1/sdkconfig/` y `f2/sdkconfig/`):
+
+| Imagen | Commit (`fw_git`) | Cambio respecto a la base | `NY_INVOCACIONES` | `NY_F1_REPS` | SHA-256 del `.bin` | Bytes |
+|---|---|---|---:|---:|---|---:|
+| F1 | `69b3f73b8600` | — | 3 | 3 | `f675d70c…c778` | 2 649 008 |
+| F2 base | `cb2f3d0b1ed8` | — | 11 | 3 | `da4f8b79…7fcb` | 2 649 168 |
+| F2 sin ESP-NN | `cb2f3d0b1ed8` | `CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN` no activo | 11 | 1 | `c9dc98da…a595` | 2 576 064 |
+| F2 caché de 32 KB | `cb2f3d0b1ed8` | `CONFIG_ESP32S3_DATA_CACHE_32KB=y` | 11 | 3 | `bf09514f…0803` | 2 649 200 |
+| F2 CPU a 160 MHz | `cb2f3d0b1ed8-dirty` | `CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y` | 11 | 3 | `1641e130…72e8` | 2 649 168 |
+
+El `-dirty` de la imagen de 160 MHz se debe a la documentación y los resultados que estaba editando. `git diff cb2f3d0 -- firmware` está vacío. Los diffs entre los `sdkconfig` efectivos muestran que cada variante cambia **solo** su factor.
+
+**Reinicios.** `espflash monitor --non-interactive` reinicia el chip al abrir el puerto. Cada archivo `…__arranque<k>.txt` es un arranque distinto, y se identifica por `CABECERA ciclo=1` y por `uptime_us` (≈3,14 s en el ciclo 1). Son reinicios del chip por el USB-Serial-JTAG, **no** apagados y encendidos: `reset_reason=1` es el valor que devuelve `esp_reset_reason()` y no se ha comprobado a qué causa física corresponde.
+
+### 9.2 F1: bit-exactitud con 96 casos
+
+Registros: `f1/registros/base-f1__arranque{1,2}.txt`. Resumen: `f1/casos.csv` y `f1/resumen.csv`.
+
+Configuración base: ESP-NN optimizado, 240 MHz y 64 KB de caché de datos. Son 2 arranques, en cada uno 3 `Invoke()` por caso con la arena normal y otros 3 con la mínima: 12 salidas por caso y 1152 en total.
+
+| Modelo | Casos idénticos (arena normal) | Casos idénticos (arena mínima) | Salidas idénticas | `entrada_ok` | `max_abs_dif` | SHA-256 del lote de salidas del dispositivo |
+|---|---:|---:|---:|---:|---:|---|
+| mcunet-in0 | 32/32 | 32/32 | 384/384 | 384/384 | 0 | `cd41b413…a6a501` = referencia |
+| micronets-vww2-oficial | 32/32 | 32/32 | 384/384 | 384/384 | 0 | `2973b536…1da4d8` = referencia |
+| person-detect-tflm | 32/32 | 32/32 | 384/384 | 384/384 | 0 | `05315a65…782297` = referencia |
+
+**Se acepta H1:** 96/96 casos idénticos, con `max_abs_dif=0` en las 6 repeticiones y con las dos arenas. No hubo ninguna línea `DATOS` de F1. F1 se repitió además en cada arranque de F2 (§9.3, columna F1), siempre con el mismo resultado. Alcance, según el protocolo: con 0 fallos en las 48 entradas aleatorias de rango completo, la cota superior al 95 % de la probabilidad de fallo por entrada uniforme es de ≈ 6 % (regla del tres). **No demuestra la bit-exactitud con cualquier entrada.**
+
+### 9.3 F2: tiempo por operador con un factor cada vez
+
+Registros: `f2/registros/<n>-<configuración>__arranque<k>.txt`. Resumen: `f2/resumen.csv`, `f2/tiempos.csv`, `f2/operadores.csv`, `f2/ratio-por-operador.csv` y `f2/f1/`.
+
+Orden de la sesión, de 12:45 a 13:35: base al inicio, sin ESP-NN, caché de datos de 32 KB, CPU a 160 MHz y base al final. Se usaron 11 `Invoke()` por modelo y ciclo en la fase A (tiempo total) y otras 11 en la fase P (perfil por operador), con la entrada `a00`. Las configuraciones, salvo la que no usa ESP-NN, tienen 3 arranques de 3 a 5 ciclos. F1 se repite en el ciclo 1 de cada arranque. Todo es medición en la placa.
+
+| Configuración | Modelo | Ciclos de CPU (mediana en caliente) | µs (mediana) | Cociente frente a la base inicial | Invocación 0 más lenta | Arena: `arena_used_bytes()` / *head* / mínima (B) | F1 (casos × arenas × arranques) |
+|---|---|---:|---:|---:|---|---|---|
+| Base (inicio) | mcunet-in0 | 13 033 032 | 54 306 | 1 | 9/9 | 164 044 / 87 040 / 164 048 | 192/192 |
+| | micronets-vww2-oficial | 12 702 417 | 52 928 | 1 | 9/9 | 107 420 / 68 624 / 107 424 | 192/192 |
+| | person-detect-tflm | 8 345 484 | 34 773 | 1 | 9/9 | 101 020 / 73 904 / 101 024 | 192/192 |
+| Sin ESP-NN | mcunet-in0 | 708 727 922 | 2 953 034 | 54,38 | 1/1 | 163 868 / 87 040 / 163 872 | 64/64 |
+| | micronets-vww2-oficial | 350 406 989 | 1 460 030 | 27,59 | 1/1 | 66 476 / 27 904 / 66 480 | 64/64 |
+| | person-detect-tflm | 771 028 226 | 3 212 619 | 92,39 | 1/1 | 82 300 / 55 296 / 82 304 | 64/64 |
+| Caché de datos de 32 KB | mcunet-in0 | 13 097 142 | 54 572 | 1,0049 | 9/9 | igual que la base | 192/192 |
+| | micronets-vww2-oficial | 12 708 303 | 52 952 | 1,0005 | 9/9 | igual que la base | 192/192 |
+| | person-detect-tflm | 8 361 777 | 34 842 | 1,0020 | 9/9 | igual que la base | 192/192 |
+| CPU a 160 MHz | mcunet-in0 | 10 894 905 | 68 094 | 0,8359 | 13/13 | igual que la base | 192/192 |
+| | micronets-vww2-oficial | 12 440 105 | 77 752 | 0,9793 | 13/13 | igual que la base | 192/192 |
+| | person-detect-tflm | 7 769 097 | 48 558 | 0,9309 | 13/13 | igual que la base | 192/192 |
+| Base (final) | los tres | 13 033 032 / 12 702 417 / 8 345 490 | 54 305 / 52 928 / 34 774 | 1,0000 | 9/9 | igual que la base | 192/192 |
+
+**Resultados por hipótesis:**
+
+- **Deriva.** La base final repite la inicial: ciclos por operador idénticos en todos los operadores que suman más del 1 % (cociente 1,0000) y ciclos totales iguales hasta en 6 ciclos de CPU. La temperatura del sensor interno estuvo entre 37,5 y 43,5 °C en F2 (y entre 35,5 y 40,5 °C en F1).
+- **H2a, dispersión: se acepta.** En la base, el coeficiente de variación de la mediana por operador entre ciclos y arranques es como máximo del 0,033 % en los operadores que suman más del 1 % de los ciclos. El rango relativo entre invocaciones en caliente dentro de un ciclo es como máximo del 0,22 %. Ambos quedan por debajo del 1 %. El firmware no imprime cada invocación por operador, solo la mediana, el mínimo y el máximo, así que el coeficiente entre invocaciones individuales no se calculó; el rango lo acota.
+- **H2a, caché fría: se acepta.** La invocación 0 es la más lenta en 9/9 ciclos por modelo en la base y en todas las demás configuraciones. En la base supera a la mediana en caliente en un 0,97 %, 0,95 % y 1,80 %. Esto confirma la hipótesis de la §3.3 del protocolo: la fase P del PR #68, de una sola invocación, medía en frío.
+- **H2b, frecuencia: se rechaza H0 en todos los operadores que suman más del 1 % de los ciclos.** Ninguno tiene |r − 1| < 2·CV, con r = ciclos(240 MHz)/ciclos(160 MHz). A 240 MHz cada operador gasta **más** ciclos: r va de 1,004 a 1,41 (mediana 1,155) en mcunet-in0, de 1,0005 a 1,044 en micronets-vww2-oficial y de 1,0 a 1,32 en person-detect-tflm. Los cocientes mayores son los de las últimas CONV_2D de mcunet-in0 (índices 97 y 99, con r ≈ 1,40-1,41) y de person-detect-tflm (24 y 26, con r ≈ 1,27-1,32). Esto es coherente con H1, una latencia fija en ns de la memoria externa, pero no la demuestra: no se midió dónde está cada acceso. En tiempo real, pasar de 160 a 240 MHz (×1,5) acelera `Invoke()` ×1,254, ×1,469 y ×1,396.
+- **H2c, caché de datos de 32 KB.** Los ciclos totales suben un 0,49 %, un 0,05 % y un 0,20 %, y ningún operador relevante cambia más del 1,9 % (CONV_2D 97 de mcunet-in0: +1,88 %). La arena coincide al byte con la predicción de la §3.1 del protocolo (*head* de 32 KB = 87 040, 68 624 y 73 904 B), y F1 da 192/192.
+- **H2g, sin ESP-NN, con los kernels de referencia de TFLM.** `Invoke()` es entre 27,6 y 92,4 veces más lento. El *head* coincide al byte con `arena_greedy_sin_scratch_B` del PR #59 (87 040, 27 904 y 55 296 B), igual que la variante ANSI C en QEMU. Para la arena total no había predicción publicada: es de 163 868, 66 476 y 82 300 B. En micronets-vww2-oficial son 16 B menos que en ANSI C en QEMU (66 492 B), una diferencia sin explicar. F1 da 64/64 con una repetición por caso. **Hallazgo medido, causa no investigada:** el SOFTMAX de 2 elementos de person-detect-tflm cuesta 85 470 ciclos con ESP-NN y 3 668 con TFLM, 23 veces menos.
+
+**Desviaciones del protocolo:**
+
+- Sin ESP-NN, cada ciclo con F1 dura 681 s. Por eso se midió **un solo arranque**, con `NY_F1_REPS=1`. Durante el ciclo 2 de ese arranque, a las 13:15, `espflash monitor` terminó con `The device does not recognize the command. (os error 22)`. La captura siguiente sin reinicio muestra el firmware de nuevo en `ciclo=1`: **el chip se reinició por una causa no identificada**, sin `Guru Meditation` en lo capturado. Su `reset_reason` se perdió, y la captura parcial se conserva en `…__arranque2-reinicio-inesperado-captura-parcial.txt`. Solo cuenta el ciclo 1 completo.
+- No se midieron H2d (núcleo 1), H2e (arena en PSRAM), H2f (ANSI C en la placa) ni H2h (doble núcleo), ni F3.
+- Un único `uptime_us` de ≈3,14 s por arranque y `reset_reason=1` en todos ellos identifican los arranques. No son apagados y encendidos.
+
+### 9.4 Respaldo y restauración
+
+- **Antes de empezar,** la placa tenía el firmware de NEUROYAMS LAB de 3chan, que al arrancar imprimía `neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo`. Se leyeron los 16 MB dos veces (12:37-12:39) a `respaldos-firmware/esp32s3-ac276eaae91c-2026-12-06-lab-fw.bin`, fuera del repositorio, y las dos lecturas dieron el mismo SHA-256, `9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1`.
+- **Al terminar,** a las 13:36, se ejecutó `espflash write-bin 0x0` con ese respaldo. La relectura completa dio el mismo SHA-256 y es idéntica byte a byte. Tras el reinicio, la placa vuelve a imprimir `neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo` (`f2/registros/firmware-lab-3chan/`).
+- COM12 se usó de 12:36 a 13:38 (−05:00).
+
+### 9.5 No demostrado
+
+- La bit-exactitud con entradas distintas de los 96 casos: la cota al 95 % es de ≈6 % por entrada uniforme.
+- H2d, H2e, H2f, H2h y F3.
+- La causa del reinicio inesperado sin ESP-NN.
+- La causa de que el SOFTMAX de ESP-NN sea más lento.
+- La causa física de la diferencia de ciclos entre 160 y 240 MHz.
+- La diferencia de 16 B de arena entre sin ESP-NN y ANSI C en micronets-vww2-oficial.
+- Más de un arranque sin ESP-NN.
+

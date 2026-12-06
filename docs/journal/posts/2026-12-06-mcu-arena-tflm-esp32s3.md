@@ -29,3 +29,10 @@ date: 2026-12-06
 - Hay una sola entrada por modelo: la equivalencia byte a byte no demuestra que ESP-NN sea bit-exacto con cualquier entrada.
 - Son tres modelos; no se extrapola a los otros 15 de los PR #59 y #64.
 - Próximo paso propuesto (pendiente de decisión del equipo): repetir la medición con los otros modelos de los PR #59 y #64 que quepan en RAM interna y con varias entradas por modelo.
+
+## F1 y F2 en la placa (tarde del 2026-12-06, Issue #18)
+
+- **F1 (protocolo del PR #71):** 96/96 casos idénticos byte a byte (`max_abs_dif=0`) con la arena normal y con la mínima, en 2 arranques con 3 repeticiones. El SHA-256 de los lotes de salidas del dispositivo es igual al de la referencia. F1 se repitió en todas las configuraciones de F2, incluida la que no usa ESP-NN, siempre con 0 discrepancias.
+- **F2:** se midieron la base (al inicio y al final, sin deriva), sin ESP-NN (entre 27,6 y 92,4 veces más lento), la caché de datos de 32 KB (de +0,05 % a +0,49 % de ciclos) y la CPU a 160 MHz (a 240 MHz cada operador gasta entre un 0 % y un 41 % más de ciclos). La invocación en frío es la más lenta en todos los ciclos.
+- **Respaldo del firmware de NEUROYAMS LAB:** SHA-256 `9d355683…97f1`, con dos lecturas idénticas. Al restaurarlo, la relectura es idéntica y la placa vuelve a imprimir `neuroyams-lab-fw-idf 0.2.0 … listo`.
+- **Pendiente:** H2d-H2h, F3, la causa de un reinicio inesperado sin ESP-NN y la del SOFTMAX de ESP-NN, 23 veces más lento que el de TFLM en person-detect-tflm.
