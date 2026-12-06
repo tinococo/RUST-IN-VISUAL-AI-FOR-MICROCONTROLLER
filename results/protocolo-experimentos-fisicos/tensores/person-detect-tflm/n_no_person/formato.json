@@ -1,0 +1,1 @@
+{"entrada": {"forma": [1, 96, 96, 1], "dtype": "int8"}, "salida": {"forma": [1, 2], "dtype": "int8", "valores": [77, -77]}}
