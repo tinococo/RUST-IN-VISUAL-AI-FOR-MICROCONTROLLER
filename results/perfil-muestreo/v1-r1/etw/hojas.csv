@@ -1,0 +1,799 @@
+funcion,muestras,fraccion,ic95_inf,ic95_sup
+fma_mmm_f32_8x8_0_21_20,40174,0.34863,0.34588,0.35138
+<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colInput as tract_linalg::frame::mmm::input_store::MMMInputValue>::panel_bytes,16291,0.14137,0.13936,0.14339
+fma_mmm_f32_16x6_0_21_20,16109,0.13980,0.13779,0.14180
+<tract_core::ops::cnn::maxpool::OptMaxPool as tract_core::ops::EvalOp>::eval,7316,0.06349,0.06208,0.06490
+fma_sigmoid_f32_0_21_20,3728,0.03235,0.03133,0.03337
+[vcruntime140.dll]memcpy_repmovs_Intel,2800,0.02430,0.02341,0.02519
+[vcruntime140.dll]memcpy_avx_ermsb_Intel,2798,0.02428,0.02339,0.02517
+[ntoskrnl.exe]KiPageFault,2283,0.01981,0.01901,0.02062
+"<std::thread::local::LocalKey<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>::with::<tract_linalg::frame::unicast::unicast_with_alignment<f32, <tract_linalg::frame::unicast::UnicastImpl<tract_linalg::generic::unicast::SUnicastMul4, f32> as tract_linalg::frame::unicast::Unicast<f32>>::run::{closure#0}>::{closure#0}, ()>",2128,0.01847,0.01769,0.01924
+fma_mmm_f32_24x4_0_21_20,2041,0.01771,0.01695,0.01847
+"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::iterators::lanes::Lanes<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::zip_mut_with_by_rows<f32, ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::assign<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, ndarray::ViewRepr<&f32>>::{closure#0}>::{closure#0}>",1368,0.01187,0.01125,0.01250
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",1348,0.01170,0.01108,0.01232
+[ntoskrnl.exe]MiInsertPageInFreeOrZeroedList,901,0.00782,0.00731,0.00833
+[ntoskrnl.exe]MiInitializePfn,847,0.00735,0.00686,0.00784
+[ntoskrnl.exe]MmAccessFault,840,0.00729,0.00680,0.00778
+[nvlddmkm.sys],713,0.00619,0.00573,0.00664
+[ntoskrnl.exe]ExpInterlockedPopEntrySListFault,707,0.00614,0.00568,0.00659
+[ntoskrnl.exe]MiDecommitAddToList,550,0.00477,0.00437,0.00517
+[ntdll.dll]__memset_spec_avx_ermsb_repmovsb,495,0.00430,0.00392,0.00467
+[ntoskrnl.exe]MiGetPageChain,481,0.00417,0.00380,0.00455
+[ntoskrnl.exe]MiAddWorkingSetEntries,445,0.00386,0.00350,0.00422
+[ntdll.dll]RtlpLowFragHeapAllocFromContext,359,0.00312,0.00279,0.00344
+[ntoskrnl.exe]MiCoalesceFreeSmallPages,357,0.00310,0.00278,0.00342
+[ntoskrnl.exe]KeZeroPages,344,0.00299,0.00267,0.00330
+[ntoskrnl.exe]MiTerminateWsle,338,0.00293,0.00262,0.00325
+"<tract_core::plan::SimpleState<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>, &tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>>::do_exec_plan_with_eval::<tract_core::plan::eval<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>, anyhow::Error>",308,0.00267,0.00237,0.00297
+tract_linalg::frame::mmm::input_store::impl$7::panel_bytes,246,0.00213,0.00187,0.00240
+"<tract_linalg::frame::mmm::scratch::TLS::{K#0}::{closure#0} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>,)>>::call_once (.llvm.10061227899926834429)",245,0.00213,0.00186,0.00239
+tract_core::ops::cnn::patches::Scanner::next,203,0.00176,0.00152,0.00200
+[ntoskrnl.exe]MiUserFault,197,0.00171,0.00147,0.00195
+[ntoskrnl.exe]MiConvertLargeActivePageToChain,195,0.00169,0.00145,0.00193
+<tract_linalg::frame::mmm::scratch::TLSScratch>::sync::<f32>,194,0.00168,0.00145,0.00192
+[ntoskrnl.exe]MiGetPage,185,0.00161,0.00137,0.00184
+[ntoskrnl.exe]MiZeroFault,184,0.00160,0.00137,0.00183
+[ntoskrnl.exe]MiResolvePrivateZeroFault,168,0.00146,0.00124,0.00168
+[ntoskrnl.exe]MiConvertLockedSmallPageToLarge,164,0.00142,0.00121,0.00164
+[ntoskrnl.exe]MiUpdateLargePageCandidateValue,163,0.00141,0.00120,0.00163
+[ntoskrnl.exe]MiDecommitPrivatePageTail,157,0.00136,0.00115,0.00158
+[ntdll.dll]RtlFreeHeap,155,0.00135,0.00113,0.00156
+[ntoskrnl.exe]MiUnlockWorkingSetShared,152,0.00132,0.00111,0.00153
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<16, 6, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",144,0.00125,0.00105,0.00145
+[ntoskrnl.exe]MiCompletePrivateZeroFault,142,0.00123,0.00103,0.00143
+[ntoskrnl.exe]MiRemoveWsleList,132,0.00115,0.00095,0.00134
+tract_core::ops::cnn::conv::lazy_im2col::impl$11::k,120,0.00104,0.00086,0.00123
+[ntoskrnl.exe]MiDeleteClusterPage,116,0.00101,0.00082,0.00119
+"<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32> as tract_linalg::frame::mmm::MatMatMul>::run_with_scratch_space",114,0.00099,0.00081,0.00117
+[ntoskrnl.exe]MiAllocateWsle,107,0.00093,0.00075,0.00110
+[ntoskrnl.exe]MiFastLockLeafPageTable,107,0.00093,0.00075,0.00110
+[ntoskrnl.exe]MiDecommitFreePage,92,0.00080,0.00064,0.00096
+[ntoskrnl.exe]MiZeroPhysicalPage,91,0.00079,0.00063,0.00095
+[IntcAudioBus.sys],91,0.00079,0.00063,0.00095
+[ntdll.dll]RtlpCreateSplitBlock,87,0.00075,0.00060,0.00091
+[ntoskrnl.exe]MiUpdatePageTableUseCount,87,0.00075,0.00060,0.00091
+[ntoskrnl.exe]MiUnlinkFreeOrZeroedPage,82,0.00071,0.00056,0.00087
+[ntoskrnl.exe]ExpInterlockedPopEntrySListEnd,78,0.00068,0.00053,0.00083
+"<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<f32, core::iter::adapters::copied::copy_fold<f32, f32, <f32 as core::iter::traits::accum::Sum>::sum<core::iter::adapters::copied::Copied<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>>::{closure#0}>::{closure#0}>",74,0.00064,0.00050,0.00079
+[dxgmms2.sys],63,0.00055,0.00041,0.00068
+[ntoskrnl.exe]MiGetPerfectColorHeadPage,60,0.00052,0.00039,0.00065
+"<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<&f32, core::iter::traits::iterator::Iterator::max_by::fold<&f32, tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#0}>::{closure#0}>",58,0.00050,0.00037,0.00063
+<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,57,0.00049,0.00037,0.00062
+[ntoskrnl.exe]MiReleaseFaultState,56,0.00049,0.00036,0.00061
+[ntoskrnl.exe]MiDeleteVa,55,0.00048,0.00035,0.00060
+<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,55,0.00048,0.00035,0.00060
+<tract_core::ops::matmul::optimized::ProtoFusedSpec>::resolve_trivial,54,0.00047,0.00034,0.00059
+[ntdll.dll]RtlTryEnterCriticalSection,52,0.00045,0.00033,0.00057
+tract_linalg::x86_64_fma::mmm::sys_fma_mmm_f32_8x8::rusty,52,0.00045,0.00033,0.00057
+<tract_core::ops::nn::softmax::Softmax as tract_core::ops::EvalOp>::eval,49,0.00043,0.00031,0.00054
+"<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>::run",47,0.00041,0.00029,0.00052
+<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::default_strides,46,0.00040,0.00028,0.00051
+[ntoskrnl.exe]MiDeleteVaDirect,46,0.00040,0.00028,0.00051
+[ntoskrnl.exe]MiReplenishPageSlist,45,0.00039,0.00028,0.00050
+<&[usize] as ndarray::dimension::conversion::IntoDimension>::into_dimension,42,0.00036,0.00025,0.00047
+[ntoskrnl.exe]KscpCfgDispatchUserCallTargetEsSmep,41,0.00036,0.00025,0.00046
+[ntoskrnl.exe]MiMapPageInHyperSpaceWorker,40,0.00035,0.00024,0.00045
+[ntoskrnl.exe]KiInterruptSubDispatchNoLockNoEtw,39,0.00034,0.00023,0.00044
+[ntoskrnl.exe]KiExecuteAllDpcs,38,0.00033,0.00022,0.00043
+[ntoskrnl.exe]KeClockInterruptNotify,37,0.00032,0.00022,0.00042
+[ntdll.dll]RtlpInsertFreeBlock,37,0.00032,0.00022,0.00042
+[ntdll.dll]RtlpAllocateNTHeapInternal,36,0.00031,0.00021,0.00041
+[kernel32.dll]~GetProcessHeap,36,0.00031,0.00021,0.00041
+<tract_core::ops::change_axes::IntoShape as tract_core::ops::EvalOp>::eval,35,0.00030,0.00020,0.00040
+[ntoskrnl.exe]MiFlushTbList,34,0.00030,0.00020,0.00039
+[ntdll.dll]RtlpAllocateHeap,32,0.00028,0.00018,0.00037
+[ntoskrnl.exe]__memset_spec_ermsb,32,0.00028,0.00018,0.00037
+[ntoskrnl.exe]__security_check_cookie,27,0.00023,0.00015,0.00032
+[ntoskrnl.exe]ExAllocateHeapPool,27,0.00023,0.00015,0.00032
+[ntoskrnl.exe]MiDecommitFreePagesTail,26,0.00023,0.00014,0.00031
+[ntoskrnl.exe]MiInsertTbFlushEntry,26,0.00023,0.00014,0.00031
+"<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#2}>::{closure#0}>::{closure#0}>::{closure#0}>",26,0.00023,0.00014,0.00031
+[ntoskrnl.exe]KiDeferredReadySingleThread,26,0.00023,0.00014,0.00031
+<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,26,0.00023,0.00014,0.00031
+[ntdll.dll]RtlAllocateHeap,25,0.00022,0.00013,0.00030
+[ntdll.dll]RtlpFindEntry,25,0.00022,0.00013,0.00030
+[ntoskrnl.exe]RtlpInterlockedPushEntrySList,25,0.00022,0.00013,0.00030
+[ntoskrnl.exe]EtwpLogKernelEvent,25,0.00022,0.00013,0.00030
+<tract_core::ops::matmul::optimized::ProtoFusedSpec>::resolve,25,0.00022,0.00013,0.00030
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<24, 4, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",24,0.00021,0.00012,0.00029
+[ntdll.dll]RtlpCoalesceFreeBlocks,24,0.00021,0.00012,0.00029
+[ntoskrnl.exe]MiDecommitPages,24,0.00021,0.00012,0.00029
+<tract_linalg::frame::mmm::storage::OutputStore>::set_from_tile (.llvm.16770971870121301452),24,0.00021,0.00012,0.00029
+[ntoskrnl.exe]MiLocateAddress,23,0.00020,0.00012,0.00028
+<tract_data::tensor::Tensor>::uninitialized_aligned_dt,23,0.00020,0.00012,0.00028
+[intelppm.sys],23,0.00020,0.00012,0.00028
+[ntoskrnl.exe]SwapContext,23,0.00020,0.00012,0.00028
+<smallvec::SmallVec<[tract_core::value::TValue; 4]> as core::ops::drop::Drop>::drop,22,0.00019,0.00011,0.00027
+"<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#1}>::{closure#0}>::{closure#0}>::{closure#0}>",22,0.00019,0.00011,0.00027
+[ntoskrnl.exe]KeSetEvent,21,0.00018,0.00010,0.00026
+"<tract_linalg::frame::mmm::kernel::DynKernel<24, 4, f32> as tract_linalg::frame::mmm::MatMatMul>::run_with_scratch_space",21,0.00018,0.00010,0.00026
+[ntoskrnl.exe]MiDispatchFault,20,0.00017,0.00010,0.00025
+[ntoskrnl.exe]MiLockVadTree,20,0.00017,0.00010,0.00025
+"core::any::impl$0::type_id<alloc::boxed::Box<dyn$<tract_linalg::frame::mmm::input_store::MMMInputValue>,alloc::alloc::Global> >",20,0.00017,0.00010,0.00025
+<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,20,0.00017,0.00010,0.00025
+[ntoskrnl.exe]KiSystemServiceUser,20,0.00017,0.00010,0.00025
+<tract_core::ops::nn::Sigmoid as tract_core::ops::element_wise::ElementWiseMiniOp>::eval_in_place,20,0.00017,0.00010,0.00025
+[ntdll.dll]RtlpFreeHeap,19,0.00016,0.00009,0.00024
+[ucrtbase.dll]~expf,19,0.00016,0.00009,0.00024
+<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval,19,0.00016,0.00009,0.00024
+<tract_core::ops::cnn::patches::PatchSpec>::into_patch,19,0.00016,0.00009,0.00024
+"<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, i32> as tract_linalg::frame::mmm::MatMatMul>::packings",19,0.00016,0.00009,0.00024
+[ntoskrnl.exe]MiResolveDemandZeroFault,18,0.00016,0.00008,0.00023
+<alloc::boxed::Box<dyn tract_core::ops::TypedOp> as core::convert::AsRef<dyn tract_core::ops::Op>>::as_ref,18,0.00016,0.00008,0.00023
+[ntoskrnl.exe]KeCheckAndApplyBamQos,18,0.00016,0.00008,0.00023
+[vcruntime140.dll]memcpy$thunk$10901767301887916580,18,0.00016,0.00008,0.00023
+[ntoskrnl.exe]MiGetLargePage,18,0.00016,0.00008,0.00023
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::for_border_tile::<tract_linalg::frame::mmm::kernel::DynKernel<24, 4, f32>>",18,0.00016,0.00008,0.00023
+[ntoskrnl.exe]MiDecommitPagesCoalesce,18,0.00016,0.00008,0.00023
+"<ndarray::iterators::Baseiter<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new (.llvm.5920188072248907795)",17,0.00015,0.00008,0.00022
+<tract_core::ops::cnn::pools::SymbolicPoolGeometry as tract_core::late_bind::ResolveTo<tract_core::ops::cnn::pools::ConcretePoolGeometry>>::resolve,16,0.00014,0.00007,0.00021
+"<tract_linalg::frame::element_wise::ElementWiseImpl<tract_linalg::x86_64_fma::fma_sigmoid_f32, f32> as tract_linalg::frame::element_wise::ElementWise<f32>>::run",16,0.00014,0.00007,0.00021
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::for_border_tile::<tract_linalg::frame::mmm::kernel::DynKernel<16, 6, f32>>",16,0.00014,0.00007,0.00021
+[ntdll.dll]RtlQueryPerformanceCounter,16,0.00014,0.00007,0.00021
+"<&mut ndarray::ArrayBase<ndarray::ViewRepr<&mut u64>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as ndarray::zip::ndproducer::IntoNdProducer>::into_producer",16,0.00014,0.00007,0.00021
+[ntoskrnl.exe]KiDpcInterrupt,16,0.00014,0.00007,0.00021
+"<tract_linalg::frame::mmm::kernel::DynKernel<16, 6, f32> as tract_linalg::frame::mmm::MatMatMul>::run_with_scratch_space",15,0.00013,0.00006,0.00020
+tract_linalg::frame::pack::pack_mn_major::<[u8; 16]>,15,0.00013,0.00006,0.00020
+tract_data::tensor::compute_natural_stride_to,15,0.00013,0.00006,0.00020
+[ntdll.dll]RtlpSubSegmentInitialize,15,0.00013,0.00006,0.00020
+"core::iter::adapters::flatten::impl$3::next<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<alloc::vec::into_iter::IntoIter<usize,alloc::alloc::Global> >,tract_core::ops::cnn::patches::impl$1::into_patch::closure$3::closure_env$0>,tract_core::ops::cnn::patches::impl$1::into_patch::closure_env$3>",15,0.00013,0.00006,0.00020
+[ntoskrnl.exe]MiResolvePageTablePage,14,0.00012,0.00006,0.00019
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.6978584101967487784),14,0.00012,0.00006,0.00019
+tract_linalg::multithread::current_tract_executor,14,0.00012,0.00006,0.00019
+<tract_core::ops::cnn::pools::PoolSpec>::compute_geo,14,0.00012,0.00006,0.00019
+[ntoskrnl.exe]PpmUpdatePerformanceFeedback,14,0.00012,0.00006,0.00019
+tract_linalg::frame::pack::PackedFormat::pack_t<f32>,13,0.00011,0.00005,0.00017
+<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,13,0.00011,0.00005,0.00017
+[ntoskrnl.exe]MI_READ_PTE_LOCK_FREE,13,0.00011,0.00005,0.00017
+tract_linalg::x86_64_fma::mmm::sys_fma_mmm_f32_16x6::rusty,13,0.00011,0.00005,0.00017
+ndarray::zip::array_layout::<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>,13,0.00011,0.00005,0.00017
+__rustc::__rdl_alloc,13,0.00011,0.00005,0.00017
+[ntoskrnl.exe]KiDpcInterruptBypass,13,0.00011,0.00005,0.00017
+tract_core::ops::cnn::pools::impl$3::clone,13,0.00011,0.00005,0.00017
+[ntoskrnl.exe]ExFreeHeapPool,13,0.00011,0.00005,0.00017
+[ntoskrnl.exe]KiInterruptSubDispatch,13,0.00011,0.00005,0.00017
+[ntoskrnl.exe]ExReleaseSpinLockSharedFromDpcLevel,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]MiGetPerfectFreeOrZeroPage,12,0.00010,0.00005,0.00016
+<tract_data::dim::tree::TDim>::reduce,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]MiPteInShadowRange,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]MiComputeZeroClusterMaximum,12,0.00010,0.00005,0.00016
+"<ndarray::iterators::Baseiter<i64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new (.llvm.11783737391581733886)",12,0.00010,0.00005,0.00016
+<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.7131955296600133709),12,0.00010,0.00005,0.00016
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::prepare::<tract_linalg::frame::mmm::kernel::DynKernel<24, 4, f32>>",12,0.00010,0.00005,0.00016
+<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::is_contiguous (.llvm.11783737391581733886),12,0.00010,0.00005,0.00016
+<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]MiCommitPageTablesForVad,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]KiHeteroIdleSetReduction,12,0.00010,0.00005,0.00016
+[ntoskrnl.exe]EtwpReserveTraceBuffer,12,0.00010,0.00005,0.00016
+std::sys::alloc::windows::process_heap_alloc,11,0.00010,0.00004,0.00015
+[ntdll.dll]RtlpHeapRemoveListEntry,11,0.00010,0.00004,0.00015
+[ntoskrnl.exe]KeQueryPerformanceCounter,11,0.00010,0.00004,0.00015
+"<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::map_inplace::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#1}>::{closure#0}>",11,0.00010,0.00004,0.00015
+<tract_core::ops::matmul::pack::DynPackedOpaqueFact as tract_data::opaque::OpaqueFact>::clarify_dt_shape (.llvm.15327878042729176293),11,0.00010,0.00004,0.00015
+"ndarray::iterators::impl$13::next<f32,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >",11,0.00010,0.00004,0.00015
+[dxgkrnl.sys],11,0.00010,0.00004,0.00015
+[ntoskrnl.exe]KzRaiseIrql,11,0.00010,0.00004,0.00015
+<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col as tract_core::ops::EvalOp>::eval,11,0.00010,0.00004,0.00015
+[ntoskrnl.exe]KiQuantumEnd,11,0.00010,0.00004,0.00015
+[ntoskrnl.exe]MiCommitExistingVad,10,0.00009,0.00003,0.00014
+"<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::map_inplace::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#2}>::{closure#0}>",10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]MiLockWorkingSetShared,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]MiMakeSystemAddressValid,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]MiConvertFaultStatus,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]KiAbEntryFreeAndEnableInterrupts,10,0.00009,0.00003,0.00014
+<tract_core::ops::math::Mul as tract_core::ops::binary::BinMiniOp>::eval_in_a,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]MiTryLocateWsle,10,0.00009,0.00003,0.00014
+<alloc::vec::Vec<core::option::Option<smallvec::SmallVec<[tract_core::value::TValue; 4]>>>>::extend_with,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]HalpInterruptSendIpi,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]KiDispatchInterrupt,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]PpmEventTraceCoreParkingSelectionEx,10,0.00009,0.00003,0.00014
+[ntdll.dll]RtlGetCurrentServiceSessionId,10,0.00009,0.00003,0.00014
+<tract_core::ops::cnn::pools::PoolSpec>::output_shape::<tract_data::dim::tree::TDim>,10,0.00009,0.00003,0.00014
+"ndarray::ArrayBase::zip_mut_with<f32,ndarray::ViewRepr<ref_mut$<f32> >,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>,f32,ndarray::ViewRepr<ref$<f32> >,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>,ndarray::impl_methods::impl$0::assign::closure_env$0<f32,ndarray::ViewRepr<ref_mut$<f32> >,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>,ndarray::ViewRepr<ref$<f32> > > >",10,0.00009,0.00003,0.00014
+<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as core::ops::index::IndexMut<usize>>::index_mut,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]KiInsertQueueDpc,10,0.00009,0.00003,0.00014
+[ntoskrnl.exe]KiCheckForSListAddress,9,0.00008,0.00003,0.00013
+<tract_core::ops::cnn::deconv::deconv::Deconv as tract_core::ops::Op>::same_as (.llvm.7537778136690484175),9,0.00008,0.00003,0.00013
+<tract_core::ops::binary::OptBinByScalar as tract_core::ops::EvalOp>::eval,9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]KiSearchForNewThreadsForRescheduleContext,9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]MiCountWslesInPageTableRange,9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]MiWorkingSetVeryLarge,9,0.00008,0.00003,0.00013
+"<ndarray::ArrayBase<ndarray::data_repr::OwnedRepr<f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::uninit::<&[usize]>",9,0.00008,0.00003,0.00013
+"[ntoskrnl.exe]KiCopyAffinityEx(struct _KAFFINITY_EX *, unsigned short, struct _KAFFINITY_EX *)",9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]KiProcessThreadWaitList,9,0.00008,0.00003,0.00013
+"<smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]> as core::iter::traits::collect::Extend<tract_data::dim::tree::TDim>>::extend::<core::iter::adapters::map::Map<smallvec::IntoIter<[tract_core::ops::cnn::padding::ComputedPaddedDim<tract_data::dim::tree::TDim>; 4]>, <tract_core::ops::cnn::pools::PoolSpec>::output_shape<tract_data::dim::tree::TDim>::{closure#0}>>",9,0.00008,0.00003,0.00013
+<tract_data::tensor::Tensor>::from_datum::<f32>,9,0.00008,0.00003,0.00013
+[ntdll.dll]RtlLeaveCriticalSection,9,0.00008,0.00003,0.00013
+[vcruntime140.dll]memmove,9,0.00008,0.00003,0.00013
+"<alloc::vec::Vec<usize> as alloc::vec::spec_from_iter::SpecFromIter<usize, core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::slice::iter::Iter<usize>, core::slice::iter::Iter<(usize, usize)>>, <tract_core::ops::array::pad::Pad>::eval_t<u64>::{closure#0}>>>::from_iter",9,0.00008,0.00003,0.00013
+<tract_data::tensor::Tensor>::from_datum::<tract_data::opaque::Opaque>,9,0.00008,0.00003,0.00013
+"<tract_core::ops::nn::data_formats::DataFormat>::shape::<usize, smallvec::SmallVec<[usize; 4]>>",9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]MiIsVadLargePrivate,9,0.00008,0.00003,0.00013
+core::ptr::drop_glue<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colInput>,9,0.00008,0.00003,0.00013
+<smallvec::SmallVec<[usize; 4]> as core::iter::traits::collect::Extend<usize>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<usize>>>,9,0.00008,0.00003,0.00013
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::prepare::<tract_linalg::frame::mmm::kernel::DynKernel<64, 1, f32>>",9,0.00008,0.00003,0.00013
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.14401015316420216483),9,0.00008,0.00003,0.00013
+tract_linalg::frame::mmm::storage::OutputStoreSpec::wrap,9,0.00008,0.00003,0.00013
+[ntoskrnl.exe]ExFreePoolWithTag,8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]MiGetUltraMapping,8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]KeAbPreAcquire,8,0.00007,0.00002,0.00012
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::prepare::<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32>>",8,0.00007,0.00002,0.00012
+core::any::impl$0::type_id<tract_linalg::frame::pack::PackedFormat>,8,0.00007,0.00002,0.00012
+<tract_core::ops::cnn::maxpool::MaxPool as tract_core::ops::EvalOp>::eval,8,0.00007,0.00002,0.00012
+ndarray::dimension::dimension_trait::Dimension::_fastest_varying_stride_order<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,8,0.00007,0.00002,0.00012
+ndarray::dimension::move_min_stride_axis_to_last::<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> (.llvm.11783737391581733886),8,0.00007,0.00002,0.00012
+<tract_core::ops::source::TypedSource as core::any::Any>::type_id (.llvm.15433794606686810717),8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]KiCallInterruptServiceRoutine,8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]MiIncreaseUsedPtes,8,0.00007,0.00002,0.00012
+"core::ops::function::FnOnce::call_once<tract_core::ops::math::impl$12::eval_in_a::closure_env$0,tuple$<ref_mut$<f32>,ref$<f32>,ref$<f32> > >",8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]MiReducePteUseCount,8,0.00007,0.00002,0.00012
+tract_core::ops::matmul::pack::impl$2::as_op,8,0.00007,0.00002,0.00012
+"<tract_linalg::frame::mmm::kernel::DynKernel<64, 1, f32> as tract_linalg::frame::mmm::MatMatMul>::run_with_scratch_space",8,0.00007,0.00002,0.00012
+[IntcOED.sys],8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]KiUpdateRunTime,8,0.00007,0.00002,0.00012
+[ntdll.dll]RtlpHpStackLoggingEnabled,8,0.00007,0.00002,0.00012
+<ndarray::data_repr::OwnedRepr<tract_data::opaque::Opaque> as core::ops::drop::Drop>::drop,8,0.00007,0.00002,0.00012
+<smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]> as core::ops::drop::Drop>::drop,8,0.00007,0.00002,0.00012
+<tract_linalg::frame::pack::PackedFormat as tract_linalg::frame::mmm::input_store::MMMInputFormat>::same_as,8,0.00007,0.00002,0.00012
+tract_data::tensor::vector_size,8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]KzLowerIrql,8,0.00007,0.00002,0.00012
+"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>,), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::from::<ndarray::iterators::lanes::LanesMut<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>",8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]MiCheckProcessShadow,8,0.00007,0.00002,0.00012
+"<tract_linalg::frame::element_wise_helper::TMP::{K#0}::{closure#0} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<core::cell::RefCell<tract_linalg::frame::element_wise_helper::TempBuffer>>>,)>>::call_once (.llvm.12577004997577868992)",8,0.00007,0.00002,0.00012
+<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colInput as tract_linalg::frame::mmm::input_store::MMMInputValue>::scratch_panel_buffer_layout,8,0.00007,0.00002,0.00012
+memcpy,8,0.00007,0.00002,0.00012
+[ntoskrnl.exe]MiUnlockFaultPageTable,7,0.00006,0.00002,0.00011
+"<std::thread::local::LocalKey<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>::with::<tract_linalg::frame::unicast::unicast_with_alignment<f32, <tract_linalg::frame::unicast::UnicastImpl<tract_linalg::generic::unicast::SUnicastAdd4, f32> as tract_linalg::frame::unicast::Unicast<f32>>::run::{closure#0}>::{closure#0}, ()>",7,0.00006,0.00002,0.00011
+<tract_data::dim::tree::TDim>::wiggle,7,0.00006,0.00002,0.00011
+[ntoskrnl.exe]KeFlushTb,7,0.00006,0.00002,0.00011
+[ntoskrnl.exe]PspChangeJobMemoryUsageByProcess,7,0.00006,0.00002,0.00011
+"<smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]> as core::iter::traits::collect::Extend<tract_data::dim::tree::TDim>>::extend::<core::iter::adapters::map::Map<core::slice::iter::Iter<usize>, <tract_core::ops::cnn::sumpool::SumPool as tract_core::ops::EvalOp>::eval::{closure#0}>>",7,0.00006,0.00002,0.00011
+ndarray::indexes::impl$0::next<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,7,0.00006,0.00002,0.00011
+[ntoskrnl.exe]RtlpLookupFunctionEntryForStackWalks,7,0.00006,0.00002,0.00011
+fma_mmm_f32_64x1_0_21_20,7,0.00006,0.00002,0.00011
+"<ndarray::iterators::Iter<u32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new",7,0.00006,0.00002,0.00011
+downcast_rs::impl$0::as_any_mut<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colParams>,7,0.00006,0.00002,0.00011
+[ntoskrnl.exe]KiCaptureTotalCyclesCurrentThread,7,0.00006,0.00002,0.00011
+[ntoskrnl.exe]KiSetProcessorIdle,7,0.00006,0.00002,0.00011
+tract_core::ops::cnn::patches::impl$1::into_patch::strides,7,0.00006,0.00002,0.00011
+[IntcBTAu.sys],7,0.00006,0.00002,0.00011
+downcast_rs::impl$0::as_any_mut<tract_linalg::frame::pack::PackedFormat>,7,0.00006,0.00002,0.00011
+<tract_core::ops::cnn::pools::PoolSpec as core::clone::Clone>::clone (.llvm.15184619740593700987),7,0.00006,0.00002,0.00011
+"ndarray::ArrayBase::broadcast_assume<half::binary16::f16,ndarray::ViewRepr<ref$<half::binary16::f16> >,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >",7,0.00006,0.00002,0.00011
+"<alloc::vec::Vec<(usize, isize)> as alloc::vec::spec_from_iter::SpecFromIter<(usize, isize), core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#5}>>>::from_iter",7,0.00006,0.00002,0.00011
+"<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::traits::iterator::Iterator::find::check<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize), &mut <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>::{closure#0}, core::ops::control_flow::ControlFlow<(usize, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, &isize)>>",7,0.00006,0.00002,0.00011
+"downcast_rs::impl$0::as_any_mut<alloc::boxed::Box<dyn$<tract_linalg::frame::mmm::input_store::MMMInputValue>,alloc::alloc::Global> >",7,0.00006,0.00002,0.00011
+[vcruntime140.dll]memcmp,7,0.00006,0.00002,0.00011
+"[ntoskrnl.exe]KiCommitRescheduleContextEntry(struct _KI_RESCHEDULE_CONTEXT_ENTRY *, struct _KPRCB *, unsigned long, struct _SINGLE_LIST_ENTRY *)",7,0.00006,0.00002,0.00011
+"<alloc::vec::into_iter::IntoIter<tract_data::dim::tree::TDim> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::traits::iterator::Iterator::find_map::check<tract_data::dim::tree::TDim, tract_data::dim::tree::TDim, <itertools::unique_impl::Unique<alloc::vec::into_iter::IntoIter<tract_data::dim::tree::TDim>> as core::iter::traits::iterator::Iterator>::next::{closure#0}>::{closure#0}, core::ops::control_flow::ControlFlow<tract_data::dim::tree::TDim>>",7,0.00006,0.00002,0.00011
+[ntdll.dll]RtlpReAllocateHeapInternal,6,0.00005,0.00001,0.00009
+<tract_core::ops::binary::TypedBinOp as tract_core::ops::TypedOp>::as_op_mut (.llvm.15433794606686810717),6,0.00005,0.00001,0.00009
+[ntdll.dll]RtlpCollectFreeBlocks,6,0.00005,0.00001,0.00009
+"<core::iter::adapters::map::Map<core::iter::adapters::map::Map<itertools::unique_impl::Unique<alloc::vec::into_iter::IntoIter<tract_data::dim::tree::TDim>>, <tract_data::dim::tree::TDim>::reduce::{closure#0}>, core::iter::traits::iterator::Iterator::min_by_key::key<tract_data::dim::tree::TDim, usize, <tract_data::dim::tree::TDim>::reduce::{closure#1}>::{closure#0}> as core::iter::traits::iterator::Iterator>::fold::<core::cmp::KeyAndValue<usize, tract_data::dim::tree::TDim>, <core::cmp::KeyAndValue<usize, tract_data::dim::tree::TDim> as core::cmp::Ord>::min>",6,0.00005,0.00001,0.00009
+"<tract_core::ops::nn::data_formats::DataFormat>::shape::<tract_data::dim::tree::TDim, smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]>>",6,0.00005,0.00001,0.00009
+<tract_data::dim::tree::TDim>::simplify,6,0.00005,0.00001,0.00009
+<smallvec::SmallVec<[usize; 4]> as core::iter::traits::collect::Extend<usize>>::extend::<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<usize>>>,6,0.00005,0.00001,0.00009
+__rustc::__rdl_dealloc,6,0.00005,0.00001,0.00009
+<alloc::sync::Arc<dyn tract_core::plan::SessionStateHandler>>::drop_slow,6,0.00005,0.00001,0.00009
+"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>,), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::and::<ndarray::iterators::lanes::Lanes<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>",6,0.00005,0.00001,0.00009
+[ntoskrnl.exe]NtAllocateVirtualMemory,6,0.00005,0.00001,0.00009
+[ntoskrnl.exe]RtlFindClearBitsEx,6,0.00005,0.00001,0.00009
+[ntoskrnl.exe]MiChargeCommit,6,0.00005,0.00001,0.00009
+[WppRecorder.sys],6,0.00005,0.00001,0.00009
+<tract_core::value::TValue as tract_data::tensor::IntoTensor>::into_tensor,6,0.00005,0.00001,0.00009
+downcast_rs::impl$0::as_any_mut<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32> >,6,0.00005,0.00001,0.00009
+[Wdf01000.sys],6,0.00005,0.00001,0.00009
+<tract_data::dim::tree::TDim>::eval,6,0.00005,0.00001,0.00009
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::prepare::<tract_linalg::frame::mmm::kernel::DynKernel<16, 6, f32>>",6,0.00005,0.00001,0.00009
+<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global> (.llvm.11360962805576851274),6,0.00005,0.00001,0.00009
+[ntoskrnl.exe]MiObtainReferencedVadEx,6,0.00005,0.00001,0.00009
+<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.16247498368903884743),6,0.00005,0.00001,0.00009
+"core::slice::sort::shared::smallsort::insertion_sort_shift_left::<usize, <[usize]>::sort_by_key<isize, <ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::_fastest_varying_stride_order::{closure#0}>::{closure#0}>",6,0.00005,0.00001,0.00009
+<tract_core::ops::element_wise::ElementWiseOp as core::any::Any>::type_id (.llvm.15433794606686810717),6,0.00005,0.00001,0.00009
+"tract_linalg::frame::unicast::UnicastKer::bin::closure$0<tract_linalg::generic::unicast::SUnicastMul4,f32>",6,0.00005,0.00001,0.00009
+"<hashbrown::raw::RawTable<(tract_data::dim::tree::TDim, ())>>::reserve_rehash::<hashbrown::map::make_hasher<tract_data::dim::tree::TDim, (), std::hash::random::RandomState>::{closure#0}>",6,0.00005,0.00001,0.00009
+tract_data::dim::tree::impl$36::hash<std::hash::random::DefaultHasher>,6,0.00005,0.00001,0.00009
+<tract_core::ops::cnn::maxpool::MaxPool as tract_core::ops::EvalOp>::eval_with_session,6,0.00005,0.00001,0.00009
+<tract_core::ops::math::Mul as tract_core::ops::binary::BinMiniOp>::generic_eval,6,0.00005,0.00001,0.00009
+"<tract_linalg::frame::unicast::TMP::{K#0}::{closure#0} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>,)>>::call_once (.llvm.17607601368423145251)",6,0.00005,0.00001,0.00009
+ndarray::indexes::indices::<alloc::vec::Vec<usize>>,5,0.00004,0.00001,0.00008
+<smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]> as core::iter::traits::collect::Extend<tract_data::dim::tree::TDim>>::extend::<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<tract_data::dim::tree::TDim>>>,5,0.00004,0.00001,0.00008
+"<alloc::vec::Vec<isize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<isize, core::iter::adapters::map::Map<ndarray::iterators::AxisIter<isize, ndarray::dimension::dim::Dim<[usize; 1]>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#5}>>>::from_iter",5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]MiDecommitHandlePageFileFormatPte,5,0.00004,0.00001,0.00008
+"<alloc::vec::Vec<tract_linalg::frame::mmm::fuse::FusedSpec> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<tract_linalg::frame::mmm::fuse::FusedSpec, core::iter::adapters::map::Map<core::slice::iter::Iter<tract_core::ops::matmul::optimized::ProtoFusedSpec>, <tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session::{closure#4}>>>::from_iter",5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]MiUnlockWorkingSetCoreShared,5,0.00004,0.00001,0.00008
+"<alloc::vec::Vec<isize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<isize, core::iter::adapters::flatten::FlatMap<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<alloc::vec::into_iter::IntoIter<usize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#3}::{closure#0}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#3}>>>::from_iter",5,0.00004,0.00001,0.00008
+<tract_data::tensor::Tensor>::to_scalar::<f32> (.llvm.17297922699221009816),5,0.00004,0.00001,0.00008
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.11360962805576851274),5,0.00004,0.00001,0.00008
+tract_core::ops::cnn::padding::impl$2::clone,5,0.00004,0.00001,0.00008
+<tract_data::tensor::Tensor>::cast_to_dt,5,0.00004,0.00001,0.00008
+<tract_data::tensor::Tensor>::set_geometry_unchecked,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]NtFreeVirtualMemory,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]PpmHeteroRestrictToFavoredClassEx,5,0.00004,0.00001,0.00008
+core::ptr::drop_glue<enum2$<tract_data::dim::tree::TDim> >,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]MiCaptureDirtyBitToPfn,5,0.00004,0.00001,0.00008
+tract_linalg::x86_64_fma::mmm::sys_fma_mmm_f32_24x4::rusty,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]HalpHvTimerAcknowledgeInterrupt,5,0.00004,0.00001,0.00008
+<tract_data::dim::tree::TDim>::symbols,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]KiStartRescheduleContext,5,0.00004,0.00001,0.00008
+[ntdll.dll]RtlReAllocateHeap,5,0.00004,0.00001,0.00008
+"<ndarray::iterators::lanes::Lanes<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new::<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>",5,0.00004,0.00001,0.00008
+<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval_with_session (.llvm.15433794606686810717),5,0.00004,0.00001,0.00008
+core::num::imp::flt2dec::strategy::grisu::format_shortest_opt,5,0.00004,0.00001,0.00008
+core::ptr::drop_glue<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<half::binary16::f16> >,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]MiAddZeroingThreads,5,0.00004,0.00001,0.00008
+"<ndarray::ArrayBase<ndarray::data_repr::OwnedRepr<u32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::from_shape_vec_unchecked::<ndarray::shape_builder::Shape<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>> (.llvm.11783737391581733886)",5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]EtwpEventWriteFull,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]MiGetLargePagesForChain,5,0.00004,0.00001,0.00008
+<tract_data::dim::tree::TDim as core::ops::arith::MulAssign<&tract_data::dim::tree::TDim>>::mul_assign,5,0.00004,0.00001,0.00008
+"<smallvec::SmallVec<[(isize, isize); 4]> as core::iter::traits::collect::Extend<(isize, isize)>>::extend::<core::iter::adapters::map::Map<ndarray::iterators::LanesIter<isize, ndarray::dimension::dim::Dim<[usize; 1]>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#4}>>",5,0.00004,0.00001,0.00008
+"<smallvec::SmallVec<[usize; 4]> as core::iter::traits::collect::Extend<usize>>::extend::<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::slice::iter::Iter<usize>, core::slice::iter::Iter<usize>>, tract_core::ops::array::tile::eval_t<i64>::{closure#0}>>",5,0.00004,0.00001,0.00008
+<tract_core::ops::change_axes::IntoShape as tract_core::ops::EvalOp>::eval_with_session (.llvm.15327878042729176293),5,0.00004,0.00001,0.00008
+"<smallvec::SmallVec<[usize; 4]> as core::iter::traits::collect::Extend<usize>>::extend::<core::iter::adapters::map::Map<core::slice::iter::Iter<tract_core::ops::cnn::padding::ComputedPaddedDim<usize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#0}>>",5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]KiIpiInterruptSubDispatch,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]ExAcquireSpinLockExclusiveAtDpcLevel,5,0.00004,0.00001,0.00008
+[ntoskrnl.exe]KiGenerateHeteroSets,5,0.00004,0.00001,0.00008
+"[ntoskrnl.exe]KiSubtractAffinityEx(struct _KAFFINITY_EX *, struct _KAFFINITY_EX *, struct _KAFFINITY_EX *, unsigned short)",4,0.00003,0.00000,0.00007
+<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.9687676521677393989),4,0.00003,0.00000,0.00007
+<tract_data::tensor::Tensor>::deep_clone,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]KiUpdateSpeculationControl,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiComputeFaultNode,4,0.00003,0.00000,0.00007
+"<ndarray::iterators::Iter<isize, ndarray::dimension::dim::Dim<[usize; 1]>> as core::iter::traits::iterator::Iterator>::fold::<&isize, <&isize as core::cmp::Ord>::max>",4,0.00003,0.00000,0.00007
+<tract_data::dim::tree::TDim>::eval_to_i64,4,0.00003,0.00000,0.00007
+[ntdll.dll]ZwAllocateVirtualMemory,4,0.00003,0.00000,0.00007
+<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&tract_data::dim::tree::TDim> (.llvm.11360962805576851274),4,0.00003,0.00000,0.00007
+tract_data::dim::tree::impl$32::clone,4,0.00003,0.00000,0.00007
+<tract_core::ops::cnn::maxpool::MaxPool as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),4,0.00003,0.00000,0.00007
+"<(ndarray::ArrayBase<ndarray::ViewRepr<&mut u32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::ArrayBase<ndarray::ViewRepr<&u32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>) as ndarray::zip::ZippableTuple>::uget_ptr",4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]KiUpdateTime,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]RtlpInterlockedPopEntrySList,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]KiTryUnwaitThread,4,0.00003,0.00000,0.00007
+<alloc::vec::Vec<core::option::Option<alloc::boxed::Box<dyn tract_core::ops::OpState>>> as core::ops::drop::Drop>::drop,4,0.00003,0.00000,0.00007
+"<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<tract_linalg::frame::mmm::fuse::FusedKerSpec<f32>>> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<tract_linalg::frame::mmm::fuse::FusedKerSpec<f32>, <alloc::vec::Vec<tract_linalg::frame::mmm::fuse::FusedKerSpec<f32>>>::extend_trusted<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<tract_linalg::frame::mmm::fuse::FusedKerSpec<f32>>>>::{closure#0}>::{closure#0}>",4,0.00003,0.00000,0.00007
+tract_data::dim::tree::impl$34::eq,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]RtlAvlInsertNodeEx,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiAllocateVirtualMemoryPrepare,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiInsertVad,4,0.00003,0.00000,0.00007
+"tract_data::tensor::litteral::tensor2::<tract_data::opaque::Opaque, 1>",4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiSetPfnBlink,4,0.00003,0.00000,0.00007
+<tract_core::ops::cnn::padding::PaddingSpec>::compute_one::<tract_data::dim::tree::TDim>,4,0.00003,0.00000,0.00007
+core::fmt::float::float_to_decimal_common_shortest<f64>,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]PpmParkUnblockIdle,4,0.00003,0.00000,0.00007
+core::ptr::drop_glue::<tract_core::ops::cnn::patches::Patch> (.llvm.15327878042729176293),4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]KeAcquireInStackQueuedSpinLock,4,0.00003,0.00000,0.00007
+"<ndarray::iterators::Iter<isize, ndarray::dimension::dim::Dim<[usize; 1]>> as core::iter::traits::iterator::Iterator>::fold::<&isize, <&isize as core::cmp::Ord>::min>",4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiReturnFullProcessCharges,4,0.00003,0.00000,0.00007
+ndarray::indexes::indices::<&[usize]>,4,0.00003,0.00000,0.00007
+"<hashbrown::map::HashMap<tract_data::dim::tree::TDim, (), std::hash::random::RandomState>>::rustc_entry",4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiGetNextAffinityWalker,4,0.00003,0.00000,0.00007
+<std::hash::random::DefaultHasher as core::hash::Hasher>::write (.llvm.7131955296600133709),4,0.00003,0.00000,0.00007
+<tract_core::ops::math::Mul as tract_core::ops::binary::BinMiniOp>::maybe_eval_qbinary_as_float_op,4,0.00003,0.00000,0.00007
+"<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32> as tract_linalg::frame::mmm::MatMatMul>::can_use_scratch_space",4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiReturnCommit,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiWriteLargePte,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiLockVadCore,4,0.00003,0.00000,0.00007
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.15184619740593700987),4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]KiStartThreadCycleAccumulationContextSwap,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]PpmPerfSnapUtility,4,0.00003,0.00000,0.00007
+"<tract_core::ops::nn::data_formats::DataFormat>::from_n_c_hw::<tract_data::dim::tree::TDim, smallvec::SmallVec<[tract_data::dim::tree::TDim; 4]>>",4,0.00003,0.00000,0.00007
+<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval_with_session,4,0.00003,0.00000,0.00007
+tract_core::ops::matmul::optimized::MapOutputAxisToInput::translate_view,4,0.00003,0.00000,0.00007
+__rustc::__rust_no_alloc_shim_is_unstable_v2,4,0.00003,0.00000,0.00007
+<alloc::raw_vec::RawVecInner>::try_allocate_in,4,0.00003,0.00000,0.00007
+[ntoskrnl.exe]MiAllocatePool,4,0.00003,0.00000,0.00007
+core::ptr::drop_glue::<tract_core::ops::cnn::pools::PoolSpec> (.llvm.7537778136690484175),4,0.00003,0.00000,0.00007
+[USBXHCI.SYS],4,0.00003,0.00000,0.00007
+<tract_core::ops::binary::TypedBinOp as tract_core::ops::EvalOp>::eval,4,0.00003,0.00000,0.00007
+tract_linalg::ops,4,0.00003,0.00000,0.00007
+tract_core::ops::array::slice::impl$3::as_op,4,0.00003,0.00000,0.00007
+[ntdll.dll]memmove,3,0.00003,0.00000,0.00006
+<tract_core::ops::math::Mul as tract_core::ops::binary::BinMiniOp>::eval,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiSystemServiceRepeat,3,0.00003,0.00000,0.00006
+tract_linalg::x86_64_fma::plug_fma::closure$0,3,0.00003,0.00000,0.00006
+<tract_core::ops::array::slice::Slice as tract_core::ops::EvalOp>::eval_with_session,3,0.00003,0.00000,0.00006
+tract_core::ops::cnn::conv::lazy_im2col::impl$11::format,3,0.00003,0.00000,0.00006
+<tract_core::ops::array::concat::TypedConcat as tract_core::ops::TypedOp>::as_op_mut (.llvm.15433794606686810717),3,0.00003,0.00000,0.00006
+"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::for_border_tile::<tract_linalg::frame::mmm::kernel::DynKernel<64, 1, f32>>",3,0.00003,0.00000,0.00006
+core::any::impl$0::type_id<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32> >,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]UNLOCK_PAGE_TABLE_COMMITMENT,3,0.00003,0.00000,0.00006
+"<std::thread::local::LocalKey<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>::with::<tract_linalg::frame::unicast::unicast_with_alignment<f32, <tract_linalg::frame::unicast::UnicastImpl<tract_linalg::generic::unicast::SUnicastSub4, f32> as tract_linalg::frame::unicast::Unicast<f32>>::run::{closure#0}>::{closure#0}, ()>",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiDecommitLockNewPageTable,3,0.00003,0.00000,0.00006
+[ntdll.dll]RtlpIsSubSegmentReuseThresholdExceeded,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiTimerExpiration,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]memmove,3,0.00003,0.00000,0.00006
+"core::ptr::drop_glue<core::iter::adapters::flatten::FlatMap<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<alloc::vec::into_iter::IntoIter<usize,alloc::alloc::Global> >,tract_core::ops::cnn::patches::impl$1::into_patch::closure$3::closure_env$0>,tract_core::ops::cnn::patches::impl$1::into_patch::closure_env$3> >",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiRemovePageAnyColor,3,0.00003,0.00000,0.00006
+[ntdll.dll]RtlpHpAllocVirtBlockCommitFirst,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiInterlockedDecrementRankListMembersNoFence,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiGetColorHeadBase,3,0.00003,0.00000,0.00006
+bucle_inferencia::main,3,0.00003,0.00000,0.00006
+"<smallvec::SmallVec<[tract_core::ops::cnn::padding::ComputedPaddedDim<usize>; 4]> as core::iter::traits::collect::Extend<tract_core::ops::cnn::padding::ComputedPaddedDim<usize>>>::extend::<core::iter::adapters::map::Map<core::ops::range::Range<usize>, <tract_core::ops::cnn::padding::PaddingSpec>::compute<usize>::{closure#0}>>",3,0.00003,0.00000,0.00006
+<tract_core::ops::array::concat::TypedConcat as tract_core::ops::EvalOp>::eval_with_session (.llvm.15433794606686810717),3,0.00003,0.00000,0.00006
+<ndarray::dimension::dynindeximpl::IxDynRepr<usize>>::from_vec_auto,3,0.00003,0.00000,0.00006
+[ntdll.dll]__memset_spec_avx_ermsb,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]RtlpUnwindPrologue,3,0.00003,0.00000,0.00006
+<tract_core::model::fact::ShapeFact as core::ops::deref::Deref>::deref,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiFastReadLeafPte,3,0.00003,0.00000,0.00006
+[ntdll.dll]RtlpDecommitBlock,3,0.00003,0.00000,0.00006
+"core::ptr::drop_glue<ndarray::zip::Zip<tuple$<ndarray::iterators::lanes::LanesMut<tract_data::blob::Blob,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,ndarray::iterators::lanes::Lanes<tract_data::blob::Blob,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> > >,ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> > >",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiCheckForTimerExpiration,3,0.00003,0.00000,0.00006
+"<hashbrown::raw::RawTable<(usize, tract_core::value::TValue)>>::reserve_rehash::<hashbrown::map::make_hasher<usize, tract_core::value::TValue, std::hash::random::RandomState>::{closure#0}>",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiAcquireKobjectLockSafe,3,0.00003,0.00000,0.00006
+"core::iter::adapters::map::impl$2::next<smallvec::SmallVec<array$<tract_core::ops::cnn::patch_axis::Region,4> >,core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<tract_core::ops::cnn::padding::ComputedPaddedDim<usize> > >,tract_core::ops::cnn::patches::impl$1::into_patch::closure_env$6>",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]PspChargeQuota,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiLockWorkingSetCoreShared,3,0.00003,0.00000,0.00006
+<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),3,0.00003,0.00000,0.00006
+<tract_data::tensor::view::TensorView>::at_prefix,3,0.00003,0.00000,0.00006
+<tract_data::tensor::Tensor>::stack_tensors::<tract_core::value::TValue>,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiDeferGroupSchedulingPreemption,3,0.00003,0.00000,0.00006
+<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.5110878343532929061),3,0.00003,0.00000,0.00006
+"tract_core::broadcast::multi_broadcast::<usize, &[usize]>",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiCaptureDeleteHierarchy,3,0.00003,0.00000,0.00006
+"<ndarray::iterators::lanes::Lanes<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as ndarray::zip::ndproducer::NdProducer>::equal_dim",3,0.00003,0.00000,0.00006
+<tract_core::ops::cnn::patch_axis::PatchAxis>::regions,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiSetAffinityThread,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]RtlClearBitsEx,3,0.00003,0.00000,0.00006
+core::fmt::write,3,0.00003,0.00000,0.00006
+core::any::impl$0::type_id<tract_core::ops::array::slice::Slice>,3,0.00003,0.00000,0.00006
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.11508910966704309177),3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KzRefreshWorkloadProperties,3,0.00003,0.00000,0.00006
+<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::remove_axis::RemoveAxis>::remove_axis,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiHeteroSelectProcessorToPreempt,3,0.00003,0.00000,0.00006
+<tract_core::ops::konst::Const as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiIsStandbyThreadStealCandidate,3,0.00003,0.00000,0.00006
+[watchdog.sys],3,0.00003,0.00000,0.00006
+"<tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>::outlet_fact",3,0.00003,0.00000,0.00006
+<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col as tract_core::ops::EvalOp>::eval_with_session,3,0.00003,0.00000,0.00006
+<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::size_hint,3,0.00003,0.00000,0.00006
+"<hashbrown::raw::RawTable<(core::any::TypeId, alloc::boxed::Box<dyn core::any::Any>)> as core::ops::drop::Drop>::drop",3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]KiHeteroComputeThreadWorkloadProperties,3,0.00003,0.00000,0.00006
+<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.6978584101967487784),3,0.00003,0.00000,0.00006
+<tract_core::model::fact::TypedFact as tract_core::model::fact::Fact>::matches,3,0.00003,0.00000,0.00006
+<tract_core::ops::change_axes::IntoShape as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),3,0.00003,0.00000,0.00006
+<smallvec::SmallVec<[tract_core::ops::cnn::padding::ComputedPaddedDim<tract_data::dim::tree::TDim>; 4]> as core::ops::drop::Drop>::drop,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiFreeVirtualMemory,3,0.00003,0.00000,0.00006
+<tract_data::tensor::Tensor>::cast_to_scalar::<f32>,3,0.00003,0.00000,0.00006
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::element_wise_helper::TempBuffer>>>::with::<tract_linalg::frame::element_wise_helper::map_slice_with_alignment<f32, <tract_linalg::frame::element_wise::ElementWiseImpl<tract_linalg::x86_64_fma::fma_sigmoid_f32, f32> as tract_linalg::frame::element_wise::ElementWise<f32>>::run_with_params::{closure#0}>::{closure#0}, ()>",3,0.00003,0.00000,0.00006
+core::any::impl$0::type_id<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colParams>,3,0.00003,0.00000,0.00006
+[ntdll.dll]RtlpReAllocateHeap,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiIsStoreProcess,3,0.00003,0.00000,0.00006
+<tract_core::plan::SessionState as core::default::Default>::default,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]MiInitializeAllResidentPageBasePfns,3,0.00003,0.00000,0.00006
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.17297922699221009816),3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]PpmPerfSnapDeliveredPerformance,3,0.00003,0.00000,0.00006
+<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::TypedOp>::as_op_mut (.llvm.15433794606686810717),3,0.00003,0.00000,0.00006
+"core::iter::adapters::map::impl$2::next<tract_core::ops::cnn::patches::Zone,itertools::adaptors::multi_product::MultiProduct<core::slice::iter::Iter<tract_core::ops::cnn::patch_axis::Region> >,tract_core::ops::cnn::patches::impl$1::into_patch::closure_env$8>",3,0.00003,0.00000,0.00006
+<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write (.llvm.14401015316420216483),3,0.00003,0.00000,0.00006
+<tract_core::ops::math::ShiftLeft as tract_core::ops::binary::BinMiniOp>::result_datum_type,3,0.00003,0.00000,0.00006
+[ntdll.dll]ZwFreeVirtualMemory,3,0.00003,0.00000,0.00006
+core::any::impl$0::type_id<tract_core::ops::matmul::pack::OptMatMulPack>,3,0.00003,0.00000,0.00006
+[ntoskrnl.exe]ExpInterlockedPopEntrySListResume,3,0.00003,0.00000,0.00006
+[ntdll.dll]LdrpSnapModule,2,0.00002,0.00000,0.00004
+"<hashbrown::map::HashMap<usize, (), std::hash::random::RandomState>>::remove::<usize>",2,0.00002,0.00000,0.00004
+"tract_core::model::order::eval_order_for_nodes<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> >",2,0.00002,0.00000,0.00004
+tract_core::optim::change_axes::change_axes,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlAvlRemoveNode,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KxReleaseQueuedSpinLock,2,0.00002,0.00000,0.00004
+"[ntoskrnl.exe]KiOrAffinityEx(struct _KAFFINITY_EX *, struct _KAFFINITY_EX *, struct _KAFFINITY_EX *, unsigned short)",2,0.00002,0.00000,0.00004
+core::ptr::drop_glue::<tract_linalg::frame::mmm::fuse::FusedSpec> (.llvm.8881569841528683333),2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmCheckSnapAllDeliveredPerformance,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlGetInterruptTimePrecise,2,0.00002,0.00000,0.00004
+"<hashbrown::raw::RawTable<(alloc::string::String, tract_data::tensor::Tensor)> as core::ops::drop::Drop>::drop",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmParkComputeUnparkMaskEx,2,0.00002,0.00000,0.00004
+<itertools::adaptors::multi_product::MultiProduct<core::slice::iter::Iter<tract_core::ops::cnn::patch_axis::Region>> as core::iter::traits::iterator::Iterator>::size_hint,2,0.00002,0.00000,0.00004
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<64, 1, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiSelectUserAddress,2,0.00002,0.00000,0.00004
+<alloc::vec::Vec<tract_linalg::frame::mmm::fuse::FusedSpec>>::extend_with,2,0.00002,0.00000,0.00004
+_should_initialize_environment,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlpHpLfhSubsegmentCommitBlock,2,0.00002,0.00000,0.00004
+<core::fmt::Formatter>::pad_integral,2,0.00002,0.00000,0.00004
+"<ndarray::zip::Zip<(ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>,), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::from::<&ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>",2,0.00002,0.00000,0.00004
+"<hashbrown::map::HashMap<usize, tract_core::value::TValue, std::hash::random::RandomState>>::insert",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiCheckPreferredHeteroProcessor,2,0.00002,0.00000,0.00004
+tract_core::ops::array::pad::impl$4::as_op,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiReturnPageTablePageCommitment,2,0.00002,0.00000,0.00004
+<tract_data::tensor::Tensor>::to_array_view_mut_unchecked::<u32>,2,0.00002,0.00000,0.00004
+tract_core::ops::cnn::pools::PoolSpec::computed_padding<enum2$<tract_data::dim::tree::TDim> >,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlpLookupUserFunctionTableInverted,2,0.00002,0.00000,0.00004
+<tract_data::tensor::Tensor>::to_array_view_unchecked::<u32>,2,0.00002,0.00000,0.00004
+core::ptr::drop_glue::<tract_hir::ops::binary::InferenceBinOp> (.llvm.8919219090971896686),2,0.00002,0.00000,0.00004
+<tract_core::ops::cnn::padding::PaddingSpec>::compute_one::<usize>,2,0.00002,0.00000,0.00004
+<std::hash::random::RandomState as core::hash::BuildHasher>::hash_one::<&u64>,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmParkDistributeUtilityEx,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]EtwTraceSiloKernelEvent,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmCheckRecordAllUtility,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeGetCurrentIrql,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiReduceAffinityToRankListMaximums,2,0.00002,0.00000,0.00004
+downcast_rs::impl$0::as_any_mut<tract_core::ops::nn::softmax::Softmax>,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlRbRemoveNode,2,0.00002,0.00000,0.00004
+"core::ptr::drop_glue::<<ndarray::zip::Zip<(ndarray::ArrayBase<ndarray::ViewRepr<&f64>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::ArrayBase<ndarray::ViewRepr<&f64>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::map_collect_owned<ndarray::data_repr::OwnedRepr<f64>, f64, ndarray::impl_ops::arithmetic_ops::clone_opf<f64, f64, f64, <f64 as core::ops::arith::Add>::add>::{closure#0}>::{closure#0}> (.llvm.11783737391581733886)",2,0.00002,0.00000,0.00004
+<smallvec::SmallVec<[usize; 4]>>::from_elem,2,0.00002,0.00000,0.00004
+<itertools::adaptors::multi_product::MultiProduct<core::slice::iter::Iter<tract_core::ops::cnn::patch_axis::Region>>>::iterate_last (.llvm.7131955296600133709),2,0.00002,0.00000,0.00004
+<tract_data::dim::tree::TDim as core::ops::arith::Mul<&tract_data::dim::tree::TDim>>::mul,2,0.00002,0.00000,0.00004
+"<hashbrown::raw::RawTable<(usize, tract_core::value::TValue)> as core::ops::drop::Drop>::drop",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeReleaseInStackQueuedSpinLock,2,0.00002,0.00000,0.00004
+core::any::impl$0::type_id<tract_core::ops::array::pad::Pad>,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiFreeVadRange,2,0.00002,0.00000,0.00004
+<alloc::rc::Rc<tract_data::tensor::Tensor>>::drop_slow,2,0.00002,0.00000,0.00004
+ndarray::dimension::do_slice,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiReduceShareCount,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiAcquireThreadStateLockForWrite,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlpHpLfhSubsegmentDelayFreeListProcess,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiChargeProcessCommitment,2,0.00002,0.00000,0.00004
+"<smallvec::SmallVec<[tract_core::ops::cnn::padding::ComputedPaddedDim<tract_data::dim::tree::TDim>; 4]> as core::iter::traits::collect::Extend<tract_core::ops::cnn::padding::ComputedPaddedDim<tract_data::dim::tree::TDim>>>::extend::<core::iter::adapters::map::Map<core::ops::range::Range<usize>, <tract_core::ops::cnn::padding::PaddingSpec>::compute<tract_data::dim::tree::TDim>::{closure#0}>>",2,0.00002,0.00000,0.00004
+tract_core::ops::nn::softmax::impl$2::as_op,2,0.00002,0.00000,0.00004
+<tract_data::tensor::Tensor>::to_array_view_mut_unchecked::<tract_data::opaque::Opaque>,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiAllocateVirtualMemory,2,0.00002,0.00000,0.00004
+"<alloc::vec::Vec<tract_core::ops::cnn::patches::Zone> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<tract_core::ops::cnn::patches::Zone, core::iter::adapters::map::Map<itertools::adaptors::multi_product::MultiProduct<core::slice::iter::Iter<tract_core::ops::cnn::patch_axis::Region>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}>>>::from_iter",2,0.00002,0.00000,0.00004
+[ntdll.dll]RtlpHpHeapCheckCommitLimit,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeAcquireSpinLockRaiseToDpc,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmPerfRecordMostActiveWorkloadClass,2,0.00002,0.00000,0.00004
+<tract_core::ops::binary::OptBinUnicast as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),2,0.00002,0.00000,0.00004
+"tract_linalg::frame::by_scalar::ByScalarKer::bin::closure$0<tract_linalg::generic::by_scalar::SMulByScalar4,f32>",2,0.00002,0.00000,0.00004
+"<ndarray::zip::Zip<(ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<tract_core::ops::math::Pow as tract_core::ops::binary::BinMiniOp>::eval_in_a::{closure#3}>",2,0.00002,0.00000,0.00004
+<&[usize] as ndarray::dimension::ndindex::NdIndex<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::index_checked,2,0.00002,0.00000,0.00004
+<std::time::Instant>::elapsed,2,0.00002,0.00000,0.00004
+<f64 as core::fmt::Display>::fmt,2,0.00002,0.00000,0.00004
+core::fmt::Formatter::write_formatted_parts,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiSystemServiceCopyEnd,2,0.00002,0.00000,0.00004
+[vcruntime140.dll]memset,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MI_PAGE_TO_FULL_COLOR,2,0.00002,0.00000,0.00004
+<tract_core::ops::source::TypedSource as tract_core::ops::EvalOp>::state,2,0.00002,0.00000,0.00004
+"<ndarray::ArrayBase<_, _>>::broadcast::upcast::<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> (.llvm.11783737391581733886)",2,0.00002,0.00000,0.00004
+<[ndarray::slice::SliceInfoElem] as ndarray::slice::SliceArg<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::out_ndim,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiRemoveVadCharges,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]ExAcquireSpinLockSharedAtDpcLevel,2,0.00002,0.00000,0.00004
+core::num::imp::flt2dec::digits_to_dec_str,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeAcquireInStackQueuedSpinLockAtDpcLevel,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiApcInterrupt,2,0.00002,0.00000,0.00004
+<tract_data::tensor::view::TensorView>::offsetting_unchecked,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeAndAffinityEx2,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiComputeVadCharges,2,0.00002,0.00000,0.00004
+<std::hash::random::RandomState>::new::KEYS::{K#0}::{closure#1}::__RUST_STD_INTERNAL_VAL::{shim:tls#0},2,0.00002,0.00000,0.00004
+"core::ptr::drop_glue<tract_core::plan::SimpleState<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global>,tract_core::model::graph::Graph<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> >,ref$<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global>,tract_core::model::graph::Graph<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> > > > > >",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KeAccumulateTicks,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PerfInfoLogVirtualFree,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiDecommitInitializePacket,2,0.00002,0.00000,0.00004
+"<ndarray::ArrayBase<ndarray::ViewRepr<&u64>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::try_remove_axis",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiPostInsertVad,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiComputeMaximumFaultCluster,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiUpdateThreadQosGroupingSummaries,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiSwapDirectoryTableBaseTarget,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]EtwWriteEx,2,0.00002,0.00000,0.00004
+__rustc::__rust_dealloc,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlSetBitsEx,2,0.00002,0.00000,0.00004
+"<ndarray::iterators::lanes::LanesMut<u64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new::<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]EtwGetKernelTraceTimestamp,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiSystemFault,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiUpdateStandbyStealSummaryForStandbyChange,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiUnlockVadTree,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiWakePriQueueWaiter,2,0.00002,0.00000,0.00004
+<alloc::raw_vec::RawVecInner>::finish_grow (.llvm.9127106867077295031),2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiComputeThreadQos,2,0.00002,0.00000,0.00004
+memmove,2,0.00002,0.00000,0.00004
+alloc::raw_vec::impl$7::reserve::do_reserve_and_handle<alloc::alloc::Global>,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiRebuildPageTableAges,2,0.00002,0.00000,0.00004
+"<tract_core::ops::nn::data_formats::DataFormat>::from_n_c_hw::<usize, &[usize]>",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiUnlockVad,2,0.00002,0.00000,0.00004
+"<ndarray::ArrayBase<ndarray::data_repr::OwnedRepr<isize>, ndarray::dimension::dim::Dim<[usize; 2]>>>::from_shape_vec::<(usize, usize)>",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiLockPageTable,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiSetVadDeleted,2,0.00002,0.00000,0.00004
+"<alloc::boxed::Box<[(usize, isize)]> as core::iter::traits::collect::FromIterator<(usize, isize)>>::from_iter::<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::iter::adapters::zip::Zip<core::iter::adapters::zip::Zip<core::ops::range::RangeFrom<usize>, ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>, core::slice::iter::Iter<isize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#6}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#4}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#8}::{closure#5}>>",2,0.00002,0.00000,0.00004
+"core::ptr::drop_glue<enum2$<tract_core::late_bind::GeometryBound<tract_core::ops::cnn::pools::SymbolicPoolGeometry,tract_core::ops::cnn::pools::ConcretePoolGeometry> > >",2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PpmCheckSnapAllUtility,2,0.00002,0.00000,0.00004
+"<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32> as tract_linalg::frame::mmm::MatMatMul>::allocate_scratch_space",2,0.00002,0.00000,0.00004
+<tract_core::ops::source::TypedSource as downcast_rs::Downcast>::into_any (.llvm.15433794606686810717),2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MiUnlockPageTableInternal,2,0.00002,0.00000,0.00004
+[ntdll.dll]memset$thunk$772440563353939046,2,0.00002,0.00000,0.00004
+<alloc::sync::Arc<tract_data::tensor::Tensor> as tract_data::tensor::IntoTensor>::into_tensor,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiIntSteerCalculateDistribution,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]RtlpxVirtualUnwind,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]MmFreeVirtualMemory,2,0.00002,0.00000,0.00004
+<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]KiHeteroSelectIdleProcessorFromSubNode,2,0.00002,0.00000,0.00004
+core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.5110878343532929061),2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]PsChargeProcessNonPagedPoolQuota,2,0.00002,0.00000,0.00004
+[ntoskrnl.exe]ExfWaitForRundownProtectionRelease,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]RtlpHpTryAcquireQueuedLockExclusive,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiCompleteProtoPteFault,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]HvcallFastExtended,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiCheckForConflictingVadExistence,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]CmQueryValueKey,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]EtwpAddRegEntryToGroup,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlInitString,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiCreateSection,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PfSnReferenceProcessTrace,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiUnlockAndDereferenceVad,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpCreateUCREntry,1,0.00001,0.00000,0.00003
+<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim> as tract_hir::infer::factoid::Factoid>::unify,1,0.00001,0.00000,0.00003
+<tract_data::dim::tree::TDim as core::cmp::PartialEq>::eq (.llvm.8445503263355975708),1,0.00001,0.00000,0.00003
+"tract_core::model::graph::Graph::into_compact<tract_hir::infer::fact::InferenceFact,alloc::boxed::Box<dyn$<tract_hir::infer::ops::InferenceOp>,alloc::alloc::Global> >",1,0.00001,0.00000,0.00003
+"<core::iter::adapters::map::Map<itertools::zip_longest::ZipLongest<core::slice::iter::Iter<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>, core::slice::iter::Iter<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>>, <tract_hir::infer::factoid::ShapeFactoid as tract_hir::infer::factoid::Factoid>::unify::{closure#0}> as core::iter::traits::iterator::Iterator>::try_fold::<(), <core::iter::adapters::GenericShunt<core::iter::adapters::map::Map<itertools::zip_longest::ZipLongest<core::slice::iter::Iter<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>, core::slice::iter::Iter<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>>, <tract_hir::infer::factoid::ShapeFactoid as tract_hir::infer::factoid::Factoid>::unify::{closure#0}>, core::result::Result<!, anyhow::Error>> as core::iter::traits::iterator::Iterator>::try_fold<(), core::iter::traits::iterator::Iterator::try_for_each::call<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>, core::ops::control_flow::ControlFlow<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>, core::ops::control_flow::ControlFlow<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>::Break>::{closure#0}, core::ops::control_flow::ControlFlow<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>>::{closure#0}, core::ops::control_flow::ControlFlow<core::ops::control_flow::ControlFlow<tract_hir::infer::factoid::GenericFactoid<tract_data::dim::tree::TDim>>>>",1,0.00001,0.00000,0.00003
+"<smallvec::SmallVec<[tract_core::model::node::Outlet<tract_core::model::fact::TypedFact>; 4]> as core::iter::traits::collect::Extend<tract_core::model::node::Outlet<tract_core::model::fact::TypedFact>>>::extend::<core::iter::adapters::map::Map<smallvec::IntoIter<[tract_core::model::fact::TypedFact; 4]>, <tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>::add_node<&alloc::string::String, &alloc::boxed::Box<dyn tract_core::ops::TypedOp>>::{closure#0}>>",1,0.00001,0.00000,0.00003
+"<core::iter::adapters::map::Map<core::slice::iter::ChunksExact<u8>, bucle_inferencia::main::{closure#1}> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<f32, <alloc::vec::Vec<f32>>::extend_trusted<core::iter::adapters::map::Map<core::slice::iter::ChunksExact<u8>, bucle_inferencia::main::{closure#1}>>::{closure#0}>::{closure#0}>",1,0.00001,0.00000,0.00003
+<smallvec::SmallVec<[smallvec::SmallVec<[usize; 4]>; 4]> as core::iter::traits::collect::Extend<smallvec::SmallVec<[usize; 4]>>>::extend::<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<smallvec::SmallVec<[usize; 4]>>>>,1,0.00001,0.00000,0.00003
+<tract_core::axes::mapping::AxesMapping>::sort,1,0.00001,0.00000,0.00003
+"core::option::Option::map_or<ref$<core::iter::adapters::chain::Chain<core::iter::adapters::flatten::FlatMap<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<smallvec::SmallVec<array$<usize,4> > > >,core::iter::adapters::map::Map<core::slice::iter::Iter<usize>,tract_core::axes::mapping::impl$3::sort::closure$0::closure$0::closure_env$0>,tract_core::axes::mapping::impl$3::sort::closure$0::closure_env$0>,core::iter::adapters::flatten::FlatMap<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<smallvec::SmallVec<array$<usize,4> > > >,core::iter::adapters::map::Map<core::slice::iter::Iter<usize>,tract_core::axes::mapping::impl$3::sort::closure$0::closure$1::closure_env$0>,tract_core::axes::mapping::impl$3::sort::closure$0::closure_env$1> > >,tuple$<usize,enum2$<core::option::Option<usize> > >,tuple$<usize,enum2$<core::option::Option<usize> > > (*)(ref$<core::iter::adapters::chain::Chain<core::iter::adapters::flatten::FlatMap<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<smallvec::SmallVec<array$<usize,4> > > >,core::iter::adapters::map::Map<core::slice::iter::Iter<usize>,tract_core::axes::mapping::impl$3::sort::closure$0::closure$0::closure_env$0>,tract_core::axes::mapping::impl$3::sort::closure$0::closure_env$0>,core::iter::adapters::flatten::FlatMap<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<smallvec::SmallVec<array$<usize,4> > > >,core::iter::adapters::map::Map<core::slice::iter::Iter<usize>,tract_core::axes::mapping::impl$3::sort::closure$0::closure$1::closure_env$0>,tract_core::axes::mapping::impl$3::sort::closure$0::closure_env$1> > >)>",1,0.00001,0.00000,0.00003
+"tract_core::model::graph::Graph::add_node<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global>,ref$<alloc::string::String>,ref$<alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> > >",1,0.00001,0.00000,0.00003
+<tract_core::ops::cnn::patches::Patch>::centers_offsets,1,0.00001,0.00000,0.00003
+"<tract_core::model::patch::ModelPatch<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>::apply",1,0.00001,0.00000,0.00003
+"core::slice::iter::impl$171::any<tract_core::model::node::Node<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> >,tract_core::model::patch::impl$3::apply::closure_env$8<tract_core::model::fact::TypedFact,alloc::boxed::Box<dyn$<tract_core::ops::TypedOp>,alloc::alloc::Global> > >",1,0.00001,0.00000,0.00003
+"<tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>::compact",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiBuildShareCountListForSubNodeByAffinity,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]IS_PTE_NOT_DEMAND_ZERO,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiReleasePageFileSpace,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmPerfSelectProcessorState,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]Feature_2429262139__private_IsEnabledNoReportingNoInline,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiDecommitPagesTail,1,0.00001,0.00000,0.00003
+<core::option::Option<smallvec::SmallVec<[tract_core::value::TValue; 4]>> as alloc::vec::spec_from_elem::SpecFromElem>::from_elem::<alloc::alloc::Global>,1,0.00001,0.00000,0.00003
+__rustc::__rust_realloc,1,0.00001,0.00000,0.00003
+"[ntoskrnl.exe]KiComputeThreadPriorityStacking(struct _KTHREAD *, unsigned long, signed char)",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]EtwpApplyEventIdPayloadFilter,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiIntSteerCalculatePriorityDistribution,1,0.00001,0.00000,0.00003
+<tract_core::ops::cnn::patches::Scanner>::new,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeEnumerateNextProcessor,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]EtwEventEnabled,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiExpireTimer2,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiAbProcessPostContextSwitch,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeIntSteerSnapPerf,1,0.00001,0.00000,0.00003
+"<alloc::vec::Vec<ndarray::slice::SliceInfoElem> as alloc::vec::spec_from_iter::SpecFromIter<ndarray::slice::SliceInfoElem, core::iter::adapters::map::Map<core::slice::iter::Iter<(usize, usize)>, <tract_core::ops::array::pad::Pad>::eval_t<u64>::{closure#1}>>>::from_iter",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]HalpTimerGetInternalData,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiIntSteerDistributeInterrupts,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiGetFreeOrZeroPageAnyColor,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpGetHeapProtection,1,0.00001,0.00000,0.00003
+[portcls.sys],1,0.00001,0.00000,0.00003
+<tract_core::ops::cnn::maxpool::MaxPool as downcast_rs::Downcast>::into_any (.llvm.15327878042729176293),1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiInsertQueueInternal,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiSetPfnSlist,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiRetireDpcList,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeAbPostRelease,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KxWaitForSpinLockAndAcquire,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiPerformOnDemandLargePageCoalesce,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeResetEvent,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]EtwpFinalizePendingStackwalkApc,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiIsPrcbThread,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiLogZeroPageDecision,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiEnterLongDpcProcessing,1,0.00001,0.00000,0.00003
+"<smallvec::SmallVec<[smallvec::SmallVec<[tract_core::ops::cnn::patch_axis::Region; 4]>; 4]> as core::iter::traits::collect::Extend<smallvec::SmallVec<[tract_core::ops::cnn::patch_axis::Region; 4]>>>::extend::<core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<core::slice::iter::Iter<tract_core::ops::cnn::padding::ComputedPaddedDim<usize>>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#6}>>",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiCommitRescheduleContext,1,0.00001,0.00000,0.00003
+[ntdll.dll]__security_check_cookie,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiMakeValidPte,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiAdjustRealtimePriorityFloor,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiGetProcessorFlushList,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiAbProcessPreContextSwitch,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiExtendPageFilesIfNecessary,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PsGetProcessServerSilo,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeInsertPriQueue,1,0.00001,0.00000,0.00003
+<std::time::Instant>::checked_duration_since,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiFinishVadDeletion,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]Feature_1553600826__private_IsEnabledNoReportingNoInline,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KxWaitForLockOwnerShip,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]RtlCompareMemory,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiInsertActivePageTableLinksTail,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeGetCurrentProcessorNumberEx,1,0.00001,0.00000,0.00003
+<tract_core::ops::binary::TypedBinOp as tract_core::ops::EvalOp>::eval_with_session,1,0.00001,0.00000,0.00003
+core::ptr::drop_glue<tract_linalg::frame::mmm::input_store::EagerPackedInput>,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiAbEntryGetLockedHeadEntry,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeGetTopologySiblingGroupAffinityForProcessor,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]IoReuseIrp,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmParkDistributeAllUtility,1,0.00001,0.00000,0.00003
+tract_core::ops::cnn::conv::lazy_im2col::impl$5::as_op,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]EtwpLevelKeywordEnabled,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiReleaseVadEventBlocks,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PsReturnProcessNonPagedPoolQuota,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MmPageToNode,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpFreeUserBlock,1,0.00001,0.00000,0.00003
+[kbdclass.sys],1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]RtlpInterlockedFlushSList,1,0.00001,0.00000,0.00003
+<smallvec::SmallVec<[smallvec::SmallVec<[tract_core::ops::cnn::patch_axis::Region; 4]>; 4]> as core::ops::drop::Drop>::drop,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiDeliverApc,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiAssignBackgroundZeroThreadToProcessor,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KePulseEvent,1,0.00001,0.00000,0.00003
+<tract_core::ops::binary::OptBinByScalar as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiCompressSoftParkRankList,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiIncrementZeroEngineThread,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiWakeZeroingThreads,1,0.00001,0.00000,0.00003
+core::ptr::drop_glue<enum2$<core::option::Option<tract_core::ops::cnn::padding::ComputedPaddedDim<enum2$<tract_data::dim::tree::TDim> > > > >,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]UNLOCK_ADDRESS_SPACE_UNORDERED,1,0.00001,0.00000,0.00003
+<tract_data::tensor::Tensor>::assign_slice_from_resolved,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiDecommitComputeCheckPte,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpSecMemFreeVirtualMemory,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]TRY_ACQUIRE_EXLOCK_EXCLUSIVE,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiSwapContext,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiNodeFreeZeroPages,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiGetPreviousVad,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiInterlockedIncrementRankListMembersNoFence,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiCreateInitialLargeLeafPfns,1,0.00001,0.00000,0.00003
+alloc::string::impl$63::write_str,1,0.00001,0.00000,0.00003
+<tract_core::ops::binary::OptBinByScalar as tract_core::ops::EvalOp>::eval_with_session,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpInterlockedPopEntrySList,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiChargeFullProcessCommitment,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiEvaluateGroupSchedulingPreemption,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeIsAttachedProcess,1,0.00001,0.00000,0.00003
+<tract_linalg::x86_64_fma::fma_sigmoid_f32 as tract_linalg::frame::element_wise::ElementWiseKer<f32>>::run,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiExitDispatcher,1,0.00001,0.00000,0.00003
+tract_linalg::frame::mmm::panel_extract::impl$4::k,1,0.00001,0.00000,0.00003
+"<hashbrown::raw::RawTable<(tract_data::dim::sym::Symbol, i64)> as core::ops::drop::Drop>::drop",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiUpdateLocalReadyQueueStatisticsOnInsertion,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PspReturnQuota,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiDeleteVad,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeSetUserGroupAffinityThread,1,0.00001,0.00000,0.00003
+expf,1,0.00001,0.00000,0.00003
+<tract_core::ops::konst::Const as downcast_rs::Downcast>::into_any (.llvm.15327878042729176293),1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiComputeThreadAffinity,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeReleaseSpinLock,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiRemoveVad,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PopQueueTargetDpc,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiSystemServiceGdiTebAccess,1,0.00001,0.00000,0.00003
+<tract_core::ops::change_axes::IntoShape as core::any::Any>::type_id (.llvm.15327878042729176293),1,0.00001,0.00000,0.00003
+<ndarray::dimension::dynindeximpl::IxDynRepr<usize> as core::clone::Clone>::clone,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PopGetIdleTimesCallback,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmSnapPerformanceAccumulation,1,0.00001,0.00000,0.00003
+<usize as core::fmt::Display>::fmt,1,0.00001,0.00000,0.00003
+<smallvec::SmallVec<[tract_core::ops::cnn::patch_axis::Region; 4]> as core::ops::drop::Drop>::drop,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiMakeHyperRangeAccessible,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiLockAddressSpaceToo,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiGetPteAddress,1,0.00001,0.00000,0.00003
+__rustc::__rdl_alloc_zeroed,1,0.00001,0.00000,0.00003
+core::fmt::impl$12::pad_integral::write_prefix,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]ExpWaitForSpinLockSharedAndAcquire,1,0.00001,0.00000,0.00003
+<usize as tract_data::dim::DimLike>::broadcast,1,0.00001,0.00000,0.00003
+[HIDPARSE.SYS],1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MmGetImageInformation,1,0.00001,0.00000,0.00003
+"core::ptr::drop_glue<core::iter::adapters::map::Map<smallvec::IntoIter<array$<tract_core::ops::cnn::padding::ComputedPaddedDim<enum2$<tract_data::dim::tree::TDim> >,4> >,tract_core::ops::cnn::pools::impl$0::output_shape::closure_env$0<enum2$<tract_data::dim::tree::TDim> > > >",1,0.00001,0.00000,0.00003
+<tract_core::ops::konst::Const as downcast_rs::Downcast>::into_any (.llvm.15433794606686810717),1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiZeroLargePage,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeQuerySystemAllowedCpuSetAffinity,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiReduceAffinityToRankListMinimums,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiIsAddressGlobal,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiCountWslesInPageTable,1,0.00001,0.00000,0.00003
+[kernel32.dll]~QueryPerformanceCounter,1,0.00001,0.00000,0.00003
+<tract_core::ops::array::concat::TypedConcat as tract_core::ops::EvalOp>::eval,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]IofCallDriver,1,0.00001,0.00000,0.00003
+core::ptr::drop_glue<tract_core::ops::cnn::pools::ConcretePoolGeometry>,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiShouldLockPteDirectly,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmHeteroIsMultiClassParkingEnabled,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeIsEmptyAffinityEx,1,0.00001,0.00000,0.00003
+<tract_data::dim::tree::TDim as tract_data::dim::DimLike>::to_i64,1,0.00001,0.00000,0.00003
+<alloc::sync::Arc<tract_data::blob::Blob>>::drop_slow,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiDeleteVirtualAddresses,1,0.00001,0.00000,0.00003
+<tract_data::dim::tree::TDim>::cost,1,0.00001,0.00000,0.00003
+_alloca_probe,1,0.00001,0.00000,0.00003
+core::ptr::drop_glue::<tract_data::tensor::Tensor> (.llvm.8881569841528683333),1,0.00001,0.00000,0.00003
+__rustc::__rust_alloc,1,0.00001,0.00000,0.00003
+<tract_core::ops::element_wise::ElementWiseOp as downcast_rs::Downcast>::into_any (.llvm.15433794606686810717),1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiUpdateVpBackingThreadPriorityOnReadyQueueInsertion,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeQueryCurrentStackInformationEx,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiGroupSchedulingQuantumEnd,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmPerfApplyLatencyHints,1,0.00001,0.00000,0.00003
+"<std::thread::local::LocalKey<core::cell::Cell<(u64, u64)>>>::with::<<std::hash::random::RandomState>::new::{closure#0}, std::hash::random::RandomState>",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiUpdatePriorityMatrixForRunningTransition,1,0.00001,0.00000,0.00003
+<[ndarray::slice::SliceInfoElem] as ndarray::slice::SliceArg<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::in_ndim,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiFindEmptyAddressRange,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]LOCK_ADDRESS_SPACE,1,0.00001,0.00000,0.00003
+<tract_core::ops::source::SourceState as tract_core::ops::OpState>::eval,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]MiReturnVadQuota,1,0.00001,0.00000,0.00003
+core::ptr::drop_glue<tract_core::plan::SessionState>,1,0.00001,0.00000,0.00003
+<tract_core::ops::cnn::patches::PatchSpec>::for_data_shape,1,0.00001,0.00000,0.00003
+<tract_core::value::TValue as core::convert::From<tract_data::tensor::Tensor>>::from,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeCheckProcessorAffinityEx,1,0.00001,0.00000,0.00003
+[ntdll.dll]RtlpDeCommitFreeBlock,1,0.00001,0.00000,0.00003
+core::any::impl$0::type_id<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col>,1,0.00001,0.00000,0.00003
+<tract_data::datum::DatumType>::is_copy,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmEventHgsCoresUnparkedCountEx,1,0.00001,0.00000,0.00003
+core::any::impl$0::type_id<tract_core::ops::nn::softmax::Softmax>,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeInsertQueueDpc,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PerfInfoLogInterrupt,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmEventTraceSoftCoreParkingSelectionEx,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiComputeCpuSetAffinity,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]Feature_HeteroRescheduleFixes__private_IsEnabledNoReportingNoInline,1,0.00001,0.00000,0.00003
+"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::element_wise_helper::TempBuffer>>>::with::<tract_linalg::frame::element_wise_helper::map_slice_with_alignment<f32, <tract_linalg::frame::element_wise::ElementWiseImpl<tract_linalg::generic::by_scalar::SMulByScalar4, f32, f32> as tract_linalg::frame::element_wise::ElementWise<f32, f32>>::run_with_params::{closure#0}>::{closure#0}, ()>",1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PpmHeteroUtilityToNormalizedUtility,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeAcquireInterruptSpinLock,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KiShouldPreemptionBeDeferred,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]KeAreInterruptsEnabled,1,0.00001,0.00000,0.00003
+[Ntfs.sys],1,0.00001,0.00000,0.00003
+[storport.sys],1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]Feature_2460356921__private_IsEnabledDeviceUsageNoInline,1,0.00001,0.00000,0.00003
+[ntoskrnl.exe]PsGetNextProcessThread,1,0.00001,0.00000,0.00003

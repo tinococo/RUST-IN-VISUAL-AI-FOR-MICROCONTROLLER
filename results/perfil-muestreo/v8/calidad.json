@@ -1,0 +1,39 @@
+{
+ "cabecera": "# hilo=492 hilos_proceso=4 min_us=500 max_us=1500",
+ "pie": "# muestras=9285 fallos=0 duracion_s=12.501 ocupado_ms=308.369 estado=exit code: 0",
+ "muestras": 9285,
+ "detenido_mediana_us": 29.1,
+ "detenido_p95_us": 56.4,
+ "profundidad_mediana": 14,
+ "pilas_truncadas": 3080,
+ "hojas_de_pilas_truncadas": [
+  [
+   "fma_mmm_f32_16x6_0_21_20",
+   1254
+  ],
+  [
+   "fma_mmm_f32_8x8_0_21_20",
+   922
+  ],
+  [
+   "fma_mmm_f32_24x4_0_21_20",
+   743
+  ],
+  [
+   "fma_sigmoid_f32_0_21_20",
+   158
+  ],
+  [
+   "[ntdll.dll]RtlpLowFragHeapAllocFromContext",
+   1
+  ],
+  [
+   "[VCRUNTIME140.dll]memcpy$thunk$10901767301887916580",
+   1
+  ],
+  [
+   "fma_mmm_f32_64x1_0_21_20",
+   1
+  ]
+ ]
+}

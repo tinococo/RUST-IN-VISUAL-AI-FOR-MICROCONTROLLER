@@ -1,0 +1,25 @@
+Decompilación del kernel fma_mmm_f32_16x6_0_21_20 con Ghidra 12.2 vía REA 7.0.0 (5 de diciembre de 2026)
+
+Binario: bucle_inferencia.exe, SHA-256 f1fa72bae9b6775cb528c3b830025bd12b1789fda7144072c115c931a29f22c7
+(el mismo de v8-r1/sha256.txt). Símbolo público del PDB: fma_mmm_f32_16x6_0_21_20 en RVA 0xc77b50.
+
+Comando (Git Bash, herramientas/rea.sh):
+  REA_GHIDRA_STARTUP_TIMEOUT_MS=3000000 GHIDRA_HEADLESS_MAXMEM=8G \
+  rea decompile bucle_inferencia.exe ram:0x140c77b50 --snapshot <dir>/v8-snapshot --format json --timings
+Duración: 560 516 ms (análisis automático completo de Ghidra incluido).
+Evidencia REA: ev_fe9a664bd3cd2461108e46636fdb7e8549ca950b5f761ae5dab0f2ea7ba82084 (procedure_pseudo_code).
+Archivo: pseudocodigo-desde-140ae7560.c = campo records[0].normalized_result de esa evidencia, sin cambios
+(SHA-256 b443b3e7a40f592e4b0b0ab182f962483c4c8e102c3f500da94ffd3c98ae9489).
+
+Intentos anteriores:
+  1. Plazo de arranque por defecto (330 s): superado durante el análisis automático.
+  2. Plazo de 40 min y heap de Java por defecto de REA (2 GB): java.lang.OutOfMemoryError (486 663 ms).
+  3. Heap de 8 GB, comando instructions: análisis completo (509 113 ms), pero Ghidra no creó ninguna
+     función en 0x140c77b50: el kernel no tiene entrada .pdata y solo se referencia por un puntero en datos.
+
+Limitaciones que declara REA: Ghidra decompiló al vuelo desde 0x140ae7560, una entrada que infirió
+siguiendo el flujo de control hacia atrás; no es un límite de función analizado. Esa dirección cae en el
+rango del símbolo plug_avx2 de tract_linalg (0xae7070-0xae7790), así que el nombre y la entrada del
+pseudocódigo no son fiables. El cuerpo sí corresponde al kernel (ver el análisis en
+docs/model-analysis/tinyissimo-perfil-sin-instrumentar.md, sección 3.6). El pseudocódigo representa cada
+vfmadd231ps como producto y suma separados: no conserva el redondeo único de la FMA.

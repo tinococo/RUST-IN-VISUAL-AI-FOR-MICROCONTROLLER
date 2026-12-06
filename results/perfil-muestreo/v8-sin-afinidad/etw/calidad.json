@@ -1,0 +1,51 @@
+{
+ "cabecera": "# origen=ETW pid=32012 hilo=29736 hilos_con_muestras=4 muestras_proceso=87619",
+ "pie": "# muestras=87613 hilo=29736",
+ "muestras": 87613,
+ "detenido_mediana_us": 0.0,
+ "detenido_p95_us": 0.0,
+ "profundidad_mediana": 13,
+ "pilas_truncadas": 34736,
+ "hojas_de_pilas_truncadas": [
+  [
+   "fma_mmm_f32_16x6_0_21_20",
+   14416
+  ],
+  [
+   "fma_mmm_f32_8x8_0_21_20",
+   8141
+  ],
+  [
+   "fma_mmm_f32_24x4_0_21_20",
+   8106
+  ],
+  [
+   "fma_sigmoid_f32_0_21_20",
+   2946
+  ],
+  [
+   "[ntoskrnl.exe]KiPageFault",
+   197
+  ],
+  [
+   "[ntoskrnl.exe]MiAddWorkingSetEntries",
+   46
+  ],
+  [
+   "[ntoskrnl.exe]ExpInterlockedPopEntrySListFault",
+   44
+  ],
+  [
+   "[ntoskrnl.exe]MmAccessFault",
+   41
+  ],
+  [
+   "[ntoskrnl.exe]KeClockInterruptNotify",
+   39
+  ],
+  [
+   "[ntoskrnl.exe]KiInterruptSubDispatchNoLockNoEtw",
+   34
+  ]
+ ]
+}

@@ -1,0 +1,4 @@
+\f74840fc586fcc844961349f38cc6d96bce5df4cc28edc3405e0a7135f926130 *%TEMP%/neuroyams-perfil-v8/bucle_inferencia.exe
+\2d4db793bec0034f7f2893791b4a7d2750a57c738c43c6e09303cb548523eb6d *%TEMP%/neuroyams-perfil-v8/bucle_inferencia.pdb
+a88d3385d5e586d44664db1119e30bf776b8fae41067dd67ee7d448c65c7311e *NEUROYAMS-LAB/tinyissimo-tract/models/tinyissimo-v8.onnx
+53271450b7de0052d6d79bd58eb12d4ff87d0be5b971d785f8ffcea1181bceec *NEUROYAMS-LAB/tinyissimo-tract/fixtures/input.f32

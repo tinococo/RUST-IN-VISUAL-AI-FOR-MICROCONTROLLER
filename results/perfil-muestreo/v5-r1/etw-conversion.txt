@@ -1,0 +1,2 @@
+ventana=(501552, 15532257) VirtualAlloc=37814 VirtualFree=37248 (en la ventana)
+pid=20704 hilo=32772 muestras_hilo=60673 de 60677; hilos={32772: 60673, 3808: 2, 25260: 2}

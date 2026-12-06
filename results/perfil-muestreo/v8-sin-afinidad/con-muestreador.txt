@@ -1,0 +1,2 @@
+forma_entrada=[1, 3, 128, 128] media_ms=7.335693 fallos_pagina_por_inferencia=315.6 asignador=sistema
+muestras=12011 fallos=0 duracion_s=22.349 detenido_ms=1077.1 hilos=4

@@ -1,0 +1,6 @@
+funcion,rva,bytes,instrucciones,muestras,fraccion,bucles,n_fma,n_difusion,n_carga_vec,n_almacen_vec,n_aritmetica_vec,n_prefetch,n_salto,n_llamada,bucle_caliente,bucle_instr,bucle_fma,bucle_difusion,bucle_carga_vec,bucle_almacen_vec,bucle_prefetch,bucle_muestras
+fma_mmm_f32_16x6_0_21_20,c77b50,3888,381,8130,0.1313,6,12,6,12,10,127,0,8,0,c77ca7-c77d1a,24,12,6,2,0,0,5634
+fma_mmm_f32_24x4_0_21_20,c78a80,4032,485,5215,0.0842,10,12,8,28,22,157,0,14,0,c78bd7-c78c43,23,12,4,3,0,0,3569
+fma_mmm_f32_64x1_0_21_20,c7c820,3344,101,14,0.0002,3,16,2,26,10,0,0,4,0,c7ca00-c7cadc,38,16,2,16,0,0,8
+fma_mmm_f32_8x8_0_21_20,c73490,3040,302,5679,0.0917,7,8,8,12,10,89,0,9,0,c735e7-c7364d,21,8,8,1,0,0,2912
+fma_sigmoid_f32_0_21_20,c73080,1040,186,1114,0.0180,2,45,28,25,15,30,0,5,0,c7310d-c732fc,94,36,14,12,4,0,1095

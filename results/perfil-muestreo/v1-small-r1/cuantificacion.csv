@@ -1,0 +1,4 @@
+operador,nodos,elementos,bytes_escritos,bytes_leidos,fraccion_muestreada,tiempo_us,ns_por_elemento,GBps_escritura,notas
+Pad,14,297260,3440480,2251440,0.0562,232.5,0.78,14.80,
+ElementWiseOp,16,507840,4061440,4061440,0.1072,443.4,0.87,9.16,entrada compartida: copia profunda
+Softmax,1,256,2048,3072,0.0073,30.2,117.95,0.07,64 distribuciones de 4; eje con stride 16

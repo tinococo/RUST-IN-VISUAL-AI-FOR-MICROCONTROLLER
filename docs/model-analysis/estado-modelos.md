@@ -20,7 +20,7 @@ Generar CSV de operadores no basta para marcar «validado». Una medición en ho
 
 | Familia | Modelos | Archivo | Pesos entr. | Arquitectura | Matemática | Grafo | Memoria sim. | Rust | Latencia | Memoria real | Kernels | Ensamblador | Exactitud | ESP32-S3 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TinyissimoYOLO | 4 | validado | bloqueado | validado | parcial 3 / validado 1 | parcial 3 / validado 1 | parcial 3 / validado 1 | validado | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | pendiente 3 / parcial 1 | bloqueado | pendiente |
+| TinyissimoYOLO | 4 | validado | bloqueado | validado | parcial 3 / validado 1 | parcial 3 / validado 1 | parcial 3 / validado 1 | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente |
 | ColabNAS | 3 | validado | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | MCUNet | 13 | validado | validado | parcial | validado 8 / parcial 5 | parcial | validado 10 / parcial 3 | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |
 | MicroNets | 6 | validado | validado | parcial | parcial | parcial | parcial | bloqueado | pendiente | pendiente | pendiente | pendiente | pendiente | pendiente |

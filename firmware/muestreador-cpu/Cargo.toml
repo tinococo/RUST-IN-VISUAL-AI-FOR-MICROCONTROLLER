@@ -1,0 +1,17 @@
+[package]
+name = "muestreador-cpu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Muestreador estadístico de CPU para Windows x64 sin privilegios de administrador.
+[dependencies]
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Kernel",
+] }

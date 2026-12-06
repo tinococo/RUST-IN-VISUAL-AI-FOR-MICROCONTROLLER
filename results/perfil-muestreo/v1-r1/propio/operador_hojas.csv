@@ -1,0 +1,107 @@
+operador,hoja,muestras,fraccion_del_operador
+OptMatMul,fma_mmm_f32_8x8_0_21_20,6611,0.5165
+OptMatMul,fma_mmm_f32_16x6_0_21_20,2862,0.2236
+OptMatMul,<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2colInput as tract_linalg::frame::mmm::input_store::MMMInputValue>::panel_bytes,2428,0.1897
+OptMatMul,fma_mmm_f32_24x4_0_21_20,376,0.0294
+OptMatMul,"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",203,0.0159
+OptMatMul,"<tract_linalg::frame::mmm::scratch::TLS::{K#0}::{closure#0} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>,)>>::call_once (.llvm.10061227899926834429)",43,0.0034
+OptMatMul,tract_linalg::frame::mmm::input_store::impl$7::panel_bytes,40,0.0031
+OptMatMul,"<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with::<<std::thread::local::LocalKey<core::cell::RefCell<tract_linalg::frame::mmm::scratch::TLSScratch>>>::with_borrow_mut<<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::run<tract_linalg::frame::mmm::kernel::DynKernel<16, 6, f32>>::{closure#0}, core::result::Result<(), anyhow::Error>>::{closure#0}, core::result::Result<(), anyhow::Error>>",26,0.0020
+ElementWiseOp,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,796,0.5016
+ElementWiseOp,fma_sigmoid_f32_0_21_20,585,0.3686
+ElementWiseOp,[VCRUNTIME140.dll]memcpy_repmovs_Intel,152,0.0958
+ElementWiseOp,[ntdll.dll]ZwAllocateVirtualMemory,10,0.0063
+ElementWiseOp,[ntdll.dll]ZwFreeVirtualMemory,6,0.0038
+ElementWiseOp,[ntdll.dll]RtlpLowFragHeapAllocFromContext,6,0.0038
+ElementWiseOp,tract_linalg::x86_64_fma::plug_fma::closure$0,5,0.0032
+ElementWiseOp,<tract_core::ops::matmul::pack::DynPackedOpaqueFact as tract_data::opaque::OpaqueFact>::clarify_dt_shape (.llvm.15327878042729176293),4,0.0025
+OptMaxPool,<tract_core::ops::cnn::maxpool::OptMaxPool as tract_core::ops::EvalOp>::eval,1091,0.7182
+OptMaxPool,[ntdll.dll]ZwFreeVirtualMemory,227,0.1494
+OptMaxPool,[VCRUNTIME140.dll]memcpy_repmovs_Intel,109,0.0718
+OptMaxPool,tract_core::ops::cnn::patches::Scanner::next,31,0.0204
+OptMaxPool,[ntdll.dll]ZwAllocateVirtualMemory,6,0.0039
+OptMaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,6,0.0039
+OptMaxPool,"<alloc::vec::Vec<isize> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<isize, core::iter::adapters::flatten::FlatMap<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, core::iter::adapters::map::Map<core::iter::adapters::enumerate::Enumerate<alloc::vec::into_iter::IntoIter<usize>>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#3}::{closure#0}>, <tract_core::ops::cnn::patches::PatchSpec>::into_patch::{closure#3}>>>::from_iter",3,0.0020
+OptMaxPool,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,3,0.0020
+Pad,[VCRUNTIME140.dll]memcpy_repmovs_Intel,229,0.3502
+Pad,"<ndarray::zip::Zip<(ndarray::iterators::lanes::LanesMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::iterators::lanes::Lanes<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::zip_mut_with_by_rows<f32, ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::assign<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>, ndarray::ViewRepr<&f32>>::{closure#0}>::{closure#0}>",183,0.2798
+Pad,[ntdll.dll]__memset_spec_avx_ermsb_repmovsb,141,0.2156
+Pad,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,11,0.0168
+Pad,[ntdll.dll]ZwFreeVirtualMemory,11,0.0168
+Pad,[ntdll.dll]RtlpCreateSplitBlock,8,0.0122
+Pad,[ntdll.dll]RtlpLowFragHeapAllocFromContext,7,0.0107
+Pad,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,7,0.0107
+OptBinUnicast,"<std::thread::local::LocalKey<core::cell::RefCell<(tract_linalg::frame::element_wise_helper::TempBuffer, tract_linalg::frame::element_wise_helper::TempBuffer)>>>::with::<tract_linalg::frame::unicast::unicast_with_alignment<f32, <tract_linalg::frame::unicast::UnicastImpl<tract_linalg::generic::unicast::SUnicastMul4, f32> as tract_linalg::frame::unicast::Unicast<f32>>::run::{closure#0}>::{closure#0}, ()>",346,0.6384
+OptBinUnicast,[ntdll.dll]ZwFreeVirtualMemory,167,0.3081
+OptBinUnicast,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,9,0.0166
+OptBinUnicast,[ntdll.dll]RtlpLowFragHeapAllocFromContext,6,0.0111
+OptBinUnicast,[ntdll.dll]RtlFreeHeap,3,0.0055
+OptBinUnicast,ndarray::indexes::impl$0::next<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> >,2,0.0037
+OptBinUnicast,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,2,0.0037
+OptBinUnicast,"tract_linalg::frame::unicast::UnicastKer::bin::closure$0<tract_linalg::generic::unicast::SUnicastSub4,f32>",1,0.0018
+(fuera),[ntdll.dll]ZwWaitForSingleObject,87,0.5058
+(fuera),[VCRUNTIME140.dll]memcpy_repmovs_Intel,49,0.2849
+(fuera),"<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>::run",4,0.0233
+(fuera),"<hashbrown::map::HashMap<usize, tract_core::value::TValue, std::hash::random::RandomState>>::insert",3,0.0174
+(fuera),<alloc::boxed::Box<dyn tract_core::ops::TypedOp> as core::convert::AsRef<dyn tract_core::ops::Op>>::as_ref,2,0.0116
+(fuera),[ntdll.dll]RtlpAllocateHeap,2,0.0116
+(fuera), 4]>>>>::extend_with,2,0.0116
+(fuera),alloc::fmt::format::format_inner,2,0.0116
+(plan),[ntdll.dll]ZwFreeVirtualMemory,65,0.5000
+(plan),"<tract_core::plan::SimpleState<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>, &tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>>::do_exec_plan_with_eval::<tract_core::plan::eval<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>, anyhow::Error>",46,0.3538
+(plan), 4]> as core::ops::drop::Drop>::drop,4,0.0308
+(plan),<tract_core::ops::binary::OptBinByScalar as tract_core::ops::TypedOp>::as_op_mut (.llvm.15327878042729176293),3,0.0231
+(plan),tract_core::ops::cnn::conv::lazy_im2col::impl$5::as_op,2,0.0154
+(plan),[ntdll.dll]RtlpInsertFreeBlock,1,0.0077
+(plan),[ntdll.dll]RtlpCoalesceFreeBlocks,1,0.0077
+(plan),<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::TypedOp>::as_op_mut (.llvm.15433794606686810717),1,0.0077
+Softmax,"<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<f32, core::iter::adapters::copied::copy_fold<f32, f32, <f32 as core::iter::traits::accum::Sum>::sum<core::iter::adapters::copied::Copied<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>>::{closure#0}>::{closure#0}>",14,0.1591
+Softmax,"<ndarray::iterators::Iter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<&f32, core::iter::traits::iterator::Iterator::max_by::fold<&f32, tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#0}>::{closure#0}>",13,0.1477
+Softmax,"<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#1}>::{closure#0}>::{closure#0}>::{closure#0}>",8,0.0909
+Softmax,<tract_core::ops::nn::softmax::Softmax as tract_core::ops::EvalOp>::eval,8,0.0909
+Softmax,<&[usize] as ndarray::dimension::conversion::IntoDimension>::into_dimension,8,0.0909
+Softmax,"<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#2}>::{closure#0}>::{closure#0}>::{closure#0}>",5,0.0568
+Softmax,"<&mut ndarray::ArrayBase<ndarray::ViewRepr<&mut u64>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as ndarray::zip::ndproducer::IntoNdProducer>::into_producer",5,0.0568
+Softmax,"<ndarray::iterators::Iter<u32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new",4,0.0455
+MaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,8,0.1429
+MaxPool,core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.6978584101967487784),4,0.0714
+MaxPool,[ntdll.dll]RtlFreeHeap,4,0.0714
+MaxPool,<tract_data::dim::tree::TDim>::cost,3,0.0536
+MaxPool,"<hashbrown::raw::RawTable<(tract_data::dim::tree::TDim, ())>>::reserve_rehash::<hashbrown::map::make_hasher<tract_data::dim::tree::TDim, (), std::hash::random::RandomState>::{closure#0}>",3,0.0536
+MaxPool,<tract_core::ops::cnn::pools::PoolSpec>::compute_geo,2,0.0357
+MaxPool,core::ptr::drop_glue<enum2$<core::option::Option<tract_core::ops::cnn::padding::ComputedPaddedDim<enum2$<tract_data::dim::tree::TDim> > > > >,2,0.0357
+MaxPool,<tract_data::dim::tree::TDim as core::clone::Clone>::clone (.llvm.6978584101967487784),2,0.0357
+OptMatMulPack,[ntdll.dll]RtlpLowFragHeapAllocFromContext,13,0.4643
+OptMatMulPack,tract_linalg::frame::pack::PackedFormat::pack_t<f32>,2,0.0714
+OptMatMulPack, 16]>,2,0.0714
+OptMatMulPack,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,2,0.0714
+OptMatMulPack,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,2,0.0714
+OptMatMulPack, 4]> as core::iter::traits::collect::Extend<usize>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<usize>>>,1,0.0357
+OptMatMulPack,[VCRUNTIME140.dll]memmove,1,0.0357
+OptMatMulPack,std::sys::alloc::windows::process_heap_alloc,1,0.0357
+IntoShape,<tract_core::ops::change_axes::IntoShape as tract_core::ops::EvalOp>::eval,4,0.3636
+IntoShape,[ntdll.dll]RtlpLowFragHeapAllocFromContext,1,0.0909
+IntoShape,__rustc::__rust_alloc,1,0.0909
+IntoShape,<tract_core::ops::change_axes::IntoShape as tract_core::ops::EvalOp>::eval_with_session (.llvm.15327878042729176293),1,0.0909
+IntoShape,<tract_core::value::TValue as tract_data::tensor::IntoTensor>::into_tensor,1,0.0909
+IntoShape,[ntdll.dll]ExpInterlockedPopEntrySListEnd,1,0.0909
+IntoShape,memmove,1,0.0909
+IntoShape,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,1,0.0909
+LazyIm2Col,[ntdll.dll]RtlpLowFragHeapAllocFromContext,4,0.3636
+LazyIm2Col,"tract_data::tensor::litteral::tensor2::<tract_data::opaque::Opaque, 1>",1,0.0909
+LazyIm2Col,[KERNEL32.DLL]~GetProcessHeap,1,0.0909
+LazyIm2Col,[ntdll.dll]RtlFreeHeap,1,0.0909
+LazyIm2Col,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1,0.0909
+LazyIm2Col,<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col as tract_core::ops::EvalOp>::eval,1,0.0909
+LazyIm2Col,<tract_data::tensor::Tensor>::from_datum::<tract_data::opaque::Opaque>,1,0.0909
+LazyIm2Col,<&[usize] as ndarray::dimension::conversion::IntoDimension>::into_dimension,1,0.0909
+Slice,<tract_core::ops::array::slice::Slice as tract_core::ops::EvalOp>::eval_with_session,4,0.4444
+Slice,core::ptr::drop_glue::<tract_data::dim::tree::TDim> (.llvm.17297922699221009816),1,0.1111
+Slice,<tract_data::dim::tree::TDim>::eval,1,0.1111
+Slice,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,1,0.1111
+Slice,[ntdll.dll]RtlpLowFragHeapAllocFromContext,1,0.1111
+Slice,<tract_data::tensor::Tensor>::assign_slice_from_resolved,1,0.1111
+TypedBinOp,"<ndarray::zip::Zip<(ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>), ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::for_each::<<tract_core::ops::math::Pow as tract_core::ops::binary::BinMiniOp>::eval_in_a::{closure#3}>",2,0.5000
+TypedBinOp,"core::ops::function::FnOnce::call_once<tract_core::ops::math::impl$12::eval_in_a::closure_env$0,tuple$<ref_mut$<f32>,ref$<f32>,ref$<f32> > >",1,0.2500
+TypedBinOp,<tract_core::ops::math::Mul as tract_core::ops::binary::BinMiniOp>::eval_in_a,1,0.2500
+TypedConcat,<tract_core::ops::array::concat::TypedConcat as tract_core::ops::EvalOp>::eval,1,1.0000

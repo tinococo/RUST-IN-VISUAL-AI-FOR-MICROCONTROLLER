@@ -1,0 +1,149 @@
+operador,hoja_sistema,llamador,muestras
+Pad,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::from_datum::<f32>,229
+Pad,[ntdll.dll]__memset_spec_avx_ermsb_repmovsb,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,109
+OptMatMulPack,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,98
+(fuera),[ntdll.dll]ZwWaitForSingleObject,bucle_inferencia::main,91
+ElementWiseOp,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::deep_clone,79
+(fuera),[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::deep_clone,57
+(plan),[ntdll.dll]ZwFreeVirtualMemory,"<hashbrown::raw::RawTable<(usize, tract_core::value::TValue)> as core::ops::drop::Drop>::drop",49
+OptMatMul,[ntdll.dll]RtlFreeHeap,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,48
+OptMatMulPack,[ntdll.dll]ZwFreeVirtualMemory,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,39
+Softmax,[ucrtbase.dll]~expf,"<ndarray::iterators::Baseiter<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold::<(), <ndarray::iterators::ElementsBaseMut<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>> as core::iter::traits::iterator::Iterator>::fold<(), core::iter::traits::iterator::Iterator::for_each::call<&mut f32, <ndarray::ArrayBase<ndarray::ViewRepr<&mut f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::mapv_inplace<tract_core::ops::nn::softmax::softmax_inner<f32, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>::{closure#1}>::{closure#0}>::{closure#0}>::{closure#0}>",34
+(fuera),[ntdll.dll]ZwFreeVirtualMemory,"<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>::run",30
+OptMatMul,[ntdll.dll]ZwFreeVirtualMemory,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,26
+Resize,[ntdll.dll]ZwFreeVirtualMemory,<tract_onnx::ops::resize::Resize as tract_core::ops::EvalOp>::eval,23
+OptMatMulPack,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,17
+OptMatMulPack,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,16
+OptMatMulPack,[ntdll.dll]RtlFreeHeap,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,16
+OptMaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,14
+OptMatMulPack,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::opaque::Opaque as core::convert::From<alloc::boxed::Box<dyn tract_linalg::frame::mmm::input_store::MMMInputValue>>>::from,13
+OptMatMul,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,13
+OptMatMul,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,9
+Pad,[ntdll.dll]RtlpCreateSplitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,8
+Pad,[ntdll.dll]RtlpCreateSplitBlock,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,8
+Resize,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::from_datum::<f32>,8
+Pad,[ntdll.dll]ZwAllocateVirtualMemory,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,7
+OptBinUnicast,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,7
+ElementWiseOp,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval,7
+OptMaxPool,[ntdll.dll]RtlFreeHeap,<tract_core::ops::cnn::maxpool::OptMaxPool as tract_core::ops::EvalOp>::eval,7
+OptMatMul,[ntdll.dll]RtlFreeHeap,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,7
+OptMatMul,[ntdll.dll]RtlFreeHeap, 4]> as core::ops::drop::Drop>::drop,7
+OptMaxPool,[ntdll.dll]RtlFreeHeap,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,7
+ElementWiseOp,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval,6
+Resize,[ntdll.dll]RtlpSubSegmentInitialize,"<ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::to_owned",6
+ElementWiseOp,[ntdll.dll]ZwAllocateVirtualMemory,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,5
+OptMatMul,[ntdll.dll]ZwAllocateVirtualMemory,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,5
+OptMatMul,[ntdll.dll]RtlpCreateSplitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,5
+OptBinUnicast,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,4
+OptMatMulPack,[ntdll.dll]RtlpSubSegmentInitialize,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,4
+Pad,[ntdll.dll]ZwAllocateVirtualMemory,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,4
+Pad,[ntdll.dll]RtlTryEnterCriticalSection,<tract_data::tensor::Tensor>::from_datum::<f32>,4
+Slice,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_core::ops::array::slice::Slice as tract_core::ops::EvalOp>::eval_with_session,4
+OptMatMulPack,[ntdll.dll]RtlAllocateHeap,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,4
+Pad,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,4
+OptMaxPool,[ntdll.dll]RtlpReAllocateHeapInternal,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,4
+OptMatMul,[ntdll.dll]RtlpSubSegmentInitialize,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+OptMatMul,[ntdll.dll]RtlpAllocateHeap,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+OptMatMul,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+Pad,[ntdll.dll]RtlLeaveCriticalSection,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+ElementWiseOp,[ntdll.dll]RtlpCreateSplitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+Pad,[ntdll.dll]RtlFreeHeap,<tract_data::tensor::Tensor>::from_datum::<f32>,3
+Pad,[ntdll.dll]RtlpSubSegmentInitialize,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,3
+ElementWiseOp,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+MaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::dim::tree::TDim as core::ops::arith::MulAssign<&tract_data::dim::tree::TDim>>::mul_assign,3
+OptMatMulPack,[ntdll.dll]RtlAllocateHeap,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,3
+OptMaxPool,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,3
+ElementWiseOp,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+OptMatMulPack,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_data::opaque::Opaque as core::convert::From<alloc::boxed::Box<dyn tract_linalg::frame::mmm::input_store::MMMInputValue>>>::from,2
+OptMatMul,[ntdll.dll]RtlpInsertFreeBlock,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,2
+Resize,[ntdll.dll]RtlpCreateSplitBlock,"ndarray::iterators::to_vec_mapped::<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, <tract_onnx::ops::resize::Resize as tract_core::ops::EvalOp>::eval::{closure#6}, f32>",2
+OptBinUnicast,[ntdll.dll]RtlFreeHeap,<tract_core::value::TValue as tract_data::tensor::IntoTensor>::into_tensor,2
+Slice,[ntdll.dll]RtlpCreateSplitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+OptMatMul,[ntdll.dll]RtlAllocateHeap,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,2
+Pad,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::tensor::Tensor as tract_core::value::IntoTValue>::into_tvalue,2
+Resize,[ntdll.dll]ZwAllocateVirtualMemory,"ndarray::iterators::to_vec_mapped::<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, <tract_onnx::ops::resize::Resize as tract_core::ops::EvalOp>::eval::{closure#6}, f32>",2
+(fuera),[ntdll.dll]ZwAllocateVirtualMemory,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+LazyIm2Col,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+OptMatMulPack,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+TypedConcat,[ntdll.dll]RtlpCreateSplitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+OptMatMul,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+LazyIm2Col,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col as tract_core::ops::EvalOp>::eval,2
+OptMatMul,[ntdll.dll]RtlpFindEntry,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,2
+OptMaxPool,[ntdll.dll]RtlFreeHeap,<tract_data::tensor::Tensor>::from_datum::<f32>,2
+Resize,[VCRUNTIME140.dll]memcpy_repmovs_Intel,"<ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::to_owned",2
+OptMaxPool,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::cnn::maxpool::OptMaxPool as tract_core::ops::EvalOp>::eval,2
+OptMatMulPack,[ntdll.dll]ExpInterlockedPopEntrySListEnd,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,2
+OptMatMul,[ntdll.dll]RtlpInsertFreeBlock, 4]> as core::ops::drop::Drop>::drop,2
+OptBinUnicast,[ntdll.dll]RtlpInsertFreeBlock,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,2
+Softmax,[VCRUNTIME140.dll]memcmp,<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl> as ndarray::dimension::dimension_trait::Dimension>::is_contiguous (.llvm.11783737391581733886),2
+Pad,[ntdll.dll]RtlFreeHeap,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,2
+OptMatMul,[KERNEL32.DLL]~GetProcessHeap,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,2
+OptMaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,tract_core::ops::cnn::patch_axis::PatchAxis::make_invalid_regions,2
+MaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<hashbrown::raw::RawTableInner>::fallible_with_capacity::<alloc::alloc::Global> (.llvm.11360962805576851274),2
+ElementWiseOp,[ntdll.dll]RtlpFindEntry,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+OptMaxPool,[ntdll.dll]RtlAllocateHeap,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,1
+ElementWiseOp,[ntdll.dll]RtlpUpdateHeapWatermarks,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+OptMatMul,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,1
+TypedConcat,[ntdll.dll]RtlpCoalesceFreeBlocks, 4]> as core::ops::drop::Drop>::drop,1
+OptBinUnicast,[ntdll.dll]RtlFreeHeap,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,1
+LazyIm2Col,[ntdll.dll]RtlpAllocateNTHeapInternal,<tract_core::ops::cnn::conv::lazy_im2col::LazyIm2Col as tract_core::ops::EvalOp>::eval,1
+OptMatMulPack,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,1
+OptMatMulPack,[ntdll.dll]RtlpHeapRemoveListEntry,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,1
+OptMatMulPack,[ntdll.dll]ZwAllocateVirtualMemory,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,1
+OptMatMul,[ntdll.dll]RtlLeaveCriticalSection,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,1
+OptMatMulPack,[KERNEL32.DLL]~GetProcessHeap,<tract_linalg::frame::pack::PackedFormat>::pack_tensor_view,1
+OptMatMul,[ntdll.dll]RtlTryEnterCriticalSection,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,1
+TypedConcat,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::stack_tensors::<tract_core::value::TValue>,1
+Pad,[ntdll.dll]RtlpFreeHeap,<tract_data::tensor::Tensor>::from_datum::<f32>,1
+Pad,[ntdll.dll]RtlpFindEntry,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+(fuera),[ntdll.dll]ZwFreeVirtualMemory, 4]> as core::ops::drop::Drop>::drop,1
+Pad,[ntdll.dll]RtlGetCurrentServiceSessionId,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,1
+OptMatMul,[ntdll.dll]RtlpCommitBlock,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+IntoShape,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::change_axes::IntoShape as tract_core::ops::EvalOp>::eval,1
+OptMaxPool,[ntdll.dll]RtlpLowFragHeapAllocFromContext,"<ndarray::ArrayBase<ndarray::data_repr::OwnedRepr<f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::uninit::<&[usize]>",1
+TypedConcat,[ntdll.dll]RtlpLowFragHeapAllocFromContext,<tract_core::ops::array::concat::TypedConcat as tract_core::ops::EvalOp>::eval,1
+OptBinUnicast,[ntdll.dll]RtlAllocateHeap,<tract_core::ops::binary::OptBinUnicast as tract_core::ops::EvalOp>::eval,1
+OptMatMul,[ntdll.dll]RtlpFreeHeap,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,1
+OptMatMul,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::for_border_tile::<tract_linalg::frame::mmm::kernel::DynKernel<24, 4, f32>>",1
+ElementWiseOp,[ntdll.dll]RtlAllocateHeap,<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval,1
+OptMaxPool,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::cnn::pools::SymbolicPoolGeometry as tract_core::late_bind::ResolveTo<tract_core::ops::cnn::pools::ConcretePoolGeometry>>::resolve,1
+OptMaxPool,[ntdll.dll]RtlFreeHeap, 4]> as core::ops::drop::Drop>::drop,1
+Pad,[ntdll.dll]RtlAllocateHeap,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,1
+MaxPool,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_core::ops::cnn::pools::PoolSpec>::compute_geo,1
+(fuera),[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,"<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>::run",1
+OptMatMulPack,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,ndarray::indexes::indices::<&[usize]>,1
+(fuera),[ntdll.dll]ZwAllocateVirtualMemory, 4]> as core::ops::drop::Drop>::drop,1
+OptMaxPool,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,ndarray::indexes::indices::<&[usize]>,1
+OptBinUnicast,[ntdll.dll]RtlFreeHeap,<ndarray::dimension::dynindeximpl::IxDynRepr<usize>>::from_vec_auto,1
+(fuera),[ntdll.dll]RtlpCreateSplitBlock,"<tract_core::plan::SimplePlan<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>, tract_core::model::graph::Graph<tract_core::model::fact::TypedFact, alloc::boxed::Box<dyn tract_core::ops::TypedOp>>>>::run",1
+Resize,[ntdll.dll]RtlFreeHeap,<tract_onnx::ops::resize::Resize as tract_core::ops::EvalOp>::eval,1
+(fuera),[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,bucle_inferencia::main,1
+Slice,[ntdll.dll]ZwAllocateVirtualMemory,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+TypedConcat,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::stack_tensors::<tract_core::value::TValue>,1
+Resize,[VCRUNTIME140.dll]memcpy_repmovs_Intel,<tract_data::tensor::Tensor>::deep_clone,1
+Pad,[ntdll.dll]RtlTryEnterCriticalSection,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+Resize,[ntdll.dll]RtlTryEnterCriticalSection,<tract_data::tensor::Tensor>::from_datum::<f32>,1
+ElementWiseOp,[KERNEL32.DLL]~GetProcessHeap,<tract_core::ops::element_wise::ElementWiseOp as tract_core::ops::EvalOp>::eval,1
+Resize,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+OptMatMul,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,"<tract_linalg::frame::mmm::scratch::ScratchSpaceImpl<f32>>::for_border_tile::<tract_linalg::frame::mmm::kernel::DynKernel<8, 8, f32>>",1
+OptMatMulPack,[ntdll.dll]ExpInterlockedPopEntrySListEnd,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,1
+Pad,[ntdll.dll]RtlpFindEntry,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,1
+OptMatMulPack,[ntdll.dll]RtlpInsertFreeBlock,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,1
+IntoShape,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::set_geometry_unchecked,1
+Resize,[ntdll.dll]ZwAllocateVirtualMemory,"<ndarray::ArrayBase<ndarray::ViewRepr<&f32>, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::to_owned",1
+OptMaxPool,[ntdll.dll]RtlpHpStackLoggingEnabled,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,1
+Pad,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::from_datum::<f32>,1
+Pad,[ntdll.dll]RtlpAllocateHeap,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+Softmax,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,"<ndarray::iterators::Baseiter<i64, ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>>::new (.llvm.11783737391581733886)",1
+OptMatMul,[ntdll.dll]RtlpHpStackLoggingEnabled,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,1
+ElementWiseOp,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::uninitialized_aligned_dt,1
+OptBinUnicast,[VCRUNTIME140.dll]memcpy_avx_ermsb_Intel,<tract_data::tensor::Tensor>::deep_clone,1
+LazyIm2Col,[ntdll.dll]RtlFreeHeap,<ndarray::data_repr::OwnedRepr<tract_data::opaque::Opaque> as core::ops::drop::Drop>::drop,1
+Pad,[ntdll.dll]RtlLeaveCriticalSection,<tract_core::ops::array::pad::Pad as tract_core::ops::EvalOp>::eval,1
+OptMatMul,[ntdll.dll]RtlpSubSegmentInitialize,<tract_core::ops::matmul::optimized::OptMatMul as tract_core::ops::EvalOp>::eval_with_session,1
+Resize,[ntdll.dll]RtlpFindEntry,"ndarray::iterators::to_vec_mapped::<ndarray::indexes::IndicesIter<ndarray::dimension::dim::Dim<ndarray::dimension::dynindeximpl::IxDynImpl>>, <tract_onnx::ops::resize::Resize as tract_core::ops::EvalOp>::eval::{closure#6}, f32>",1
+OptMatMul,[ntdll.dll]RtlpInterlockedPushEntrySList,<tract_data::tensor::Tensor as core::ops::drop::Drop>::drop,1
+OptMaxPool,[ntdll.dll]RtlpReAllocateHeap,<tract_core::ops::cnn::patches::PatchSpec>::into_patch,1
+OptMatMulPack,[KERNEL32.DLL]~GetProcessHeap,<tract_core::ops::matmul::pack::OptMatMulPack as tract_core::ops::EvalOp>::eval_with_session,1
+TypedConcat,[ntdll.dll]RtlFreeHeap, 4]> as core::ops::drop::Drop>::drop,1
+(fuera),[ntdll.dll]ZwCreateFile,bucle_inferencia::main,1
