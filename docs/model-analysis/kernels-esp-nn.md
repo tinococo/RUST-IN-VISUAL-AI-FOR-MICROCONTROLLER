@@ -369,6 +369,8 @@ Esto es coherente con el antecedente del proyecto. La referencia de TFLite repro
 
 **Veredicto revisado.** Para los 117 703 canales de las 899 capas CONV_2D/DEPTHWISE_CONV_2D int8 de los 18 modelos, la recuantización por defecto de ESP-NN 9f16d67 es bit a bit igual a la de TFLM con doble redondeo, **también en los 74 canales con multiplicador negativo**. La evidencia es analítica (lemas y cotas del peor caso con los parámetros reales) y de emulación en host. **No se ha ejecutado en el ESP32-S3.**
 
+**Referencia de comparación.** La referencia es TFLM con **doble redondeo** porque esp-tflite-micro@131773e6 no define `TFLITE_SINGLE_ROUNDING`: no está en `common_flags` (`CMakeLists.txt:129-133`) ni en ningún otro `CMakeLists.txt` o `Kconfig` del componente. `common.h` y `common.cc` de su copia de TFLM tienen el mismo blob que tflite-micro@c30ea54c, y en ellos `#if TFLITE_SINGLE_ROUNDING` (`common.h:343`, `common.cc:31`) vale 0 si la macro no está definida, así que se compila la rama de doble redondeo. Si un proyecto la definiera, la conclusión no sería válida: ESP-NN difiere entonces en un 2,4 % de los casos realistas.
+
 ## Comparación matemática entre SLBC y PIE
 
 Cifras estáticas de MAC por instrucción de multiplicación. No son ciclos: no incluyen el empaquetado, la extracción, las cargas ni la recuantización.
