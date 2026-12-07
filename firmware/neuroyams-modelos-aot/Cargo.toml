@@ -1,0 +1,25 @@
+[package]
+name = "neuroyams-modelos-aot"
+version = "0.1.0"
+edition = "2024"
+description = "Modelos de Wake Vision generados AOT (Fase II) sobre los kernels de neuroyams-kernels: no_std, sin alloc"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+# Variante optimizada (PT3): aún no existe `optimizada.rs`; activarla falla a propósito.
+optimizado = []
+
+[dependencies]
+neuroyams-kernels = { path = "../neuroyams-kernels" }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2
