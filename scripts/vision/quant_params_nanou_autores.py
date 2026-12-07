@@ -4,7 +4,7 @@ El `build.rs` del firmware de Nano-U (`firmware/build.rs`, commit `db997ca`) exi
 ese JSON junto al `.tflite` y entra en pánico si falta. Los autores no lo
 versionan: lo genera `nanou.quantize.extract_quant_params` (`src/nanou/quantize.py:70-115`).
 Este script reproduce el mismo diccionario (escala y punto cero de la entrada y
-la salida, forma, y normalización de `config/presets/tinyagri.yaml`) sin instalar
+la salida, forma, y normalización de `config/base.yaml`, que hereda `config/presets/tinyagri.yaml`) sin instalar
 el paquete de los autores. Solo lee el `.tflite`; no modifica nada de upstream.
 
 Uso (Python con TFLite, fuera del repositorio):

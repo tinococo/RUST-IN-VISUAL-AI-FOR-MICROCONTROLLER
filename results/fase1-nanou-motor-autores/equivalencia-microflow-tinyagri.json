@@ -1,0 +1,17 @@
+{
+  "imagenes": 181,
+  "iguales_ref": 181,
+  "iguales_def": 0,
+  "valores_dist_ref": 0,
+  "valores_dist_def": 363411,
+  "dif_max_ref": 0,
+  "dif_max_def": 24,
+  "pix_mascara_dist_ref": 0,
+  "pix_mascara_dist_def": 1682,
+  "valores_por_imagen": 4800,
+  "escala_salida": 0.0674310103058815,
+  "zp_salida": 0,
+  "sha256_modelo": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+  "sha256_main_rs": "73f90838ec357cbbd147515a5dfb3a57b2de820f5bad3dcbbffa99a44d94b3eb",
+  "sha256_cargo_lock_arnes": "4b96b0297adc29f64069249d6a30928ae7835a825ccdc0abbdb81c83604f70c2"
+}

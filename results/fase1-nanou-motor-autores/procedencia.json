@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-07",
+  "autor": "1chan (Claude Code)",
+  "host": "Windows-11-10.0.26300",
+  "tipos_de_evidencia": {
+    "lectura_de_codigo": "microflow-rs a468308 (motor de los autores), Nano-U db997ca (firmware), tflite-micro c30ea54c, esp-nn 9f16d67",
+    "medicion_en_host": [
+      "equivalencia-microflow-tinyagri.json y -por-imagen.csv (motor sin modificar compilado para x86_64 frente a BUILTIN_REF y al resolvedor por defecto, 181 imágenes)",
+      "constantes-microflow-nanou.csv (constantes de compilación recalculadas en Python)"
+    ],
+    "compilacion_cruzada": "ELF analysis para xtensa-esp32s3-none-elf compilado tal cual (Cargo.lock de los autores, --locked)",
+    "analisis_estatico": [
+      "desensamblados/step_2-conv1x1-3a4.txt",
+      "desensamblados/cierre-dw-60x80x4-divsf3.txt",
+      "desensamblados/esp-nn-max-pool-s8-esp32s3.txt",
+      "max-pool-esp-nn.csv (columnas de instrucciones)"
+    ],
+    "medicion_en_emulador": [
+      "instrucciones-por-paso-entrada-cero.csv/.json y instrucciones-por-paso-imagen-0.csv/.json: ICOUNT en QEMU; instrucciones, no ciclos",
+      "STACK_PEAK impreso por el ELF en QEMU"
+    ],
+    "medicion_en_placa_reutilizada": "ciclos de TFLM + ESP-NN por operador: e43f226 (operadores.csv) y 56868ce (ciclos-por-capa.csv), rama investigacion/fase1-placa-3chan, PR #79, sin integrar",
+    "prediccion": "prediccion-placa.json, commit 43164ae, anterior a cualquier medición del motor de los autores en placa",
+    "no_realizado": "ninguna medición del motor de los autores en la placa"
+  },
+  "commits": {
+    "Nano-U": "db997cab10813b3efb57591bea662f32e85550a4 (federico-pizz/Nano-U)",
+    "microflow-rs_autores": "a46830818fff04dbf2f13a566fda254301aeccb2 (federico-pizz/microflow-rs, rama buffer-reuse; fijado por firmware/Cargo.lock)",
+    "tflite-micro": "c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0",
+    "esp-nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6"
+  },
+  "ubicaciones": {
+    "clon_motor": "<LAB>/upstream/microflow-rs-nanou (git checkout a468308, sin cambios)",
+    "copia_firmware": "<LAB>/tmp-lab/nanou-motor-autores/firmware (git archive db997ca firmware)",
+    "arnes_host": "<LAB>/tmp-lab/nanou-motor-autores/arnes-host (generado por equivalencia_microflow_nanou.py)",
+    "tensores": "<LAB>/datasets/nano-u/tensores-tinyagri-test (del PR #80)",
+    "firmware_tflm_medido": "<LAB>/tmp-mcu/fase1-3chan/b-nanou (app sha256 b6aaea62…, el del PR #79)"
+  },
+  "licencias": {
+    "microflow-rs": "MIT OR Apache-2.0 (Cargo.toml `license`, LICENSE-MIT y LICENSE-APACHE)",
+    "Nano-U": "MIT OR Apache-2.0 (LICENSE)"
+  },
+  "software": {
+    "toolchain_esp": "rustc 1.97.0-nightly (8ea53bcd7 2026-07-08), cargo 1.97.0-nightly (c980f4866 2026-06-30)",
+    "toolchain_host": "stable-x86_64-pc-windows-msvc, cargo 1.100.1",
+    "binutils": "xtensa-esp32s3-elf (~/.rustup/toolchains/esp/xtensa-esp-elf), GCC 16.1.0",
+    "espflash": "4.7.0",
+    "qemu": "qemu-system-xtensa esp_develop_9.2.2_20250817 (instalación de ESP-IDF existente)",
+    "gdb": "xtensa-esp32s3-elf-gdb 16.3_20250913 (instalación de ESP-IDF existente)",
+    "rom_elf": "esp-rom-elfs 20241011, esp32s3_rev0_rom.elf (solo para leer __divsf3)",
+    "tensorflow": "venv .tflite-venv (el del PR #80)"
+  },
+  "sha256": {
+    "nanou.tflite": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+    "firmware/Cargo.lock (sin cambios)": "dd6425da7a8ec37e866f76cd4bedb03ec2f893c3c50330055eeb1d79ab799ad2",
+    "ELF analysis sin imágenes": "ab9c34a21e51aa1dded5408d9e7d329b7b3c458c794c8a9da4d66112a7fd8688",
+    "ELF analysis con 181 imágenes (objeto de la predicción)": "e77fa8a02a95b098bc81af6e4a313fddee5d26b0af4431f761a6831c7aef9d30",
+    "imagen QEMU con imágenes (espflash save-image --merge -s 4mb)": "eae9365ab92c82e7e01546b44cfcb056a2f79ff085577b837f51097fbf9c85fc",
+    "microflow-expansion.rs (ELF sin imágenes)": "e47aea30e32a1390b6093f92a4926ba04b54d6c7fa7a6a9b6037e6d9a60e6ef7",
+    "ELF TFLM medido (b-nanou)": "9920f09778111bd5b0ff22ec4e9b77018beceb7d1d92a0d769e4e96b24937fa0",
+    "libesp-nn.a (b-nanou)": "2cf02673aa13fd021009255f02781d8be9f696fd039317220afadb4b0b9a14c5",
+    "esp_nn_max_pool_s8_esp32s3.S.obj": "560c4231968b790d0edcab5f8e2bc6bb7589034a8b689960ff76b8fbb39dc0fc",
+    "esp_nn_max_pool_s8_esp32s3.c.obj": "0cd4581544d6c2052637a85ebbbccbea82c48400371add684d5f3cdff3393dd1"
+  },
+  "comandos": [
+    "git clone https://github.com/federico-pizz/microflow-rs <LAB>/upstream/microflow-rs-nanou && git -C <LAB>/upstream/microflow-rs-nanou checkout a46830818fff04dbf2f13a566fda254301aeccb2",
+    "git -C <LAB>/upstream/Nano-U archive db997ca firmware | tar -x -C <LAB>/tmp-lab/nanou-motor-autores",
+    ".tflite-venv/Scripts/python.exe -I scripts/vision/quant_params_nanou_autores.py --modelo <tmp>/modelos/TinyAgri/nanou.tflite --salida <tmp>/modelos/TinyAgri/nanou_quant_params.json",
+    "PATH=~/.rustup/toolchains/esp/xtensa-esp-elf/bin:$PATH MODELS_DIR=../modelos/TinyAgri TEST_IMG_DIR=../sin-imagenes cargo build --release --locked --bin analysis   (en la copia de firmware/)",
+    "... CARGO_TARGET_DIR=../target-imagenes TEST_IMG_DIR=<LAB>/datasets/nano-u/TinyAgri/test/img cargo build --release --locked --bin analysis",
+    ".tflite-venv/Scripts/python.exe -I scripts/vision/equivalencia_microflow_nanou.py --microflow <LAB>/upstream/microflow-rs-nanou --modelo <tflite> --tensores <LAB>/datasets/nano-u/tensores-tinyagri-test --trabajo <tmp>/arnes-host --salida results/fase1-nanou-motor-autores",
+    ".tflite-venv/Scripts/python.exe -I scripts/vision/semantica_microflow_nanou.py --modelo <tflite> --salida results/fase1-nanou-motor-autores/constantes-microflow-nanou.csv",
+    "QEMU=<qemu-system-xtensa> GDB=<xtensa-esp32s3-elf-gdb> scripts/vision/perfil_icount_qemu_nanou.sh <ELF> <tmp>/perfil   (ELF sin imágenes -> entrada-cero; ELF con imágenes -> imagen-0)",
+    "git show 56868ce:results/fase1-3chan-placa/ciclos-por-capa.csv > <tmp>/ciclos-por-capa.csv; git show e43f226:results/fase1-3chan-placa/operadores.csv > <tmp>/operadores.csv",
+    ".tflite-venv/Scripts/python.exe -I scripts/vision/atribuir_motor_autores_nanou.py --icount <gdb-icount.log> --modelo <tflite> --ciclos-capa <tmp>/ciclos-por-capa.csv --operadores <tmp>/operadores.csv --salida results/fase1-nanou-motor-autores --sufijo <entrada-cero|imagen-0>",
+    "xtensa-esp32s3-elf-objdump -d -C --no-show-raw-insn <ELF analysis>   (step_k, cierres y llamadas)",
+    "xtensa-esp32s3-elf-ar x <LAB>/tmp-mcu/fase1-3chan/b-nanou/esp-idf/esp-nn/libesp-nn.a esp_nn_max_pool_s8_esp32s3.S.obj esp_nn_max_pool_s8_esp32s3.c.obj; xtensa-esp32s3-elf-objdump -d --start-address=... <ELF TFLM b-nanou>"
+  ]
+}
