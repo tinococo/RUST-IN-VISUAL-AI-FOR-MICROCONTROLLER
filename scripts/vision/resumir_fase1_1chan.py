@@ -5,6 +5,7 @@ Uso:
 
 --resultados elige la carpeta (por defecto results/mcu-fase1-1chan). 3chan lo
 usa con results/fase1-3chan-placa, que tiene la misma estructura.
+    python scripts/vision/resumir_fase1_1chan.py
 
 Lee results/mcu-fase1-1chan/registros/<configuracion>__arranque<k>.txt (captura
 íntegra de un arranque con herramientas/capturar_arranque.py) y

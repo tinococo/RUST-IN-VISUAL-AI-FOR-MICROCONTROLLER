@@ -26,6 +26,8 @@ arena desde MicroInterpreter() hasta el final de AllocateTensors():
      Pasan por MicroAllocator::AllocatePersistentBuffer, alineados a 16 (:689-692).
    - PrepareSubgraphs: multiplicadores y desplazamientos por canal (conv.cc:100-106,
      depthwise_conv.cc:218-223, fully_connected_common.cc:111-116), también a 16.
+   - Operadores SHAPE, STRIDED_SLICE y PACK: ver el comentario bajo INIT (kernels/shape.cc,
+     strided_slice_common.cc y pack.cc de tflite-micro; el glue no los sustituye).
    - FinishModelAllocation: ScratchBufferHandle × peticiones (:1213-1230).
    - AllocateTensors: punteros y TfLiteTensor persistentes de entradas y salidas, con su
      TfLiteAffineQuantization y zero_point (micro_interpreter.cc:232-276 y
@@ -74,7 +76,8 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from analizar_tflite import BYTES_TIPO, NOMBRES_TIPO, codigo_op, sha256   # noqa: E402
-from arena_tflm_esp_nn import LAB, MODELOS, RAIZ, UP, anonimizar, escribir, git_head, rutas_modelos   # noqa: E402
+from arena_tflm_esp_nn import (LAB, MODELOS, RAIZ, UP, analizar_opciones_tflite, anonimizar, escribir,   # noqa: E402
+                               git_head, rutas_modelos)
 
 TOOLCHAIN = Path.home() / ".rustup/toolchains/esp/xtensa-esp-elf/bin"
 SONDA = AQUI / "arena_tflm_persistente_sizeof.cc"
@@ -92,7 +95,9 @@ FUENTES = {r: [f"tensorflow/lite/micro/{f}" for f in (
     "kernels/pad_common.cc", "kernels/pooling_common.cc", "kernels/reduce_common.cc",
     "kernels/softmax_common.cc", "kernels/quantize_common.cc", "kernels/transpose.h",
     "kernels/reshape_common.cc", "kernels/resize_nearest_neighbor.cc", "kernels/dequantize.cc",
-    "kernels/dequantize_common.cc")] for r in ("tflite-micro", "esp-tflite-micro")}
+    "kernels/dequantize_common.cc", "kernels/shape.cc", "kernels/strided_slice.cc",
+    "kernels/strided_slice_common.cc", "kernels/strided_slice.h", "kernels/pack.cc", "kernels/transpose.cc",
+    "kernels/transpose_common.cc", "kernels/internal/types.h")] for r in ("tflite-micro", "esp-tflite-micro")}
 GLUE = [f"tensorflow/lite/micro/kernels/esp_nn/{k}.cc" for k in (
     "conv", "depthwise_conv", "fully_connected", "add", "mul", "pad", "pooling", "reduce", "softmax",
     "quantize", "transpose")]
@@ -103,7 +108,10 @@ BUILTIN = {"CONV_2D": "TfLiteConvParams", "DEPTHWISE_CONV_2D": "TfLiteDepthwiseC
            "AVERAGE_POOL_2D": "TfLitePoolParams", "MAX_POOL_2D": "TfLitePoolParams", "ADD": "TfLiteAddParams",
            "MUL": "TfLiteMulParams", "RESHAPE": "TfLiteReshapeParams",
            "RESIZE_NEAREST_NEIGHBOR": "TfLiteResizeNearestNeighborParams", "SOFTMAX": "TfLiteSoftmaxParams",
-           "MEAN": "TfLiteReducerParams", "FULLY_CONNECTED": "TfLiteFullyConnectedParams"}
+           "MEAN": "TfLiteReducerParams", "FULLY_CONNECTED": "TfLiteFullyConnectedParams",
+           "SHAPE": "TfLiteShapeParams",                # flatbuffer_conversions.cc:1703-1727 (ParseShape)
+           "STRIDED_SLICE": "TfLiteStridedSliceParams",  # flatbuffer_conversions.cc:1943-1975 (ParseStridedSlice)
+           "PACK": "TfLitePackParams"}                  # flatbuffer_conversions.cc:1063-1089 (ParsePack)
 # user_data que reserva el Init (todas con context->AllocatePersistentBuffer, alineación 16).
 INIT = {"CONV_2D": "EspConvNodeData",                 # esp_nn/conv.cc:47-50
         "DEPTHWISE_CONV_2D": "EspConvNodeData",       # esp_nn/depthwise_conv.cc:46-50
@@ -115,8 +123,17 @@ INIT = {"CONV_2D": "EspConvNodeData",                 # esp_nn/conv.cc:47-50
         "MEAN": "OpDataReduce",                       # esp_nn/reduce.cc:41-45
         "SOFTMAX": "EspSoftmaxNodeData",              # esp_nn/softmax.cc:50-53
         "QUANTIZE": "EspQuantizeLutData",             # esp_nn/quantize.cc:44-52 (ESP_NN)
-        "DEQUANTIZE": "DequantizeOpData"}             # dequantize.cc:30-33
-# RESHAPE, RESIZE_NEAREST_NEIGHBOR y TRANSPOSE registran init = nullptr.
+        "DEQUANTIZE": "DequantizeOpData",             # dequantize.cc:30-33
+        "STRIDED_SLICE": "StridedSliceOpData"}        # strided_slice_common.cc:128-131 (StridedSliceInit)
+# RESHAPE, RESIZE_NEAREST_NEIGHBOR (resize_nearest_neighbor.cc:118-121), TRANSPOSE (esp_nn/transpose.cc:146-148),
+# SHAPE (shape.cc:62-64) y PACK (pack.cc:112-114) registran init = nullptr. TRANSPOSE y PACK no reservan builtin_data
+# (ParseTranspose, flatbuffer_conversions.cc:2045-2047, devuelve kTfLiteOk sin Allocate; TRANSPOSE_CONV es otro operador).
+# PACK registra prepare = nullptr (pack.cc:112-114): sin TfLiteTensor temporales (micro_interpreter_graph.cc:155).
+# SHAPE: ShapePrepare (shape.cc:37-42) solo comprueba NumInputs/NumOutputs, sin tensores temporales.
+# STRIDED_SLICE: StridedSliceContext (strided_slice_common.cc:31-51) pide en el constructor 5 temporales
+# (entrada, begin, end, strides, salida) y StridedSlicePrepare (:133-153) no reserva nada más (memcpy sobre user_data).
+# El glue de esp-tflite-micro no sustituye SHAPE, PACK, STRIDED_SLICE ni RESIZE_NEAREST_NEIGHBOR (no existen en kernels/esp_nn/).
+# esp_nn/transpose.cc sí sustituye TRANSPOSE, pero conserva init = nullptr y TransposePrepare (esp_nn/transpose.cc:146-148).
 
 
 def alinear_a(n, a):
@@ -231,7 +248,7 @@ def analizar(nombre, ruta, T, fila_head, scratch_capas):
     for op in sg.operators:
         nop = codigo_op(modelo, op)
         if nop not in BUILTIN and nop not in INIT and nop not in ("PAD", "QUANTIZE", "DEQUANTIZE", "TRANSPOSE",
-                                                                  "RESHAPE", "RESIZE_NEAREST_NEIGHBOR"):
+                                                                  "RESHAPE", "RESIZE_NEAREST_NEIGHBOR", "SHAPE", "PACK"):
             raise ValueError(f"{nombre}: operador {nop} sin modelo de memoria")
         ent = [int(x) for x in (op.inputs if op.inputs is not None else [])]
         sal = [int(x) for x in (op.outputs if op.outputs is not None else [])]
@@ -276,6 +293,10 @@ def analizar(nombre, ruta, T, fila_head, scratch_capas):
             temp = [ent[0], sal[0], ent[1]]                              # reduce_common.cc:237-242
         elif nop in ("RESIZE_NEAREST_NEIGHBOR", "TRANSPOSE"):
             temp = [ent[0], ent[1], sal[0]]                              # resize_nearest_neighbor.cc:40-45, transpose.h:29-35
+        elif nop in ("SHAPE", "PACK"):
+            temp = []                                                    # shape.cc:37-42 (sin temporales), pack.cc:112-114 (sin Prepare)
+        elif nop == "STRIDED_SLICE":
+            temp = [ent[0], ent[1], ent[2], ent[3], sal[0]]              # strided_slice_common.cc:35-43
         else:
             raise ValueError(nop)
         if nop == "SOFTMAX" and (tipo[ent[0]] == "INT16" or tipo[sal[0]] == "INT16"):
@@ -389,7 +410,16 @@ def principal():
     p.add_argument("--compilacion", type=Path, help="directorio temporal para el objeto de la sonda")
     p.add_argument("--flatbuffers", type=Path, help="directorio include de flatbuffers v25.9.23")
     p.add_argument("--reutilizar-tamanos", type=Path, help="procedencia.json previo con los tamaños compilados")
+    p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
+                   help="lista de modelos separada por comas que sustituye a MODELOS")
+    p.add_argument("--tflite", action="append", metavar="NOMBRE=RUTA",
+                   help="modelo fuera del manifiesto, nombre=ruta (repetible). Sin --modelos se analizan solo estos")
+    p.add_argument("--etapa-e", type=Path, default=RAIZ / "results/arena-tflm-esp-nn",
+                   help="directorio con los CSV de la etapa E (arena_tflm_esp_nn.py)")
     args = p.parse_args()
+    extra = analizar_opciones_tflite(args.tflite)
+    rutas = rutas_modelos(args.modelos, extra)
+    modelos = list(rutas)
     if args.reutilizar_tamanos:
         previa = json.loads(args.reutilizar_tamanos.read_text(encoding="utf-8"))
         T, version_gcc, comandos = previa["tamanos_xtensa"], previa["compilador"], previa["comandos"]
@@ -406,14 +436,13 @@ def principal():
                     .replace(str(args.flatbuffers).replace("\\", "/"), "<FLATBUFFERS>/include")
                     .replace(str(TOOLCHAIN), "<XTENSA>").replace(str(TOOLCHAIN).replace("\\", "/"), "<XTENSA>")
                     for k, v in comandos.items()}
-    etapa_e = RAIZ / "results/arena-tflm-esp-nn"
+    etapa_e = args.etapa_e
     heads = {f["modelo"]: f for f in leer_csv(etapa_e / "arena-por-modelo.csv")}
     scratch = {}
     for f in leer_csv(etapa_e / "scratch-por-capa.csv"):
         scratch.setdefault(f["modelo"], {})[int(f["paso"])] = int(f["scratch_64K_B"])
-    rutas = rutas_modelos()
     filas_m, filas_c, filas_n = [], [], []
-    for nombre in MODELOS:
+    for nombre in modelos:
         fila, c, n = analizar(nombre, rutas[nombre], T, heads[nombre], scratch.get(nombre, {}))
         filas_m.append(fila)
         filas_c += c

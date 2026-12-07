@@ -1,0 +1,147 @@
+esptool.py --chip esp32s3 -p COM12 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 tflm_esp_nn_arena.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.12.0
+Serial port COM12
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: ac:27:6e:aa:e9:1c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x00297fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 22272 bytes to 14242...
+Writing at 0x00000000... (100 %)
+Wrote 22272 bytes (14242 compressed) at 0x00000000 in 0.4 seconds (effective 500.7 kbit/s)...
+Hash of data verified.
+Compressed 2650208 bytes to 1860597...
+Writing at 0x00010000... (0 %)
+Writing at 0x0001c241... (1 %)
+Writing at 0x00021b64... (2 %)
+Writing at 0x00026784... (3 %)
+Writing at 0x0002ac4b... (4 %)
+Writing at 0x0002f13b... (5 %)
+Writing at 0x000335ec... (6 %)
+Writing at 0x00037a3d... (7 %)
+Writing at 0x0003be13... (7 %)
+Writing at 0x00040216... (8 %)
+Writing at 0x000448ee... (9 %)
+Writing at 0x000491a7... (10 %)
+Writing at 0x0004d922... (11 %)
+Writing at 0x00051e7e... (12 %)
+Writing at 0x00056434... (13 %)
+Writing at 0x0005a9f2... (14 %)
+Writing at 0x0005ff71... (14 %)
+Writing at 0x00064f0c... (15 %)
+Writing at 0x00069570... (16 %)
+Writing at 0x0006da4e... (17 %)
+Writing at 0x00071e91... (18 %)
+Writing at 0x00076282... (19 %)
+Writing at 0x0007abe9... (20 %)
+Writing at 0x0007f8eb... (21 %)
+Writing at 0x000844d6... (21 %)
+Writing at 0x0008906f... (22 %)
+Writing at 0x0008d804... (23 %)
+Writing at 0x00091e90... (24 %)
+Writing at 0x000964c6... (25 %)
+Writing at 0x0009abd7... (26 %)
+Writing at 0x0009f1c0... (27 %)
+Writing at 0x000a37c6... (28 %)
+Writing at 0x000a7e0d... (28 %)
+Writing at 0x000ac306... (29 %)
+Writing at 0x000b076c... (30 %)
+Writing at 0x000b4b4f... (31 %)
+Writing at 0x000b8f57... (32 %)
+Writing at 0x000bd35d... (33 %)
+Writing at 0x000c176c... (34 %)
+Writing at 0x000c5b61... (35 %)
+Writing at 0x000c9fcf... (35 %)
+Writing at 0x000ce3ed... (36 %)
+Writing at 0x000d2872... (37 %)
+Writing at 0x000d6c9e... (38 %)
+Writing at 0x000de892... (39 %)
+Writing at 0x000eacab... (40 %)
+Writing at 0x000f9868... (41 %)
+Writing at 0x00105660... (42 %)
+Writing at 0x001119ea... (42 %)
+Writing at 0x00116010... (43 %)
+Writing at 0x0011a293... (44 %)
+Writing at 0x0011e56c... (45 %)
+Writing at 0x0012283a... (46 %)
+Writing at 0x00126b23... (47 %)
+Writing at 0x0012b871... (48 %)
+Writing at 0x0013af1f... (49 %)
+Writing at 0x00143964... (50 %)
+Writing at 0x0014b4d7... (50 %)
+Writing at 0x00157df1... (51 %)
+Writing at 0x0015c176... (52 %)
+Writing at 0x0016056d... (53 %)
+Writing at 0x00164a1e... (54 %)
+Writing at 0x00168e47... (55 %)
+Writing at 0x0016d218... (56 %)
+Writing at 0x00171685... (57 %)
+Writing at 0x00175a9a... (57 %)
+Writing at 0x00179dcc... (58 %)
+Writing at 0x0017e2a7... (59 %)
+Writing at 0x001826a4... (60 %)
+Writing at 0x00186a90... (61 %)
+Writing at 0x0018aea2... (62 %)
+Writing at 0x001915be... (63 %)
+Writing at 0x0019ed2f... (64 %)
+Writing at 0x001a67b3... (64 %)
+Writing at 0x001aa7a5... (65 %)
+Writing at 0x001ae7a0... (66 %)
+Writing at 0x001b279b... (67 %)
+Writing at 0x001b6796... (68 %)
+Writing at 0x001ba791... (69 %)
+Writing at 0x001be661... (70 %)
+Writing at 0x001d3d20... (71 %)
+Writing at 0x001d9396... (71 %)
+Writing at 0x001ddd50... (72 %)
+Writing at 0x001e2ca4... (73 %)
+Writing at 0x001e6bf5... (74 %)
+Writing at 0x001eabf0... (75 %)
+Writing at 0x001f4dd6... (76 %)
+Writing at 0x001f9213... (77 %)
+Writing at 0x001fd1c5... (78 %)
+Writing at 0x002011c0... (78 %)
+Writing at 0x002051bb... (79 %)
+Writing at 0x002091b6... (80 %)
+Writing at 0x0020d1b1... (81 %)
+Writing at 0x002111ac... (82 %)
+Writing at 0x002151a7... (83 %)
+Writing at 0x002191a2... (84 %)
+Writing at 0x0022657a... (85 %)
+Writing at 0x0023837c... (85 %)
+Writing at 0x0023c5af... (86 %)
+Writing at 0x00241080... (87 %)
+Writing at 0x00249b77... (88 %)
+Writing at 0x0024f91f... (89 %)
+Writing at 0x002554bd... (90 %)
+Writing at 0x0025ae97... (91 %)
+Writing at 0x0026012c... (92 %)
+Writing at 0x00265637... (92 %)
+Writing at 0x0026ad4c... (93 %)
+Writing at 0x0026fe93... (94 %)
+Writing at 0x00274f77... (95 %)
+Writing at 0x0027a65d... (96 %)
+Writing at 0x0027f949... (97 %)
+Writing at 0x00284ed8... (98 %)
+Writing at 0x0028d9aa... (99 %)
+Writing at 0x002939cf... (100 %)
+Wrote 2650208 bytes (1860597 compressed) at 0x00010000 in 17.6 seconds (effective 1207.9 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 105...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.0 seconds (effective 508.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

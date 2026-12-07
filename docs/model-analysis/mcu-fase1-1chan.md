@@ -85,6 +85,7 @@ Las 44 predicciones (total, *head*, cola y mínima de 11 modelos) se cumplen al 
 ### 4.3 Tiempos (F2 base)
 
 `results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs.
+`results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs. En `psram` hay dos ciclos por modelo. Por eso la mediana de `resumen.csv` (`invoke_us_mediana`, `invoke_ciclos_mediana`) es la media de dos valores y puede terminar en ,5 (p. ej., 628 659,0 µs y 414 295,5 µs). En `interna` sale entera.
 
 | Modelo | Configuración | `Invoke()` (ms) | Ciclos (mediana) | Operadores dominantes (% de ciclos en caliente) |
 |---|---|---:|---:|---|
@@ -102,6 +103,8 @@ Las 44 predicciones (total, *head*, cola y mínima de 11 modelos) se cumplen al 
 
 En tinyengine-mcunetv2-large, los operadores nuevos suman: QUANTIZE 71,7 ms, MEAN 66,7 ms, MUL 37,5 ms, FULLY_CONNECTED 15,0 ms, TRANSPOSE 1,1 ms y DEQUANTIZE 0,75 ms (mediana en caliente). En todos los modelos la invocación 0 es la más lenta, entre un 0,04 % (mcunetv2-large) y un 1,3 % (mcunet-vww0-oficial) más que la mediana en caliente.
 
+**Ruta `1x1_fallback` (contraste con el PR #77).** Los ciclos por capa de micronets-vww3-oficial y micronets-vww4-oficial son la primera medición de la ruta `1x1_fallback` (`esp_nn_conv_s8_1x1`) fuera de micronets-vww2. El PR #77 publicó una predicción P1-P4 para vww4. Se escribió en paralelo a esta medición y sin acceso a estos registros, pero su commit es unos 21 minutos posterior a la captura. Se contrastó con este perfil en la revisión mutua de 3chan y el PR #77 lo documenta: en vww4 se cumplen P1-P4 (40 183 714 ciclos en las 17 capas, 3,929 ciclos/MAC). En vww3 el agregado cae dentro del intervalo y 1 de 20 capas lo supera en un 1,28 %.
+
 **Los tiempos de `psram` no son comparables con los de `interna`.** En `psram`, DEPTHWISE_CONV_2D y PAD pesan más que CONV_2D, al revés que en `interna` y que en el PR #68. *Hipótesis no comprobada:* el acceso a la arena en PSRAM penaliza más a los operadores limitados por memoria. Discriminarla requiere medir un mismo modelo en las dos configuraciones (p. ej., mcunet-in1 con `NY_ARENA_PSRAM=1`), que no se ha hecho.
 
 ## 5. Discrepancias
@@ -117,6 +120,7 @@ Ninguna en la arena ni en F1. La única desviación del plan es la arena interna
 - La atribución exacta de los ~4,6 KB menos de espacio estático en `dram0_0_seg` respecto a la medición del PR #68.
 - La ejecución en placa del firmware generalizado con la lista por defecto (solo se comprobó que embebe los mismos datos).
 - Energía, memoria fuera de la arena (F3) y efecto de la temperatura: no medidos aquí.
+- **Limitación latente del firmware, hallada por 3chan y no activada aquí.** `~MicroInterpreter()`, ejecutado tras un `AllocateTensors()` fallido, desreferencia `node_and_registrations` sin inicializar. En un modelo de 13 operadores con 1024 B de arena provocó LoadProhibited y un bucle de reinicios. 3chan lo mitiga poniendo a cero la arena con `memset` antes de cada prueba de la bisección (commit `6fbf175`, rama `investigacion/fase1-placa-3chan`). La bisección de este PR no hace `memset`. En los 11 modelos no se activó: los cuatro registros brutos no tienen ninguna línea `NY,1,ERROR` ni ninguna excepción (`Guru Meditation`, `LoadProhibited`, `rst:`); la condición exacta que lo dispara no se ha caracterizado aquí.
 
 ## 7. Reproducción
 

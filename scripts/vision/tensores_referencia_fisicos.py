@@ -149,6 +149,8 @@ def casos_sinteticos(forma, zp, dtype=np.int8):
 
     Para int8 el rango es [-128, 127]; para uint8, [0, 255], con las mismas categorías,
     semillas y construcción (los extremos e_min/e_max y el punto cero e_zp se adaptan)."""
+def casos_sinteticos(forma, zp):
+    """Lista de (id, categoria, descripcion, semilla, tensor int8)."""
     _, h, w, c = forma
     info = np.iinfo(dtype)
     lo, hi, nd = int(info.min), int(info.max), np.dtype(dtype).name
@@ -306,6 +308,11 @@ def principal():
                 casos = casos_float(forma, n_casos)
             else:
                 casos = casos_sinteticos(forma, int(zp_i), dt) + (casos_naturales(nombre, forma) if dt == np.int8 else [])
+            assert di["dtype"] == do["dtype"] and di["dtype"] in (np.int8, np.float32)
+            if di["dtype"] == np.float32:
+                casos = casos_float(forma, n_casos)
+            else:
+                casos = casos_sinteticos(forma, int(zp_i)) + casos_naturales(nombre, forma)
                 if n_casos < len(casos):
                     casos = seleccion_reducida(casos, n_casos)
             s = 16
@@ -313,6 +320,8 @@ def principal():
                 inf = np.iinfo(dt)
                 x = np.random.default_rng(s).integers(int(inf.min), int(inf.max), size=forma, endpoint=True, dtype=dt)
                 casos.append((f"a{s:02d}", "aleatoria", f"uniforme {np.dtype(dt).name} en [{inf.min}, {inf.max}]", s, x))
+                x = np.random.default_rng(s).integers(-128, 127, size=forma, endpoint=True, dtype=np.int8)
+                casos.append((f"a{s:02d}", "aleatoria", "uniforme int8 en [-128, 127]", s, x))
                 s += 1
             assert len(casos) == n_casos and len({c[0] for c in casos}) == n_casos
             dm = destino / nombre
@@ -336,6 +345,8 @@ def principal():
                     **({"dtype": np.dtype(dt).name} if dt == np.uint8 else {}),
                     salida_argmax=int(yf.argmax()), salida_max=yf.max().item(),
                     salida_frac_saturada=round(float(np.mean((yf == 0) | (yf == 255) if dt == np.uint8 else (yf == -128) | (yf == 127))), 4),
+                    salida_argmax=int(yf.argmax()), salida_max=yf.max().item(),
+                    salida_frac_saturada=round(float(np.mean((yf == -128) | (yf == 127))), 4),
                     salida_primeros=" ".join(map(str, yf[:4].tolist()))))
                 lote_e.append(x.tobytes())
                 lote_s.append(y.tobytes())
