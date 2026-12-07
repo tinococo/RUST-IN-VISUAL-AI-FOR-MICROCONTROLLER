@@ -1,0 +1,5 @@
+# F2 (H2d): la tarea principal (inferencia) en el núcleo 1; la base la fija en el núcleo 0,
+# donde atienden las interrupciones de ESP-IDF y del USB-Serial-JTAG. Se combina con
+# sdkconfig.defaults (un factor cada vez).
+# CONFIG_ESP_MAIN_TASK_AFFINITY_CPU0 is not set
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU1=y

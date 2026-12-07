@@ -1,0 +1,4 @@
+config,arranque,reserva_interna_B,reserva_psram_B
+11-doble-nucleo,arranque1,4632,0
+11-doble-nucleo,arranque2,4632,0
+11-doble-nucleo,arranque3,4632,0

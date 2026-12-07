@@ -1,0 +1,56 @@
+Total sizes:
+Used stat D/IRAM:  332823 bytes (   8937 remain, 97.4% used)
+      .data size:   13128 bytes
+      .bss  size:  260712 bytes
+      .text size:   57955 bytes
+   .vectors size:    1028 bytes
+Used Flash size : 2576936 bytes
+           .text:  270724 bytes
+         .rodata: 2305956 bytes
+Total image size: 2649047 bytes (.bin may be padded larger)
+Per-archive contributions to ELF file:
+            Archive File DRAM .data & 0.bss IRAM0 .text & 0.vectors ram_st_total Flash .text & .rodata & .appdesc flash_total
+               libmain.a          0  257500           0           0       257500        7773   2241599          0     2249372
+   libesp-tflite-micro.a          0      48           0           0           48      102083      1556          0      103639
+             libesp-nn.a          4     324           0           0          328       65822       113          0       65939
+     libesp_app_format.a          0      10           0           0           10         358     48531        256       49145
+                  libc.a        268     728           0           0          996       36372      2779          0       39419
+     libesp_hw_support.a        620     176        8760           0         9556       16921       958          0       27259
+           libfreertos.a       3108     757       12361           0        16226         427       902          0       16798
+          libspi_flash.a       2011      24        9423           0        11458        1151      1082          0       13667
+                libhal.a       4600       4        7256           0        11860        1707        54          0       13617
+         libesp_system.a        459     297        3501           0         4257        7785       686          0       12431
+               libheap.a         12       8        6243           0         6263        3262       906          0       10423
+    libesp_driver_uart.a        304      32           0           0          336        5964       524          0        6792
+                libvfs.a        192      44           0           0          236        3631       143          0        3966
+             libxtensa.a       1060       0        2057         427         3544          99        48          0        3691
+             libesp_mm.a         87      48         765           0          900        2382       250          0        3484
+          libesp_psram.a         10      62        1937           0         2009        1335       152          0        3434
+             libnewlib.a        172     200        1516           0         1888        1360       109          0        3157
+libesp_driver_usb_serial         56      17         103           0          176        1887       173          0        2219
+                libsoc.a          0       0           0           0            0           0      1973          0        1973
+         libesp_common.a          0       0           0           0            0          47      1814          0        1861
+    libesp_driver_gpio.a         36       0           0           0           36        1529       277          0        1842
+              libefuse.a         44       4           0           0           48        1384       259          0        1687
+   libesp_driver_tsens.a          4       4           0           0            8        1286       190          0        1480
+                  libm.a          0       0           0           0            0        1407        24          0        1431
+        libesp_ringbuf.a          0       0        1192           0         1192           0       142          0        1334
+      libesp_partition.a          0       8           0           0            8         994        37          0        1031
+ libbootloader_support.a          0       0         934           0          934          34        40          0        1008
+                liblog.a          8     276         349           0          633         496        24          0         877
+    libesp_vfs_console.a          0      16           0           0           16         453       180          0         633
+                libcxx.a          8      20           0           0           28         607         0          0         615
+            libesp_rom.a          4       0         439           0          443          64         0          0         507
+             libxt_hal.a          0       0         405           0          405           0        32          0         437
+          libesp_timer.a          0      20          57           0           77         340        16          0         413
+         libapp_update.a          0       4           0           0            4         158        30          0         188
+            libpthread.a          8       4           0           0           12         102         0          0         110
+             libstdc++.a          0       5           0           0            5         105         4          0         109
+       libesp_security.a          0       0           0           0            0          12         8          0          20
+            libesp_phy.a          0       0           0           0            0           5         0          0           5
+   libnvs_sec_provider.a          0       0           0           0            0           5         0          0           5
+                   (exe)          0       0           0           0            0           0         0          0           0
+     libesp_driver_spi.a          0       0           0           0            0           0         0          0           0
+                libgcc.a          0       0           0           0            0           0         0          0           0
+         libmbedcrypto.a          0       0           0           0            0           0         0          0           0
+          libnvs_flash.a          0       0           0           0            0           0         0          0           0

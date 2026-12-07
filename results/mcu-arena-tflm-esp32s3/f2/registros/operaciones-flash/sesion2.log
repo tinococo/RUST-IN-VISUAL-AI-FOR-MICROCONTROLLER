@@ -1,0 +1,87 @@
+6-base-s2 flasheo 2026-12-06T20:58:49Z
+6-base-s2 flash exit=0 3 verificados
+6-base-s2 arranque 1 inicio 2026-12-06T20:59:16Z
+fin=3_ciclos_FIN bytes=305384
+6-base-s2 arranque 1: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+6-base-s2 arranque 2 inicio 2026-12-06T21:00:32Z
+fin=3_ciclos_FIN bytes=305320
+6-base-s2 arranque 2: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+6-base-s2 arranque 3 inicio 2026-12-06T21:01:47Z
+fin=3_ciclos_FIN bytes=305320
+6-base-s2 arranque 3: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+7-cpu1 flasheo 2026-12-06T21:03:26Z
+7-cpu1 flash exit=0 3 verificados
+7-cpu1 arranque 1 inicio 2026-12-06T21:03:52Z
+fin=3_ciclos_FIN bytes=305374
+7-cpu1 arranque 1: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+7-cpu1 arranque 2 inicio 2026-12-06T21:05:09Z
+fin=3_ciclos_FIN bytes=305310
+7-cpu1 arranque 2: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+7-cpu1 arranque 3 inicio 2026-12-06T21:06:26Z
+fin=3_ciclos_FIN bytes=305310
+7-cpu1 arranque 3: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+8-ansi-c flasheo 2026-12-06T21:08:08Z
+8-ansi-c flash exit=0 3 verificados
+8-ansi-c arranque 1 inicio 2026-12-06T21:08:33Z
+fin=2_ciclos_FIN bytes=148925
+8-ansi-c arranque 1: FIN=2 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+8-ansi-c flasheo 2026-12-06T21:11:45Z
+8-ansi-c flash exit=0 3 verificados
+8-ansi-c arranque 1 inicio 2026-12-06T21:12:13Z
+fin=3_ciclos_FIN bytes=192051
+8-ansi-c arranque 1: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+8-ansi-c arranque 2 inicio 2026-12-06T21:15:15Z
+fin=3_ciclos_FIN bytes=191987
+8-ansi-c arranque 2: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+8-ansi-c arranque 3 inicio 2026-12-06T21:18:17Z
+fin=3_ciclos_FIN bytes=191987
+8-ansi-c arranque 3: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+9-base-f3 flasheo 2026-12-06T21:21:34Z
+9-base-f3 flash exit=0 3 verificados
+9-base-f3 arranque 1 inicio 2026-12-06T21:22:00Z
+fin=3_ciclos_FIN bytes=310850
+9-base-f3 arranque 1: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+9-base-f3 arranque 2 inicio 2026-12-06T21:23:16Z
+fin=3_ciclos_FIN bytes=310786
+9-base-f3 arranque 2: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+9-base-f3 arranque 3 inicio 2026-12-06T21:24:32Z
+fin=3_ciclos_FIN bytes=310786
+9-base-f3 arranque 3: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+10-psram flasheo 2026-12-06T21:25:47Z
+10-psram flash exit=0 3 verificados
+10-psram arranque 1 inicio 2026-12-06T21:26:14Z
+fin=3_ciclos_FIN bytes=311213
+10-psram arranque 1: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+10-psram arranque 2 inicio 2026-12-06T21:27:34Z
+fin=3_ciclos_FIN bytes=311149
+10-psram arranque 2: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+10-psram arranque 3 inicio 2026-12-06T21:28:55Z
+fin=3_ciclos_FIN bytes=311149
+10-psram arranque 3: FIN=3 LOTE=6 HEAP=36 ERROR=0 DESCONEXION=0 C1=1
+11-doble-nucleo flasheo 2026-12-06T21:30:15Z
+11-doble-nucleo flash exit=0 3 verificados
+11-doble-nucleo arranque 1 inicio 2026-12-06T21:30:42Z
+fin=3_ciclos_FIN bytes=310994
+11-doble-nucleo arranque 1: FIN=3 LOTE=6 HEAP=38 ERROR=0 DESCONEXION=0 C1=1
+11-doble-nucleo arranque 2 inicio 2026-12-06T21:31:54Z
+fin=3_ciclos_FIN bytes=310930
+11-doble-nucleo arranque 2: FIN=3 LOTE=6 HEAP=38 ERROR=0 DESCONEXION=0 C1=1
+11-doble-nucleo arranque 3 inicio 2026-12-06T21:33:06Z
+fin=3_ciclos_FIN bytes=310930
+11-doble-nucleo arranque 3: FIN=3 LOTE=6 HEAP=38 ERROR=0 DESCONEXION=0 C1=1
+12-base-fin-s2 flasheo 2026-12-06T21:34:26Z
+12-base-fin-s2 flash exit=0 3 verificados
+12-base-fin-s2 arranque 1 inicio 2026-12-06T21:34:52Z
+fin=3_ciclos_FIN bytes=305384
+12-base-fin-s2 arranque 1: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+12-base-fin-s2 arranque 2 inicio 2026-12-06T21:36:08Z
+fin=3_ciclos_FIN bytes=305320
+12-base-fin-s2 arranque 2: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+12-base-fin-s2 arranque 3 inicio 2026-12-06T21:37:23Z
+fin=3_ciclos_FIN bytes=305320
+12-base-fin-s2 arranque 3: FIN=3 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1
+13-sin-espnn-s2 flasheo 2026-12-06T21:43:10Z
+13-sin-espnn-s2 flash exit=0 3 verificados
+13-sin-espnn-s2 arranque 1 inicio 2026-12-06T21:43:35Z
+fin=4_ciclos_FIN bytes=237936
+13-sin-espnn-s2 arranque 1: FIN=4 LOTE=6 HEAP=0 ERROR=0 DESCONEXION=0 C1=1

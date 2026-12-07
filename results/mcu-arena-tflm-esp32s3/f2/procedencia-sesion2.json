@@ -1,0 +1,90 @@
+{
+  "issue": 18,
+  "fecha": "2026-12-06",
+  "por": "3chan (continuación de las pruebas de 1chan, por encargo del usuario)",
+  "protocolo": {
+    "rama": "investigacion/protocolo-experimentos-fisicos",
+    "commit": "6363783ce86477851b81a7af8662f0ee80cf5540",
+    "pr": 71
+  },
+  "lotes": "los mismos de procedencia-f1-f2.json (tmp-mcu/lotes-f1)",
+  "dependencias": "iguales que procedencia-f1-f2.json (ESP-IDF v5.5.4, esp-tflite-micro 131773e6, esp-nn 9f16d67 v1.6.0)",
+  "parametros_comunes": {
+    "NY_INVOCACIONES": 11,
+    "NY_F1_REPS": 3,
+    "NY_F1_CICLOS": 1,
+    "NY_PAUSA_CICLO_MS": 2000
+  },
+  "captura": "herramientas/capturar_serie.py --reinicio --ciclos <K> (sesion2.sh, fuera del repositorio): esptool write_flash @flash_args, después un arranque por captura",
+  "imagenes": {
+    "6-base-s2 y 12-base-fin-s2": {
+      "build": "tmp-mcu/b-f2-base",
+      "fw_git": "cb2f3d0b1ed8",
+      "variante": "espnn",
+      "parametros_distintos": {},
+      "bin_sha256": "da4f8b7973f5cf078e1c444ce89438e1f7a6223604becb33058234bb9a407fcb",
+      "bin_bytes": 2649168
+    },
+    "7-cpu1": {
+      "build": "tmp-mcu/b-f2-cpu1",
+      "fw_git": "b18f3afb6d3b",
+      "variante": "cpu1",
+      "parametros_distintos": {},
+      "bin_sha256": "7790f2901296239e008f8557dd51a6df73a8783dc8bc932c08f44efb6607b7bf",
+      "bin_bytes": 2649168
+    },
+    "8-ansi-c": {
+      "build": "tmp-mcu/b-f2-ansi",
+      "fw_git": "da1040b82acb",
+      "variante": "ansi_c",
+      "parametros_distintos": {
+        "NY_F1_REPS": 1
+      },
+      "bin_sha256": "0ce8810b0163d0d652e164fa1251ad4a996ee5cead50412f4d1a3f0a1642326a",
+      "bin_bytes": 2588304
+    },
+    "9-base-f3": {
+      "build": "tmp-mcu/b-f3-base",
+      "fw_git": "54db4d7dd4cc",
+      "variante": "espnn",
+      "parametros_distintos": {},
+      "bin_sha256": "9a2be1a9c5a0c929a1d40c3746edfebc3ceafff29729ed4313a4521f03457f5c",
+      "bin_bytes": 2649648
+    },
+    "10-psram": {
+      "build": "tmp-mcu/b-f3-psram",
+      "fw_git": "54db4d7dd4cc",
+      "variante": "espnn",
+      "parametros_distintos": {
+        "NY_ARENA_PSRAM": 1
+      },
+      "bin_sha256": "21232b0b93a1dc8114f6a6c30ba382536ab70d5f5b89bb72628f18e7a589d14f",
+      "bin_bytes": 2649776
+    },
+    "11-doble-nucleo": {
+      "build": "tmp-mcu/b-f3-dual",
+      "fw_git": "54db4d7dd4cc",
+      "variante": "espnn",
+      "parametros_distintos": {
+        "NY_ESPNN_DOBLE_NUCLEO": 1
+      },
+      "bin_sha256": "19f26cbe42983ae31d2ccc436edd39634570f34aadc121c3c81bad12e9923e0d",
+      "bin_bytes": 2650208
+    },
+    "13-sin-espnn-s2": {
+      "build": "tmp-mcu/b-f2-sinespnn",
+      "fw_git": "cb2f3d0b1ed8",
+      "variante": "sin_espnn",
+      "parametros_distintos": {
+        "NY_F1_REPS": 1
+      },
+      "bin_sha256": "c9dc98da770f5f8a9cacd732cedb488efb63b8f3a066736ed51c151116eda595",
+      "bin_bytes": 2576064
+    }
+  },
+  "placa": {
+    "puerto": "COM12",
+    "respaldo_sha256": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "respaldo": "respaldos-flash/2026-12-06-3chan-f2f3/flash-antes.bin (fuera del repositorio)"
+  }
+}
