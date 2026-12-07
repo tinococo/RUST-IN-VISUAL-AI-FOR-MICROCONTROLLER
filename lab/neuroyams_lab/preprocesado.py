@@ -12,8 +12,13 @@ Pasos, en este orden (campos de `entrada` del contrato):
      y después se recorta el centro H×W (como `CenterCrop`);
    - `recorte_central_fraccion`: recorta el centro con `fraccion` (como
      `tf.image.central_crop`) y redimensiona a H×W.
-   `redimension` es la interpolación: `bilineal`, `area`, `nearest` o `bicubica` (OpenCV), o
-   `bilineal_pil` (Pillow, con antialiasing al reducir, como torchvision con PIL).
+   `redimension` es la interpolación: `bilineal`, `area`, `nearest` o `bicubica` (OpenCV),
+   `bilineal_pil` (Pillow, con antialiasing al reducir, como torchvision con PIL) o
+   `bilineal_tf` (`tf.image.resize(..., 'bilinear')` de TF2: centros de píxel a medio píxel,
+   sin antialiasing, en float32 y sin redondear). `bilineal_tf` exige `aritmetica: "float32"`
+   y solo admite RGB con `ajuste: "directo"`: la app no depende de TensorFlow.
+   `normalizacion_previa` (opcional, solo con `bilineal_tf`) se aplica en float32 **antes** de
+   redimensionar (Nano-U divide entre 255 y luego redimensiona).
 3. **Conversión a tensor** (`conversion`):
    - `p-128`: `q = p - 128` en int8, entera y exacta (MCUNet `eval_tflite.py`,
      person_detection de TFLM);
@@ -22,6 +27,9 @@ Pasos, en este orden (campos de `entrada` del contrato):
    - sin `conversion` (por defecto): `q = clip(rint(x_real / escala) + punto_cero, qmin, qmax)`,
      con `rint` = redondeo al par más cercano.
    `x_real` sale de la normalización del contrato (`normalizacion`) aplicada a `p` en 0..255.
+4. **Aritmética** (`aritmetica`): por defecto float64. Con `"float32"`, la normalización, la
+   división entre la escala y el redondeo o truncamiento se hacen en float32, como el código de
+   los autores con TF (`test.py` de Wake Vision, `evaluar_nanou_tinyagri.py`).
 """
 from __future__ import annotations
 
@@ -33,6 +41,14 @@ from .estimulos import INTERPOLACIONES
 NORMALIZACIONES = {
     "x/255": lambda x: x / 255.0,
     "(x-127.5)/127.5": lambda x: (x - 127.5) / 127.5,
+    "(x-0.5)/0.5": lambda x: (x - 0.5) / 0.5,   # sobre x ya dividido entre 255 (Nano-U)
+    "x": lambda x: x,
+}
+_F = np.float32
+NORMALIZACIONES_F32 = {
+    "x/255": lambda x: x / _F(255.0),
+    "(x-127.5)/127.5": lambda x: (x - _F(127.5)) / _F(127.5),
+    "(x-0.5)/0.5": lambda x: (x - _F(0.5)) / _F(0.5),
     "x": lambda x: x,
 }
 NORMALIZACION_SUPUESTA = "x/255"
@@ -49,7 +65,42 @@ def dequantizar(q: np.ndarray, escala: float, punto_cero: int) -> np.ndarray:
     return (q.astype(np.float64) - punto_cero) * escala
 
 
+def _pesos_bilineal_tf(n_ent: int, n_sal: int):
+    """Índices y pesos de `ResizeBilinear` de TF2 con `half_pixel_centers` (todo en float32)."""
+    escala = _F(n_ent) / _F(n_sal)
+    ent = (np.arange(n_sal, dtype=np.float32) + _F(0.5)) * escala - _F(0.5)
+    base = np.floor(ent)
+    inferior = np.maximum(base.astype(np.int64), 0)
+    superior = np.minimum(np.ceil(ent).astype(np.int64), n_ent - 1)
+    return inferior, superior, (ent - base).astype(np.float32)
+
+
+def redimension_bilineal_tf(x: np.ndarray, alto: int, ancho: int) -> np.ndarray:
+    """`tf.image.resize(x, (alto, ancho), method='bilinear')` de TF2 sin TensorFlow.
+
+    Mismo cálculo que `resize_bilinear_op.cc`: coordenada `(i + 0.5) * escala - 0.5`, vecinos
+    `floor`/`ceil` acotados al borde, sin antialiasing y en float32: primero se interpola en
+    horizontal (`izq + (der - izq) * t`) y luego en vertical. `x` es HxWxC; devuelve float32.
+    """
+    x = np.asarray(x, np.float32)
+    if x.ndim != 3:
+        raise ValueError("bilineal_tf espera HxWxC")
+    h, w, _ = x.shape
+    y0, y1, ty = _pesos_bilineal_tf(h, alto)
+    x0, x1, tx = _pesos_bilineal_tf(w, ancho)
+    tx = tx[None, :, None]
+    ty = ty[:, None, None]
+
+    def fila(i):
+        izq, der = x[i][:, x0], x[i][:, x1]
+        return izq + (der - izq) * tx
+    arriba, abajo = fila(y0), fila(y1)
+    return (arriba + (abajo - arriba) * ty).astype(np.float32)
+
+
 def _redimensionar(x: np.ndarray, ancho: int, alto: int, interp: str) -> np.ndarray:
+    if interp == "bilineal_tf":
+        return redimension_bilineal_tf(x, alto, ancho)
     if interp == "bilineal_pil":
         from PIL import Image  # Pillow; la versión queda en requirements.txt
         im = Image.fromarray(x[:, :, 0] if x.shape[2] == 1 else x)
@@ -104,7 +155,15 @@ def preprocesar(img: np.ndarray, contrato, permitir_supuesto: bool = False
         return x[None].copy(), pasos
     e = contrato.entrada
     _, alto, ancho, canales = e["forma"]
+    f32 = e.get("aritmetica") == "float32"
+    tf_bilineal = e.get("redimension") == "bilineal_tf"
+    if tf_bilineal and not f32:
+        raise ValueError("La redimensión bilineal_tf exige aritmetica «float32» en el contrato")
+    if e.get("normalizacion_previa") and not f32:
+        raise ValueError("normalizacion_previa exige aritmetica «float32» en el contrato")
     if e.get("color") == "GRIS" or canales == 1:
+        if tf_bilineal:
+            raise ValueError("bilineal_tf solo está implementada para entradas RGB")
         if e.get("gris", "bt601_opencv") == "bt601_truncado":
             g = x.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
             x = np.clip(g, 0, 255).astype(np.uint8)[:, :, None]  # astype trunca hacia cero
@@ -117,9 +176,29 @@ def preprocesar(img: np.ndarray, contrato, permitir_supuesto: bool = False
         pasos.append({"paso": "color", "de": "RGB", "a": e.get("color", "RGB")})
         if e.get("color") == "BGR":
             x = x[:, :, ::-1]
+    if tf_bilineal:
+        x = x.astype(np.float32)
+        previa = e.get("normalizacion_previa")
+        if previa:
+            if previa not in NORMALIZACIONES_F32:
+                raise ValueError(f"Normalización previa desconocida: {previa}")
+            x = NORMALIZACIONES_F32[previa](x)
+            pasos.append({"paso": "normalizacion_previa", "formula": previa, "aritmetica": "float32"})
     x = _geometria(x, e, pasos)
     if x.shape[:2] != (alto, ancho):
         raise ValueError(f"La geometría dio {x.shape[:2]}, se esperaba {(alto, ancho)}")
+    if f32 and not tf_bilineal:
+        # Redimensión sobre uint8 (p. ej. Pillow) y después la aritmética en float32, en el orden
+        # del protocolo original (Nano-U: fetch.py guarda la imagen reducida en PNG uint8 y la
+        # evaluación aplica /255 al cargarla).
+        x = x.astype(np.float32)
+        previa = e.get("normalizacion_previa")
+        if previa:
+            if previa not in NORMALIZACIONES_F32:
+                raise ValueError(f"Normalización previa desconocida: {previa}")
+            x = NORMALIZACIONES_F32[previa](x)
+            pasos.append({"paso": "normalizacion_previa", "formula": previa, "aritmetica": "float32",
+                          "orden": "después de la redimensión"})
     conversion = e.get("conversion")
     if conversion == "p-128":
         if e["dtype"] != "int8":
@@ -135,27 +214,35 @@ def preprocesar(img: np.ndarray, contrato, permitir_supuesto: bool = False
             raise ValueError(f"El contrato «{contrato.id}» no define la normalización de entrada; "
                              "no se inventa. Defínala en su JSON o permita el supuesto explícitamente.")
         norm, supuesto = NORMALIZACION_SUPUESTA, True
-    if norm not in NORMALIZACIONES:
+    tabla = NORMALIZACIONES_F32 if f32 else NORMALIZACIONES
+    if norm not in tabla:
         raise ValueError(f"Normalización desconocida: {norm}")
-    real = NORMALIZACIONES[norm](x.astype(np.float64))
-    pasos.append({"paso": "normalizacion", "formula": norm, "supuesto": supuesto})
+    real = tabla[norm](x if f32 else x.astype(np.float64))
+    pasos.append({"paso": "normalizacion", "formula": norm, "supuesto": supuesto,
+                  "aritmetica": "float32" if f32 else "float64"})
     dtype = e["dtype"]
+    escala = _F(e["escala"]) if f32 else float(e["escala"])
+    cero = _F(int(e["punto_cero"])) if f32 else int(e["punto_cero"])
     if dtype == "float32":
         t = real.astype(np.float32)
     elif conversion == "trunc_cuantizacion":
         lo, hi = LIMITES[dtype]
-        q = np.trunc(real / float(e["escala"]) + int(e["punto_cero"]))
+        q = np.trunc(real / escala + cero)
         t = np.clip(q, lo, hi).astype(dtype)
         pasos.append({"paso": "cuantizacion", "dtype": dtype, "escala": e["escala"],
                       "punto_cero": e["punto_cero"], "redondeo": "truncamiento hacia cero",
                       "saturacion": list(LIMITES[dtype]),
+                      "aritmetica": "float32" if f32 else "float64",
                       "evidencia": (e.get("nivel_evidencia") or {}).get("conversion")})
     elif conversion is not None:
         raise ValueError(f"Conversión desconocida: {conversion}")
     else:
-        t = cuantizar(real, float(e["escala"]), int(e["punto_cero"]), dtype)
+        lo, hi = LIMITES[dtype]
+        q = np.rint(real / escala) + cero
+        t = np.clip(q, lo, hi).astype(dtype)
         pasos.append({"paso": "cuantizacion", "dtype": dtype, "escala": e["escala"],
                       "punto_cero": e["punto_cero"], "redondeo": "al par más cercano (numpy.rint)",
+                      "aritmetica": "float32" if f32 else "float64",
                       "saturacion": list(LIMITES[dtype])})
     return t[None].copy(), pasos
 
@@ -177,7 +264,8 @@ def tensor_a_imagen(t: np.ndarray, contrato) -> np.ndarray:
         if e["dtype"] != "float32" and e.get("escala") is not None:
             real = dequantizar(a, float(e["escala"]), int(e["punto_cero"]))
         norm = e.get("normalizacion")
-        px = {"x/255": real * 255.0, "(x-127.5)/127.5": real * 127.5 + 127.5, "x": real}.get(norm)
+        px = {"x/255": real * 255.0, "(x-127.5)/127.5": real * 127.5 + 127.5,
+              "(x-0.5)/0.5": real * 127.5 + 127.5, "x": real}.get(norm)
         if px is None:
             lo, hi = real.min(), real.max()
             px = (real - lo) / (hi - lo) * 255.0 if hi > lo else np.zeros_like(real)
