@@ -1,6 +1,6 @@
-# Fase I en el ESP32-S3: arena, equivalencia y tiempos de los modelos de 3chan
+# Fase I en el ESP32-S3: arena, equivalencia y tiempos de los modelos de 3chan y de Nano-U
 
-Issue #6 (Wake Vision, ColabNAS, MobileNetV2 y EtinyNet) e Issue #18 (medición física). Usa el protocolo del PR #71 y el firmware generalizado de 1chan (PR #78, `6566d17`), con el mismo método que `docs/model-analysis/mcu-fase1-1chan.md`.
+Issue #6 (Wake Vision, ColabNAS, MobileNetV2, EtinyNet sintético y Nano-U) e Issue #18 (medición física). Nano-U se añadió el 2026-12-07 por la orden de prioridades 2024–2026: 3chan hizo la medición física y 1chan hace el análisis. Usa el protocolo del PR #71 y el firmware generalizado de 1chan (PR #78, `6566d17`), con el mismo método que `docs/model-analysis/mcu-fase1-1chan.md`.
 
 Es trabajo de la **Fase I**: no se modifica ningún modelo, runtime ni kernel. El único cambio en el firmware de medición está en §3.
 
@@ -60,7 +60,21 @@ No se reanaliza ningún kernel.
 
 ## 3. Método
 
-*Pendiente de completar tras la medición.*
+**Configuraciones.** Todas usan ESP-IDF v5.5.4, esp-tflite-micro `131773e6`, esp-nn `9f16d67` (v1.6.0), ESP-NN optimizado, 240 MHz, caché de datos de 64 KB, `-O2`, un núcleo, partición grande, 11 `Invoke()` por modelo y F1 con 3 repeticiones. El `sdkconfig` efectivo es idéntico al de la configuración `interna` del PR #78 (`results/fase1-3chan-placa/sdkconfig/`).
+
+| Configuración | Modelos | Arena | Fuentes |
+|---|---|---|---|
+| `interna` | 3 ColabNAS y 6 wv-* (todos uint8) | estática en RAM interna, 254 448 B | `6fbf175` |
+| `psram` | mbv2-w035-r144, mobilenetv2-wv, wv-cezar y los 3 EtinyNet **sintéticos** | 3 145 728 B en PSRAM | `6fbf175` |
+| `nanou` | nanou-botanicgarden y nanou-tinyagri (int8) | estática en RAM interna, 196 608 B | `ebc9e18`: RESIZE_NEAREST_NEIGHBOR en el resolvedor y `NY_SALIDA_MAX_B=8192` |
+
+**Ejecución.** Igual que en el PR #78:
+
+- flasheo con `esptool`;
+- dos arranques por configuración, capturados con `herramientas/capturar_arranque.py`;
+- resumen con `scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan-placa`.
+
+La cabecera de las imágenes marca `-dirty` porque `dependencies.lock` se apartó durante la compilación: está versionado con rutas de un clon sin `third_party/`. Ningún archivo compilado tenía cambios sin confirmar. Los SHA-256 de las fuentes están en `procedencia.json`.
 
 Cambios en el firmware de medición, sin tocar TFLM ni ESP-NN:
 
@@ -68,3 +82,111 @@ Cambios en el firmware de medición, sin tocar TFLM ni ESP-NN:
 - `Comparar()` calcula `max_dif` con el signo del tipo de salida, uint8 o int8. La coincidencia sigue siendo byte a byte.
 
 `scripts/vision/tensores_referencia_fisicos.py` genera casos uint8 (aleatorios en [0, 255] y extremos 0, 255 y zero_point) y admite `--tflite nombre=ruta` para los modelos sintéticos sin fixture. Sin argumentos y con los de 1chan reproduce exactamente sus `SHA256SUMS`.
+
+### 3.1 Hallazgo del runtime: `~MicroInterpreter()` falla tras un `AllocateTensors()` fallido
+
+**Medido.** El primer arranque de la configuración interna (firmware `d48306c`) entró en un bucle de reinicios:
+
+- 127 `Guru Meditation Error … LoadProhibited` en unos 9 minutos, con `EXCVADDR 0x00001d50`.
+- Ocurría siempre en la fase M de colabnas-k2-c3, en la primera prueba de la bisección, con 1024 B.
+- Traza decodificada con `addr2line` sobre el ELF: `MicroInterpreterGraph::FreeSubgraphs()` (`micro_interpreter_graph.cc:228`) ← `MicroInterpreter::~MicroInterpreter()` (`micro_interpreter.cc:84`) ← `Asigna()` ← `FaseM()`.
+- Extracto de la captura: `results/fase1-3chan-placa/registros/fallo-interna-d48306c-bucle-de-reinicios.txt`.
+
+**Lectura de código** (esp-tflite-micro `131773e6`):
+
+1. `MicroAllocator::AllocateNodeAndRegistrations()` (`micro_allocator.cc:780-790`) reserva `node_and_registrations` en la cola persistente **sin inicializarla**, aunque el comentario dice «Initialize».
+2. `MicroInterpreter::AllocateTensors()` asigna esas reservas al grafo (`micro_interpreter.cc:190-198`) y después llama a `PrepareNodeAndRegistrationDataFromFlatbuffer()`. Esta rellena `registration` nodo a nodo y devuelve error en cuanto falla una reserva, por ejemplo la de los datos builtin. Los nodos siguientes conservan los bytes que hubiera en la arena.
+3. El destructor llama a `FreeSubgraphs()` siempre que `GetAllocations() != nullptr` (`micro_interpreter.cc:83-85`). `FreeSubgraphs()` recorre todos los nodos y solo comprueba `registration != nullptr` antes de llamar a `registration->free`.
+
+**Por qué no aparecía antes** (*inferido*). Con 1024 B, los modelos medidos hasta ahora (60 operadores o más) fallan ya al reservar `node_and_registrations`, porque 32 B por operador no caben. `StartModelAllocation()` devuelve entonces `nullptr` y el destructor no hace nada. colabnas-k2-c3 tiene 13 operadores, que ocupan 416 B: el array cabe y la preparación falla después.
+
+**Corrección, solo en el firmware de medición** (commit `6fbf175`). `Asigna()` pone a cero la arena antes de cada prueba. Así `registration` es `nullptr` en los nodos sin preparar y `FreeSubgraphs()` los salta.
+
+- El resultado de `AllocateTensors()` depende del tamaño de la arena, no de su contenido, así que la arena mínima no cambia por este motivo.
+- Las fases A, R y F1 no se tocan.
+
+**Alcance.** Es un defecto de robustez del runtime original, que solo aparece al reutilizar una arena con contenido previo, después de un `AllocateTensors()` fallido. No se modifica TFLM (Fase I). No se ha comprobado si ya está informado o corregido aguas arriba.
+
+## 4. Resultados (medidos en el ESP32-S3)
+
+Arena: diferencia medido − predicho en total, *head*, cola y mínima. F1: salidas idénticas a `BUILTIN_REF` (casos × arena normal y mínima × arranques). Fixture: salidas de la fixture idénticas (`MicroInterpreter`, `RecordingMicroInterpreter` y arena mínima, en los 2 arranques). `Invoke()`: mediana en caliente.
+
+| Modelo | Config. | `arena_used_bytes` (B) | Arena mínima (B) | Dif. (B) | F1 | Fixture | `Invoke()` (ms) | Ciclos |
+|---|---|---:|---:|---|---|---|---:|---:|
+| colabnas-k2-c3 | interna | 18 188 | 18 192 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 3,93 | 941 905 |
+| colabnas-k4-c5 | interna | 31 260 | 31 264 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 4,97 | 1 193 466 |
+| colabnas-k8-c5 | interna | 49 660 | 49 664 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 7,13 | 1 709 843 |
+| wv-anas-benalla | interna | 53 484 | 53 488 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 18,19 | 4 366 112 |
+| wv-apighetti | interna | 48 444 | 48 448 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 43,30 | 10 392 669 |
+| wv-benx13 | interna | 107 612 | 107 616 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 30,10 | 7 223 118 |
+| wv-mohammad-hallaq | interna | 133 372 | 133 376 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 54,42 | 13 061 084 |
+| wv-samy | interna | 77 356 | 77 360 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 14,24 | 3 418 163 |
+| wv-ymac | interna | 34 092 | 34 096 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 21,99 | 5 277 969 |
+| nanou-botanicgarden | nanou | 161 756 | 161 760 | 0 / 0 / 0 / 0 | 24/24 | 6/6 | 106,09 | 25 460 609 |
+| nanou-tinyagri | nanou | 161 756 | 161 760 | 0 / 0 / 0 / 0 | 24/24 | 6/6 | 106,09 | 25 460 822 |
+| wv-cezar | psram | 256 508 | 256 512 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 131,16 | 31 479 190 |
+| mbv2-w035-r144 | psram | 585 916 | 585 920 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 213,59 | 51 261 497 |
+| mobilenetv2-wv | psram | 1 269 244 | 1 269 248 | 0 / 0 / 0 / 0 | 32/32 | 6/6 | 370,64 | 88 952 427 |
+| etinynet-0.5-r224 (**sintético**) | psram | 450 636 | 450 640 | 0 / 0 / 0 / 0 | 16/16 | 6/6 | 1 329,23 | 319 015 280 |
+| etinynet-0.75-r224 (**sintético**) | psram | 663 884 | 663 888 | 0 / 0 / 0 / 0 | 16/16 | 6/6 | 2 027,94 | 486 705 690 |
+| etinynet-1.0-r224 (**sintético**) | psram | 877 132 | 877 136 | 0 / 0 / 0 / 0 | 16/16 | 6/6 | 2 722,44 | 653 385 125 |
+
+**Predicciones:**
+
+- **P-A1 y P-A2 no se refutan en ninguno de los 17 modelos:** la arena, el *head*, la cola y la arena mínima coinciden al byte.
+    - El método de los PR #59 y #64 queda validado también en la interfaz uint8 con QUANTIZE (11 modelos), en Nano-U (RESIZE_NEAREST_NEIGHBOR) y en grafos con MUL y ADD de BN sin fusionar (EtinyNet sintético).
+    - Con 16 B menos, `AllocateTensors()` falla en todos (`falla_con_16_B_menos = 1`).
+- **P-F1 no se refuta:** todas las salidas son idénticas.
+    - **Límite ya conocido antes de medir:** los modelos de Wake Vision y ColabNAS tienen salidas de 1 o 2 bytes.
+    - En los EtinyNet sintéticos, la salida es constante en el host, así que F1 solo comprueba el grafo.
+- **P-T1** (ordinal y por capa) **no se ha contrastado todavía.** El perfil por operador está en `operadores.csv`.
+
+**Reparto del tiempo por operador** (fracción de los ciclos del perfil; `operadores.csv`):
+
+| Modelo | Operadores principales |
+|---|---|
+| nanou-* | DEPTHWISE_CONV_2D 0,530; CONV_2D 0,436; RESIZE_NEAREST_NEIGHBOR 0,032 |
+| wv-cezar | CONV_2D 0,460; DEPTHWISE_CONV_2D 0,297; ADD 0,227 |
+| wv-apighetti | CONV_2D 0,648; FULLY_CONNECTED 0,239 |
+| mobilenetv2-wv | CONV_2D 0,494; DEPTHWISE_CONV_2D 0,303; PAD 0,096; ADD 0,078 |
+| mbv2-w035-r144 | CONV_2D 0,539; DEPTHWISE_CONV_2D 0,239; PAD 0,193 |
+| etinynet-1.0 (sintético) | **ADD 0,775**; DEPTHWISE_CONV_2D 0,090; CONV_2D 0,086; MUL 0,038 |
+
+**Observación sobre el EtinyNet sintético** (medido; el mecanismo no está analizado):
+
+- Su grafo conserva 29 BatchNorm como MUL + ADD con *broadcast*, porque en EtinyNet la BN va después de la ReLU y no se fusiona.
+- En la placa, ADD consume el 77-80 % de los ciclos y MUL menos del 4 %.
+- Encaja con el supuesto S7 del PR #61, según el cual ADD con *broadcast* va al kernel de referencia de TFLM. Pero no explica por qué MUL, con el mismo *broadcast*, cuesta unas 20 veces menos.
+- Esta latencia depende de la estructura del grafo y no de los valores de los pesos. Aun así, el modelo es **sintético** y no es el EtinyNet entrenado original.
+- EtinyNet queda en espera (orden del 2026-12-07), así que el mecanismo se deja pendiente.
+
+## 5. No demostrado
+
+- La exactitud en la placa: solo hay exactitud en el host (PR #76). F1 demuestra igualdad con `BUILTIN_REF` en los casos probados.
+- Las latencias con arena en PSRAM no son comparables con las de RAM interna: H2e del PR #73 da ×1,05-1,23 en tres modelos int8.
+- P-T1 y los mecanismos por capa.
+- Nano-U: solo se midió el modelo físico. Su análisis lo hace 1chan (reparto del 2026-12-07) y reutilizará estas mediciones.
+
+## 6. Reproducción
+
+```powershell
+# Casos (.tflite-venv, TensorFlow 2.15.1)
+python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fase1-3chan-placa/tensores --casos 8 --lote <lotes> `
+    --modelos mbv2-w035-r144 mobilenetv2-wv colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-apighetti `
+              wv-benx13 wv-cezar wv-mohammad-hallaq wv-samy wv-ymac etinynet-1.0-r224-sintetico:4 etinynet-0.75-r224-sintetico:4 etinynet-0.5-r224-sintetico:4 `
+    --tflite etinynet-1.0-r224-sintetico=<sinteticos>/etinynet-1.0-r224-sintetico.tflite (y 0.75, 0.5)
+python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fase1-3chan-placa/tensores-nanou --casos 6 --lote <lotes-nanou> --modelos nanou-botanicgarden nanou-tinyagri
+python -I firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores <tensores> --salida <lotes> --modelos <modelos>
+# Firmware: los argumentos exactos de compilar.ps1 están en results/fase1-3chan-placa/procedencia.json
+python -I firmware/tflm-esp-nn-arena/herramientas/capturar_arranque.py --puerto COM12 --salida <config>__arranque<k>.txt --ciclos 1
+python -I scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan-placa
+```
+
+## 7. Uso de la placa
+
+- **Reserva de COM12:** por 3chan, con aviso a 1chan por Claude Peers, desde el 2026-12-06T23:48Z.
+- **Respaldo previo:** dos lecturas completas de 16 MB, idénticas, con SHA-256 `9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1`, la imagen de NEUROYAMS LAB.
+- **Flasheos:** `interna` fallida (`d48306c`), `interna` (`6fbf175`), `psram` y `nanou`. Las horas están en `procedencia.json`.
+- **Pausa:** de 00:12Z a 03:11Z la placa quedó con la imagen interna, sin capturas, mientras la cuota estaba agotada.
+- **Restauración:** de 03:26:23Z a 03:27:28Z. La relectura completa da el mismo SHA-256 y la placa arranca con `neuroyams-lab-fw-idf 0.2.0 … listo`.
+- **COM12 liberado** a las 03:28:53Z.

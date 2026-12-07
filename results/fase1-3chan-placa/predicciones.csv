@@ -14,3 +14,5 @@ wv-cezar,psram,3145728,246880,256508,9628,256512,identica a BUILTIN_REF en todos
 etinynet-1.0-r224-sintetico,psram,3145728,802816,877132,74316,877136,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
 etinynet-0.75-r224-sintetico,psram,3145728,602112,663884,61772,663888,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
 etinynet-0.5-r224-sintetico,psram,3145728,401408,450636,49228,450640,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
+nanou-botanicgarden,nanou,196608,153856,161756,7900,161760,identica a BUILTIN_REF en todos los casos
+nanou-tinyagri,nanou,196608,153856,161756,7900,161760,identica a BUILTIN_REF en todos los casos
