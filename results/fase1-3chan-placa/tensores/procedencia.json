@@ -1,0 +1,517 @@
+{
+  "script": "scripts/vision/tensores_referencia_fisicos.py",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "interprete": "tf.lite.Interpreter(num_threads=1, OpResolverType.BUILTIN_REF)",
+  "formato_caso": "entrada.bin y salida_tflite.bin: int8 crudo en orden C (NHWC); formato.json como scripts/vision/analizar_tflite.py:referencia (valores = 64 primeros)",
+  "fuentes_naturales": {
+    "tflite-micro testdata": {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata",
+      "licencia": "Apache-2.0",
+      "person.bmp": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+      "no_person.bmp": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79"
+    },
+    "mcunet person_det.jpg": {
+      "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+      "licencia": "MIT",
+      "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af"
+    }
+  },
+  "modelos": {
+    "mbv2-w035-r144": {
+      "ruta_modelo": "upstream/mcunet-release/mbv2-w0.35-r144_imagenet.tflite",
+      "sha256_modelo": "00c87d2a5f2d96deb7a7e8afe000b786e5198384ab66f21c714dd3ed43d00f8c",
+      "sha256_modelo_host": "00c87d2a5f2d96deb7a7e8afe000b786e5198384ab66f21c714dd3ed43d00f8c",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          144,
+          144,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": -1
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.16410475969314575,
+        "punto_cero": -44
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 8,
+      "sha256_lote_entradas": "07fe73c458c7ab0a06b4ca5310fe8fef6c8af3468cced0f6e5432a3071e145ae",
+      "sha256_lote_salidas": "edc03f914cff9b6f6715c447341fc060e56a435817844ff3824b3809d7a1e74e",
+      "bytes_lote_entradas": 497664,
+      "bytes_lote_salidas": 8000,
+      "bytes_lote_gzip": 317574
+    },
+    "mobilenetv2-wv": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_mobilenetv2.tflite",
+      "sha256_modelo": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+      "sha256_modelo_host": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "7298fb312aa058fcce662a0ff596c902a13d04ccd8c530c411512e235b383eb7",
+      "sha256_lote_salidas": "3aa3326c1a95473e4ff8aea900badf701052c84eafe4c1a5d1b6204d8850e959",
+      "bytes_lote_entradas": 1204224,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 754123
+    },
+    "colabnas-k2-c3": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_k_2_c_3.tflite",
+      "sha256_modelo": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+      "sha256_modelo_host": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "b5ca5734c007cd76630d3a748e4920d9fb69210b93ee5352c4500d01b7022b79",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37696
+    },
+    "colabnas-k4-c5": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_k_4_c_5.tflite",
+      "sha256_modelo": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+      "sha256_modelo_host": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "1d18c56f17b2eb9b8d95de851c3b41168571083fa9f8863bb87f2faa8fd582b3",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37695
+    },
+    "colabnas-k8-c5": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_k_8_c_5.tflite",
+      "sha256_modelo": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+      "sha256_modelo_host": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "c598ea62381c881034c2651e02320d47d86d16779bd9313d11a2bf76fb16f9cf",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37694
+    },
+    "wv-anas-benalla": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_anas_benalla.tflite",
+      "sha256_modelo": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+      "sha256_modelo_host": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "258e8387e71b400b243aee37d0ea36b9b6123b443e1be3a220fc648331d7f276",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37694
+    },
+    "wv-apighetti": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_apighetti.tflite",
+      "sha256_modelo": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+      "sha256_modelo_host": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0000001192092896,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          1
+        ],
+        "escala": 0.005182330030947924,
+        "punto_cero": 62
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "4c581c5fd6d501e4b1aa4e82f453324e521f1edaa967c02322abfe2a53d6cf3b",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 8,
+      "bytes_lote_gzip": 37687
+    },
+    "wv-benx13": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite",
+      "sha256_modelo": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+      "sha256_modelo_host": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          48,
+          48,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.02039806731045246,
+        "punto_cero": 130
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "a2e10a9f99481ca8c5aed277c010a769333344c845bf1bc2606abc52aba3f45a",
+      "sha256_lote_salidas": "8009afdb635682f8a568771c30b12c00053104c81692a2dde7e3cbd3af2b0c90",
+      "bytes_lote_entradas": 55296,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 34740
+    },
+    "wv-cezar": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_cezar.tflite",
+      "sha256_modelo": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7",
+      "sha256_modelo_host": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.00390625,
+        "punto_cero": 0
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "64d2f7d2c705d11e0a5d0922e1fa2e868b3ce744b030dc4e63b16106caae72d7",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37694
+    },
+    "wv-mohammad-hallaq": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_mohammad_hallaq.tflite",
+      "sha256_modelo": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+      "sha256_modelo_host": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          80,
+          80,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.018580889329314232,
+        "punto_cero": 119
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 6,
+      "sha256_lote_entradas": "dd229b613b0193c84798a4eee0d9ab34036a98fee3e8c3d124b34bb510da10d4",
+      "sha256_lote_salidas": "b4dafd5234a7ff7782425d01785a874f188433474952bf0cf4406093e01ec13e",
+      "bytes_lote_entradas": 153600,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 96351
+    },
+    "wv-samy": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_samy.tflite",
+      "sha256_modelo": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+      "sha256_modelo_host": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          80,
+          80,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.026148101314902306,
+        "punto_cero": 134
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "dd229b613b0193c84798a4eee0d9ab34036a98fee3e8c3d124b34bb510da10d4",
+      "sha256_lote_salidas": "e9aabed0deb16798389ddbf4aa364989c9fd7f252b8d6945d649a55ac8d097d6",
+      "bytes_lote_entradas": 153600,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 96351
+    },
+    "wv-ymac": {
+      "ruta_modelo": "upstream/Wake_Vision/model_zoo/wv_quality_ymac.tflite",
+      "sha256_modelo": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+      "sha256_modelo_host": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          50,
+          50,
+          3
+        ],
+        "escala": 1.0,
+        "punto_cero": 0,
+        "dtype": "uint8"
+      },
+      "salida": {
+        "forma": [
+          1,
+          2
+        ],
+        "escala": 0.02208050899207592,
+        "punto_cero": 138
+      },
+      "casos": 8,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 7,
+      "sha256_lote_entradas": "3ed67ed03e83952bdccc8cb8eb9e202914a13e0e44441ad116135dde75c6fdfb",
+      "sha256_lote_salidas": "864e3642e40c32ad3661bc3c19a282a517b0b76b210f742bbe54c84005a63f3d",
+      "bytes_lote_entradas": 60000,
+      "bytes_lote_salidas": 16,
+      "bytes_lote_gzip": 37695
+    },
+    "etinynet-1.0-r224-sintetico": {
+      "ruta_modelo": "modelos-generados/sinteticos/etinynet-1.0-r224-sintetico.tflite",
+      "sha256_modelo": "6a4b2fad8a854f221d9ea41c6067f23839c7adcb426014b972940c9e101a5a47",
+      "sha256_modelo_host": "6a4b2fad8a854f221d9ea41c6067f23839c7adcb426014b972940c9e101a5a47",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "escala": 0.003921568859368563,
+        "punto_cero": -128
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.0046468740329146385,
+        "punto_cero": 10
+      },
+      "casos": 4,
+      "a00_igual_fixture": null,
+      "nota_a00": "sin fixture; solo casos sintéticos",
+      "salidas_distintas": 1,
+      "sha256_lote_entradas": "5f9b821e6b1febcfd3e4cb61c9ef72b5e43bf05e111ab4fa7ca3e42684388705",
+      "sha256_lote_salidas": "c490aeb152cbe2e84aa513359c83719f5c6b84fb0b0eeb641b8cba6483c4ab8e",
+      "bytes_lote_entradas": 602112,
+      "bytes_lote_salidas": 4000,
+      "bytes_lote_gzip": 152527
+    },
+    "etinynet-0.75-r224-sintetico": {
+      "ruta_modelo": "modelos-generados/sinteticos/etinynet-0.75-r224-sintetico.tflite",
+      "sha256_modelo": "c203765292248f4ca07df5052b27eed029fc914541ffa8a04d36befd3cb9ef07",
+      "sha256_modelo_host": "c203765292248f4ca07df5052b27eed029fc914541ffa8a04d36befd3cb9ef07",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "escala": 0.003921568859368563,
+        "punto_cero": -128
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.004989203531295061,
+        "punto_cero": -39
+      },
+      "casos": 4,
+      "a00_igual_fixture": null,
+      "nota_a00": "sin fixture; solo casos sintéticos",
+      "salidas_distintas": 1,
+      "sha256_lote_entradas": "5f9b821e6b1febcfd3e4cb61c9ef72b5e43bf05e111ab4fa7ca3e42684388705",
+      "sha256_lote_salidas": "5e62bbdfaf343356601bd2678359ff3f12d2776514db91b21ceb778f6769a1af",
+      "bytes_lote_entradas": 602112,
+      "bytes_lote_salidas": 4000,
+      "bytes_lote_gzip": 152516
+    },
+    "etinynet-0.5-r224-sintetico": {
+      "ruta_modelo": "modelos-generados/sinteticos/etinynet-0.5-r224-sintetico.tflite",
+      "sha256_modelo": "183747e1bef4f277ca86ab62d0eb88e028398e18e4defe1176688605e8ae055e",
+      "sha256_modelo_host": "183747e1bef4f277ca86ab62d0eb88e028398e18e4defe1176688605e8ae055e",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          224,
+          224,
+          3
+        ],
+        "escala": 0.003921568859368563,
+        "punto_cero": -128
+      },
+      "salida": {
+        "forma": [
+          1,
+          1000
+        ],
+        "escala": 0.003780977800488472,
+        "punto_cero": 13
+      },
+      "casos": 4,
+      "a00_igual_fixture": null,
+      "nota_a00": "sin fixture; solo casos sintéticos",
+      "salidas_distintas": 1,
+      "sha256_lote_entradas": "5f9b821e6b1febcfd3e4cb61c9ef72b5e43bf05e111ab4fa7ca3e42684388705",
+      "sha256_lote_salidas": "1ea2f07d9a3ee375d11a506652fd8ebf6e1bf1f360349b9338a852b9cbc4e5e6",
+      "bytes_lote_entradas": 602112,
+      "bytes_lote_salidas": 4000,
+      "bytes_lote_gzip": 152524
+    }
+  },
+  "nota_dtype": "modelos con entrada uint8: entrada.bin y salida_tflite.bin son uint8 crudo; casos.csv lleva la columna dtype"
+}

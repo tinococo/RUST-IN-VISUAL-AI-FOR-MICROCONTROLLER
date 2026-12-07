@@ -84,6 +84,7 @@ Las 44 predicciones (total, *head*, cola y mínima de 11 modelos) se cumplen al 
 
 ### 4.3 Tiempos (F2 base)
 
+`results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs.
 `results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs. En `psram` hay dos ciclos por modelo. Por eso la mediana de `resumen.csv` (`invoke_us_mediana`, `invoke_ciclos_mediana`) es la media de dos valores y puede terminar en ,5 (p. ej., 628 659,0 µs y 414 295,5 µs). En `interna` sale entera.
 
 | Modelo | Configuración | `Invoke()` (ms) | Ciclos (mediana) | Operadores dominantes (% de ciclos en caliente) |

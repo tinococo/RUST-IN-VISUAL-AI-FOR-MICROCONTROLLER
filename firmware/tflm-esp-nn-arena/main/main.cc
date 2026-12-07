@@ -201,8 +201,13 @@ uint8_t* g_arena = g_arena_estatica;
 #endif
 
 // Salida copiada de la última inferencia (la mayor es la de mcunet-in0: 1000 B).
-uint8_t g_salida[4096];
+// Salida máxima comparable (NY_SALIDA_MAX_B; 4096 por defecto, 8192 para Nano-U, de 4800 B).
+#ifndef NY_SALIDA_MAX_B
+#define NY_SALIDA_MAX_B 4096
+#endif
+uint8_t g_salida[NY_SALIDA_MAX_B];
 
+using Resolver = tflite::MicroMutableOpResolver<15>;
 using Resolver = tflite::MicroMutableOpResolver<14>;
 
 // Perfilador de ciclos por operador (MicroProfilerInterface). Solo registra si
@@ -251,6 +256,7 @@ void Registrar(Resolver& r) {
   // Fase I de 1chan: tinyengine-mcunetv2-large usa MUL y TRANSPOSE.
   r.AddMul();
   r.AddTranspose();
+  r.AddResizeNearestNeighbor();  // Nano-U (3chan); no cambia nada en los demás modelos
 }
 
 const char* NombreAsignacion(int i) {
@@ -407,9 +413,13 @@ bool Comparar(const Modelo& m, const TfLiteTensor* salida, Comparacion* c) {
   c->bytes = n_ref;
   c->coincidencias = 0;
   c->max_dif = 0;
+  // La coincidencia es byte a byte en todos los tipos. max_dif se interpreta con el
+  // signo del tipo de salida: uint8 (modelos de Wake Vision y ColabNAS) o int8.
+  const bool sin_signo = salida->type == kTfLiteUInt8;
   for (size_t i = 0; i < n_ref; i++) {
-    int d = static_cast<int>(static_cast<int8_t>(g_salida[i])) -
-            static_cast<int>(static_cast<int8_t>(m.salida[i]));
+    int d = sin_signo ? static_cast<int>(g_salida[i]) - static_cast<int>(m.salida[i])
+                      : static_cast<int>(static_cast<int8_t>(g_salida[i])) -
+                            static_cast<int>(static_cast<int8_t>(m.salida[i]));
     if (d == 0) c->coincidencias++;
     c->max_dif = std::max(c->max_dif, d < 0 ? -d : d);
   }
@@ -448,6 +458,10 @@ void ImprimirDatos(int ciclo, const Modelo& m, size_t n, const char* caso = null
 
 bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
   const size_t n = m.entrada_fin - m.entrada;
+  // int8, uint8 (modelos de 3chan) o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
+  if (entrada == nullptr || entrada->bytes != n ||
+      (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteUInt8 &&
+       entrada->type != kTfLiteFloat32)) {
   // int8 o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
   if (entrada == nullptr || entrada->bytes != n ||
       (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteFloat32)) {
@@ -645,6 +659,16 @@ bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 }
 
 bool Asigna(const tflite::Model* modelo, const Resolver& r, size_t bytes) {
+  // La arena se pone a cero antes de cada prueba. Si AllocateTensors() falla a mitad de
+  // PrepareNodeAndRegistrationDataFromFlatbuffer(), las entradas restantes de
+  // node_and_registrations, que AllocateNodeAndRegistrations() no inicializa
+  // (micro_allocator.cc:780-790), conservan bytes de usos anteriores de la arena.
+  // ~MicroInterpreter() llama entonces a FreeSubgraphs() (micro_interpreter.cc:83-85),
+  // que desreferencia registration->free sobre esa basura (micro_interpreter_graph.cc:228):
+  // LoadProhibited con colabnas-k2-c3 y 1024 B. Con ceros, registration == nullptr y
+  // FreeSubgraphs() salta el nodo. El resultado de AllocateTensors() no depende del
+  // contenido previo de la arena, solo de su tamaño.
+  memset(g_arena, 0, bytes);
   tflite::MicroInterpreter it(modelo, r, g_arena, bytes);
   return it.AllocateTensors() == kTfLiteOk;
 }
