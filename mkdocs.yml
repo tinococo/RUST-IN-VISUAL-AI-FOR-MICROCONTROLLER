@@ -102,6 +102,7 @@ nav:
       - Herramientas y versiones: gestion/ENVIRONMENT.md
       - Preprocesado de los modelos: lab/preprocesado-modelos.md
       - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
+      - Validación en placa de los modelos de prioridad A: lab/validacion-modelos-a.md
       - Causa del fallo USB: lab/causa-fallo-usb.md
   - Recursos:
       - Hardware: hardware.md
