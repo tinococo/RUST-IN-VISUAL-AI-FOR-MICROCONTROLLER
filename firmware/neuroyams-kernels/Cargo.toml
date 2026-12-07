@@ -1,0 +1,18 @@
+[package]
+name = "neuroyams-kernels"
+version = "0.1.0"
+edition = "2024"
+description = "Kernels no_std de NEUROYAMS (Fase II): aritmética y kernels equivalentes a la referencia de TFLM/TFLite"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+[lib]
+crate-type = ["rlib"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2
