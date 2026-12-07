@@ -88,8 +88,8 @@ El firmware de TFLM del PR #79 usa en cambio flash QIO a 80 MHz, I-cache de 32 K
 
 | Punto | Motor de los autores | TFLM (`c30ea54c`) | ¿Igual? |
 |---|---|---|---|
-| Multiplicador por canal | `s_in·s_w/s_out` en f64 y `quantize_multiplier` con frexp y redondeo a la mitad alejándose de cero (`microflow-macros/src/quantize.rs:26-52`) | Igual, en double (`kernel_util.cc:413-418`, `quantization_util.cc:54-80`) | Sí |
-| Recuantización | `SaturatingRoundingDoublingHighMul` + `RoundingDivideByPOT`: doble redondeo (`src/quantize.rs:68-100`) | La rama por defecto (sin `TFLITE_SINGLE_ROUNDING`) de `common.cc:80-87` | Sí, bit a bit |
+| Multiplicador por canal | `s_in·s_w/s_out` en f64 y `quantize_multiplier` con frexp y redondeo a la mitad alejándose de cero (`microflow-macros/src/quantize.rs:26-52`) | Igual, en double (`tensorflow/lite/micro/kernels/kernel_util.cc:413-418`, `tensorflow/lite/micro/kernels/internal/quantization_util.cc:54-80`) | Sí |
+| Recuantización | `SaturatingRoundingDoublingHighMul` + `RoundingDivideByPOT`: doble redondeo (`src/quantize.rs:68-100`) | La rama por defecto (sin `TFLITE_SINGLE_ROUNDING`) de `tensorflow/lite/micro/kernels/internal/common.cc:80-87` | Sí, bit a bit |
 | Sesgo | Recalculado: `round((b − zp_b)·s_b/(s_in·s_w))` en f64 | El int32 del modelo | En Nano-U, 0 sesgos distintos en 29 capas (`constantes-microflow-nanou.csv`) |
 | Padding SAME | Ceros con máscara y corrección algebraica de los puntos cero | Salta los puntos fuera de la imagen | Equivalente si no hay desbordamiento de i32 |
 | MAX_POOL y RESIZE | Recuantización en f32 | Copia del valor (exige escalas iguales) | En Nano-U, `c0 = 1` y `c1 = 0` en los 6 operadores: identidad |
@@ -135,7 +135,7 @@ Se ejecuta sin modificar nada. `scripts/vision/equivalencia_microflow_nanou.py` 
 
 `scripts/vision/perfil_icount_qemu_nanou.sh` lee el registro de depuración ICOUNT de Xtensa en la entrada de cada `step_k`. CCOUNT y el SYSTIMER no sirven: gdb los lee congelados.
 
-**Validación cruzada.** Para `step_2` el emulador da 961 281 instrucciones, es decir, 200,3 por píxel. El desensamblado da 201 por píxel.
+**Validación cruzada.** Para `step_2` el emulador da 961 281 instrucciones con la **entrada a cero**, es decir, 200,3 por píxel. Con la imagen 0 da 963 510, es decir, 200,7. El desensamblado da 201 por píxel.
 
 **Dependencia del dato.** La imagen 0 y la entrada a cero difieren en un 0,03 % en total y en un 0,53 % como máximo por paso.
 
@@ -156,7 +156,12 @@ Lectura por capa (`instrucciones-por-paso-imagen-0.csv`, columna `instr_motor_po
 - **DEPTHWISE con cierres compartidos:**
     - 15x20x16: 99,7 instrucciones/MAC, unas 40 veces los ciclos de `dw_kxk`;
     - 30x40x8: 68,4 instrucciones/MAC, unas 11,6 veces los de `dw_s16_3x3`.
-- **Paso 1** (DW 60x80x3 en línea): 41,8 instrucciones/MAC frente a 28,5 ciclos/MAC de `dw_s8_opt`.
+- **Paso 1** (DW 60x80x3 en línea): 41,66 instrucciones/MAC con la imagen 0 (41,75 con la entrada a cero) frente a 28,5 ciclos/MAC de `dw_s8_opt`.
+- **Coste de las rutas DW de ESP-NN** (sin integrar; PR #82 de 3chan, que no se repite aquí). Un modelo ciego, contrastado en la placa, explica 64 de 77 capas dentro de su intervalo:
+    - `dw_s8_opt`: unos 28,5 ciclos/MAC (4/4 capas). Son 9 instrucciones por MAC más una recuantización en línea de 83 instrucciones por salida.
+    - `dw_s16_chpad`: de 4,8 a 15 ciclos/MAC (19/21 capas).
+
+  Con él se puede atribuir, capa a capa, la diferencia entre el motor de los autores y ESP-NN en las depthwise.
 
 **Atribución de los 581 frente a 106 ms (hipótesis; ninguna medida en placa):**
 
@@ -164,7 +169,7 @@ Lectura por capa (`instrucciones-por-paso-imagen-0.csv`, columna `instr_motor_po
     - la vista K×K×C se construye por píxel con copias y máscaras (en `step_13` hay 18 sitios de llamada a `memcpy` y 9 a `memset` de 16 B, estático);
     - la recuantización emula el producto de 64 bits;
     - el `__divsf3` por elemento de la §2.4.
-- **H2 (memoria).** Hay 1,306 MB de copias de búferes a cero desde flash por inferencia. Con la flash a DIO y 40 MHz (≈ 8-10 MB/s a través de la caché) serían unos 100-160 ms. Con QIO a 80 MHz, unos 35-55 ms.
+- **H2 (memoria).** Hay 1,306 MB de copias de búferes a cero desde flash por inferencia. Con la flash a DIO y 40 MHz (≈ 8-10 MB/s a través de la caché) serían unos 131-163 ms (1,306 MB / 10-8 MB/s; corregido en la revisión de 3chan; la justificación de P1 en `prediccion-placa.json` conserva «100-160 ms» tal como se registró). Con QIO a 80 MHz, unos 35-55 ms.
 - **H3 (condiciones).** La flash, la caché y el binario no son los de F2. Afectan sobre todo a H2.
 
 ## 6. Predicción refutable (commit `43164ae`, antes de medir)
@@ -182,6 +187,8 @@ El archivo es `results/fase1-nanou-motor-autores/prediccion-placa.json`. El obje
 | P4 | STACK_PEAK = 151 196 B ± 1 KB | alguna iteración fuera |
 | P5 | X_B ≥ 380 ms: ≥ 3,5 veces TFLM + ESP-NN aun con la misma flash | X_B < 380 ms |
 | P6 (derivada) | CPI efectivo en B = X_B·240e6/95,33e6 ∈ [0,95; 1,55] | fuera |
+
+*Nota de la revisión de 3chan.* La justificación de P1 usa un CPI de [1,0; 1,4] y P6 un intervalo de [0,95; 1,55]. Los dos se registraron así en `43164ae`. P6 es la predicción formal y su intervalo es más amplio; no se modifican.
 
 La atribución por paso de la §5 **no** se puede verificar con este protocolo: el binario solo cronometra la inferencia completa. Verificarla exigiría tiempos por paso en la placa, por ejemplo CCOUNT leído por USB-JTAG en la entrada de cada `step_k`. El protocolo para 3chan está en el JSON: reserva de COM12, respaldo y restauración de la flash, dos arranques por configuración, y corte antes del bucle de potencia.
 
@@ -210,8 +217,8 @@ La atribución por paso de la §5 **no** se puede verificar con este protocolo: 
 - La suma medida es de 54 085 ciclos: el **0,212 % de los 25,46 M** de `Invoke()`, como en el perfil `56868ce`.
 - La hoja explica unas 36 000 instrucciones (≈ 66 %). El resto (≈ 18 000 ciclos en 3 llamadas) son paradas de carga-uso y de lazo y el coste fijo de cada operador: `Eval` de TFLM, envoltorio en C y despacho. El operador más barato medido en la placa, un QUANTIZE, cuesta 446 ciclos.
 - El reparto entre paradas y coste fijo no se puede separar con 3 puntos y rutas distintas. Se deja abierto.
-- **Conclusión:** en TFLM + ESP-NN, MAX_POOL es irrelevante por construcción: 2,5-7,9 ciclos por elemento con SIMD.
-- **Comparación con el motor de los autores:** MAX_POOL ejecuta 425 881 instrucciones (0,45 %), de 41 a 151 por elemento, incluida la copia de 38 KB de cada paso.
+- **Conclusión:** en TFLM + ESP-NN, MAX_POOL es irrelevante por construcción: 5,72-7,86 ciclos por elemento con SIMD.
+- **Comparación con el motor de los autores:** MAX_POOL ejecuta 424 870 instrucciones con la imagen 0 (425 881 con la entrada a cero; 0,45 %), de 41 a 151 por elemento, incluida la copia de 38 KB de cada paso.
 
 ## Medición en placa (7 de diciembre de 2026, después de la predicción)
 

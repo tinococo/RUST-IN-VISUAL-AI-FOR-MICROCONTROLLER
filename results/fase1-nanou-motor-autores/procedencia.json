@@ -52,7 +52,6 @@
   },
   "sha256": {
     "nanou.tflite": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
-    "firmware/Cargo.lock (sin cambios)": "dd6425da7a8ec37e866f76cd4bedb03ec2f893c3c50330055eeb1d79ab799ad2",
     "ELF analysis sin imágenes": "ab9c34a21e51aa1dded5408d9e7d329b7b3c458c794c8a9da4d66112a7fd8688",
     "ELF analysis con 181 imágenes (objeto de la predicción)": "e77fa8a02a95b098bc81af6e4a313fddee5d26b0af4431f761a6831c7aef9d30",
     "imagen QEMU con imágenes (espflash save-image --merge -s 4mb)": "eae9365ab92c82e7e01546b44cfcb056a2f79ff085577b837f51097fbf9c85fc",
@@ -60,7 +59,9 @@
     "ELF TFLM medido (b-nanou)": "9920f09778111bd5b0ff22ec4e9b77018beceb7d1d92a0d769e4e96b24937fa0",
     "libesp-nn.a (b-nanou)": "2cf02673aa13fd021009255f02781d8be9f696fd039317220afadb4b0b9a14c5",
     "esp_nn_max_pool_s8_esp32s3.S.obj": "560c4231968b790d0edcab5f8e2bc6bb7589034a8b689960ff76b8fbb39dc0fc",
-    "esp_nn_max_pool_s8_esp32s3.c.obj": "0cd4581544d6c2052637a85ebbbccbea82c48400371add684d5f3cdff3393dd1"
+    "esp_nn_max_pool_s8_esp32s3.c.obj": "0cd4581544d6c2052637a85ebbbccbea82c48400371add684d5f3cdff3393dd1",
+    "firmware/Cargo.lock (sin cambios), SHA-256 de la copia de trabajo con CRLF": "dd6425da7a8ec37e866f76cd4bedb03ec2f893c3c50330055eeb1d79ab799ad2",
+    "firmware/Cargo.lock, SHA-256 del blob de upstream (git show db997ca:firmware/Cargo.lock)": "efb722b682497cb184ebc1978147df02143e5d3250cbb296e719e6f84440ae74"
   },
   "comandos": [
     "git clone https://github.com/federico-pizz/microflow-rs <LAB>/upstream/microflow-rs-nanou && git -C <LAB>/upstream/microflow-rs-nanou checkout a46830818fff04dbf2f13a566fda254301aeccb2",
