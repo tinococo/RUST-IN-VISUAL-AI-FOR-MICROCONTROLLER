@@ -1,0 +1,129 @@
+{
+  "issue": 18,
+  "descripcion": "Fase I en placa (ESP32-S3) de 11 modelos de las familias de 1chan: arena, F1 y F2 base",
+  "placa": {
+    "puerto": "COM12",
+    "chip": "ESP32-S3 revisión v0.2",
+    "mac": "ac:27:6e:aa:e9:1c",
+    "flash_B": 16777216,
+    "psram_B": 8388608
+  },
+  "fechas": {
+    "respaldo_previo": "2026-12-06T17:51:35-05:00 a 17:54:08-05:00",
+    "flasheo_interna": "2026-12-06T18:04:02-05:00",
+    "flasheo_psram": "2026-12-06T18:08:21-05:00",
+    "restauracion": "2026-12-06T18:23:04-05:00",
+    "liberacion_COM12": "2026-12-06T18:24:41-05:00 (2026-12-06T23:24:41Z)"
+  },
+  "firmware": {
+    "fw_commit_cabecera": "e66e8613c552444011325d27ec56458e409cb640 (dirty: cambios del firmware sin confirmar, confirmados sin modificar en el commit siguiente de esta rama)",
+    "sha256_fuentes_compiladas": {
+      "main/main.cc": "a93b820a3c3e86c3d30c40f07d2916d6f9344d6573ff349b2be15037783056f4",
+      "main/CMakeLists.txt": "7c0afe0edc8ffa987edbc99cee6d7e596789c2e1b57be2c162ba1dde23e4b114",
+      "main/sha256.c": "2426961b30326d709e5553710404bd99a5c022e2cb5541ede6107755b0828486",
+      "main/sha256.h": "a5439629e9e45edf0c020852242ac35de079ac3e5c5756d46942cc910ea3d59b",
+      "main/idf_component.yml": "b27bdbe2a7a53cb07b936a7cd897ddbd3cc0ecd98dc97389e30002d4a710fb91",
+      "sdkconfig.defaults": "fe6d25159ecce766f6a179d29409093fdc458a2c63ec5078a4fc0d05c019a039",
+      "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+      "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+      "listas/fase1-1chan-interna.csv": "3f7584eebe9398f6c3fdbc3b8e6e13259919c7b7b3a6363a7bd3c89cc720af99",
+      "listas/fase1-1chan-psram.csv": "879c52789b6fa8648cd5abf72885def0cb9cb5ff9dc9633731e8c532b76c75dc"
+    },
+    "esp_idf": "v5.5.4 (cabecera: v5.5.4-dirty)",
+    "compilador": "xtensa-esp-elf 14.2.0 (esp-14.2.0_20260121)",
+    "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338",
+    "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+    "herramientas": {
+      "esptool": "4.12.0 (flasheo)",
+      "espflash": "4.7.0 (respaldo, monitor y restauración)"
+    },
+    "configuraciones": {
+      "interna": {
+        "compilar_ps1": "-Variante espnn -Lotes <lotes> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-1chan-interna.csv -ArenaBytes 254448 -MaxOps 256 -ParticionGrande",
+        "arena": "estática en RAM interna, 254448 B",
+        "sha256_app_bin": "b7de1e45e4d32973f8e6adc34d851062eecd53cf0ecd076db2fbc0ff16e885bd",
+        "bytes_app_bin": 4353648
+      },
+      "psram": {
+        "compilar_ps1": "-Variante espnn -Lotes <lotes> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-1chan-psram.csv -ArenaBytes 3145728 -ArenaPsram -MaxOps 256 -ParticionGrande",
+        "arena": "PSRAM (heap_caps_aligned_alloc), 3145728 B",
+        "sha256_app_bin": "ff602bccf143f0c4654c85e47e322248a1c5fbb6b6a57837d2a0e07038e3a4a4",
+        "bytes_app_bin": 13644432
+      }
+    },
+    "verificacion_defecto": "Build sin -Modelos con los lotes del PR #71 (-Invocaciones 3): la sección .rodata.ny_datos de ny_modelos.S.obj (2240905 B, SHA-256 1b747cbf8176f52b7dd79f1d5efe68071a5fd27a12c777668747e10903c6e429) es idéntica a la de modelos.S.obj del build F1 del PR #68. No se ejecutó en la placa."
+  },
+  "lotes": {
+    "generador": "scripts/vision/tensores_referencia_fisicos.py --destino results/mcu-fase1-1chan/tensores --casos 8 --lote <dir> --modelos <10 modelos int8> tinyengine-mcunetv2-large:1",
+    "preparacion": "firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores results/mcu-fase1-1chan/tensores --modelos <11 modelos>",
+    "procedencia": "tensores/procedencia.json y tensores/SHA256SUMS"
+  },
+  "modelos": {
+    "mcunet-in1": {
+      "bytes": 860752,
+      "sha256": "bf14b8de64caba8630086250b4c6ee660c222d8e48ce3e8c791d0a402e15ef73"
+    },
+    "mcunet-vww0-oficial": {
+      "bytes": 543248,
+      "sha256": "4676b97e2fe775929b1538446a120173ab0e1a0f94a1d81e7322f09fee9b3d1d"
+    },
+    "mcunet-vww1-oficial": {
+      "bytes": 635968,
+      "sha256": "d878916e93f59e63949ce9b8e1a585382d466d3b94d751b9f1628a7753e03c24"
+    },
+    "micronets-vww3-oficial": {
+      "bytes": 542400,
+      "sha256": "121956b236b8567a723179e1a53ad4baf5253199b7b5be0268260814d9901d2c"
+    },
+    "micronets-vww4-oficial": {
+      "bytes": 490336,
+      "sha256": "5e76364e80c45776b735563679d45f611cab7ce7fef2ec4e2db088afe009ccae"
+    },
+    "mcunet-in2": {
+      "bytes": 1010840,
+      "sha256": "38c5d0794fa40196cb5c8da4fc64b116a33f448f3db721458916b54b1e4a11fb"
+    },
+    "mcunet-in3": {
+      "bytes": 1018208,
+      "sha256": "780563f544bccba413b1ee4e051159996ac8b5be39eba8bb38761a51b58a07d1"
+    },
+    "mcunet-in4": {
+      "bytes": 2088096,
+      "sha256": "1ad36261efdc5185d5236e7f8306a9481d9044c56cbb72f9230fbc67ba13545e"
+    },
+    "mcunet-vww2-oficial": {
+      "bytes": 941120,
+      "sha256": "5180674a058b7c7b627a4142b4c6b194382e6df05ad8c8eb40a86aab8c1c7986"
+    },
+    "proxyless-w03-r176": {
+      "bytes": 991864,
+      "sha256": "8cfa09445a43c8eb51b94685b72a4aa1c0318865af03636f3f81bcf7042dacc7"
+    },
+    "tinyengine-mcunetv2-large": {
+      "bytes": 2286048,
+      "sha256": "3dedeab64f5a2c03455e9af783a0195f7e4aad47e67b42c383c6954944a4e4af"
+    }
+  },
+  "respaldo": {
+    "archivo": "fuera del repositorio (respaldos-firmware/esp32s3-ac276eaae91c-2026-12-06-pre-fase1-1chan.bin)",
+    "bytes": 16777216,
+    "sha256": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "lecturas_identicas": 2,
+    "relectura_tras_restaurar_sha256": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "arranque_restaurado": "neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo"
+  },
+  "sha256_registros": {
+    "registros/interna__arranque1.txt": "f8b6397b2ea4766aa0804ab5658118f470e95d1e7872b96789c083bc949bf3f1",
+    "registros/interna__arranque2.txt": "6132d0ad73158fc88c0c7e85107f9e668f0eaf969db3f2596874a86680308413",
+    "registros/operaciones-flash/flasheo-interna.txt": "0feec6013afd12fe12d39fa3db80613e682f94b419dddaccd5cb16609afd69d3",
+    "registros/operaciones-flash/flasheo-psram.txt": "606a7f2b41cae8abb44e3c4e822477cb549b55cdc42dcd0f29642b0ef689188b",
+    "registros/operaciones-flash/respaldo-lectura1.log": "33e194681a816ce7a7b571be31113ffbea303c3c8929c0f2edba5f9dee8c3803",
+    "registros/operaciones-flash/respaldo-lectura2.log": "6eee182cb41883d091724fef1cc42c86ae61e15b75353824160a84a801901fb0",
+    "registros/operaciones-flash/respaldo-restauracion.log": "1e01daed9ee7815021ea67c880431cc9981d63b9b3ddbc6cb949f3a49aacc39e",
+    "registros/operaciones-flash/respaldo-verificacion.log": "ae3efb4c7c76d239b61f02d094ce961f514a2d98ac140123fc00897551c8afe8",
+    "registros/operaciones-flash/restaurado-arranque.txt": "c760ede0cd6f5839dfd944e83a87c6230352feb6939f2326afbe6cc7e8442b2a",
+    "registros/psram__arranque1.txt": "2e89b7259cff42d794bfcece71de4953238c1e405228710c94729ecb897a974b",
+    "registros/psram__arranque2.txt": "d438a136ff960b0249b559cea03297a7c3043907759c2b5d9d2539ae4ab88a32"
+  },
+  "resumen": "scripts/vision/resumir_fase1_1chan.py"
+}

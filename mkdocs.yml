@@ -11,7 +11,7 @@ theme:
       toggle:
         icon: material/weather-night
         name: Cambiar al modo oscuro
-    - scheme: slate
+    - scheme: slatehttps://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/pulls
       primary: indigo
       accent: indigo
       toggle:
@@ -68,6 +68,7 @@ nav:
           - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
+          - Fase I en ESP32-S3 de 11 modelos (1chan): model-analysis/mcu-fase1-1chan.md
           - Fase I, inventario de las familias de 1chan: model-analysis/fase1-inventario-1chan.md
           - Protocolo de los experimentos físicos F1-F4: model-analysis/protocolo-experimentos-fisicos.md
           - Cola persistente y temporal del arena de TFLM: model-analysis/arena-tflm-persistente.md

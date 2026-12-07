@@ -1,0 +1,9 @@
+orden,caso,categoria,semilla,descripcion,sha256_entrada,sha256_salida,entrada_min,entrada_max,salida_argmax,salida_max,salida_frac_saturada,salida_primeros
+0,a00,aleatoria,0,"uniforme int8 en [-128, 127]",f99359a6a6b8c05a34a20b95f62f28168d0db445776a7c4234bfa13b80bac0b8,d019dff46b3da7bc5cb904a62cbb76151c5bcc202a28111d1bfaef122b087f4b,-128,127,0,14,0.0,14 -71
+1,a01,aleatoria,1,"uniforme int8 en [-128, 127]",08b13036cc52d935154c4cfd905be7ed88f5c80f4f7360a292d8ee9c7cf645a5,e715420f0fac6257a99a3f9d485cccc79b9c6c9c63151a42fe2cdae972f7cf7b,-128,127,0,17,0.0,17 -75
+2,a02,aleatoria,2,"uniforme int8 en [-128, 127]",fdc9bd929ce0ec97ae8da5dd7e200d97925a44d2c249a50fcf4acaa9d0ab8483,e9bb7082aab2eaa688d104cee684dce1b920a5d1e006ef5fdec358f7d95aa37e,-128,127,0,7,0.0,7 -58
+3,a03,aleatoria,3,"uniforme int8 en [-128, 127]",24001d1436e7b7852e7fcdf09f63cc8678b05cca14b7062043c3d2886141bf01,cbed2be13c958824999da7bcb5e865a9922fc28a0278201f74afe7e4e6b1d8b7,-128,127,0,13,0.0,13 -68
+4,a04,aleatoria,4,"uniforme int8 en [-128, 127]",b23a458699be6aa8b2eeba6ad86c8da82d5ae24eb6f025b9e52f5c50ed440caa,aed2f8cb0f9e206ec73942bcc031bfd3dc51dbf316153d10f5ce41b09d62929f,-128,127,0,-1,0.0,-1 -44
+5,e_zp,extremo,,todo el tensor al punto cero de entrada (-70),125ea203ba1516aeea814c0fc8648ee81d239d4f72efdc78e8f8fbc0e1a0dd62,5049415678a75ae753155bfe75eac96304e352e050b38bbdbd6802d67d2454c9,-70,-70,1,4,0.0,-29 4
+6,e_min,extremo,,todo -128,9febfa442e392f042ed554036318921c8bbeb3192d4c4f23d5fa6c6ddb22aeb8,055ccb21e17fe787a5c4f77d018e4d95b07d7c091296fe461d132aefd5850256,-128,-128,1,-11,0.0,-20 -11
+7,e_max,extremo,,todo 127,727bc2ef92e6aad906112db84d107bf9ca834e93fe7ae0b2b6dbbb5afd73b57a,a256936c6ba02d618ab811fde050a4b00c5e40e1e05c04a0c45e19779dd2c2b9,127,127,0,-1,0.0,-1 -43

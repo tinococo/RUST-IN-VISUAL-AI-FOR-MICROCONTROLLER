@@ -25,6 +25,16 @@ modelo en el formato de fixture ya usado por el proyecto
 `--lote DIR` escribe además, fuera del repositorio, `<modelo>_entradas.bin` y
 `<modelo>_salidas.bin` (los N casos concatenados en el orden de `casos.csv`) para
 embeber el lote con `.incbin` en un firmware.
+
+Generalización (Fase I de 1chan, Issue #18): `--modelos` (admite `nombre:N`), `--casos` y `--destino`
+permiten generar los casos de otros modelos de `rutas_modelos()`. Sin esos
+argumentos el resultado es el publicado en el PR #71 (3 modelos, 32 casos, mismo
+destino). Con `--casos N` menor que la lista completa se toman las N-3 primeras
+aleatorias (a00, a01, ...) y los tres extremos (e_zp, e_min, e_max); los modelos
+con entrada float32 usan `default_rng(s).random()` (como
+`scripts/vision/analizar_tflite.py:referencia`) y sus extremos son 0.0, 1.0 y 0.5
+(se toman las N primeras). En los modelos sin fixture del PR #68, a00 se comprueba
+contra `results/tinyai-tflite-auditado/<modelo>/fixtures`.
 """
 import argparse
 import csv
@@ -115,6 +125,23 @@ def recorte_centrado_mcunet(img_u8, res):
     r = redimensionar(img_u8, nh, nw)
     t, l = (nh - res) // 2, (nw - res) // 2
     return r[t:t + res, l:l + res]
+
+
+def casos_float(forma, n):
+    """Modelos con entrada float32: a00 = fixture de analizar_tflite.py:referencia (default_rng(0).random)."""
+    casos = [(f"a{s:02d}", "aleatoria", "uniforme float32 en [0, 1) (default_rng(s).random)", s,
+              np.random.default_rng(s).random(forma, dtype=np.float32)) for s in range(max(n - 3, 1))]
+    casos += [(f"e_{v}", "extremo", f"todo el tensor a {v}", None, np.full(forma, float(v), np.float32))
+              for v in ("0.0", "1.0", "0.5")]
+    return casos[:n]
+
+
+def seleccion_reducida(casos, n):
+    """N-3 primeras aleatorias y los tres extremos (orden de la lista completa conservado)."""
+    aleatorias = [c for c in casos if c[0].startswith("a")][:n - 3]
+    extremos = [c for c in casos if c[0] in ("e_zp", "e_min", "e_max")]
+    elegidos = {c[0] for c in aleatorias + extremos}
+    return [c for c in casos if c[0] in elegidos]
 
 
 def casos_sinteticos(forma, zp):
@@ -219,7 +246,12 @@ def inferir(it, x):
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--lote", type=Path, help="directorio FUERA del repositorio para los lotes concatenados")
+    p.add_argument("--modelos", nargs="+", default=MODELOS, help="modelos de rutas_modelos() (por defecto, los 3 del PR #71); 'nombre:N' fija N casos para ese modelo")
+    p.add_argument("--casos", type=int, default=N_CASOS, help="casos por modelo (por defecto 32)")
+    p.add_argument("--destino", type=Path, default=DESTINO, help="directorio de los tensores (por defecto, el del PR #71)")
     a = p.parse_args()
+    destino = a.destino.resolve()
+    casos_por_modelo = {m.split(":")[0]: int(m.split(":")[1]) if ":" in m else a.casos for m in a.modelos}
     if a.lote and RAIZ in a.lote.resolve().parents:
         sys.exit("--lote debe estar fuera del repositorio")
     rutas = rutas_modelos()
@@ -238,7 +270,7 @@ def principal():
             "modelos": {}}
     resumen = []
     with tempfile.TemporaryDirectory() as tmp:
-        for nombre in MODELOS:
+        for nombre, n_casos in casos_por_modelo.items():
             ruta = Path(rutas[nombre])
             ruta_host = (reparar_person_detect(ruta, Path(tmp) / "person_detect_reparado.tflite")
                          if nombre == "person-detect-tflm" else ruta)
@@ -247,40 +279,52 @@ def principal():
             forma = tuple(int(v) for v in di["shape"])
             esc_i, zp_i = di["quantization"]
             esc_o, zp_o = do["quantization"]
-            assert di["dtype"] == np.int8 and do["dtype"] == np.int8
-            casos = casos_sinteticos(forma, int(zp_i)) + casos_naturales(nombre, forma)
+            assert di["dtype"] == do["dtype"] and di["dtype"] in (np.int8, np.float32)
+            if di["dtype"] == np.float32:
+                casos = casos_float(forma, n_casos)
+            else:
+                casos = casos_sinteticos(forma, int(zp_i)) + casos_naturales(nombre, forma)
+                if n_casos < len(casos):
+                    casos = seleccion_reducida(casos, n_casos)
             s = 16
-            while len(casos) < N_CASOS:  # completar con aleatorias de semilla consecutiva
+            while len(casos) < n_casos:  # completar con aleatorias de semilla consecutiva
                 x = np.random.default_rng(s).integers(-128, 127, size=forma, endpoint=True, dtype=np.int8)
                 casos.append((f"a{s:02d}", "aleatoria", "uniforme int8 en [-128, 127]", s, x))
                 s += 1
-            assert len(casos) == N_CASOS and len({c[0] for c in casos}) == N_CASOS
-            dm = DESTINO / nombre
+            assert len(casos) == n_casos and len({c[0] for c in casos}) == n_casos
+            dm = destino / nombre
             filas, lote_e, lote_s = [], [], []
             for i, (cid, cat, desc, semilla, x) in enumerate(casos):
-                assert x.shape == forma and x.dtype == np.int8
+                assert x.shape == forma and x.dtype == di["dtype"]
                 y = inferir(it, x)
                 d = dm / cid
                 d.mkdir(parents=True, exist_ok=True)
                 (d / "entrada.bin").write_bytes(x.tobytes())
                 (d / "salida_tflite.bin").write_bytes(y.tobytes())
                 (d / "formato.json").write_text(json.dumps(dict(
-                    entrada=dict(forma=list(forma), dtype="int8"),
-                    salida=dict(forma=[int(v) for v in y.shape], dtype="int8",
+                    entrada=dict(forma=list(forma), dtype=str(x.dtype)),
+                    salida=dict(forma=[int(v) for v in y.shape], dtype=str(y.dtype),
                                 valores=y.flatten().tolist()[:64]))) + "\n", encoding="utf-8")
-                yf = y.flatten().astype(int)
+                yf = y.flatten() if y.dtype == np.float32 else y.flatten().astype(int)
                 filas.append(dict(
                     orden=i, caso=cid, categoria=cat, semilla="" if semilla is None else semilla,
                     descripcion=desc, sha256_entrada=sha(x.tobytes()), sha256_salida=sha(y.tobytes()),
-                    entrada_min=int(x.min()), entrada_max=int(x.max()),
-                    salida_argmax=int(yf.argmax()), salida_max=int(yf.max()),
+                    entrada_min=x.min().item(), entrada_max=x.max().item(),
+                    salida_argmax=int(yf.argmax()), salida_max=yf.max().item(),
                     salida_frac_saturada=round(float(np.mean((yf == -128) | (yf == 127))), 4),
-                    salida_primeros=" ".join(map(str, yf[:4]))))
+                    salida_primeros=" ".join(map(str, yf[:4].tolist()))))
                 lote_e.append(x.tobytes())
                 lote_s.append(y.tobytes())
             # Determinismo del intérprete: repetir a00 al final.
             assert inferir(it, casos[0][4]).tobytes() == lote_s[0]
-            assert sha(lote_s[0]) == FIXTURE_68[nombre], f"{nombre}: a00 no reproduce la fixture del PR #68"
+            if nombre in FIXTURE_68:
+                assert sha(lote_s[0]) == FIXTURE_68[nombre], f"{nombre}: a00 no reproduce la fixture del PR #68"
+                a00_fixture = dict(a00_igual_fixture_pr68=True)
+            else:
+                fx = RAIZ / "results/tinyai-tflite-auditado" / nombre / "fixtures"
+                assert sha(lote_e[0]) == sha((fx / "entrada.bin").read_bytes()), f"{nombre}: entrada a00 distinta"
+                assert sha(lote_s[0]) == sha((fx / "salida_tflite.bin").read_bytes()), f"{nombre}: salida a00 distinta"
+                a00_fixture = dict(a00_igual_fixture_tinyai_tflite_auditado=True)
             with open(dm / "casos.csv", "w", encoding="utf-8", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(filas[0]))
                 w.writeheader()
@@ -293,7 +337,7 @@ def principal():
                            if nombre == "person-detect-tflm" else "modelo original"),
                 entrada=dict(forma=list(forma), escala=float(esc_i), punto_cero=int(zp_i)),
                 salida=dict(forma=[int(v) for v in do["shape"]], escala=float(esc_o), punto_cero=int(zp_o)),
-                casos=N_CASOS, a00_igual_fixture_pr68=True,
+                casos=n_casos, **a00_fixture,
                 salidas_distintas=len(set(lote_s)),
                 sha256_lote_entradas=sha(e_cat), sha256_lote_salidas=sha(s_cat),
                 bytes_lote_entradas=len(e_cat), bytes_lote_salidas=len(s_cat),
@@ -303,13 +347,13 @@ def principal():
                 (a.lote / f"{nombre}_entradas.bin").write_bytes(e_cat)
                 (a.lote / f"{nombre}_salidas.bin").write_bytes(s_cat)
             resumen.append((nombre, len(set(lote_s)), len(e_cat) + len(s_cat)))
-    (DESTINO / "procedencia.json").write_text(json.dumps(proc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (destino / "procedencia.json").write_text(json.dumps(proc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     # SHA256SUMS en formato de sha256sum, rutas relativas a DESTINO.
-    lineas = [f"{sha(p.read_bytes())}  {p.relative_to(DESTINO).as_posix()}"
-              for p in sorted(DESTINO.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
-    (DESTINO / "SHA256SUMS").write_text("\n".join(lineas) + "\n", encoding="utf-8", newline="\n")
+    lineas = [f"{sha(p.read_bytes())}  {p.relative_to(destino).as_posix()}"
+              for p in sorted(destino.rglob("*")) if p.is_file() and p.name not in ("SHA256SUMS", ".gitattributes")]
+    (destino / "SHA256SUMS").write_text("\n".join(lineas) + "\n", encoding="utf-8", newline="\n")
     for r in resumen:
-        print("%s: salidas distintas %d/%d, %d B" % (r[0], r[1], N_CASOS, r[2]))
+        print("%s: salidas distintas %d/%d, %d B" % (r[0], r[1], casos_por_modelo[r[0]], r[2]))
 
 
 if __name__ == "__main__":

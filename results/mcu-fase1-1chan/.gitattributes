@@ -1,0 +1,4 @@
+# Tensores de referencia y registros NY,1 brutos byte a byte (SHA256SUMS y los SHA-256 de
+# procedencia.json los cubren).
+tensores/** -text
+registros/** -text

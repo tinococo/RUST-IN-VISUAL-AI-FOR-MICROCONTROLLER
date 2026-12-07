@@ -1,0 +1,2 @@
+orden,caso,categoria,semilla,descripcion,sha256_entrada,sha256_salida,entrada_min,entrada_max,salida_argmax,salida_max,salida_frac_saturada,salida_primeros
+0,a00,aleatoria,0,"uniforme float32 en [0, 1) (default_rng(s).random)",c9781a1d7a39384d92d8515f2c438fd98d33212ba48a628a73ef946babefdaa7,fcc3ce2f0d3e7c302fb8bd7ab6acdaad25756094c68a0c7217528c3824d2aca5,3.635883331298828e-06,0.9999967217445374,77,0.05042203143239021,0.0,0.04724583774805069 0.03851131349802017 0.03533512353897095 -0.04923095926642418

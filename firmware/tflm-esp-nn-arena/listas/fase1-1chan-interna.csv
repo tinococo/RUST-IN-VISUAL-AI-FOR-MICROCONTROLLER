@@ -1,0 +1,6 @@
+nombre,modelo,entrada,salida,lote
+mcunet-in1,lab:upstream/mcunet-release/mcunet-5fps_imagenet.tflite,results/tinyai-tflite-auditado/mcunet-in1/fixtures/entrada.bin,results/tinyai-tflite-auditado/mcunet-in1/fixtures/salida_tflite.bin,lotes:
+mcunet-vww0-oficial,lab:upstream/mcunet-release/mcunet-10fps_vww.tflite,results/tinyai-tflite-auditado/mcunet-vww0-oficial/fixtures/entrada.bin,results/tinyai-tflite-auditado/mcunet-vww0-oficial/fixtures/salida_tflite.bin,lotes:
+mcunet-vww1-oficial,lab:upstream/mcunet-release/mcunet-5fps_vww.tflite,results/tinyai-tflite-auditado/mcunet-vww1-oficial/fixtures/entrada.bin,results/tinyai-tflite-auditado/mcunet-vww1-oficial/fixtures/salida_tflite.bin,lotes:
+micronets-vww3-oficial,lab:upstream/mlzoo-micronets/vww3_128_128_INT8.tflite,results/tinyai-tflite-auditado/micronets-vww3-oficial/fixtures/entrada.bin,results/tinyai-tflite-auditado/micronets-vww3-oficial/fixtures/salida_tflite.bin,lotes:
+micronets-vww4-oficial,lab:upstream/mlzoo-micronets/vww4_128_128_INT8.tflite,results/tinyai-tflite-auditado/micronets-vww4-oficial/fixtures/entrada.bin,results/tinyai-tflite-auditado/micronets-vww4-oficial/fixtures/salida_tflite.bin,lotes:

@@ -1,0 +1,4 @@
+# Se añade a sdkconfig.defaults (compilar.ps1 -ParticionGrande): tabla de
+# particiones con una aplicación de 0xFF0000 B para las listas de modelos que no
+# caben en los 3 MB de partitions.csv. No cambia ninguna otra opción.
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions-grande.csv"
