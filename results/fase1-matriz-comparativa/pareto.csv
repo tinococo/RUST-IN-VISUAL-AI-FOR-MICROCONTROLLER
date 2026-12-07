@@ -1,0 +1,77 @@
+tarea,criterio,modelo,en_frontera,dominado_por,nota
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),colabnas-k2-c3,1,,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),colabnas-k4-c5,1,,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),colabnas-k8-c5,1,,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-samy,1,,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-anas-benalla,1,,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-ymac,0,colabnas-k8-c5 wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-apighetti,0,colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-benx13 wv-samy wv-ymac,
+vww-wake-vision,latencia-exactitud (zoo; solo RAM interna),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),colabnas-k2-c3,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),colabnas-k4-c5,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),colabnas-k8-c5,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-samy,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-anas-benalla,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-ymac,1,,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-apighetti,0,colabnas-k4-c5 wv-ymac,
+vww-wake-vision,latencia-arena-exactitud (zoo; solo RAM interna),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),colabnas-k2-c3,1,,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),colabnas-k4-c5,1,,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),colabnas-k8-c5,1,,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-samy,0,wv-anas-benalla,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-anas-benalla,1,,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-ymac,1,,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-apighetti,0,colabnas-k4-c5 wv-ymac,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),wv-cezar,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (zoo; todas: la arena no depende de la ubicación),mobilenetv2-wv,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),colabnas-k2-c3,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),colabnas-k4-c5,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),colabnas-k8-c5,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-samy,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-anas-benalla,1,,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-ymac,0,colabnas-k8-c5 wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-apighetti,0,colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-benx13 wv-samy wv-ymac,
+vww-wake-vision,latencia-exactitud (articulo; solo RAM interna),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),colabnas-k2-c3,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),colabnas-k4-c5,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),colabnas-k8-c5,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-samy,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-anas-benalla,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-ymac,1,,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-apighetti,0,colabnas-k4-c5 wv-ymac,
+vww-wake-vision,latencia-arena-exactitud (articulo; solo RAM interna),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),colabnas-k2-c3,1,,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),colabnas-k4-c5,1,,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),colabnas-k8-c5,1,,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-samy,0,wv-anas-benalla,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-anas-benalla,1,,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-ymac,1,,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-benx13,0,wv-anas-benalla wv-samy,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-apighetti,0,colabnas-k4-c5 wv-ymac,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-mohammad-hallaq,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),wv-cezar,0,wv-anas-benalla wv-benx13 wv-samy,
+vww-wake-vision,arena-exactitud (articulo; todas: la arena no depende de la ubicación),mobilenetv2-wv,1,,
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),colabnas-k2-c3,1,,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),colabnas-k4-c5,0,colabnas-k2-c3,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),colabnas-k8-c5,0,colabnas-k2-c3 colabnas-k4-c5,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-samy,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-anas-benalla,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-ymac,0,colabnas-k2-c3 colabnas-k4-c5,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-benx13,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-apighetti,0,colabnas-k2-c3 colabnas-k4-c5 wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),wv-mohammad-hallaq,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 micronets-vww2-oficial person-detect-tflm wv-anas-benalla wv-apighetti wv-benx13 wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),person-detect-tflm,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),mcunet-vww0-oficial,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 person-detect-tflm wv-anas-benalla wv-benx13 wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),micronets-vww2-oficial,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 person-detect-tflm wv-anas-benalla wv-apighetti wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),mcunet-vww1-oficial,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 mcunet-vww0-oficial micronets-vww2-oficial person-detect-tflm wv-anas-benalla wv-apighetti wv-benx13 wv-mohammad-hallaq wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),micronets-vww4-oficial,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 mcunet-vww0-oficial micronets-vww2-oficial person-detect-tflm wv-anas-benalla wv-apighetti wv-benx13 wv-mohammad-hallaq wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+deteccion-personas-binaria (Wake Vision + VWW),latencia-arena (solo RAM interna; sin exactitud),micronets-vww3-oficial,0,colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 mcunet-vww0-oficial mcunet-vww1-oficial micronets-vww2-oficial micronets-vww4-oficial person-detect-tflm wv-anas-benalla wv-apighetti wv-benx13 wv-mohammad-hallaq wv-samy wv-ymac,VWW y Wake Vision son datasets distintos: no se mezcla la exactitud
+imagenet,latencia-arena (solo RAM interna; exactitud bloqueada),mcunet-in0,1,,
+imagenet,latencia-arena (solo RAM interna; exactitud bloqueada),mcunet-in1,0,mcunet-in0,
+segmentacion-tinyagri,latencia-arena-mIoU (único candidato),nanou-tinyagri,1,,
