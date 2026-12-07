@@ -1,0 +1,3 @@
+modelo,entrada,valores,valores_iguales,dif_max,zp_salida,pixeles_mascara_distintos,pixeles_frente_tflite,pixeles_frente_tract
+nanou-botanicgarden,fixture pseudoaleatoria (semilla 0) del PR #52,4800,3481,11,-35,0,0,0
+nanou-tinyagri,fixture pseudoaleatoria (semilla 0) del PR #52,4800,2970,18,0,7,84,83

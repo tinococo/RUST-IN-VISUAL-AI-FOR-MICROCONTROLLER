@@ -1,0 +1,138 @@
+{
+ "operador": "DEPTHWISE_CONV_2D paso 0",
+ "valores": 14400,
+ "otro_igual_a_tflite": 14363,
+ "multiplicadores": [
+  {
+   "escala_real": 0.008379233497414105,
+   "multiplicador_q31": 1151633083,
+   "shift": -6
+  },
+  {
+   "escala_real": 0.008371593231953526,
+   "multiplicador_q31": 1150583013,
+   "shift": -6
+  },
+  {
+   "escala_real": 0.0039644215578798735,
+   "multiplicador_q31": 1089731900,
+   "shift": -7
+  }
+ ],
+ "hipotesis": {
+  "tflite_entero_referencia": {
+   "igual_a_tflite": 14400,
+   "igual_al_otro": 14363
+  },
+  "float64_mitad_par": {
+   "igual_a_tflite": 14363,
+   "igual_al_otro": 14400
+  },
+  "float64_mitad_lejos_de_cero": {
+   "igual_a_tflite": 14363,
+   "igual_al_otro": 14400
+  },
+  "float64_mitad_hacia_arriba": {
+   "igual_a_tflite": 14363,
+   "igual_al_otro": 14400
+  },
+  "float32_mitad_par": {
+   "igual_a_tflite": 14363,
+   "igual_al_otro": 14400
+  }
+ },
+ "diferencias_cerca_de_mitad": {
+  "n": 37,
+  "distancia_max_a_0_5": 0.007734894984324114
+ },
+ "ejemplos": [
+  {
+   "pos": [
+    0,
+    36,
+    1
+   ],
+   "acumulador": 19291,
+   "producto_real": 161.49640503761546,
+   "tflite": 34,
+   "otro": 33
+  },
+  {
+   "pos": [
+    2,
+    14,
+    0
+   ],
+   "acumulador": 17245,
+   "producto_real": 144.49988166290623,
+   "tflite": 17,
+   "otro": 16
+  },
+  {
+   "pos": [
+    2,
+    46,
+    0
+   ],
+   "acumulador": 22138,
+   "producto_real": 185.49947116575345,
+   "tflite": 58,
+   "otro": 57
+  },
+  {
+   "pos": [
+    6,
+    10,
+    0
+   ],
+   "acumulador": 2446,
+   "producto_real": 20.4956051346749,
+   "tflite": -107,
+   "otro": -108
+  },
+  {
+   "pos": [
+    7,
+    70,
+    1
+   ],
+   "acumulador": 20605,
+   "producto_real": 172.4966785444024,
+   "tflite": 45,
+   "otro": 44
+  },
+  {
+   "pos": [
+    8,
+    75,
+    1
+   ],
+   "acumulador": 59,
+   "producto_real": 0.49392400068525805,
+   "tflite": -127,
+   "otro": -128
+  },
+  {
+   "pos": [
+    10,
+    79,
+    1
+   ],
+   "acumulador": 13199,
+   "producto_real": 110.49665906855459,
+   "tflite": -17,
+   "otro": -18
+  },
+  {
+   "pos": [
+    15,
+    2,
+    2
+   ],
+   "acumulador": 9459,
+   "producto_real": 37.499463515985724,
+   "tflite": -90,
+   "otro": -91
+  }
+ ]
+}

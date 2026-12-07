@@ -1,0 +1,69 @@
+{
+ "tensorflow": "2.15.1",
+ "num_threads": 1,
+ "imagenes_por_modelo": 181,
+ "modelos": {
+  "nanou-tinyagri": {
+   "sha256_tflite": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+   "nodos_del_plan": {
+    "builtin_ref": 35,
+    "sin_delegados": 35,
+    "defecto": 39
+   },
+   "comparaciones": {
+    "sin_delegados_vs_builtin_ref": {
+     "valores": 868800,
+     "iguales": 859763,
+     "dif_max": 1,
+     "pixeles_mascara_distintos": 0,
+     "imagenes_con_diferencias": 181
+    },
+    "defecto_vs_builtin_ref": {
+     "valores": 868800,
+     "iguales": 505389,
+     "dif_max": 24,
+     "pixeles_mascara_distintos": 1682,
+     "imagenes_con_diferencias": 181
+    },
+    "defecto_vs_sin_delegados": {
+     "valores": 868800,
+     "iguales": 511498,
+     "dif_max": 24,
+     "pixeles_mascara_distintos": 1682,
+     "imagenes_con_diferencias": 181
+    }
+   }
+  },
+  "nanou-botanicgarden": {
+   "sha256_tflite": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+   "nodos_del_plan": {
+    "builtin_ref": 35,
+    "sin_delegados": 35,
+    "defecto": 39
+   },
+   "comparaciones": {
+    "sin_delegados_vs_builtin_ref": {
+     "valores": 868800,
+     "iguales": 868790,
+     "dif_max": 1,
+     "pixeles_mascara_distintos": 0,
+     "imagenes_con_diferencias": 10
+    },
+    "defecto_vs_builtin_ref": {
+     "valores": 868800,
+     "iguales": 438655,
+     "dif_max": 38,
+     "pixeles_mascara_distintos": 8284,
+     "imagenes_con_diferencias": 181
+    },
+    "defecto_vs_sin_delegados": {
+     "valores": 868800,
+     "iguales": 438653,
+     "dif_max": 38,
+     "pixeles_mascara_distintos": 8284,
+     "imagenes_con_diferencias": 181
+    }
+   }
+  }
+ }
+}
