@@ -1,0 +1,4 @@
+modelo,capas,MAC,instrucciones,instr_por_mac,pred_ciclos,pred_ciclos_min,pred_ciclos_max,pred_ciclos_por_mac,pred_ciclos_por_mac_min,pred_ciclos_por_mac_max,pred_ms_240MHz_min,pred_ms_240MHz_max,f2_ciclos,f2_ciclos_por_mac,mult8_mcunet_in0_ciclos_por_mac,cociente_sobre_mult8_in0_min,cociente_sobre_mult8_in0_max,mult8_vww2_ciclos_por_mac,cociente_sobre_mult8_vww2_min,cociente_sobre_mult8_vww2_max
+micronets-vww2-oficial,11,992384,5963346,6.009,6756086,6614721,6873912,6.808,6.665,6.927,27.56,28.64,6756086,6.808,1.472,4.53,4.71,1.1244,5.93,6.16
+micronets-vww3-oficial,20,11990592,42621036,3.555,49696411,48183426,50617815,4.145,4.018,4.221,200.76,210.91,,,1.472,2.73,2.87,1.1244,3.57,3.75
+micronets-vww4-oficial,17,10227712,34874179,3.41,40445802,39250659,41180463,3.955,3.838,4.026,163.54,171.59,,,1.472,2.61,2.74,1.1244,3.41,3.58

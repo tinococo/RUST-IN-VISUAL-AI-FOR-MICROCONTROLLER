@@ -1,0 +1,69 @@
+inicio,fin,instrucciones,categoria,mac_por_pasada,pasadas_capa_vww4_paso31,ultima,mnemonicos
+0x000,0x048,26,prologo,0,1,"bgei a10, 8, 4b",addi.n and bgei entry extui l16ui l32i mov.n moveqz movi.n movnez mul16u s32i sext
+0x048,0x04b,1,prologo,0,0,j 474,j
+0x04b,0x080,19,prologo,0,1,"or a7, a13, a13",addi addi.n and l32i mov.n movi.n or s32i slli
+0x080,0x085,2,control_tesela,0,8,"bnez.n a8, 90",bnez.n l32i
+0x085,0x08b,2,control_tesela,0,8,"bnez a8, 1bc",bnez l32i
+0x08b,0x08e,1,control_tesela,0,0,j 18d,j
+0x090,0x093,1,control_tesela,0,8,"beqz a4, 131",beqz
+0x093,0x0a6,7,transposicion_simd,0,0,"movi a14, 128",l32i mov.n movi movi.n
+0x0a6,0x12e,47,transposicion_simd,0,0,"bne a15, a11, 174",add.n addi.n bne ee.vadds.s16 ee.vcmp.lt.s8 ee.vld.h.64.ip ee.vld.h.64.xp ee.vld.l.64.xp ee.vldbc.16 ee.vst.128.ip ee.vzip.16 ee.vzip.32 ee.vzip.8 ee.zero.q mov.n s16i
+0x12e,0x131,1,transposicion_simd,0,0,j 85,j
+0x131,0x144,7,transposicion_c,0,8,"mov.n a8, a3",extui l32i mov.n movi s32i
+0x144,0x14d,3,transposicion_c,0,264,j 169,addi j l32i
+0x14d,0x161,8,transposicion_c,0,16896,"bnez a13, 14d",add.n addi.n bnez l8ui s16i sext
+0x161,0x169,3,transposicion_c,0,2112,"beqi a3, 8, 179",addi addi.n beqi
+0x169,0x173,4,transposicion_c,0,2112,j 14d,add.n addi j movi.n
+0x174,0x179,2,transposicion_simd,0,0,j a6,j mov.n
+0x179,0x185,5,transposicion_c,0,264,"bne a9, a10, 144",add.n addi.n bne l32i
+0x185,0x18d,3,transposicion_c,0,8,j 85,j l32i mov.n
+0x18d,0x1ae,12,control_tesela,0,8,"beq a8, a3, 1b1",add.n addi.n beq l32i s32i
+0x1ae,0x1b1,1,control_tesela,0,7,j 80,j
+0x1b1,0x1bc,4,control_tesela,0,1,j 476,j l32i mov.n
+0x1bc,0x1ec,16,control_oc,0,8,"or a5, a6, a6",l32i l32r movi or s32i
+0x1ec,0x1fa,5,control_oc,0,320,"bnez a2, 2be",bnez ee.zero.qacc l32i movi.n
+0x1fa,0x2bb,68,extraccion_qacc,0,320,"blt a8, a9, 338",addi blt ee.st.qacc_h.h.32.ip ee.st.qacc_h.l.128.ip ee.st.qacc_l.h.32.ip ee.st.qacc_l.l.128.ip l16ui l32i l32i.n l8ui mov.n or s32i.n slli
+0x2bb,0x2be,1,control_oc,0,0,j 30d,j
+0x2be,0x30a,26,grupo_8x8,64,10560,"bne a2, a3, 2be",add.n addi.n bne callx8 ee.vcmp.lt.s8 ee.vld.128.ip ee.vld.l.64.ip ee.vsmulas.s16.qacc ee.vsmulas.s16.qacc.ld.incp ee.vzip.8 ee.zero.q l32r mov.n movi movi.n
+0x30a,0x30d,1,control_oc,0,320,j 1fa,j
+0x30d,0x338,16,recuantizacion,0,320,j 370,add.n addx4 extui j l32i mov.n movi.n s32i
+0x338,0x33e,2,resto_canales,0,320,"l32i a15, a1, 100",l32i
+0x33e,0x350,7,resto_canales,0,1280,"loop a11, 365",add.n l8ui loop mov.n movi sext
+0x350,0x365,9,resto_canales,1,10240,"addi.n a9, a9, 4",add.n addi.n l32i.n l8ui mull s32i.n sext
+0x365,0x36a,2,resto_canales,0,1280,"bne a13, a15, 33e",addi.n bne
+0x36a,0x36d,1,resto_canales,0,320,j 30d,j
+0x36d,0x370,1,recuantizacion,0,2240,"s32i a8, a1, 68",s32i
+0x370,0x37c,5,recuantizacion,0,2560,"beqz.n a10, 384",beqz.n l32i l32i.n l32r movi.n
+0x37c,0x384,3,recuantizacion,0,2560,"add a8, a8, a10",add l32i l32i.n
+0x384,0x3f6,42,recuantizacion,0,2560,"bnez a2, 3fc",add.n addi.n and bnez l32i l32i.n l32r max mov.n moveqz movgez movi.n mull mulsh neg s32i saltu sll srai srli ssl sub xor
+0x3f6,0x3fc,2,recuantizacion,0,2560,"src a8, a10, a9",src ssai
+0x3fc,0x432,20,recuantizacion,0,2560,"bnez a8, 36d",add.n addi.n and bnez extui l32i max min s8i salt sra ssr
+0x432,0x464,18,control_oc,0,320,"beq a8, a9, 467",add.n addi.n beq l32i s32i
+0x464,0x467,1,control_oc,0,312,j 1ec,j
+0x467,0x474,5,control_tesela,0,8,j 18d,j l32i mov.n
+0x474,0x476,1,posiciones_sobrantes,0,0,"movi.n a6, 0",movi.n
+0x476,0x479,1,epilogo,0,1,"blt a6, a10, 47c",blt
+0x479,0x47c,1,epilogo,0,1,j 629,j
+0x47c,0x49b,11,posiciones_sobrantes,0,0,"beqz.n a9, 4ad",add.n addx4 beqz.n l32i mull s32i sub
+0x49b,0x4ad,7,posiciones_sobrantes,0,0,j 4b0,j l32i l32r mov.n movi.n s32i
+0x4ad,0x4b0,1,posiciones_sobrantes,0,0,j 629,j
+0x4b0,0x4d0,11,posiciones_sobrantes,0,0,"s32i a11, a1, 96",add.n l32i s32i
+0x4d0,0x4d5,2,posiciones_sobrantes,0,0,"blti a6, 3, 525",blti movi.n
+0x4d5,0x4dc,3,posiciones_sobrantes,0,0,"mov.n a8, a12",l32i mov.n
+0x4dc,0x520,26,posiciones_sobrantes,3,0,"blt a13, a6, 4dc",add.n addi.n blt l8ui mull sext
+0x520,0x523,1,posiciones_sobrantes,0,0,j 527,j
+0x525,0x527,1,posiciones_sobrantes,0,0,"mov.n a8, a12",mov.n
+0x527,0x52a,1,posiciones_sobrantes,0,0,"bge a12, a6, 549",bge
+0x52a,0x52d,1,posiciones_sobrantes,0,0,"l32i a11, a1, 72",l32i
+0x52d,0x549,11,posiciones_sobrantes,1,0,"blt a12, a6, 52d",add.n addi.n blt l8ui mull sext
+0x549,0x54e,2,posiciones_sobrantes,0,0,"beqz.n a9, 555",beqz.n l32i
+0x54e,0x555,3,posiciones_sobrantes,0,0,"add.n a8, a8, a9",add.n l32i l32i.n
+0x555,0x594,23,posiciones_sobrantes,0,0,"bnez.n a12, 5b8",and bnez.n l32i l32i.n l32r max movgez movi.n movnez neg sll ssl sub xor
+0x594,0x5b8,14,posiciones_sobrantes,0,0,"src a14, a10, a9",add.n mull mulsh saltu srai src srli ssai
+0x5b8,0x608,30,posiciones_sobrantes,0,0,"beq a8, a4, 60b",add.n addi.n and beq extui l32i max min movi.n s32i s8i salt sll sra srai ssl ssr
+0x608,0x60b,1,posiciones_sobrantes,0,0,j 4d0,j
+0x60b,0x626,10,posiciones_sobrantes,0,0,"beq a10, a9, 629",add.n addi.n beq l32i s32i
+0x626,0x629,1,posiciones_sobrantes,0,0,j 4b0,j
+0x629,0x62b,1,epilogo,0,1,retw.n,retw.n
+rom,rom,21,memcpy_rom,0,,retw.n,"memcpy n=8, origen alineado a 4 (incluye __call_memcpy)"
+rom,rom,30,memcpy_rom,0,,retw.n,"memcpy n=8, origen no alineado a 4 (incluye __call_memcpy)"

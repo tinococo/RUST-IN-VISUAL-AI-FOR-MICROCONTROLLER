@@ -1,0 +1,994 @@
+# esp_nn_conv_s8_1x1: objeto enlazado en el firmware F2 base (PR #68), ESP-NN 9f16d67
+# objeto: <build>/esp-idf/esp-nn/CMakeFiles/__idf_esp-nn.dir/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c.obj
+# sha256 objeto: f2b2a102ddfe5a2ceefab44ecd3a11907cb0e5b02e6ecf6ed4bed23f169f88f9
+# sha256 ELF: b5b3eb79b1b24714cd038c0f6766e3a33fe555a11887e09ee526b08b8bd0df61; sha256 .bin: da4f8b7973f5cf078e1c444ce89438e1f7a6223604becb33058234bb9a407fcb
+# esp_nn_conv_s8_1x1 en el ELF: 0x4202628c, 1579 B; .text del objeto: 1579 B; bytes distintos frente al ELF: 18 (desplazamientos de l32r: 0x1bd, 0x1be, 0x2c5, 0x2c6, 0x374, 0x375, 0x3a6, 0x3a7, 0x3ec, 0x3ed, 0x49c, 0x49d, 0x57c, 0x57d, 0x57f, 0x580, 0x590, 0x591)
+# memcpy en el ELF: 0x400011f4 (símbolo absoluto de la ROM)
+# toolchain: xtensa-esp-elf-gcc.exe (crosstool-NG esp-14.2.0_20260121) 14.2.0
+# orden: objdump -d -r -l <objeto>
+
+<build>\esp-idf\esp-nn\CMakeFiles\__idf_esp-nn.dir\src\convolution\esp_nn_conv_s8_1x1_esp32s3.c.obj:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal.esp_nn_conv_s8_1x1:
+
+00000000 <.literal.esp_nn_conv_s8_1x1>:
+   0:	7fffffff 	
+   4:	80000000 	
+   8:	c0000001 	
+   c:	40000000 	
+  10:	00000000 	
+			10: R_XTENSA_32	memcpy
+
+Disassembly of section .text.esp_nn_conv_s8_1x1_scratch_size:
+
+00000000 <esp_nn_conv_s8_1x1_scratch_size>:
+esp_nn_conv_s8_1x1_scratch_size():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:18
+   0:	004136        	entry	a1, 32
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:21
+   3:	827b      	addi.n	a8, a2, 7
+   5:	b38220        	movgez	a8, a2, a2
+   8:	212380        	srai	a2, a8, 3
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:22
+   b:	112290        	slli	a2, a2, 7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:23
+   e:	40c222        	addi	a2, a2, 64
+  11:	f01d      	retw.n
+
+Disassembly of section .text.esp_nn_conv_s8_1x1:
+
+00000000 <esp_nn_conv_s8_1x1>:
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+   0:	01c136        	entry	a1, 224
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:176
+   3:	249050        	extui	a9, a5, 0, 3
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:176 (discriminator 1)
+   6:	24c020        	extui	a12, a2, 0, 3
+   9:	1b0c      	movi.n	a11, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+   b:	058d      	mov.n	a8, a5
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:176 (discriminator 1)
+   d:	93b9c0        	movnez	a11, a9, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:183
+  10:	4021c2        	l32i	a12, a1, 0x100
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+  13:	f4d080        	extui	a13, a8, 0, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:173
+  16:	c4f380        	extui	a15, a8, 3, 13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:178
+  19:	238680        	sext	a8, a6, 15
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+  1c:	7411e2        	l16ui	a14, a1, 232
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:183
+  1f:	ccfb      	addi.n	a12, a12, 15
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:178
+  21:	246182        	s32i	a8, a1, 144
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:183
+  24:	087c      	movi.n	a8, -16
+  26:	108c80        	and	a8, a12, a8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:172
+  29:	c1a430        	mul16u	a10, a4, a3
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+  2c:	236172        	s32i	a7, a1, 140
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:176 (discriminator 4)
+  2f:	050c      	movi.n	a5, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+  31:	286162        	s32i	a6, a1, 160
+  34:	1461e2        	s32i	a14, a1, 80
+  37:	2761d2        	s32i	a13, a1, 156
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:173
+  3a:	2061f2        	s32i	a15, a1, 128
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:183
+  3d:	1d6182        	s32i	a8, a1, 116
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:171
+  40:	027d      	mov.n	a7, a2
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:176 (discriminator 1)
+  42:	835b90        	moveqz	a5, a11, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186 (discriminator 1)
+  45:	028ae6        	bgei	a10, 8, 4b <esp_nn_conv_s8_1x1+0x4b>
+			45: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4b
+  48:	010a06        	j	474 <esp_nn_conv_s8_1x1+0x474>
+			48: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x474
+  4b:	897c      	movi.n	a9, -8
+  4d:	f8ca82        	addi	a8, a10, -8
+  50:	108890        	and	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:185
+  53:	090c      	movi.n	a9, 0
+  55:	226192        	s32i	a9, a1, 136
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242
+  58:	119fd0        	slli	a9, a15, 3
+  5b:	1f6192        	s32i	a9, a1, 124
+  5e:	119ed0        	slli	a9, a14, 3
+  61:	266192        	s32i	a9, a1, 152
+  64:	392192        	l32i	a9, a1, 228
+  67:	216122        	s32i	a2, a1, 132
+  6a:	1e6192        	s32i	a9, a1, 120
+  6d:	119dd0        	slli	a9, a13, 3
+  70:	256192        	s32i	a9, a1, 148
+  73:	388b      	addi.n	a3, a8, 8
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:98
+  75:	054d      	mov.n	a4, a5
+  77:	2961a2        	s32i	a10, a1, 164
+  7a:	2a6122        	s32i	a2, a1, 168
+  7d:	207dd0        	or	a7, a13, a13
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+  80:	202182        	l32i	a8, a1, 128
+  83:	98cc      	bnez.n	a8, 90 <esp_nn_conv_s8_1x1+0x90>
+			83: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x90
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 1)
+  85:	142182        	l32i	a8, a1, 80
+  88:	130856        	bnez	a8, 1bc <esp_nn_conv_s8_1x1+0x1bc>
+			88: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x1bc
+  8b:	003f86        	j	18d <esp_nn_conv_s8_1x1+0x18d>
+			8b: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x18d
+  8e:	00          	.byte	00
+  8f:	00          	.byte	00
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:193
+  90:	09d416        	beqz	a4, 131 <esp_nn_conv_s8_1x1+0x131>
+			90: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x131
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:192
+  93:	1d21c2        	l32i	a12, a1, 116
+  96:	2121d2        	l32i	a13, a1, 132
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+  99:	2021f2        	l32i	a15, a1, 128
+  9c:	242152        	l32i	a5, a1, 144
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:192
+  9f:	0c8d      	mov.n	a8, a12
+  a1:	0b0c      	movi.n	a11, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+  a3:	80a0e2        	movi	a14, 128
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:194
+  a6:	005152        	s16i	a5, a1, 0
+transpose_8x8_s16_simd():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:54
+  a9:	0dad      	mov.n	a10, a13
+  ab:	012d      	mov.n	a2, a1
+  ad:	edf324        	ee.vldbc.16	q5, a2
+  b0:	fdffa4        	ee.zero.q	q7
+  b3:	8d37a4        	ee.vld.l.64.xp	q0, a10, a7
+  b6:	8db7a4        	ee.vld.l.64.xp	q1, a10, a7
+  b9:	8d67a4        	ee.vld.h.64.xp	q0, a10, a7
+  bc:	8de7a4        	ee.vld.h.64.xp	q1, a10, a7
+  bf:	9d37a4        	ee.vld.l.64.xp	q2, a10, a7
+  c2:	cc83d4        	ee.vzip.8	q0, q1
+  c5:	9db7a4        	ee.vld.l.64.xp	q3, a10, a7
+  c8:	9d67a4        	ee.vld.h.64.xp	q2, a10, a7
+  cb:	9880a4        	ee.vld.h.64.ip	q3, a10, 0
+  ce:	cc83b4        	ee.vzip.16	q0, q1
+  d1:	dca3d4        	ee.vzip.8	q2, q3
+  d4:	dca3b4        	ee.vzip.16	q2, q3
+  d7:	dc03c4        	ee.vzip.32	q0, q2
+  da:	ae7a14        	ee.vcmp.lt.s8	q4, q2, q7
+  dd:	ec23d4        	ee.vzip.8	q2, q4
+  e0:	be7814        	ee.vcmp.lt.s8	q6, q0, q7
+  e3:	fc03d4        	ee.vzip.8	q0, q6
+  e6:	8e4864        	ee.vadds.s16	q0, q0, q5
+  e9:	8a0184        	ee.vst.128.ip	q0, a8, 16
+  ec:	be4e64        	ee.vadds.s16	q6, q6, q5
+  ef:	ba0184        	ee.vst.128.ip	q6, a8, 16
+  f2:	9e4a64        	ee.vadds.s16	q2, q2, q5
+  f5:	9a0184        	ee.vst.128.ip	q2, a8, 16
+  f8:	ae4c64        	ee.vadds.s16	q4, q4, q5
+  fb:	aa0184        	ee.vst.128.ip	q4, a8, 16
+  fe:	dc93c4        	ee.vzip.32	q1, q3
+ 101:	ae7b14        	ee.vcmp.lt.s8	q4, q3, q7
+ 104:	ec33d4        	ee.vzip.8	q3, q4
+ 107:	be7914        	ee.vcmp.lt.s8	q6, q1, q7
+ 10a:	fc13d4        	ee.vzip.8	q1, q6
+ 10d:	8ec964        	ee.vadds.s16	q1, q1, q5
+ 110:	8a8184        	ee.vst.128.ip	q1, a8, 16
+ 113:	be4e64        	ee.vadds.s16	q6, q6, q5
+ 116:	ba0184        	ee.vst.128.ip	q6, a8, 16
+ 119:	9ecb64        	ee.vadds.s16	q3, q3, q5
+ 11c:	9a8184        	ee.vst.128.ip	q3, a8, 16
+ 11f:	ae4c64        	ee.vadds.s16	q4, q4, q5
+ 122:	aa0184        	ee.vst.128.ip	q4, a8, 16
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 2)
+ 125:	bb1b      	addi.n	a11, a11, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+ 127:	ccea      	add.n	a12, a12, a14
+ 129:	dd8b      	addi.n	a13, a13, 8
+ 12b:	459fb7        	bne	a15, a11, 174 <esp_nn_conv_s8_1x1+0x174>
+			12b: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x174
+ 12e:	ffd4c6        	j	85 <esp_nn_conv_s8_1x1+0x85>
+			12e: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x85
+ 131:	2121f2        	l32i	a15, a1, 132
+ 134:	1d21b2        	l32i	a11, a1, 116
+ 137:	04ad      	mov.n	a10, a4
+ 139:	f4c060        	extui	a12, a6, 0, 16
+ 13c:	80a052        	movi	a5, 128
+ 13f:	106142        	s32i	a4, a1, 64
+ 142:	038d      	mov.n	a8, a3
+transpose_8x8_s16_c():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:32
+ 144:	102132        	l32i	a3, a1, 64
+ 147:	10cb22        	addi	a2, a11, 16
+ 14a:	0006c6        	j	169 <esp_nn_conv_s8_1x1+0x169>
+			14a: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x169
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:34
+ 14d:	000492        	l8ui	a9, a4, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:33 (discriminator 1)
+ 150:	447a      	add.n	a4, a4, a7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:34
+ 152:	239900        	sext	a9, a9, 7
+ 155:	9c9a      	add.n	a9, a12, a9
+ 157:	005e92        	s16i	a9, a14, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:33 (discriminator 1)
+ 15a:	ee2b      	addi.n	a14, a14, 2
+ 15c:	dd0b      	addi.n	a13, a13, -1
+ 15e:	febd56        	bnez	a13, 14d <esp_nn_conv_s8_1x1+0x14d>
+			15e: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x14d
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:32 (discriminator 2)
+ 161:	331b      	addi.n	a3, a3, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:32 (discriminator 1)
+ 163:	10c222        	addi	a2, a2, 16
+ 166:	0f8326        	beqi	a3, 8, 179 <esp_nn_conv_s8_1x1+0x179>
+			166: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x179
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:33 (discriminator 1)
+ 169:	43fa      	add.n	a4, a3, a15
+ 16b:	f0c2e2        	addi	a14, a2, -16
+ 16e:	8d0c      	movi.n	a13, 8
+ 170:	fff646        	j	14d <esp_nn_conv_s8_1x1+0x14d>
+			170: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x14d
+ 173:	00          	.byte	00
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:192
+ 174:	0c8d      	mov.n	a8, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:193
+ 176:	ffcb06        	j	a6 <esp_nn_conv_s8_1x1+0xa6>
+			176: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0xa6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+ 179:	202192        	l32i	a9, a1, 128
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 2)
+ 17c:	aa1b      	addi.n	a10, a10, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:191 (discriminator 1)
+ 17e:	ff8b      	addi.n	a15, a15, 8
+ 180:	bb5a      	add.n	a11, a11, a5
+ 182:	be99a7        	bne	a9, a10, 144 <esp_nn_conv_s8_1x1+0x144>
+			182: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x144
+ 185:	102142        	l32i	a4, a1, 64
+ 188:	083d      	mov.n	a3, a8
+ 18a:	ffbdc6        	j	85 <esp_nn_conv_s8_1x1+0x85>
+			18a: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x85
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186 (discriminator 1)
+ 18d:	1e2192        	l32i	a9, a1, 120
+ 190:	2621a2        	l32i	a10, a1, 152
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186
+ 193:	222182        	l32i	a8, a1, 136
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186 (discriminator 1)
+ 196:	99aa      	add.n	a9, a9, a10
+ 198:	1e6192        	s32i	a9, a1, 120
+ 19b:	2521a2        	l32i	a10, a1, 148
+ 19e:	212192        	l32i	a9, a1, 132
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186
+ 1a1:	888b      	addi.n	a8, a8, 8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186 (discriminator 1)
+ 1a3:	99aa      	add.n	a9, a9, a10
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186
+ 1a5:	226182        	s32i	a8, a1, 136
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:186 (discriminator 1)
+ 1a8:	216192        	s32i	a9, a1, 132
+ 1ab:	021837        	beq	a8, a3, 1b1 <esp_nn_conv_s8_1x1+0x1b1>
+			1ab: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x1b1
+ 1ae:	ffb386        	j	80 <esp_nn_conv_s8_1x1+0x80>
+			1ae: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x80
+ 1b1:	2921a2        	l32i	a10, a1, 164
+ 1b4:	2a2172        	l32i	a7, a1, 168
+ 1b7:	036d      	mov.n	a6, a3
+ 1b9:	00ae46        	j	476 <esp_nn_conv_s8_1x1+0x476>
+			1b9: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x476
+ 1bc:	000081        	l32r	a8, fffc01bc <esp_nn_conv_s8_1x1+0xfffc01bc>
+			1bc: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0x4
+ 1bf:	3c2122        	l32i	a2, a1, 240
+ 1c2:	156182        	s32i	a8, a1, 84
+ 1c5:	3d2182        	l32i	a8, a1, 244
+ 1c8:	136122        	s32i	a2, a1, 76
+ 1cb:	126182        	s32i	a8, a1, 72
+ 1ce:	232182        	l32i	a8, a1, 140
+ 1d1:	196172        	s32i	a7, a1, 100
+ 1d4:	176182        	s32i	a8, a1, 92
+ 1d7:	202122        	l32i	a2, a1, 128
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203
+ 1da:	00a082        	movi	a8, 0
+ 1dd:	212172        	l32i	a7, a1, 132
+ 1e0:	186182        	s32i	a8, a1, 96
+ 1e3:	2b6142        	s32i	a4, a1, 172
+ 1e6:	2c6132        	s32i	a3, a1, 176
+ 1e9:	205660        	or	a5, a6, a6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:207
+ 1ec:	250844        	ee.zero.qacc
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:209
+ 1ef:	030c      	movi.n	a3, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:209 (discriminator 1)
+ 1f1:	1d2142        	l32i	a4, a1, 116
+ 1f4:	172162        	l32i	a6, a1, 92
+ 1f7:	0c3256        	bnez	a2, 2be <esp_nn_conv_s8_1x1+0x2be>
+			1f7: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x2be
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:219
+ 1fa:	20c182        	addi	a8, a1, 32
+ 1fd:	0c0184        	ee.st.qacc_l.l.128.ip	a8, 16
+ 200:	5d7c84        	ee.st.qacc_l.h.32.ip	a8, -16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 203:	3001d2        	l8ui	a13, a1, 48
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 206:	2601e2        	l8ui	a14, a1, 38
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 209:	2f0162        	l8ui	a6, a1, 47
+ 20c:	3101b2        	l8ui	a11, a1, 49
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 20f:	250142        	l8ui	a4, a1, 37
+ 212:	2701c2        	l8ui	a12, a1, 39
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 215:	320182        	l8ui	a8, a1, 50
+ 218:	11dd80        	slli	a13, a13, 8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 21b:	2801a2        	l8ui	a10, a1, 40
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:226
+ 21e:	161192        	l16ui	a9, a1, 44
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 221:	20dd60        	or	a13, a13, a6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 224:	11ee80        	slli	a14, a14, 8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 227:	11bb00        	slli	a11, a11, 16
+ 22a:	20bbd0        	or	a11, a11, a13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:226
+ 22d:	1511f2        	l16ui	a15, a1, 42
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 230:	20ee40        	or	a14, a14, a4
+ 233:	11cc00        	slli	a12, a12, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 236:	018880        	slli	a8, a8, 24
+ 239:	2088b0        	or	a8, a8, a11
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 23c:	20cce0        	or	a12, a12, a14
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:224
+ 23f:	81b8      	l32i.n	a11, a1, 32
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 241:	01aa80        	slli	a10, a10, 24
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:226
+ 244:	119900        	slli	a9, a9, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 247:	20aac0        	or	a10, a10, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:226
+ 24a:	2099f0        	or	a9, a9, a15
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:227
+ 24d:	3189      	s32i.n	a8, a1, 12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:224
+ 24f:	01b9      	s32i.n	a11, a1, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:225
+ 251:	11a9      	s32i.n	a10, a1, 4
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:226
+ 253:	2199      	s32i.n	a9, a1, 8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:230
+ 255:	20c182        	addi	a8, a1, 32
+ 258:	0d0184        	ee.st.qacc_h.l.128.ip	a8, 16
+ 25b:	527c84        	ee.st.qacc_h.h.32.ip	a8, -16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 25e:	3001d2        	l8ui	a13, a1, 48
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 261:	2601e2        	l8ui	a14, a1, 38
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 264:	2f0162        	l8ui	a6, a1, 47
+ 267:	3101b2        	l8ui	a11, a1, 49
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 26a:	250142        	l8ui	a4, a1, 37
+ 26d:	2701c2        	l8ui	a12, a1, 39
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:237
+ 270:	161192        	l16ui	a9, a1, 44
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 273:	320182        	l8ui	a8, a1, 50
+ 276:	11dd80        	slli	a13, a13, 8
+ 279:	20dd60        	or	a13, a13, a6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 27c:	2801a2        	l8ui	a10, a1, 40
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:237
+ 27f:	1511f2        	l16ui	a15, a1, 42
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 282:	11ee80        	slli	a14, a14, 8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 285:	11bb00        	slli	a11, a11, 16
+ 288:	20bbd0        	or	a11, a11, a13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 28b:	20ee40        	or	a14, a14, a4
+ 28e:	11cc00        	slli	a12, a12, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:237
+ 291:	119900        	slli	a9, a9, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 294:	018880        	slli	a8, a8, 24
+ 297:	2088b0        	or	a8, a8, a11
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:237
+ 29a:	2099f0        	or	a9, a9, a15
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:235
+ 29d:	81b8      	l32i.n	a11, a1, 32
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 29f:	20cce0        	or	a12, a12, a14
+ 2a2:	01aa80        	slli	a10, a10, 24
+ 2a5:	20aac0        	or	a10, a10, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:237
+ 2a8:	6199      	s32i.n	a9, a1, 24
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:238
+ 2aa:	7189      	s32i.n	a8, a1, 28
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242 (discriminator 1)
+ 2ac:	192192        	l32i	a9, a1, 100
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242
+ 2af:	1f2182        	l32i	a8, a1, 124
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:235
+ 2b2:	41b9      	s32i.n	a11, a1, 16
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:236
+ 2b4:	51a9      	s32i.n	a10, a1, 20
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242
+ 2b6:	08dd      	mov.n	a13, a8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242 (discriminator 1)
+ 2b8:	7c2897        	blt	a8, a9, 338 <esp_nn_conv_s8_1x1+0x338>
+			2b8: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x338
+ 2bb:	001386        	j	30d <esp_nn_conv_s8_1x1+0x30d>
+			2bb: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x30d
+mac_8pos_8ch_simd():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:126
+ 2be:	8c0c      	movi.n	a12, 8
+ 2c0:	06bd      	mov.n	a11, a6
+ 2c2:	01ad      	mov.n	a10, a1
+ 2c4:	000081        	l32r	a8, fffc02c4 <esp_nn_conv_s8_1x1+0xfffc02c4>
+			2c4: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0x10
+			2c4: R_XTENSA_ASM_EXPAND	memcpy
+ 2c7:	0008e0        	callx8	a8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:130
+ 2ca:	048d      	mov.n	a8, a4
+ 2cc:	019d      	mov.n	a9, a1
+ 2ce:	edffa4        	ee.zero.q	q5
+ 2d1:	b98094        	ee.vld.l.64.ip	q7, a9, 0
+ 2d4:	830184        	ee.vld.128.ip	q0, a8, 16
+ 2d7:	838184        	ee.vld.128.ip	q1, a8, 16
+ 2da:	be6f14        	ee.vcmp.lt.s8	q6, q7, q5
+ 2dd:	fc73d4        	ee.vzip.8	q7, q6
+ 2e0:	e1f03c8e 	ee.vsmulas.s16.qacc.ld.incp	q2, a8, q0, q7, 0
+ 2e4:	e1f97c8e 	ee.vsmulas.s16.qacc.ld.incp	q3, a8, q1, q7, 1
+ 2e8:	e0f2bc8e 	ee.vsmulas.s16.qacc.ld.incp	q0, a8, q2, q7, 2
+ 2ec:	e0fbfc8e 	ee.vsmulas.s16.qacc.ld.incp	q1, a8, q3, q7, 3
+ 2f0:	e1f43c8e 	ee.vsmulas.s16.qacc.ld.incp	q2, a8, q0, q7, 4
+ 2f4:	e1fd7c8e 	ee.vsmulas.s16.qacc.ld.incp	q3, a8, q1, q7, 5
+ 2f8:	be7ac4        	ee.vsmulas.s16.qacc	q2, q7, 6
+ 2fb:	befbc4        	ee.vsmulas.s16.qacc	q3, q7, 7
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:209 (discriminator 1)
+ 2fe:	80a082        	movi	a8, 128
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:209 (discriminator 3)
+ 301:	331b      	addi.n	a3, a3, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:209 (discriminator 1)
+ 303:	668b      	addi.n	a6, a6, 8
+ 305:	448a      	add.n	a4, a4, a8
+ 307:	b39237        	bne	a2, a3, 2be <esp_nn_conv_s8_1x1+0x2be>
+			307: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x2be
+ 30a:	ffbb06        	j	1fa <esp_nn_conv_s8_1x1+0x1fa>
+			30a: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x1fa
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:250 (discriminator 1)
+ 30d:	182192        	l32i	a9, a1, 96
+ 310:	1e21a2        	l32i	a10, a1, 120
+ 313:	f48090        	extui	a8, a9, 0, 16
+ 316:	3a9a      	add.n	a3, a10, a9
+ 318:	382192        	l32i	a9, a1, 224
+ 31b:	01fd      	mov.n	a15, a1
+ 31d:	a08890        	addx4	a8, a8, a9
+ 320:	166182        	s32i	a8, a1, 88
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:109 (discriminator 1)
+ 323:	880c      	movi.n	a8, 8
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143
+ 325:	060c      	movi.n	a6, 0
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 327:	140c      	movi.n	a4, 1
+<esp-nn>/src/common/common_functions.h:109 (discriminator 1)
+ 329:	116182        	s32i	a8, a1, 68
+ 32c:	1a6122        	s32i	a2, a1, 104
+ 32f:	1b6172        	s32i	a7, a1, 108
+ 332:	1c6152        	s32i	a5, a1, 112
+ 335:	000dc6        	j	370 <esp_nn_conv_s8_1x1+0x370>
+			335: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x370
+ 338:	172162        	l32i	a6, a1, 92
+ 33b:	1921f2        	l32i	a15, a1, 100
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:243
+ 33e:	86da      	add.n	a8, a6, a13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:245
+ 340:	0008e2        	l8ui	a14, a8, 0
+ 343:	019d      	mov.n	a9, a1
+ 345:	23ee00        	sext	a14, a14, 7
+ 348:	c7da      	add.n	a12, a7, a13
+ 34a:	08a0b2        	movi	a11, 8
+ 34d:	148b76        	loop	a11, 365 <esp_nn_conv_s8_1x1+0x365>
+			34d: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x365
+ 350:	000c82        	l8ui	a8, a12, 0
+ 353:	09a8      	l32i.n	a10, a9, 0
+ 355:	238800        	sext	a8, a8, 7
+ 358:	885a      	add.n	a8, a8, a5
+ 35a:	8288e0        	mull	a8, a8, a14
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:244 (discriminator 1)
+ 35d:	ccfa      	add.n	a12, a12, a15
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:245
+ 35f:	aa8a      	add.n	a10, a10, a8
+ 361:	09a9      	s32i.n	a10, a9, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:244 (discriminator 1)
+ 363:	994b      	addi.n	a9, a9, 4
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242 (discriminator 2)
+ 365:	dd1b      	addi.n	a13, a13, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:242 (discriminator 1)
+ 367:	d39df7        	bne	a13, a15, 33e <esp_nn_conv_s8_1x1+0x33e>
+			367: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x33e
+ 36a:	ffe7c6        	j	30d <esp_nn_conv_s8_1x1+0x30d>
+			36a: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x30d
+ 36d:	116182        	s32i	a8, a1, 68
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:252
+ 370:	3821a2        	l32i	a10, a1, 224
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:100
+ 373:	000091        	l32r	a9, fffc0374 <esp_nn_conv_s8_1x1+0xfffc0374>
+			373: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0x8
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:251
+ 376:	0f88      	l32i.n	a8, a15, 0
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:100
+ 378:	f57c      	movi.n	a5, -1
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:252
+ 37a:	6a8c      	beqz.n	a10, 384 <esp_nn_conv_s8_1x1+0x384>
+			37a: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x384
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:252 (discriminator 1)
+ 37c:	1621a2        	l32i	a10, a1, 88
+ 37f:	0aa8      	l32i.n	a10, a10, 0
+ 381:	8088a0        	add	a8, a8, a10
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:253
+ 384:	1321a2        	l32i	a10, a1, 76
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 387:	1521e2        	l32i	a14, a1, 84
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:253
+ 38a:	0ab8      	l32i.n	a11, a10, 0
+ 38c:	1221a2        	l32i	a10, a1, 72
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 38f:	062d      	mov.n	a2, a6
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:253
+ 391:	0ac8      	l32i.n	a12, a10, 0
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:142
+ 393:	53ab60        	max	a10, a11, a6
+<esp-nn>/src/common/common_functions.h:144
+ 396:	401a00        	ssl	a10
+ 399:	a18800        	sll	a8, a8
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:104
+ 39c:	b2a8c0        	mulsh	a10, a8, a12
+ 39f:	8278c0        	mull	a7, a8, a12
+ 3a2:	1061a2        	s32i	a10, a1, 64
+<esp-nn>/src/common/common_functions.h:98
+ 3a5:	0000a1        	l32r	a10, fffc03a8 <esp_nn_conv_s8_1x1+0xfffc03a8>
+			3a5: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0xc
+<esp-nn>/src/common/common_functions.h:95
+ 3a8:	c0dc80        	sub	a13, a12, a8
+<esp-nn>/src/common/common_functions.h:99
+ 3ab:	30cc80        	xor	a12, a12, a8
+<esp-nn>/src/common/common_functions.h:98
+ 3ae:	b39ac0        	movgez	a9, a10, a12
+ 3b1:	0a0c      	movi.n	a10, 0
+ 3b3:	b35ac0        	movgez	a5, a10, a12
+<esp-nn>/src/common/common_functions.h:104
+ 3b6:	1021a2        	l32i	a10, a1, 64
+ 3b9:	979a      	add.n	a9, a7, a9
+ 3bb:	627970        	saltu	a7, a9, a7
+ 3be:	aa5a      	add.n	a10, a10, a5
+ 3c0:	aa7a      	add.n	a10, a10, a7
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:86
+ 3c2:	31cfa0        	srai	a12, a10, 31
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 3c5:	c0e8e0        	sub	a14, a8, a14
+ 3c8:	8324d0        	moveqz	a2, a4, a13
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143 (discriminator 1)
+ 3cb:	60b0b0        	neg	a11, a11
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 3ce:	06dd      	mov.n	a13, a6
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:87
+ 3d0:	ccca      	add.n	a12, a12, a12
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 3d2:	83d4e0        	moveqz	a13, a4, a14
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:87
+ 3d5:	41c1c0        	srli	a12, a12, 1
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143
+ 3d8:	53bb60        	max	a11, a11, a6
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 3db:	1022d0        	and	a2, a2, a13
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:88
+ 3de:	9c9a      	add.n	a9, a12, a9
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:128
+ 3e0:	401b00        	ssl	a11
+ 3e3:	a1d400        	sll	a13, a4
+ 3e6:	dd0b      	addi.n	a13, a13, -1
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:88
+ 3e8:	62c9c0        	saltu	a12, a9, a12
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:109 (discriminator 1)
+ 3eb:	000081        	l32r	a8, fffc03ec <esp_nn_conv_s8_1x1+0xfffc03ec>
+			3eb: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:132
+ 3ee:	21e1d0        	srai	a14, a13, 1
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:88
+ 3f1:	aaca      	add.n	a10, a10, a12
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:109
+ 3f3:	005256        	bnez	a2, 3fc <esp_nn_conv_s8_1x1+0x3fc>
+			3f3: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x3fc
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:88
+ 3f6:	404f10        	ssai	31
+ 3f9:	818a90        	src	a8, a10, a9
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:132
+ 3fc:	059f80        	extui	a9, a8, 31, 1
+<esp-nn>/src/common/common_functions.h:129
+ 3ff:	10dd80        	and	a13, a13, a8
+<esp-nn>/src/common/common_functions.h:132
+ 402:	ee9a      	add.n	a14, a14, a9
+<esp-nn>/src/common/common_functions.h:131
+ 404:	400b00        	ssr	a11
+ 407:	b18080        	sra	a8, a8
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:254
+ 40a:	3b2192        	l32i	a9, a1, 236
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:135
+ 40d:	72eed0        	salt	a14, a14, a13
+ 410:	88ea      	add.n	a8, a8, a14
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:254
+ 412:	898a      	add.n	a8, a9, a8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:255
+ 414:	3e2192        	l32i	a9, a1, 248
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:250 (discriminator 1)
+ 417:	ff4b      	addi.n	a15, a15, 4
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:255
+ 419:	538890        	max	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:256
+ 41c:	3f2192        	l32i	a9, a1, 252
+ 41f:	438890        	min	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:257
+ 422:	004382        	s8i	a8, a3, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:250 (discriminator 1)
+ 425:	142182        	l32i	a8, a1, 80
+ 428:	338a      	add.n	a3, a3, a8
+ 42a:	112182        	l32i	a8, a1, 68
+ 42d:	880b      	addi.n	a8, a8, -1
+ 42f:	f3a856        	bnez	a8, 36d <esp_nn_conv_s8_1x1+0x36d>
+			42f: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x36d
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 1)
+ 432:	122192        	l32i	a9, a1, 72
+ 435:	1921a2        	l32i	a10, a1, 100
+ 438:	994b      	addi.n	a9, a9, 4
+ 43a:	126192        	s32i	a9, a1, 72
+ 43d:	132192        	l32i	a9, a1, 76
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 2)
+ 440:	182182        	l32i	a8, a1, 96
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 1)
+ 443:	994b      	addi.n	a9, a9, 4
+ 445:	136192        	s32i	a9, a1, 76
+ 448:	172192        	l32i	a9, a1, 92
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 2)
+ 44b:	881b      	addi.n	a8, a8, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 1)
+ 44d:	99aa      	add.n	a9, a9, a10
+ 44f:	176192        	s32i	a9, a1, 92
+ 452:	142192        	l32i	a9, a1, 80
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 2)
+ 455:	186182        	s32i	a8, a1, 96
+ 458:	1a2122        	l32i	a2, a1, 104
+ 45b:	1b2172        	l32i	a7, a1, 108
+ 45e:	1c2152        	l32i	a5, a1, 112
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:203 (discriminator 1)
+ 461:	021897        	beq	a8, a9, 467 <esp_nn_conv_s8_1x1+0x467>
+			461: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x467
+ 464:	ff6106        	j	1ec <esp_nn_conv_s8_1x1+0x1ec>
+			464: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x1ec
+ 467:	2b2142        	l32i	a4, a1, 172
+ 46a:	2c2132        	l32i	a3, a1, 176
+ 46d:	0a7d      	mov.n	a7, a10
+ 46f:	056d      	mov.n	a6, a5
+ 471:	ff4606        	j	18d <esp_nn_conv_s8_1x1+0x18d>
+			471: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x18d
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:185
+ 474:	060c      	movi.n	a6, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 476:	0226a7        	blt	a6, a10, 47c <esp_nn_conv_s8_1x1+0x47c>
+			476: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x47c
+ 479:	006b06        	j	629 <esp_nn_conv_s8_1x1+0x629>
+			479: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x629
+ 47c:	2721c2        	l32i	a12, a1, 156
+ 47f:	142192        	l32i	a9, a1, 80
+ 482:	8286c0        	mull	a8, a6, a12
+ 485:	82b690        	mull	a11, a6, a9
+ 488:	878a      	add.n	a8, a7, a8
+ 48a:	126182        	s32i	a8, a1, 72
+ 48d:	3d2182        	l32i	a8, a1, 244
+ 490:	a08980        	addx4	a8, a9, a8
+ 493:	136182        	s32i	a8, a1, 76
+ 496:	c08a60        	sub	a8, a10, a6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:265 (discriminator 1)
+ 499:	099c      	beqz.n	a9, 4ad <esp_nn_conv_s8_1x1+0x4ad>
+			499: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4ad
+ 49b:	000081        	l32r	a8, fffc049c <esp_nn_conv_s8_1x1+0xfffc049c>
+			49b: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0x4
+ 49e:	069d      	mov.n	a9, a6
+ 4a0:	282172        	l32i	a7, a1, 160
+ 4a3:	156182        	s32i	a8, a1, 84
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143
+ 4a6:	020c      	movi.n	a2, 0
+ 4a8:	0c6d      	mov.n	a6, a12
+ 4aa:	000086        	j	4b0 <esp_nn_conv_s8_1x1+0x4b0>
+			4aa: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4b0
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 4ad:	005e06        	j	629 <esp_nn_conv_s8_1x1+0x629>
+			4ad: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x629
+ 4b0:	392182        	l32i	a8, a1, 228
+ 4b3:	3c2132        	l32i	a3, a1, 240
+ 4b6:	88ba      	add.n	a8, a8, a11
+ 4b8:	116182        	s32i	a8, a1, 68
+ 4bb:	382182        	l32i	a8, a1, 224
+ 4be:	232152        	l32i	a5, a1, 140
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:185
+ 4c1:	3d2142        	l32i	a4, a1, 244
+ 4c4:	106182        	s32i	a8, a1, 64
+ 4c7:	1661a2        	s32i	a10, a1, 88
+ 4ca:	176192        	s32i	a9, a1, 92
+ 4cd:	1861b2        	s32i	a11, a1, 96
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:268
+ 4d0:	0c0c      	movi.n	a12, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:269 (discriminator 1)
+ 4d2:	4f36a6        	blti	a6, 3, 525 <esp_nn_conv_s8_1x1+0x525>
+			4d2: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x525
+ 4d5:	1221a2        	l32i	a10, a1, 72
+ 4d8:	05bd      	mov.n	a11, a5
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:267
+ 4da:	0c8d      	mov.n	a8, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:270
+ 4dc:	000af2        	l8ui	a15, a10, 0
+ 4df:	000bd2        	l8ui	a13, a11, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:271
+ 4e2:	010ae2        	l8ui	a14, a10, 1
+ 4e5:	010b92        	l8ui	a9, a11, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:270
+ 4e8:	23ff00        	sext	a15, a15, 7
+ 4eb:	ff7a      	add.n	a15, a15, a7
+ 4ed:	23dd00        	sext	a13, a13, 7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:271
+ 4f0:	23ee00        	sext	a14, a14, 7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:270
+ 4f3:	82dfd0        	mull	a13, a15, a13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:271
+ 4f6:	ee7a      	add.n	a14, a14, a7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:272
+ 4f8:	020af2        	l8ui	a15, a10, 2
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:271
+ 4fb:	239900        	sext	a9, a9, 7
+ 4fe:	829e90        	mull	a9, a14, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:272
+ 501:	020be2        	l8ui	a14, a11, 2
+ 504:	23ff00        	sext	a15, a15, 7
+ 507:	ff7a      	add.n	a15, a15, a7
+ 509:	23ee00        	sext	a14, a14, 7
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:270
+ 50c:	dd8a      	add.n	a13, a13, a8
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:272
+ 50e:	82efe0        	mull	a14, a15, a14
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:271
+ 511:	99da      	add.n	a9, a9, a13
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:269 (discriminator 1)
+ 513:	dc5b      	addi.n	a13, a12, 5
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:272
+ 515:	8e9a      	add.n	a8, a14, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:269 (discriminator 2)
+ 517:	cc3b      	addi.n	a12, a12, 3
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:269 (discriminator 1)
+ 519:	aa3b      	addi.n	a10, a10, 3
+ 51b:	bb3b      	addi.n	a11, a11, 3
+ 51d:	bb2d67        	blt	a13, a6, 4dc <esp_nn_conv_s8_1x1+0x4dc>
+			51d: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4dc
+ 520:	0000c6        	j	527 <esp_nn_conv_s8_1x1+0x527>
+			520: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x527
+ 523:	00          	.byte	00
+ 524:	00          	.byte	00
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:267
+ 525:	0c8d      	mov.n	a8, a12
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:274 (discriminator 1)
+ 527:	1eac67        	bge	a12, a6, 549 <esp_nn_conv_s8_1x1+0x549>
+			527: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x549
+ 52a:	1221b2        	l32i	a11, a1, 72
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:275
+ 52d:	9bca      	add.n	a9, a11, a12
+ 52f:	a5ca      	add.n	a10, a5, a12
+ 531:	000992        	l8ui	a9, a9, 0
+ 534:	000aa2        	l8ui	a10, a10, 0
+ 537:	239900        	sext	a9, a9, 7
+ 53a:	997a      	add.n	a9, a9, a7
+ 53c:	23aa00        	sext	a10, a10, 7
+ 53f:	8299a0        	mull	a9, a9, a10
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:274 (discriminator 2)
+ 542:	cc1b      	addi.n	a12, a12, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:275
+ 544:	889a      	add.n	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:274 (discriminator 1)
+ 546:	e32c67        	blt	a12, a6, 52d <esp_nn_conv_s8_1x1+0x52d>
+			546: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x52d
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:277
+ 549:	382192        	l32i	a9, a1, 224
+ 54c:	598c      	beqz.n	a9, 555 <esp_nn_conv_s8_1x1+0x555>
+			54c: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x555
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:277 (discriminator 1)
+ 54e:	102192        	l32i	a9, a1, 64
+ 551:	0998      	l32i.n	a9, a9, 0
+ 553:	889a      	add.n	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:278
+ 555:	0398      	l32i.n	a9, a3, 0
+ 557:	04b8      	l32i.n	a11, a4, 0
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:142
+ 559:	53a920        	max	a10, a9, a2
+<esp-nn>/src/common/common_functions.h:144
+ 55c:	401a00        	ssl	a10
+ 55f:	a1a800        	sll	a10, a8
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:95
+ 562:	152182        	l32i	a8, a1, 84
+ 565:	c0cba0        	sub	a12, a11, a10
+ 568:	1f0c      	movi.n	a15, 1
+ 56a:	93f2c0        	movnez	a15, a2, a12
+ 56d:	c08a80        	sub	a8, a10, a8
+ 570:	1c0c      	movi.n	a12, 1
+ 572:	93c280        	movnez	a12, a2, a8
+ 575:	10cfc0        	and	a12, a15, a12
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143 (discriminator 1)
+ 578:	608090        	neg	a8, a9
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:98
+ 57b:	0000f1        	l32r	a15, fffc057c <esp_nn_conv_s8_1x1+0xfffc057c>
+			57b: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0xc
+<esp-nn>/src/common/common_functions.h:100
+ 57e:	000091        	l32r	a9, fffc0580 <esp_nn_conv_s8_1x1+0xfffc0580>
+			57e: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1+0x8
+<esp-nn>/src/common/common_functions.h:99
+ 581:	30eba0        	xor	a14, a11, a10
+<esp-nn>/src/common/common_functions.h:100
+ 584:	fd7c      	movi.n	a13, -1
+<esp-nn>/src/common/common_functions.h:98
+ 586:	b39fe0        	movgez	a9, a15, a14
+ 589:	b3d2e0        	movgez	a13, a2, a14
+esp_nn_multiply_by_quantized_mult():
+<esp-nn>/src/common/common_functions.h:143
+ 58c:	538820        	max	a8, a8, a2
+esp_nn_sat_round_doubling_high_mul():
+<esp-nn>/src/common/common_functions.h:109 (discriminator 1)
+ 58f:	0000e1        	l32r	a14, fffc0590 <esp_nn_conv_s8_1x1+0xfffc0590>
+			58f: R_XTENSA_SLOT0_OP	.literal.esp_nn_conv_s8_1x1
+<esp-nn>/src/common/common_functions.h:109
+ 592:	2cec      	bnez.n	a12, 5b8 <esp_nn_conv_s8_1x1+0x5b8>
+			592: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x5b8
+<esp-nn>/src/common/common_functions.h:104
+ 594:	82cab0        	mull	a12, a10, a11
+ 597:	b2aab0        	mulsh	a10, a10, a11
+ 59a:	9c9a      	add.n	a9, a12, a9
+ 59c:	62c9c0        	saltu	a12, a9, a12
+ 59f:	aada      	add.n	a10, a10, a13
+ 5a1:	aaca      	add.n	a10, a10, a12
+esp_nn_pick_sat_high32_of64():
+<esp-nn>/src/common/common_functions.h:86
+ 5a3:	31bfa0        	srai	a11, a10, 31
+<esp-nn>/src/common/common_functions.h:87
+ 5a6:	bbba      	add.n	a11, a11, a11
+ 5a8:	41b1b0        	srli	a11, a11, 1
+<esp-nn>/src/common/common_functions.h:88
+ 5ab:	9b9a      	add.n	a9, a11, a9
+ 5ad:	62b9b0        	saltu	a11, a9, a11
+ 5b0:	aaba      	add.n	a10, a10, a11
+ 5b2:	404f10        	ssai	31
+ 5b5:	81ea90        	src	a14, a10, a9
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:128
+ 5b8:	190c      	movi.n	a9, 1
+ 5ba:	401800        	ssl	a8
+ 5bd:	a19900        	sll	a9, a9
+ 5c0:	990b      	addi.n	a9, a9, -1
+<esp-nn>/src/common/common_functions.h:132
+ 5c2:	21a190        	srai	a10, a9, 1
+ 5c5:	05bfe0        	extui	a11, a14, 31, 1
+<esp-nn>/src/common/common_functions.h:129
+ 5c8:	1099e0        	and	a9, a9, a14
+<esp-nn>/src/common/common_functions.h:132
+ 5cb:	aaba      	add.n	a10, a10, a11
+<esp-nn>/src/common/common_functions.h:131
+ 5cd:	400800        	ssr	a8
+ 5d0:	b1e0e0        	sra	a14, a14
+<esp-nn>/src/common/common_functions.h:135
+ 5d3:	72aa90        	salt	a10, a10, a9
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:279
+ 5d6:	3b2182        	l32i	a8, a1, 236
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:280
+ 5d9:	3e2192        	l32i	a9, a1, 248
+esp_nn_div_by_power_of_two():
+<esp-nn>/src/common/common_functions.h:135
+ 5dc:	eeaa      	add.n	a14, a14, a10
+esp_nn_conv_s8_1x1():
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:279
+ 5de:	88ea      	add.n	a8, a8, a14
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:280
+ 5e0:	538890        	max	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:281
+ 5e3:	3f2192        	l32i	a9, a1, 252
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:265 (discriminator 1)
+ 5e6:	444b      	addi.n	a4, a4, 4
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:281
+ 5e8:	438890        	min	a8, a8, a9
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:282
+ 5eb:	112192        	l32i	a9, a1, 68
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:265 (discriminator 1)
+ 5ee:	334b      	addi.n	a3, a3, 4
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:282
+ 5f0:	004982        	s8i	a8, a9, 0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:265 (discriminator 1)
+ 5f3:	891b      	addi.n	a8, a9, 1
+ 5f5:	116182        	s32i	a8, a1, 68
+ 5f8:	102182        	l32i	a8, a1, 64
+ 5fb:	556a      	add.n	a5, a5, a6
+ 5fd:	884b      	addi.n	a8, a8, 4
+ 5ff:	106182        	s32i	a8, a1, 64
+ 602:	132182        	l32i	a8, a1, 76
+ 605:	021847        	beq	a8, a4, 60b <esp_nn_conv_s8_1x1+0x60b>
+			605: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x60b
+ 608:	ffb106        	j	4d0 <esp_nn_conv_s8_1x1+0x4d0>
+			608: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4d0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 60b:	142182        	l32i	a8, a1, 80
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263
+ 60e:	1821b2        	l32i	a11, a1, 96
+ 611:	172192        	l32i	a9, a1, 92
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 614:	bb8a      	add.n	a11, a11, a8
+ 616:	122182        	l32i	a8, a1, 72
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263
+ 619:	1621a2        	l32i	a10, a1, 88
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 61c:	886a      	add.n	a8, a8, a6
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263
+ 61e:	991b      	addi.n	a9, a9, 1
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:263 (discriminator 1)
+ 620:	126182        	s32i	a8, a1, 72
+ 623:	021a97        	beq	a10, a9, 629 <esp_nn_conv_s8_1x1+0x629>
+			623: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x629
+ 626:	ffa186        	j	4b0 <esp_nn_conv_s8_1x1+0x4b0>
+			626: R_XTENSA_SLOT0_OP	.text.esp_nn_conv_s8_1x1+0x4b0
+<esp-nn>/src/convolution/esp_nn_conv_s8_1x1_esp32s3.c:285
+ 629:	f01d      	retw.n
