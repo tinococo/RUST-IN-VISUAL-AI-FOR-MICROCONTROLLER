@@ -1,0 +1,88 @@
+{
+  "titulo": "Predicción refutable de la latencia del motor Rust de los autores de Nano-U en nuestro ESP32-S3 (240 MHz)",
+  "fecha_registro": "2026-12-07",
+  "autor": "1chan",
+  "estado": "registrada antes de cualquier medición en placa; la medición requiere reservar COM12 a 3chan",
+  "objeto_medido": {
+    "motor": "federico-pizz/microflow-rs@a46830818fff04dbf2f13a566fda254301aeccb2 (rama buffer-reuse, característica buffer-reuse)",
+    "firmware": "federico-pizz/Nano-U@db997cab10813b3efb57591bea662f32e85550a4, firmware/ (binario analysis), Cargo.lock sin cambios (sha256 dd6425da7a8ec37e866f76cd4bedb03ec2f893c3c50330055eeb1d79ab799ad2)",
+    "modelo": "models/TinyAgri/nanou.tflite (sha256 49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519)",
+    "toolchain": "esp: rustc 1.97.0-nightly (8ea53bcd7 2026-07-08), cargo 1.97.0-nightly; xtensa-esp32s3-none-elf, build-std core",
+    "compilacion": "MODELS_DIR=<dir con nanou.tflite y nanou_quant_params.json> TEST_IMG_DIR=<TinyAgri>/test/img CARGO_TARGET_DIR=<fuera> cargo build --release --locked --bin analysis (copia de firmware/ obtenida con git archive db997ca; quant_params generado con scripts/vision/quant_params_nanou_autores.py)",
+    "elf_sha256": "e77fa8a02a95b098bc81af6e4a313fddee5d26b0af4431f761a6831c7aef9d30",
+    "imagenes_empaquetadas": 181,
+    "medida": "línea 'Inference done in X ms' de analysis.rs:69-74: esp_hal::time::Instant alrededor de UNet::predict_quantized (incluye la copia de la entrada, los 35 pasos y la descuantización a f32; excluye el preprocesado). Resolución de 1 ms (as_millis)."
+  },
+  "configuraciones": {
+    "A": "tal cual: espflash 4.7.0 por defecto (cabecera DIO, 40 MHz), CpuClock::max() = 240 MHz, pila en SRAM interna",
+    "B": "mismo ELF con --flash-mode qio --flash-freq 80mhz, como el firmware TFLM + ESP-NN medido en el PR #79 (sdkconfig: QIO, 80 MHz)"
+  },
+  "base": {
+    "instrucciones_qemu_imagen_0": 95332998,
+    "instrucciones_qemu_entrada_cero": 95360795,
+    "fuente_instrucciones": "registro ICOUNT de Xtensa en qemu-system-xtensa esp_develop_9.2.2 (-icount shift=0,sleep=off), leído con gdb en la entrada de predict_quantized, de cada step_k y al volver a main; CPENABLE puesto a 1 desde gdb porque sin ello QEMU acaba en _DoubleExceptionVector en la primera instrucción de coma flotante. Son instrucciones, no ciclos.",
+    "copias_de_flash_por_inferencia_bytes": 1306008,
+    "origen_copias": "34 pasos hacen `*dst = zero_buf_k` (microflow-macros/src/lib.rs, build_pingpong_body) y LLVM lo emite como memcpy de 38 412 B desde .rodata (0x3C00_xxxx, flash) al búfer de la pila; el paso 1 usa memset. Hay 9 bloques de ceros distintos; ninguno cabe en una D-cache de 32 KB.",
+    "anclas": {
+      "readme_autores_ms": 581,
+      "tflm_esp_nn_ms": 106.09,
+      "tflm_esp_nn_ciclos": 25460000
+    }
+  },
+  "predicciones": [
+    {
+      "id": "P1",
+      "enunciado": "Configuración A: mediana de X en las iteraciones 2 a 50 dentro de [523, 639] ms (581 ms ± 10 %).",
+      "justificacion": "Mismo chip (N16R8), reloj y binario que los autores. Modelo independiente: 95,33 M instrucciones × CPI [1,0; 1,4] / 240 MHz = [397, 556] ms, más 100-160 ms de copias desde flash en DIO a 40 MHz; la intersección con 581 ± 10 % es el intervalo registrado.",
+      "refutacion": "mediana fuera de [523, 639] ms"
+    },
+    {
+      "id": "P2",
+      "enunciado": "Configuración B (QIO, 80 MHz) es más rápida que A en Δ = X_A − X_B ∈ [60, 140] ms.",
+      "justificacion": "Hipótesis H2: las 34 copias de 38 412 B desde flash dominan el tiempo de memoria. Ancho de banda estimado a través de la caché: 8-10 MB/s en DIO a 40 MHz y 25-40 MB/s en QIO a 80 MHz; 1,306 MB × (1/BW_A − 1/BW_B).",
+      "refutacion": "Δ < 60 ms o Δ > 140 ms. Δ < 20 ms refutaría que las copias desde flash sean un término apreciable."
+    },
+    {
+      "id": "P3",
+      "enunciado": "La latencia apenas depende de la imagen: (máx − mín) / mediana ≤ 2 % en las iteraciones 2 a 50 de cada configuración.",
+      "justificacion": "En QEMU, la imagen 0 y la entrada a cero difieren en un 0,03 % de instrucciones en total y en un 0,53 % como máximo por paso.",
+      "refutacion": "dispersión > 2 %"
+    },
+    {
+      "id": "P4",
+      "enunciado": "STACK_PEAK = 151 196 B (± 1 024 B) en todas las iteraciones; STACK_TOTAL = 317 520 B.",
+      "justificacion": "Valor impreso por el mismo ELF en QEMU tras la primera inferencia. La pila depende del código, no del dato. Margen por posibles interrupciones.",
+      "refutacion": "cualquier iteración fuera de [150 172, 152 220] B"
+    },
+    {
+      "id": "P5",
+      "enunciado": "Incluso en B el motor de los autores es al menos 3,5 veces más lento que TFLM + ESP-NN: X_B ≥ 380 ms.",
+      "justificacion": "Ejecuta 3,75 veces más instrucciones (95,3 M) que ciclos consume TFLM + ESP-NN (25,43 M, suma por operador del PR #79); con CPI ≥ 0,95 eso da ≥ 377 ms sin contar la memoria.",
+      "refutacion": "X_B < 380 ms"
+    },
+    {
+      "id": "P6",
+      "enunciado": "Magnitud derivada, no independiente: CPI efectivo en B = X_B × 240e6 / 95,33e6 ∈ [0,95; 1,55].",
+      "justificacion": "Código entero escalar en orden (LX7), con mull/mulsh de la recuantización y cargas desde SRAM interna.",
+      "refutacion": "fuera del intervalo"
+    }
+  ],
+  "atribucion_registrada_no_verificable_con_este_protocolo": {
+    "fuente": "instrucciones-por-paso-imagen-0.csv (QEMU); supone CPI uniforme entre pasos",
+    "fraccion_instrucciones": {
+      "DEPTHWISE_CONV_2D": 0.7514,
+      "CONV_2D": 0.2156,
+      "RESIZE_NEAREST_NEIGHBOR": 0.0283,
+      "MAX_POOL_2D": 0.0045
+    },
+    "por_capa": "En los pasos 2, 7 y 35 (CONV 1x1 con C_in 3-4, ruta 1x1_fallback de ESP-NN) el motor ejecuta 0,39-0,54 instrucciones por ciclo de ESP-NN: con CPI < 1,8 sería más rápido que ESP-NN en esas capas. En las depthwise de 15x20x16 ejecuta unas 40 instrucciones por ciclo de ESP-NN (dw_kxk).",
+    "como_verificarla": "requiere tiempos por paso en la placa (p. ej., CCOUNT leído con OpenOCD/gdb por USB-JTAG en la entrada de cada step_k); no forma parte del protocolo de este registro"
+  },
+  "protocolo_para_3chan": [
+    "Reserva de COM12 a 3chan; respaldo íntegro de la flash y restauración con relectura idéntica, como en el PR #79.",
+    "A: espflash flash --chip esp32s3 --monitor <ELF e77fa8a0…> (sin opciones de flash). B: el mismo ELF con --flash-mode qio --flash-freq 80mhz. Dos arranques por configuración.",
+    "Registrar las 50 líneas 'Inference done in X ms', STACK_PEAK y STACK_TOTAL hasta ANALYSIS_DONE; cortar antes del bucle de potencia (POWER_MEASUREMENT_START).",
+    "Registrar la cabecera del bootloader (modo y frecuencia de flash) que imprime el arranque, y la versión de espflash.",
+    "No recompilar: si hiciera falta, dejar constancia del nuevo sha256 y repetir la predicción."
+  ]
+}
