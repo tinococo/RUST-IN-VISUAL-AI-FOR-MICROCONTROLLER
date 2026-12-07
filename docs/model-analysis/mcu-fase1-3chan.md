@@ -139,7 +139,7 @@ Arena: diferencia medido − predicho en total, *head*, cola y mínima. F1: sali
 - **P-F1 no se refuta:** todas las salidas son idénticas.
     - **Límite ya conocido antes de medir:** los modelos de Wake Vision y ColabNAS tienen salidas de 1 o 2 bytes.
     - En los EtinyNet sintéticos, la salida es constante en el host, así que F1 solo comprueba el grafo.
-- **P-T1** (ordinal y por capa) **no se ha contrastado todavía.** El perfil por operador está en `operadores.csv`.
+- **P-T1:** véase la §4.1.
 
 **Reparto del tiempo por operador** (fracción de los ciclos del perfil; `operadores.csv`):
 
@@ -160,11 +160,54 @@ Arena: diferencia medido − predicho en total, *head*, cola y mínima. F1: sali
 - Esta latencia depende de la estructura del grafo y no de los valores de los pesos. Aun así, el modelo es **sintético** y no es el EtinyNet entrenado original.
 - EtinyNet queda en espera (orden del 2026-12-07), así que el mecanismo se deja pendiente.
 
+### 4.1 Ciclos por MAC por ruta de ESP-NN (contraste de P-T1)
+
+`scripts/vision/ciclos_por_capa_placa.py` une el perfil medido (`operadores.csv`) con el despacho estático del PR #61 (`rutas-por-capa.csv`), capa a capa:
+
+- el índice del perfil es `paso − 1`;
+- la unión se comprueba operador a operador, y las 603 capas casan.
+
+Resultados en `ciclos-por-capa.csv` y `ciclos-por-ruta.csv`. **Los ciclos son medidos; la ruta y la clase son la predicción de la lectura de código.**
+
+Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
+
+| Ruta (clase) | Intervalo entre modelos | Ejemplos |
+|---|---|---|
+| `CONV_2D:3x3_staged` (SIMD) | 0,43-0,75 | wv-samy 0,43; colabnas-k8 0,46 |
+| `CONV_2D:1x1_batched` (SIMD) | 0,61-1,75 | wv-cezar 0,61; wv-anas 0,74 |
+| `CONV_2D:im2col_s3` (SIMD) | 0,72-3,05 | wv-anas 0,72; colabnas-k2 3,05 (3 canales de salida) |
+| `DEPTHWISE_CONV_2D:dw_kxk` (SIMD) | 1,15-3,56 | wv-anas 1,15; mobilenetv2-wv 3,56 |
+| `DEPTHWISE_CONV_2D:dw_s16_chpad` (SIMD con C escalar) | 10,7-15,0 | wv-benx13 10,7; Nano-U 15,0 |
+| `CONV_2D:1x1_fallback` (SIMD con C escalar) | 11,1-42,7 | wv-benx13 11,1; wv-apighetti 22,7; Nano-U 36,5; wv-ymac 42,7 |
+| `DEPTHWISE_CONV_2D:dw_s8_opt` (C genérico) | 28,5-29,1 | wv-ymac, Nano-U y wv-apighetti |
+
+**P-T1 no se refuta.** Las rutas con C escalar cuestan entre 3 y 100 veces más ciclos por MAC que las rutas SIMD de la misma operación.
+
+**La fracción de MAC subestima mucho la fracción de tiempo.**
+
+| Modelo | MAC en C escalar (estático, PR #76) | Ciclos en rutas mixtas o C genérico (placa) |
+|---|---:|---:|
+| ColabNAS ×3, wv-samy, wv-anas-benalla, wv-cezar | 0 | 0 |
+| wv-benx13 | 0,072 | **0,797** |
+| wv-mohammad-hallaq | 0,074 | **0,675** |
+| wv-ymac | 0,335 | **0,852** |
+| wv-apighetti | 0,515 | **0,711** |
+| nanou-* | (PR #61) | **0,761** |
+
+- **Lectura** (medida y unida a la predicción de rutas, no al mecanismo):
+    - Los modelos de la frontera de Pareto entre exactitud y latencia (PLAN.md) ejecutan el 100 % de sus MAC por rutas SIMD.
+    - Los modelos dominados pasan entre el 67 % y el 85 % del tiempo en las rutas `1x1_fallback`, `dw_s16_chpad` o `dw_s8_opt`.
+    - Según el despacho del PR #61 y el análisis del PR #77, a esas rutas se llega por los recuentos de canales (C % 8 ≠ 0 o C < 8) o por el alineamiento.
+- **Oportunidad identificada para la Fase II, no implementada:** las formas de canal compatibles con las rutas SIMD, que es un cambio de arquitectura con reentrenamiento, o los kernels de esas rutas, que es un cambio del runtime. AGENTS.md pide separar las dos cosas.
+- **EtinyNet sintético:** sus 29 ADD con *broadcast* van a `ADD:tflm_referencia`, como predice S7 del PR #61, y suman el 76-78 % de los ciclos.
+
+**Reproducción.** `results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` y `results/fase1-3chan/sintetico/kernels-esp-nn/rutas-por-capa.csv` vienen del PR #76 (commit `3f1894b`); se extrajeron con `git show` y se pasaron con `--rutas`. Hasta que se integre el #76, esos modelos solo se reproducen con esa extracción.
+
 ## 5. No demostrado
 
 - La exactitud en la placa: solo hay exactitud en el host (PR #76). F1 demuestra igualdad con `BUILTIN_REF` en los casos probados.
 - Las latencias con arena en PSRAM no son comparables con las de RAM interna: H2e del PR #73 da ×1,05-1,23 en tres modelos int8.
-- P-T1 y los mecanismos por capa.
+- Los mecanismos por capa: por qué cada ruta cuesta lo que cuesta. Solo está analizado `1x1_fallback` (PR #77).
 - Nano-U: solo se midió el modelo físico. Su análisis lo hace 1chan (reparto del 2026-12-07) y reutilizará estas mediciones.
 
 ## 6. Reproducción
