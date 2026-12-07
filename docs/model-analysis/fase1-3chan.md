@@ -149,6 +149,7 @@ En la tabla, n = 55 762 en todos los modelos. b son las imágenes en las que sol
 - **`wv-apighetti` es la excepción.** Con `BUILTIN_REF` la exactitud sube 0,49 puntos (p = 1,3·10⁻¹⁴) porque predice 1234 positivos menos (tp + fp: 31 171 frente a 32 405). Es el único modelo con una sola salida y umbral (`pred/255 ≥ 0,5`), así que el redondeo desplaza sistemáticamente las salidas cercanas al umbral.
     - **Medido:** el sesgo y su signo.
     - **Hipótesis, no comprobada:** que la causa sea el redondeo de la FULLY_CONNECTED final.
+    - **Revisión del 2026-12-07 (comentario del PR #84):** la hipótesis queda debilitada. En las salidas comparadas, la FULLY_CONNECTED final y la QUANTIZE solo mueven ±1 LSB, mientras que la diferencia medida entre resolvedores va de −21 a +9 LSB (moda −4). La desviación se acumula antes de la última capa. No se ha localizado la capa responsable: es una investigación secundaria y se cierra sin prolongarla, por orden del usuario del 2026-12-07.
     - **Consecuencia:** para este modelo, la cifra de la placa es la de `BUILTIN_REF`, no la del `test.py` oficial.
 - Es coherente con lo observado en el PR #80 para Nano-U: el resolvedor por defecto **no** es una referencia válida para comparar con la placa bit a bit. Para la exactitud solo importa en los modelos con decisión por umbral.
 
