@@ -65,7 +65,7 @@ Las latencias en RAM interna y en PSRAM no son comparables entre sí.
 
 | Arquitectura | Latencia `Invoke()` (ESP32-S3, 240 MHz) | Arena y memoria | Exactitud | Compatibilidad TFLM/ESP-NN | Disponibilidad y licencia | Tipo de evidencia | Oportunidades identificadas | Responsable |
 |---|---|---|---|---|---|---|---|---|
-| Nano-U (botanicgarden, tinyagri) | 106,09 ms (25,46 M ciclos; interna) — **placa** (3chan, PR #79, `e43f226`). Motor Rust de los autores medido en placa: 579 ms tal cual y 548 ms con QIO a 80 MHz (PR #81) | 161 756 B usados y 161 760 B mínima, al byte con la predicción — **placa + predicho** | TinyAgri test (181 imágenes): mIoU 0,8935 y F1 0,9430 — **placa** (3chan, PR #79, `e827eae`: 181/181 salidas idénticas a `BUILTIN_REF` en el arranque completo; el 2.º arranque está por repetir), igual que en host con `BUILTIN_REF` y que el README; Botanic Garden — **bloqueado** (sin licencia ni partición) | F1 24/24 bit-exacto; RESIZE_NEAREST en el resolvedor; salida de 4800 B (búfer ≥ 8192) — **placa**; tract = resolvedor por defecto ≠ referencia — **host** | Código y pesos MIT o Apache-2.0; TinyAgri MIT; Botanic Garden sin licencia — **código** | placa + host + predicho + bloqueado | C < 8 a alta resolución: 76 % de los ciclos (arquitectura o kernels); scratch de DW con canales a 8 duplica el head de la arena; RESIZE ≤ 3,2 % — **identificadas** | 1chan (medición física de 3chan; análisis en el PR #80) |
+| Nano-U (botanicgarden, tinyagri) | 106,09 ms (25,46 M ciclos; interna) — **placa** (3chan, PR #79, `e43f226`). Motor Rust de los autores medido en placa: 579 ms tal cual y 548 ms con QIO a 80 MHz (PR #81) | 161 756 B usados y 161 760 B mínima, al byte con la predicción — **placa + predicho** | TinyAgri test (181 imágenes): mIoU 0,8935 y F1 0,9430 — **placa** (3chan, PR #79, `e827eae`: 181/181 salidas idénticas a `BUILTIN_REF` en el arranque completo; arranques 1 y 3 completos, 2172/2172 líneas idénticas cada uno, y el 3 repite el 2: `mcu-fase1-3chan.md:218`, `29a0e61`), igual que en host con `BUILTIN_REF` y que el README; Botanic Garden — **bloqueado** (sin licencia ni partición) | F1 24/24 bit-exacto; RESIZE_NEAREST en el resolvedor; salida de 4800 B (búfer ≥ 8192) — **placa**; tract = resolvedor por defecto ≠ referencia — **host** | Código y pesos MIT o Apache-2.0; TinyAgri MIT; Botanic Garden sin licencia — **código** | placa + host + predicho + bloqueado | C < 8 a alta resolución: 76 % de los ciclos (arquitectura o kernels); scratch de DW con canales a 8 duplica el head de la arena; RESIZE ≤ 3,2 % — **identificadas** | 1chan (medición física de 3chan; análisis en el PR #80) |
 | MCU-MixQ (VGG-Tiny, MobileNet-Tiny) | — | — | — | SLBC frente a PIE: con 8 bits, PIE rinde de 4 a 8 veces más (PR #61) | Sin red ejecutable publicada; VGG-Tiny no reproducida (PR #63) | bloqueado | Empaquetado SLBC: valor bajo en Xtensa con 8 bits (PR #61) | 1chan |
 | ColabNAS k2-c3, k4-c5 y k8-c5 | 3,93; 4,97 y 7,13 ms (interna; PR #79) | 18 188, 31 260 y 49 660 B: al byte con la predicción (PR #79) | Protocolo zoo: 0,717; 0,759 y 0,777; protocolo del artículo, entre 0,35 y 0,66 puntos menos (PR #76) | F1 32/32; UINT8 con QUANTIZE; 100 % de MAC por rutas SIMD | Locales (Wake Vision model_zoo) | placa + host | Los más rápidos y pequeños, y los menos exactos. En k8, SOFTMAX es el 4,9 % de los ciclos para 2 clases (LUT de ESP-NN reconstruida en cada llamada, #73) | 3chan |
 | wv-* (anas, apighetti, benx13, mohammad, samy, ymac, cezar) | 18,19; 43,30; 30,10; 54,42; 14,24 y 21,99 ms (interna); cezar 131,16 ms (PSRAM, no comparable) (PR #79) | 53 484; 48 444; 107 612; 133 372; 77 356; 34 092 y 256 508 B: al byte (PR #79). cezar supera por 2 060 B la arena interna máxima del firmware (254 448 B) | Protocolo zoo: 0,800; 0,745; 0,799; 0,778; 0,799; 0,772 y 0,795 (PR #76) | F1 32/32; UINT8 con QUANTIZE; fracción de MAC en C escalar: apighetti 0,515, ymac 0,335, mohammad 0,074, benx13 0,072, resto 0 (PR #76) | Locales (competición de Wake Vision) | placa + host | apighetti: FULLY_CONNECTED 24 % de los ciclos y la mitad de sus MAC en C escalar; además, su umbral efectivo es 0,34 y no 0,5 (PR #76). cezar: ADD 23 %. mohammad: CONV_2D 75 % | 3chan |
@@ -85,20 +85,20 @@ Las latencias en RAM interna y en PSRAM no son comparables entre sí.
 
 ### Cierre de la Fase I (orden «Finalización prioritaria», 2026-12-07)
 
-La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y el plan de Fase II están en `docs/model-analysis/fase1-matriz-comparativa.md` (PR #83). La **Fase II empieza solo cuando el equipo apruebe** la selección.
+La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y el plan de Fase II están en `docs/model-analysis/fase1-matriz-comparativa.md` (PR #83). La decisión del equipo del 2026-12-07 está en la sección «Decisión del equipo (2026-12-07)» más abajo.
 
 | Familia | Estado de cierre | Motivo o qué la desbloquearía |
 |---|---|---|
 | Nano-U | CERRADA | Botanic Garden bloqueado: sin licencia y sin partición publicada |
-| ColabNAS y wv-* (Wake Vision) | CERRADA | Exactitud con `BUILTIN_REF` en el PR #84 (3chan): igual a la del resolvedor por defecto en 10 de 11 modelos; wv-apighetti +0,49 puntos |
+| ColabNAS y wv-* (Wake Vision) | CERRADA al integrarse el PR #84 | Depende de la integración del PR #84 (3chan, sin integrar). Exactitud con `BUILTIN_REF` en ese PR: igual a la del resolvedor por defecto en 10 de 11 modelos; wv-apighetti +0,49 puntos |
 | MobileNet (control) | CERRADA | La exactitud ImageNet de mbv2-w035-r144 está BLOQUEADA: falta acceso a ImageNet, lo decide el usuario |
 | MCUNet, MicroNets, ProxylessNAS y MCUNetV2 (controles) | CERRADA | La exactitud es la publicada por los autores. La de Wake Vision de las variantes UINT8 queda en espera |
 | MCU-MixQ | BLOQUEADA | No hay red ejecutable publicada, y TFLM no ejecuta precisión mixta por debajo de 8 bits |
 | STYOLO/STResNet | BLOQUEADA | Licencia SLA0044 |
 | TinyissimoYOLO y EtinyNet | EN ESPERA | Orden del usuario. EtinyNet además solo tiene pesos sintéticos (repositorio sin licencia) |
-| LeNet-5 y #11 | Sin inventariar | Fuera del alcance de la finalización |
+| LeNet-5 (#10) | Pendiente, no bloqueante | Fuera del alcance de la finalización. #11 (person-detect, MobileNetV1) está medido como control en la matriz |
 
-**Propuesta de tres modelos para la Fase II, pendiente del equipo:**
+**Propuesta original de tres modelos para la Fase II (historial; la decisión está más abajo):**
 
 | Plaza | Modelo | Alternativas |
 |---|---|---|
@@ -111,7 +111,13 @@ La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y e
 - 1chan: recuantización, depthwise, 1×1, RESIZE y ADD;
 - 3chan: k×k, pooling, FC, softmax y QUANTIZE.
 
-**Pendiente no bloqueante:**
+**Decisión del equipo (2026-12-07).** Decisión del usuario, con fecha 2026-12-07:
+
+- Los modelos de la Fase II son **colabnas-k2-c3, wv-anas-benalla y wv-benx13** (plaza 1: k2 en vez de k8, porque la puntuación no distingue entre k2, k4 y k8; plaza 3: wv-benx13, no Nano-U). Detalle en `docs/model-analysis/fase1-matriz-comparativa.md`.
+- El usuario autoriza avanzar a las fases II y III de forma consecutiva cuando se cumplan los criterios de aceptación.
+- La Fase I queda **CERRADA** para esas tres familias, a la espera de integrar el PR #84 (exactitud con `BUILTIN_REF`) y el PR #86 (modelo ciego de los operadores no convolucionales). El cierre de ColabNAS y wv-* depende del #84.
+
+**Investigaciones secundarias: no prioritarias, cerradas por orden del usuario del 2026-12-07** (no se hicieron; no se prolongan):
 
 - H2h (PR #73);
 - el mecanismo de P2 del PR #81: reloj de flash, con una sonda o con WinUSB para OpenOCD;

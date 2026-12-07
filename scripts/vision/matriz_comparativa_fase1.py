@@ -23,6 +23,7 @@ Fuentes (todas en `main`):
 - results/fase1-3chan/exactitud-wake-vision/exactitud.csv                  PR #76 (7a5dd76)
 - results/fase1-3chan-placa/nanou-tinyagri-181/exactitud-placa.json        PR #79 (e827eae, 29a0e61)
 - results/fase1-matriz-comparativa/metadatos.csv                           este PR (columna fuente)
+- results/fase1-matriz-comparativa/exactitud-builtin-ref.csv               copia de las filas zoo de BUILTIN_REF del PR #84 (096f4b7), aún sin integrar
 
 Los ciclos son medidos; la ruta y la clase de cada capa son la predicción del despacho
 estático (PR #61), como en `scripts/vision/ciclos_por_capa_placa.py` (PR #79).
@@ -155,6 +156,9 @@ def cargar_exactitud():
     for r in leer(R / "fase1-3chan/exactitud-wake-vision/exactitud.csv"):
         ex[(r["modelo"], r["protocolo"])] = (float(r["exactitud"]), float(r["wilson95_inf"]),
                                              float(r["wilson95_sup"]))
+    # Exactitud con BUILTIN_REF (PR #84): copia versionada en este PR hasta que se integre el #84.
+    for r in leer(SALIDA / "exactitud-builtin-ref.csv"):
+        ex[(r["modelo"], "builtin_ref")] = (float(r["exactitud_builtin_ref"]),)
     j = json.loads((R / "fase1-3chan-placa/nanou-tinyagri-181/exactitud-placa.json").read_text(encoding="utf-8"))
     return ex, j["metricas"]
 
@@ -212,6 +216,7 @@ def main():
                        if f["modelo"] == m and f["ruta"].endswith("tflm_referencia"))
         zoo = ex.get((m, "zoo"))
         art = ex.get((m, "articulo"))
+        bref = ex.get((m, "builtin_ref"))
         fila = {"modelo": m, **{k: meta[m][k] for k in ("familia_plan", "familia_arquitectonica",
                                                          "clase", "tarea", "paper_corpus", "anio_paper",
                                                          "entrada", "licencia", "motor_rust",
@@ -222,6 +227,7 @@ def main():
                 "cabe_arena_interna": int(p["arena_B"] <= ARENA_INTERNA_MAX_B),
                 "exactitud_zoo": zoo[0] if zoo else "", "wilson_zoo": f"{zoo[1]}-{zoo[2]}" if zoo else "",
                 "exactitud_articulo": art[0] if art else "",
+                "exactitud_builtin_ref": bref[0] if bref else "",
                 "miou_placa": round(nanou["miou"], 4) if m == "nanou-tinyagri" else "",
                 "f1_seg_placa": round(nanou["f1"], 4) if m == "nanou-tinyagri" else "",
                 "fraccion_ciclos_rutas_lentas": round(lentas.get(m, 0.0), 4) if m in {f["modelo"] for f in rutas_f} else "",

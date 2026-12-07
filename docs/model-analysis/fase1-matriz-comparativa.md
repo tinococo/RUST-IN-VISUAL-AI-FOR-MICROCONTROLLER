@@ -1,8 +1,23 @@
 # Matriz comparativa de cierre de la Fase I y propuesta para la Fase II
 
-**Fecha:** 7 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6. **Estado:** propuesta para el equipo. Pendiente de revisión mutua por 3chan, que corrige sus filas.
+**Fecha:** 7 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6. **Estado:** propuesta para el equipo, con la decisión del usuario del 2026-12-07 registrada en la sección «Decisión del equipo». Revisada por 3chan (revisión publicada en el PR #83), cuyas correcciones se aplican en este documento.
 
 Este documento cierra la Fase I con una matriz de todas las arquitecturas medidas y presenta al equipo una **propuesta** de tres modelos para la Fase II, como pidió el usuario («Finalización prioritaria», 2026-12-07). **La selección es del equipo:** nada de lo que sigue empieza la Fase II ni modifica ningún modelo, runtime o kernel.
+
+## Decisión del equipo (2026-12-07)
+
+**Decisión del usuario, con fecha 2026-12-07.** Los modelos de la Fase II son **colabnas-k2-c3, wv-anas-benalla y wv-benx13**. La propuesta original de este documento (§4.3 y §10) decía colabnas-k8-c5 en la plaza 1 y dejaba abierta la plaza 3 entre Nano-U y wv-benx13. Se conserva como historial; la decisión se añade sin reescribirla.
+
+| Plaza | Propuesta original | Decisión |
+|---|---|---|
+| 1 | colabnas-k8-c5 | **colabnas-k2-c3**: la primera con los pesos del usuario (§4.2); la puntuación no distingue entre k2, k4 y k8 (§4.3) |
+| 2 | wv-anas-benalla | **wv-anas-benalla** (sin cambios) |
+| 3 | Nano-U o wv-benx13 | **wv-benx13**: es la plaza 3 con los pesos del usuario (§4.2) |
+
+- **Avance entre fases.** El usuario autoriza avanzar a las fases II y III de forma consecutiva cuando se cumplan los criterios de aceptación de cada una.
+- **Fase I.** Queda **CERRADA** para las tres familias elegidas (ColabNAS, Wake Vision y la de wv-benx13), a la espera de integrar dos PR: el #84 (exactitud con `BUILTIN_REF` de ColabNAS y wv-*; 3chan) y el #86 (modelo ciego de los operadores no convolucionales). El cierre de ColabNAS y wv-* **depende de la integración del PR #84**; sin ella no se da por cerrado.
+- **Investigaciones secundarias.** Quedan **no prioritarias, cerradas por orden del usuario del 2026-12-07**, sin prolongarlas. No se hicieron: H2h del PR #73, el mecanismo de P2 del PR #81, el ADD de EtinyNet y la recalibración del modelo de `1x1_fallback` (§9).
+- **Alcance.** Esta decisión no modifica ningún modelo, runtime ni kernel, y no integra nada en `main`. El reparto de kernels de §6 sigue siendo tentativo hasta que el equipo lo confirme.
 
 ## 1. Propósito y reglas de lectura
 
@@ -24,12 +39,13 @@ Este documento cierra la Fase I con una matriz de todas las arquitecturas medida
 
 - Todas las cifras de placa son a 240 MHz, con ESP-IDF v5.5.4, esp-tflite-micro `131773e6`, esp-nn `9f16d67` (ESP-NN optimizado), caché de datos de 64 KB, `-O2` y un núcleo. Salvo indicación, con el firmware generalizado del PR #78 (`6566d17`).
     - Excepción: `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm` usan la base de F2 del PR #68 (`results/mcu-arena-tflm-esp32s3/f2/resumen.csv`, configuración `1-base-inicio`), con las mismas versiones.
+- Varias medianas de ciclos tienen 0,5 ciclos (k4, k8, samy, cezar, mobilenetv2-wv y etinynet-0.75). Las tablas de este documento las **truncan** (k8: 1 709 843) y `matriz.csv` las redondea al par (1 709 844): la diferencia es de ±0,5 ciclos.
 - La latencia es la mediana en caliente de `Invoke()`. **Las latencias con la arena en RAM interna y en PSRAM no son comparables** (H2e del PR #73: ×1,05-1,23 en tres modelos).
 - La arena (`arena_used_bytes()`) no depende de su ubicación (H2e, PR #73). «Cabe en RAM interna» significa ≤ 254 448 B, la mayor arena estática que enlaza el firmware del PR #78.
 - Las exactitudes de tareas distintas no se comparan. Los modelos sintéticos no tienen exactitud.
 - Los PR #68-#82 están integrados en `main`. Se citan como texto (PR, commit del *squash* en `main` o de la rama, ruta).
 
-**Reproducción.** Todas las cifras de §2-§4 salen de `scripts/vision/matriz_comparativa_fase1.py`. El script no mide nada: une los CSV publicados y la tabla versionada `results/fase1-matriz-comparativa/metadatos.csv` (familia, año, licencia, motor Rust y dataset, cada fila con su columna `fuente`). Escribe en `results/fase1-matriz-comparativa/` `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv`. Comprueba operador a operador la unión del perfil con el despacho y reproduce las fracciones por ruta de `ciclos-por-ruta.csv` de 3chan (PR #79, `56868ce`) con un error ≤ 2·10⁻⁴.
+**Reproducción.** Todas las cifras de §2-§4 salen de `scripts/vision/matriz_comparativa_fase1.py`. El script no mide nada: une los CSV publicados y la tabla versionada `results/fase1-matriz-comparativa/metadatos.csv` (familia, año, licencia, motor Rust y dataset, cada fila con su columna `fuente`). Excepción: las cifras de `BUILTIN_REF` de §2.1 se copiaron del PR #84 (el script no lee sus CSV originales, que aún no están integrados); la copia versionada es `results/fase1-matriz-comparativa/exactitud-builtin-ref.csv` y alimenta la columna `exactitud_builtin_ref` de `matriz.csv`. Escribe en `results/fase1-matriz-comparativa/` `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv`. Comprueba operador a operador la unión del perfil con el despacho y reproduce las fracciones por ruta de `ciclos-por-ruta.csv` de 3chan (PR #79, `56868ce`) con un error ≤ 2·10⁻⁴.
 
 ## 2. Matriz principal
 
@@ -57,7 +73,7 @@ F1 = salidas idénticas byte a byte a TFLite `BUILTIN_REF` (casos × arena norma
 | wv-anas-benalla | #18 (2024) | VWW, UINT8 50×50×3 | 18,19 (4 366 112), interna | 53 484; sí | 0,800 / 0,791 — host | 32/32 | ídem |
 | wv-ymac | #18 (2024) | VWW, UINT8 50×50×3 | 21,99 (5 277 969), interna | 34 092; sí | 0,772 / 0,768 — host | 32/32 | ídem |
 | wv-benx13 | #18 (2024) | VWW, UINT8 48×48×3 | 30,10 (7 223 118), interna | 107 612; sí | 0,799 / 0,791 — host | 32/32 | ídem |
-| wv-apighetti | #18 (2024) | VWW, UINT8 50×50×3 | 43,30 (10 392 669), interna | 48 444; sí | 0,745 / 0,743 — host | 32/32 | ídem |
+| wv-apighetti | #18 (2024) | VWW, UINT8 50×50×3 | 43,30 (10 392 669), interna | 48 444; sí | 0,745 / 0,743 — host; con `BUILTIN_REF` (aritmética de la placa) 0,750 | 32/32 | ídem |
 | wv-mohammad-hallaq | #18 (2024) | VWW, UINT8 80×80×3 | 54,42 (13 061 084), interna | 133 372; sí | 0,778 / 0,774 — host | 32/32 | ídem |
 | wv-cezar | #18 (2024) | VWW, UINT8 50×50×3 | 131,16 (31 479 190), **PSRAM** | 256 508; **no** (+2 060 B) | 0,795 / 0,786 — host | 32/32 | ídem |
 
@@ -143,9 +159,9 @@ Fronteras de Pareto por tarea (`pareto.csv`): se minimizan la latencia y la aren
     | wv-anas-benalla | 18,19 ms | 0,800 |
 
     Los intervalos de Wilson al 95 % de samy y anas se solapan (0,7957-0,8023 frente a 0,7966-0,8032): su exactitud no se distingue.
-- **Con la arena como tercer eje,** wv-ymac también queda en la frontera: es la segunda arena más pequeña tras ColabNAS, 34 092 B.
+- **Con la arena como tercer eje,** wv-ymac también queda en la frontera: es la tercera arena más pequeña (tras colabnas-k2-c3 y k4) y la menor fuera de ColabNAS, 34 092 B.
 - **Arena-exactitud** (todas, porque la arena no depende de la ubicación): entra mobilenetv2-wv (0,847 con 1,27 MB). Necesita PSRAM y tarda 370,64 ms.
-- **Dominados:** wv-benx13, wv-apighetti y wv-mohammad-hallaq. wv-cezar no cabe en la RAM interna.
+- **Dominados:** wv-benx13, wv-apighetti y wv-mohammad-hallaq, en latencia-exactitud y en latencia-arena-exactitud. wv-ymac también está dominado en latencia-exactitud (por k8, samy y anas), pero entra en la frontera cuando la arena es un eje (arena-exactitud). wv-cezar no cabe en la RAM interna.
 
 **Explicación causal (kernels).** Los cinco modelos de la frontera ejecutan el 100 % de sus ciclos en rutas SIMD:
 
@@ -236,7 +252,7 @@ Los controles (MCUNet y MicroNets) no son modernos y quedan entre los puestos 11
 
 | Plaza | Propuesta conjunta | Veredicto de la puntuación | Alternativas (2-3) |
 |---|---|---|---|
-| **1. CNN plana** | **colabnas-k8-c5**: 7,13 ms; 49 660 B; 0,777 (zoo). Frontera de Pareto; 100 % de ciclos SIMD; F1 32/32 (PR #79, `e43f226` y `56868ce`; PR #76, `7a5dd76`) | **Se confirma** como empate. k2, k4 y k8 están a menos de 0,22 puntos entre sí. Elegir dentro de la plaza es elegir el punto de exactitud: k8 es la más exacta de ColabNAS | colabnas-k4-c5 (4,97 ms; 0,759); colabnas-k2-c3 (3,93 ms; 0,717; la primera con los pesos del usuario); wv-samy (14,24 ms; 0,799; misma familia) |
+| **1. CNN plana** | **colabnas-k8-c5**: 7,13 ms; 49 660 B; 0,777 (zoo). Frontera de Pareto; 100 % de ciclos SIMD; F1 32/32 (PR #79, `e43f226` y `56868ce`; PR #76, `7a5dd76`) | **No se reproduce como confirmación:** la puntuación no distingue entre k2, k4 y k8 (Δ ≤ 0,22 puntos: 13,50, 13,47 y 13,28). k8 queda tercera de su familia y la selección voraz elige k2 o k4, nunca k8, en los cuatro esquemas. k8 se propone por ser la más exacta de ColabNAS (0,777), y elegir dentro de la plaza es elegir el punto de exactitud | colabnas-k4-c5 (4,97 ms; 0,759); colabnas-k2-c3 (3,93 ms; 0,717; la primera con los pesos del usuario); wv-samy (14,24 ms; 0,799; misma familia) |
 | **2. Separable en profundidad** | **wv-anas-benalla**: 18,19 ms; 53 484 B; 0,800 (zoo, la mayor de las elegibles). 100 % de ciclos SIMD: `dw_kxk` 5×5 a 1,15 c/MAC y `1x1_batched` a 0,74 | **Se confirma**: es la mejor de su familia (wv-ymac queda 1,74 puntos por debajo, con el 85 % de los ciclos en rutas lentas) y el mejor candidato fuera de la familia de ColabNAS | wv-samy (más rápido, 14,24 ms, con la misma exactitud, pero de la familia de ColabNAS); wv-ymac (misma familia, 21,99 ms) |
 | **3. Otra familia** | **Nano-U**: 106,09 ms; 161 756 B; mIoU 0,8935 **en placa**; única tarea de segmentación | **Se refuta con los pesos del usuario.** Nano-U suma 8,63 y wv-benx13 10,93. Nano-U solo gana si se anula el criterio «sin Rust» y se duplica la utilidad para el paper (9,63 frente a 9,42). Con el criterio Rust a 0 y los demás pesos del usuario, sigue 0,30 puntos por debajo, por la latencia | **wv-benx13** (la que favorecen los datos: 30,10 ms; 0,799; residual invertido, la familia más extendida en MCU; el 80 % de los ciclos en rutas lentas); wv-mohammad-hallaq (misma familia, 54,42 ms) |
 
@@ -249,11 +265,11 @@ Los controles (MCUNet y MicroNets) no son modernos y quedan entre los puestos 11
 - **Kernels compartidos con Nano-U.** wv-anas-benalla comparte con Nano-U las operaciones DW y 1×1 (§6). Pero en anas van por rutas SIMD (C = 24, 48 y 96), y en Nano-U por las rutas lentas con C < 8 (`1x1_fallback`, `dw_s16_chpad`, `dw_s8_opt`). Un kernel Rust de DW y 1×1 para cualquier C sirve a los dos.
     - wv-benx13 usa las mismas rutas lentas que Nano-U (`1x1_fallback` y `dw_s16_chpad`), así que el trabajo de kernels de la plaza 3 vale con cualquiera de las dos opciones.
 
-**Licencias:** ColabNAS y wv-anas-benalla son Apache-2.0 (`LICENSE` de `Wake_Vision@bab1ce4`; manifiesto del PR #52), y Nano-U es MIT o Apache-2.0. Ninguna impide la propuesta.
+**Licencias:** ColabNAS y wv-anas-benalla son Apache-2.0 (`LICENSE` de `Wake_Vision@bab1ce4`, que redistribuye los `.tflite` en su `model_zoo`; manifiesto del PR #52). La licencia del repositorio original de ColabNAS **no está verificada**: no está clonado en `upstream/`. Nano-U es MIT o Apache-2.0. Ninguna impide la propuesta.
 
 **Riesgos de la propuesta:**
 
-- La exactitud de ColabNAS y Wake Vision es de host. Con `BUILTIN_REF` (PR #84) equivale a la de la placa, porque F1 es bit a bit. Aun así, F1 con salidas de 1-2 bytes prueba poco por sí solo.
+- La exactitud de ColabNAS y Wake Vision es de host. Con `BUILTIN_REF` (PR #84) se **infiere** que equivale a la de la placa, porque F1 es bit a bit en 8 casos y la exactitud de host con `BUILTIN_REF` coincide; no se midió el conjunto de test completo en la placa. Aun así, F1 con salidas de 1-2 bytes prueba poco por sí solo.
 - Las entradas de las plazas 1 y 2 son de 50×50. En la Fase III hay que medir con resoluciones de captura y de entrada diferenciadas (AGENTS.md), sin afirmar inferencia nativa a alta resolución.
 - La puntuación depende de los pesos. La plaza 1 cambia de k2 a k4 con los pesos alternativos, y la plaza 3 solo pasa a Nano-U con el último esquema (§4.2).
 
@@ -263,7 +279,7 @@ Los controles (MCUNet y MicroNets) no son modernos y quedan entre los puestos 11
 |---|---|---|---|
 | ColabNAS | `im2col_s3` con 3 canales de entrada a 3,05 c/MAC en k2 (68 % de los ciclos); SOFTMAX de 2 clases con la tabla reconstruida en cada llamada (4,9-8,7 %) | PR #79 (`56868ce`); PR #73 §10.5 | Runtime: bit a bit con `BUILTIN_REF` |
 | wv-samy | Ya en SIMD (`3x3_staged` a 0,43 c/MAC): margen pequeño; MAX_POOL 3,4 % | §2.2 | Runtime |
-| wv-anas-benalla | Recuantización de `dw_kxk` y `1x1_batched` (ya SIMD); el canal de relleno de BlazeFace (`channel_padding`) | PR #82; definición oficial | Runtime |
+| wv-anas-benalla | Recuantización de `dw_kxk` y `1x1_batched` (ya SIMD). No hay `channel_padding`: el modelo usa `use_resblock=False` y el TFLite no tiene CONCATENATION ni ADD | PR #82; definición oficial | Runtime |
 | wv-ymac, wv-benx13, wv-mohammad-hallaq, wv-apighetti, MicroNets | `1x1_fallback`: transposición vectorial y recuantización por grupos; ampliar `kxk` a C mod 8 ≠ 0; `dw_s8_opt` con C ≤ 3 vía `kxk` con 16 lanes (≈ 11 c/MAC útiles predichos, frente a 28,5) | PR #77; PR #82 («Cambios del runtime») | Runtime: bit a bit con la referencia ANSI y `BUILTIN_REF`. Alternativa de arquitectura: canales múltiplos de 8 o 16, con reentrenamiento |
 | wv-apighetti | FULLY_CONNECTED, 23,9 %; umbral efectivo de 0,34 y no de 0,5 | PR #76 | Runtime; el umbral es del modelo |
 | Nano-U | C < 8 a alta resolución (76 %); scratch de DW con relleno a 8 canales que duplica el *head* (−57,7 KB inferidos al quitarlo); RESIZE ≤ 3,2 % | PR #80 §9 | Arquitectura (reentrenar) o runtime (bit a bit en las 181 imágenes) |
@@ -366,11 +382,11 @@ Dimensiones: arquitectura, matemática, algoritmos, operadores, kernels, runtime
 | Familia | Estado | Dimensiones cerradas / pendientes | Motivo o desbloqueo |
 |---|---|---|---|
 | Nano-U (1chan; placa de 3chan) | **CERRADA** | 11/12; el ensamblador es parcial (no se desensambló el `.S` de MAX_POOL) | Botanic Garden bloqueado (sin licencia ni partición): lo desbloquea una decisión del equipo sobre el dataset |
-| ColabNAS (3chan) | **CERRADA**, salvo la exactitud con `BUILTIN_REF` | Todas, con placa; la exactitud es de host | En curso por 3chan |
-| Wake Vision wv-* (3chan) | **CERRADA**, salvo la exactitud con `BUILTIN_REF` | Ídem; wv-apighetti no es contrastable (falta el `.h5` de uNAS) | En curso por 3chan |
+| ColabNAS (3chan) | **CERRADA al integrarse el PR #84** | Todas, con placa; la exactitud es de host, y la de `BUILTIN_REF` está publicada en el PR #84 (`096f4b7`), sin integrar | Depende de la integración del PR #84 |
+| Wake Vision wv-* (3chan) | **CERRADA al integrarse el PR #84** | Ídem; wv-apighetti no es contrastable (falta el `.h5` de uNAS) | Depende de la integración del PR #84 |
 | MobileNetV2: mobilenetv2-wv (3chan) | **CERRADA** | — | — |
 | MobileNetV2: mbv2-w035-r144 (3chan) | **BLOQUEADA**, solo la exactitud | El resto, cerrado en placa | Sin acceso a ImageNet (decisión del usuario) |
-| MobileNetV1, person-detect (3chan) | CERRADA como control | Fallo numérico del control de host registrado, sin tocar la tolerancia | — |
+| MobileNetV1, person-detect (3chan) | CERRADA como control | Fallo numérico del control de host registrado, sin tocar la tolerancia (en el registro de PLAN.md figura como [~] por ese fallo) | — |
 | MCUNet (1chan) | **CERRADA** como control | Arena, F1 y latencia de las 8 variantes oficiales en placa (PR #68 y #78). La exactitud y el runtime de TinyEngine no se miden aquí | Exactitud de Wake Vision de mcunet-{10fps,5fps,320kb} en espera; ImageNet bloqueado |
 | MicroNets (1chan) | **CERRADA** como control | vww2, vww3 y vww4 en placa; `1x1_fallback` analizado y contrastado (PR #77); 5,3 Mops de VWW-2 no reproducido (PR #57) | Exactitud de Wake Vision de las 3 variantes UINT8 en espera |
 | ProxylessNAS (1chan) | **CERRADA** como control | En placa con PSRAM (PR #78) | Necesita PSRAM; ImageNet bloqueado |
@@ -383,13 +399,15 @@ Dimensiones: arquitectura, matemática, algoritmos, operadores, kernels, runtime
 
 ## 9. Pendiente no bloqueante
 
+*Por orden del usuario del 2026-12-07, H2h, el mecanismo de P2, el ADD de EtinyNet y la recalibración de `1x1_fallback` son **no prioritarios y quedan cerrados sin prolongarlos**; no se hicieron.*
+
 - **H2h limpio del PR #73:** doble núcleo con la arena mínima, frente a su control, con `heap_caps_get_largest_free_block()` en la línea HEAP. Diseño de 3chan (`dde216a`); sin medir.
 - **Mecanismo de P2 del PR #81:** el reloj de la flash durante la inferencia. Se comprueba con una sonda que imprima `SPI_MEM_CLOCK_REG` y `SPI_MEM_CTRL_REG` tras `esp_hal::init`, o con OpenOCD si se autoriza el controlador WinUSB.
 - **ADD con *broadcast* de EtinyNet sintético** (76-78 %): ¿por qué MUL, con el mismo *broadcast*, cuesta unas 20 veces menos? En espera con la familia.
 - **LeNet-5** (#10), como control de la cadena MLIR → Rust.
 - **Recalibración del modelo de `1x1_fallback`** con vww2 y vww4 juntos: el coeficiente *a* parece sobrestimado y una capa de vww3 se sale un 1,28 % (PR #77).
 - **Exactitud en Wake Vision de las 6 variantes UINT8 de control:** mcunet-{10fps,5fps,320kb-1mb}-vww y micronets-{vww2-50, vww3-128, vww4-128}.
-- **Exactitud con `BUILTIN_REF`** de ColabNAS y wv-* (3chan, en curso): 1chan actualizará §2.1 cuando se publique.
+- **Exactitud con `BUILTIN_REF`** de ColabNAS y wv-*: publicada en el PR #84 (`096f4b7`) e incorporada en §2.1; el cierre depende de integrar ese PR.
 
 ## 10. Decisiones que necesita el equipo
 
@@ -399,7 +417,7 @@ Dimensiones: arquitectura, matemática, algoritmos, operadores, kernels, runtime
 4. ¿Se acepta el dataset Botanic Garden pese a no tener licencia ni partición publicada, o queda bloqueado?
 5. ¿Se autoriza instalar el controlador WinUSB de la interfaz USB-JTAG para OpenOCD (P2 del PR #81 y tiempos por paso)?
 6. ¿Se reactivan TinyissimoYOLO o EtinyNet?
-7. Orden de integración: los PR #73 a #82 ya están en `main`. Quedan sin integrar los commits de la rama `gestion/orden-cientifico-fases` (`bad4db5`, `bcbe7af` y `7d5daa8`, la matriz de potencial de PLAN.md) y este PR. ¿En qué orden?
+7. (Resuelta el 2026-12-07 para las plazas: ver «Decisión del equipo»; no así para las demás preguntas.) Orden de integración: los PR #73 a #82 ya están en `main`. Quedan sin integrar los commits de la rama `gestion/orden-cientifico-fases` (`bad4db5`, `bcbe7af` y `7d5daa8`, la matriz de potencial de PLAN.md) y este PR. ¿En qué orden?
 
 ## 11. Discrepancias entre PLAN.md y las fuentes primarias
 
