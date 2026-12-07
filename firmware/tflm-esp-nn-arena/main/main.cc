@@ -574,6 +574,16 @@ bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
 }
 
 bool Asigna(const tflite::Model* modelo, const Resolver& r, size_t bytes) {
+  // La arena se pone a cero antes de cada prueba. Si AllocateTensors() falla a mitad de
+  // PrepareNodeAndRegistrationDataFromFlatbuffer(), las entradas restantes de
+  // node_and_registrations, que AllocateNodeAndRegistrations() no inicializa
+  // (micro_allocator.cc:780-790), conservan bytes de usos anteriores de la arena.
+  // ~MicroInterpreter() llama entonces a FreeSubgraphs() (micro_interpreter.cc:83-85),
+  // que desreferencia registration->free sobre esa basura (micro_interpreter_graph.cc:228):
+  // LoadProhibited con colabnas-k2-c3 y 1024 B. Con ceros, registration == nullptr y
+  // FreeSubgraphs() salta el nodo. El resultado de AllocateTensors() no depende del
+  // contenido previo de la arena, solo de su tamaño.
+  memset(g_arena, 0, bytes);
   tflite::MicroInterpreter it(modelo, r, g_arena, bytes);
   return it.AllocateTensors() == kTfLiteOk;
 }
