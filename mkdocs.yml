@@ -68,6 +68,7 @@ nav:
           - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
+          - "Fase I de Nano-U: análisis por dimensiones": model-analysis/fase1-nanou.md
           - Protocolo de los experimentos físicos F1-F4: model-analysis/protocolo-experimentos-fisicos.md
           - Cola persistente y temporal del arena de TFLM: model-analysis/arena-tflm-persistente.md
           - Arena de TFLM con ESP-NN en QEMU y ESP32-S3: model-analysis/mcu-arena-tflm-esp32s3.md
