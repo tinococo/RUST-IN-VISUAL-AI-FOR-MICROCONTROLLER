@@ -1,0 +1,265 @@
+# esp_nn_max_pool_s8_esp32s3_run/_rows enlazados en el firmware medido (tmp-mcu/fase1-3chan/b-nanou, app sha256 b6aaea62...; ELF sha256 9920f097...).
+# ESP-NN 9f16d67, src/pooling/esp_nn_max_pool_s8_esp32s3.S. Rutas de Nano-U: C=4 2x2 -> .Lk2c4; C=8 2x2 -> genérica .Lc8; C=16 ventana 3x2 alineada -> genérica de 128 bits (.Lc16).
+## Despacho
+420475ac <esp_nn_max_pool_s8_esp32s3_run>:
+420475ac:	entry	a1, 32
+420475af:	l32i.n	a8, a2, 16
+420475b1:	mull	a9, a6, a8
+420475b4:	l32i.n	a15, a2, 24
+420475b6:	sub	a9, a15, a9
+420475b9:	addi	a10, a8, -8
+420475bc:	addi	a15, a2, 28
+420475bf:	ee.vldbc.8.ip	q6, a15, 1
+420475c2:	ee.vldbc.8	q7, a15
+420475c5:	bne	a6, a7, 420475e9 <esp_nn_max_pool_s8_esp32s3_run+0x3d>
+420475c8:	bnei	a6, 2, 420475d5 <esp_nn_max_pool_s8_esp32s3_run+0x29>
+420475cb:	l32i.n	a14, a2, 32
+420475cd:	bnez	a14, 42047706 <esp_nn_max_pool_s8_esp32s3_run+0x15a>
+420475d0:	l32i.n	a14, a2, 12
+420475d2:	bnez	a14, 42047a67 <esp_nn_max_pool_s8_esp32s3_run+0x4bb>
+420475d5:	bnei	a6, 3, 420475e9 <esp_nn_max_pool_s8_esp32s3_run+0x3d>
+420475d8:	l32i.n	a14, a2, 12
+420475da:	srli	a15, a14, 2
+420475dd:	bnez	a15, 42047b04 <esp_nn_max_pool_s8_esp32s3_run+0x558>
+420475e0:	bnez	a14, 420477c8 <esp_nn_max_pool_s8_esp32s3_run+0x21c>
+420475e3:	l32i	a14, a2, 32
+420475e6:	bnez	a14, 4204782d <esp_nn_max_pool_s8_esp32s3_run+0x281>
+420475e9:	l32i.n	a14, a2, 32
+420475eb:	extui	a15, a3, 0, 4
+420475ee:	bnez	a14, 42047918 <esp_nn_max_pool_s8_esp32s3_run+0x36c>
+## Genérica (C=8): bloques n32/n16/n8/n4 y avance de píxel
+420475f1 <esp_nn_max_pool_s8_esp32s3_run+0x45>:
+420475f1:	mov.n	a11, a3
+420475f3:	l32i	a14, a2, 0
+420475f6:	beqz	a14, 4204763e <esp_nn_max_pool_s8_esp32s3_run+0x92>
+420475f9:	addi	a15, a8, -24
+420475fc:	mov.n	a12, a11
+420475fe:	mov.n	a13, a7
+42047600:	ee.orq	q0, q6, q6
+42047603:	ee.orq	q3, q6, q6
+42047606:	loopnez	a6, 4204761b <esp_nn_max_pool_s8_esp32s3_run+0x6f>
+42047609:	ee.vld.l.64.ip	q1, a12, 8
+4204760c:	ee.vld.h.64.ip	q1, a12, 8
+4204760f:	ee.vld.l.64.ip	q2, a12, 8
+42047612:	ee.vld.h.64.xp	q2, a12, a15
+42047615:	ee.vmax.s8	q0, q0, q1
+42047618:	ee.vmax.s8	q3, q3, q2
+4204761b:	add.n	a12, a12, a9
+4204761d:	addi	a13, a13, -1
+42047620:	bnez	a13, 42047606 <esp_nn_max_pool_s8_esp32s3_run+0x5a>
+42047623:	ee.vmin.s8	q0, q0, q7
+42047626:	ee.vmin.s8	q3, q3, q7
+42047629:	ee.vst.l.64.ip	q0, a4, 8
+4204762c:	ee.vst.h.64.ip	q0, a4, 8
+4204762f:	ee.vst.l.64.ip	q3, a4, 8
+42047632:	ee.vst.h.64.ip	q3, a4, 8
+42047635:	addi	a11, a11, 32
+42047638:	addi	a14, a14, -1
+4204763b:	bnez	a14, 420475fc <esp_nn_max_pool_s8_esp32s3_run+0x50>
+4204763e:	l32i.n	a14, a2, 4
+42047640:	beqz.n	a14, 4204766a <esp_nn_max_pool_s8_esp32s3_run+0xbe>
+42047642:	mov.n	a12, a11
+42047644:	mov.n	a13, a7
+42047646:	ee.orq	q0, q6, q6
+42047649:	loopnez	a6, 42047655 <esp_nn_max_pool_s8_esp32s3_run+0xa9>
+4204764c:	ee.vld.l.64.ip	q1, a12, 8
+4204764f:	ee.vld.h.64.xp	q1, a12, a10
+42047652:	ee.vmax.s8	q0, q0, q1
+42047655:	add	a12, a12, a9
+42047658:	addi	a13, a13, -1
+4204765b:	bnez	a13, 42047649 <esp_nn_max_pool_s8_esp32s3_run+0x9d>
+4204765e:	ee.vmin.s8	q0, q0, q7
+42047661:	ee.vst.l.64.ip	q0, a4, 8
+42047664:	ee.vst.h.64.ip	q0, a4, 8
+42047667:	addi	a11, a11, 16
+4204766a:	l32i.n	a14, a2, 8
+4204766c:	beqz.n	a14, 4204768e <esp_nn_max_pool_s8_esp32s3_run+0xe2>
+4204766e:	mov.n	a12, a11
+42047670:	mov.n	a13, a7
+42047672:	ee.orq	q0, q6, q6
+42047675:	loopnez	a6, 4204767e <esp_nn_max_pool_s8_esp32s3_run+0xd2>
+42047678:	ee.vld.l.64.xp	q1, a12, a8
+4204767b:	ee.vmax.s8	q0, q0, q1
+4204767e:	add.n	a12, a12, a9
+42047680:	addi.n	a13, a13, -1
+42047682:	bnez	a13, 42047675 <esp_nn_max_pool_s8_esp32s3_run+0xc9>
+42047685:	ee.vmin.s8	q0, q0, q7
+42047688:	ee.vst.l.64.ip	q0, a4, 8
+4204768b:	addi	a11, a11, 8
+4204768e:	l32i.n	a14, a2, 12
+42047690:	beqz	a14, 420476f9 <esp_nn_max_pool_s8_esp32s3_run+0x14d>
+42047693:	addi	a15, a8, -4
+42047696:	bltui	a14, 2, 420476d6 <esp_nn_max_pool_s8_esp32s3_run+0x12a>
+42047699:	mov.n	a12, a11
+4204769b:	or	a13, a7, a7
+4204769e:	ee.orq	q0, q6, q6
+420476a1:	ee.orq	q3, q6, q6
+420476a4:	nop.n
+420476a6:	loopnez	a6, 420476b5 <esp_nn_max_pool_s8_esp32s3_run+0x109>
+420476a9:	ee.vldbc.32.ip	q1, a12, 4
+420476ac:	ee.vldbc.32.xp	q2, a12, a15
+420476af:	ee.vmax.s8	q0, q0, q1
+420476b2:	ee.vmax.s8	q3, q3, q2
+420476b5:	add.n	a12, a12, a9
+420476b7:	addi.n	a13, a13, -1
+420476b9:	bnez	a13, 420476a4 <esp_nn_max_pool_s8_esp32s3_run+0xf8>
+420476bc:	ee.vmin.s8	q0, q0, q7
+420476bf:	ee.vmin.s8	q3, q3, q7
+420476c2:	ee.movi.32.a	q0, a12, 0
+420476c5:	s32i.n	a12, a4, 0
+420476c7:	ee.movi.32.a	q3, a12, 0
+420476ca:	s32i.n	a12, a4, 4
+420476cc:	addi.n	a4, a4, 8
+420476ce:	addi.n	a11, a11, 8
+420476d0:	addi	a14, a14, -2
+420476d3:	j	42047696 <esp_nn_max_pool_s8_esp32s3_run+0xea>
+420476d6:	mov.n	a12, a11
+420476d8:	mov.n	a13, a7
+420476da:	ee.orq	q0, q6, q6
+420476dd:	loopnez	a6, 420476e6 <esp_nn_max_pool_s8_esp32s3_run+0x13a>
+420476e0:	ee.vldbc.32.xp	q1, a12, a8
+420476e3:	ee.vmax.s8	q0, q0, q1
+420476e6:	add.n	a12, a12, a9
+420476e8:	addi.n	a13, a13, -1
+420476ea:	bnez	a13, 420476dd <esp_nn_max_pool_s8_esp32s3_run+0x131>
+420476ed:	ee.vmin.s8	q0, q0, q7
+420476f0:	ee.movi.32.a	q0, a15, 0
+420476f3:	s32i.n	a15, a4, 0
+420476f5:	addi.n	a4, a4, 4
+420476f7:	addi.n	a11, a11, 4
+420476f9:	l32i.n	a15, a2, 20
+420476fb:	add.n	a3, a3, a15
+420476fd:	addi.n	a5, a5, -1
+420476ff:	bnez	a5, 420475f1 <esp_nn_max_pool_s8_esp32s3_run+0x45>
+42047702:	retw.n
+## .Lk2c4 (C=4, 2x2)
+4204778c <esp_nn_max_pool_s8_esp32s3_run+0x1e0>:
+4204778c:	l32i.n	a9, a2, 24
+4204778e:	l32i.n	a11, a2, 20
+42047790:	movi.n	a6, 4
+42047792:	sub	a6, a6, a8
+42047795:	mov.n	a12, a3
+42047797:	add.n	a13, a3, a9
+42047799:	loopnez	a14, 420477be <esp_nn_max_pool_s8_esp32s3_run+0x212>
+4204779c:	ee.vldbc.32.xp	q0, a12, a8
+4204779f:	ee.vldbc.32.xp	q1, a12, a6
+420477a2:	ee.vldbc.32.xp	q2, a13, a8
+420477a5:	ee.vmax.s8	q0, q0, q1
+420477a8:	ee.vldbc.32.xp	q3, a13, a6
+420477ab:	ee.vmax.s8	q0, q0, q2
+420477ae:	ee.vmax.s8	q0, q0, q6
+420477b1:	ee.vmax.s8	q0, q0, q3
+420477b4:	ee.vmin.s8	q0, q0, q7
+420477b7:	ee.movi.32.a	q0, a7, 0
+420477ba:	s32i.n	a7, a4, 0
+420477bc:	addi.n	a4, a4, 4
+420477be:	add.n	a3, a3, a11
+420477c0:	addi.n	a5, a5, -1
+420477c2:	bnez	a5, 42047795 <esp_nn_max_pool_s8_esp32s3_run+0x1e9>
+420477c5:	retw.n
+## Genérica de 128 bits (C=16)
+42047918 <esp_nn_max_pool_s8_esp32s3_run+0x36c>:
+42047918:	bnez	a15, 420475f1 <esp_nn_max_pool_s8_esp32s3_run+0x45>
+4204791b:	addi	a15, a8, -16
+4204791e:	addi	a10, a8, -48
+42047921:	mov.n	a11, a3
+42047923:	l32i	a14, a2, 0
+42047926:	bltui	a14, 2, 42047992 <esp_nn_max_pool_s8_esp32s3_run+0x3e6>
+42047929:	or	a12, a11, a11
+4204792c:	or	a13, a7, a7
+4204792f:	ee.orq	q0, q6, q6
+42047932:	ee.orq	q1, q6, q6
+42047935:	ee.orq	q2, q6, q6
+42047938:	ee.orq	q3, q6, q6
+4204793b:	ee.orq	q4, q6, q6
+4204793e:	ee.orq	q5, q6, q6
+42047941:	loopnez	a6, 42047956 <esp_nn_max_pool_s8_esp32s3_run+0x3aa>
+42047944:	ee.vmax.s8.ld.incp	q1, a12, q4, q4, q1
+42047948:	ee.vmax.s8.ld.incp	q2, a12, q5, q5, q2
+4204794c:	ee.vmax.s8.ld.incp	q1, a12, q0, q0, q1
+42047950:	ee.vmax.s8	q3, q3, q2
+42047953:	ee.vld.128.xp	q2, a12, a10
+42047956:	add.n	a12, a12, a9
+42047958:	addi.n	a13, a13, -1
+4204795a:	bnez	a13, 42047941 <esp_nn_max_pool_s8_esp32s3_run+0x395>
+4204795d:	ee.vmax.s8	q4, q4, q1
+42047960:	ee.vmax.s8	q5, q5, q2
+42047963:	ee.vmin.s8	q0, q0, q7
+42047966:	ee.vmin.s8	q3, q3, q7
+42047969:	ee.vmin.s8	q4, q4, q7
+4204796c:	ee.vmin.s8	q5, q5, q7
+4204796f:	ee.vst.l.64.ip	q0, a4, 8
+42047972:	ee.vst.h.64.ip	q0, a4, 8
+42047975:	ee.vst.l.64.ip	q3, a4, 8
+42047978:	ee.vst.h.64.ip	q3, a4, 8
+4204797b:	ee.vst.l.64.ip	q4, a4, 8
+4204797e:	ee.vst.h.64.ip	q4, a4, 8
+42047981:	ee.vst.l.64.ip	q5, a4, 8
+42047984:	ee.vst.h.64.ip	q5, a4, 8
+42047987:	addi	a11, a11, 64
+4204798a:	addi	a14, a14, -2
+4204798d:	j	42047926 <esp_nn_max_pool_s8_esp32s3_run+0x37a>
+42047992 <esp_nn_max_pool_s8_esp32s3_run+0x3e6>:
+42047992:	beqz	a14, 420479d6 <esp_nn_max_pool_s8_esp32s3_run+0x42a>
+42047995:	mov.n	a12, a11
+42047997:	mov.n	a13, a7
+42047999:	ee.orq	q0, q6, q6
+4204799c:	ee.orq	q1, q6, q6
+4204799f:	ee.orq	q2, q6, q6
+420479a2:	ee.orq	q3, q6, q6
+420479a5:	loopnez	a6, 420479b2 <esp_nn_max_pool_s8_esp32s3_run+0x406>
+420479a8:	ee.vmax.s8.ld.incp	q1, a12, q0, q0, q1
+420479ac:	ee.vmax.s8	q3, q3, q2
+420479af:	ee.vld.128.xp	q2, a12, a15
+420479b2:	add	a12, a12, a9
+420479b5:	addi	a13, a13, -1
+420479b8:	bnez	a13, 420479a5 <esp_nn_max_pool_s8_esp32s3_run+0x3f9>
+420479bb:	ee.vmax.s8	q0, q0, q1
+420479be:	ee.vmax.s8	q3, q3, q2
+420479c1:	ee.vmin.s8	q0, q0, q7
+420479c4:	ee.vmin.s8	q3, q3, q7
+420479c7:	ee.vst.l.64.ip	q0, a4, 8
+420479ca:	ee.vst.h.64.ip	q0, a4, 8
+420479cd:	ee.vst.l.64.ip	q3, a4, 8
+420479d0:	ee.vst.h.64.ip	q3, a4, 8
+420479d3:	addi	a11, a11, 32
+420479d6:	l32i.n	a14, a2, 4
+420479d8:	beqz.n	a14, 420479fa <esp_nn_max_pool_s8_esp32s3_run+0x44e>
+420479da:	mov.n	a12, a11
+420479dc:	mov.n	a13, a7
+420479de:	ee.orq	q0, q6, q6
+420479e1:	loopnez	a6, 420479ea <esp_nn_max_pool_s8_esp32s3_run+0x43e>
+420479e4:	ee.vld.128.xp	q1, a12, a8
+420479e7:	ee.vmax.s8	q0, q0, q1
+420479ea:	add.n	a12, a12, a9
+420479ec:	addi.n	a13, a13, -1
+420479ee:	bnez	a13, 420479e1 <esp_nn_max_pool_s8_esp32s3_run+0x435>
+420479f1:	ee.vmin.s8	q0, q0, q7
+420479f4:	ee.vst.l.64.ip	q0, a4, 8
+420479f7:	ee.vst.h.64.ip	q0, a4, 8
+420479fa:	l32i.n	a14, a2, 20
+420479fc:	add.n	a3, a3, a14
+420479fe:	addi.n	a5, a5, -1
+42047a00:	bnez	a5, 42047921 <esp_nn_max_pool_s8_esp32s3_run+0x375>
+42047a03:	retw.n
+## _rows
+42047c04 <esp_nn_max_pool_s8_esp32s3_rows>:
+42047c04:	entry	a1, 32
+42047c07:	l32i.n	a8, a2, 44
+42047c09:	s32i	a8, a2, 48
+42047c0c:	mov.n	a10, a2
+42047c0e:	mov.n	a11, a3
+42047c10:	mov.n	a12, a4
+42047c12:	mov.n	a13, a5
+42047c14:	mov.n	a14, a6
+42047c16:	or	a15, a7, a7
+42047c19:	call8	420475ac <esp_nn_max_pool_s8_esp32s3_run>
+42047c1c:	l32i.n	a8, a2, 36
+42047c1e:	add.n	a3, a3, a8
+42047c20:	l32i.n	a8, a2, 40
+42047c22:	add.n	a4, a4, a8
+42047c24:	l32i.n	a8, a2, 48
+42047c26:	addi.n	a8, a8, -1
+42047c28:	s32i.n	a8, a2, 48
+42047c2a:	bnez	a8, 42047c0c <esp_nn_max_pool_s8_esp32s3_rows+0x8>
+42047c2d:	retw.n
