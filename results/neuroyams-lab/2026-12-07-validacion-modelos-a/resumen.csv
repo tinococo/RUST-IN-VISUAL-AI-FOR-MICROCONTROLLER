@@ -1,0 +1,14 @@
+modelo,fuente,sha256_contrato,sha256_identidad_coincide,forma_entrada,dtype_entrada,forma_salida,dtype_salida,casos,casos_identicos,bytes_distintos_total,todo_identico,repeticiones,ciclos_invoke_mediana,ciclos_invoke_min,ciclos_invoke_max,arena_bytes
+colabnas-k2-c3,tensores_wv_colabnas,c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc,True,"[1, 50, 50, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,945248,943792,1105741,18188
+colabnas-k4-c5,tensores_wv_colabnas,8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3,True,"[1, 50, 50, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,1204531,1203372,1416117,31260
+colabnas-k8-c5,tensores_wv_colabnas,19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d,True,"[1, 50, 50, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,1720302,1716321,2101440,49660
+wv-anas-benalla,tensores_wv_colabnas,7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c,True,"[1, 50, 50, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,4447103,4425088,4856562,53484
+wv-apighetti,tensores_wv_colabnas,76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c,True,"[1, 50, 50, 3]",uint8,"[1, 1]",uint8,8,8,0,True,5,10405153,10403715,10597594,48444
+wv-benx13,tensores_wv_colabnas,d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e,True,"[1, 48, 48, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,7255837,7236012,7652061,107612
+wv-mohammad-hallaq,tensores_wv_colabnas,cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a,True,"[1, 80, 80, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,13073575,13069353,13316415,133372
+wv-samy,tensores_wv_colabnas,318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6,True,"[1, 80, 80, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,3408387,3406893,3835233,77356
+wv-ymac,tensores_wv_colabnas,6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446,True,"[1, 50, 50, 3]",uint8,"[1, 2]",uint8,8,8,0,True,5,5299143,5298153,5482780,34092
+nanou-tinyagri,nanou_tinyagri,49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519,True,"[1, 60, 80, 3]",int8,"[1, 60, 80, 1]",int8,181,181,0,True,5,25460459,25458552,25673223,161756
+mcunet-in0,humo_ceros,4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8,True,"[1, 48, 48, 3]",int8,"[1, 1000]",int8,1,1,0,True,5,13029730,13028497,13212411,164044
+micronets-vww2-oficial,humo_ceros,0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c,True,"[1, 50, 50, 1]",int8,"[1, 2]",int8,1,1,0,True,5,12708624,12701199,12852264,107420
+person-detect-tflm,humo_ceros,808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d,True,"[1, 96, 96, 1]",int8,"[1, 2]",int8,1,1,0,True,5,8407504,8406571,8620558,101020

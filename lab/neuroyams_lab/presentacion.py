@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import cv2
 import numpy as np
 
 from .comparacion import clasificar, comparar
@@ -61,6 +62,107 @@ def filas_clasificacion(salida, contrato, k: int = 5) -> list[dict]:
     if forma and int(np.prod(forma)) != np.asarray(salida).size:
         return []
     return clasificar(salida, contrato, k)
+
+
+# ---------------------------------------------------------------- salida binaria con umbral
+UMBRAL_BINARIA = 0.5
+
+
+def decision_binaria(salida, contrato) -> dict | None:
+    """Tipo `binaria_umbral` (una sola salida): `p = q/255` sobre el valor crudo y umbral 0,5.
+
+    Es la regla del `test.py` de Wake Vision (`pred / 255. >= .5`, líneas 99-100): no
+    descuantiza, así que `p` no es necesariamente una probabilidad calibrada.
+    """
+    if salida is None or contrato is None or contrato.salida.get("tipo") != "binaria_umbral":
+        return None
+    v = np.asarray(salida).reshape(-1)
+    if v.size != 1:
+        return None
+    umbral = float(contrato.salida.get("umbral", UMBRAL_BINARIA))
+    p = float(v[0]) / 255.0
+    idx = 1 if p >= umbral else 0
+    etq = contrato.salida.get("etiquetas") or ["clase 0", "clase 1"]
+    return {"q": int(v[0]), "probabilidad": p, "umbral": umbral, "indice": idx, "etiqueta": etq[idx],
+            "regla": "p = q/255 sobre el valor uint8 crudo; decisión p >= umbral"}
+
+
+# ---------------------------------------------------------------- segmentación
+def mascara_segmentacion(salida, contrato) -> np.ndarray | None:
+    """Máscara booleana HxW: `q > punto_cero` (sigmoide > 0,5), como `predictor.py` de Nano-U."""
+    if salida is None or contrato is None or contrato.salida.get("tipo") != "segmentacion":
+        return None
+    a = np.asarray(salida)
+    forma = contrato.salida.get("forma")
+    if forma and list(a.shape) != list(forma):
+        return None
+    return (a.reshape(a.shape[-3:-1] if a.ndim >= 3 else a.shape).astype(np.int32)
+            > int(contrato.salida["punto_cero"]))
+
+
+def resumen_segmentacion(salida, contrato) -> dict | None:
+    m = mascara_segmentacion(salida, contrato)
+    if m is None:
+        return None
+    n = int(m.sum())
+    return {"alto": int(m.shape[0]), "ancho": int(m.shape[1]), "primer_plano_pixeles": n,
+            "pixeles": int(m.size), "porcentaje_primer_plano": 100.0 * n / m.size,
+            "regla": contrato.salida.get("regla_mascara", "q > punto_cero")}
+
+
+def superponer_mascara(imagen: np.ndarray, mascara: np.ndarray, alfa: float = 0.5,
+                       lado_max: int = 320, color=(255, 0, 0)) -> np.ndarray:
+    """Imagen original reescalada a la proporción de la máscara, con la máscara encima.
+
+    La imagen se reduce con `INTER_AREA` al tamaño de la máscara (solo para mostrar) y se
+    amplía por un factor entero; la máscara se amplía por vecino más cercano para conservar
+    sus píxeles. `imagen` es RGB uint8.
+    """
+    h, w = mascara.shape
+    k = max(1, lado_max // max(h, w))
+    base = cv2.resize(np.ascontiguousarray(imagen), (w * k, h * k),
+                      interpolation=cv2.INTER_AREA if imagen.shape[0] > h * k else cv2.INTER_LINEAR)
+    m = np.repeat(np.repeat(mascara, k, axis=0), k, axis=1)
+    out = base.astype(np.float32)
+    out[m] = (1 - alfa) * out[m] + alfa * np.array(color, np.float32)
+    return np.clip(np.rint(out), 0, 255).astype(np.uint8)
+
+
+def lineas_segmentacion(r: dict | None) -> list[str]:
+    if r is None:
+        return ["Sin segmentación."]
+    return [f"Máscara {r['alto']}×{r['ancho']} · primer plano: {r['primer_plano_pixeles']} de "
+            f"{r['pixeles']} píxeles ({r['porcentaje_primer_plano']:.2f} %)",
+            f"Regla: {r['regla']}",
+            "El significado semántico del primer plano lo define el dataset de entrenamiento; "
+            "no se interpreta aquí."]
+
+
+# ---------------------------------------------------------------- resumen para el modo continuo
+def resumen_salida(salida, contrato) -> dict:
+    """Resumen corto y serializable de una salida, según el tipo del contrato.
+
+    `texto` es lo que se superpone al cuadro; los campos numéricos van al CSV del modo continuo.
+    """
+    if salida is None or contrato is None:
+        return {"tipo": "tensor", "texto": "sin modelo: tensor tal cual" if contrato is None else "sin salida"}
+    tipo = contrato.salida.get("tipo")
+    if tipo == "segmentacion":
+        r = resumen_segmentacion(salida, contrato)
+        if r:
+            return {"tipo": tipo, "texto": f"primer plano {r['porcentaje_primer_plano']:.1f} %",
+                    "porcentaje_primer_plano": r["porcentaje_primer_plano"]}
+    elif tipo == "binaria_umbral":
+        d = decision_binaria(salida, contrato)
+        if d:
+            return {"tipo": tipo, "texto": f"{d['etiqueta']} p={d['probabilidad']:.3f} (umbral {d['umbral']})",
+                    "etiqueta": d["etiqueta"], "probabilidad": d["probabilidad"]}
+    elif tipo == "clasificacion":
+        f = filas_clasificacion(salida, contrato, 1)
+        if f:
+            return {"tipo": tipo, "texto": f"{f[0]['etiqueta']} p={f[0]['probabilidad']:.3f}",
+                    "etiqueta": f[0]["etiqueta"], "probabilidad": f[0]["probabilidad"]}
+    return {"tipo": tipo or "tensor", "texto": f"tensor {np.asarray(salida).dtype}{list(np.shape(salida))}"}
 
 
 # ---------------------------------------------------------------- métricas del dispositivo
@@ -181,6 +283,8 @@ def analisis_resultado(res, x, contrato, identidad: dict | None, modo: str, host
         except Exception as e:  # noqa: BLE001 - se informa al usuario, la ejecución no se pierde
             comp = {"error": f"{type(e).__name__}: {e}"}
     return {"clasificacion": filas_clasificacion(res.salida, contrato),
+            "binaria": decision_binaria(res.salida, contrato),
+            "segmentacion": resumen_segmentacion(res.salida, contrato),
             "aviso_preprocesado": aviso_preprocesado(contrato),
             "metricas_dispositivo": metricas_dispositivo(res, identidad, modo) if es_disp else None,
             "por_operador": filas_por_operador(res.por_operador) if es_disp else [],

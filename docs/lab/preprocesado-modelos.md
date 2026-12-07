@@ -136,6 +136,38 @@ La versión 21.08 (`UseCaseHandler.cc:101-104` y `:163-171`) usaba `ConvertImgTo
 
 **Salida.** Ya incluye softmax: escala 1/256, de modo que `prob = (q + 128)/256`. El índice de persona es el 1.
 
+## 4. Wake Vision, ColabNAS y Nano-U (2026-12-07)
+
+**Contratos:** `lab/modelos/{colabnas-k2-c3,colabnas-k4-c5,colabnas-k8-c5,wv-anas-benalla,wv-apighetti,wv-benx13,wv-mohammad-hallaq,wv-samy,wv-ymac,nanou-tinyagri,nanou-botanicgarden}.json`, generados con `lab/herramientas/generar_contratos_wv_nanou.py`. Forma, dtype, escala, punto cero, bytes y SHA-256 se leen del `.tflite` con TF 2.15.1; el preprocesado **no** se deduce de la cuantización.
+
+### 4.1. Wake Vision y ColabNAS (nivel A para la evaluación del zoo)
+
+Fuente: `upstream/Wake_Vision/model_zoo/test.py` (commit `bab1ce4`).
+
+1. RGB: el `color_mode` de cada bloque es `rgb` (`:31-35` ColabNAS k·c, `:37-39` ymac, `:41-43` samy, `:45-47` anas_benalla, `:49-51` mohammad_hallaq, `:53-55` apighetti, `:57-59` benx13). Tamaños: 50×50, salvo samy y mohammad_hallaq (80×80) y benx13 (48×48).
+2. `image_dataset_from_directory(..., image_size)` (`:65-74`) redimensiona sin conservar la proporción con `tf.image.resize` bilineal, en float y sin antialias. En la app es `redimension: "bilineal_tf"`.
+3. `image / escala + punto_cero` y cast a uint8, que trunca (`:87-90`). Todas las entradas tienen escala 1 (en `wv-apighetti`, 1,0000001) y punto cero 0, así que el tensor es 0..255. Con la escala de `wv-apighetti`, 255 pasa a 254.
+4. Salida: argmax si hay 2 elementos (`:94-98`); si hay 1, `p/255 >= 0,5` sobre el valor uint8 **crudo** (`:99-100`), tipo `binaria_umbral`. Ese `p` no usa la escala ni el punto cero de la salida (0,00518 y 62 en `wv-apighetti`): es la regla del script, no una probabilidad calibrada.
+5. Repetido en `scripts/vision/evaluar_wake_vision.py`, protocolo `zoo`.
+6. **Etiquetas:** persona = 1. `cleanlab_dataset_prep.py:23` define `{0: "no_person", 1: "person"}` y `data_filters.py:119` usa `person == 1`; `image_dataset_from_directory` ordena las carpetas alfabéticamente. Los directorios de test no están en el repositorio, así que su nombre es nivel C (`etiquetas/PROCEDENCIA.md`).
+
+Limitaciones: es el preprocesado de **evaluación**; el de entrenamiento no se consultó. `test.py` nombra `0_wv_quality_anas_benalla.tflite` (`:47`), distinto del archivo del zoo.
+
+### 4.2. Nano-U (nivel A, protocolo replicado)
+
+Fuentes: `scripts/vision/evaluar_nanou_tinyagri.py` (`cargar` `:76-84`, cuantización `:138`, máscara `:149`) y `docs/model-analysis/fase1-nanou.md` §5.1, que citan `src/nanou/data.py:250-266`, `config/base.yaml:79-82` y `predictor.py:131-155`.
+
+1. RGB y redimensión con Pillow BILINEAR a 80×60 sobre uint8. Es lo que hace la preparación del dataset de los autores (`src/nanou/fetch.py:183-200` de `db997ca`, replicado en `descargar_tinyagri_nanou.py:149`), que guarda la imagen reducida en PNG. El `tf.image.resize` posterior de la evaluación actúa sobre una imagen que ya mide 60×80, así que es la identidad. Contrato: `redimension: "bilineal_pil"`.
+2. `/255` y después `(x−0,5)/0,5`, en float32 y en ese orden (`normalizacion_previa`).
+3. `q = clip(round(x/escala) + punto_cero, −128, 127)` con redondeo al par.
+4. Salida: máscara `q > punto_cero` (equivale a sigmoide > 0,5), tipo `segmentacion`.
+
+**Verificación (2026-12-07):** desde las 181 imágenes originales de test de TinyAgri (MIT; cultivos, sin personas), el preprocesado del LAB da **los mismos tensores INT8** que `evaluar_nanou_tinyagri.py` (PR #80): 181/181 idénticos, 0 valores distintos. Con eso también queda comprobado que Pillow 11.3.0 (LAB) y 12.3.0 (el pin de Nano-U) dan el mismo BILINEAR en estas imágenes. El dataset queda fuera del repositorio, así que esta verificación no forma parte de pytest.
+
+### 4.3. `bilineal_tf` frente a TF
+
+Implementación en numpy de `ResizeBilinear` de TF2 (centros a medio píxel, sin antialias, float32, interpolación horizontal y luego vertical). Verificada con TF 2.15.1 en 24 imágenes sintéticas (ruido, degradados, bloques y valores extremos; tamaños 37×53 a 480×640): 0 diferencias en 1 152 288 valores float y 0 en los tensores finales de los contratos (24 imágenes cada uno). Hoy la usan los 9 contratos de Wake Vision y ColabNAS; Nano-U pasó a `bilineal_pil` (§4.2). Referencias guardadas en `lab/pruebas/fixtures/bilineal_tf.npz`. Solo se probó con TF 2.15.1 en CPU y RGB.
+
 ## Tabla de evidencia
 
 | # | Afirmación | Nivel | Fuente |

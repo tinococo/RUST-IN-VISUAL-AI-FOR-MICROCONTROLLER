@@ -1,0 +1,92 @@
+{
+  "id": "nanou-botanicgarden",
+  "nombre": "Nano-U (entrenado en Botanic Garden)",
+  "familia": "Nano-U",
+  "paper": null,
+  "ruta": "upstream/Nano-U/models/BotanicGarden/nanou.tflite",
+  "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+  "bytes": 34136,
+  "entrada": {
+    "forma": [
+      1,
+      60,
+      80,
+      3
+    ],
+    "dtype": "int8",
+    "escala": 0.007843137718737125,
+    "punto_cero": 0,
+    "bytes": 14400,
+    "color": "RGB",
+    "ajuste": "directo",
+    "redimension": "bilineal_pil",
+    "aritmetica": "float32",
+    "normalizacion_previa": "x/255",
+    "normalizacion": "(x-0.5)/0.5",
+    "normalizacion_origen": "src/nanou/fetch.py:183-200 (Pillow BILINEAR a 80x60, guardado uint8) y scripts/vision/evaluar_nanou_tinyagri.py:76-84 (cargar): /255, tf.image.resize a la misma forma (identidad) y (x-0,5)/0,5; cuantización :138",
+    "estado_preprocesado": "evaluacion_oficial_replicada",
+    "nivel_evidencia": {
+      "color": "A (decode_png channels=3; evaluar_nanou_tinyagri.py:77)",
+      "redimension": "A (upstream Nano-U db997ca, src/nanou/fetch.py:183-200: Image.resize((80, 60), BILINEAR) sobre RGB y guardado en PNG uint8; replicado en scripts/vision/descargar_tinyagri_nanou.py:149). El tf.image.resize posterior (evaluar_nanou_tinyagri.py:81) actúa sobre una imagen que ya es 60x80 y es la identidad. Nano-U fija pillow~=12.3.0 (pyproject.toml:30) y el LAB usa Pillow 11.3.0. Verificado el 2026-12-07: desde las 181 imágenes originales de test de TinyAgri, el preprocesado del LAB da los mismos tensores INT8 que evaluar_nanou_tinyagri.py (0 valores distintos)",
+      "normalizacion": "A (:78 y :83; MEDIA y DESV 0,5 en :43-44; docs/model-analysis/fase1-nanou.md §5.1 cita src/nanou/data.py:250-266 y config/base.yaml:79-82)",
+      "conversion": "A (:138, np.round = redondeo al par; cita predictor.py:139-143)"
+    },
+    "convencion": "q = clip(rint(x_float32 / escala) + punto_cero, -128, 127), todo en float32"
+  },
+  "salida": {
+    "forma": [
+      1,
+      60,
+      80,
+      1
+    ],
+    "dtype": "int8",
+    "escala": 0.08660414069890976,
+    "punto_cero": -35,
+    "bytes": 4800,
+    "tipo": "segmentacion",
+    "softmax": false,
+    "umbral_probabilidad": 0.5,
+    "regla_mascara": "q > punto_cero (equivale a sigmoide > 0,5)",
+    "etiquetas": [
+      "fondo",
+      "primer plano"
+    ],
+    "evidencia": "A (scripts/vision/evaluar_nanou_tinyagri.py:149, pred_entera = o > z_out; docs/model-analysis/fase1-nanou.md §5.1)"
+  },
+  "validacion": {
+    "estado": "numerica_validada_en_placa_con_firmware_de_medicion; lab_pendiente; semantica_pendiente",
+    "numerica": {
+      "por": "3chan",
+      "pr": 79,
+      "commit_integracion": "5d1a5c6",
+      "firmware": "firmware de medición firmware/tflm-esp-nn-arena (no neuroyams-lab-fw-idf)",
+      "registro": "results/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
+      "referencia": "TFLite 2.15.1 en host, BUILTIN_REF",
+      "f1": {
+        "casos_x_arena_x_arranque": 24,
+        "validos": 24,
+        "identicos": 24,
+        "arranques": 2,
+        "ciclos": 2,
+        "arena": "interna",
+        "fixtures_identicas": "6/6"
+      },
+      "resultado": "salida de la placa idéntica a la referencia en todos los casos de F1 (max_abs_dif 0)"
+    },
+    "lab": {
+      "estado": "pendiente",
+      "nota": "no validado con el firmware del LAB (neuroyams-lab-fw-idf): este modelo no está embebido en él; la aplicación no puede ejecutarlo en el dispositivo hasta entonces"
+    },
+    "semantica": {
+      "estado": "pendiente",
+      "nota": "requiere imágenes etiquetadas y el preprocesado de este contrato"
+    },
+    "por": "3chan (numérica, firmware de medición)",
+    "referencia": null,
+    "motor": "tflm-esp-nn",
+    "tolerancia": "0 (byte a byte)"
+  },
+  "nota": "Máscara de 60x80; su significado semántico lo define el dataset de entrenamiento y no se interpreta aquí. Preprocesado replicado del protocolo oficial (§5.1 de fase1-nanou.md).",
+  "nombre_dispositivo": "nanou-botanicgarden"
+}

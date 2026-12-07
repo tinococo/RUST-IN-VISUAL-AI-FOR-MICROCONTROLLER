@@ -6,6 +6,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QGroupBox, QHBoxLayout, QLabel, QPlainTextEdit, QScrollArea, QSizePolicy,
                                QVBoxLayout, QWidget)
 
+from .. import presentacion as pr
 from ..preprocesado import dequantizar
 from .utilidades import EtiquetaOrigen, pixmap
 
@@ -100,6 +101,12 @@ class VistaSalida(QGroupBox):
                     L.append("(etiquetas no definidas en el contrato)")
                 for i in np.argsort(-real)[:k]:
                     L.append(f"  {etq[i]:>12}: q={int(v[i]):4d}  real={real[i]:.5f}")
+            elif contrato and sal.get("tipo") == "binaria_umbral" and pr.decision_binaria(s, contrato):
+                d = pr.decision_binaria(s, contrato)
+                L.append(f"  {d['etiqueta']}: q={d['q']}  p=q/255={d['probabilidad']:.4f}  umbral {d['umbral']}")
+                L.append("  (regla del test.py de Wake Vision: sin descuantizar)")
+            elif contrato and sal.get("tipo") == "segmentacion" and pr.resumen_segmentacion(s, contrato):
+                L += pr.lineas_segmentacion(pr.resumen_segmentacion(s, contrato))
             else:
                 L.append(np.array2string(s, threshold=200, edgeitems=4))
         if res.tiempos_us:
