@@ -109,13 +109,26 @@ def procesar_imagen(datos, grupos, canales):
     return salida
 
 
+def crear_interprete(ruta, resolvedor):
+    """`defecto`: resolvedor por defecto (con XNNPACK), como test.py. `builtin_ref`:
+    kernels de referencia, un hilo; es el que reproduce bit a bit el ESP32-S3."""
+    if resolvedor == "builtin_ref":
+        return tf.lite.Interpreter(
+            ruta, num_threads=1,
+            experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_REF)
+    return tf.lite.Interpreter(ruta)
+
+
 class ModeloTFLite:
-    def __init__(self, nombre, ruta, protocolos):
+    def __init__(self, nombre, ruta, protocolos, resolvedores=("defecto",)):
         self.nombre, self.ruta = nombre, ruta
-        self.interp = tf.lite.Interpreter(ruta)
-        self.interp.allocate_tensors()
-        self.entrada = self.interp.get_input_details()[0]
-        self.salida = self.interp.get_output_details()[0]
+        self.resolvedores = list(resolvedores)
+        self.interps = {r: crear_interprete(ruta, r) for r in self.resolvedores}
+        for it in self.interps.values():
+            it.allocate_tensors()
+        interp0 = self.interps[self.resolvedores[0]]
+        self.entrada = interp0.get_input_details()[0]
+        self.salida = interp0.get_output_details()[0]
         if self.entrada["dtype"] != np.uint8:
             raise SystemExit(f"{nombre}: entrada {self.entrada['dtype'].__name__}; "
                              "test.py solo cubre entrada uint8")
@@ -123,20 +136,31 @@ class ModeloTFLite:
         self.escala = np.float32(self.entrada["quantization"][0])
         self.zp = np.float32(self.entrada["quantization"][1])
         self.fuera_de_rango = 0
-        self.pred = {p: [] for p in protocolos}  # por lote: int8 (-1 = no decodificada)
+        # por (protocolo, resolvedor) y lote: (int8 con -1 = no decodificada, etiquetas)
+        self.pred = {(p, r): [] for p in protocolos for r in self.resolvedores}
+        # por protocolo y lote: bool, tensor de salida distinto del primer resolvedor (solo si hay varios)
+        self.tdist = {(p, r): [] for p in protocolos for r in self.resolvedores[1:]}
 
     def predecir(self, img):
-        """Réplica de test.py: image/scale + zp, cast uint8 (trunca), argmax o umbral."""
+        """Réplica de test.py: image/scale + zp, cast uint8 (trunca), argmax o umbral.
+
+        Devuelve {resolvedor: (clase, tensor de salida)}; la entrada se prepara una sola vez."""
         x = img / self.escala + self.zp
         if x.min() < 0 or x.max() >= 256:
             self.fuera_de_rango += 1
             x = np.clip(x, 0, 255)
-        self.interp.set_tensor(self.entrada["index"], x.astype(np.uint8)[None])
-        self.interp.invoke()
-        p = self.interp.get_tensor(self.salida["index"])
-        if p.shape[1] > 1:
-            return int(p.argmax())
-        return 1 if (p / 255. >= .5).all() else 0
+        x = x.astype(np.uint8)[None]
+        res = {}
+        for r, it in self.interps.items():
+            it.set_tensor(self.entrada["index"], x)
+            it.invoke()
+            p = it.get_tensor(self.salida["index"]).copy()
+            if p.shape[1] > 1:
+                cl = int(p.argmax())
+            else:
+                cl = 1 if (p / 255. >= .5).all() else 0
+            res[r] = (cl, p)
+        return res
 
 
 def main():
@@ -144,6 +168,8 @@ def main():
     ap.add_argument("--datos", default=DATOS_POR_DEFECTO)
     ap.add_argument("--modelos", default=MODELOS_3CHAN, help="nombres del manifiesto separados por comas")
     ap.add_argument("--protocolos", default="zoo,articulo")
+    ap.add_argument("--resolvedores", default="defecto",
+                    help="lista de `defecto,builtin_ref`; todos se evalúan en la misma pasada")
     ap.add_argument("--limite", type=int, default=None, help="máximo de imágenes (pruebas)")
     ap.add_argument("--salida", default=None)
     ap.add_argument("--manifiesto", default=None)
@@ -153,6 +179,10 @@ def main():
     salida = args.salida or os.path.join(repo, "results/fase1-3chan/exactitud-wake-vision")
     manifiesto = args.manifiesto or os.path.join(repo, "results/inventario-modelos/manifiesto.csv")
     protocolos = args.protocolos.split(",")
+    resolvedores = args.resolvedores.split(",")
+    if not set(resolvedores) <= {"defecto", "builtin_ref"} or len(set(resolvedores)) != len(resolvedores):
+        raise SystemExit("--resolvedores admite `defecto` y `builtin_ref`, sin repetir")
+    multi = resolvedores != ["defecto"]  # solo entonces cambia el esquema de los CSV
     sumas = os.path.join(args.datos, "SHA256SUMS")
     if args.limite is None and not os.path.isfile(sumas):
         raise SystemExit("No existe SHA256SUMS: la descarga no ha terminado; "
@@ -166,12 +196,14 @@ def main():
     cfg_test = leer_config_test_py(os.path.join(UPSTREAM, "model_zoo/test.py"))
     modelos = []
     for n in args.modelos.split(","):
-        modelos.append(ModeloTFLite(n, os.path.join(RAIZ_LAB, filas_man[n]["ruta"]), protocolos))
+        modelos.append(ModeloTFLite(n, os.path.join(RAIZ_LAB, filas_man[n]["ruta"]), protocolos, resolvedores))
     grupos = sorted({(p, m.H, m.W, m.C) for m in modelos for p in protocolos})
     canales = sorted({g[3] for g in grupos})
 
     # Contadores por (modelo, protocolo)
-    cont = {(m.nombre, p): dict(tp=0, fp=0, tn=0, fn=0, nodec=0, etq_inv=0) for m in modelos for p in protocolos}
+    cont = {(m.nombre, p, r): dict(tp=0, fp=0, tn=0, fn=0, nodec=0, etq_inv=0)
+            for m in modelos for p in protocolos for r in resolvedores}
+    t_modelo = {(m.nombre, p): 0.0 for m in modelos for p in protocolos}  # s de predecir (todos los resolvedores)
     n_filas = 0
     t0 = time.time()
     hilos = ThreadPoolExecutor(max_workers=os.cpu_count() or 4)
@@ -187,21 +219,33 @@ def main():
             res = list(hilos.map(lambda d: procesar_imagen(d, grupos, canales), imgs))
             for m in modelos:
                 for p in protocolos:
-                    v = np.full(len(imgs), -1, dtype=np.int8)
-                    c = cont[(m.nombre, p)]
-                    for i, (r, y) in enumerate(zip(res, etqs)):
-                        img = r[(p, m.H, m.W, m.C)]
+                    vs = {r: np.full(len(imgs), -1, dtype=np.int8) for r in resolvedores}
+                    td = {r: np.zeros(len(imgs), dtype=bool) for r in resolvedores[1:]}
+                    cs = {r: cont[(m.nombre, p, r)] for r in resolvedores}
+                    for i, (r_img, y) in enumerate(zip(res, etqs)):
+                        img = r_img[(p, m.H, m.W, m.C)]
                         if y not in (0, 1):
-                            c["etq_inv"] += 1
+                            for c in cs.values():
+                                c["etq_inv"] += 1
                             continue
                         if img is None:
-                            c["nodec"] += 1
+                            for c in cs.values():
+                                c["nodec"] += 1
                             continue
-                        pr = m.predecir(img)
-                        v[i] = pr
-                        c["tp" if (pr, y) == (1, 1) else "fp" if (pr, y) == (1, 0)
-                          else "tn" if (pr, y) == (0, 0) else "fn"] += 1
-                    m.pred[p].append((v, np.array(etqs, dtype=np.int8)))
+                        t1 = time.time()
+                        prs = m.predecir(img)
+                        t_modelo[(m.nombre, p)] += time.time() - t1
+                        for r, (pr, _) in prs.items():
+                            vs[r][i] = pr
+                            cs[r]["tp" if (pr, y) == (1, 1) else "fp" if (pr, y) == (1, 0)
+                                  else "tn" if (pr, y) == (0, 0) else "fn"] += 1
+                        for r in resolvedores[1:]:
+                            td[r][i] = not np.array_equal(prs[r][1], prs[resolvedores[0]][1])
+                    et = np.array(etqs, dtype=np.int8)
+                    for r in resolvedores:
+                        m.pred[(p, r)].append((vs[r], et))
+                    for r in resolvedores[1:]:
+                        m.tdist[(p, r)].append(td[r])
             n_filas += len(imgs)
             if n_filas % 1024 < 128 or parar:
                 print(f"[{time.time() - t0:7.1f}s] filas procesadas: {n_filas}", flush=True)
@@ -213,7 +257,7 @@ def main():
     t_total = time.time() - t0
 
     # exactitud.csv
-    campos = ["modelo", "protocolo", "H", "W", "C", "test_py_H", "test_py_W", "test_py_color",
+    campos = ["modelo", "protocolo"] + (["resolvedor"] if multi else []) + ["H", "W", "C", "test_py_H", "test_py_W", "test_py_color",
               "difiere_de_test_py", "filas_leidas", "n", "aciertos", "exactitud", "wilson95_inf",
               "wilson95_sup", "tp", "fp", "tn", "fn", "no_decodificadas", "etiquetas_invalidas",
               "entradas_fuera_de_rango"]
@@ -233,13 +277,13 @@ def main():
             if dif != "no":
                 desc.append({"modelo": m.nombre, "archivo": base, "tflite": [m.H, m.W, col],
                              "test_py": t, "estado": dif})
-            for p in protocolos:
-                c = cont[(m.nombre, p)]
+            for p, r in [(p, r) for p in protocolos for r in resolvedores]:
+                c = cont[(m.nombre, p, r)]
                 n = c["tp"] + c["fp"] + c["tn"] + c["fn"]
                 ac = c["tp"] + c["tn"]
                 lo, hi = wilson(ac, n)
                 w.writerow(dict(
-                    modelo=m.nombre, protocolo=p, H=m.H, W=m.W, C=m.C,
+                    modelo=m.nombre, protocolo=p, **({"resolvedor": r} if multi else {}), H=m.H, W=m.W, C=m.C,
                     test_py_H=t["image_size"][0] if t else "", test_py_W=t["image_size"][1] if t else "",
                     test_py_color=t["color_mode"] if t else "", difiere_de_test_py=dif,
                     filas_leidas=n_filas, n=n, aciertos=ac,
@@ -256,9 +300,9 @@ def main():
                         "zoo_acierta_articulo_falla", "zoo_falla_articulo_acierta",
                         "cambia_pero_ambos_aciertan_o_fallan"])
             for m in modelos:
-                vz = np.concatenate([a for a, _ in m.pred["zoo"]])
-                va = np.concatenate([a for a, _ in m.pred["articulo"]])
-                y = np.concatenate([b for _, b in m.pred["zoo"]])
+                vz = np.concatenate([a for a, _ in m.pred[("zoo", resolvedores[0])]])
+                va = np.concatenate([a for a, _ in m.pred[("articulo", resolvedores[0])]])
+                y = np.concatenate([b for _, b in m.pred[("zoo", resolvedores[0])]])
                 ok = (vz >= 0) & (va >= 0)
                 dis = ok & (vz != va)
                 n = int(ok.sum())
@@ -266,6 +310,38 @@ def main():
                 w.writerow([m.nombre, n, int(dis.sum()), f"{dis.sum() / n:.6f}" if n else "",
                             int((dis & zc & ~ac_).sum()), int((dis & ~zc & ac_).sum()),
                             int((dis & ~(zc ^ ac_)).sum())])
+
+    # resolvedores.csv: cada resolvedor adicional frente al primero (referencia), por modelo y protocolo
+    if multi and len(resolvedores) > 1:
+        ref = resolvedores[0]
+        with open(os.path.join(salida, "resolvedores.csv"), "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["modelo", "protocolo", "referencia", "comparado", "n_comparables",
+                        "clase_distinta", "referencia_acierta_comparado_falla",
+                        "referencia_falla_comparado_acierta", "clase_distinta_ambos_fallan",
+                        "tensor_distinto", "tensor_distinto_misma_clase", "salida_elementos"])
+            for m in modelos:
+                for p in protocolos:
+                    for r in resolvedores[1:]:
+                        v0 = np.concatenate([a for a, _ in m.pred[(p, ref)]])
+                        v1 = np.concatenate([a for a, _ in m.pred[(p, r)]])
+                        y = np.concatenate([b for _, b in m.pred[(p, ref)]])
+                        td = np.concatenate(m.tdist[(p, r)])
+                        ok = (v0 >= 0) & (v1 >= 0)
+                        dis = ok & (v0 != v1)
+                        c0, c1 = v0 == y, v1 == y
+                        w.writerow([m.nombre, p, ref, r, int(ok.sum()), int(dis.sum()),
+                                    int((dis & c0 & ~c1).sum()), int((dis & ~c0 & c1).sum()),
+                                    int((dis & ~c0 & ~c1).sum()), int((ok & td).sum()),
+                                    int((ok & td & ~dis).sum()), int(m.salida["shape"][-1])])
+
+    # tiempos por modelo y protocolo (solo informativo; no se extrapola a MCU)
+    if multi:
+        with open(os.path.join(salida, "tiempos.csv"), "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["modelo", "protocolo", "resolvedores", "segundos_predecir_total"])
+            for (nm, p), t in t_modelo.items():
+                w.writerow([nm, p, "+".join(resolvedores), f"{t:.1f}"])
 
     # procedencia.json y copia de SHA256SUMS
     sha = {}
@@ -286,6 +362,9 @@ def main():
         "filas_totales_en_parquet": sum(filas_por_parquet.values()),
         "filas_evaluadas": n_filas,
         "limite": args.limite,
+        "resolvedores": {r: ("tf.lite.Interpreter(ruta), resolvedor por defecto con XNNPACK" if r == "defecto" else
+                             "tf.lite.Interpreter(ruta, num_threads=1, experimental_op_resolver_type="
+                             "OpResolverType.BUILTIN_REF)") for r in resolvedores},
         "esquema": {"columnas_usadas": ["image.bytes", "person"], "etiqueta_positiva": "person == 1"},
         "upstream": {"repositorio": "Wake_Vision", "commit": commit},
         "versiones": {"tensorflow": tf.__version__, "pyarrow": pyarrow.__version__,
