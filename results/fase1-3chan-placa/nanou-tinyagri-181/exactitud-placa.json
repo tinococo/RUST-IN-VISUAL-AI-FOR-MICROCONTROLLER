@@ -1,0 +1,34 @@
+{
+ "modelo": "nanou-tinyagri",
+ "imagenes": 181,
+ "registros": [
+  "nanou181__arranque1.txt",
+  "nanou181__arranque2.txt",
+  "nanou181__arranque3.txt"
+ ],
+ "arranques_completos": [
+  1,
+  3
+ ],
+ "arranques_incompletos": [
+  2
+ ],
+ "lineas_caso_sin_discrepancia": true,
+ "todas_las_salidas_identicas_a_builtin_ref": true,
+ "problemas": [],
+ "conteos": {
+  "tp": 403986,
+  "fp": 28595,
+  "fn": 20271,
+  "tn": 415948
+ },
+ "metricas": {
+  "miou": 0.8934812783658623,
+  "iou_frente": 0.8920927808643884,
+  "iou_fondo": 0.8948697758673362,
+  "precision": 0.9338967730898953,
+  "recall": 0.9522199987271865,
+  "f1": 0.942969382777141
+ },
+ "metodo": "salidas de la placa idénticas byte a byte (SHA-256) a BUILTIN_REF en todos los casos, repeticiones y arenas de los arranques completos, y en todas las líneas CASO de los incompletos: la máscara de la placa es la de host y sus recuentos por imagen son los del CSV del PR #80"
+}

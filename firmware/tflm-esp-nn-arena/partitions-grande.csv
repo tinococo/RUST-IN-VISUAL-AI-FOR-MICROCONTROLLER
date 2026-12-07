@@ -1,0 +1,5 @@
+# Tabla para listas de modelos grandes (Fase I de 1chan): aplicación de 15,9 MB
+# en la flash de 16 MB. Nombre,  Tipo, Subtipo, Offset,  Tamaño
+nvs,       data, nvs,     0x9000,  0x6000
+phy_init,  data, phy,     0xf000,  0x1000
+factory,   app,  factory, 0x10000, 0xFF0000

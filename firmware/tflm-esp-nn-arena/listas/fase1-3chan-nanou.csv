@@ -1,0 +1,3 @@
+nombre,modelo,entrada,salida,lote
+nanou-botanicgarden,lab:upstream/Nano-U/models/BotanicGarden/nanou.tflite,results/tinyai-tflite-auditado/nanou-botanicgarden/fixtures/entrada.bin,results/tinyai-tflite-auditado/nanou-botanicgarden/fixtures/salida_tflite.bin,lotes:
+nanou-tinyagri,lab:upstream/Nano-U/models/TinyAgri/nanou.tflite,results/tinyai-tflite-auditado/nanou-tinyagri/fixtures/entrada.bin,results/tinyai-tflite-auditado/nanou-tinyagri/fixtures/salida_tflite.bin,lotes:

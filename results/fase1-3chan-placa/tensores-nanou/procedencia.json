@@ -1,0 +1,90 @@
+{
+  "script": "scripts/vision/tensores_referencia_fisicos.py",
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "interprete": "tf.lite.Interpreter(num_threads=1, OpResolverType.BUILTIN_REF)",
+  "formato_caso": "entrada.bin y salida_tflite.bin: int8 crudo en orden C (NHWC); formato.json como scripts/vision/analizar_tflite.py:referencia (valores = 64 primeros)",
+  "fuentes_naturales": {
+    "tflite-micro testdata": {
+      "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata",
+      "licencia": "Apache-2.0",
+      "person.bmp": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+      "no_person.bmp": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79"
+    },
+    "mcunet person_det.jpg": {
+      "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+      "licencia": "MIT",
+      "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af"
+    }
+  },
+  "modelos": {
+    "nanou-botanicgarden": {
+      "ruta_modelo": "upstream/Nano-U/models/BotanicGarden/nanou.tflite",
+      "sha256_modelo": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+      "sha256_modelo_host": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          60,
+          80,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": 0
+      },
+      "salida": {
+        "forma": [
+          1,
+          60,
+          80,
+          1
+        ],
+        "escala": 0.08660414069890976,
+        "punto_cero": -35
+      },
+      "casos": 6,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 6,
+      "sha256_lote_entradas": "174f9e8bad4929ccc1d81a601377f356cd2e0fedc7ec0b5eba87ff090e5a7835",
+      "sha256_lote_salidas": "9a4972a26440f8e6821adb8121a76f1a8db34ba787005eba3f7a63b67c9cefcb",
+      "bytes_lote_entradas": 86400,
+      "bytes_lote_salidas": 28800,
+      "bytes_lote_gzip": 56913
+    },
+    "nanou-tinyagri": {
+      "ruta_modelo": "upstream/Nano-U/models/TinyAgri/nanou.tflite",
+      "sha256_modelo": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+      "sha256_modelo_host": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+      "nota_host": "modelo original",
+      "entrada": {
+        "forma": [
+          1,
+          60,
+          80,
+          3
+        ],
+        "escala": 0.007843137718737125,
+        "punto_cero": 0
+      },
+      "salida": {
+        "forma": [
+          1,
+          60,
+          80,
+          1
+        ],
+        "escala": 0.0674310103058815,
+        "punto_cero": 0
+      },
+      "casos": 6,
+      "a00_igual_fixture_tinyai_tflite_auditado": true,
+      "salidas_distintas": 6,
+      "sha256_lote_entradas": "174f9e8bad4929ccc1d81a601377f356cd2e0fedc7ec0b5eba87ff090e5a7835",
+      "sha256_lote_salidas": "3e43d347ebe844fa78753b1b3acfbd401487c836e75e6c53e9339de2d1199fca",
+      "bytes_lote_entradas": 86400,
+      "bytes_lote_salidas": 28800,
+      "bytes_lote_gzip": 59423
+    }
+  }
+}

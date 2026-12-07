@@ -1,0 +1,12 @@
+modelo,configuracion,arena_ubicacion,arranques,ciclos,dif_total_B,dif_head_B,dif_cola_B,dif_minima_B,f1_casos_x_arena_x_arranque,f1_validos,f1_identicos,fixture_identicas,invoke_us_mediana,invoke_ms_mediana,invoke_ciclos_mediana,invoke_us_mediana_min_ciclos,invoke_us_mediana_max_ciclos
+mcunet-in1,interna,interna,2,3,0,0,0,0,32,32,32,9/9,78416,78.42,18819749,78416,78416
+mcunet-vww0-oficial,interna,interna,2,3,0,0,0,0,32,32,32,9/9,40433,40.43,9703487,40432,40433
+mcunet-vww1-oficial,interna,interna,2,3,0,0,0,0,32,32,32,9/9,67633,67.63,16231418,67633,67633
+micronets-vww3-oficial,interna,interna,2,3,0,0,0,0,32,32,32,9/9,336006,336.01,80641040,336006,336006
+micronets-vww4-oficial,interna,interna,2,3,0,0,0,0,32,32,32,9/9,264465,264.46,63471230,264464,264465
+mcunet-in2,psram,psram,2,2,0,0,0,0,32,32,32,6/6,628659.0,628.66,150877868.0,628659,628659
+mcunet-in3,psram,psram,2,2,0,0,0,0,32,32,32,6/6,993270.0,993.27,238384430.0,993270,993270
+mcunet-in4,psram,psram,2,2,0,0,0,0,32,32,32,6/6,1084301.0,1084.3,260232029.0,1084301,1084301
+mcunet-vww2-oficial,psram,psram,2,2,0,0,0,0,32,32,32,6/6,453193.0,453.19,108765908.0,453193,453193
+proxyless-w03-r176,psram,psram,2,2,0,0,0,0,32,32,32,6/6,414295.5,414.3,99430679.0,414295,414296
+tinyengine-mcunetv2-large,psram,psram,2,2,0,0,0,0,4,4,4,6/6,1227837.0,1227.84,294680543.0,1227837,1227837

@@ -1,0 +1,9 @@
+orden,caso,categoria,semilla,descripcion,sha256_entrada,sha256_salida,entrada_min,entrada_max,dtype,salida_argmax,salida_max,salida_frac_saturada,salida_primeros
+0,a00,aleatoria,0,"uniforme uint8 en [0, 255]",0c8c0f0baffbc10e471dba82d838b9bd1cdba051ed73e28f2c9509ada346535f,5e0421136fad80e963acb4c5c0be503ec426388a09f2dbf328c7d2e0f5b5e5e6,0,255,uint8,0,174,0.0,174 96
+1,a01,aleatoria,1,"uniforme uint8 en [0, 255]",decc66d2811ef02a8bde2045ed9be3fcfe16b2c4527a8fccb755e834ac1f514f,793e1afb99e352f44c4a21fd8ba34e9a4d50e4da18497b67a717c2e86fdadbe6,0,255,uint8,0,170,0.0,170 100
+2,a02,aleatoria,2,"uniforme uint8 en [0, 255]",7cffac75f6976e26954ec906ff9e4fa831a8c8e25d555ad74dec257a69f824cb,3a520ac789a36ece2562ea7e746f217dc442c11ad7766d3a86ff186bc522a153,0,255,uint8,0,166,0.0,166 92
+3,a03,aleatoria,3,"uniforme uint8 en [0, 255]",d4258f30ac2822d0fdad6d9080bb992c6cfcc0b3dfc029b5f8c7de1739b89dff,f9f9af1e51b74e5011aa407241cf0430720a8487a8c7e70e11344b3df1f0626b,0,255,uint8,0,161,0.0,161 96
+4,a04,aleatoria,4,"uniforme uint8 en [0, 255]",8cca1f8895fd38a09bceab6aca624cbfadd8d05805e841816a36d3068cef3d71,acab519acc723b1fc09eead83c38f7a04e8c2cf020bec3d02326352f55652b8f,0,255,uint8,0,168,0.0,168 92
+5,e_zp,extremo,,todo el tensor al punto cero de entrada (0),17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4,5e66bd6fce7154b0b224e7fd864b2fec994a1d5cb8279923400fffedd9c8ce15,0,0,uint8,0,147,0.0,147 102
+6,e_min,extremo,,todo 0,17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4,5e66bd6fce7154b0b224e7fd864b2fec994a1d5cb8279923400fffedd9c8ce15,0,0,uint8,0,147,0.0,147 102
+7,e_max,extremo,,todo 255,bd720a5704fa8160ef0a7dc2e31c155e89d6a314b3b0fec0f52f5cb8075381c6,a6322b5728927f693ae0c2a1624e62b0dbbdcd6549917a732ec797eaeaa7fc1c,255,255,uint8,0,189,0.0,189 86

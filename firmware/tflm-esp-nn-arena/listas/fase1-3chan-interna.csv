@@ -1,0 +1,10 @@
+nombre,modelo,entrada,salida,lote
+colabnas-k2-c3,lab:upstream/Wake_Vision/model_zoo/wv_quality_k_2_c_3.tflite,results/tinyai-tflite-auditado/colabnas-k2-c3/fixtures/entrada.bin,results/tinyai-tflite-auditado/colabnas-k2-c3/fixtures/salida_tflite.bin,lotes:
+colabnas-k4-c5,lab:upstream/Wake_Vision/model_zoo/wv_quality_k_4_c_5.tflite,results/tinyai-tflite-auditado/colabnas-k4-c5/fixtures/entrada.bin,results/tinyai-tflite-auditado/colabnas-k4-c5/fixtures/salida_tflite.bin,lotes:
+colabnas-k8-c5,lab:upstream/Wake_Vision/model_zoo/wv_quality_k_8_c_5.tflite,results/tinyai-tflite-auditado/colabnas-k8-c5/fixtures/entrada.bin,results/tinyai-tflite-auditado/colabnas-k8-c5/fixtures/salida_tflite.bin,lotes:
+wv-anas-benalla,lab:upstream/Wake_Vision/model_zoo/wv_quality_anas_benalla.tflite,results/tinyai-tflite-auditado/wv-anas-benalla/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-anas-benalla/fixtures/salida_tflite.bin,lotes:
+wv-apighetti,lab:upstream/Wake_Vision/model_zoo/wv_quality_apighetti.tflite,results/tinyai-tflite-auditado/wv-apighetti/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-apighetti/fixtures/salida_tflite.bin,lotes:
+wv-benx13,lab:upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite,results/tinyai-tflite-auditado/wv-benx13/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-benx13/fixtures/salida_tflite.bin,lotes:
+wv-mohammad-hallaq,lab:upstream/Wake_Vision/model_zoo/wv_quality_mohammad_hallaq.tflite,results/tinyai-tflite-auditado/wv-mohammad-hallaq/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-mohammad-hallaq/fixtures/salida_tflite.bin,lotes:
+wv-samy,lab:upstream/Wake_Vision/model_zoo/wv_quality_samy.tflite,results/tinyai-tflite-auditado/wv-samy/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-samy/fixtures/salida_tflite.bin,lotes:
+wv-ymac,lab:upstream/Wake_Vision/model_zoo/wv_quality_ymac.tflite,results/tinyai-tflite-auditado/wv-ymac/fixtures/entrada.bin,results/tinyai-tflite-auditado/wv-ymac/fixtures/salida_tflite.bin,lotes:

@@ -35,6 +35,8 @@
 #include "tensorflow/lite/micro/kernels/reduce.h"
 #include "tensorflow/lite/micro/kernels/softmax.h"
 #include "tensorflow/lite/micro/kernels/dequantize.h"
+#include "tensorflow/lite/micro/kernels/strided_slice.h"
+#include "tensorflow/lite/micro/kernels/internal/types.h"
 
 // GreedyMemoryPlanner::per_buffer_size() suma tamaños de tipos anidados privados
 // (greedy_memory_planner.h:101-109). Para evaluarla como constante se abre el
@@ -119,6 +121,9 @@ NYP(TfLiteResizeNearestNeighborParams, TfLiteResizeNearestNeighborParams)
 NYP(TfLiteSoftmaxParams, TfLiteSoftmaxParams)
 NYP(TfLiteReducerParams, TfLiteReducerParams)
 NYP(TfLiteFullyConnectedParams, TfLiteFullyConnectedParams)
+NYP(TfLiteShapeParams, TfLiteShapeParams)
+NYP(TfLiteStridedSliceParams, TfLiteStridedSliceParams)
+NYP(TfLitePackParams, TfLitePackParams)
 // Datos de operador (user_data) que piden los Init.
 NYP(EspConvNodeData, nyp::ConvNodeData)
 NYP(OpDataConv, tflite::micro::OpDataConv)
@@ -132,6 +137,8 @@ NYP(EspSoftmaxNodeData, nyp::SoftmaxNodeData)
 NYP(EspQuantizeLutData, nyp::QuantizeLutData)
 NYP(OpDataQuantizeReference, tflite::micro::OpDataQuantizeReference)
 NYP(DequantizeOpData, tflite::micro::DequantizeOpData)
+// StridedSliceInit reserva sizeof(StridedSliceParams) (strided_slice_common.cc:128-131).
+NYP(StridedSliceOpData, tflite::micro::StridedSliceParams)
 
 extern "C" const unsigned nyp_valor_per_buffer_size = nyp::PerBufferSize();
 extern "C" const unsigned nyp_valor_MicroArenaBufferAlignment =

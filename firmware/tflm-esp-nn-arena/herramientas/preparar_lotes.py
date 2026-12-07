@@ -12,6 +12,10 @@ casos en el orden de casos.csv y escribe:
 Comprueba el SHA-256 de cada caso contra casos.csv y el de cada lote contra
 procedencia.json; aborta ante cualquier diferencia. Equivale a
 `tensores_referencia_fisicos.py --lote`, sin regenerar los tensores.
+
+--modelos (Fase I de 1chan) elige los modelos; por defecto, los 3 del PR #71.
+Con --tensores results/mcu-fase1-1chan/tensores --modelos <...> prepara los
+lotes de la lista de modelos de ese directorio.
 """
 import argparse
 import csv
@@ -30,11 +34,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tensores", required=True, type=Path)
     ap.add_argument("--salida", required=True, type=Path)
+    ap.add_argument("--modelos", nargs="+", default=MODELOS)
     a = ap.parse_args()
     proc = json.loads((a.tensores / "procedencia.json").read_text(encoding="utf-8"))
     a.salida.mkdir(parents=True, exist_ok=True)
     resumen = {}
-    for m in MODELOS:
+    for m in a.modelos:
         filas = list(csv.DictReader(open(a.tensores / m / "casos.csv", encoding="utf-8")))
         filas.sort(key=lambda f: int(f["orden"]))
         ent, sal, lineas = bytearray(), bytearray(), []
