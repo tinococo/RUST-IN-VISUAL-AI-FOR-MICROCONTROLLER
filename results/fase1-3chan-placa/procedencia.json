@@ -87,6 +87,34 @@
         },
         "sha256_app_bin": "b6aaea620f04be803ca0fee100f0016c3d39159e5a0d3162cc3b248da8afe42f",
         "bytes_app_bin": 783968
+      },
+      "nanou-tinyagri-181": {
+        "commit_fuentes": "ebc9e18 (fuentes del firmware sin cambios hasta 31f60c9: git diff ebc9e18 31f60c9 -- firmware/ vacío)",
+        "compilar_ps1": "-Variante espnn -Lotes <tmp-mcu/fase1-3chan/lotes-tinyagri> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-3chan-nanou.csv -ArenaBytes 196608 -MaxOps 256 -ParticionGrande -SalidaMaxBytes 8192",
+        "sha256_fuentes_compiladas": {
+          "main/main.cc": "25369c38f0ed57c34a809743c6922917793967152ab8d890300c9177fe110367",
+          "main/CMakeLists.txt": "eab87d4213fd0a6f1052c85bc628cfbe2392f3af5c9217ce28e04e13298c42dd",
+          "main/sha256.c": "16517390017cf8b06c47f5b7014179df2e250db05226232d6e6ea70b267c22ae",
+          "main/sha256.h": "4aaf82ca732a16c284ef7c10ee081a94f83c5c5363f0c6963322c5e76ee7facd",
+          "main/idf_component.yml": "f44ede1be422e11f69b06c32bf7b91b934827c3a571a0bb3514302f8bbb9b27c",
+          "sdkconfig.defaults": "a4f0286ba5d17259f19a670fccdd4a29fe3927cbc53fedc37d7a2881078d4df7",
+          "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+          "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+          "herramientas/compilar.ps1": "71123669e18039cdb78c5aee18ee1273847ea8b68941b4b1bb68d5db5e501fd0",
+          "listas/fase1-3chan-nanou.csv": "95fe82b6c44ef216bd57c3f5272ade993e23cfee9078f9d1624b069b6b245814"
+        },
+        "sha256_app_bin": "52d8e781790ce47bc45e4247bdd1980075fcbfc7d48a3d324127f68d0c7586ad",
+        "bytes_app_bin": 7559264,
+        "lotes": "nanou-tinyagri-181/lotes.json (preparar_lotes_tinyagri.py; tensores del PR #80, 9ace2be; 362 salidas reverificadas en host con BUILTIN_REF)",
+        "predicciones": "nanou-tinyagri-181/predicciones.md, commit 31f60c9 (2026-12-07T03:46:26Z), antes de flashear",
+        "sesion": {
+          "respaldo": "respaldos-flash/2026-12-07-3chan-nanou181 (fuera del repositorio): dos lecturas de 16 MB idénticas, SHA-256 9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1 (imagen del LAB)",
+          "flasheo": "2026-12-07T03:54:33Z, esptool write_flash @flash_args, rc=0",
+          "intento_fallido_1": "03:54:33Z-04:24:33Z: espflash monitor se quedó en «Connecting...» 1800 s sin recibir datos; el segundo intento de captura lo detuvo Claude Code por falta de memoria del sistema. Registros en nanou-tinyagri-181/intento-fallido-1/",
+          "arranque1": "~05:05Z, completo (FIN, f1_ok=1, 296,1 s), tras comprobar la conexión con espflash board-info",
+          "arranque2": "~05:10Z, cortado al cerrarse la sesión: 1893 de 2172 líneas CASO (se detuvo en nanou-tinyagri, arena mínima, caso de orden 87); sin línea FIN",
+          "restauracion": "pendiente: la placa quedó con este firmware; 1chan la restaura desde flash-antes-1.bin tras su medición del PR #81"
+        }
       }
     }
   },

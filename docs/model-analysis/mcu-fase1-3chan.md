@@ -203,12 +203,43 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 
 **Reproducción.** `results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` y `results/fase1-3chan/sintetico/kernels-esp-nn/rutas-por-capa.csv` vienen del PR #76 (commit `3f1894b`); se extrajeron con `git show` y se pasaron con `--rutas`. Hasta que se integre el #76, esos modelos solo se reproducen con esa extracción.
 
+### 4.2 Nano-U con las 181 imágenes de test de TinyAgri: exactitud en placa
+
+`nanou-tinyagri-181/` mide con el mismo firmware de la configuración `nanou`: fuentes de `ebc9e18`, sin cambios. Solo cambian los lotes de F1: en lugar de 6 fixtures, las 181 imágenes de test de TinyAgri.
+
+- **Origen de los lotes:** los tensores INT8 que `evaluar_nanou_tinyagri.py` (PR #80, `9ace2be`) guardó fuera del repositorio.
+- **Preparación:** `scripts/vision/preparar_lotes_tinyagri.py` comprueba sus SHA-256 y vuelve a ejecutar en host las 362 entradas con `BUILTIN_REF`. Las 362 salidas son idénticas byte a byte (`lotes.json`).
+- **Predicciones:** P-N1 a P-N4 se registraron en `predicciones.md` (`31f60c9`, 03:46:26Z), antes de flashear (03:54:33Z).
+
+**Resultados medidos** (`resumen-placa.csv`, `tiempos-placa.csv` y `exactitud-placa.json`, generados por `scripts/vision/resumir_tinyagri_placa.py`):
+
+| Predicción | Resultado | Estado |
+|---|---|---|
+| P-N1: salidas idénticas a `BUILTIN_REF` en los 181 casos × 3 repeticiones × 2 arenas × 2 modelos y 2 arranques | **Arranque 1, completo:** 2172 de 2172 líneas idénticas, con `entrada_ok=1` y SHA-256 igual al del CSV por imagen del PR #80. **Arranque 2, cortado** al cerrarse la sesión en el caso 87 de `nanou-tinyagri` con la arena mínima: 1893 de 1893 idénticas | **Se cumple** en todo lo capturado. Falta repetir el arranque 2 completo |
+| P-N2: exactitud en placa igual a la de host con `BUILTIN_REF` | mIoU **0,8935**, F1 **0,9430**, precisión 0,9339 y recall 0,9522 (tp 403 986, fp 28 595, fn 20 271 y tn 415 948) | **Se cumple**. Es la primera exactitud medida en placa de este estudio |
+| P-N3: arena sin cambios | 161 756 B usados y 161 760 B de mínima en los dos modelos y arranques | Se cumple |
+| P-N4: `Invoke()` de 106,09 ms ± 0,5 % | Mediana de 106,089 ms (tinyagri) y 106,090 ms (botanicgarden), de 25 461 197 y 25 461 419 ciclos | Se cumple (+375 ciclos frente a `e43f226`, un 0,0015 %) |
+
+**Cómo se obtiene la exactitud en placa.** La placa no transmite las máscaras. Transmite el SHA-256 de cada salida, que coincide con el de `BUILTIN_REF` en todas las imágenes. Por tanto, la máscara de la placa es la de host y los recuentos de píxeles por imagen del PR #80 son los de la placa.
+
+- Si alguna salida hubiera diferido, el firmware habría volcado sus bytes (líneas `DATOS`) y la exactitud se habría recalculado con ellos. No ha hecho falta.
+- La cifra coincide con la que publican los autores en su README, 89,3 % de mIoU. Esa cifra corresponde a su motor, no a TFLM.
+
+**Resultado negativo conservado.** El primer intento de captura no recibió ningún dato (`intento-fallido-1/`):
+
+- `espflash monitor` se quedó 1800 s en «Connecting...» justo después de flashear con `esptool`.
+- El segundo intento lo detuvo Claude Code por falta de memoria del sistema.
+- La causa no se ha determinado. Después, una prueba acotada con `espflash board-info` conectó con normalidad y las capturas en primer plano funcionaron.
+
+`nanou-botanicgarden` con imágenes de TinyAgri solo prueba la equivalencia: está fuera de su dominio y su exactitud no se calcula.
+
 ## 5. No demostrado
 
-- La exactitud en la placa: solo hay exactitud en el host (PR #76). F1 demuestra igualdad con `BUILTIN_REF` en los casos probados.
+- La exactitud en la placa de ColabNAS, wv-* y MobileNet: solo hay exactitud en host (PR #76), y con el resolvedor por defecto. F1 demuestra igualdad con `BUILTIN_REF` en los casos probados. La exactitud con `BUILTIN_REF` está en curso. La de Nano-U en TinyAgri sí se midió en placa (§4.2).
+- El segundo arranque completo de §4.2.
 - Las latencias con arena en PSRAM no son comparables con las de RAM interna: H2e del PR #73 da ×1,05-1,23 en tres modelos int8.
 - Los mecanismos por capa: por qué cada ruta cuesta lo que cuesta. Solo está analizado `1x1_fallback` (PR #77).
-- Nano-U: solo se midió el modelo físico. Su análisis lo hace 1chan (reparto del 2026-12-07) y reutilizará estas mediciones.
+- Nano-U: aquí solo están sus mediciones físicas. El análisis lo hace 1chan (PR #80 y #81).
 
 ## 6. Reproducción
 
@@ -223,6 +254,11 @@ python -I firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores <
 # Firmware: los argumentos exactos de compilar.ps1 están en results/fase1-3chan-placa/procedencia.json
 python -I firmware/tflm-esp-nn-arena/herramientas/capturar_arranque.py --puerto COM12 --salida <config>__arranque<k>.txt --ciclos 1
 python -I scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan-placa
+# §4.2 (TinyAgri): tensores de evaluar_nanou_tinyagri.py (PR #80) y su CSV por imagen
+python -I scripts/vision/preparar_lotes_tinyagri.py --tensores <tensores-tinyagri-test> --por-imagen <exactitud-tinyagri-por-imagen.csv> `
+    --tflite nanou-tinyagri=<TinyAgri/nanou.tflite> --tflite nanou-botanicgarden=<BotanicGarden/nanou.tflite> `
+    --salida <lotes-tinyagri> --resumen results/fase1-3chan-placa/nanou-tinyagri-181/lotes.json
+python -I scripts/vision/resumir_tinyagri_placa.py --registro <arranque1> --registro <arranque2> --por-imagen <csv> --salida results/fase1-3chan-placa/nanou-tinyagri-181
 ```
 
 ## 7. Uso de la placa
@@ -233,3 +269,7 @@ python -I scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan
 - **Pausa:** de 00:12Z a 03:11Z la placa quedó con la imagen interna, sin capturas, mientras la cuota estaba agotada.
 - **Restauración:** de 03:26:23Z a 03:27:28Z. La relectura completa da el mismo SHA-256 y la placa arranca con `neuroyams-lab-fw-idf 0.2.0 … listo`.
 - **COM12 liberado** a las 03:28:53Z.
+- **§4.2 (TinyAgri):**
+    - Reserva desde las 03:55Z, con nuevo respaldo doble idéntico (`9d355683…`) y flasheo a las 03:54:33Z.
+    - La sesión se cerró a las ~05:18Z **sin restaurar la imagen del LAB**.
+    - 1chan la restaura desde ese respaldo tras su medición del PR #81, el 2026-12-07 por la tarde.
