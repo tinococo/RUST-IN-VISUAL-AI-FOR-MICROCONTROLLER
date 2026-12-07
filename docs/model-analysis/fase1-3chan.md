@@ -143,7 +143,8 @@ En la tabla, n = 55 762 en todos los modelos. b son las imágenes en las que sol
 **Lectura (host; equivale a la placa porque F1 es bit a bit):**
 
 - **Los tensores de salida difieren en el 49-97 % de las imágenes**, pero la clase cambia solo en el 0,4-2,2 %.
-- **En 10 de 11 modelos los cambios de clase son simétricos.** No hay diferencia significativa (p ≥ 0,34) y la exactitud se mueve como mucho 0,04 puntos.
+- **En 10 de 11 modelos, los aciertos que gana `BUILTIN_REF` y los que pierde se compensan (b ≈ c).** No hay diferencia significativa (p ≥ 0,34) y la exactitud se mueve como mucho 0,04 puntos.
+    - La simetría es de aciertos, no de sentido. Por diferencia de tp + fp, el número de cambios de negativo a positivo y de positivo a negativo no siempre se equilibra: en wv-benx13 son 268 frente a 206 (binomial bilateral, p = 0,005, sin corregir por comparaciones múltiples) y en colabnas-k4-c5, 223 frente a 176 (p = 0,02). Esos cambios se reparten entre las dos clases reales, así que la exactitud no se mueve.
 - **Las exactitudes publicadas valen, por tanto, para la placa** dentro de esa tolerancia, y la frontera de Pareto de PLAN.md no cambia.
 - **`wv-apighetti` es la excepción.** Con `BUILTIN_REF` la exactitud sube 0,49 puntos (p = 1,3·10⁻¹⁴) porque predice 1234 positivos menos (tp + fp: 31 171 frente a 32 405). Es el único modelo con una sola salida y umbral (`pred/255 ≥ 0,5`), así que el redondeo desplaza sistemáticamente las salidas cercanas al umbral.
     - **Medido:** el sesgo y su signo.
