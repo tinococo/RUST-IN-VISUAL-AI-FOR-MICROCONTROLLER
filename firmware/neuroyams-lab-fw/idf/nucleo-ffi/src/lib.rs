@@ -90,6 +90,46 @@ pub struct NyPlataformaC {
     tflm_perfil_n: unsafe extern "C" fn() -> i32,
     tflm_perfil_op: unsafe extern "C" fn(i32, *mut *const c_char, *mut u32) -> i32,
     tflm_mensajes: unsafe extern "C" fn(*mut u8, usize) -> usize,
+    // Añadidos para los motores Rust (diseño §7.3). `Option<fn>` tiene la misma
+    // representación que un puntero C que puede ser NULL: NULL equivale a `None`.
+    arena_compartida: Option<unsafe extern "C" fn(*mut usize) -> *mut u8>,
+    sha256: Option<unsafe extern "C" fn(*const u8, usize, *mut u8)>,
+    pila_marcar: Option<unsafe extern "C" fn() -> usize>,
+    pila_pico: Option<unsafe extern "C" fn(usize) -> usize>,
+}
+
+impl NyPlataformaC {
+    /// Libera TFLM y devuelve la arena compartida (puntero y bytes); `None` si no hay.
+    pub fn arena_compartida(&self) -> Option<(*mut u8, usize)> {
+        let f = self.arena_compartida?;
+        let mut n = 0usize;
+        // SAFETY: f es el puntero que fijó plataforma.c; n es un destino válido.
+        let p = unsafe { f(&mut n) };
+        (!p.is_null() && n > 0).then_some((p, n))
+    }
+
+    /// SHA-256 de `datos`; `None` si la plataforma no lo ofrece.
+    pub fn sha256(&self, datos: &[u8]) -> Option<[u8; 32]> {
+        let f = self.sha256?;
+        let mut out = [0u8; 32];
+        // SAFETY: datos y out son válidos para la longitud indicada (out mide 32 B).
+        unsafe { f(datos.as_ptr(), datos.len(), out.as_mut_ptr()) };
+        Some(out)
+    }
+
+    /// Pinta la pila libre y devuelve el SP de referencia; `None` si no está disponible.
+    pub fn pila_marcar(&self) -> Option<usize> {
+        let f = self.pila_marcar?;
+        // SAFETY: sin argumentos; la función solo escribe en la pila libre de la tarea.
+        Some(unsafe { f() })
+    }
+
+    /// Bytes de pila usados por debajo de `sp_ref`; `None` si no está disponible.
+    pub fn pila_pico(&self, sp_ref: usize) -> Option<usize> {
+        let f = self.pila_pico?;
+        // SAFETY: solo lee la pila de la tarea actual.
+        Some(unsafe { f(sp_ref) })
+    }
 }
 
 // Códigos de ny_plataforma.h.
