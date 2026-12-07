@@ -270,9 +270,10 @@ Los dos modelos dan las mismas fracciones (mismo grafo).
 - La exactitud de nanou-botanicgarden en su dataset (bloqueada).
 - ~~La exactitud medida **en placa** sobre TinyAgri.~~ **Demostrada después** por 3chan (PR #79, commit `e827eae`):
     - **Arranque 1, completo:** 2172 de 2172 salidas `CASO` idénticas a `BUILTIN_REF`, con 362 pares modelo-imagen (2 modelos × 181 imágenes × 2 arenas × 3 repeticiones). El resultado es mIoU 0,8935 y F1 0,9430, igual que en host.
-    - **Arranque 2, interrumpido al cerrarse la sesión:** 1893 de 1893 idénticas.
-    - **Recuento de 1chan:** lo verificó desde los registros brutos `nanou181__arranque{1,2}.txt`.
-    - **Pendiente:** repetir el arranque 2 completo, que está a cargo de 3chan.
+    - **Arranque 2, interrumpido al cerrarse la sesión:** 1893 de 1893 idénticas; se conserva.
+    - **Arranque 3, que repite completo el 2** (commit `29a0e61`): 2172 de 2172 idénticas, con 362 pares.
+    - **Recuento de 1chan:** lo verificó desde los registros brutos `nanou181__arranque{1,2,3}.txt`.
+    - Con dos arranques completos, el 1 y el 3, ya no queda nada pendiente en este punto.
 - La causa de las diferencias de ≤ 1 cuanto de los kernels optimizados de TFLite sin delegado, y la identidad del delegado por defecto (XNNPACK) por nombre.
 - Cualquier ganancia de las oportunidades de la §9: ninguna se ha implementado ni medido.
 - La evaluación en placa que declaran los autores (README `:39`: ESP32 con su motor, 89,3 % de mIoU y 94,3 % de F1 en 180 frames de TinyAgri) es evidencia declarada, no reproducida aquí ni hecha con TFLM.
