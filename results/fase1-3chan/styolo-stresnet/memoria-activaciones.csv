@@ -1,0 +1,25 @@
+modelo,resolucion,variante_stem,pico_bytes,op_pico,declarado
+STResNet-Pico,224,con proyección (§5.3),602112,layer1.0.add,"0.833 MB (Tabla 5, STM32N6)"
+STResNet-Pico,224,sin proyección (Conv3 64),1003520,stem.maxpool,"0.833 MB (Tabla 5, STM32N6)"
+STYOLO-Pico [dw],320,con proyección (§5.3),1228800,layer1.0.add,0.75 MB (Tabla 7)
+STYOLO-Pico [dw],320,sin proyección (Conv3 64),2048000,stem.maxpool,0.75 MB (Tabla 7)
+STYOLO-Pico [estándar],320,con proyección (§5.3),1228800,layer1.0.add,0.75 MB (Tabla 7)
+STYOLO-Pico [estándar],320,sin proyección (Conv3 64),2048000,stem.maxpool,0.75 MB (Tabla 7)
+STResNet-Nano,224,con proyección (§5.3),602112,layer1.0.add,"0.833 MB (Tabla 5, STM32N6)"
+STResNet-Nano,224,sin proyección (Conv3 64),1003520,stem.maxpool,"0.833 MB (Tabla 5, STM32N6)"
+STYOLO-Nano [dw],320,con proyección (§5.3),1228800,layer1.0.add,2.46 MB (Tabla 7)
+STYOLO-Nano [dw],320,sin proyección (Conv3 64),2048000,stem.maxpool,2.46 MB (Tabla 7)
+STYOLO-Nano [estándar],320,con proyección (§5.3),1228800,layer1.0.add,2.46 MB (Tabla 7)
+STYOLO-Nano [estándar],320,sin proyección (Conv3 64),2048000,stem.maxpool,2.46 MB (Tabla 7)
+STResNet-Micro,224,con proyección (§5.3),602112,layer1.0.a.core3x3,"0.882 MB (Tabla 5, STM32N6)"
+STResNet-Micro,224,sin proyección (Conv3 64),1003520,stem.maxpool,"0.882 MB (Tabla 5, STM32N6)"
+STYOLO-Micro [dw],320,con proyección (§5.3),1228800,layer1.0.a.core3x3,2.46 MB con proj / 4.26 MB sin (Tabla 8)
+STYOLO-Micro [dw],320,sin proyección (Conv3 64),2048000,stem.maxpool,2.46 MB con proj / 4.26 MB sin (Tabla 8)
+STYOLO-Micro [estándar],320,con proyección (§5.3),1228800,layer1.0.a.core3x3,2.46 MB con proj / 4.26 MB sin (Tabla 8)
+STYOLO-Micro [estándar],320,sin proyección (Conv3 64),2048000,stem.maxpool,2.46 MB con proj / 4.26 MB sin (Tabla 8)
+STResNet-Tiny,224,con proyección (§5.3),602112,stem.v1x1,"1.39 MB (Tabla 5, STM32N6)"
+STResNet-Tiny,224,sin proyección (Conv3 64),1003520,stem.v1x1,"1.39 MB (Tabla 5, STM32N6)"
+STYOLO-Tiny [dw],320,con proyección (§5.3),1228800,stem.v1x1,—
+STYOLO-Tiny [dw],320,sin proyección (Conv3 64),2048000,stem.v1x1,—
+STYOLO-Tiny [estándar],320,con proyección (§5.3),1228800,stem.v1x1,—
+STYOLO-Tiny [estándar],320,sin proyección (Conv3 64),2048000,stem.v1x1,—

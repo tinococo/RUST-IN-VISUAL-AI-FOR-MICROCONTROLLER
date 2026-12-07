@@ -1,0 +1,499 @@
+modelo,tipo,id,nombre,bytes,primero,ultimo,alineados,offset
+etinynet-1.0-r224-sintetico,tensor,0,serving_default_entrada:0,150528,0,1,150528,0
+etinynet-1.0-r224-sintetico,tensor,150,etinynet_1.0_r224/stem_pad/Pad,153228,1,2,153232,401408
+etinynet-1.0-r224-sintetico,tensor,151,etinynet_1.0_r224/stem_relu/Relu;etinynet_1.0_r224/stem/Conv2D,401408,2,3,401408,0
+etinynet-1.0-r224-sintetico,tensor,152,etinynet_1.0_r224/stem_bn/FusedBatchNormV32,401408,3,4,401408,401408
+etinynet-1.0-r224-sintetico,tensor,153,etinynet_1.0_r224/stem_bn/FusedBatchNormV33,401408,4,5,401408,0
+etinynet-1.0-r224-sintetico,tensor,154,etinynet_1.0_r224/stem_maxpool/MaxPool,100352,5,6,100352,401408
+etinynet-1.0-r224-sintetico,tensor,155,etinynet_1.0_r224/f1_b0_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f1_b4_dw1/depthwise;etinynet_1.0_r224/f1_b0_dw1/depthwise,100352,6,7,100352,0
+etinynet-1.0-r224-sintetico,tensor,156,etinynet_1.0_r224/f1_b0_pw_relu/Relu;etinynet_1.0_r224/f1_b0_pw/Conv2D,100352,7,8,100352,100352
+etinynet-1.0-r224-sintetico,tensor,157,etinynet_1.0_r224/f1_b0_pw_bn/FusedBatchNormV32,100352,8,9,100352,0
+etinynet-1.0-r224-sintetico,tensor,158,etinynet_1.0_r224/f1_b0_pw_bn/FusedBatchNormV33,100352,9,10,100352,100352
+etinynet-1.0-r224-sintetico,tensor,159,etinynet_1.0_r224/f1_b0_dw2_relu/Relu;etinynet_1.0_r224/f1_b0_dw2/depthwise,100352,10,11,100352,0
+etinynet-1.0-r224-sintetico,tensor,160,etinynet_1.0_r224/f1_b0_dw2_bn/FusedBatchNormV32,100352,11,12,100352,100352
+etinynet-1.0-r224-sintetico,tensor,161,etinynet_1.0_r224/f1_b0_dw2_bn/FusedBatchNormV33,100352,12,13,100352,0
+etinynet-1.0-r224-sintetico,tensor,162,etinynet_1.0_r224/f1_b1_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f1_b4_dw1/depthwise;etinynet_1.0_r224/f1_b1_dw1/depthwise,100352,13,14,100352,100352
+etinynet-1.0-r224-sintetico,tensor,163,etinynet_1.0_r224/f1_b1_pw_relu/Relu;etinynet_1.0_r224/f1_b1_pw/Conv2D,100352,14,15,100352,0
+etinynet-1.0-r224-sintetico,tensor,164,etinynet_1.0_r224/f1_b1_pw_bn/FusedBatchNormV32,100352,15,16,100352,100352
+etinynet-1.0-r224-sintetico,tensor,165,etinynet_1.0_r224/f1_b1_pw_bn/FusedBatchNormV33,100352,16,17,100352,0
+etinynet-1.0-r224-sintetico,tensor,166,etinynet_1.0_r224/f1_b1_dw2_relu/Relu;etinynet_1.0_r224/f1_b1_dw2/depthwise,100352,17,18,100352,100352
+etinynet-1.0-r224-sintetico,tensor,167,etinynet_1.0_r224/f1_b1_dw2_bn/FusedBatchNormV32,100352,18,19,100352,0
+etinynet-1.0-r224-sintetico,tensor,168,etinynet_1.0_r224/f1_b1_dw2_bn/FusedBatchNormV33,100352,19,20,100352,100352
+etinynet-1.0-r224-sintetico,tensor,169,etinynet_1.0_r224/f1_b2_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f1_b4_dw1/depthwise;etinynet_1.0_r224/f1_b2_dw1/depthwise,100352,20,21,100352,0
+etinynet-1.0-r224-sintetico,tensor,170,etinynet_1.0_r224/f1_b2_pw_relu/Relu;etinynet_1.0_r224/f1_b2_pw/Conv2D,100352,21,22,100352,100352
+etinynet-1.0-r224-sintetico,tensor,171,etinynet_1.0_r224/f1_b2_pw_bn/FusedBatchNormV32,100352,22,23,100352,0
+etinynet-1.0-r224-sintetico,tensor,172,etinynet_1.0_r224/f1_b2_pw_bn/FusedBatchNormV33,100352,23,24,100352,100352
+etinynet-1.0-r224-sintetico,tensor,173,etinynet_1.0_r224/f1_b2_dw2_relu/Relu;etinynet_1.0_r224/f1_b2_dw2/depthwise,100352,24,25,100352,0
+etinynet-1.0-r224-sintetico,tensor,174,etinynet_1.0_r224/f1_b2_dw2_bn/FusedBatchNormV32,100352,25,26,100352,100352
+etinynet-1.0-r224-sintetico,tensor,175,etinynet_1.0_r224/f1_b2_dw2_bn/FusedBatchNormV33,100352,26,27,100352,0
+etinynet-1.0-r224-sintetico,tensor,176,etinynet_1.0_r224/f1_b3_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f1_b4_dw1/depthwise;etinynet_1.0_r224/f1_b3_dw1/depthwise,100352,27,28,100352,100352
+etinynet-1.0-r224-sintetico,tensor,177,etinynet_1.0_r224/f1_b3_pw_relu/Relu;etinynet_1.0_r224/f1_b3_pw/Conv2D,100352,28,29,100352,0
+etinynet-1.0-r224-sintetico,tensor,178,etinynet_1.0_r224/f1_b3_pw_bn/FusedBatchNormV32,100352,29,30,100352,100352
+etinynet-1.0-r224-sintetico,tensor,179,etinynet_1.0_r224/f1_b3_pw_bn/FusedBatchNormV33,100352,30,31,100352,0
+etinynet-1.0-r224-sintetico,tensor,180,etinynet_1.0_r224/f1_b3_dw2_relu/Relu;etinynet_1.0_r224/f1_b3_dw2/depthwise,100352,31,32,100352,100352
+etinynet-1.0-r224-sintetico,tensor,181,etinynet_1.0_r224/f1_b3_dw2_bn/FusedBatchNormV32,100352,32,33,100352,0
+etinynet-1.0-r224-sintetico,tensor,182,etinynet_1.0_r224/f1_b3_dw2_bn/FusedBatchNormV33,100352,33,34,100352,107648
+etinynet-1.0-r224-sintetico,tensor,183,etinynet_1.0_r224/f1_b4_dw1_pad/Pad,107648,34,35,107648,0
+etinynet-1.0-r224-sintetico,tensor,184,etinynet_1.0_r224/f1_b4_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f1_b4_dw1/depthwise1,25088,35,36,25088,200704
+etinynet-1.0-r224-sintetico,tensor,185,etinynet_1.0_r224/f1_b4_pw_relu/Relu;etinynet_1.0_r224/f1_b4_pw/Conv2D,100352,36,37,100352,100352
+etinynet-1.0-r224-sintetico,tensor,186,etinynet_1.0_r224/f1_b4_pw_bn/FusedBatchNormV32,100352,37,38,100352,0
+etinynet-1.0-r224-sintetico,tensor,187,etinynet_1.0_r224/f1_b4_pw_bn/FusedBatchNormV33,100352,38,39,100352,100352
+etinynet-1.0-r224-sintetico,tensor,188,etinynet_1.0_r224/f1_b4_dw2_relu/Relu;etinynet_1.0_r224/f1_b4_dw2/depthwise,100352,39,40,100352,0
+etinynet-1.0-r224-sintetico,tensor,189,etinynet_1.0_r224/f1_b4_dw2_bn/FusedBatchNormV32,100352,40,41,100352,100352
+etinynet-1.0-r224-sintetico,tensor,190,etinynet_1.0_r224/f1_b4_dw2_bn/FusedBatchNormV33,100352,41,42,100352,0
+etinynet-1.0-r224-sintetico,tensor,191,etinynet_1.0_r224/f1_b5_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f2_b0_dw1/depthwise;etinynet_1.0_r224/f1_b5_dw1/depthwise,100352,42,43,100352,100352
+etinynet-1.0-r224-sintetico,tensor,192,etinynet_1.0_r224/f1_b5_pw_relu/Relu;etinynet_1.0_r224/f1_b5_pw/Conv2D,100352,43,44,100352,0
+etinynet-1.0-r224-sintetico,tensor,193,etinynet_1.0_r224/f1_b5_pw_bn/FusedBatchNormV32,100352,44,45,100352,100352
+etinynet-1.0-r224-sintetico,tensor,194,etinynet_1.0_r224/f1_b5_pw_bn/FusedBatchNormV33,100352,45,46,100352,0
+etinynet-1.0-r224-sintetico,tensor,195,etinynet_1.0_r224/f1_b5_dw2_relu/Relu;etinynet_1.0_r224/f1_b5_dw2/depthwise,100352,46,47,100352,100352
+etinynet-1.0-r224-sintetico,tensor,196,etinynet_1.0_r224/f1_b5_dw2_bn/FusedBatchNormV32,100352,47,48,100352,0
+etinynet-1.0-r224-sintetico,tensor,197,etinynet_1.0_r224/f1_b5_dw2_bn/FusedBatchNormV33,100352,48,49,100352,100352
+etinynet-1.0-r224-sintetico,tensor,198,etinynet_1.0_r224/f1_b6_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f2_b0_dw1/depthwise;etinynet_1.0_r224/f1_b6_dw1/depthwise,100352,49,50,100352,0
+etinynet-1.0-r224-sintetico,tensor,199,etinynet_1.0_r224/f1_b6_pw_relu/Relu;etinynet_1.0_r224/f1_b6_pw/Conv2D,100352,50,51,100352,100352
+etinynet-1.0-r224-sintetico,tensor,200,etinynet_1.0_r224/f1_b6_pw_bn/FusedBatchNormV32,100352,51,52,100352,0
+etinynet-1.0-r224-sintetico,tensor,201,etinynet_1.0_r224/f1_b6_pw_bn/FusedBatchNormV33,100352,52,53,100352,100352
+etinynet-1.0-r224-sintetico,tensor,202,etinynet_1.0_r224/f1_b6_dw2_relu/Relu;etinynet_1.0_r224/f1_b6_dw2/depthwise,100352,53,54,100352,0
+etinynet-1.0-r224-sintetico,tensor,203,etinynet_1.0_r224/f1_b6_dw2_bn/FusedBatchNormV32,100352,54,55,100352,100352
+etinynet-1.0-r224-sintetico,tensor,204,etinynet_1.0_r224/f1_b6_dw2_bn/FusedBatchNormV33,100352,55,56,100352,0
+etinynet-1.0-r224-sintetico,tensor,205,etinynet_1.0_r224/f1_b7_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f2_b0_dw1/depthwise;etinynet_1.0_r224/f1_b7_dw1/depthwise,100352,56,57,100352,100352
+etinynet-1.0-r224-sintetico,tensor,206,etinynet_1.0_r224/f1_b7_pw_relu/Relu;etinynet_1.0_r224/f1_b7_pw/Conv2D,100352,57,58,100352,0
+etinynet-1.0-r224-sintetico,tensor,207,etinynet_1.0_r224/f1_b7_pw_bn/FusedBatchNormV32,100352,58,59,100352,100352
+etinynet-1.0-r224-sintetico,tensor,208,etinynet_1.0_r224/f1_b7_pw_bn/FusedBatchNormV33,100352,59,60,100352,0
+etinynet-1.0-r224-sintetico,tensor,209,etinynet_1.0_r224/f1_b7_dw2_relu/Relu;etinynet_1.0_r224/f1_b7_dw2/depthwise,100352,60,61,100352,100352
+etinynet-1.0-r224-sintetico,tensor,210,etinynet_1.0_r224/f1_b7_dw2_bn/FusedBatchNormV32,100352,61,62,100352,0
+etinynet-1.0-r224-sintetico,tensor,211,etinynet_1.0_r224/f1_b7_dw2_bn/FusedBatchNormV33,100352,62,63,100352,115200
+etinynet-1.0-r224-sintetico,tensor,212,etinynet_1.0_r224/f2_b0_dw1_pad/Pad,115200,63,64,115200,0
+etinynet-1.0-r224-sintetico,tensor,213,etinynet_1.0_r224/f2_b0_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f2_b0_dw1/depthwise1,25088,64,65,25088,115200
+etinynet-1.0-r224-sintetico,tensor,214,etinynet_1.0_r224/f2_b0_pw_relu/Relu;etinynet_1.0_r224/f2_b0_pw/Conv2D,37632,65,66,37632,37632
+etinynet-1.0-r224-sintetico,tensor,215,etinynet_1.0_r224/f2_b0_pw_bn/FusedBatchNormV32,37632,66,67,37632,0
+etinynet-1.0-r224-sintetico,tensor,216,etinynet_1.0_r224/f2_b0_pw_bn/FusedBatchNormV33,37632,67,71,37632,75264
+etinynet-1.0-r224-sintetico,tensor,217,etinynet_1.0_r224/f2_b0_dw2_relu/Relu;etinynet_1.0_r224/f2_b0_dw2/depthwise,37632,68,69,37632,0
+etinynet-1.0-r224-sintetico,tensor,218,etinynet_1.0_r224/f2_b0_dw2_bn/FusedBatchNormV32,37632,69,70,37632,37632
+etinynet-1.0-r224-sintetico,tensor,219,etinynet_1.0_r224/f2_b0_dw2_bn/FusedBatchNormV33,37632,70,71,37632,0
+etinynet-1.0-r224-sintetico,tensor,220,etinynet_1.0_r224/f2_b0_add2/add,37632,71,76,37632,112896
+etinynet-1.0-r224-sintetico,tensor,221,etinynet_1.0_r224/f2_b1_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f3_b0_dw1/depthwise;etinynet_1.0_r224/f2_b1_dw1/depthwise,37632,72,73,37632,37632
+etinynet-1.0-r224-sintetico,tensor,222,etinynet_1.0_r224/f2_b1_pw_relu/Relu;etinynet_1.0_r224/f2_b1_pw/Conv2D,37632,73,74,37632,0
+etinynet-1.0-r224-sintetico,tensor,223,etinynet_1.0_r224/f2_b1_pw_bn/FusedBatchNormV32,37632,74,75,37632,37632
+etinynet-1.0-r224-sintetico,tensor,224,etinynet_1.0_r224/f2_b1_pw_bn/FusedBatchNormV33,37632,75,76,37632,0
+etinynet-1.0-r224-sintetico,tensor,225,etinynet_1.0_r224/f2_b1_add1/add,37632,76,80,37632,75264
+etinynet-1.0-r224-sintetico,tensor,226,etinynet_1.0_r224/f2_b1_dw2_relu/Relu;etinynet_1.0_r224/f2_b1_dw2/depthwise,37632,77,78,37632,0
+etinynet-1.0-r224-sintetico,tensor,227,etinynet_1.0_r224/f2_b1_dw2_bn/FusedBatchNormV32,37632,78,79,37632,37632
+etinynet-1.0-r224-sintetico,tensor,228,etinynet_1.0_r224/f2_b1_dw2_bn/FusedBatchNormV33,37632,79,80,37632,0
+etinynet-1.0-r224-sintetico,tensor,229,etinynet_1.0_r224/f2_b1_add2/add,37632,80,85,37632,124416
+etinynet-1.0-r224-sintetico,tensor,230,etinynet_1.0_r224/f2_b2_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f3_b0_dw1/depthwise;etinynet_1.0_r224/f2_b2_dw1/depthwise,37632,81,82,37632,37632
+etinynet-1.0-r224-sintetico,tensor,231,etinynet_1.0_r224/f2_b2_pw_relu/Relu;etinynet_1.0_r224/f2_b2_pw/Conv2D,37632,82,83,37632,0
+etinynet-1.0-r224-sintetico,tensor,232,etinynet_1.0_r224/f2_b2_pw_bn/FusedBatchNormV32,37632,83,84,37632,37632
+etinynet-1.0-r224-sintetico,tensor,233,etinynet_1.0_r224/f2_b2_pw_bn/FusedBatchNormV33,37632,84,85,37632,0
+etinynet-1.0-r224-sintetico,tensor,234,etinynet_1.0_r224/f2_b2_add1/add,37632,85,89,37632,86784
+etinynet-1.0-r224-sintetico,tensor,235,etinynet_1.0_r224/f2_b2_dw2_relu/Relu;etinynet_1.0_r224/f2_b2_dw2/depthwise,37632,86,87,37632,0
+etinynet-1.0-r224-sintetico,tensor,236,etinynet_1.0_r224/f2_b2_dw2_bn/FusedBatchNormV32,37632,87,88,37632,37632
+etinynet-1.0-r224-sintetico,tensor,237,etinynet_1.0_r224/f2_b2_dw2_bn/FusedBatchNormV33,37632,88,89,37632,0
+etinynet-1.0-r224-sintetico,tensor,238,etinynet_1.0_r224/f2_b2_add2/add,37632,89,90,37632,49152
+etinynet-1.0-r224-sintetico,tensor,239,etinynet_1.0_r224/f3_b0_dw1_pad/Pad,49152,90,91,49152,0
+etinynet-1.0-r224-sintetico,tensor,240,etinynet_1.0_r224/f3_b0_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f3_b0_dw1/depthwise1,9408,91,92,9408,49152
+etinynet-1.0-r224-sintetico,tensor,241,etinynet_1.0_r224/f3_b0_pw_relu/Relu;etinynet_1.0_r224/f3_b0_pw/Conv2D,12544,92,93,12544,25152
+etinynet-1.0-r224-sintetico,tensor,242,etinynet_1.0_r224/f3_b0_pw_bn/FusedBatchNormV32,12544,93,94,12544,0
+etinynet-1.0-r224-sintetico,tensor,243,etinynet_1.0_r224/f3_b0_pw_bn/FusedBatchNormV33,12544,94,98,12544,37632
+etinynet-1.0-r224-sintetico,tensor,244,etinynet_1.0_r224/f3_b0_dw2_relu/Relu;etinynet_1.0_r224/f3_b0_dw2/depthwise,12544,95,96,12544,25088
+etinynet-1.0-r224-sintetico,tensor,245,etinynet_1.0_r224/f3_b0_dw2_bn/FusedBatchNormV32,12544,96,97,12544,12544
+etinynet-1.0-r224-sintetico,tensor,246,etinynet_1.0_r224/f3_b0_dw2_bn/FusedBatchNormV33,12544,97,98,12544,0
+etinynet-1.0-r224-sintetico,tensor,247,etinynet_1.0_r224/f3_b0_add2/add,12544,98,103,12544,51776
+etinynet-1.0-r224-sintetico,tensor,248,etinynet_1.0_r224/f3_b1_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f3_b2_dw1/depthwise;etinynet_1.0_r224/f3_b1_dw1/depthwise,12544,99,100,12544,39232
+etinynet-1.0-r224-sintetico,tensor,249,etinynet_1.0_r224/f3_b1_pw_relu/Relu;etinynet_1.0_r224/f3_b1_pw/Conv2D,12544,100,101,12544,26688
+etinynet-1.0-r224-sintetico,tensor,250,etinynet_1.0_r224/f3_b1_pw_bn/FusedBatchNormV32,12544,101,102,12544,12544
+etinynet-1.0-r224-sintetico,tensor,251,etinynet_1.0_r224/f3_b1_pw_bn/FusedBatchNormV33,12544,102,103,12544,0
+etinynet-1.0-r224-sintetico,tensor,252,etinynet_1.0_r224/f3_b1_add1/add,12544,103,107,12544,37632
+etinynet-1.0-r224-sintetico,tensor,253,etinynet_1.0_r224/f3_b1_dw2_relu/Relu;etinynet_1.0_r224/f3_b1_dw2/depthwise,12544,104,105,12544,25088
+etinynet-1.0-r224-sintetico,tensor,254,etinynet_1.0_r224/f3_b1_dw2_bn/FusedBatchNormV32,12544,105,106,12544,12544
+etinynet-1.0-r224-sintetico,tensor,255,etinynet_1.0_r224/f3_b1_dw2_bn/FusedBatchNormV33,12544,106,107,12544,0
+etinynet-1.0-r224-sintetico,tensor,256,etinynet_1.0_r224/f3_b1_add2/add,12544,107,108,12544,15504
+etinynet-1.0-r224-sintetico,tensor,257,etinynet_1.0_r224/f3_b2_dw1_bn/FusedBatchNormV3;etinynet_1.0_r224/f3_b2_dw1/depthwise1,12544,108,109,12544,55872
+etinynet-1.0-r224-sintetico,tensor,258,etinynet_1.0_r224/f3_b2_pw_relu/Relu;etinynet_1.0_r224/f3_b2_pw/Conv2D,25088,109,110,25088,30784
+etinynet-1.0-r224-sintetico,tensor,259,etinynet_1.0_r224/f3_b2_pw_bn/FusedBatchNormV32,25088,110,111,25088,0
+etinynet-1.0-r224-sintetico,tensor,260,etinynet_1.0_r224/f3_b2_pw_bn/FusedBatchNormV33,25088,111,115,25088,55968
+etinynet-1.0-r224-sintetico,tensor,261,etinynet_1.0_r224/f3_b2_dw2_relu/Relu;etinynet_1.0_r224/f3_b2_dw2/depthwise,25088,112,113,25088,30880
+etinynet-1.0-r224-sintetico,tensor,262,etinynet_1.0_r224/f3_b2_dw2_bn/FusedBatchNormV32,25088,113,114,25088,0
+etinynet-1.0-r224-sintetico,tensor,263,etinynet_1.0_r224/f3_b2_dw2_bn/FusedBatchNormV33,25088,114,115,25088,25088
+etinynet-1.0-r224-sintetico,tensor,264,etinynet_1.0_r224/f3_b2_add2/add,25088,115,116,25088,0
+etinynet-1.0-r224-sintetico,tensor,265,etinynet_1.0_r224/avg/Mean,512,116,117,512,45744
+etinynet-1.0-r224-sintetico,tensor,266,etinynet_1.0_r224/pred/BiasAdd;etinynet_1.0_r224/pred/BiasAdd/ReadVariableOp;etinynet_1.0_r224/pred/Conv2D,1000,117,118,1008,44736
+etinynet-1.0-r224-sintetico,tensor,267,StatefulPartitionedCall:0,1000,118,118,1008,0
+etinynet-1.0-r224-sintetico,scratch,0,scratch paso 2 CONV_2D #0,4672,2,2,4672,554640
+etinynet-1.0-r224-sintetico,scratch,1,scratch paso 6 DEPTHWISE_CONV_2D #0,7552,6,6,7552,100352
+etinynet-1.0-r224-sintetico,scratch,2,scratch paso 7 CONV_2D #0,1600,7,7,1600,200704
+etinynet-1.0-r224-sintetico,scratch,3,scratch paso 10 DEPTHWISE_CONV_2D #0,7552,10,10,7552,200704
+etinynet-1.0-r224-sintetico,scratch,4,scratch paso 13 DEPTHWISE_CONV_2D #0,7552,13,13,7552,200704
+etinynet-1.0-r224-sintetico,scratch,5,scratch paso 14 CONV_2D #0,1600,14,14,1600,200704
+etinynet-1.0-r224-sintetico,scratch,6,scratch paso 17 DEPTHWISE_CONV_2D #0,7552,17,17,7552,200704
+etinynet-1.0-r224-sintetico,scratch,7,scratch paso 20 DEPTHWISE_CONV_2D #0,7552,20,20,7552,200704
+etinynet-1.0-r224-sintetico,scratch,8,scratch paso 21 CONV_2D #0,1600,21,21,1600,200704
+etinynet-1.0-r224-sintetico,scratch,9,scratch paso 24 DEPTHWISE_CONV_2D #0,7552,24,24,7552,200704
+etinynet-1.0-r224-sintetico,scratch,10,scratch paso 27 DEPTHWISE_CONV_2D #0,7552,27,27,7552,200704
+etinynet-1.0-r224-sintetico,scratch,11,scratch paso 28 CONV_2D #0,1600,28,28,1600,200704
+etinynet-1.0-r224-sintetico,scratch,12,scratch paso 31 DEPTHWISE_CONV_2D #0,7552,31,31,7552,200704
+etinynet-1.0-r224-sintetico,scratch,13,scratch paso 35 DEPTHWISE_CONV_2D #0,1536,35,35,1536,107648
+etinynet-1.0-r224-sintetico,scratch,14,scratch paso 36 CONV_2D #0,3904,36,36,3904,0
+etinynet-1.0-r224-sintetico,scratch,15,scratch paso 39 DEPTHWISE_CONV_2D #0,16224,39,39,16224,200704
+etinynet-1.0-r224-sintetico,scratch,16,scratch paso 42 DEPTHWISE_CONV_2D #0,16224,42,42,16224,200704
+etinynet-1.0-r224-sintetico,scratch,17,scratch paso 43 CONV_2D #0,6208,43,43,6208,200704
+etinynet-1.0-r224-sintetico,scratch,18,scratch paso 46 DEPTHWISE_CONV_2D #0,16224,46,46,16224,200704
+etinynet-1.0-r224-sintetico,scratch,19,scratch paso 49 DEPTHWISE_CONV_2D #0,16224,49,49,16224,200704
+etinynet-1.0-r224-sintetico,scratch,20,scratch paso 50 CONV_2D #0,6208,50,50,6208,200704
+etinynet-1.0-r224-sintetico,scratch,21,scratch paso 53 DEPTHWISE_CONV_2D #0,16224,53,53,16224,200704
+etinynet-1.0-r224-sintetico,scratch,22,scratch paso 56 DEPTHWISE_CONV_2D #0,16224,56,56,16224,200704
+etinynet-1.0-r224-sintetico,scratch,23,scratch paso 57 CONV_2D #0,6208,57,57,6208,200704
+etinynet-1.0-r224-sintetico,scratch,24,scratch paso 60 DEPTHWISE_CONV_2D #0,16224,60,60,16224,200704
+etinynet-1.0-r224-sintetico,scratch,25,scratch paso 64 DEPTHWISE_CONV_2D #0,4480,64,64,4480,140288
+etinynet-1.0-r224-sintetico,scratch,26,scratch paso 65 CONV_2D #0,7744,65,65,7744,0
+etinynet-1.0-r224-sintetico,scratch,27,scratch paso 68 DEPTHWISE_CONV_2D #0,15808,68,68,15808,37632
+etinynet-1.0-r224-sintetico,scratch,28,scratch paso 72 DEPTHWISE_CONV_2D #0,15808,72,72,15808,0
+etinynet-1.0-r224-sintetico,scratch,29,scratch paso 73 CONV_2D #0,24128,73,73,24128,75264
+etinynet-1.0-r224-sintetico,scratch,30,scratch paso 77 DEPTHWISE_CONV_2D #0,15808,77,77,15808,37632
+etinynet-1.0-r224-sintetico,scratch,31,scratch paso 81 DEPTHWISE_CONV_2D #0,15808,81,81,15808,0
+etinynet-1.0-r224-sintetico,scratch,32,scratch paso 82 CONV_2D #0,24128,82,82,24128,75264
+etinynet-1.0-r224-sintetico,scratch,33,scratch paso 86 DEPTHWISE_CONV_2D #0,15808,86,86,15808,37632
+etinynet-1.0-r224-sintetico,scratch,34,scratch paso 91 DEPTHWISE_CONV_2D #0,6480,91,91,6480,58560
+etinynet-1.0-r224-sintetico,scratch,35,scratch paso 92 CONV_2D #0,25152,92,92,25152,0
+etinynet-1.0-r224-sintetico,scratch,36,scratch paso 95 DEPTHWISE_CONV_2D #0,15504,95,95,15504,0
+etinynet-1.0-r224-sintetico,scratch,37,scratch paso 99 DEPTHWISE_CONV_2D #0,15504,99,99,15504,0
+etinynet-1.0-r224-sintetico,scratch,38,scratch paso 100 CONV_2D #0,26688,100,100,26688,0
+etinynet-1.0-r224-sintetico,scratch,39,scratch paso 104 DEPTHWISE_CONV_2D #0,15504,104,104,15504,0
+etinynet-1.0-r224-sintetico,scratch,40,scratch paso 108 DEPTHWISE_CONV_2D #0,15504,108,108,15504,0
+etinynet-1.0-r224-sintetico,scratch,41,scratch paso 109 CONV_2D #0,30784,109,109,30784,0
+etinynet-1.0-r224-sintetico,scratch,42,scratch paso 112 DEPTHWISE_CONV_2D #0,30880,112,112,30880,0
+etinynet-1.0-r224-sintetico,scratch,43,scratch paso 116 MEAN #0,2048,116,116,2048,25088
+etinynet-1.0-r224-sintetico,scratch,44,scratch paso 116 MEAN #1,16,116,116,16,27152
+etinynet-1.0-r224-sintetico,scratch,45,scratch paso 116 MEAN #2,8,116,116,16,27136
+etinynet-1.0-r224-sintetico,scratch,46,scratch paso 117 CONV_2D #0,44736,117,117,44736,0
+etinynet-0.75-r224-sintetico,tensor,0,serving_default_entrada:0,150528,0,1,150528,0
+etinynet-0.75-r224-sintetico,tensor,150,etinynet_0.75_r224/stem_pad/Pad,153228,1,2,153232,301056
+etinynet-0.75-r224-sintetico,tensor,151,etinynet_0.75_r224/stem_relu/Relu;etinynet_0.75_r224/stem/Conv2D,301056,2,3,301056,0
+etinynet-0.75-r224-sintetico,tensor,152,etinynet_0.75_r224/stem_bn/FusedBatchNormV32,301056,3,4,301056,301056
+etinynet-0.75-r224-sintetico,tensor,153,etinynet_0.75_r224/stem_bn/FusedBatchNormV33,301056,4,5,301056,0
+etinynet-0.75-r224-sintetico,tensor,154,etinynet_0.75_r224/stem_maxpool/MaxPool,75264,5,6,75264,301056
+etinynet-0.75-r224-sintetico,tensor,155,etinynet_0.75_r224/f1_b0_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f1_b4_dw1/depthwise;etinynet_0.75_r224/f1_b0_dw1/depthwise,75264,6,7,75264,0
+etinynet-0.75-r224-sintetico,tensor,156,etinynet_0.75_r224/f1_b0_pw_relu/Relu;etinynet_0.75_r224/f1_b0_pw/Conv2D,75264,7,8,75264,75264
+etinynet-0.75-r224-sintetico,tensor,157,etinynet_0.75_r224/f1_b0_pw_bn/FusedBatchNormV32,75264,8,9,75264,0
+etinynet-0.75-r224-sintetico,tensor,158,etinynet_0.75_r224/f1_b0_pw_bn/FusedBatchNormV33,75264,9,10,75264,75264
+etinynet-0.75-r224-sintetico,tensor,159,etinynet_0.75_r224/f1_b0_dw2_relu/Relu;etinynet_0.75_r224/f1_b0_dw2/depthwise,75264,10,11,75264,0
+etinynet-0.75-r224-sintetico,tensor,160,etinynet_0.75_r224/f1_b0_dw2_bn/FusedBatchNormV32,75264,11,12,75264,75264
+etinynet-0.75-r224-sintetico,tensor,161,etinynet_0.75_r224/f1_b0_dw2_bn/FusedBatchNormV33,75264,12,13,75264,0
+etinynet-0.75-r224-sintetico,tensor,162,etinynet_0.75_r224/f1_b1_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f1_b4_dw1/depthwise;etinynet_0.75_r224/f1_b1_dw1/depthwise,75264,13,14,75264,75264
+etinynet-0.75-r224-sintetico,tensor,163,etinynet_0.75_r224/f1_b1_pw_relu/Relu;etinynet_0.75_r224/f1_b1_pw/Conv2D,75264,14,15,75264,0
+etinynet-0.75-r224-sintetico,tensor,164,etinynet_0.75_r224/f1_b1_pw_bn/FusedBatchNormV32,75264,15,16,75264,75264
+etinynet-0.75-r224-sintetico,tensor,165,etinynet_0.75_r224/f1_b1_pw_bn/FusedBatchNormV33,75264,16,17,75264,0
+etinynet-0.75-r224-sintetico,tensor,166,etinynet_0.75_r224/f1_b1_dw2_relu/Relu;etinynet_0.75_r224/f1_b1_dw2/depthwise,75264,17,18,75264,75264
+etinynet-0.75-r224-sintetico,tensor,167,etinynet_0.75_r224/f1_b1_dw2_bn/FusedBatchNormV32,75264,18,19,75264,0
+etinynet-0.75-r224-sintetico,tensor,168,etinynet_0.75_r224/f1_b1_dw2_bn/FusedBatchNormV33,75264,19,20,75264,75264
+etinynet-0.75-r224-sintetico,tensor,169,etinynet_0.75_r224/f1_b2_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f1_b4_dw1/depthwise;etinynet_0.75_r224/f1_b2_dw1/depthwise,75264,20,21,75264,0
+etinynet-0.75-r224-sintetico,tensor,170,etinynet_0.75_r224/f1_b2_pw_relu/Relu;etinynet_0.75_r224/f1_b2_pw/Conv2D,75264,21,22,75264,75264
+etinynet-0.75-r224-sintetico,tensor,171,etinynet_0.75_r224/f1_b2_pw_bn/FusedBatchNormV32,75264,22,23,75264,0
+etinynet-0.75-r224-sintetico,tensor,172,etinynet_0.75_r224/f1_b2_pw_bn/FusedBatchNormV33,75264,23,24,75264,75264
+etinynet-0.75-r224-sintetico,tensor,173,etinynet_0.75_r224/f1_b2_dw2_relu/Relu;etinynet_0.75_r224/f1_b2_dw2/depthwise,75264,24,25,75264,0
+etinynet-0.75-r224-sintetico,tensor,174,etinynet_0.75_r224/f1_b2_dw2_bn/FusedBatchNormV32,75264,25,26,75264,75264
+etinynet-0.75-r224-sintetico,tensor,175,etinynet_0.75_r224/f1_b2_dw2_bn/FusedBatchNormV33,75264,26,27,75264,0
+etinynet-0.75-r224-sintetico,tensor,176,etinynet_0.75_r224/f1_b3_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f1_b4_dw1/depthwise;etinynet_0.75_r224/f1_b3_dw1/depthwise,75264,27,28,75264,75264
+etinynet-0.75-r224-sintetico,tensor,177,etinynet_0.75_r224/f1_b3_pw_relu/Relu;etinynet_0.75_r224/f1_b3_pw/Conv2D,75264,28,29,75264,0
+etinynet-0.75-r224-sintetico,tensor,178,etinynet_0.75_r224/f1_b3_pw_bn/FusedBatchNormV32,75264,29,30,75264,75264
+etinynet-0.75-r224-sintetico,tensor,179,etinynet_0.75_r224/f1_b3_pw_bn/FusedBatchNormV33,75264,30,31,75264,0
+etinynet-0.75-r224-sintetico,tensor,180,etinynet_0.75_r224/f1_b3_dw2_relu/Relu;etinynet_0.75_r224/f1_b3_dw2/depthwise,75264,31,32,75264,75264
+etinynet-0.75-r224-sintetico,tensor,181,etinynet_0.75_r224/f1_b3_dw2_bn/FusedBatchNormV32,75264,32,33,75264,0
+etinynet-0.75-r224-sintetico,tensor,182,etinynet_0.75_r224/f1_b3_dw2_bn/FusedBatchNormV33,75264,33,34,75264,80736
+etinynet-0.75-r224-sintetico,tensor,183,etinynet_0.75_r224/f1_b4_dw1_pad/Pad,80736,34,35,80736,0
+etinynet-0.75-r224-sintetico,tensor,184,etinynet_0.75_r224/f1_b4_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f1_b4_dw1/depthwise1,18816,35,36,18816,150528
+etinynet-0.75-r224-sintetico,tensor,185,etinynet_0.75_r224/f1_b4_pw_relu/Relu;etinynet_0.75_r224/f1_b4_pw/Conv2D,75264,36,37,75264,75264
+etinynet-0.75-r224-sintetico,tensor,186,etinynet_0.75_r224/f1_b4_pw_bn/FusedBatchNormV32,75264,37,38,75264,0
+etinynet-0.75-r224-sintetico,tensor,187,etinynet_0.75_r224/f1_b4_pw_bn/FusedBatchNormV33,75264,38,39,75264,75264
+etinynet-0.75-r224-sintetico,tensor,188,etinynet_0.75_r224/f1_b4_dw2_relu/Relu;etinynet_0.75_r224/f1_b4_dw2/depthwise,75264,39,40,75264,0
+etinynet-0.75-r224-sintetico,tensor,189,etinynet_0.75_r224/f1_b4_dw2_bn/FusedBatchNormV32,75264,40,41,75264,75264
+etinynet-0.75-r224-sintetico,tensor,190,etinynet_0.75_r224/f1_b4_dw2_bn/FusedBatchNormV33,75264,41,42,75264,0
+etinynet-0.75-r224-sintetico,tensor,191,etinynet_0.75_r224/f1_b5_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f2_b0_dw1/depthwise;etinynet_0.75_r224/f1_b5_dw1/depthwise,75264,42,43,75264,75264
+etinynet-0.75-r224-sintetico,tensor,192,etinynet_0.75_r224/f1_b5_pw_relu/Relu;etinynet_0.75_r224/f1_b5_pw/Conv2D,75264,43,44,75264,0
+etinynet-0.75-r224-sintetico,tensor,193,etinynet_0.75_r224/f1_b5_pw_bn/FusedBatchNormV32,75264,44,45,75264,75264
+etinynet-0.75-r224-sintetico,tensor,194,etinynet_0.75_r224/f1_b5_pw_bn/FusedBatchNormV33,75264,45,46,75264,0
+etinynet-0.75-r224-sintetico,tensor,195,etinynet_0.75_r224/f1_b5_dw2_relu/Relu;etinynet_0.75_r224/f1_b5_dw2/depthwise,75264,46,47,75264,75264
+etinynet-0.75-r224-sintetico,tensor,196,etinynet_0.75_r224/f1_b5_dw2_bn/FusedBatchNormV32,75264,47,48,75264,0
+etinynet-0.75-r224-sintetico,tensor,197,etinynet_0.75_r224/f1_b5_dw2_bn/FusedBatchNormV33,75264,48,49,75264,75264
+etinynet-0.75-r224-sintetico,tensor,198,etinynet_0.75_r224/f1_b6_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f2_b0_dw1/depthwise;etinynet_0.75_r224/f1_b6_dw1/depthwise,75264,49,50,75264,0
+etinynet-0.75-r224-sintetico,tensor,199,etinynet_0.75_r224/f1_b6_pw_relu/Relu;etinynet_0.75_r224/f1_b6_pw/Conv2D,75264,50,51,75264,75264
+etinynet-0.75-r224-sintetico,tensor,200,etinynet_0.75_r224/f1_b6_pw_bn/FusedBatchNormV32,75264,51,52,75264,0
+etinynet-0.75-r224-sintetico,tensor,201,etinynet_0.75_r224/f1_b6_pw_bn/FusedBatchNormV33,75264,52,53,75264,75264
+etinynet-0.75-r224-sintetico,tensor,202,etinynet_0.75_r224/f1_b6_dw2_relu/Relu;etinynet_0.75_r224/f1_b6_dw2/depthwise,75264,53,54,75264,0
+etinynet-0.75-r224-sintetico,tensor,203,etinynet_0.75_r224/f1_b6_dw2_bn/FusedBatchNormV32,75264,54,55,75264,75264
+etinynet-0.75-r224-sintetico,tensor,204,etinynet_0.75_r224/f1_b6_dw2_bn/FusedBatchNormV33,75264,55,56,75264,0
+etinynet-0.75-r224-sintetico,tensor,205,etinynet_0.75_r224/f1_b7_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f2_b0_dw1/depthwise;etinynet_0.75_r224/f1_b7_dw1/depthwise,75264,56,57,75264,75264
+etinynet-0.75-r224-sintetico,tensor,206,etinynet_0.75_r224/f1_b7_pw_relu/Relu;etinynet_0.75_r224/f1_b7_pw/Conv2D,75264,57,58,75264,0
+etinynet-0.75-r224-sintetico,tensor,207,etinynet_0.75_r224/f1_b7_pw_bn/FusedBatchNormV32,75264,58,59,75264,75264
+etinynet-0.75-r224-sintetico,tensor,208,etinynet_0.75_r224/f1_b7_pw_bn/FusedBatchNormV33,75264,59,60,75264,0
+etinynet-0.75-r224-sintetico,tensor,209,etinynet_0.75_r224/f1_b7_dw2_relu/Relu;etinynet_0.75_r224/f1_b7_dw2/depthwise,75264,60,61,75264,75264
+etinynet-0.75-r224-sintetico,tensor,210,etinynet_0.75_r224/f1_b7_dw2_bn/FusedBatchNormV32,75264,61,62,75264,0
+etinynet-0.75-r224-sintetico,tensor,211,etinynet_0.75_r224/f1_b7_dw2_bn/FusedBatchNormV33,75264,62,63,75264,86400
+etinynet-0.75-r224-sintetico,tensor,212,etinynet_0.75_r224/f2_b0_dw1_pad/Pad,86400,63,64,86400,0
+etinynet-0.75-r224-sintetico,tensor,213,etinynet_0.75_r224/f2_b0_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f2_b0_dw1/depthwise1,18816,64,65,18816,86400
+etinynet-0.75-r224-sintetico,tensor,214,etinynet_0.75_r224/f2_b0_pw_relu/Relu;etinynet_0.75_r224/f2_b0_pw/Conv2D,28224,65,66,28224,28224
+etinynet-0.75-r224-sintetico,tensor,215,etinynet_0.75_r224/f2_b0_pw_bn/FusedBatchNormV32,28224,66,67,28224,0
+etinynet-0.75-r224-sintetico,tensor,216,etinynet_0.75_r224/f2_b0_pw_bn/FusedBatchNormV33,28224,67,71,28224,56448
+etinynet-0.75-r224-sintetico,tensor,217,etinynet_0.75_r224/f2_b0_dw2_relu/Relu;etinynet_0.75_r224/f2_b0_dw2/depthwise,28224,68,69,28224,0
+etinynet-0.75-r224-sintetico,tensor,218,etinynet_0.75_r224/f2_b0_dw2_bn/FusedBatchNormV32,28224,69,70,28224,28224
+etinynet-0.75-r224-sintetico,tensor,219,etinynet_0.75_r224/f2_b0_dw2_bn/FusedBatchNormV33,28224,70,71,28224,0
+etinynet-0.75-r224-sintetico,tensor,220,etinynet_0.75_r224/f2_b0_add2/add,28224,71,76,28224,84672
+etinynet-0.75-r224-sintetico,tensor,221,etinynet_0.75_r224/f2_b1_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f3_b0_dw1/depthwise;etinynet_0.75_r224/f2_b1_dw1/depthwise,28224,72,73,28224,28224
+etinynet-0.75-r224-sintetico,tensor,222,etinynet_0.75_r224/f2_b1_pw_relu/Relu;etinynet_0.75_r224/f2_b1_pw/Conv2D,28224,73,74,28224,0
+etinynet-0.75-r224-sintetico,tensor,223,etinynet_0.75_r224/f2_b1_pw_bn/FusedBatchNormV32,28224,74,75,28224,28224
+etinynet-0.75-r224-sintetico,tensor,224,etinynet_0.75_r224/f2_b1_pw_bn/FusedBatchNormV33,28224,75,76,28224,0
+etinynet-0.75-r224-sintetico,tensor,225,etinynet_0.75_r224/f2_b1_add1/add,28224,76,80,28224,56448
+etinynet-0.75-r224-sintetico,tensor,226,etinynet_0.75_r224/f2_b1_dw2_relu/Relu;etinynet_0.75_r224/f2_b1_dw2/depthwise,28224,77,78,28224,0
+etinynet-0.75-r224-sintetico,tensor,227,etinynet_0.75_r224/f2_b1_dw2_bn/FusedBatchNormV32,28224,78,79,28224,28224
+etinynet-0.75-r224-sintetico,tensor,228,etinynet_0.75_r224/f2_b1_dw2_bn/FusedBatchNormV33,28224,79,80,28224,0
+etinynet-0.75-r224-sintetico,tensor,229,etinynet_0.75_r224/f2_b1_add2/add,28224,80,85,28224,93312
+etinynet-0.75-r224-sintetico,tensor,230,etinynet_0.75_r224/f2_b2_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f3_b0_dw1/depthwise;etinynet_0.75_r224/f2_b2_dw1/depthwise,28224,81,82,28224,28224
+etinynet-0.75-r224-sintetico,tensor,231,etinynet_0.75_r224/f2_b2_pw_relu/Relu;etinynet_0.75_r224/f2_b2_pw/Conv2D,28224,82,83,28224,0
+etinynet-0.75-r224-sintetico,tensor,232,etinynet_0.75_r224/f2_b2_pw_bn/FusedBatchNormV32,28224,83,84,28224,28224
+etinynet-0.75-r224-sintetico,tensor,233,etinynet_0.75_r224/f2_b2_pw_bn/FusedBatchNormV33,28224,84,85,28224,0
+etinynet-0.75-r224-sintetico,tensor,234,etinynet_0.75_r224/f2_b2_add1/add,28224,85,89,28224,65088
+etinynet-0.75-r224-sintetico,tensor,235,etinynet_0.75_r224/f2_b2_dw2_relu/Relu;etinynet_0.75_r224/f2_b2_dw2/depthwise,28224,86,87,28224,0
+etinynet-0.75-r224-sintetico,tensor,236,etinynet_0.75_r224/f2_b2_dw2_bn/FusedBatchNormV32,28224,87,88,28224,28224
+etinynet-0.75-r224-sintetico,tensor,237,etinynet_0.75_r224/f2_b2_dw2_bn/FusedBatchNormV33,28224,88,89,28224,0
+etinynet-0.75-r224-sintetico,tensor,238,etinynet_0.75_r224/f2_b2_add2/add,28224,89,90,28224,36864
+etinynet-0.75-r224-sintetico,tensor,239,etinynet_0.75_r224/f3_b0_dw1_pad/Pad,36864,90,91,36864,0
+etinynet-0.75-r224-sintetico,tensor,240,etinynet_0.75_r224/f3_b0_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f3_b0_dw1/depthwise1,7056,91,92,7056,36864
+etinynet-0.75-r224-sintetico,tensor,241,etinynet_0.75_r224/f3_b0_pw_relu/Relu;etinynet_0.75_r224/f3_b0_pw/Conv2D,9408,92,93,9408,22976
+etinynet-0.75-r224-sintetico,tensor,242,etinynet_0.75_r224/f3_b0_pw_bn/FusedBatchNormV32,9408,93,94,9408,0
+etinynet-0.75-r224-sintetico,tensor,243,etinynet_0.75_r224/f3_b0_pw_bn/FusedBatchNormV33,9408,94,98,9408,28224
+etinynet-0.75-r224-sintetico,tensor,244,etinynet_0.75_r224/f3_b0_dw2_relu/Relu;etinynet_0.75_r224/f3_b0_dw2/depthwise,9408,95,96,9408,18816
+etinynet-0.75-r224-sintetico,tensor,245,etinynet_0.75_r224/f3_b0_dw2_bn/FusedBatchNormV32,9408,96,97,9408,9408
+etinynet-0.75-r224-sintetico,tensor,246,etinynet_0.75_r224/f3_b0_dw2_bn/FusedBatchNormV33,9408,97,98,9408,0
+etinynet-0.75-r224-sintetico,tensor,247,etinynet_0.75_r224/f3_b0_add2/add,9408,98,103,9408,42944
+etinynet-0.75-r224-sintetico,tensor,248,etinynet_0.75_r224/f3_b1_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f3_b2_dw1/depthwise;etinynet_0.75_r224/f3_b1_dw1/depthwise,9408,99,100,9408,33536
+etinynet-0.75-r224-sintetico,tensor,249,etinynet_0.75_r224/f3_b1_pw_relu/Relu;etinynet_0.75_r224/f3_b1_pw/Conv2D,9408,100,101,9408,24128
+etinynet-0.75-r224-sintetico,tensor,250,etinynet_0.75_r224/f3_b1_pw_bn/FusedBatchNormV32,9408,101,102,9408,9408
+etinynet-0.75-r224-sintetico,tensor,251,etinynet_0.75_r224/f3_b1_pw_bn/FusedBatchNormV33,9408,102,103,9408,0
+etinynet-0.75-r224-sintetico,tensor,252,etinynet_0.75_r224/f3_b1_add1/add,9408,103,107,9408,28224
+etinynet-0.75-r224-sintetico,tensor,253,etinynet_0.75_r224/f3_b1_dw2_relu/Relu;etinynet_0.75_r224/f3_b1_dw2/depthwise,9408,104,105,9408,18816
+etinynet-0.75-r224-sintetico,tensor,254,etinynet_0.75_r224/f3_b1_dw2_bn/FusedBatchNormV32,9408,105,106,9408,9408
+etinynet-0.75-r224-sintetico,tensor,255,etinynet_0.75_r224/f3_b1_dw2_bn/FusedBatchNormV33,9408,106,107,9408,0
+etinynet-0.75-r224-sintetico,tensor,256,etinynet_0.75_r224/f3_b1_add2/add,9408,107,108,9408,11664
+etinynet-0.75-r224-sintetico,tensor,257,etinynet_0.75_r224/f3_b2_dw1_bn/FusedBatchNormV3;etinynet_0.75_r224/f3_b2_dw1/depthwise1,9408,108,109,9408,46016
+etinynet-0.75-r224-sintetico,tensor,258,etinynet_0.75_r224/f3_b2_pw_relu/Relu;etinynet_0.75_r224/f3_b2_pw/Conv2D,18816,109,110,18816,27200
+etinynet-0.75-r224-sintetico,tensor,259,etinynet_0.75_r224/f3_b2_pw_bn/FusedBatchNormV32,18816,110,111,18816,0
+etinynet-0.75-r224-sintetico,tensor,260,etinynet_0.75_r224/f3_b2_pw_bn/FusedBatchNormV33,18816,111,115,18816,42016
+etinynet-0.75-r224-sintetico,tensor,261,etinynet_0.75_r224/f3_b2_dw2_relu/Relu;etinynet_0.75_r224/f3_b2_dw2/depthwise,18816,112,113,18816,23200
+etinynet-0.75-r224-sintetico,tensor,262,etinynet_0.75_r224/f3_b2_dw2_bn/FusedBatchNormV32,18816,113,114,18816,0
+etinynet-0.75-r224-sintetico,tensor,263,etinynet_0.75_r224/f3_b2_dw2_bn/FusedBatchNormV33,18816,114,115,18816,18816
+etinynet-0.75-r224-sintetico,tensor,264,etinynet_0.75_r224/f3_b2_add2/add,18816,115,116,18816,0
+etinynet-0.75-r224-sintetico,tensor,265,etinynet_0.75_r224/avg/Mean,384,116,117,384,42672
+etinynet-0.75-r224-sintetico,tensor,266,etinynet_0.75_r224/pred/BiasAdd;etinynet_0.75_r224/pred/BiasAdd/ReadVariableOp;etinynet_0.75_r224/pred/Conv2D,1000,117,118,1008,41664
+etinynet-0.75-r224-sintetico,tensor,267,StatefulPartitionedCall:0,1000,118,118,1008,0
+etinynet-0.75-r224-sintetico,scratch,0,scratch paso 2 CONV_2D #0,4224,2,2,4224,454288
+etinynet-0.75-r224-sintetico,scratch,1,scratch paso 6 DEPTHWISE_CONV_2D #0,7552,6,6,7552,75264
+etinynet-0.75-r224-sintetico,scratch,2,scratch paso 7 CONV_2D #0,1216,7,7,1216,150528
+etinynet-0.75-r224-sintetico,scratch,3,scratch paso 10 DEPTHWISE_CONV_2D #0,7552,10,10,7552,150528
+etinynet-0.75-r224-sintetico,scratch,4,scratch paso 13 DEPTHWISE_CONV_2D #0,7552,13,13,7552,150528
+etinynet-0.75-r224-sintetico,scratch,5,scratch paso 14 CONV_2D #0,1216,14,14,1216,150528
+etinynet-0.75-r224-sintetico,scratch,6,scratch paso 17 DEPTHWISE_CONV_2D #0,7552,17,17,7552,150528
+etinynet-0.75-r224-sintetico,scratch,7,scratch paso 20 DEPTHWISE_CONV_2D #0,7552,20,20,7552,150528
+etinynet-0.75-r224-sintetico,scratch,8,scratch paso 21 CONV_2D #0,1216,21,21,1216,150528
+etinynet-0.75-r224-sintetico,scratch,9,scratch paso 24 DEPTHWISE_CONV_2D #0,7552,24,24,7552,150528
+etinynet-0.75-r224-sintetico,scratch,10,scratch paso 27 DEPTHWISE_CONV_2D #0,7552,27,27,7552,150528
+etinynet-0.75-r224-sintetico,scratch,11,scratch paso 28 CONV_2D #0,1216,28,28,1216,150528
+etinynet-0.75-r224-sintetico,scratch,12,scratch paso 31 DEPTHWISE_CONV_2D #0,7552,31,31,7552,150528
+etinynet-0.75-r224-sintetico,scratch,13,scratch paso 35 DEPTHWISE_CONV_2D #0,7104,35,35,7104,80736
+etinynet-0.75-r224-sintetico,scratch,14,scratch paso 36 CONV_2D #0,2944,36,36,2944,0
+etinynet-0.75-r224-sintetico,scratch,15,scratch paso 39 DEPTHWISE_CONV_2D #0,12288,39,39,12288,150528
+etinynet-0.75-r224-sintetico,scratch,16,scratch paso 42 DEPTHWISE_CONV_2D #0,12288,42,42,12288,150528
+etinynet-0.75-r224-sintetico,scratch,17,scratch paso 43 CONV_2D #0,4672,43,43,4672,150528
+etinynet-0.75-r224-sintetico,scratch,18,scratch paso 46 DEPTHWISE_CONV_2D #0,12288,46,46,12288,150528
+etinynet-0.75-r224-sintetico,scratch,19,scratch paso 49 DEPTHWISE_CONV_2D #0,12288,49,49,12288,150528
+etinynet-0.75-r224-sintetico,scratch,20,scratch paso 50 CONV_2D #0,4672,50,50,4672,150528
+etinynet-0.75-r224-sintetico,scratch,21,scratch paso 53 DEPTHWISE_CONV_2D #0,12288,53,53,12288,150528
+etinynet-0.75-r224-sintetico,scratch,22,scratch paso 56 DEPTHWISE_CONV_2D #0,12288,56,56,12288,150528
+etinynet-0.75-r224-sintetico,scratch,23,scratch paso 57 CONV_2D #0,4672,57,57,4672,150528
+etinynet-0.75-r224-sintetico,scratch,24,scratch paso 60 DEPTHWISE_CONV_2D #0,12288,60,60,12288,150528
+etinynet-0.75-r224-sintetico,scratch,25,scratch paso 64 DEPTHWISE_CONV_2D #0,3424,64,64,3424,105216
+etinynet-0.75-r224-sintetico,scratch,26,scratch paso 65 CONV_2D #0,5824,65,65,5824,0
+etinynet-0.75-r224-sintetico,scratch,27,scratch paso 68 DEPTHWISE_CONV_2D #0,11920,68,68,11920,28224
+etinynet-0.75-r224-sintetico,scratch,28,scratch paso 72 DEPTHWISE_CONV_2D #0,11920,72,72,11920,0
+etinynet-0.75-r224-sintetico,scratch,29,scratch paso 73 CONV_2D #0,6976,73,73,6976,56448
+etinynet-0.75-r224-sintetico,scratch,30,scratch paso 77 DEPTHWISE_CONV_2D #0,11920,77,77,11920,28224
+etinynet-0.75-r224-sintetico,scratch,31,scratch paso 81 DEPTHWISE_CONV_2D #0,11920,81,81,11920,0
+etinynet-0.75-r224-sintetico,scratch,32,scratch paso 82 CONV_2D #0,6976,82,82,6976,56448
+etinynet-0.75-r224-sintetico,scratch,33,scratch paso 86 DEPTHWISE_CONV_2D #0,11920,86,86,11920,28224
+etinynet-0.75-r224-sintetico,scratch,34,scratch paso 91 DEPTHWISE_CONV_2D #0,4896,91,91,4896,43920
+etinynet-0.75-r224-sintetico,scratch,35,scratch paso 92 CONV_2D #0,22976,92,92,22976,0
+etinynet-0.75-r224-sintetico,scratch,36,scratch paso 95 DEPTHWISE_CONV_2D #0,11664,95,95,11664,0
+etinynet-0.75-r224-sintetico,scratch,37,scratch paso 99 DEPTHWISE_CONV_2D #0,11664,99,99,11664,0
+etinynet-0.75-r224-sintetico,scratch,38,scratch paso 100 CONV_2D #0,24128,100,100,24128,0
+etinynet-0.75-r224-sintetico,scratch,39,scratch paso 104 DEPTHWISE_CONV_2D #0,11664,104,104,11664,0
+etinynet-0.75-r224-sintetico,scratch,40,scratch paso 108 DEPTHWISE_CONV_2D #0,11664,108,108,11664,0
+etinynet-0.75-r224-sintetico,scratch,41,scratch paso 109 CONV_2D #0,27200,109,109,27200,0
+etinynet-0.75-r224-sintetico,scratch,42,scratch paso 112 DEPTHWISE_CONV_2D #0,23200,112,112,23200,0
+etinynet-0.75-r224-sintetico,scratch,43,scratch paso 116 MEAN #0,1536,116,116,1536,18816
+etinynet-0.75-r224-sintetico,scratch,44,scratch paso 116 MEAN #1,16,116,116,16,20368
+etinynet-0.75-r224-sintetico,scratch,45,scratch paso 116 MEAN #2,8,116,116,16,20352
+etinynet-0.75-r224-sintetico,scratch,46,scratch paso 117 CONV_2D #0,41664,117,117,41664,0
+etinynet-0.5-r224-sintetico,tensor,0,serving_default_entrada:0,150528,0,1,150528,0
+etinynet-0.5-r224-sintetico,tensor,150,etinynet_0.5_r224/stem_pad/Pad,153228,1,2,153232,200704
+etinynet-0.5-r224-sintetico,tensor,151,etinynet_0.5_r224/stem_relu/Relu;etinynet_0.5_r224/stem/Conv2D,200704,2,3,200704,0
+etinynet-0.5-r224-sintetico,tensor,152,etinynet_0.5_r224/stem_bn/FusedBatchNormV32,200704,3,4,200704,200704
+etinynet-0.5-r224-sintetico,tensor,153,etinynet_0.5_r224/stem_bn/FusedBatchNormV33,200704,4,5,200704,0
+etinynet-0.5-r224-sintetico,tensor,154,etinynet_0.5_r224/stem_maxpool/MaxPool,50176,5,6,50176,200704
+etinynet-0.5-r224-sintetico,tensor,155,etinynet_0.5_r224/f1_b0_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f1_b4_dw1/depthwise;etinynet_0.5_r224/f1_b0_dw1/depthwise,50176,6,7,50176,0
+etinynet-0.5-r224-sintetico,tensor,156,etinynet_0.5_r224/f1_b0_pw_relu/Relu;etinynet_0.5_r224/f1_b0_pw/Conv2D,50176,7,8,50176,50176
+etinynet-0.5-r224-sintetico,tensor,157,etinynet_0.5_r224/f1_b0_pw_bn/FusedBatchNormV32,50176,8,9,50176,0
+etinynet-0.5-r224-sintetico,tensor,158,etinynet_0.5_r224/f1_b0_pw_bn/FusedBatchNormV33,50176,9,10,50176,50176
+etinynet-0.5-r224-sintetico,tensor,159,etinynet_0.5_r224/f1_b0_dw2_relu/Relu;etinynet_0.5_r224/f1_b0_dw2/depthwise,50176,10,11,50176,0
+etinynet-0.5-r224-sintetico,tensor,160,etinynet_0.5_r224/f1_b0_dw2_bn/FusedBatchNormV32,50176,11,12,50176,50176
+etinynet-0.5-r224-sintetico,tensor,161,etinynet_0.5_r224/f1_b0_dw2_bn/FusedBatchNormV33,50176,12,13,50176,0
+etinynet-0.5-r224-sintetico,tensor,162,etinynet_0.5_r224/f1_b1_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f1_b4_dw1/depthwise;etinynet_0.5_r224/f1_b1_dw1/depthwise,50176,13,14,50176,50176
+etinynet-0.5-r224-sintetico,tensor,163,etinynet_0.5_r224/f1_b1_pw_relu/Relu;etinynet_0.5_r224/f1_b1_pw/Conv2D,50176,14,15,50176,0
+etinynet-0.5-r224-sintetico,tensor,164,etinynet_0.5_r224/f1_b1_pw_bn/FusedBatchNormV32,50176,15,16,50176,50176
+etinynet-0.5-r224-sintetico,tensor,165,etinynet_0.5_r224/f1_b1_pw_bn/FusedBatchNormV33,50176,16,17,50176,0
+etinynet-0.5-r224-sintetico,tensor,166,etinynet_0.5_r224/f1_b1_dw2_relu/Relu;etinynet_0.5_r224/f1_b1_dw2/depthwise,50176,17,18,50176,50176
+etinynet-0.5-r224-sintetico,tensor,167,etinynet_0.5_r224/f1_b1_dw2_bn/FusedBatchNormV32,50176,18,19,50176,0
+etinynet-0.5-r224-sintetico,tensor,168,etinynet_0.5_r224/f1_b1_dw2_bn/FusedBatchNormV33,50176,19,20,50176,50176
+etinynet-0.5-r224-sintetico,tensor,169,etinynet_0.5_r224/f1_b2_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f1_b4_dw1/depthwise;etinynet_0.5_r224/f1_b2_dw1/depthwise,50176,20,21,50176,0
+etinynet-0.5-r224-sintetico,tensor,170,etinynet_0.5_r224/f1_b2_pw_relu/Relu;etinynet_0.5_r224/f1_b2_pw/Conv2D,50176,21,22,50176,50176
+etinynet-0.5-r224-sintetico,tensor,171,etinynet_0.5_r224/f1_b2_pw_bn/FusedBatchNormV32,50176,22,23,50176,0
+etinynet-0.5-r224-sintetico,tensor,172,etinynet_0.5_r224/f1_b2_pw_bn/FusedBatchNormV33,50176,23,24,50176,50176
+etinynet-0.5-r224-sintetico,tensor,173,etinynet_0.5_r224/f1_b2_dw2_relu/Relu;etinynet_0.5_r224/f1_b2_dw2/depthwise,50176,24,25,50176,0
+etinynet-0.5-r224-sintetico,tensor,174,etinynet_0.5_r224/f1_b2_dw2_bn/FusedBatchNormV32,50176,25,26,50176,50176
+etinynet-0.5-r224-sintetico,tensor,175,etinynet_0.5_r224/f1_b2_dw2_bn/FusedBatchNormV33,50176,26,27,50176,0
+etinynet-0.5-r224-sintetico,tensor,176,etinynet_0.5_r224/f1_b3_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f1_b4_dw1/depthwise;etinynet_0.5_r224/f1_b3_dw1/depthwise,50176,27,28,50176,50176
+etinynet-0.5-r224-sintetico,tensor,177,etinynet_0.5_r224/f1_b3_pw_relu/Relu;etinynet_0.5_r224/f1_b3_pw/Conv2D,50176,28,29,50176,0
+etinynet-0.5-r224-sintetico,tensor,178,etinynet_0.5_r224/f1_b3_pw_bn/FusedBatchNormV32,50176,29,30,50176,50176
+etinynet-0.5-r224-sintetico,tensor,179,etinynet_0.5_r224/f1_b3_pw_bn/FusedBatchNormV33,50176,30,31,50176,0
+etinynet-0.5-r224-sintetico,tensor,180,etinynet_0.5_r224/f1_b3_dw2_relu/Relu;etinynet_0.5_r224/f1_b3_dw2/depthwise,50176,31,32,50176,50176
+etinynet-0.5-r224-sintetico,tensor,181,etinynet_0.5_r224/f1_b3_dw2_bn/FusedBatchNormV32,50176,32,33,50176,0
+etinynet-0.5-r224-sintetico,tensor,182,etinynet_0.5_r224/f1_b3_dw2_bn/FusedBatchNormV33,50176,33,34,50176,53824
+etinynet-0.5-r224-sintetico,tensor,183,etinynet_0.5_r224/f1_b4_dw1_pad/Pad,53824,34,35,53824,0
+etinynet-0.5-r224-sintetico,tensor,184,etinynet_0.5_r224/f1_b4_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f1_b4_dw1/depthwise1,12544,35,36,12544,100352
+etinynet-0.5-r224-sintetico,tensor,185,etinynet_0.5_r224/f1_b4_pw_relu/Relu;etinynet_0.5_r224/f1_b4_pw/Conv2D,50176,36,37,50176,50176
+etinynet-0.5-r224-sintetico,tensor,186,etinynet_0.5_r224/f1_b4_pw_bn/FusedBatchNormV32,50176,37,38,50176,0
+etinynet-0.5-r224-sintetico,tensor,187,etinynet_0.5_r224/f1_b4_pw_bn/FusedBatchNormV33,50176,38,39,50176,50176
+etinynet-0.5-r224-sintetico,tensor,188,etinynet_0.5_r224/f1_b4_dw2_relu/Relu;etinynet_0.5_r224/f1_b4_dw2/depthwise,50176,39,40,50176,0
+etinynet-0.5-r224-sintetico,tensor,189,etinynet_0.5_r224/f1_b4_dw2_bn/FusedBatchNormV32,50176,40,41,50176,50176
+etinynet-0.5-r224-sintetico,tensor,190,etinynet_0.5_r224/f1_b4_dw2_bn/FusedBatchNormV33,50176,41,42,50176,0
+etinynet-0.5-r224-sintetico,tensor,191,etinynet_0.5_r224/f1_b5_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f2_b0_dw1/depthwise;etinynet_0.5_r224/f1_b5_dw1/depthwise,50176,42,43,50176,50176
+etinynet-0.5-r224-sintetico,tensor,192,etinynet_0.5_r224/f1_b5_pw_relu/Relu;etinynet_0.5_r224/f1_b5_pw/Conv2D,50176,43,44,50176,0
+etinynet-0.5-r224-sintetico,tensor,193,etinynet_0.5_r224/f1_b5_pw_bn/FusedBatchNormV32,50176,44,45,50176,50176
+etinynet-0.5-r224-sintetico,tensor,194,etinynet_0.5_r224/f1_b5_pw_bn/FusedBatchNormV33,50176,45,46,50176,0
+etinynet-0.5-r224-sintetico,tensor,195,etinynet_0.5_r224/f1_b5_dw2_relu/Relu;etinynet_0.5_r224/f1_b5_dw2/depthwise,50176,46,47,50176,50176
+etinynet-0.5-r224-sintetico,tensor,196,etinynet_0.5_r224/f1_b5_dw2_bn/FusedBatchNormV32,50176,47,48,50176,0
+etinynet-0.5-r224-sintetico,tensor,197,etinynet_0.5_r224/f1_b5_dw2_bn/FusedBatchNormV33,50176,48,49,50176,50176
+etinynet-0.5-r224-sintetico,tensor,198,etinynet_0.5_r224/f1_b6_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f2_b0_dw1/depthwise;etinynet_0.5_r224/f1_b6_dw1/depthwise,50176,49,50,50176,0
+etinynet-0.5-r224-sintetico,tensor,199,etinynet_0.5_r224/f1_b6_pw_relu/Relu;etinynet_0.5_r224/f1_b6_pw/Conv2D,50176,50,51,50176,50176
+etinynet-0.5-r224-sintetico,tensor,200,etinynet_0.5_r224/f1_b6_pw_bn/FusedBatchNormV32,50176,51,52,50176,0
+etinynet-0.5-r224-sintetico,tensor,201,etinynet_0.5_r224/f1_b6_pw_bn/FusedBatchNormV33,50176,52,53,50176,50176
+etinynet-0.5-r224-sintetico,tensor,202,etinynet_0.5_r224/f1_b6_dw2_relu/Relu;etinynet_0.5_r224/f1_b6_dw2/depthwise,50176,53,54,50176,0
+etinynet-0.5-r224-sintetico,tensor,203,etinynet_0.5_r224/f1_b6_dw2_bn/FusedBatchNormV32,50176,54,55,50176,50176
+etinynet-0.5-r224-sintetico,tensor,204,etinynet_0.5_r224/f1_b6_dw2_bn/FusedBatchNormV33,50176,55,56,50176,0
+etinynet-0.5-r224-sintetico,tensor,205,etinynet_0.5_r224/f1_b7_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f2_b0_dw1/depthwise;etinynet_0.5_r224/f1_b7_dw1/depthwise,50176,56,57,50176,50176
+etinynet-0.5-r224-sintetico,tensor,206,etinynet_0.5_r224/f1_b7_pw_relu/Relu;etinynet_0.5_r224/f1_b7_pw/Conv2D,50176,57,58,50176,0
+etinynet-0.5-r224-sintetico,tensor,207,etinynet_0.5_r224/f1_b7_pw_bn/FusedBatchNormV32,50176,58,59,50176,50176
+etinynet-0.5-r224-sintetico,tensor,208,etinynet_0.5_r224/f1_b7_pw_bn/FusedBatchNormV33,50176,59,60,50176,0
+etinynet-0.5-r224-sintetico,tensor,209,etinynet_0.5_r224/f1_b7_dw2_relu/Relu;etinynet_0.5_r224/f1_b7_dw2/depthwise,50176,60,61,50176,50176
+etinynet-0.5-r224-sintetico,tensor,210,etinynet_0.5_r224/f1_b7_dw2_bn/FusedBatchNormV32,50176,61,62,50176,0
+etinynet-0.5-r224-sintetico,tensor,211,etinynet_0.5_r224/f1_b7_dw2_bn/FusedBatchNormV33,50176,62,63,50176,57600
+etinynet-0.5-r224-sintetico,tensor,212,etinynet_0.5_r224/f2_b0_dw1_pad/Pad,57600,63,64,57600,0
+etinynet-0.5-r224-sintetico,tensor,213,etinynet_0.5_r224/f2_b0_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f2_b0_dw1/depthwise1,12544,64,65,12544,57600
+etinynet-0.5-r224-sintetico,tensor,214,etinynet_0.5_r224/f2_b0_pw_relu/Relu;etinynet_0.5_r224/f2_b0_pw/Conv2D,18816,65,66,18816,18816
+etinynet-0.5-r224-sintetico,tensor,215,etinynet_0.5_r224/f2_b0_pw_bn/FusedBatchNormV32,18816,66,67,18816,0
+etinynet-0.5-r224-sintetico,tensor,216,etinynet_0.5_r224/f2_b0_pw_bn/FusedBatchNormV33,18816,67,71,18816,37632
+etinynet-0.5-r224-sintetico,tensor,217,etinynet_0.5_r224/f2_b0_dw2_relu/Relu;etinynet_0.5_r224/f2_b0_dw2/depthwise,18816,68,69,18816,0
+etinynet-0.5-r224-sintetico,tensor,218,etinynet_0.5_r224/f2_b0_dw2_bn/FusedBatchNormV32,18816,69,70,18816,18816
+etinynet-0.5-r224-sintetico,tensor,219,etinynet_0.5_r224/f2_b0_dw2_bn/FusedBatchNormV33,18816,70,71,18816,0
+etinynet-0.5-r224-sintetico,tensor,220,etinynet_0.5_r224/f2_b0_add2/add,18816,71,76,18816,56448
+etinynet-0.5-r224-sintetico,tensor,221,etinynet_0.5_r224/f2_b1_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f3_b0_dw1/depthwise;etinynet_0.5_r224/f2_b1_dw1/depthwise,18816,72,73,18816,18816
+etinynet-0.5-r224-sintetico,tensor,222,etinynet_0.5_r224/f2_b1_pw_relu/Relu;etinynet_0.5_r224/f2_b1_pw/Conv2D,18816,73,74,18816,0
+etinynet-0.5-r224-sintetico,tensor,223,etinynet_0.5_r224/f2_b1_pw_bn/FusedBatchNormV32,18816,74,75,18816,18816
+etinynet-0.5-r224-sintetico,tensor,224,etinynet_0.5_r224/f2_b1_pw_bn/FusedBatchNormV33,18816,75,76,18816,0
+etinynet-0.5-r224-sintetico,tensor,225,etinynet_0.5_r224/f2_b1_add1/add,18816,76,80,18816,37632
+etinynet-0.5-r224-sintetico,tensor,226,etinynet_0.5_r224/f2_b1_dw2_relu/Relu;etinynet_0.5_r224/f2_b1_dw2/depthwise,18816,77,78,18816,0
+etinynet-0.5-r224-sintetico,tensor,227,etinynet_0.5_r224/f2_b1_dw2_bn/FusedBatchNormV32,18816,78,79,18816,18816
+etinynet-0.5-r224-sintetico,tensor,228,etinynet_0.5_r224/f2_b1_dw2_bn/FusedBatchNormV33,18816,79,80,18816,0
+etinynet-0.5-r224-sintetico,tensor,229,etinynet_0.5_r224/f2_b1_add2/add,18816,80,85,18816,62208
+etinynet-0.5-r224-sintetico,tensor,230,etinynet_0.5_r224/f2_b2_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f3_b0_dw1/depthwise;etinynet_0.5_r224/f2_b2_dw1/depthwise,18816,81,82,18816,18816
+etinynet-0.5-r224-sintetico,tensor,231,etinynet_0.5_r224/f2_b2_pw_relu/Relu;etinynet_0.5_r224/f2_b2_pw/Conv2D,18816,82,83,18816,0
+etinynet-0.5-r224-sintetico,tensor,232,etinynet_0.5_r224/f2_b2_pw_bn/FusedBatchNormV32,18816,83,84,18816,18816
+etinynet-0.5-r224-sintetico,tensor,233,etinynet_0.5_r224/f2_b2_pw_bn/FusedBatchNormV33,18816,84,85,18816,0
+etinynet-0.5-r224-sintetico,tensor,234,etinynet_0.5_r224/f2_b2_add1/add,18816,85,89,18816,43392
+etinynet-0.5-r224-sintetico,tensor,235,etinynet_0.5_r224/f2_b2_dw2_relu/Relu;etinynet_0.5_r224/f2_b2_dw2/depthwise,18816,86,87,18816,0
+etinynet-0.5-r224-sintetico,tensor,236,etinynet_0.5_r224/f2_b2_dw2_bn/FusedBatchNormV32,18816,87,88,18816,18816
+etinynet-0.5-r224-sintetico,tensor,237,etinynet_0.5_r224/f2_b2_dw2_bn/FusedBatchNormV33,18816,88,89,18816,0
+etinynet-0.5-r224-sintetico,tensor,238,etinynet_0.5_r224/f2_b2_add2/add,18816,89,90,18816,24576
+etinynet-0.5-r224-sintetico,tensor,239,etinynet_0.5_r224/f3_b0_dw1_pad/Pad,24576,90,91,24576,0
+etinynet-0.5-r224-sintetico,tensor,240,etinynet_0.5_r224/f3_b0_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f3_b0_dw1/depthwise1,4704,91,92,4704,24576
+etinynet-0.5-r224-sintetico,tensor,241,etinynet_0.5_r224/f3_b0_pw_relu/Relu;etinynet_0.5_r224/f3_b0_pw/Conv2D,6272,92,93,6272,6272
+etinynet-0.5-r224-sintetico,tensor,242,etinynet_0.5_r224/f3_b0_pw_bn/FusedBatchNormV32,6272,93,94,6272,0
+etinynet-0.5-r224-sintetico,tensor,243,etinynet_0.5_r224/f3_b0_pw_bn/FusedBatchNormV33,6272,94,98,6272,18816
+etinynet-0.5-r224-sintetico,tensor,244,etinynet_0.5_r224/f3_b0_dw2_relu/Relu;etinynet_0.5_r224/f3_b0_dw2/depthwise,6272,95,96,6272,12544
+etinynet-0.5-r224-sintetico,tensor,245,etinynet_0.5_r224/f3_b0_dw2_bn/FusedBatchNormV32,6272,96,97,6272,6272
+etinynet-0.5-r224-sintetico,tensor,246,etinynet_0.5_r224/f3_b0_dw2_bn/FusedBatchNormV33,6272,97,98,6272,0
+etinynet-0.5-r224-sintetico,tensor,247,etinynet_0.5_r224/f3_b0_add2/add,6272,98,103,6272,25088
+etinynet-0.5-r224-sintetico,tensor,248,etinynet_0.5_r224/f3_b1_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f3_b2_dw1/depthwise;etinynet_0.5_r224/f3_b1_dw1/depthwise,6272,99,100,6272,7824
+etinynet-0.5-r224-sintetico,tensor,249,etinynet_0.5_r224/f3_b1_pw_relu/Relu;etinynet_0.5_r224/f3_b1_pw/Conv2D,6272,100,101,6272,0
+etinynet-0.5-r224-sintetico,tensor,250,etinynet_0.5_r224/f3_b1_pw_bn/FusedBatchNormV32,6272,101,102,6272,6272
+etinynet-0.5-r224-sintetico,tensor,251,etinynet_0.5_r224/f3_b1_pw_bn/FusedBatchNormV33,6272,102,103,6272,0
+etinynet-0.5-r224-sintetico,tensor,252,etinynet_0.5_r224/f3_b1_add1/add,6272,103,107,6272,18816
+etinynet-0.5-r224-sintetico,tensor,253,etinynet_0.5_r224/f3_b1_dw2_relu/Relu;etinynet_0.5_r224/f3_b1_dw2/depthwise,6272,104,105,6272,12544
+etinynet-0.5-r224-sintetico,tensor,254,etinynet_0.5_r224/f3_b1_dw2_bn/FusedBatchNormV32,6272,105,106,6272,6272
+etinynet-0.5-r224-sintetico,tensor,255,etinynet_0.5_r224/f3_b1_dw2_bn/FusedBatchNormV33,6272,106,107,6272,0
+etinynet-0.5-r224-sintetico,tensor,256,etinynet_0.5_r224/f3_b1_add2/add,6272,107,108,6272,7824
+etinynet-0.5-r224-sintetico,tensor,257,etinynet_0.5_r224/f3_b2_dw1_bn/FusedBatchNormV3;etinynet_0.5_r224/f3_b2_dw1/depthwise1,6272,108,109,6272,36160
+etinynet-0.5-r224-sintetico,tensor,258,etinynet_0.5_r224/f3_b2_pw_relu/Relu;etinynet_0.5_r224/f3_b2_pw/Conv2D,12544,109,110,12544,23616
+etinynet-0.5-r224-sintetico,tensor,259,etinynet_0.5_r224/f3_b2_pw_bn/FusedBatchNormV32,12544,110,111,12544,0
+etinynet-0.5-r224-sintetico,tensor,260,etinynet_0.5_r224/f3_b2_pw_bn/FusedBatchNormV33,12544,111,115,12544,28048
+etinynet-0.5-r224-sintetico,tensor,261,etinynet_0.5_r224/f3_b2_dw2_relu/Relu;etinynet_0.5_r224/f3_b2_dw2/depthwise,12544,112,113,12544,15504
+etinynet-0.5-r224-sintetico,tensor,262,etinynet_0.5_r224/f3_b2_dw2_bn/FusedBatchNormV32,12544,113,114,12544,0
+etinynet-0.5-r224-sintetico,tensor,263,etinynet_0.5_r224/f3_b2_dw2_bn/FusedBatchNormV33,12544,114,115,12544,12544
+etinynet-0.5-r224-sintetico,tensor,264,etinynet_0.5_r224/f3_b2_add2/add,12544,115,116,12544,0
+etinynet-0.5-r224-sintetico,tensor,265,etinynet_0.5_r224/avg/Mean,256,116,117,256,39600
+etinynet-0.5-r224-sintetico,tensor,266,etinynet_0.5_r224/pred/BiasAdd;etinynet_0.5_r224/pred/BiasAdd/ReadVariableOp;etinynet_0.5_r224/pred/Conv2D,1000,117,118,1008,38592
+etinynet-0.5-r224-sintetico,tensor,267,StatefulPartitionedCall:0,1000,118,118,1008,0
+etinynet-0.5-r224-sintetico,scratch,0,scratch paso 2 CONV_2D #0,3776,2,2,3776,353936
+etinynet-0.5-r224-sintetico,scratch,1,scratch paso 6 DEPTHWISE_CONV_2D #0,4240,6,6,4240,50176
+etinynet-0.5-r224-sintetico,scratch,2,scratch paso 7 CONV_2D #0,832,7,7,832,100352
+etinynet-0.5-r224-sintetico,scratch,3,scratch paso 10 DEPTHWISE_CONV_2D #0,4240,10,10,4240,100352
+etinynet-0.5-r224-sintetico,scratch,4,scratch paso 13 DEPTHWISE_CONV_2D #0,4240,13,13,4240,100352
+etinynet-0.5-r224-sintetico,scratch,5,scratch paso 14 CONV_2D #0,832,14,14,832,100352
+etinynet-0.5-r224-sintetico,scratch,6,scratch paso 17 DEPTHWISE_CONV_2D #0,4240,17,17,4240,100352
+etinynet-0.5-r224-sintetico,scratch,7,scratch paso 20 DEPTHWISE_CONV_2D #0,4240,20,20,4240,100352
+etinynet-0.5-r224-sintetico,scratch,8,scratch paso 21 CONV_2D #0,832,21,21,832,100352
+etinynet-0.5-r224-sintetico,scratch,9,scratch paso 24 DEPTHWISE_CONV_2D #0,4240,24,24,4240,100352
+etinynet-0.5-r224-sintetico,scratch,10,scratch paso 27 DEPTHWISE_CONV_2D #0,4240,27,27,4240,100352
+etinynet-0.5-r224-sintetico,scratch,11,scratch paso 28 CONV_2D #0,832,28,28,832,100352
+etinynet-0.5-r224-sintetico,scratch,12,scratch paso 31 DEPTHWISE_CONV_2D #0,4240,31,31,4240,100352
+etinynet-0.5-r224-sintetico,scratch,13,scratch paso 35 DEPTHWISE_CONV_2D #0,1008,35,35,1008,53824
+etinynet-0.5-r224-sintetico,scratch,14,scratch paso 36 CONV_2D #0,1984,36,36,1984,0
+etinynet-0.5-r224-sintetico,scratch,15,scratch paso 39 DEPTHWISE_CONV_2D #0,8352,39,39,8352,100352
+etinynet-0.5-r224-sintetico,scratch,16,scratch paso 42 DEPTHWISE_CONV_2D #0,8352,42,42,8352,100352
+etinynet-0.5-r224-sintetico,scratch,17,scratch paso 43 CONV_2D #0,3136,43,43,3136,100352
+etinynet-0.5-r224-sintetico,scratch,18,scratch paso 46 DEPTHWISE_CONV_2D #0,8352,46,46,8352,100352
+etinynet-0.5-r224-sintetico,scratch,19,scratch paso 49 DEPTHWISE_CONV_2D #0,8352,49,49,8352,100352
+etinynet-0.5-r224-sintetico,scratch,20,scratch paso 50 CONV_2D #0,3136,50,50,3136,100352
+etinynet-0.5-r224-sintetico,scratch,21,scratch paso 53 DEPTHWISE_CONV_2D #0,8352,53,53,8352,100352
+etinynet-0.5-r224-sintetico,scratch,22,scratch paso 56 DEPTHWISE_CONV_2D #0,8352,56,56,8352,100352
+etinynet-0.5-r224-sintetico,scratch,23,scratch paso 57 CONV_2D #0,3136,57,57,3136,100352
+etinynet-0.5-r224-sintetico,scratch,24,scratch paso 60 DEPTHWISE_CONV_2D #0,8352,60,60,8352,100352
+etinynet-0.5-r224-sintetico,scratch,25,scratch paso 64 DEPTHWISE_CONV_2D #0,2368,64,64,2368,70144
+etinynet-0.5-r224-sintetico,scratch,26,scratch paso 65 CONV_2D #0,3904,65,65,3904,0
+etinynet-0.5-r224-sintetico,scratch,27,scratch paso 68 DEPTHWISE_CONV_2D #0,8032,68,68,8032,18816
+etinynet-0.5-r224-sintetico,scratch,28,scratch paso 72 DEPTHWISE_CONV_2D #0,8032,72,72,8032,0
+etinynet-0.5-r224-sintetico,scratch,29,scratch paso 73 CONV_2D #0,4672,73,73,4672,37632
+etinynet-0.5-r224-sintetico,scratch,30,scratch paso 77 DEPTHWISE_CONV_2D #0,8032,77,77,8032,18816
+etinynet-0.5-r224-sintetico,scratch,31,scratch paso 81 DEPTHWISE_CONV_2D #0,8032,81,81,8032,0
+etinynet-0.5-r224-sintetico,scratch,32,scratch paso 82 CONV_2D #0,4672,82,82,4672,37632
+etinynet-0.5-r224-sintetico,scratch,33,scratch paso 86 DEPTHWISE_CONV_2D #0,8032,86,86,8032,18816
+etinynet-0.5-r224-sintetico,scratch,34,scratch paso 91 DEPTHWISE_CONV_2D #0,3312,91,91,3312,29280
+etinynet-0.5-r224-sintetico,scratch,35,scratch paso 92 CONV_2D #0,5440,92,92,5440,0
+etinynet-0.5-r224-sintetico,scratch,36,scratch paso 95 DEPTHWISE_CONV_2D #0,7824,95,95,7824,0
+etinynet-0.5-r224-sintetico,scratch,37,scratch paso 99 DEPTHWISE_CONV_2D #0,7824,99,99,7824,0
+etinynet-0.5-r224-sintetico,scratch,38,scratch paso 100 CONV_2D #0,6208,100,100,6208,14096
+etinynet-0.5-r224-sintetico,scratch,39,scratch paso 104 DEPTHWISE_CONV_2D #0,7824,104,104,7824,0
+etinynet-0.5-r224-sintetico,scratch,40,scratch paso 108 DEPTHWISE_CONV_2D #0,7824,108,108,7824,0
+etinynet-0.5-r224-sintetico,scratch,41,scratch paso 109 CONV_2D #0,23616,109,109,23616,0
+etinynet-0.5-r224-sintetico,scratch,42,scratch paso 112 DEPTHWISE_CONV_2D #0,15504,112,112,15504,0
+etinynet-0.5-r224-sintetico,scratch,43,scratch paso 116 MEAN #0,1024,116,116,1024,12544
+etinynet-0.5-r224-sintetico,scratch,44,scratch paso 116 MEAN #1,16,116,116,16,13584
+etinynet-0.5-r224-sintetico,scratch,45,scratch paso 116 MEAN #2,8,116,116,16,13568
+etinynet-0.5-r224-sintetico,scratch,46,scratch paso 117 CONV_2D #0,38592,117,117,38592,0

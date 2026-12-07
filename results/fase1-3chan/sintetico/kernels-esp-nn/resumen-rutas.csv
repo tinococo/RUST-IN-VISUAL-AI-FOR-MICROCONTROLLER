@@ -1,0 +1,26 @@
+modelo,operador,ruta,funcion_final,clase,capas,MAC,fraccion_MAC,elementos_ADD
+etinynet-1.0-r224-sintetico,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,9,59408384,0.522474,0
+etinynet-1.0-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,5,26148864,0.229969,0
+etinynet-1.0-r224-sintetico,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,28,16454592,0.144712,0
+etinynet-1.0-r224-sintetico,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,10838016,0.095316,0
+etinynet-1.0-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,4,856064,0.007529,0
+etinynet-1.0-r224-sintetico,ADD,ADD:tflm_referencia,kernel de referencia de TFLM (fuera de ESP-NN),C ANSI (referencia),29,0,0.0,2333184
+etinynet-1.0-r224-sintetico,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,9,0,0.0,250880
+etinynet-0.75-r224-sintetico,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,6,32514048,0.47004,0
+etinynet-0.75-r224-sintetico,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,28,12340944,0.178407,0
+etinynet-0.75-r224-sintetico,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,5,9031680,0.130567,0
+etinynet-0.75-r224-sintetico,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,8128512,0.11751,0
+etinynet-0.75-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,3,6663168,0.096326,0
+etinynet-0.75-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,3,494592,0.00715,0
+etinynet-0.75-r224-sintetico,ADD,ADD:tflm_referencia,kernel de referencia de TFLM (fuera de ESP-NN),C ANSI (referencia),29,0,0.0,1749888
+etinynet-0.75-r224-sintetico,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,9,0,0.0,188160
+etinynet-0.5-r224-sintetico,CONV_2D,CONV_2D:1x1_batched,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,13,19869696,0.561646,0
+etinynet-0.5-r224-sintetico,DEPTHWISE_CONV_2D,DEPTHWISE_CONV_2D:dw_kxk,esp_nn_dw_s8_kxk_esp32s3,SIMD/asm,28,8227296,0.232556,0
+etinynet-0.5-r224-sintetico,CONV_2D,CONV_2D:im2col_s3,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,5419008,0.153176,0
+etinynet-0.5-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_1x1_accx_esp32s3,SIMD/asm,1,1605632,0.045386,0
+etinynet-0.5-r224-sintetico,CONV_2D,CONV_2D:1x1_oc_panel,esp_nn_conv_s8_mult8_1x1_esp32s3 (+1pos),SIMD/asm,1,256000,0.007236,0
+etinynet-0.5-r224-sintetico,ADD,ADD:tflm_referencia,kernel de referencia de TFLM (fuera de ESP-NN),C ANSI (referencia),29,0,0.0,1166592
+etinynet-0.5-r224-sintetico,ADD,ADD:add_s8,esp_nn_add_elementwise_s8_esp32s3 (bucle vectorial),SIMD/asm,9,0,0.0,125440
+etinynet-1.0-r224-sintetico,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,29,0,0.0,
+etinynet-0.75-r224-sintetico,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,29,0,0.0,
+etinynet-0.5-r224-sintetico,TOTAL,TOTAL,MAC en caminos genéricos C/ANSI,C genérico + C ANSI + parte escalar de rutas mixtas,29,0,0.0,

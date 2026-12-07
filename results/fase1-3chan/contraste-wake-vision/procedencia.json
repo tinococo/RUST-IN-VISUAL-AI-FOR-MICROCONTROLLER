@@ -1,0 +1,101 @@
+{
+  "keras": "2.15.0",
+  "metodo": "ast: solo el prefijo hasta `model = <llamada>`, verificado (imports, asignaciones, definiciones de funciones, llamadas de capas) antes de ejecutarlo; no se ejecuta entrenamiento ni E/S de upstream",
+  "numpy": "1.26.4",
+  "python": "3.11.9",
+  "script_contraste": "scripts/vision/contraste_wake_vision.py",
+  "scripts_oficiales": {
+    "colabnas-k2-c3": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/k_2_c_3.py",
+    "colabnas-k4-c5": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/k_4_c_5.py",
+    "colabnas-k8-c5": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/k_8_c_5.py",
+    "mobilenetv2-wv": "train.py",
+    "wv-anas-benalla": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_anas-benalla.py",
+    "wv-apighetti": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_apighetti.py",
+    "wv-benx13": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_benx13.py",
+    "wv-cezar": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_cezar.py",
+    "wv-mohammad-hallaq": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_mohammad_hallaq.py",
+    "wv-samy": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_samy.py",
+    "wv-ymac": "experiments/comprehensive_model_architecture_experiments/wake_vision_quality/challenge_ymac.py"
+  },
+  "sha256_scripts_oficiales": {
+    "colabnas-k2-c3": "8b949dfc3ae18dd0591b4d3f563a2e5f101f9c06a20ffe559fab002964f28f3c",
+    "colabnas-k4-c5": "325420317a8de041a17f937106f48d6a417b2c88b044679772f9dfdb8dcab8e5",
+    "colabnas-k8-c5": "456a507984eaf3272e40c714e663966badfacf2a35cef7f6b8ddaafe539164ff",
+    "mobilenetv2-wv": "7368bf78b1b53888e87e594ed0deeb82585f9e8c26ce47af67fab3cbf5c7564a",
+    "wv-anas-benalla": "6027f686fa575d4966aa37fc54b90745605165b8179c1f2f546ad47740d40214",
+    "wv-apighetti": "df850778133f941166a78ffdbe633b9c92cd846f8b3bae1649b8f73d917bd8aa",
+    "wv-benx13": "b913d0428d4415c4853455535e891d68134f33e87817894c04fcc334bbe0a33d",
+    "wv-cezar": "b439b528dc8f81d938fce2e44a4986d2b6eb32494fad775ffd6dec5ea788f8e7",
+    "wv-mohammad-hallaq": "6445641027a0474e50824b68d4d383e3a7ac33012fd762648eb73ed41ca72adf",
+    "wv-samy": "6cd54e2cdf477d96353f1f855cd7e7643f957ec263e10df85f2f6d06d3edc1ec",
+    "wv-ymac": "c8b55f30eb66276db4a20951e884d37cae41fdd5aa7105dbf55921fd7ec5302f"
+  },
+  "sha256_tflite": {
+    "colabnas-k2-c3": {
+      "local": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+      "manifiesto": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+      "model_zoo": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+    },
+    "colabnas-k4-c5": {
+      "local": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+      "manifiesto": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+      "model_zoo": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3"
+    },
+    "colabnas-k8-c5": {
+      "local": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+      "manifiesto": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+      "model_zoo": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d"
+    },
+    "mobilenetv2-wv": {
+      "local": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+      "manifiesto": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+      "model_zoo": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1"
+    },
+    "wv-anas-benalla": {
+      "local": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+      "manifiesto": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+      "model_zoo": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+    },
+    "wv-apighetti": {
+      "local": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+      "manifiesto": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+      "model_zoo": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c"
+    },
+    "wv-benx13": {
+      "local": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+      "manifiesto": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+      "model_zoo": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+    },
+    "wv-cezar": {
+      "local": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7",
+      "manifiesto": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7",
+      "model_zoo": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7"
+    },
+    "wv-mohammad-hallaq": {
+      "local": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+      "manifiesto": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+      "model_zoo": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a"
+    },
+    "wv-samy": {
+      "local": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+      "manifiesto": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+      "model_zoo": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6"
+    },
+    "wv-ymac": {
+      "local": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+      "manifiesto": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+      "model_zoo": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446"
+    }
+  },
+  "sustituciones": [
+    "`from tensorflow_model_optimization.python.core.keras.compat import keras` -> `from tensorflow import keras` (tf.keras de TF 2.15, el mismo módulo que expone la compat de tfmot)",
+    "`import tensorflow_model_optimization as tfmot` omitido (tfmot no instalado)"
+  ],
+  "tensorflow": "2.15.1",
+  "tensorflow_model_optimization": "no instalado",
+  "wake_vision": {
+    "commit": "bab1ce4a8ef20a7ef90858279b1a2a0796125946",
+    "repositorio": "upstream/Wake_Vision",
+    "solo_lectura": true
+  }
+}

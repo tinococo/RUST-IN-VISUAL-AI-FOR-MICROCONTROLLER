@@ -1,0 +1,71 @@
+ResNet-18 (calibración)                          decl=11.68  con_bn= 11689512 sin_bn= 11679912 sin_ds= 11515688 
+STResNet-Pico                                    decl=0.62   con_bn=   789001 sin_bn=   779337 sin_ds=   615177 con atajo 1x1: no coincide (+27.3 %); atajo sin parámetros: coincide
+STResNet-Nano                                    decl=0.95   con_bn=  1035465 sin_bn=  1025801 sin_ds=   861641 con atajo 1x1: no coincide (+9.0 %); atajo sin parámetros: no coincide (-9.3 %)
+STResNet-Micro                                   decl=1.5    con_bn=  1689289 sin_bn=  1679625 sin_ds=  1515465 con atajo 1x1: no coincide (+12.6 %); atajo sin parámetros: no coincide (+1.0 %)
+STResNet-Tiny                                    decl=3.99   con_bn=  4165665 sin_bn=  4156001 sin_ds=  3991841 con atajo 1x1: no coincide (+4.4 %); atajo sin parámetros: coincide
+STResNet-Milli                                   decl=3.0    con_bn=          sin_bn=          sin_ds=          no determinable: arquitectura no publicada
+YOLOX-Nano (calibración)                         decl=0.91   con_bn=   912159 sin_bn=   896767 sin_ds=          coincide
+YOLOX-Tiny (calibración)                         decl=5.06   con_bn=  5055855 sin_bn=  5038527 sin_ds=          coincide
+STYOLO-Pico [neck/cabeza depthwise]              decl=0.74   con_bn=   901120 sin_bn=   881920 sin_ds=   727296 no coincide (+21.8 %)
+STYOLO-Pico [neck/cabeza estándar]               decl=0.74   con_bn=  1649248 sin_bn=  1632544 sin_ds=  1475424 no coincide (+122.9 %)
+STYOLO-Nano [neck/cabeza depthwise]              decl=1.13   con_bn=  1147584 sin_bn=  1128384 sin_ds=   973760 no coincide (+1.6 %)
+STYOLO-Nano [neck/cabeza estándar]               decl=1.13   con_bn=  1895712 sin_bn=  1879008 sin_ds=  1721888 no coincide (+67.8 %)
+STYOLO-Micro [neck/cabeza depthwise]             decl=1.69   con_bn=  1801408 sin_bn=  1782208 sin_ds=  1627584 no coincide (+6.6 %)
+STYOLO-Micro [neck/cabeza estándar]              decl=1.69   con_bn=  2549536 sin_bn=  2532832 sin_ds=  2375712 no coincide (+50.9 %)
+STYOLO-Tiny [neck/cabeza depthwise]              decl=       con_bn=  4277784 sin_bn=  4258584 sin_ds=  4103960 sin cifra declarada (STYOLO-Tiny no aparece en la Tabla 7)
+STYOLO-Tiny [neck/cabeza estándar]               decl=       con_bn=  5025912 sin_bn=  5009208 sin_ds=  4852088 sin cifra declarada (STYOLO-Tiny no aparece en la Tabla 7)
+STYOLO-Milli                                     decl=3.25   con_bn=          sin_bn=          sin_ds=          no determinable: backbone no publicado
+MAC STResNet-Pico                 224    138.51 M
+MAC STYOLO-Pico [dw]              320    472.94 M
+MAC STYOLO-Pico [estándar]        320    820.61 M
+MAC STYOLO-Pico [dw]              416    799.27 M
+MAC STYOLO-Pico [estándar]        416   1386.84 M
+MAC STYOLO-Pico [dw]              640   1891.76 M
+MAC STYOLO-Pico [estándar]        640   3282.46 M
+MAC STResNet-Nano                 224    262.21 M
+MAC STYOLO-Nano [dw]              320    725.40 M
+MAC STYOLO-Nano [estándar]        320   1073.07 M
+MAC STYOLO-Nano [dw]              416   1225.92 M
+MAC STYOLO-Nano [estándar]        416   1813.49 M
+MAC STYOLO-Nano [dw]              640   2901.58 M
+MAC STYOLO-Nano [estándar]        640   4292.28 M
+MAC STResNet-Micro                224    820.53 M
+MAC STYOLO-Micro [dw]             320   1864.83 M
+MAC STYOLO-Micro [estándar]       320   2212.50 M
+MAC STYOLO-Micro [dw]             416   3151.56 M
+MAC STYOLO-Micro [estándar]       416   3739.12 M
+MAC STYOLO-Micro [dw]             640   7459.30 M
+MAC STYOLO-Micro [estándar]       640   8850.00 M
+MAC STResNet-Tiny                 224   1207.12 M
+MAC STYOLO-Tiny [dw]              320   2653.79 M
+MAC STYOLO-Tiny [estándar]        320   3001.46 M
+MAC STYOLO-Tiny [dw]              416   4484.90 M
+MAC STYOLO-Tiny [estándar]        416   5072.47 M
+MAC STYOLO-Tiny [dw]              640  10615.14 M
+MAC STYOLO-Tiny [estándar]        640  12005.84 M
+MAC YOLOX-Nano (calibración)      416    522.55 M
+MAC YOLOX-Tiny (calibración)      416   3206.27 M
+MEM STResNet-Pico                 224 con proyección (§5.3)            588.0 KiB  layer1.0.add
+MEM STResNet-Pico                 224 sin proyección (Conv3 64)        980.0 KiB  stem.maxpool
+MEM STYOLO-Pico [dw]              320 con proyección (§5.3)           1200.0 KiB  layer1.0.add
+MEM STYOLO-Pico [dw]              320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STYOLO-Pico [estándar]        320 con proyección (§5.3)           1200.0 KiB  layer1.0.add
+MEM STYOLO-Pico [estándar]        320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STResNet-Nano                 224 con proyección (§5.3)            588.0 KiB  layer1.0.add
+MEM STResNet-Nano                 224 sin proyección (Conv3 64)        980.0 KiB  stem.maxpool
+MEM STYOLO-Nano [dw]              320 con proyección (§5.3)           1200.0 KiB  layer1.0.add
+MEM STYOLO-Nano [dw]              320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STYOLO-Nano [estándar]        320 con proyección (§5.3)           1200.0 KiB  layer1.0.add
+MEM STYOLO-Nano [estándar]        320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STResNet-Micro                224 con proyección (§5.3)            588.0 KiB  layer1.0.a.core3x3
+MEM STResNet-Micro                224 sin proyección (Conv3 64)        980.0 KiB  stem.maxpool
+MEM STYOLO-Micro [dw]             320 con proyección (§5.3)           1200.0 KiB  layer1.0.a.core3x3
+MEM STYOLO-Micro [dw]             320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STYOLO-Micro [estándar]       320 con proyección (§5.3)           1200.0 KiB  layer1.0.a.core3x3
+MEM STYOLO-Micro [estándar]       320 sin proyección (Conv3 64)       2000.0 KiB  stem.maxpool
+MEM STResNet-Tiny                 224 con proyección (§5.3)            588.0 KiB  stem.v1x1
+MEM STResNet-Tiny                 224 sin proyección (Conv3 64)        980.0 KiB  stem.v1x1
+MEM STYOLO-Tiny [dw]              320 con proyección (§5.3)           1200.0 KiB  stem.v1x1
+MEM STYOLO-Tiny [dw]              320 sin proyección (Conv3 64)       2000.0 KiB  stem.v1x1
+MEM STYOLO-Tiny [estándar]        320 con proyección (§5.3)           1200.0 KiB  stem.v1x1
+MEM STYOLO-Tiny [estándar]        320 sin proyección (Conv3 64)       2000.0 KiB  stem.v1x1

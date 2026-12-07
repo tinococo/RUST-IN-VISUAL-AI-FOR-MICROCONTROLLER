@@ -1,0 +1,88 @@
+modelo,ruta_esp_nn_prevista,mac,fraccion_mac
+STResNet-Pico,3x3_opt -> staged -> oc_panel_ex,47529216,0.3432
+STResNet-Pico,1x1_batched -> accx candidato,34320384,0.2478
+STResNet-Pico,esp_nn_conv_s8_filter_aligned_input_padded,34019328,0.2456
+STResNet-Pico,1x1_batched -> mult8,21676032,0.1565
+STResNet-Pico,esp_nn_fully_connected_per_ch_s8_batch,512000,0.0037
+STResNet-Pico,1x1_fallback -> esp_nn_conv_s8_1x1,451584,0.0033
+STResNet-Nano,3x3_opt -> staged -> oc_panel_ex,131693184,0.5022
+STResNet-Nano,1x1_batched -> accx candidato,81084416,0.3092
+STResNet-Nano,esp_nn_conv_s8_filter_aligned_input_padded,34019328,0.1297
+STResNet-Nano,1x1_batched -> mult8,14450688,0.0551
+STResNet-Nano,esp_nn_fully_connected_per_ch_s8_batch,512000,0.002
+STResNet-Nano,1x1_fallback -> esp_nn_conv_s8_1x1,451584,0.0017
+STResNet-Micro,3x3_opt -> staged -> oc_panel_ex,585648000,0.7137
+STResNet-Micro,1x1_batched -> accx candidato,166785024,0.2033
+STResNet-Micro,esp_nn_conv_s8_filter_aligned_input_padded,34019328,0.0415
+STResNet-Micro,1x1_batched -> mult8,24285184,0.0296
+STResNet-Micro,1x1_oc_panel -> accx candidato,7024640,0.0086
+STResNet-Micro,1x1_oc_panel -> mult8,1806336,0.0022
+STResNet-Micro,esp_nn_fully_connected_per_ch_s8_batch,512000,0.0006
+STResNet-Micro,1x1_fallback -> esp_nn_conv_s8_1x1,451584,0.0006
+STResNet-Tiny,3x3_opt -> staged -> oc_panel_ex,947451456,0.7849
+STResNet-Tiny,3x3_opt -> small_map_accx,97542144,0.0808
+STResNet-Tiny,1x1_batched -> accx candidato,57802752,0.0479
+STResNet-Tiny,1x1_oc_panel -> accx candidato,52383744,0.0434
+STResNet-Tiny,esp_nn_conv_s8_filter_aligned_input_padded,48771072,0.0404
+STResNet-Tiny,1x1_oc_panel -> mult8,2207744,0.0018
+STResNet-Tiny,esp_nn_fully_connected_per_ch_s8_batch,512000,0.0004
+STResNet-Tiny,1x1_fallback -> esp_nn_conv_s8_1x1,451584,0.0004
+STYOLO-Pico[dw],1x1_batched -> accx candidato,212537600,0.4494
+STYOLO-Pico[dw],3x3_opt -> staged -> oc_panel_ex,96998400,0.2051
+STYOLO-Pico[dw],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.1468
+STYOLO-Pico[dw],1x1_batched -> mult8,44236800,0.0935
+STYOLO-Pico[dw],1x1_oc_panel -> accx candidato,42598400,0.0901
+STYOLO-Pico[dw],dw_kxk -> esp_nn_dw_s8_kxk_esp32s3,6220800,0.0132
+STYOLO-Pico[dw],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0019
+STYOLO-Pico[std],3x3_opt -> staged -> oc_panel_ex,465638400,0.5674
+STYOLO-Pico[std],1x1_batched -> accx candidato,168300800,0.2051
+STYOLO-Pico[std],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.0846
+STYOLO-Pico[std],1x1_batched -> mult8,44236800,0.0539
+STYOLO-Pico[std],1x1_oc_panel -> accx candidato,42598400,0.0519
+STYOLO-Pico[std],3x3_opt -> small_map_accx,29491200,0.0359
+STYOLO-Pico[std],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0011
+STYOLO-Nano[dw],1x1_batched -> accx candidato,307974400,0.4246
+STYOLO-Nano[dw],3x3_opt -> staged -> oc_panel_ex,268761600,0.3705
+STYOLO-Nano[dw],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.0957
+STYOLO-Nano[dw],1x1_oc_panel -> accx candidato,42598400,0.0587
+STYOLO-Nano[dw],1x1_batched -> mult8,29491200,0.0407
+STYOLO-Nano[dw],dw_kxk -> esp_nn_dw_s8_kxk_esp32s3,6220800,0.0086
+STYOLO-Nano[dw],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0013
+STYOLO-Nano[std],3x3_opt -> staged -> oc_panel_ex,637401600,0.594
+STYOLO-Nano[std],1x1_batched -> accx candidato,263737600,0.2458
+STYOLO-Nano[std],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.0647
+STYOLO-Nano[std],1x1_oc_panel -> accx candidato,42598400,0.0397
+STYOLO-Nano[std],1x1_batched -> mult8,29491200,0.0275
+STYOLO-Nano[std],3x3_opt -> small_map_accx,29491200,0.0275
+STYOLO-Nano[std],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0009
+STYOLO-Micro[dw],3x3_opt -> staged -> oc_panel_ex,1195200000,0.6409
+STYOLO-Micro[dw],1x1_batched -> accx candidato,482873600,0.2589
+STYOLO-Micro[dw],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.0372
+STYOLO-Micro[dw],1x1_oc_panel -> accx candidato,56934400,0.0305
+STYOLO-Micro[dw],1x1_batched -> mult8,49561600,0.0266
+STYOLO-Micro[dw],dw_kxk -> esp_nn_dw_s8_kxk_esp32s3,6220800,0.0033
+STYOLO-Micro[dw],1x1_oc_panel -> mult8,3686400,0.002
+STYOLO-Micro[dw],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0005
+STYOLO-Micro[std],3x3_opt -> staged -> oc_panel_ex,1563840000,0.7068
+STYOLO-Micro[std],1x1_batched -> accx candidato,438636800,0.1983
+STYOLO-Micro[std],esp_nn_conv_s8_filter_aligned_input_padded,69427200,0.0314
+STYOLO-Micro[std],1x1_oc_panel -> accx candidato,56934400,0.0257
+STYOLO-Micro[std],1x1_batched -> mult8,49561600,0.0224
+STYOLO-Micro[std],3x3_opt -> small_map_accx,29491200,0.0133
+STYOLO-Micro[std],1x1_oc_panel -> mult8,3686400,0.0017
+STYOLO-Micro[std],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0004
+STYOLO-Tiny[dw],3x3_opt -> staged -> oc_panel_ex,2066284800,0.7786
+STYOLO-Tiny[dw],1x1_batched -> accx candidato,260460800,0.0981
+STYOLO-Tiny[dw],1x1_oc_panel -> accx candidato,149504000,0.0563
+STYOLO-Tiny[dw],esp_nn_conv_s8_filter_aligned_input_padded,99532800,0.0375
+STYOLO-Tiny[dw],3x3_opt -> small_map_accx,66355200,0.025
+STYOLO-Tiny[dw],dw_kxk -> esp_nn_dw_s8_kxk_esp32s3,6220800,0.0023
+STYOLO-Tiny[dw],1x1_oc_panel -> mult8,4505600,0.0017
+STYOLO-Tiny[dw],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0003
+STYOLO-Tiny[std],3x3_opt -> staged -> oc_panel_ex,2434924800,0.8112
+STYOLO-Tiny[std],1x1_batched -> accx candidato,216224000,0.072
+STYOLO-Tiny[std],1x1_oc_panel -> accx candidato,149504000,0.0498
+STYOLO-Tiny[std],esp_nn_conv_s8_filter_aligned_input_padded,99532800,0.0332
+STYOLO-Tiny[std],3x3_opt -> small_map_accx,95846400,0.0319
+STYOLO-Tiny[std],1x1_oc_panel -> mult8,4505600,0.0015
+STYOLO-Tiny[std],1x1_fallback -> esp_nn_conv_s8_1x1,921600,0.0003

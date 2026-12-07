@@ -1,0 +1,12 @@
+modelo,n_comparables,discordancias,fraccion_discordante,zoo_acierta_articulo_falla,zoo_falla_articulo_acierta,cambia_pero_ambos_aciertan_o_fallan
+colabnas-k2-c3,55762,6578,0.117966,3386,3192,0
+colabnas-k4-c5,55762,5818,0.104336,3094,2724,0
+colabnas-k8-c5,55762,5912,0.106022,3137,2775,0
+wv-anas-benalla,55762,4995,0.089577,2756,2239,0
+wv-apighetti,55762,5735,0.102848,2921,2814,0
+wv-benx13,55762,5746,0.103045,3096,2650,0
+wv-cezar,55762,5021,0.090043,2746,2275,0
+wv-mohammad-hallaq,55762,5131,0.092016,2685,2446,0
+wv-samy,55762,5162,0.092572,2819,2343,0
+wv-ymac,55762,5811,0.104211,3026,2785,0
+mobilenetv2-wv,55762,3608,0.064704,1922,1686,0

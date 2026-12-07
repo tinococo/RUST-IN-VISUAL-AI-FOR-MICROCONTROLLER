@@ -1,0 +1,457 @@
+modelo,tipo,id,nombre,bytes,primero,ultimo,alineados,offset
+colabnas-k2-c3,tensor,0,serving_default_input_1:0,7500,0,1,7504,7504
+colabnas-k2-c3,tensor,14,tfl.quantize,7500,1,2,7504,0
+colabnas-k2-c3,tensor,15,model_1/re_lu/Relu;model_1/batch_normalization/FusedBatchNormV3;model_1/conv2d/BiasAdd/ReadVariableOp;model_1/conv2d/BiasAdd;model_1/conv2d/Conv2D1,5000,2,3,5008,7504
+colabnas-k2-c3,tensor,16,model_1/max_pooling2d/MaxPool,1250,3,4,1264,12512
+colabnas-k2-c3,tensor,17,model_1/re_lu_1/Relu;model_1/batch_normalization_1/FusedBatchNormV3;model_1/conv2d_1/BiasAdd/ReadVariableOp;model_1/conv2d_1/BiasAdd;model_1/conv2d_1/Conv2D1,2500,4,5,2512,4576
+colabnas-k2-c3,tensor,18,model_1/max_pooling2d_1/MaxPool,576,5,6,576,7088
+colabnas-k2-c3,tensor,19,model_1/re_lu_2/Relu;model_1/batch_normalization_2/FusedBatchNormV3;model_1/conv2d_2/BiasAdd/ReadVariableOp;model_1/conv2d_2/BiasAdd;model_1/conv2d_2/Conv2D1,864,6,7,864,4720
+colabnas-k2-c3,tensor,20,model_1/max_pooling2d_2/MaxPool,216,7,8,224,1536
+colabnas-k2-c3,tensor,21,model_1/re_lu_3/Relu;model_1/batch_normalization_3/FusedBatchNormV3;model_1/conv2d_3/BiasAdd/ReadVariableOp;model_1/conv2d_3/BiasAdd;model_1/conv2d_3/Conv2D1,288,8,9,288,1248
+colabnas-k2-c3,tensor,22,model_1/global_average_pooling2d/Mean,8,9,10,16,64
+colabnas-k2-c3,tensor,23,model_1/dense/MatMul;model_1/dense/BiasAdd;model_1/batch_normalization_4/batchnorm/mul_1;model_1/re_lu_4/Relu;model_1/batch_normalization_4/batchnorm/add_1,8,10,11,16,0
+colabnas-k2-c3,tensor,24,model_1/dense_1/MatMul;model_1/dense_1/BiasAdd,2,11,12,16,2080
+colabnas-k2-c3,tensor,25,StatefulPartitionedCall:01,2,12,13,16,2064
+colabnas-k2-c3,tensor,26,StatefulPartitionedCall:0,2,13,13,16,0
+colabnas-k2-c3,scratch,0,scratch paso 2 CONV_2D #0,2992,2,2,2992,12512
+colabnas-k2-c3,scratch,1,scratch paso 4 CONV_2D #0,4576,4,4,4576,0
+colabnas-k2-c3,scratch,2,scratch paso 6 CONV_2D #0,4720,6,6,4720,0
+colabnas-k2-c3,scratch,3,scratch paso 8 CONV_2D #0,1248,8,8,1248,0
+colabnas-k2-c3,scratch,4,scratch paso 9 MEAN #0,32,9,9,32,0
+colabnas-k2-c3,scratch,5,scratch paso 9 MEAN #1,16,9,9,16,48
+colabnas-k2-c3,scratch,6,scratch paso 9 MEAN #2,8,9,9,16,32
+colabnas-k2-c3,scratch,7,scratch paso 12 SOFTMAX #0,2064,12,12,2064,0
+colabnas-k4-c5,tensor,0,serving_default_input_1:0,7500,0,1,7504,0
+colabnas-k4-c5,tensor,18,tfl.quantize,7500,1,2,7504,10000
+colabnas-k4-c5,tensor,19,model_1/re_lu/Relu;model_1/batch_normalization/FusedBatchNormV3;model_1/conv2d/BiasAdd/ReadVariableOp;model_1/conv2d/BiasAdd;model_1/conv2d/Conv2D1,10000,2,3,10000,0
+colabnas-k4-c5,tensor,20,model_1/max_pooling2d/MaxPool,2500,3,4,2512,10000
+colabnas-k4-c5,tensor,21,model_1/re_lu_1/Relu;model_1/batch_normalization_1/FusedBatchNormV3;model_1/conv2d_1/BiasAdd/ReadVariableOp;model_1/conv2d_1/BiasAdd;model_1/conv2d_1/Conv2D1,5000,4,5,5008,0
+colabnas-k4-c5,tensor,22,model_1/max_pooling2d_1/MaxPool,1152,5,6,1152,26416
+colabnas-k4-c5,tensor,23,model_1/re_lu_2/Relu;model_1/batch_normalization_2/FusedBatchNormV3;model_1/conv2d_2/BiasAdd/ReadVariableOp;model_1/conv2d_2/BiasAdd;model_1/conv2d_2/Conv2D1,1728,6,7,1728,24688
+colabnas-k4-c5,tensor,24,model_1/max_pooling2d_2/MaxPool,432,7,8,432,3600
+colabnas-k4-c5,tensor,25,model_1/re_lu_3/Relu;model_1/batch_normalization_3/FusedBatchNormV3;model_1/conv2d_3/BiasAdd/ReadVariableOp;model_1/conv2d_3/BiasAdd;model_1/conv2d_3/Conv2D1,540,8,9,544,3056
+colabnas-k4-c5,tensor,26,model_1/max_pooling2d_3/MaxPool,135,9,10,144,3600
+colabnas-k4-c5,tensor,27,model_1/re_lu_4/Relu;model_1/batch_normalization_4/FusedBatchNormV3;model_1/conv2d_4/BiasAdd/ReadVariableOp;model_1/conv2d_4/BiasAdd;model_1/conv2d_4/Conv2D1,153,10,11,160,2960
+colabnas-k4-c5,tensor,28,model_1/max_pooling2d_4/MaxPool,17,11,12,32,3984
+colabnas-k4-c5,tensor,29,model_1/re_lu_5/Relu;model_1/batch_normalization_5/FusedBatchNormV3;model_1/conv2d_5/BiasAdd/ReadVariableOp;model_1/conv2d_5/BiasAdd;model_1/conv2d_5/Conv2D1,19,12,13,32,3952
+colabnas-k4-c5,tensor,30,model_1/global_average_pooling2d/Mean,19,13,14,32,80
+colabnas-k4-c5,tensor,31,model_1/dense/MatMul;model_1/dense/BiasAdd;model_1/batch_normalization_6/batchnorm/mul_1;model_1/re_lu_6/Relu;model_1/batch_normalization_6/batchnorm/add_1,19,14,15,32,0
+colabnas-k4-c5,tensor,32,model_1/dense_1/MatMul;model_1/dense_1/BiasAdd,2,15,16,16,2080
+colabnas-k4-c5,tensor,33,StatefulPartitionedCall:01,2,16,17,16,2064
+colabnas-k4-c5,tensor,34,StatefulPartitionedCall:0,2,17,17,16,0
+colabnas-k4-c5,scratch,0,scratch paso 2 CONV_2D #0,3104,2,2,3104,17504
+colabnas-k4-c5,scratch,1,scratch paso 4 CONV_2D #0,4864,4,4,4864,5008
+colabnas-k4-c5,scratch,2,scratch paso 6 CONV_2D #0,24688,6,6,24688,0
+colabnas-k4-c5,scratch,3,scratch paso 8 CONV_2D #0,3052,8,8,3056,0
+colabnas-k4-c5,scratch,4,scratch paso 10 CONV_2D #0,2955,10,10,2960,0
+colabnas-k4-c5,scratch,5,scratch paso 12 CONV_2D #0,3941,12,12,3952,0
+colabnas-k4-c5,scratch,6,scratch paso 13 MEAN #0,76,13,13,80,0
+colabnas-k4-c5,scratch,7,scratch paso 13 MEAN #1,16,13,13,16,128
+colabnas-k4-c5,scratch,8,scratch paso 13 MEAN #2,8,13,13,16,112
+colabnas-k4-c5,scratch,9,scratch paso 16 SOFTMAX #0,2064,16,16,2064,0
+colabnas-k8-c5,tensor,0,serving_default_input_1:0,7500,0,1,7504,0
+colabnas-k8-c5,tensor,18,tfl.quantize,7500,1,2,7504,20000
+colabnas-k8-c5,tensor,19,model/re_lu/Relu;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d/Conv2D1,20000,2,3,20000,0
+colabnas-k8-c5,tensor,20,model/max_pooling2d/MaxPool,5000,3,4,5008,35072
+colabnas-k8-c5,tensor,21,model/re_lu_1/Relu;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_1/BiasAdd/ReadVariableOp;model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D1,10000,4,5,10000,25072
+colabnas-k8-c5,tensor,22,model/max_pooling2d_1/MaxPool,2304,5,6,2304,35072
+colabnas-k8-c5,tensor,23,model/re_lu_2/Relu;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_2/Conv2D1,3456,6,7,3456,29536
+colabnas-k8-c5,tensor,24,model/max_pooling2d_2/MaxPool,864,7,8,864,44496
+colabnas-k8-c5,tensor,25,model/re_lu_3/Relu;model/batch_normalization_3/FusedBatchNormV3;model/conv2d_3/BiasAdd/ReadVariableOp;model/conv2d_3/BiasAdd;model/conv2d_3/Conv2D1,1080,8,9,1088,43408
+colabnas-k8-c5,tensor,26,model/max_pooling2d_3/MaxPool,270,9,10,272,11072
+colabnas-k8-c5,tensor,27,model/re_lu_4/Relu;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_4/Conv2D1,306,10,11,320,10752
+colabnas-k8-c5,tensor,28,model/max_pooling2d_4/MaxPool,34,11,12,48,13008
+colabnas-k8-c5,tensor,29,model/re_lu_5/Relu;model/batch_normalization_5/FusedBatchNormV3;model/conv2d_5/BiasAdd/ReadVariableOp;model/conv2d_5/BiasAdd;model/conv2d_5/Conv2D1,37,12,13,48,12960
+colabnas-k8-c5,tensor,30,model/global_average_pooling2d/Mean,37,13,14,48,160
+colabnas-k8-c5,tensor,31,model/dense/MatMul;model/dense/BiasAdd;model/batch_normalization_6/batchnorm/mul_1;model/re_lu_6/Relu;model/batch_normalization_6/batchnorm/add_1,37,14,15,48,0
+colabnas-k8-c5,tensor,32,model/dense_1/MatMul;model/dense_1/BiasAdd,2,15,16,16,2080
+colabnas-k8-c5,tensor,33,StatefulPartitionedCall:01,2,16,17,16,2064
+colabnas-k8-c5,tensor,34,StatefulPartitionedCall:0,2,17,17,16,0
+colabnas-k8-c5,scratch,0,scratch paso 2 CONV_2D #0,3328,2,2,3328,27504
+colabnas-k8-c5,scratch,1,scratch paso 4 CONV_2D #0,25072,4,4,25072,0
+colabnas-k8-c5,scratch,2,scratch paso 6 CONV_2D #0,29536,6,6,29536,0
+colabnas-k8-c5,scratch,3,scratch paso 8 CONV_2D #0,43408,8,8,43408,0
+colabnas-k8-c5,scratch,4,scratch paso 10 CONV_2D #0,10742,10,10,10752,0
+colabnas-k8-c5,scratch,5,scratch paso 12 CONV_2D #0,12950,12,12,12960,0
+colabnas-k8-c5,scratch,6,scratch paso 13 MEAN #0,148,13,13,160,0
+colabnas-k8-c5,scratch,7,scratch paso 13 MEAN #1,16,13,13,16,224
+colabnas-k8-c5,scratch,8,scratch paso 13 MEAN #2,8,13,13,16,208
+colabnas-k8-c5,scratch,9,scratch paso 16 SOFTMAX #0,2064,16,16,2064,0
+wv-anas-benalla,tensor,0,serving_default_input_1:0,7500,0,1,7504,0
+wv-anas-benalla,tensor,60,tfl.quantize,7500,1,2,7504,24608
+wv-anas-benalla,tensor,61,model_1/relu_0_2/Relu;model_1/batch_normalization_0_1/FusedBatchNormV3;model_1/conv2d_0_0/BiasAdd/ReadVariableOp;model_1/conv2d_0_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_0_0/Conv2D1,15000,2,3,15008,0
+wv-anas-benalla,tensor,62,model_1/depthwiseconv2d_1_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_1_0/depthwise;model_1/depthwiseconv2d_1_0/BiasAdd/ReadVariableOp,15000,3,4,15008,15008
+wv-anas-benalla,tensor,63,model_1/relu_1_4/Relu;model_1/batch_normalization_1_2/FusedBatchNormV3;model_1/conv2d_1_1/BiasAdd/ReadVariableOp;model_1/conv2d_1_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_1_1/Conv2D1,15000,4,5,15008,0
+wv-anas-benalla,tensor,64,model_1/depthwiseconv2d_2_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_2_0/depthwise;model_1/depthwiseconv2d_2_0/BiasAdd/ReadVariableOp,15000,5,6,15008,15008
+wv-anas-benalla,tensor,65,model_1/relu_2_4/Relu;model_1/batch_normalization_2_2/FusedBatchNormV3;model_1/conv2d_2_1/BiasAdd/ReadVariableOp;model_1/conv2d_2_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_2_1/Conv2D1,15000,6,7,15008,0
+wv-anas-benalla,tensor,66,model_1/depthwiseconv2d_3_0/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_3_0/depthwise;model_1/depthwiseconv2d_3_0/BiasAdd/ReadVariableOp,4056,7,8,4064,21456
+wv-anas-benalla,tensor,67,model_1/relu_3_4/Relu;model_1/batch_normalization_3_2/FusedBatchNormV3;model_1/conv2d_3_1/BiasAdd/ReadVariableOp;model_1/conv2d_3_1/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/conv2d_3_1/Conv2D1,8112,8,9,8112,0
+wv-anas-benalla,tensor,68,model_1/depthwiseconv2d_4_0/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/depthwiseconv2d_4_0/depthwise;model_1/depthwiseconv2d_4_0/BiasAdd/ReadVariableOp,8112,9,10,8112,8112
+wv-anas-benalla,tensor,69,model_1/relu_4_4/Relu;model_1/batch_normalization_4_2/FusedBatchNormV3;model_1/conv2d_4_1/BiasAdd/ReadVariableOp;model_1/conv2d_4_1/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/conv2d_4_1/Conv2D1,8112,10,11,8112,0
+wv-anas-benalla,tensor,70,model_1/depthwiseconv2d_5_0/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/depthwiseconv2d_5_0/depthwise;model_1/depthwiseconv2d_5_0/BiasAdd/ReadVariableOp,8112,11,12,8112,8112
+wv-anas-benalla,tensor,71,model_1/relu_5_4/Relu;model_1/batch_normalization_5_2/FusedBatchNormV3;model_1/conv2d_5_1/BiasAdd/ReadVariableOp;model_1/conv2d_5_1/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/conv2d_5_1/Conv2D1,8112,12,13,8112,0
+wv-anas-benalla,tensor,72,model_1/depthwiseconv2d_6_0/BiasAdd;model_1/depthwiseconv2d_6_0/depthwise;model_1/depthwiseconv2d_6_0/BiasAdd/ReadVariableOp,2352,13,14,2352,14688
+wv-anas-benalla,tensor,73,model_1/batch_normalization_6_2/FusedBatchNormV3;model_1/conv2d_6_1/BiasAdd/ReadVariableOp;model_1/conv2d_6_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_6_1/Conv2D,1176,14,15,1184,4656
+wv-anas-benalla,tensor,74,model_1/depthwiseconv2d_6_3/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_6_3/depthwise;model_1/depthwiseconv2d_6_3/BiasAdd/ReadVariableOp,1176,15,16,1184,3472
+wv-anas-benalla,tensor,75,model_1/relu_6_7/Relu;model_1/batch_normalization_6_5/FusedBatchNormV3;model_1/conv2d_6_4/BiasAdd/ReadVariableOp;model_1/conv2d_6_4/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/conv2d_6_4/Conv2D1,4704,16,17,4704,14832
+wv-anas-benalla,tensor,76,model_1/depthwiseconv2d_7_0/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/depthwiseconv2d_7_0/depthwise;model_1/depthwiseconv2d_7_0/BiasAdd/ReadVariableOp,4704,17,18,4704,10128
+wv-anas-benalla,tensor,77,model_1/batch_normalization_7_2/FusedBatchNormV3;model_1/conv2d_7_1/BiasAdd/ReadVariableOp;model_1/conv2d_7_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_7_1/Conv2D,1176,18,19,1184,4656
+wv-anas-benalla,tensor,78,model_1/depthwiseconv2d_7_3/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_7_3/depthwise;model_1/depthwiseconv2d_7_3/BiasAdd/ReadVariableOp,1176,19,20,1184,3472
+wv-anas-benalla,tensor,79,model_1/relu_7_7/Relu;model_1/batch_normalization_7_5/FusedBatchNormV3;model_1/conv2d_7_4/BiasAdd/ReadVariableOp;model_1/conv2d_7_4/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/conv2d_7_4/Conv2D1,4704,20,21,4704,10080
+wv-anas-benalla,tensor,80,model_1/depthwiseconv2d_8_0/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/depthwiseconv2d_8_0/depthwise;model_1/depthwiseconv2d_8_0/BiasAdd/ReadVariableOp,1536,21,22,1536,14784
+wv-anas-benalla,tensor,81,model_1/batch_normalization_8_2/FusedBatchNormV3;model_1/conv2d_8_1/BiasAdd/ReadVariableOp;model_1/conv2d_8_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_8_1/Conv2D,384,22,23,384,3328
+wv-anas-benalla,tensor,82,model_1/depthwiseconv2d_8_3/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_8_3/depthwise;model_1/depthwiseconv2d_8_3/BiasAdd/ReadVariableOp,384,23,24,384,2944
+wv-anas-benalla,tensor,83,model_1/relu_8_7/Relu;model_1/batch_normalization_8_5/FusedBatchNormV3;model_1/conv2d_8_4/BiasAdd/ReadVariableOp;model_1/conv2d_8_4/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/conv2d_8_4/Conv2D1,1536,24,25,1536,8128
+wv-anas-benalla,tensor,84,model_1/depthwiseconv2d_9_0/BiasAdd;model_1/conv2d_9_4/Conv2D;model_1/depthwiseconv2d_9_0/depthwise;model_1/depthwiseconv2d_9_0/BiasAdd/ReadVariableOp,384,25,26,384,9664
+wv-anas-benalla,tensor,85,model_1/batch_normalization_9_2/FusedBatchNormV3;model_1/conv2d_9_1/BiasAdd/ReadVariableOp;model_1/conv2d_9_1/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/conv2d_9_1/Conv2D,96,26,27,96,3040
+wv-anas-benalla,tensor,86,model_1/depthwiseconv2d_9_3/BiasAdd;model_1/depthwiseconv2d_9_3/depthwise;model_1/depthwiseconv2d_9_3/BiasAdd/ReadVariableOp,96,27,28,96,2944
+wv-anas-benalla,tensor,87,model_1/relu_9_7/Relu;model_1/batch_normalization_9_5/FusedBatchNormV3;model_1/conv2d_9_4/BiasAdd/ReadVariableOp;model_1/conv2d_9_4/BiasAdd;model_1/conv2d_9_4/Conv2D1,384,28,29,384,3904
+wv-anas-benalla,tensor,88,model_1/relu_10_2/Relu;model_1/batch_normalization_10_1/FusedBatchNormV3;model_1/conv2d_10_0/BiasAdd/ReadVariableOp;model_1/conv2d_10_0/BiasAdd;model_1/conv2d_10_0/Conv2D1,256,29,30,256,4288
+wv-anas-benalla,tensor,89,model_1/feature/Mean,64,30,31,64,256
+wv-anas-benalla,tensor,90,model_1/dense/MatMul;model_1/dense/BiasAdd,2,31,32,16,2080
+wv-anas-benalla,tensor,91,StatefulPartitionedCall:01,2,32,33,16,2064
+wv-anas-benalla,tensor,92,StatefulPartitionedCall:0,2,33,33,16,0
+wv-anas-benalla,scratch,0,scratch paso 2 CONV_2D #0,9600,2,2,9600,15008
+wv-anas-benalla,scratch,1,scratch paso 3 DEPTHWISE_CONV_2D #0,6640,3,3,6640,30016
+wv-anas-benalla,scratch,2,scratch paso 4 CONV_2D #0,1216,4,4,1216,30016
+wv-anas-benalla,scratch,3,scratch paso 5 DEPTHWISE_CONV_2D #0,6640,5,5,6640,30016
+wv-anas-benalla,scratch,4,scratch paso 6 CONV_2D #0,1216,6,6,1216,30016
+wv-anas-benalla,scratch,5,scratch paso 7 DEPTHWISE_CONV_2D #0,6448,7,7,6448,15008
+wv-anas-benalla,scratch,6,scratch paso 8 CONV_2D #0,1792,8,8,1792,8112
+wv-anas-benalla,scratch,7,scratch paso 9 DEPTHWISE_CONV_2D #0,6672,9,9,6672,16224
+wv-anas-benalla,scratch,8,scratch paso 10 CONV_2D #0,2368,10,10,2368,16224
+wv-anas-benalla,scratch,9,scratch paso 11 DEPTHWISE_CONV_2D #0,6672,11,11,6672,16224
+wv-anas-benalla,scratch,10,scratch paso 12 CONV_2D #0,2368,12,12,2368,16224
+wv-anas-benalla,scratch,11,scratch paso 13 DEPTHWISE_CONV_2D #0,6576,13,13,6576,8112
+wv-anas-benalla,scratch,12,scratch paso 14 CONV_2D #0,1792,14,14,1792,0
+wv-anas-benalla,scratch,13,scratch paso 15 DEPTHWISE_CONV_2D #0,3472,15,15,3472,0
+wv-anas-benalla,scratch,14,scratch paso 16 CONV_2D #0,2944,16,16,2944,0
+wv-anas-benalla,scratch,15,scratch paso 17 DEPTHWISE_CONV_2D #0,10128,17,17,10128,0
+wv-anas-benalla,scratch,16,scratch paso 18 CONV_2D #0,2944,18,18,2944,0
+wv-anas-benalla,scratch,17,scratch paso 19 DEPTHWISE_CONV_2D #0,3472,19,19,3472,0
+wv-anas-benalla,scratch,18,scratch paso 20 CONV_2D #0,2944,20,20,2944,0
+wv-anas-benalla,scratch,19,scratch paso 21 DEPTHWISE_CONV_2D #0,10080,21,21,10080,0
+wv-anas-benalla,scratch,20,scratch paso 22 CONV_2D #0,2944,22,22,2944,0
+wv-anas-benalla,scratch,21,scratch paso 23 DEPTHWISE_CONV_2D #0,2944,23,23,2944,0
+wv-anas-benalla,scratch,22,scratch paso 24 CONV_2D #0,2944,24,24,2944,0
+wv-anas-benalla,scratch,23,scratch paso 25 DEPTHWISE_CONV_2D #0,8128,25,25,8128,0
+wv-anas-benalla,scratch,24,scratch paso 26 CONV_2D #0,2944,26,26,2944,0
+wv-anas-benalla,scratch,25,scratch paso 27 DEPTHWISE_CONV_2D #0,2592,27,27,2592,0
+wv-anas-benalla,scratch,26,scratch paso 28 CONV_2D #0,2944,28,28,2944,0
+wv-anas-benalla,scratch,27,scratch paso 29 CONV_2D #0,3904,29,29,3904,0
+wv-anas-benalla,scratch,28,scratch paso 30 MEAN #0,256,30,30,256,0
+wv-anas-benalla,scratch,29,scratch paso 30 MEAN #1,16,30,30,16,336
+wv-anas-benalla,scratch,30,scratch paso 30 MEAN #2,8,30,30,16,320
+wv-anas-benalla,scratch,31,scratch paso 32 SOFTMAX #0,2064,32,32,2064,0
+wv-apighetti,tensor,0,serving_default_input_34:0,7500,0,1,7504,0
+wv-apighetti,tensor,2,AllValuesQuantize/FakeQuantWithMinMaxVars;AllValuesQuantize/FakeQuantWithMinMaxVars/ReadVariableOp;AllValuesQuantize/FakeQuantWithMinMaxVars/ReadVariableOp_1,7500,1,6,7504,37504
+wv-apighetti,tensor,5,Relu;FusedBatchNormV3;BiasAdd/ReadVariableOp;BiasAdd;Conv2D,30000,2,3,30000,0
+wv-apighetti,tensor,6,MaxPool,7500,3,4,7504,30000
+wv-apighetti,tensor,9,Relu;BiasAdd;depthwise;Conv2D;BiasAdd/ReadVariableOp,16250,4,5,16256,0
+wv-apighetti,tensor,10,MaxPool1,3744,5,9,3744,17008
+wv-apighetti,tensor,13,Relu;BiasAdd;depthwise;BiasAdd/ReadVariableOp,1728,6,7,1728,0
+wv-apighetti,tensor,14,MaxPool2,432,7,8,432,4512
+wv-apighetti,tensor,17,Relu;FusedBatchNormV3;BiasAdd/ReadVariableOp;BiasAdd;depthwise;Conv2D,3744,8,9,3744,0
+wv-apighetti,tensor,18,add,3744,9,10,3744,13264
+wv-apighetti,tensor,21,Relu;BiasAdd;depthwise;BiasAdd/ReadVariableOp1,1664,10,11,1664,17008
+wv-apighetti,tensor,22,Reshape;MovingAvgQuantize/FakeQuantWithMinMaxVars,1664,11,12,1664,0
+wv-apighetti,tensor,25,MatMul;Relu;BiasAdd,165,12,13,176,1664
+wv-apighetti,tensor,28,MatMul;BiasAdd,1,13,14,16,16
+wv-apighetti,tensor,29,StatefulPartitionedCall:0,1,14,14,16,0
+wv-apighetti,scratch,0,scratch paso 2 CONV_2D #0,424,2,2,432,30000
+wv-apighetti,scratch,1,scratch paso 4 CONV_2D #0,976,4,4,976,16256
+wv-apighetti,scratch,2,scratch paso 6 DEPTHWISE_CONV_2D #0,32,6,6,32,1728
+wv-apighetti,scratch,3,scratch paso 8 CONV_2D #0,760,8,8,768,3744
+wv-apighetti,scratch,4,scratch paso 10 DEPTHWISE_CONV_2D #0,13264,10,10,13264,0
+wv-benx13,tensor,0,serving_default_input_1:0,6912,0,1,6912,0
+wv-benx13,tensor,54,tfl.quantize,6912,1,2,6912,7504
+wv-benx13,tensor,55,model/zero_padding2d/Pad,7500,2,3,7504,0
+wv-benx13,tensor,56,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d_1/Conv2D;model/conv2d/Conv2D1,6912,3,4,6912,7504
+wv-benx13,tensor,57,model/zero_padding2d_1/Pad,8112,4,5,8112,31344
+wv-benx13,tensor,58,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd;model/conv2d_1/Conv2D1,6912,5,6,6912,39456
+wv-benx13,tensor,59,model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D;model/conv2d_1/BiasAdd/ReadVariableOp,6912,6,7,6912,20736
+wv-benx13,tensor,60,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d_2/Conv2D1,20736,7,8,20736,0
+wv-benx13,tensor,61,model/zero_padding2d_2/Pad,24336,8,9,24336,61056
+wv-benx13,tensor,62,model/re_lu_3/Relu6;model/batch_normalization_3/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd1,5184,9,10,5184,85392
+wv-benx13,tensor,63,model/conv2d_3/BiasAdd;model/conv2d_5/Conv2D;model/conv2d_3/Conv2D;model/conv2d_3/BiasAdd/ReadVariableOp,2304,10,15,2304,16320
+wv-benx13,tensor,64,model/re_lu_4/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/depthwise_conv2d_3/depthwise;model/conv2d_4/Conv2D1,6912,11,12,6912,9408
+wv-benx13,tensor,65,model/zero_padding2d_3/Pad,9408,12,13,9408,0
+wv-benx13,tensor,66,model/re_lu_5/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd;model/depthwise_conv2d_3/depthwise1,6912,13,14,6912,9408
+wv-benx13,tensor,67,model/conv2d_5/BiasAdd;model/conv2d_5/Conv2D;model/conv2d_5/BiasAdd/ReadVariableOp,2304,14,15,2304,2304
+wv-benx13,tensor,68,model/add/add,2304,15,16,2304,0
+wv-benx13,tensor,69,model/re_lu_6/Relu6;model/batch_normalization_6/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/depthwise_conv2d_3/depthwise;model/conv2d_6/Conv2D1,6912,16,17,6912,12288
+wv-benx13,tensor,70,model/zero_padding2d_4/Pad,12288,17,18,12288,0
+wv-benx13,tensor,71,model/re_lu_7/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd1,1728,18,19,1728,14768
+wv-benx13,tensor,72,model/conv2d_7/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_7/Conv2D;model/conv2d_7/BiasAdd/ReadVariableOp,864,19,24,864,12896
+wv-benx13,tensor,73,model/re_lu_8/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_8/Conv2D1,3456,20,21,3456,6144
+wv-benx13,tensor,74,model/zero_padding2d_5/Pad,6144,21,22,6144,0
+wv-benx13,tensor,75,model/re_lu_9/Relu6;model/batch_normalization_9/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/depthwise_conv2d_6/depthwise1,3456,22,23,3456,6144
+wv-benx13,tensor,76,model/conv2d_9/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_9/BiasAdd/ReadVariableOp,864,23,24,864,3808
+wv-benx13,tensor,77,model/add_1/add,864,24,25,864,2944
+wv-benx13,tensor,78,model/re_lu_10/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_10/Conv2D1,3456,25,26,3456,9600
+wv-benx13,tensor,79,model/zero_padding2d_6/Pad,9600,26,27,9600,0
+wv-benx13,tensor,80,model/re_lu_11/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/depthwise_conv2d_6/depthwise1,864,27,28,864,14384
+wv-benx13,tensor,81,model/conv2d_11/BiasAdd;model/conv2d_13/Conv2D;model/conv2d_11/Conv2D;model/conv2d_11/BiasAdd/ReadVariableOp,288,28,33,288,6512
+wv-benx13,tensor,82,model/re_lu_12/Relu6;model/batch_normalization_12/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_12/Conv2D1,864,29,30,864,5648
+wv-benx13,tensor,83,model/zero_padding2d_7/Pad,2400,30,31,2400,3248
+wv-benx13,tensor,84,model/re_lu_13/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd1,864,31,32,864,5648
+wv-benx13,tensor,85,model/conv2d_13/BiasAdd;model/conv2d_13/Conv2D;model/conv2d_13/BiasAdd/ReadVariableOp,288,32,33,288,3136
+wv-benx13,tensor,86,model/add_2/add,288,33,34,288,3904
+wv-benx13,tensor,87,model/re_lu_14/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/depthwise_conv2d_7/depthwise;model/conv2d_14/Conv2D1,1152,34,35,1152,7504
+wv-benx13,tensor,88,model/zero_padding2d_8/Pad,3200,35,36,3200,4304
+wv-benx13,tensor,89,model/re_lu_15/Relu6;model/batch_normalization_15/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd1,1152,36,37,1152,7504
+wv-benx13,tensor,90,model/conv2d_15/BiasAdd;model/conv2d_15/Conv2D;model/conv2d_15/BiasAdd/ReadVariableOp,360,37,38,368,4096
+wv-benx13,tensor,91,model/global_average_pooling2d/Mean,40,38,39,48,160
+wv-benx13,tensor,92,StatefulPartitionedCall:01,2,39,40,16,16
+wv-benx13,tensor,93,StatefulPartitionedCall:0,2,40,40,16,0
+wv-benx13,scratch,0,scratch paso 3 CONV_2D #0,3552,3,3,3552,14416
+wv-benx13,scratch,1,scratch paso 5 DEPTHWISE_CONV_2D #0,31344,5,5,31344,0
+wv-benx13,scratch,2,scratch paso 6 CONV_2D #0,640,6,6,640,0
+wv-benx13,scratch,3,scratch paso 7 CONV_2D #0,1216,7,7,1216,27648
+wv-benx13,scratch,4,scratch paso 9 DEPTHWISE_CONV_2D #0,61056,9,9,61056,0
+wv-benx13,scratch,5,scratch paso 10 CONV_2D #0,1312,10,10,1312,0
+wv-benx13,scratch,6,scratch paso 11 CONV_2D #0,1600,11,11,1600,0
+wv-benx13,scratch,7,scratch paso 13 DEPTHWISE_CONV_2D #0,1808,13,13,1808,18624
+wv-benx13,scratch,8,scratch paso 14 CONV_2D #0,1600,14,14,1600,0
+wv-benx13,scratch,9,scratch paso 16 CONV_2D #0,1600,16,16,1600,2304
+wv-benx13,scratch,10,scratch paso 18 DEPTHWISE_CONV_2D #0,2480,18,18,2480,12288
+wv-benx13,scratch,11,scratch paso 19 CONV_2D #0,1792,19,19,1792,0
+wv-benx13,scratch,12,scratch paso 20 CONV_2D #0,2944,20,20,2944,0
+wv-benx13,scratch,13,scratch paso 22 DEPTHWISE_CONV_2D #0,3296,22,22,3296,9600
+wv-benx13,scratch,14,scratch paso 23 CONV_2D #0,2944,23,23,2944,0
+wv-benx13,scratch,15,scratch paso 25 CONV_2D #0,2944,25,25,2944,0
+wv-benx13,scratch,16,scratch paso 27 DEPTHWISE_CONV_2D #0,4784,27,27,4784,9600
+wv-benx13,scratch,17,scratch paso 28 CONV_2D #0,3136,28,28,3136,0
+wv-benx13,scratch,18,scratch paso 29 CONV_2D #0,3136,29,29,3136,0
+wv-benx13,scratch,19,scratch paso 31 DEPTHWISE_CONV_2D #0,3248,31,31,3248,0
+wv-benx13,scratch,20,scratch paso 32 CONV_2D #0,3136,32,32,3136,0
+wv-benx13,scratch,21,scratch paso 34 CONV_2D #0,3904,34,34,3904,0
+wv-benx13,scratch,22,scratch paso 36 DEPTHWISE_CONV_2D #0,4304,36,36,4304,0
+wv-benx13,scratch,23,scratch paso 37 CONV_2D #0,4096,37,37,4096,0
+wv-benx13,scratch,24,scratch paso 38 MEAN #0,160,38,38,160,0
+wv-benx13,scratch,25,scratch paso 38 MEAN #1,16,38,38,16,224
+wv-benx13,scratch,26,scratch paso 38 MEAN #2,8,38,38,16,208
+wv-cezar,tensor,0,serving_default_input_1:0,7500,0,1,7504,7504
+wv-cezar,tensor,32,tfl.quantize,7500,1,2,7504,0
+wv-cezar,tensor,33,ResNetLite_Depthwise/activation/Relu;ResNetLite_Depthwise/batch_normalization/FusedBatchNormV3;ResNetLite_Depthwise/conv2d/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise;ResNetLite_Depthwise/conv2d/Conv2D1,80000,2,7,80000,160000
+wv-cezar,tensor,34,ResNetLite_Depthwise/activation_1/Relu;ResNetLite_Depthwise/batch_normalization_1/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d/depthwise;ResNetLite_Depthwise/depthwise_conv2d/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise1,80000,3,4,80000,0
+wv-cezar,tensor,35,ResNetLite_Depthwise/batch_normalization_2/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_1/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_1/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise;ResNetLite_Depthwise/conv2d_1/Conv2D,80000,4,5,80000,80000
+wv-cezar,tensor,36,ResNetLite_Depthwise/activation_2/Relu;ResNetLite_Depthwise/batch_normalization_3/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d_1/depthwise;ResNetLite_Depthwise/depthwise_conv2d_1/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d_1/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise1,80000,5,6,80000,0
+wv-cezar,tensor,37,ResNetLite_Depthwise/batch_normalization_4/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_2/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_2/BiasAdd;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise;ResNetLite_Depthwise/conv2d_2/Conv2D,80000,6,7,80000,80000
+wv-cezar,tensor,38,ResNetLite_Depthwise/activation_3/Relu;ResNetLite_Depthwise/add/add,80000,7,9,80000,0
+wv-cezar,tensor,39,ResNetLite_Depthwise/batch_normalization_9/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_5/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_5/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D;ResNetLite_Depthwise/conv2d_5/Conv2D,40000,8,13,40000,120000
+wv-cezar,tensor,40,ResNetLite_Depthwise/activation_4/Relu;ResNetLite_Depthwise/batch_normalization_5/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d_2/depthwise;ResNetLite_Depthwise/depthwise_conv2d_2/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d_2/BiasAdd1,20000,9,10,20000,80000
+wv-cezar,tensor,41,ResNetLite_Depthwise/batch_normalization_6/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_3/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_3/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D;ResNetLite_Depthwise/conv2d_3/Conv2D,40000,10,11,40000,0
+wv-cezar,tensor,42,ResNetLite_Depthwise/activation_5/Relu;ResNetLite_Depthwise/batch_normalization_7/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d_3/depthwise;ResNetLite_Depthwise/depthwise_conv2d_3/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d_3/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D1,40000,11,12,40000,40000
+wv-cezar,tensor,43,ResNetLite_Depthwise/batch_normalization_8/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_4/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_4/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D;ResNetLite_Depthwise/conv2d_4/Conv2D,40000,12,13,40000,0
+wv-cezar,tensor,44,ResNetLite_Depthwise/activation_6/Relu;ResNetLite_Depthwise/add_1/add,40000,13,18,40000,80000
+wv-cezar,tensor,45,ResNetLite_Depthwise/activation_7/Relu;ResNetLite_Depthwise/batch_normalization_10/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d_4/depthwise;ResNetLite_Depthwise/depthwise_conv2d_4/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d_4/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D1,40000,14,15,40000,0
+wv-cezar,tensor,46,ResNetLite_Depthwise/batch_normalization_11/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_6/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_6/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D;ResNetLite_Depthwise/conv2d_6/Conv2D,40000,15,16,40000,40000
+wv-cezar,tensor,47,ResNetLite_Depthwise/activation_8/Relu;ResNetLite_Depthwise/batch_normalization_12/FusedBatchNormV3;ResNetLite_Depthwise/depthwise_conv2d_5/depthwise;ResNetLite_Depthwise/depthwise_conv2d_5/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/depthwise_conv2d_5/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D1,40000,16,17,40000,0
+wv-cezar,tensor,48,ResNetLite_Depthwise/batch_normalization_13/FusedBatchNormV3;ResNetLite_Depthwise/conv2d_7/BiasAdd/ReadVariableOp;ResNetLite_Depthwise/conv2d_7/BiasAdd;ResNetLite_Depthwise/conv2d_7/Conv2D,40000,17,18,40000,40000
+wv-cezar,tensor,49,ResNetLite_Depthwise/activation_9/Relu;ResNetLite_Depthwise/add_2/add,40000,18,19,40000,0
+wv-cezar,tensor,50,ResNetLite_Depthwise/global_average_pooling2d/Mean,64,19,20,64,40256
+wv-cezar,tensor,51,ResNetLite_Depthwise/dense/MatMul;ResNetLite_Depthwise/dense/BiasAdd,2,20,21,16,2080
+wv-cezar,tensor,52,StatefulPartitionedCall:01,2,21,22,16,2064
+wv-cezar,tensor,53,StatefulPartitionedCall:0,2,22,22,16,0
+wv-cezar,scratch,0,scratch paso 2 CONV_2D #0,4672,2,2,4672,7504
+wv-cezar,scratch,1,scratch paso 3 DEPTHWISE_CONV_2D #0,6880,3,3,6880,80000
+wv-cezar,scratch,2,scratch paso 4 CONV_2D #0,1600,4,4,1600,240000
+wv-cezar,scratch,3,scratch paso 5 DEPTHWISE_CONV_2D #0,6880,5,5,6880,240000
+wv-cezar,scratch,4,scratch paso 6 CONV_2D #0,1600,6,6,1600,240000
+wv-cezar,scratch,5,scratch paso 8 CONV_2D #0,2368,8,8,2368,80000
+wv-cezar,scratch,6,scratch paso 9 DEPTHWISE_CONV_2D #0,6384,9,9,6384,100000
+wv-cezar,scratch,7,scratch paso 10 CONV_2D #0,2368,10,10,2368,40000
+wv-cezar,scratch,8,scratch paso 11 DEPTHWISE_CONV_2D #0,7728,11,11,7728,80000
+wv-cezar,scratch,9,scratch paso 12 CONV_2D #0,3136,12,12,3136,80000
+wv-cezar,scratch,10,scratch paso 14 DEPTHWISE_CONV_2D #0,7728,14,14,7728,40000
+wv-cezar,scratch,11,scratch paso 15 CONV_2D #0,3136,15,15,3136,120000
+wv-cezar,scratch,12,scratch paso 16 DEPTHWISE_CONV_2D #0,7728,16,16,7728,120000
+wv-cezar,scratch,13,scratch paso 17 CONV_2D #0,3136,17,17,3136,120000
+wv-cezar,scratch,14,scratch paso 19 MEAN #0,256,19,19,256,40000
+wv-cezar,scratch,15,scratch paso 19 MEAN #1,16,19,19,16,40336
+wv-cezar,scratch,16,scratch paso 19 MEAN #2,8,19,19,16,40320
+wv-cezar,scratch,17,scratch paso 21 SOFTMAX #0,2064,21,21,2064,0
+wv-mohammad-hallaq,tensor,0,serving_default_input_1:0,19200,0,1,19200,19200
+wv-mohammad-hallaq,tensor,108,tfl.quantize,19200,1,2,19200,0
+wv-mohammad-hallaq,tensor,109,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d_11/Conv2D;model/conv2d/Conv2D,51200,2,3,51200,51200
+wv-mohammad-hallaq,tensor,110,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_11/Conv2D;model/depthwise_conv2d/depthwise,51200,3,4,51200,0
+wv-mohammad-hallaq,tensor,111,model/batch_normalization_2/FusedBatchNormV3;model/conv2d_1/Conv2D,25600,4,5,25600,51200
+wv-mohammad-hallaq,tensor,112,model/re_lu_2/Relu6;model/batch_normalization_3/FusedBatchNormV3;model/conv2d_33/Conv2D;model/conv2d_2/Conv2D,4800,5,6,4800,0
+wv-mohammad-hallaq,tensor,113,model/re_lu_3/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_33/Conv2D;model/depthwise_conv2d_1/depthwise,1200,6,7,1200,4800
+wv-mohammad-hallaq,tensor,114,model/batch_normalization_5/FusedBatchNormV3;model/conv2d_5/Conv2D;model/conv2d_3/Conv2D,9600,7,11,9600,19200
+wv-mohammad-hallaq,tensor,115,model/re_lu_4/Relu6;model/batch_normalization_6/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/conv2d_4/Conv2D,2000,8,9,2000,9856
+wv-mohammad-hallaq,tensor,116,model/re_lu_5/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_2/depthwise,2000,9,10,2000,28800
+wv-mohammad-hallaq,tensor,117,model/batch_normalization_8/FusedBatchNormV3;model/conv2d_5/Conv2D,9600,10,11,9600,9600
+wv-mohammad-hallaq,tensor,118,model/add/add,9600,11,12,9600,0
+wv-mohammad-hallaq,tensor,119,model/re_lu_6/Relu6;model/batch_normalization_9/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/conv2d_6/Conv2D,2000,12,13,2000,9600
+wv-mohammad-hallaq,tensor,120,model/re_lu_7/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise,500,13,14,512,7456
+wv-mohammad-hallaq,tensor,121,model/batch_normalization_11/FusedBatchNormV3;model/conv2d_11/Conv2D;model/conv2d_7/Conv2D,3200,14,18,3200,3200
+wv-mohammad-hallaq,tensor,122,model/re_lu_8/Relu6;model/batch_normalization_12/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/conv2d_8/Conv2D,700,15,16,704,6400
+wv-mohammad-hallaq,tensor,123,model/re_lu_9/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_4/depthwise,700,16,17,704,7408
+wv-mohammad-hallaq,tensor,124,model/batch_normalization_14/FusedBatchNormV3;model/conv2d_11/Conv2D;model/conv2d_9/Conv2D,3200,17,18,3200,0
+wv-mohammad-hallaq,tensor,125,model/add_1/add,3200,18,22,3200,6400
+wv-mohammad-hallaq,tensor,126,model/re_lu_10/Relu6;model/batch_normalization_15/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/conv2d_10/Conv2D,700,19,20,704,2656
+wv-mohammad-hallaq,tensor,127,model/re_lu_11/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_5/depthwise,700,20,21,704,9600
+wv-mohammad-hallaq,tensor,128,model/batch_normalization_17/FusedBatchNormV3;model/conv2d_11/Conv2D,3200,21,22,3200,3200
+wv-mohammad-hallaq,tensor,129,model/add_2/add,3200,22,23,3200,0
+wv-mohammad-hallaq,tensor,130,model/re_lu_12/Relu6;model/batch_normalization_18/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/conv2d_12/Conv2D,700,23,24,704,4208
+wv-mohammad-hallaq,tensor,131,model/re_lu_13/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise,175,24,25,176,2064
+wv-mohammad-hallaq,tensor,132,model/batch_normalization_20/FusedBatchNormV3;model/conv2d_19/Conv2D;model/conv2d_13/Conv2D,1600,25,29,1600,5168
+wv-mohammad-hallaq,tensor,133,model/re_lu_14/Relu6;model/batch_normalization_21/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/conv2d_14/Conv2D,375,26,27,384,1968
+wv-mohammad-hallaq,tensor,134,model/re_lu_15/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_7/depthwise,375,27,28,384,3568
+wv-mohammad-hallaq,tensor,135,model/batch_normalization_23/FusedBatchNormV3;model/conv2d_19/Conv2D;model/conv2d_15/Conv2D,1600,28,29,1600,1968
+wv-mohammad-hallaq,tensor,136,model/add_3/add,1600,29,33,1600,3568
+wv-mohammad-hallaq,tensor,137,model/re_lu_16/Relu6;model/batch_normalization_24/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/conv2d_16/Conv2D,375,30,31,384,1968
+wv-mohammad-hallaq,tensor,138,model/re_lu_17/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_8/depthwise,375,31,32,384,5168
+wv-mohammad-hallaq,tensor,139,model/batch_normalization_26/FusedBatchNormV3;model/conv2d_19/Conv2D;model/conv2d_17/Conv2D,1600,32,33,1600,1968
+wv-mohammad-hallaq,tensor,140,model/add_4/add,1600,33,37,1600,5168
+wv-mohammad-hallaq,tensor,141,model/re_lu_18/Relu6;model/batch_normalization_27/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/conv2d_18/Conv2D,375,34,35,384,2352
+wv-mohammad-hallaq,tensor,142,model/re_lu_19/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_9/depthwise,375,35,36,384,1968
+wv-mohammad-hallaq,tensor,143,model/batch_normalization_29/FusedBatchNormV3;model/conv2d_19/Conv2D,1600,36,37,1600,3568
+wv-mohammad-hallaq,tensor,144,model/add_5/add,1600,37,38,1600,1968
+wv-mohammad-hallaq,tensor,145,model/re_lu_20/Relu6;model/batch_normalization_30/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/conv2d_20/Conv2D,375,38,39,384,3568
+wv-mohammad-hallaq,tensor,146,model/re_lu_21/Relu6;model/batch_normalization_31/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise,375,39,40,384,2736
+wv-mohammad-hallaq,tensor,147,model/batch_normalization_32/FusedBatchNormV3;model/conv2d_25/Conv2D;model/conv2d_21/Conv2D,2400,40,44,2400,5328
+wv-mohammad-hallaq,tensor,148,model/re_lu_22/Relu6;model/batch_normalization_33/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/conv2d_22/Conv2D,575,41,42,576,2928
+wv-mohammad-hallaq,tensor,149,model/re_lu_23/Relu6;model/batch_normalization_34/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_11/depthwise,575,42,43,576,7728
+wv-mohammad-hallaq,tensor,150,model/batch_normalization_35/FusedBatchNormV3;model/conv2d_25/Conv2D;model/conv2d_23/Conv2D,2400,43,44,2400,2928
+wv-mohammad-hallaq,tensor,151,model/add_6/add,2400,44,48,2400,7728
+wv-mohammad-hallaq,tensor,152,model/re_lu_24/Relu6;model/batch_normalization_36/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/conv2d_24/Conv2D,575,45,46,576,3504
+wv-mohammad-hallaq,tensor,153,model/re_lu_25/Relu6;model/batch_normalization_37/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_12/depthwise,575,46,47,576,2928
+wv-mohammad-hallaq,tensor,154,model/batch_normalization_38/FusedBatchNormV3;model/conv2d_25/Conv2D,2400,47,48,2400,5328
+wv-mohammad-hallaq,tensor,155,model/add_7/add,2400,48,49,2400,2928
+wv-mohammad-hallaq,tensor,156,model/re_lu_26/Relu6;model/batch_normalization_39/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/conv2d_26/Conv2D,575,49,50,576,5328
+wv-mohammad-hallaq,tensor,157,model/re_lu_27/Relu6;model/batch_normalization_40/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise,207,50,51,208,4464
+wv-mohammad-hallaq,tensor,158,model/batch_normalization_41/FusedBatchNormV3;model/conv2d_31/Conv2D;model/conv2d_27/Conv2D,1440,51,55,1440,8448
+wv-mohammad-hallaq,tensor,159,model/re_lu_28/Relu6;model/batch_normalization_42/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/conv2d_28/Conv2D,252,52,53,256,4576
+wv-mohammad-hallaq,tensor,160,model/re_lu_29/Relu6;model/batch_normalization_43/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/depthwise_conv2d_14/depthwise,252,53,54,256,6016
+wv-mohammad-hallaq,tensor,161,model/batch_normalization_44/FusedBatchNormV3;model/conv2d_31/Conv2D;model/conv2d_29/Conv2D,1440,54,55,1440,4576
+wv-mohammad-hallaq,tensor,162,model/add_8/add,1440,55,59,1440,7008
+wv-mohammad-hallaq,tensor,163,model/re_lu_30/Relu6;model/batch_normalization_45/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/conv2d_30/Conv2D,252,56,57,256,4832
+wv-mohammad-hallaq,tensor,164,model/re_lu_31/Relu6;model/batch_normalization_46/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise,252,57,58,256,4576
+wv-mohammad-hallaq,tensor,165,model/batch_normalization_47/FusedBatchNormV3;model/conv2d_31/Conv2D,1440,58,59,1440,5568
+wv-mohammad-hallaq,tensor,166,model/add_9/add,1440,59,60,1440,4128
+wv-mohammad-hallaq,tensor,167,model/re_lu_32/Relu6;model/batch_normalization_48/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise;model/conv2d_32/Conv2D,81,60,61,96,5568
+wv-mohammad-hallaq,tensor,168,model/re_lu_33/Relu6;model/batch_normalization_49/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise,81,61,62,96,928
+wv-mohammad-hallaq,tensor,169,model/batch_normalization_50/FusedBatchNormV3;model/conv2d_33/Conv2D,27,62,63,32,1408
+wv-mohammad-hallaq,tensor,170,model/re_lu_34/Relu6;model/batch_normalization_51/FusedBatchNormV3;model/conv2d_34/Conv2D,342,63,64,352,1056
+wv-mohammad-hallaq,tensor,171,model/global_average_pooling2d/Mean,38,64,65,48,160
+wv-mohammad-hallaq,tensor,172,StatefulPartitionedCall:01,2,65,66,16,16
+wv-mohammad-hallaq,tensor,173,StatefulPartitionedCall:0,2,66,66,16,0
+wv-mohammad-hallaq,scratch,0,scratch paso 2 CONV_2D #0,4672,2,2,4672,19200
+wv-mohammad-hallaq,scratch,1,scratch paso 3 DEPTHWISE_CONV_2D #0,5760,3,3,5760,102400
+wv-mohammad-hallaq,scratch,2,scratch paso 4 CONV_2D #0,1216,4,4,1216,76800
+wv-mohammad-hallaq,scratch,3,scratch paso 5 CONV_2D #0,520,5,5,528,4800
+wv-mohammad-hallaq,scratch,4,scratch paso 6 DEPTHWISE_CONV_2D #0,32,6,6,32,6000
+wv-mohammad-hallaq,scratch,5,scratch paso 7 CONV_2D #0,712,7,7,720,0
+wv-mohammad-hallaq,scratch,6,scratch paso 8 CONV_2D #0,760,8,8,768,0
+wv-mohammad-hallaq,scratch,7,scratch paso 9 DEPTHWISE_CONV_2D #0,9856,9,9,9856,0
+wv-mohammad-hallaq,scratch,8,scratch paso 10 CONV_2D #0,760,10,10,768,0
+wv-mohammad-hallaq,scratch,9,scratch paso 12 CONV_2D #0,760,12,12,768,11600
+wv-mohammad-hallaq,scratch,10,scratch paso 13 DEPTHWISE_CONV_2D #0,7456,13,13,7456,0
+wv-mohammad-hallaq,scratch,11,scratch paso 14 CONV_2D #0,952,14,14,960,0
+wv-mohammad-hallaq,scratch,12,scratch paso 15 CONV_2D #0,1000,15,15,1008,0
+wv-mohammad-hallaq,scratch,13,scratch paso 16 DEPTHWISE_CONV_2D #0,2656,16,16,2656,0
+wv-mohammad-hallaq,scratch,14,scratch paso 17 CONV_2D #0,1000,17,17,1008,6400
+wv-mohammad-hallaq,scratch,15,scratch paso 19 CONV_2D #0,1000,19,19,1008,0
+wv-mohammad-hallaq,scratch,16,scratch paso 20 DEPTHWISE_CONV_2D #0,2656,20,20,2656,0
+wv-mohammad-hallaq,scratch,17,scratch paso 21 CONV_2D #0,1000,21,21,1008,0
+wv-mohammad-hallaq,scratch,18,scratch paso 23 CONV_2D #0,1000,23,23,1008,3200
+wv-mohammad-hallaq,scratch,19,scratch paso 24 DEPTHWISE_CONV_2D #0,2064,24,24,2064,0
+wv-mohammad-hallaq,scratch,20,scratch paso 25 CONV_2D #0,1768,25,25,1776,0
+wv-mohammad-hallaq,scratch,21,scratch paso 26 CONV_2D #0,1960,26,26,1968,0
+wv-mohammad-hallaq,scratch,22,scratch paso 27 DEPTHWISE_CONV_2D #0,1696,27,27,1696,0
+wv-mohammad-hallaq,scratch,23,scratch paso 28 CONV_2D #0,1960,28,28,1968,0
+wv-mohammad-hallaq,scratch,24,scratch paso 30 CONV_2D #0,1960,30,30,1968,0
+wv-mohammad-hallaq,scratch,25,scratch paso 31 DEPTHWISE_CONV_2D #0,1696,31,31,1696,0
+wv-mohammad-hallaq,scratch,26,scratch paso 32 CONV_2D #0,1960,32,32,1968,0
+wv-mohammad-hallaq,scratch,27,scratch paso 34 CONV_2D #0,1960,34,34,1968,0
+wv-mohammad-hallaq,scratch,28,scratch paso 35 DEPTHWISE_CONV_2D #0,1696,35,35,1696,0
+wv-mohammad-hallaq,scratch,29,scratch paso 36 CONV_2D #0,1960,36,36,1968,0
+wv-mohammad-hallaq,scratch,30,scratch paso 38 CONV_2D #0,1960,38,38,1968,0
+wv-mohammad-hallaq,scratch,31,scratch paso 39 DEPTHWISE_CONV_2D #0,1696,39,39,1696,0
+wv-mohammad-hallaq,scratch,32,scratch paso 40 CONV_2D #0,2728,40,40,2736,0
+wv-mohammad-hallaq,scratch,33,scratch paso 41 CONV_2D #0,2920,41,41,2928,0
+wv-mohammad-hallaq,scratch,34,scratch paso 42 DEPTHWISE_CONV_2D #0,2544,42,42,2544,0
+wv-mohammad-hallaq,scratch,35,scratch paso 43 CONV_2D #0,2920,43,43,2928,0
+wv-mohammad-hallaq,scratch,36,scratch paso 45 CONV_2D #0,2920,45,45,2928,0
+wv-mohammad-hallaq,scratch,37,scratch paso 46 DEPTHWISE_CONV_2D #0,2544,46,46,2544,0
+wv-mohammad-hallaq,scratch,38,scratch paso 47 CONV_2D #0,2920,47,47,2928,0
+wv-mohammad-hallaq,scratch,39,scratch paso 49 CONV_2D #0,2920,49,49,2928,0
+wv-mohammad-hallaq,scratch,40,scratch paso 50 DEPTHWISE_CONV_2D #0,2160,50,50,2160,0
+wv-mohammad-hallaq,scratch,41,scratch paso 51 CONV_2D #0,4456,51,51,4464,0
+wv-mohammad-hallaq,scratch,42,scratch paso 52 CONV_2D #0,4576,52,52,4576,0
+wv-mohammad-hallaq,scratch,43,scratch paso 53 DEPTHWISE_CONV_2D #0,1840,53,53,1840,0
+wv-mohammad-hallaq,scratch,44,scratch paso 54 CONV_2D #0,4576,54,54,4576,0
+wv-mohammad-hallaq,scratch,45,scratch paso 56 CONV_2D #0,4576,56,56,4576,0
+wv-mohammad-hallaq,scratch,46,scratch paso 57 DEPTHWISE_CONV_2D #0,1840,57,57,1840,0
+wv-mohammad-hallaq,scratch,47,scratch paso 58 CONV_2D #0,4576,58,58,4576,0
+wv-mohammad-hallaq,scratch,48,scratch paso 60 CONV_2D #0,4120,60,60,4128,0
+wv-mohammad-hallaq,scratch,49,scratch paso 61 DEPTHWISE_CONV_2D #0,928,61,61,928,0
+wv-mohammad-hallaq,scratch,50,scratch paso 62 CONV_2D #0,352,62,62,352,0
+wv-mohammad-hallaq,scratch,51,scratch paso 63 CONV_2D #0,1048,63,63,1056,0
+wv-mohammad-hallaq,scratch,52,scratch paso 64 MEAN #0,152,64,64,160,0
+wv-mohammad-hallaq,scratch,53,scratch paso 64 MEAN #1,16,64,64,16,224
+wv-mohammad-hallaq,scratch,54,scratch paso 64 MEAN #2,8,64,64,16,208
+wv-samy,tensor,0,serving_default_input_1:0,19200,0,1,19200,0
+wv-samy,tensor,16,tfl.quantize,19200,1,2,19200,51200
+wv-samy,tensor,17,model/re_lu/Relu;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d/Conv2D1,51200,2,3,51200,0
+wv-samy,tensor,18,model/max_pooling2d/MaxPool,12800,3,4,12800,51200
+wv-samy,tensor,19,model/re_lu_1/Relu;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_1/BiasAdd/ReadVariableOp;model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D1,25600,4,5,25600,0
+wv-samy,tensor,20,model/max_pooling2d_1/MaxPool,6400,5,6,6400,39136
+wv-samy,tensor,21,model/re_lu_2/Relu;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_2/Conv2D1,9600,6,7,9600,29536
+wv-samy,tensor,22,model/max_pooling2d_2/MaxPool,2400,7,8,2400,47088
+wv-samy,tensor,23,model/re_lu_3/Relu;model/batch_normalization_3/FusedBatchNormV3;model/conv2d_3/BiasAdd/ReadVariableOp;model/conv2d_3/BiasAdd;model/conv2d_3/Conv2D1,3200,8,9,3200,43888
+wv-samy,tensor,24,model/max_pooling2d_3/MaxPool,800,9,10,800,47088
+wv-samy,tensor,25,model/re_lu_4/Relu;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_4/Conv2D1,1000,10,11,1008,42464
+wv-samy,tensor,26,model/global_average_pooling2d/Mean,40,11,12,48,160
+wv-samy,tensor,27,model/dense/MatMul;model/dense/BiasAdd;model/batch_normalization_5/batchnorm/mul_1;model/re_lu_5/Relu;model/batch_normalization_5/batchnorm/add_1,40,12,13,48,0
+wv-samy,tensor,28,StatefulPartitionedCall:01,2,13,14,16,48
+wv-samy,tensor,29,StatefulPartitionedCall:0,2,14,14,16,0
+wv-samy,scratch,0,scratch paso 2 CONV_2D #0,3328,2,2,3328,70400
+wv-samy,scratch,1,scratch paso 4 CONV_2D #0,25072,4,4,25072,25600
+wv-samy,scratch,2,scratch paso 6 CONV_2D #0,29536,6,6,29536,0
+wv-samy,scratch,3,scratch paso 8 CONV_2D #0,43888,8,8,43888,0
+wv-samy,scratch,4,scratch paso 10 CONV_2D #0,42464,10,10,42464,0
+wv-samy,scratch,5,scratch paso 11 MEAN #0,160,11,11,160,0
+wv-samy,scratch,6,scratch paso 11 MEAN #1,16,11,11,16,224
+wv-samy,scratch,7,scratch paso 11 MEAN #2,8,11,11,16,208
+wv-ymac,tensor,0,serving_default_input_1:0,7500,0,1,7504,7504
+wv-ymac,tensor,30,tfl.quantize,7500,1,2,7504,0
+wv-ymac,tensor,31,model/separable_conv2d/separable_conv2d/depthwise2,7500,2,3,7504,20000
+wv-ymac,tensor,32,model/re_lu/Relu;model/batch_normalization/FusedBatchNormV3;model/separable_conv2d/BiasAdd/ReadVariableOp;model/separable_conv2d/BiasAdd;model/separable_conv2d_1/separable_conv2d/depthwise;model/separable_conv2d/separable_conv2d1,20000,3,4,20000,0
+wv-ymac,tensor,33,model/max_pooling2d/MaxPool,5000,4,5,5008,20000
+wv-ymac,tensor,34,model/separable_conv2d_1/separable_conv2d/depthwise2,5000,5,6,5008,10176
+wv-ymac,tensor,35,model/re_lu_1/Relu;model/batch_normalization_1/FusedBatchNormV3;model/separable_conv2d_1/BiasAdd/ReadVariableOp;model/separable_conv2d_1/BiasAdd;model/separable_conv2d_2/separable_conv2d/depthwise;model/separable_conv2d_1/separable_conv2d1,10000,6,7,10000,0
+wv-ymac,tensor,36,model/max_pooling2d_1/MaxPool,2304,7,8,2304,10000
+wv-ymac,tensor,37,model/separable_conv2d_2/separable_conv2d/depthwise2,2304,8,9,2304,3456
+wv-ymac,tensor,38,model/re_lu_2/Relu;model/batch_normalization_2/FusedBatchNormV3;model/separable_conv2d_2/BiasAdd/ReadVariableOp;model/separable_conv2d_2/BiasAdd;model/separable_conv2d_3/separable_conv2d/depthwise;model/separable_conv2d_2/separable_conv2d1,3456,9,10,3456,0
+wv-ymac,tensor,39,model/max_pooling2d_2/MaxPool,864,10,11,864,3456
+wv-ymac,tensor,40,model/separable_conv2d_3/separable_conv2d/depthwise2,864,11,12,864,2560
+wv-ymac,tensor,41,model/re_lu_3/Relu;model/batch_normalization_3/FusedBatchNormV3;model/separable_conv2d_3/BiasAdd/ReadVariableOp;model/separable_conv2d_3/BiasAdd;model/separable_conv2d_4/separable_conv2d/depthwise;model/separable_conv2d_3/separable_conv2d1,1152,12,13,1152,1408
+wv-ymac,tensor,42,model/max_pooling2d_3/MaxPool,288,13,14,288,2560
+wv-ymac,tensor,43,model/separable_conv2d_4/separable_conv2d/depthwise2,288,14,15,288,2160
+wv-ymac,tensor,44,model/re_lu_4/Relu;model/batch_normalization_4/FusedBatchNormV3;model/separable_conv2d_4/BiasAdd/ReadVariableOp;model/separable_conv2d_4/BiasAdd;model/separable_conv2d_5/separable_conv2d/depthwise;model/separable_conv2d_4/separable_conv2d1,360,15,16,368,1792
+wv-ymac,tensor,45,model/max_pooling2d_4/MaxPool,40,16,17,48,2160
+wv-ymac,tensor,46,model/separable_conv2d_5/separable_conv2d/depthwise2,40,17,18,48,2208
+wv-ymac,tensor,47,model/re_lu_5/Relu;model/batch_normalization_5/FusedBatchNormV3;model/separable_conv2d_5/BiasAdd/ReadVariableOp;model/separable_conv2d_5/BiasAdd;model/separable_conv2d_5/separable_conv2d1,47,18,19,48,2160
+wv-ymac,tensor,48,model/global_average_pooling2d/Mean,47,19,20,48,192
+wv-ymac,tensor,49,model/dense/MatMul;model/dense/BiasAdd;model/batch_normalization_6/batchnorm/mul_1;model/re_lu_6/Relu;model/batch_normalization_6/batchnorm/add_1,47,20,21,48,0
+wv-ymac,tensor,50,StatefulPartitionedCall:01,2,21,22,16,48
+wv-ymac,tensor,51,StatefulPartitionedCall:0,2,22,22,16,0
+wv-ymac,scratch,0,scratch paso 2 DEPTHWISE_CONV_2D #0,32,2,2,32,7504
+wv-ymac,scratch,1,scratch paso 3 CONV_2D #0,328,3,3,336,27504
+wv-ymac,scratch,2,scratch paso 5 DEPTHWISE_CONV_2D #0,10176,5,5,10176,0
+wv-ymac,scratch,3,scratch paso 6 CONV_2D #0,640,6,6,640,15184
+wv-ymac,scratch,4,scratch paso 8 DEPTHWISE_CONV_2D #0,1424,8,8,1424,0
+wv-ymac,scratch,5,scratch paso 9 CONV_2D #0,1024,9,9,1024,5760
+wv-ymac,scratch,6,scratch paso 11 DEPTHWISE_CONV_2D #0,1952,11,11,1952,0
+wv-ymac,scratch,7,scratch paso 12 CONV_2D #0,1408,12,12,1408,0
+wv-ymac,scratch,8,scratch paso 14 DEPTHWISE_CONV_2D #0,1616,14,14,1616,0
+wv-ymac,scratch,9,scratch paso 15 CONV_2D #0,1792,15,15,1792,0
+wv-ymac,scratch,10,scratch paso 17 DEPTHWISE_CONV_2D #0,2064,17,17,2064,0
+wv-ymac,scratch,11,scratch paso 18 CONV_2D #0,2152,18,18,2160,0
+wv-ymac,scratch,12,scratch paso 19 MEAN #0,188,19,19,192,0
+wv-ymac,scratch,13,scratch paso 19 MEAN #1,16,19,19,16,256
+wv-ymac,scratch,14,scratch paso 19 MEAN #2,8,19,19,16,240
