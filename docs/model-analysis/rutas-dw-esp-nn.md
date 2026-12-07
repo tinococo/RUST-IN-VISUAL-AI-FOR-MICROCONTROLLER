@@ -8,7 +8,7 @@
 - desensamblado (`xtensa-esp32s3-elf-objdump -dr`) de la biblioteca que se midió;
 - parámetros de las capas leídos de los flatbuffers TFLite.
 
-No hay mediciones nuevas. El modelo se construyó **a ciegas**: no se abrió ningún archivo con ciclos medidos (ver «Regla ciega»).
+No hay mediciones nuevas. El modelo se construyó **a ciegas**: no se abrió ningún archivo con ciclos medidos (ver «Regla ciega»). Se registró en `157d733` y después se contrastó con los ciclos medidos en la placa en el PR #79 (`56868ce`): 64 de 77 capas caen dentro del intervalo predicho.
 
 ## Objetivo
 
@@ -220,13 +220,60 @@ Salida completa en `results/fase1-rutas-dw/modelo-ciclos-ciego.csv`: por capa, c
     - En mobilenetv2-wv con arena en PSRAM, el tráfico de memoria puede dominar.
     - En capas de 1×1 o 3×3 píxeles dominan las constantes por llamada.
 
-## Contraste con la placa (pendiente)
+## Contraste con la placa
 
-<!-- Se completará al abrir los ciclos medidos. El modelo no se ajustará a posteriori: cualquier cambio de constantes se registrará como versión nueva. -->
+**Orden de los commits:** el modelo se registró en `157d733` antes de abrir los ciclos medidos. El contraste se hizo después, sin cambiar ninguna constante.
+
+**Medición:** perfil por operador del ESP32-S3, mediana en caliente, de `ciclos-por-capa.csv` en `56868ce` (PR #79, `results/fase1-3chan-placa/`, configuraciones `interna`, `psram` y `nanou`). La unión es por `(modelo, paso)` y se comprueba que la ruta coincide en las 77 capas.
+
+Resultados en `results/fase1-rutas-dw/contraste-placa.csv` (por capa) y `contraste-placa-resumen.csv` (por ruta y modelo). Script: `scripts/vision/contrastar_modelo_dw.py`; la orden exacta está en su docstring.
+
+| Ruta | Modelo | Capas dentro del intervalo | Ciclos/MAC predichos [mín; máx] | Medido (placa) |
+|---|---|---|---|---|
+| `dw_s8_opt` | nanou-tinyagri | 1/1 | [26,46; 29,12] | **28,53** |
+| `dw_s8_opt` | wv-apighetti | 1/1 | [26,73; 29,56] | **29,10** |
+| `dw_s8_opt` | wv-mohammad-hallaq | 1/1 | [26,38; 29,24] | **29,04** |
+| `dw_s8_opt` | wv-ymac | 1/1 | [26,39; 29,06] | **28,52** |
+| `dw_s16_chpad` | nanou-tinyagri | 3/3 | [14,26; 15,39] | **15,05** |
+| `dw_s16_chpad` | wv-apighetti | 1/1 | [4,25; 4,86] | **4,81** |
+| `dw_s16_chpad` | wv-benx13 | 2/2 | [10,12; 11,02] | **10,71** |
+| `dw_s16_chpad` | wv-mohammad-hallaq | 13/15 | [9,94; 11,62] | **11,43** |
+| `dw_s16_3x3` | nanou-tinyagri | 4/4 | [5,73; 6,08] | **5,85** |
+| `dw_s16_3x3` | wv-ymac | 1/1 | [5,74; 6,14] | **6,02** |
+| `dw_s16_3x3` | mobilenetv2-wv (PSRAM) | 1/1 | [6,73; 10,07] | **8,69** |
+| `dw_kxk` | nanou-tinyagri | 4/6 | [2,25; 2,43] | **2,42** |
+| `dw_kxk` | wv-anas-benalla | 10/13 | [1,02; 1,21] | **1,15** |
+| `dw_kxk` | wv-benx13 | 5/6 | [1,84; 2,52] | **2,20** |
+| `dw_kxk` | wv-mohammad-hallaq | 0/1 | [2,21; 2,29] | **2,31** |
+| `dw_kxk` | wv-ymac | 3/4 | [2,59; 3,65] | **3,31** |
+| `dw_kxk` | mobilenetv2-wv (PSRAM) | 13/16 | [2,73; 4,38] | **3,56** |
+
+**Resultado:** 64 de 77 capas caen dentro del intervalo predicho.
+
+- Las dos rutas lentas que motivan el análisis quedan explicadas:
+    - `dw_s8_opt`, 4/4;
+    - `dw_s16_chpad`, 19/21.
+- Por ruta y modelo, 16 de los 17 agregados caen dentro. La excepción es la única capa `dw_kxk` de wv-mohammad-hallaq, un 1,0 % por encima del máximo.
+- **Las 13 capas fuera del intervalo** se salen como mucho un 4,3 %:
+    - 10 por encima, todas de `dw_kxk` salvo 2 de `dw_s16_chpad` (wv-mohammad-hallaq, pasos 9 y 24, +0,8 % y +0,6 %);
+    - 3 por debajo, en mobilenetv2-wv con PSRAM (−1,8 %, −0,3 % y −0,3 %).
+- **Sesgo:** la mediana del error frente al centro del intervalo es +2,7 %, y la medición cae casi siempre en la mitad alta.
+    - Es coherente con las paradas que el modelo declara no cubrir: buffer de escritura, ICache y desbordamiento de ventana.
+    - Lo que esto permite afirmar es que el modelo no las sobreestima. No prueba cuál de ellas actúa.
+
+**Qué queda contrastado y qué no:**
+
+- **Contrastado:** el **total** de ciclos por capa.
+    - Los componentes del modelo explican el coste de cada ruta, y en particular por qué `dw_s8_opt` cuesta unas 28,5 c/MAC y `dw_s16_chpad` de 4,8 a 15 c/MAC, según los taps y los canales.
+    - Lo explican sin ajustar ninguna constante a la medición.
+- **No contrastado:** el **reparto** entre componentes (núcleo, recuantización, conversión y copia). El perfil por operador mide la capa entera.
+    - Para separar los componentes haría falta instrumentar el kernel, lo que modifica ESP-NN y no está autorizado, o variar las formas en un experimento controlado.
+    - Por tanto, «la recuantización domina» sigue siendo una inferencia del modelo, compatible con la medición pero no medida.
+- **Coincidencia de 4 rutas con 77 capas de 7 modelos:** con constantes de CPI supuestas, la coincidencia sugiere que el modelo de emisión simple con las penalizaciones declaradas es adecuado para estos kernels. Es una conclusión de alcance limitado a estas rutas y a esta biblioteca.
 
 ## Oportunidades para la Fase II (no implementadas)
 
-Son hipótesis derivadas del modelo; ninguna se ha probado. Antes de valorarlas hay que contrastar el modelo con la placa.
+Son hipótesis derivadas del modelo; ninguna se ha probado. El modelo reproduce el total de ciclos medido (ver el contraste), pero no el reparto entre componentes: el ahorro de cada oportunidad es una estimación, no una medición.
 
 ### Cambios de arquitectura (formas de canal; exigen reentrenar)
 

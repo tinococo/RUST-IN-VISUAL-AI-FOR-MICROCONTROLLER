@@ -73,6 +73,7 @@ nav:
           - Arena de TFLM con ESP-NN en QEMU y ESP32-S3: model-analysis/mcu-arena-tflm-esp32s3.md
           - Inferencia por parches (MCUNetV2/TinyEngine): model-analysis/inferencia-por-parches.md
           - Despacho de ESP-NN por capa: model-analysis/despacho-esp-nn.md
+          - Rutas depthwise lentas de ESP-NN: model-analysis/rutas-dw-esp-nn.md
           - Kernels de ESP-NN (bucles y recuantización): model-analysis/kernels-esp-nn.md
           - Validación en Rust de los TFLite: model-analysis/validacion-rust-tflite.md
           - Universo de arquitecturas de los 20 papers: model-analysis/universo-arquitecturas.md
