@@ -1,0 +1,273 @@
+# step_2 (CONV_2D 1x1, 60x80x3 -> 60x80x4) del ELF analysis de los autores (sha256 ab9c34a2...).
+# Bucle por píxel: 0x42066182-0x42066325 y 0x4206612c-0x4206617f. Pesos plegados como inmediatos (movi + mull).
+# 201 instrucciones estáticas por píxel; ICOUNT en QEMU: 961 281 / 4800 = 200,3 por píxel (12 MAC).
+42066088 <<analysis::UNet>::predict_inner::step_2>:
+42066088:	entry	a1, 96
+4206608b:	l32i.n	a8, a3, 0
+4206608d:	bnez	a8, 4206632f <s2+0x2a7>
+42066090:	l32r	a11, 42060194 <sym_rtc_slow_persistent_start+0x150> (3c000eb8 <_rodata_start+0xd98>)
+42066093:	l32r	a12, 420600a0 <sym_rtc_slow_persistent_start+0x5c> (960c <RESERVE_ICACHE+0x160c>)
+42066096:	l32r	a8, 42060080 <sym_rtc_slow_persistent_start+0x3c> (400011f4 <memcpy>)
+42066099:	mov.n	a10, a2
+4206609b:	callx8	a8
+4206609e:	l32r	a8, 42060198 <sym_rtc_slow_persistent_start+0x154> (4b08 <VECTORS_SIZE+0x4708>)
+420660a1:	add.n	a8, a2, a8
+420660a3:	movi	a9, 128
+420660a6:	s8i	a9, a8, 0
+420660a9:	l32r	a8, 42060088 <sym_rtc_slow_persistent_start+0x44> (4b04 <VECTORS_SIZE+0x4704>)
+420660ac:	add.n	a8, a2, a8
+420660ae:	l32r	a9, 4206019c <sym_rtc_slow_persistent_start+0x158> (3cfef1cc <_rodata_end+0xf9810c>)
+420660b1:	s32i.n	a9, a8, 0
+420660b3:	l32r	a8, 42060094 <sym_rtc_slow_persistent_start+0x50> (3848 <VECTORS_SIZE+0x3448>)
+420660b6:	add.n	a8, a3, a8
+420660b8:	l8ui	a8, a8, 0
+420660bb:	sext	a8, a8, 7
+420660be:	movi.n	a9, 38
+420660c0:	mull	a9, a8, a9
+420660c3:	l32r	a10, 420601a0 <sym_rtc_slow_persistent_start+0x15c> (131b <VECTORS_SIZE+0xf1b>)
+420660c6:	add.n	a9, a9, a10
+420660c8:	s32i.n	a9, a1, 28
+420660ca:	movi	a9, -155
+420660cd:	mull	a9, a8, a9
+420660d0:	l32r	a10, 420601a4 <sym_rtc_slow_persistent_start+0x160> (ffffef40 <_rtc_fast_bss_end+0x9ff00f40>)
+420660d3:	add.n	a9, a9, a10
+420660d5:	s32i.n	a9, a1, 24
+420660d7:	movi.n	a9, 37
+420660d9:	mull	a9, a8, a9
+420660dc:	l32r	a10, 420601a8 <sym_rtc_slow_persistent_start+0x164> (e32 <VECTORS_SIZE+0xa32>)
+420660df:	add.n	a9, a9, a10
+420660e1:	s32i.n	a9, a1, 20
+420660e3:	movi	a9, -112
+420660e6:	mull	a8, a8, a9
+420660e9:	l32r	a9, 420601ac <sym_rtc_slow_persistent_start+0x168> (ffffee44 <_rtc_fast_bss_end+0x9ff00e44>)
+420660ec:	add.n	a8, a8, a9
+420660ee:	s32i.n	a8, a1, 16
+420660f0:	addi.n	a9, a2, 4
+420660f2:	movi.n	a10, 0
+420660f4:	movi.n	a8, 4
+420660f6:	s32i.n	a8, a1, 0
+420660f8:	movi	a4, 127
+420660fb:	movi	a8, -47
+420660fe:	s32i.n	a8, a1, 12
+42066100:	s32i.n	a4, a1, 52
+42066102:	movi.n	a15, 0
+42066104:	j	4206611f <s2+0x97>
+42066107:	movi	a8, 180
+4206610a:	add.n	a3, a3, a8
+4206610c:	movi	a8, 240
+4206610f:	l32i.n	a9, a1, 8
+42066111:	add.n	a9, a9, a8
+42066113:	l32i.n	a10, a1, 4
+42066115:	addi.n	a10, a10, 1
+42066117:	movi.n	a8, 80
+42066119:	bne	a10, a8, 4206611f <s2+0x97>
+4206611c:	j	4206632d <s2+0x2a5>
+4206611f:	s32i.n	a10, a1, 4
+42066121:	s32i.n	a9, a1, 8
+42066123:	mov.n	a13, a9
+42066125:	l32i.n	a5, a1, 0
+42066127:	s32i.n	a3, a1, 32
+42066129:	j	42066182 <s2+0xfa>
+4206612c:	l32i.n	a8, a1, 40
+4206612e:	srai	a8, a8, 8
+42066131:	l32i.n	a11, a1, 36
+42066133:	add.n	a8, a8, a11
+42066135:	max	a8, a8, a15
+42066138:	min	a8, a8, a14
+4206613b:	slli	a8, a8, 24
+4206613e:	srai	a11, a3, 7
+42066141:	add.n	a11, a11, a12
+42066143:	max	a11, a11, a15
+42066146:	min	a11, a11, a14
+42066149:	slli	a11, a11, 16
+4206614c:	or	a8, a11, a8
+4206614f:	srai	a11, a7, 6
+42066152:	add.n	a10, a11, a10
+42066154:	max	a10, a10, a15
+42066157:	min	a10, a10, a14
+4206615a:	slli	a10, a10, 8
+4206615d:	or	a8, a10, a8
+42066160:	srai	a9, a9, 7
+42066163:	add.n	a9, a9, a2
+42066165:	max	a9, a9, a15
+42066168:	min	a9, a9, a14
+4206616b:	or	a8, a9, a8
+4206616e:	l32r	a9, 420601c0 <sym_rtc_slow_persistent_start+0x17c> (80808080 <_rtc_fast_bss_end+0x2070a080>)
+42066171:	xor	a8, a8, a9
+42066174:	s32i.n	a8, a13, 0
+42066176:	addi.n	a13, a13, 4
+42066178:	addi.n	a5, a5, 3
+4206617a:	movi	a8, 184
+4206617d:	l32i.n	a3, a1, 32
+4206617f:	beq	a5, a8, 42066107 <s2+0x7f>
+42066182:	s32i.n	a13, a1, 48
+42066184:	add.n	a8, a3, a5
+42066186:	l8ui	a9, a8, 1
+42066189:	sext	a7, a9, 7
+4206618c:	mull	a11, a7, a4
+4206618f:	l8ui	a9, a8, 0
+42066192:	sext	a10, a9, 7
+42066195:	l32i.n	a9, a1, 12
+42066197:	s32i.n	a10, a1, 60
+42066199:	mull	a9, a10, a9
+4206619c:	l32i.n	a10, a1, 28
+4206619e:	add.n	a9, a10, a9
+420661a0:	s32i.n	a11, a1, 44
+420661a2:	add.n	a10, a9, a11
+420661a4:	l8ui	a8, a8, 2
+420661a7:	sext	a9, a8, 7
+420661aa:	movi	a8, -118
+420661ad:	mull	a8, a9, a8
+420661b0:	add.n	a8, a10, a8
+420661b2:	l32r	a10, 42060078 <sym_rtc_slow_persistent_start+0x34> (40000000 <ets_rom_layout_p+0xe0004>)
+420661b5:	s32i.n	a10, a1, 56
+420661b7:	l32r	a6, 4206007c <sym_rtc_slow_persistent_start+0x38> (c0000001 <_rtc_fast_bss_end+0x5ff02001>)
+420661ba:	movi.n	a11, -1
+420661bc:	mov.n	a14, a6
+420661be:	bge	a11, a8, 420661c3 <s2+0x13b>
+420661c1:	l32i.n	a14, a1, 56
+420661c3:	l32r	a12, 420601b0 <sym_rtc_slow_persistent_start+0x16c> (52b531a7 <_rtc_slow_bss_end+0x2b531a7>)
+420661c6:	mull	a10, a8, a12
+420661c9:	add.n	a10, a14, a10
+420661cb:	movi.n	a2, 1
+420661cd:	mov.n	a13, a2
+420661cf:	bltu	a10, a14, 420661d4 <s2+0x14c>
+420661d2:	mov.n	a13, a15
+420661d4:	mulsh	a12, a8, a12
+420661d7:	srai	a8, a8, 31
+420661da:	add.n	a8, a8, a12
+420661dc:	add.n	a8, a8, a13
+420661de:	srai	a12, a8, 31
+420661e1:	srli	a12, a12, 1
+420661e4:	add.n	a12, a10, a12
+420661e6:	mov.n	a13, a2
+420661e8:	bltu	a12, a10, 420661ed <s2+0x165>
+420661eb:	mov.n	a13, a15
+420661ed:	add.n	a8, a8, a13
+420661ef:	ssl	a2
+420661f2:	src	a10, a8, a12
+420661f5:	movi	a14, 255
+420661f8:	and	a8, a10, a14
+420661fb:	s32i.n	a10, a1, 40
+420661fd:	extui	a10, a10, 31, 1
+42066200:	addi	a10, a10, 127
+42066203:	mov.n	a12, a2
+42066205:	bltu	a10, a8, 4206620a <s2+0x182>
+42066208:	mov.n	a12, a15
+4206620a:	s32i.n	a12, a1, 36
+4206620c:	movi.n	a8, 22
+4206620e:	mull	a8, a7, a8
+42066211:	l32i.n	a10, a1, 60
+42066213:	mull	a10, a10, a4
+42066216:	l32i.n	a12, a1, 24
+42066218:	add.n	a12, a12, a10
+4206621a:	add.n	a8, a12, a8
+4206621c:	movi.n	a12, 6
+4206621e:	mull	a12, a9, a12
+42066221:	add.n	a12, a8, a12
+42066223:	mov.n	a13, a6
+42066225:	bge	a11, a12, 4206622a <s2+0x1a2>
+42066228:	l32i.n	a13, a1, 56
+4206622a:	l32r	a8, 420601b4 <sym_rtc_slow_persistent_start+0x170> (68cc0a0e <_rtc_fast_bss_end+0x8bc2a0e>)
+4206622d:	mull	a4, a12, a8
+42066230:	add.n	a3, a13, a4
+42066232:	mov.n	a4, a2
+42066234:	bltu	a3, a13, 42066239 <s2+0x1b1>
+42066237:	mov.n	a4, a15
+42066239:	mulsh	a8, a12, a8
+4206623c:	srai	a12, a12, 31
+4206623f:	add.n	a8, a12, a8
+42066241:	add.n	a12, a8, a4
+42066243:	srai	a8, a12, 31
+42066246:	srli	a8, a8, 1
+42066249:	add.n	a8, a3, a8
+4206624b:	mov.n	a13, a2
+4206624d:	bltu	a8, a3, 42066252 <s2+0x1ca>
+42066250:	mov.n	a13, a15
+42066252:	add.n	a12, a12, a13
+42066254:	ssl	a2
+42066257:	src	a3, a12, a8
+4206625a:	l32i.n	a8, a1, 52
+4206625c:	and	a8, a3, a8
+4206625f:	extui	a12, a3, 31, 1
+42066262:	addi	a13, a12, 63
+42066265:	mov.n	a12, a2
+42066267:	bltu	a13, a8, 4206626c <s2+0x1e4>
+4206626a:	mov.n	a12, a15
+4206626c:	movi	a8, -116
+4206626f:	mull	a8, a7, a8
+42066272:	l32i.n	a13, a1, 20
+42066274:	add.n	a10, a13, a10
+42066276:	add.n	a8, a10, a8
+42066278:	movi	a10, -48
+4206627b:	mull	a10, a9, a10
+4206627e:	add.n	a10, a8, a10
+42066280:	mov.n	a13, a6
+42066282:	bge	a11, a10, 42066287 <s2+0x1ff>
+42066285:	l32i.n	a13, a1, 56
+42066287:	l32r	a8, 420601b8 <sym_rtc_slow_persistent_start+0x174> (6ccb6264 <_rtc_fast_bss_end+0xcbb8264>)
+4206628a:	mull	a7, a10, a8
+4206628d:	add.n	a7, a13, a7
+4206628f:	mov.n	a4, a2
+42066291:	bltu	a7, a13, 42066296 <s2+0x20e>
+42066294:	mov.n	a4, a15
+42066296:	mulsh	a8, a10, a8
+42066299:	srai	a10, a10, 31
+4206629c:	add.n	a8, a10, a8
+4206629e:	add.n	a10, a8, a4
+420662a0:	srai	a8, a10, 31
+420662a3:	srli	a8, a8, 1
+420662a6:	add.n	a8, a7, a8
+420662a8:	mov.n	a13, a2
+420662aa:	bltu	a8, a7, 420662af <s2+0x227>
+420662ad:	mov.n	a13, a15
+420662af:	add.n	a10, a10, a13
+420662b1:	ssl	a2
+420662b4:	src	a7, a10, a8
+420662b7:	movi.n	a8, 63
+420662b9:	and	a8, a7, a8
+420662bc:	extui	a10, a7, 31, 1
+420662bf:	addi	a13, a10, 31
+420662c2:	mov.n	a10, a2
+420662c4:	l32i.n	a4, a1, 52
+420662c6:	bltu	a13, a8, 420662cb <s2+0x243>
+420662c9:	mov.n	a10, a15
+420662cb:	movi	a8, -105
+420662ce:	l32i.n	a13, a1, 60
+420662d0:	mull	a8, a13, a8
+420662d3:	l32i.n	a13, a1, 16
+420662d5:	add.n	a8, a13, a8
+420662d7:	l32i.n	a13, a1, 44
+420662d9:	add.n	a8, a8, a13
+420662db:	movi.n	a13, 90
+420662dd:	mull	a9, a9, a13
+420662e0:	add.n	a9, a8, a9
+420662e2:	bge	a11, a9, 420662e7 <s2+0x25f>
+420662e5:	l32i.n	a6, a1, 56
+420662e7:	l32r	a8, 420601bc <sym_rtc_slow_persistent_start+0x178> (7004020f <_rtc_fast_bss_end+0xff4220f>)
+420662ea:	mull	a11, a9, a8
+420662ed:	add.n	a11, a6, a11
+420662ef:	mov.n	a13, a2
+420662f1:	bltu	a11, a6, 420662f6 <s2+0x26e>
+420662f4:	mov.n	a13, a15
+420662f6:	mulsh	a8, a9, a8
+420662f9:	srai	a9, a9, 31
+420662fc:	add.n	a8, a9, a8
+420662fe:	add.n	a9, a8, a13
+42066300:	srai	a8, a9, 31
+42066303:	srli	a8, a8, 1
+42066306:	add.n	a8, a11, a8
+42066308:	mov.n	a13, a2
+4206630a:	bltu	a8, a11, 4206630f <s2+0x287>
+4206630d:	mov.n	a13, a15
+4206630f:	add.n	a9, a9, a13
+42066311:	ssl	a2
+42066314:	src	a9, a9, a8
+42066317:	and	a8, a9, a4
+4206631a:	extui	a11, a9, 31, 1
+4206631d:	addi	a11, a11, 63
+42066320:	l32i.n	a13, a1, 48
+42066322:	bgeu	a11, a8, 42066328 <s2+0x2a0>
+42066325:	j	4206612c <s2+0xa4>
+42066328:	mov.n	a2, a15
+4206632a:	j	4206612c <s2+0xa4>

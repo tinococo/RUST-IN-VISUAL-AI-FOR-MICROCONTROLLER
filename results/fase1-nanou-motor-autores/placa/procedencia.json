@@ -1,0 +1,83 @@
+{
+ "fecha": "2026-12-07",
+ "autor": "1chan (Claude Code)",
+ "issue": "#18 (experimentos físicos) y #6 (Nano-U); PR #81",
+ "prediccion": "../prediccion-placa.json, commit 43164ae (registrada antes de medir)",
+ "placa": {
+  "puerto": "COM12 (USB-Serial-JTAG)",
+  "chip": "ESP32-S3 (revision v0.2), cristal 40 MHz, flash 16 MB, 8 MB PSRAM",
+  "mac": "ac:27:6e:aa:e9:1c",
+  "reserva": "reservada a 1chan por 3chan desde 2026-12-07T17:41Z",
+  "liberacion_utc": "2026-12-07T18:10:42Z",
+  "liberacion_local": "2026-12-07T13:10:42-05:00"
+ },
+ "objeto": {
+  "elf": "<LAB>/tmp-lab/nanou-motor-autores/target-imagenes/xtensa-esp32s3-none-elf/release/analysis (fuera del repositorio; no recompilado)",
+  "elf_sha256": "e77fa8a02a95b098bc81af6e4a313fddee5d26b0af4431f761a6831c7aef9d30",
+  "coincide_con_prediccion": true
+ },
+ "software": {
+  "espflash": "4.7.0",
+  "pyserial": "3.5",
+  "esptool": "5.2.0 (solo como biblioteca para el reinicio por watchdog de A1, A2, B1 y B2)",
+  "python": "3.14.3",
+  "bootloader": "ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader, empaquetado por espflash 4.7.0 (esp32s3-bootloader.bin en A, esp32s3-qio-bootloader.bin en B)"
+ },
+ "configuraciones": {
+  "A": {
+   "comando": "espflash flash --chip esp32s3 --port COM12 --after no-reset --non-interactive <ELF>",
+   "registros": [
+    "registros/flash-A.log",
+    "registros/flash-A-2.log"
+   ]
+  },
+  "B": {
+   "comando": "espflash flash --chip esp32s3 --port COM12 --after no-reset --non-interactive --flash-mode qio --flash-freq 80mhz <ELF>",
+   "registros": [
+    "registros/flash-B.log",
+    "registros/flash-B-2.log"
+   ]
+  }
+ },
+ "arranques": {
+  "A1, A2, B1, B2": "reinicio por watchdog RTC desde el cargador de la ROM (captura_arranque_esp32s3.py --wdt). El USB se reenumera: el puerto se pierde a los 0,03 s y vuelve a los 1,43 s; se pierde la cabecera de arranque y, en B1 y B2, la línea de la iteración 1.",
+  "A3, A4, B3, B4": "reinicio por RTS con la secuencia de lab/neuroyams_lab/transporte.py:35-50 (captura_arranque_esp32s3.py --rts-lab). Captura completa con la cabecera de la ROM y del bootloader.",
+  "corte": "todas las capturas terminan en POWER_MEASUREMENT_START, antes del bucle de potencia",
+  "intentos_descartados": "registros/intentos-descartados/: cinco intentos de arrancar A1 que dejaron el chip en modo descarga (boot:0x0, 'waiting for download') o sin datos; el primero se detuvo con la captura sin volcar (0 B). No contienen ninguna inferencia."
+ },
+ "comandos_analisis": [
+  "python scripts/vision/analizar_capturas_motor_autores.py results/fase1-nanou-motor-autores/placa/registros A1 A2 A3 A4 B1 B2 B3 B4 > resumen-capturas.json",
+  "python scripts/vision/contraste_prediccion_motor_autores.py resumen-capturas.json contraste-p1-p6.csv"
+ ],
+ "respaldo": {
+  "dir": "<LAB>/respaldos-flash/2026-12-07-1chan-motor-autores (fuera del repositorio)",
+  "estado_respaldado": "firmware experimental de Nano-U de 3chan (tflm_esp_nn_arena), presente en la flash al recibir la reserva",
+  "comando": "espflash read-flash --chip esp32s3 --port COM12 0x0 0x1000000 flash-antes-{1,2}.bin",
+  "sha256_lectura_1": "16f8e4f46029c3563c918d1161e500f96b764e523963fd66cb4093592cfec390",
+  "sha256_lectura_2": "16f8e4f46029c3563c918d1161e500f96b764e523963fd66cb4093592cfec390"
+ },
+ "restauracion": {
+  "imagen": "<LAB>/respaldos-flash/2026-12-07-3chan-nanou181/flash-antes-1.bin (indicada por el coordinador: imagen del LAB)",
+  "sha256_imagen": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+  "comando": "espflash write-bin --chip esp32s3 --port COM12 --after no-reset 0x0 <imagen>; espflash read-flash ... 0x0 0x1000000 flash-despues.bin",
+  "restauracion_1": {
+   "escritura_utc": "2026-12-07T18:00:37Z-18:01:40Z",
+   "sha256_relectura": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+   "motivo_de_repetir": "tras ella se encontró la secuencia RTS que captura la cabecera de arranque y se repitieron A y B (A3, A4, B3, B4)"
+  },
+  "restauracion_final": {
+   "sha256_relectura": "9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+   "arranque": "respaldo-restauracion/arranque-restaurado.raw.txt: 'neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo'"
+  }
+ },
+ "sha256_registros": {
+  "A1.raw.txt": "ba5078a0109a9e62c5cef5a0dc67700f3ff2a009fd2ae237f2ab5c134d4ab931",
+  "A2.raw.txt": "ba5078a0109a9e62c5cef5a0dc67700f3ff2a009fd2ae237f2ab5c134d4ab931",
+  "A3.raw.txt": "f001dcbf2b97d888db026e3cb4086b90320fd6d4d658a76173b4d74c64edaa82",
+  "A4.raw.txt": "5b43d09a90ae313b9393cda8e37761168d5e9f4ec45c79f50af3fe82ea91c846",
+  "B1.raw.txt": "cced0899da363679c8c79e4a0522fe8f91fa92693c3a6647ce8599657b950c4e",
+  "B2.raw.txt": "cced0899da363679c8c79e4a0522fe8f91fa92693c3a6647ce8599657b950c4e",
+  "B3.raw.txt": "63b2e55b450919574d88e8f357eab06e92905f6cce499d60c871effd504e2f21",
+  "B4.raw.txt": "3cc23c14918237768d5b4b83e14a6802b2bcaf962e3e5c3aa40b79f7bdf0ab4d"
+ }
+}

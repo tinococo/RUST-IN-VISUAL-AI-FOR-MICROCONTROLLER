@@ -1,0 +1,4 @@
+paso,operador,entrada,salida,canales,ventana,stride,ruta_esp_nn_s3,instr_hoja_por_pixel_estaticas,pixeles_salida,llamadas_run,instr_hoja_estimadas,ciclos_placa_mediana,ciclos_placa_fria_mediana,ciclos_por_pixel,ciclos_por_elemento,fraccion_invoke_tflm,instr_motor_autores_qemu,instr_motor_autores_por_elemento
+5,MAX_POOL_2D,60x80x4,30x40x4,4,2x2,2x2,.Lk2c4 (0x4204778c),18,1200,30,22740,30654,42056,25.55,6.39,0.00120,196186,40.87
+10,MAX_POOL_2D,30x40x8,15x20x8,8,2x2,2x2,genérica .Lc8 (0x4204766a),35,300,15,11055,18854,20402,62.85,7.86,0.00074,109266,45.53
+15,MAX_POOL_2D,15x20x16,5x10x16,16,3x2 (alto x ancho),3x2,genérica 128 bits (0x42047918),40,50,5,2185,4577,7139,91.54,5.72,0.00018,120429,150.54

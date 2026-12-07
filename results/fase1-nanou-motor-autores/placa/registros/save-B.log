@@ -1,0 +1,5 @@
+Chip type:         esp32s3
+Merge:             true
+Skip padding:      false
+App/part. size:    3,118,944/4,128,768 bytes, 75.54%
+[2026-12-07T17:51:53Z INFO ] Image successfully saved!

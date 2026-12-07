@@ -1,0 +1,88 @@
+# Cierre compartido de DEPTHWISE_CONV_2D <60,80,4> (pasos 3 y 33), fuera de línea porque dos pasos comparten tipo.
+# Por cada elemento de salida llama a __divsf3(6.0, escala) (quantize(6., ...) de relu6_max, src/ops/depthwise_conv_2d.rs:123)
+# aunque la activación sea Relu; el resultado no se usa. Extracto: entrada y bucle de canal hasta la llamada.
+420639b4 <cierre_dw_60x80x4>, 4, <core::ops::try_trait::NeverShortCircuit<i8>>::wrap_mut_1<usize, microflow::ops::depthw
+420639b4:	entry	a1, 240
+420639b7:	l32i.n	a8, a2, 44
+420639b9:	s32i.n	a8, a1, 52
+420639bb:	l32i.n	a7, a2, 36
+420639bd:	l32i.n	a15, a2, 32
+420639bf:	l32i.n	a6, a2, 28
+420639c1:	l32i.n	a8, a2, 20
+420639c3:	s32i.n	a8, a1, 8
+420639c5:	l32i.n	a8, a2, 40
+420639c7:	s32i	a8, a1, 180
+420639ca:	l32i.n	a8, a2, 24
+420639cc:	s32i.n	a8, a1, 48
+420639ce:	l32i.n	a3, a2, 16
+420639d0:	l32i.n	a8, a2, 8
+420639d2:	s32i.n	a8, a1, 44
+420639d4:	l32i.n	a8, a2, 4
+420639d6:	s32i	a8, a1, 64
+420639d9:	l32i.n	a8, a2, 0
+420639db:	s32i.n	a8, a1, 40
+420639dd:	l32i.n	a8, a2, 12
+420639df:	s32i.n	a8, a1, 36
+420639e1:	addi	a8, a8, 52
+420639e4:	s32i.n	a8, a1, 32
+420639e6:	movi.n	a9, 0
+420639e8:	l32r	a8, 42060058 <sym_rtc_slow_persistent_start+0x14> (40002274 <__divsf3>)
+420639eb:	s32i.n	a8, a1, 24
+420639ed:	l32r	a8, 42060060 <sym_rtc_slow_persistent_start+0x1c> (3effffff <_rodata_end+0x2fa8f3f>)
+420639f0:	wfr	f8, a8
+420639f3:	ssi	f8, a1, 4
+420639f6:	l32r	a8, 42060064 <sym_rtc_slow_persistent_start+0x20> (beffffff <_rtc_fast_bss_end+0x5ef01fff>)
+420639f9:	wfr	f8, a8
+420639fc:	ssi	f8, a1, 20
+420639ff:	l32r	a8, 4206006c <sym_rtc_slow_persistent_start+0x28> (c3000000 <_rtc_fast_bss_end+0x62f02000>)
+42063a02:	wfr	f8, a8
+42063a05:	ssi	f8, a1, 16
+42063a08:	l32r	a8, 42060070 <sym_rtc_slow_persistent_start+0x2c> (42fe0000 <strlen+0xf66d08>)
+42063a0b:	wfr	f8, a8
+42063a0e:	ssi	f8, a1, 12
+42063a11:	s32i.n	a9, a1, 28
+42063a13:	mov.n	a5, a9
+42063a15:	j	42063a50 <cierre_dw_60x80x4>, 4, <core::ops::try_trait::NeverShortCircuit<i8>>::wrap_mut_1<usize, microflow:
+42063a18:	l32i	a9, a1, 64
+42063a1b:	l8ui	a9, a9, 0
+42063a1e:	sext	a9, a9, 7
+42063a21:	max	a8, a9, a8
+42063a24:	l32i	a9, a1, 172
+42063a27:	sext	a9, a9, 7
+42063a2a:	min	a8, a9, a8
+42063a2d:	movi	a9, 184
+42063a30:	add.n	a9, a1, a9
+42063a32:	addi	a9, a9, 0
+42063a35:	add.n	a9, a9, a5
+42063a37:	s8i	a8, a9, 0
+42063a3a:	l32i	a8, a1, 180
+42063a3d:	addi.n	a8, a8, 4
+42063a3f:	s32i	a8, a1, 180
+42063a42:	addi.n	a6, a6, 4
+42063a44:	addi.n	a15, a15, 4
+42063a46:	addi.n	a7, a7, 4
+42063a48:	addi.n	a5, a5, 1
+42063a4a:	bnei	a5, 4, 42063a50 <cierre_dw_60x80x4>, 4, <core::ops::try_trait::NeverShortCircuit<i8>>::wrap_mut_1<usize, 
+42063a4d:	j	42064032 <cierre_dw_60x80x4>, 4, <core::ops::try_trait::NeverShortCircuit<i8>>::wrap_mut_1<usize, microflow:
+42063a50:	s32i	a15, a1, 164
+42063a53:	l32i.n	a8, a1, 40
+42063a55:	l32i.n	a11, a8, 0
+42063a57:	l32r	a10, 42060054 <sym_rtc_slow_persistent_start+0x10> (40c00000 <_rwtext_len+0x8843a0>)
+42063a5a:	l32i.n	a8, a1, 24
+42063a5c:	callx8	a8
+42063a5f:	wfr	f8, a10
+42063a62:	l32i	a8, a1, 64
+42063a65:	l8ui	a8, a8, 0
+42063a68:	sext	a8, a8, 7
+42063a6b:	s32i	a8, a1, 156
+42063a6e:	float.s	f9, a8, 0
+42063a71:	add.s	f8, f8, f9
+42063a74:	rfr	a8, f8
+42063a77:	l32r	a9, 4206005c <sym_rtc_slow_persistent_start+0x18> (80000000 <_rtc_fast_bss_end+0x1ff02000>)
+42063a7a:	and	a8, a8, a9
+42063a7d:	lsi	f9, a1, 20
+42063a80:	l32i.n	a9, a1, 28
+42063a82:	bne	a8, a9, 42063a88 <cierre_dw_60x80x4>, 4, <core::ops::try_trait::NeverShortCircuit<i8>>::wrap_mut_1<usize, 
+42063a85:	lsi	f9, a1, 4
+42063a88:	add.s	f8, f8, f9
+42063a8b:	rfr	a8, f8

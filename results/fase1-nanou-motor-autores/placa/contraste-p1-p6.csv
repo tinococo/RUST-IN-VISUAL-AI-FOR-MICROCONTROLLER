@@ -1,0 +1,7 @@
+id,prediccion,valor_medido,veredicto
+P1,"X_A en [523, 639] ms",X_A = 579.0 ms,se confirma
+P2,"X_A - X_B en [60, 140] ms (H2 refutada si < 20 ms)",Delta = 31.0 ms,se refuta
+P3,(max - min)/mediana <= 2 % en cada configuración (iteraciones 2-50),A1: 0.00 %; A2: 0.00 %; A3: 0.00 %; A4: 0.00 %; B1: 0.00 %; B2: 0.00 %; B3: 0.00 %; B4: 0.00 %,se confirma
+P4,"STACK_PEAK en [150 172, 152 220] B en todas las iteraciones",valores distintos: [151196],se confirma
+P5,X_B >= 380 ms,"X_B = 548.0 ms (5.17 x TFLM 106,09 ms)",se confirma
+P6,"CPI efectivo B = X_B*240e6/95,33e6 en [0,95; 1,55]",CPI = 1.380,se confirma

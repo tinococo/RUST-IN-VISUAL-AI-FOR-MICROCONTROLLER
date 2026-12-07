@@ -68,6 +68,7 @@ nav:
           - Reconstrucción de las arquitecturas directas: model-analysis/reconstruccion-arquitecturas-directas.md
           - Auditoría de políticas de memoria: model-analysis/auditoria-politicas-memoria.md
           - Arena de TFLM con scratch de ESP-NN: model-analysis/arena-tflm-esp-nn.md
+          - "Nano-U: el motor Rust de los autores frente a TFLM + ESP-NN": model-analysis/fase1-nanou-motor-autores.md
           - "Fase I de Nano-U: análisis por dimensiones": model-analysis/fase1-nanou.md
           - Fase I en ESP32-S3 de 11 modelos (1chan): model-analysis/mcu-fase1-1chan.md
           - Fase I en ESP32-S3 de ColabNAS, Wake Vision, MobileNetV2, EtinyNet sintético y Nano-U (3chan): model-analysis/mcu-fase1-3chan.md

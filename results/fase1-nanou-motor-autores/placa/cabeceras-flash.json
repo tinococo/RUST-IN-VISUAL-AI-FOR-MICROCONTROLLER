@@ -1,0 +1,84 @@
+{
+ "nota": "Bytes 2 y 3 de la cabecera de imagen ESP (modo SPI; tamaño<<4 | frecuencia). Leídos de la flash de la placa con espflash read-flash tras flashear, y de espflash save-image --merge (tamaño 4 MB por defecto en la imagen fusionada).",
+ "A_placa": {
+  "bootloader_0x0": {
+   "bytes_0_3": "e9030240",
+   "spi_mode": "DIO",
+   "spi_size": "16 MB",
+   "spi_speed": "40 MHz"
+  },
+  "app_0x10000": {
+   "bytes_0_3": "e9050240",
+   "spi_mode": "DIO",
+   "spi_size": "16 MB",
+   "spi_speed": "40 MHz"
+  }
+ },
+ "B_placa": {
+  "bootloader_0x0": {
+   "bytes_0_3": "e903024f",
+   "spi_mode": "DIO",
+   "spi_size": "16 MB",
+   "spi_speed": "80 MHz"
+  },
+  "app_0x10000": {
+   "bytes_0_3": "e905004f",
+   "spi_mode": "QIO",
+   "spi_size": "16 MB",
+   "spi_speed": "80 MHz"
+  },
+  "bootloader_0x0_relectura_B2": {
+   "bytes_0_3": "e903024f",
+   "spi_mode": "DIO",
+   "spi_size": "16 MB",
+   "spi_speed": "80 MHz"
+  }
+ },
+ "A_save_image": {
+  "bootloader_0x0": {
+   "bytes_0_3": "e9030220",
+   "spi_mode": "DIO",
+   "spi_size": "4 MB",
+   "spi_speed": "40 MHz"
+  },
+  "app_0x10000": {
+   "bytes_0_3": "e9050220",
+   "spi_mode": "DIO",
+   "spi_size": "4 MB",
+   "spi_speed": "40 MHz"
+  }
+ },
+ "B_save_image": {
+  "bootloader_0x0": {
+   "bytes_0_3": "e903022f",
+   "spi_mode": "DIO",
+   "spi_size": "4 MB",
+   "spi_speed": "80 MHz"
+  },
+  "app_0x10000": {
+   "bytes_0_3": "e905002f",
+   "spi_mode": "QIO",
+   "spi_size": "4 MB",
+   "spi_speed": "80 MHz"
+  }
+ },
+ "bootloader_empaquetado": {
+  "A": "esp32s3-bootloader.bin de espflash 4.7.0 (resources/bootloaders; difiere en 31 de 20 592 B de la imagen A: cabecera y hash)",
+  "B": "esp32s3-qio-bootloader.bin de espflash 4.7.0 (difiere en 33 de 22 032 B de la imagen B: cabecera y hash)",
+  "codigo": "espflash-4.7.0/src/image_format/idf.rs:176-186 (la cabecera del bootloader se marca DIO porque la ROM no arranca uno marcado QIO; el bootloader QIO activa el modo cuádruple él mismo) y :395-396 (selección del bootloader QIO)"
+ },
+ "registro_de_arranque": {
+  "A3_A4": [
+   "mode:DIO, clock div:2",
+   "I (27) boot.esp32s3: Boot SPI Speed : 40MHz",
+   "I (28) boot.esp32s3: SPI Mode       : DIO"
+  ],
+  "B3_B4": [
+   "mode:DIO, clock div:1",
+   "I (25) qio_mode: Enabling default flash chip QIO",
+   "I (26) boot.esp32s3: Boot SPI Speed : 80MHz",
+   "I (30) boot.esp32s3: SPI Mode       : QIO"
+  ],
+  "bootloader": "ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader (el empaquetado por espflash)"
+ }
+}

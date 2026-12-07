@@ -1,0 +1,4 @@
+# apertura_utc=2026-12-07T18:03:06.460951+00:00 reinicio=wdt limpiar_dtr=False
+t_host_utc,t_rel_s,offset,nbytes
+# puerto_perdido t_rel_s=0.0297
+# puerto_reabierto t_rel_s=1.4352

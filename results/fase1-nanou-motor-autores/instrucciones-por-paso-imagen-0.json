@@ -1,0 +1,38 @@
+{
+  "instr_predict_quantized": 95332998,
+  "instr_pasos": 95311923,
+  "instr_fuera_de_pasos": 21075,
+  "fuera_de_pasos": "prólogo de predict_quantized hasta la entrada de step_1 (PQ->S1)",
+  "ultimo_paso_incluye": "step_35 y la descuantización a f32 de predict_quantized hasta volver a main",
+  "familias": {
+    "DEPTHWISE_CONV_2D": {
+      "instr": 71637329,
+      "ciclos_tflm": 13473703,
+      "MAC": 1375200,
+      "pasos": 14,
+      "fraccion_instr": 0.7514
+    },
+    "CONV_2D": {
+      "instr": 20552167,
+      "ciclos_tflm": 11086998,
+      "MAC": 1024000,
+      "pasos": 15,
+      "fraccion_instr": 0.2156
+    },
+    "MAX_POOL_2D": {
+      "instr": 424870,
+      "ciclos_tflm": 54085,
+      "MAC": 0,
+      "pasos": 3,
+      "fraccion_instr": 0.0045
+    },
+    "RESIZE_NEAREST_NEIGHBOR": {
+      "instr": 2697557,
+      "ciclos_tflm": 814895,
+      "MAC": 0,
+      "pasos": 3,
+      "fraccion_instr": 0.0283
+    }
+  },
+  "ciclos_tflm_esp_nn_suma_operadores": 25429681
+}
