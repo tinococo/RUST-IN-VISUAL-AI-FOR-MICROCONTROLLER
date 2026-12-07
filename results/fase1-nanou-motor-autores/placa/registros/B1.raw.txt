@@ -1,0 +1,200 @@
+Running Inference Iteration 2...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 3...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 4...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 5...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 6...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 7...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 8...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 9...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 10...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 11...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 12...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 13...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 14...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 15...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 16...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 17...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 18...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 19...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 20...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 21...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 22...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 23...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 24...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 25...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 26...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 27...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 28...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 29...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 30...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 31...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 32...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 33...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 34...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 35...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 36...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 37...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 38...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 39...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 40...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 41...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 42...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 43...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 44...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 45...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 46...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 47...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 48...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 49...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+Running Inference Iteration 50...
+Inference done in 548 ms
+STACK_PEAK:151196
+STACK_TOTAL:317520
+ANALYSIS_DONE
+POWER_MEASUREMENT_START
+Preparing static image for continuous inference...
+Starting continuous inference loop for power measurement.
