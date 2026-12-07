@@ -238,7 +238,10 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 - La exactitud en la placa de ColabNAS, wv-* y MobileNet: solo hay exactitud en host (PR #76), y con el resolvedor por defecto. F1 demuestra igualdad con `BUILTIN_REF` en los casos probados. La exactitud con `BUILTIN_REF` está en curso. La de Nano-U en TinyAgri sí se midió en placa (§4.2).
 - El segundo arranque completo de §4.2.
 - Las latencias con arena en PSRAM no son comparables con las de RAM interna: H2e del PR #73 da ×1,05-1,23 en tres modelos int8.
-- Los mecanismos por capa: por qué cada ruta cuesta lo que cuesta. Solo está analizado `1x1_fallback` (PR #77).
+- Los mecanismos por capa: por qué cada ruta cuesta lo que cuesta.
+    - `1x1_fallback` está analizado en el PR #77.
+    - `dw_s8_opt` y `dw_s16_chpad` tienen un modelo ciego de ciclos en el PR #82, registrado en `157d733` antes del contraste. Ese PR lo contrasta con `ciclos-por-capa.csv` de este documento: 64 de 77 capas caen dentro del intervalo.
+    - Las demás rutas no están analizadas.
 - Nano-U: aquí solo están sus mediciones físicas. El análisis lo hace 1chan (PR #80 y #81).
 
 ## 6. Reproducción
