@@ -1,0 +1,289 @@
+# Rutas depthwise lentas de ESP-NN en ESP32-S3: mecanismo y modelo ciego de ciclos
+
+**Fecha:** 2026-12-07.
+**Fase:** I (ingeniería inversa; no se optimiza ni se modifica ningún motor).
+**Tipo de evidencia:**
+
+- lectura del código fuente de ESP-NN `9f16d67` y del glue de TFLM `131773e6`;
+- desensamblado (`xtensa-esp32s3-elf-objdump -dr`) de la biblioteca que se midió;
+- parámetros de las capas leídos de los flatbuffers TFLite.
+
+No hay mediciones nuevas. El modelo se construyó **a ciegas**: no se abrió ningún archivo con ciclos medidos (ver «Regla ciega»).
+
+## Objetivo
+
+Explicar por qué cuestan lo que cuestan cuatro rutas de `DEPTHWISE_CONV_2D` en ESP32-S3 y predecir su coste por capa con un intervalo, antes de contrastarlo con la placa:
+
+| Ruta | Función que hace los MAC | Tipo |
+|---|---|---|
+| `dw_s8_opt` | `esp_nn_depthwise_conv_s8_opt` → `esp_nn_depthwise_conv_s8_ch_mult_1` | C genérico |
+| `dw_s16_chpad` | conversión y relleno en C + `esp_nn_depthwise_conv_s16_mult1_esp32s3` | C + asm s16 |
+| `dw_s16_3x3` | `esp_nn_depthwise_conv_s16_mult1_3x3_esp32s3` | referencia SIMD s16 |
+| `dw_kxk` | `esp_nn_dw_s8_kxk_esp32s3` → `kxk_row` | referencia SIMD s8 |
+
+`1x1_fallback` queda fuera: lo trata el PR #77.
+
+## Entradas y condiciones
+
+- **Capas:** 77 `DEPTHWISE_CONV_2D` de 7 modelos (`tmp-rutas/rutas-dw/capas-sin-ciclos.csv`). Las 77 tienen `ch_mult = 1`. La ruta de cada capa coincide con la que devuelve `despacho_dw` de `scripts/vision/despacho_esp_nn.py`; el script lo comprueba.
+- **Biblioteca:** `tmp-mcu/fase1-3chan/b-nanou/esp-idf/esp-nn/libesp-nn.a` (sha256 `2cf02673…a14c5`). Se extrajeron los 60 `.obj` de esta biblioteca y de la de `b-int`, la de los modelos wv-\*, y su `objdump -dr` es idéntico en los 60. Los dos `.a` difieren en el hash, pero no en el código.
+- **Compilación:** `-O2 -mlongcalls -fno-unroll-loops` (`compile_commands.json`), `CONFIG_COMPILER_OPTIMIZATION_PERF=y`. `CONFIG_NN_SKIP_NUDGE` no está definido, así que la recuantización de C es la exacta (`common_functions.h:326-330`).
+- **Ejecución (dada por el encargo y comprobada en `sdkconfig`):**
+    - 240 MHz;
+    - DCache de 64 KB (8 vías, línea de 32 B) e ICache de 32 KB;
+    - FreeRTOS a 100 Hz.
+- **Un solo núcleo:** el firmware no arranca el worker de doble núcleo, así que `esp_nn_dual_core_begin` devuelve `false` (`esp_nn_multicore.c:202-206`). Esto se comprobó buscando la llamada en `main.cc`.
+- **Memoria:**
+    - arena en la SRAM interna;
+    - pesos y bias en flash, leídos a través de la caché;
+    - excepción: mobilenetv2-wv se compiló en `b-psram` con `NY_ARENA_PSRAM=1`, así que su arena está en PSRAM.
+- **Qué se mide:** el firmware toma los ciclos por operador con `BeginEvent`/`EndEvent` de `MicroProfilerInterface` (`main.cc:195-211`). Por tanto, el coste de la capa incluye el glue de TFLM.
+
+## Por qué se eligen estas rutas
+
+El árbol completo está en [Despacho de ESP-NN](despacho-esp-nn.md); aquí solo se recuerda la condición que lleva a cada ruta. Todas las citas son de `esp_nn_depthwise_conv_s8_esp32s3.c`.
+
+- **`dw_s8_opt` con C ≤ 3:**
+    - las ramas SIMD exigen `channels % 8 == 0` (`:801`) o `channels > 3` (`:1054`, la de relleno);
+    - con `ch_mult = 1`, ni `ch_mult % 8` ni `ch_mult % 4` se cumplen (`:1128`, `:1148`);
+    - la última rama es el C genérico (`:1159-1161`).
+
+    El relleno a 8 no se aplica con C ≤ 3. El código no lo justifica, pero con C = 3 se pagarían 8 lanes por 3 canales útiles (inferencia). Con `ch_mult ≠ 1` que no sea múltiplo de 4 se llega a la misma rama. Ninguna de las 77 capas tiene ese caso.
+- **`dw_s16_chpad` con C % 8 ≠ 0 y C > 3:**
+    - `kxk` exige `ch % 8 == 0 && ch >= 16` (`esp_nn_conv_dispatch_esp32s3.h:414-430`);
+    - el resto de las ramas de `ch_mult = 1` exige `channels % 8 == 0` (`:801`);
+    - la ruta 7 (`:1054-1127`) rellena los canales hasta 8 para poder usar el kernel s16 de 8 lanes.
+
+## Mecanismo de cada ruta
+
+Las direcciones son offsets dentro de la función, en el `.obj` de la biblioteca medida. **N** es el número de instrucciones del bloque. Los recuentos los reproduce `scripts/vision/modelo_ciclos_dw.py contar`.
+
+### `dw_s8_opt`: todo escalar, una recuantización por salida
+
+`esp_nn_depthwise_conv_s8_opt` llama a `esp_nn_depthwise_conv_s8_ch_mult_1` (`esp_nn_depthwise_conv_opt.c:160-175`), que en el objeto es `esp_nn_depthwise_conv_s8_ch_mult_1$isra$0`.
+
+- **Bucles (`opt.c:60-157`):** el orden es `out_y`, `out_x`, canal y luego `fy`, `fx`.
+    - Con C < 4, el bucle de 4 canales (`:75`) no itera: `beqz` en 0x126 salta a 0x530.
+    - Cada canal pasa por el bucle escalar (`:132-155`).
+    - Los bordes se recortan con `filter_*_start/end` (`:69-72`): los taps de padding no se ejecutan.
+- **Por MAC (0x59c-0x5b1, cuerpo de un `loop` sin coste por iteración):** 9 instrucciones.
+    - `l8ui` de la entrada (arena, SRAM) y del filtro (flash a través de la caché);
+    - 2 `sext`;
+    - `add` del offset;
+    - `mull`;
+    - 3 `add`: el acumulador y dos punteros.
+
+    No hay ningún acceso alineado ni SIMD. GCC deja las cargas a distancia ≥ 2 de su uso, y el `mull` a distancia 2 de la suma.
+- **Por fila del filtro:** 12 instrucciones (0x58d-0x597, `loop` en 0x599 y 0x5b3-0x5bf). Con 3 taps por fila suponen el 31 % de las del núcleo.
+- **Por salida, es decir, por píxel y canal:**
+    - 12 instrucciones de control (0x6a8-0x6b2 y 0x57c-0x58a);
+    - **83 de recuantización** en línea (0x5c2-0x694): bias, `esp_nn_multiply_by_quantized_mult` con producto de 64 bits (`mull` + `mulsh`), redondeo con nudge, división por potencia de 2, offset, clamp y `s8i` (`opt.c:146-154`, `common_functions.h:91-145`).
+- **Por píxel:** 61 instrucciones. **Por fila de salida:** 15.
+- **Resultado, en un píxel interior con C = 3:**
+    - 61 + 3·(12 + 83) + 3·(3·12 + 9·9) ≈ **697 instrucciones para 27 MAC**, unas 26 por MAC;
+    - el núcleo (MAC más filas) es el 50 %, la recuantización el 36 % y el control el resto.
+
+### `dw_s16_chpad`: relleno de canales en C escalar, s16 en asm y requant por grupos de 8
+
+La ruta 7 (`esp_nn_depthwise_conv_s8_esp32s3.c:1054-1127`) tiene seis pasos. Cp = ⌈C/8⌉·8 y K es el número de taps del filtro.
+
+1. **Parámetros:** 3 `memset` de Cp·4 B y 3 `memcpy` de C·4 B (bias, shift y mult; `:1074-1086`).
+2. **Filtro a s16 rellenado:**
+    - `memset` de K·Cp·2 B (`:1089`);
+    - bucle C escalar en orden c, fy, fx (`:1090-1098`; 5 instrucciones por elemento en 0x12bc-0x12c7).
+3. **Entrada a s16 rellenada y con offset:**
+    - `memset` de **H·W·Cp·2 B** (`:1101`);
+    - triple bucle C escalar (`:1102-1110`; 6 instrucciones por elemento en 0x1340-0x134d, más 9 por píxel y 13 por fila).
+    - No usa el conversor SIMD `esp_nn_aligned_s8_to_s16_with_offset_esp32s3` porque el destino tiene paso Cp ≠ C. Convierte **toda** la entrada, aunque el stride sea 2.
+4. **Kernel asm `esp_nn_depthwise_conv_s16_mult1_esp32s3`** (`:1113-1116`), con G = Cp/8 grupos. Por píxel y grupo:
+    - **MAC (0x231-0x237, `loopgtz` por fila):** `ee.vld.128.xp` ×2 + `ee.vmulas.s16.qacc`, es decir, 3 instrucciones por tap y 8 lanes s16. La segunda carga alimenta directamente al `vmulas` (riesgo carga-uso).
+    - **Control por fila del filtro:** 27 instrucciones, con dos `mull` para las direcciones (0x208-0x22e y 0x23a-0x254). En 3×3, el control (81) supera a los MAC (27).
+    - **Recuantización:** 90 instrucciones + **2 llamadas** a `esp_nn_multiply_by_quantized_mult_ver1_esp32s3`, de 102 instrucciones cada una y 4 lanes por llamada, con 8 `mull`/`mulsh` escalares y `ee.movi.32.q`.
+        - Las 90 instrucciones incluyen el volcado de QACC a la pila y su desentrelazado byte a byte (33, en 0xda-0x138), el bias (13), y offset, clamp, `vunzip` y `ee.vst.l.64` (30).
+        - En total son **≈ 294 instrucciones por grupo de 8 salidas**, aunque solo C de los 8 lanes sean reales.
+5. **Copia de la salida (`:1119-1127`):** byte a byte en C, con 4 instrucciones por elemento (`l8ui`/`s8i`, 0x1450-0x1458) más 8 por píxel.
+6. **Resultado, por píxel interior 3×3 con C = 4 (Cp = 8, 36 MAC reales):**
+    - **kernel ≈ 441 instrucciones**, de las que 294 son de recuantización y 108 de MAC y filas;
+    - conversión de entrada ≈ 33, copia ≈ 24 y `memset` ≈ 16 B;
+    - en total ≈ 500 instrucciones, unas 14 por MAC real.
+
+### `dw_s16_3x3` (referencia): s16 vectorizado con la misma recuantización
+
+Es la rama de C = 8 y 3×3 (`:966-976`).
+
+- **Conversiones:** `esp_nn_s8_to_s16_esp32s3` para el filtro y `esp_nn_aligned_s8_to_s16_with_offset_esp32s3` para toda la entrada. Son SIMD: 10 instrucciones por 32 B de entrada (`esp_nn_common_functions_esp32s3.S:49-60`).
+- **Kernel, por píxel y grupo de 8:**
+    - 23 instrucciones de preparación;
+    - 20 por fila del filtro (cuerpo de `loopgtz` 0x146-0x176, con los 3 taps desenrollados);
+    - la **misma recuantización**: 87 + 2×102.
+- **Resultado:** ≈ 400 instrucciones por píxel y 72 MAC. **La recuantización es el 73 %.**
+
+### `dw_kxk` (referencia): s8 de 16 lanes y requant por pares de píxeles
+
+`esp_nn_dw_s8_kxk_esp32s3` (`esp_nn_depthwise_conv_s8_kxk_esp32s3.c:992-1098`) hace la preparación una vez por capa:
+
+- suma el filtro por canal y pliega el offset de entrada en el bias (`:1035-1044`);
+- construye los bloques de recuantización (`:960-980`, `kxk_req_lanes` en `:695-742`).
+
+Después recorre las filas de salida con un anillo de K filas rellenadas (`kxk_rows`, `:763-876`) o, sin padding y con cs = C, leyendo la entrada en su sitio (`kxk_rows_in_place`, `:878-958`). Cada fila y cada tanda de grupos de 16 canales es una llamada a `kxk_row`, un único `asm` de 2 297 bytes.
+
+- **MAC por píxel y grupo de 16 lanes:**
+    - 3×3: **29 instrucciones, 9 `ee.vmulas.s8.qacc[.ld.xp]`** (0x120-0x176);
+    - 5×5: **65 instrucciones, 25 `vmulas`** (0x24-0xf2).
+
+    Las cargas van fusionadas con el MAC y tres registros rotan para no encadenar carga y uso (comentario en `:349-353`).
+- **Recuantización rápida por pares de píxeles:** el primer píxel vuelca QACC, el segundo también y la pareja se recuantiza desde los dos volcados.
+    - Se usa el truco 2x (`:188-213`, `:271-295`) en el que el producto alto más el bit 31 bajo sustituye al nudge de 64 bits.
+    - Cuesta **485 instrucciones por par y 16 lanes**: 2 mitades × 233 (`KXK_DGROUP_2PX`, 0x47d-0x71f, con 32 `mull`/`mulsh` cada una) + volcado y cierre (19). Son unas 15 instrucciones por salida.
+    - El almacén cuesta 49 instrucciones por par y el control 26.
+- **Resultado:** 3×3 ≈ 309 instrucciones por píxel y 144 MAC (≈ 2,1 por MAC; recuantización ≈ 78 %); 5×5 ≈ 344 por 400 MAC (≈ 0,86 por MAC).
+- **Ninguna capa de las 77 activa la recuantización general:** todos los `shift` son ≤ 0 y el bias plegado está en ±2²⁹, según `kxk_req_lanes`, calculado sobre el flatbuffer.
+
+### Coste de la recuantización por salida, comparado
+
+| Ruta | Instrucciones de recuantización por salida (C real) | Instrucciones de MAC por MAC |
+|---|---|---|
+| `dw_s8_opt` | 83 (+12 de control de canal) | 9 (+4 de fila) |
+| `dw_s16_chpad`, C = 4 | 294/4 ≈ 74 | 3/8 por lane, pero la mitad de los lanes son relleno; más 27 por fila |
+| `dw_s16_3x3`, C = 8 | 291/8 ≈ 36 | 3/8 + 20 por fila |
+| `dw_kxk` | ≈ 15 (485 por 32 salidas) | 29/144 (3×3) |
+
+## Modelo de ciclos
+
+### Forma
+
+Para cada capa se calcula `ciclos = Σ_componentes Σ_bloques (veces que se ejecuta el bloque) × (N + penalizaciones)`.
+
+- **Veces que se ejecuta cada bloque:** salen de la forma, el stride, el padding y los taps válidos de cada posición. Se recortan como en los kernels, salvo en `kxk`, que rellena.
+- **Componentes:** `conversion`, `relleno`, `nucleo`, `recuantizacion`, `copia`, `memoria` y `otros`.
+    - `otros` incluye los bucles de píxel y fila, las preparaciones y el glue.
+    - `memoria` es el coste de los fallos de caché: los de flash, siempre, y los de PSRAM en mobilenetv2-wv.
+- **Penalizaciones:** se cuentan por riesgos de cauce en el desensamblado: saltos tomados, carga-uso adyacente, `mull`-uso a distancia 1 o 2, carga PIE-uso y llamadas con ventana. El mínimo y el máximo usan los extremos de cada supuesto.
+
+### Supuestos
+
+Todos son supuestos salvo donde se indica. Su origen está en `results/fase1-rutas-dw/constantes-modelo.json`.
+
+| Supuesto | Mín. | Máx. | Base |
+|---|---|---|---|
+| CPI base | 1 | 1 | LX7 de emisión simple en orden; cota física inferior |
+| Salto tomado | +1 | +2 | Sin predicción; `LOOP`/`LOOPGTZ` no pagan por iteración (ISA Xtensa) |
+| Carga-uso adyacente | +0 | +1 | Latencia de carga de 2 ciclos; GCC planifica a distancia ≥ 2 (desensamblado) |
+| `mull`-uso, distancia 1 / 2 | +1 / +0 | +2 / +1 | Latencia de MUL32 de 2-3 ciclos |
+| `ee.vld`→`ee.vmulas` adyacente | +0 | +1 | Comentarios de planificación del asm de ESP-NN (`[0*II+4]` → `[0*II+6]`); no se encontró tabla de latencias PIE publicada |
+| Llamada con ventana | +2 | +6 | `callx8` + `entry` + `retw.n`, sin desbordamiento en régimen |
+| `memset`/`memcpy` de libc | 0,25 c/B + 20 | 0,5 c/B + 60 | SRAM interna |
+| Glue de TFLM y perfilador | 500 | 2500 | No contado: `depthwise_conv.cc:306-375`, `:55-145`, más el despacho y el perfilador |
+| Fallo de línea de flash (pesos y bias) | 0 | 250 por línea de 32 B | Mínimo: invocación caliente. Máximo: todas las líneas fallan (QIO 80 MHz ≈ 84 ciclos SPI) |
+| PSRAM (solo mobilenetv2-wv) | tráfico obligatorio / 0,667 B/c | 2× tráfico / 0,333 B/c | Octal 80 MHz DDR; caché bloqueante |
+
+El máximo **no** cubre estas paradas no modeladas:
+
+- conflictos del buffer de escritura o de los bancos de SRAM;
+- fallos de ICache;
+- desbordamiento de ventana de registros;
+- alineación de `input`/`output` distinta de 16 B. En ese caso, `dw_s16_3x3` saltaría a la referencia ANSI (`:967-969`) y `kxk` cambiaría de modo de almacén.
+
+### Resultado del modelo (ciclos por MAC, ponderados por MAC)
+
+Salida completa en `results/fase1-rutas-dw/modelo-ciclos-ciego.csv`: por capa, con los componentes, el intervalo y el componente dominante. El resumen está en `modelo-ciclos-ciego-resumen.csv`.
+
+| Modelo | Ruta | Capas | MAC | Ciclos/MAC predichos [mín, máx] |
+|---|---|---|---|---|
+| nanou-tinyagri | `dw_s8_opt` | 1 | 129 600 | [26,5; 29,1] |
+| wv-apighetti | `dw_s8_opt` | 1 | 15 552 | [26,7; 29,6] |
+| wv-mohammad-hallaq | `dw_s8_opt` | 1 | 10 800 | [26,4; 29,2] |
+| wv-ymac | `dw_s8_opt` | 1 | 67 500 | [26,4; 29,1] |
+| nanou-tinyagri | `dw_s16_chpad` | 3 | 388 800 | [14,3; 15,4] |
+| wv-apighetti | `dw_s16_chpad` | 1 | 41 600 | [4,2; 4,9] |
+| wv-benx13 | `dw_s16_chpad` | 2 | 108 864 | [10,1; 11,0] |
+| wv-mohammad-hallaq | `dw_s16_chpad` | 15 | 67 653 | [9,9; 11,6] |
+| nanou-tinyagri | `dw_s16_3x3` | 4 | 540 000 | [5,7; 6,1] |
+| wv-ymac | `dw_s16_3x3` | 1 | 45 000 | [5,7; 6,1] |
+| mobilenetv2-wv (PSRAM) | `dw_s16_3x3` | 1 | 903 168 | [6,7; 10,1] |
+| nanou-tinyagri | `dw_kxk` | 6 | 316 800 | [2,2; 2,4] |
+| wv-anas-benalla (5×5) | `dw_kxk` | 13 | 1 552 200 | [1,0; 1,2] |
+| wv-benx13 | `dw_kxk` | 6 | 176 256 | [1,8; 2,5] |
+| wv-mohammad-hallaq | `dw_kxk` | 1 | 460 800 | [2,2; 2,3] |
+| wv-ymac | `dw_kxk` | 4 | 31 464 | [2,6; 3,7] |
+| mobilenetv2-wv (PSRAM) | `dw_kxk` | 16 | 5 376 672 | [2,7; 4,4] |
+
+**Componente dominante predicho:**
+
+- **`dw_s8_opt`:** el núcleo escalar (≈ 49 %), con la recuantización en segundo lugar (≈ 35 %).
+- **`dw_s16_chpad`:** la recuantización (35-57 %).
+    - Con C = 4, las conversiones y la copia en C suman ≈ 20 %.
+    - Con stride 2 y C = 36 (wv-benx13, paso 9), la conversión de toda la entrada pesa casi como la recuantización.
+    - El caso de C = 26 en 5×5 (wv-apighetti) baja a ≈ 4,5 c/MAC porque los 25 taps amortizan la recuantización.
+- **`dw_s16_3x3`:** la recuantización (≈ 71 %).
+- **`dw_kxk`:** la recuantización (≈ 50-76 %).
+    - En mobilenetv2-wv con arena en PSRAM, el tráfico de memoria puede dominar.
+    - En capas de 1×1 o 3×3 píxeles dominan las constantes por llamada.
+
+## Contraste con la placa (pendiente)
+
+<!-- Se completará al abrir los ciclos medidos. El modelo no se ajustará a posteriori: cualquier cambio de constantes se registrará como versión nueva. -->
+
+## Oportunidades para la Fase II (no implementadas)
+
+Son hipótesis derivadas del modelo; ninguna se ha probado. Antes de valorarlas hay que contrastar el modelo con la placa.
+
+### Cambios de arquitectura (formas de canal; exigen reentrenar)
+
+- **Evitar C ≤ 3 en depthwise:** cuatro modelos tienen un depthwise sobre la imagen RGB, de 3 canales: Nano-U paso 1, wv-apighetti, wv-mohammad-hallaq y wv-ymac. Es la ruta más cara por MAC (≈ 27 c/MAC predichos).
+- **Canales múltiplos de 16 (o de 8 con C ≥ 16):** C = 4, 5, 7, 9, 12, 15, 23, 26, 28 y 36 caen en `dw_s16_chpad`. Con C múltiplo de 16 y C ≥ 16 caerían en `kxk` (≈ 2 c/MAC predichos en 3×3). C = 8 lleva a `dw_s16_3x3` (≈ 6 c/MAC).
+
+### Cambios del runtime (kernels; sin tocar la arquitectura)
+
+Ordenados por el componente que atacan:
+
+1. **Recuantización de las rutas s16 (componente dominante en `dw_s16_chpad` y `dw_s16_3x3`):**
+    - **Qué cambiar:** sustituir las 2 llamadas a `esp_nn_multiply_by_quantized_mult_ver1_esp32s3` y el desentrelazado de QACC por pila por la recuantización en pares de `kxk` (unas 15 instrucciones por salida frente a 36-74).
+    - **Equivalencia:** `kxk` documenta que su recuantización sigue a `ver1` paso a paso (`:145-146`); el atajo 2x exige |x| < 2³⁰ y `shift ≤ 0`, así que hay que conservar la vía general.
+    - **Prueba:** comparación bit a bit con `esp_nn_depthwise_conv_s8_ansi` en todas las capas y con `shift`/bias extremos.
+2. **Ampliar `kxk` a C % 8 ≠ 0:**
+    - **Qué cambiar:** `kxk_rows` ya copia la entrada píxel a píxel a un paso cs > C cuando cs ≠ C (`:816-829`) y ya escribe la salida a través de `tmp` + `memcpy` cuando no puede almacenar directamente (`:865-869`). Hoy lo impide la condición `ch % 8 == 0 && ch >= 16` (`dispatch.h:425`).
+    - **Qué falta verificar:**
+        - el modo de almacén para colas de menos de 8 lanes;
+        - el tamaño de scratch (`esp_nn_dw_s8_kxk_scratch_size_esp32s3`), que debe reflejar el mismo despacho en TFLM (`esp_nn_conv_dispatch_esp32s3.h:495-528`).
+    - **Prueba:** bit a bit contra la referencia ANSI, más el reajuste del cálculo de scratch del glue.
+3. **Conversión y copia en C de `dw_s16_chpad`:** vectorizar la expansión con relleno de canales y la compactación de la salida. Hoy son escalares, con 6 y 4 instrucciones por elemento, y convierten toda la entrada aunque el stride sea 2. Su peso es menor (≈ 10-25 % según la capa).
+4. **`dw_s8_opt` con C ≤ 3:**
+    - **Qué cambiar:** usar `kxk` con cs = 16, con 13 de 16 lanes vacíos.
+    - **Previsión:** el modelo da ≈ 2,1 × 16/3 ≈ 11 c/MAC útil, frente a 26-29. Es una inferencia del modelo, no una medición.
+    - **Prueba:** la misma comparación bit a bit.
+
+Ninguna de estas propuestas modifica los motores en esta fase. Cualquier cambio de kernel debe ir en una rama propia, separado de los cambios de arquitectura, y probarse bit a bit antes de medirse en la placa.
+
+## Regla ciega
+
+- **Qué no se abrió:**
+    - archivos de ciclos o tiempos medidos: `ciclos-por-capa*`, `ciclos-por-ruta`, `operadores.csv` y `tiempos*`;
+    - el directorio `registros/`;
+    - los documentos de Fase I y el protocolo: `mcu-fase1-*`, `protocolo-experimentos-fisicos.md`, `fase1-nanou.md` y `PLAN.md`;
+    - los PR #76 a #81.
+- **Qué se vio solo por nombre:** dos listados de directorio mostraron los nombres de `tmp-rutas/rutas-dw/ciclos-por-capa-56868ce.csv` y de `results/tinyai-tflite-auditado/*/operadores.csv`. No se abrió su contenido.
+- **Qué se leyó del firmware:** las líneas de `main.cc` que definen cómo se miden los ciclos (perfilador). Ninguna contiene cifras.
+- **Conclusión:** no se vio ninguna cifra medida.
+
+## Limitaciones
+
+- **El intervalo se apoya en supuestos de latencia** (sección «Supuestos») que no se pudieron citar de la documentación de Espressif o Cadence. La búsqueda web del 2026-12-07 no encontró tablas de latencia PIE.
+- **Hay partes estimadas por inspección, no contadas:** el glue de TFLM, el control por fila de `kxk_rows`, la preparación de `kxk` por grupo de 16 y el modelo de PSRAM.
+- **El recuento de riesgos es estático y local:** adyacencia dentro de cada bloque. No modela la interacción entre bloques ni los saltos condicionales que dependen de los datos. Los saltos raros (desbordamiento en la recuantización, bias nulo) se tratan como no tomados.
+- **Alineaciones supuestas:** se supone la alineación a 16 B de los tensores de la arena de TFLM. Si `input`/`output` no estuvieran alineados, `dw_s16_3x3` iría a la referencia ANSI y este modelo no serviría para esa capa.
+- **Nada de esto es una medición.** Las cifras de c/MAC son predicciones condicionales del modelo.
+
+## Reproducción
+
+```sh
+# Desensamblado (scratchpad), de b-nanou y de b-int
+xtensa-esp32s3-elf-ar x libesp-nn.a
+xtensa-esp32s3-elf-objdump -dr <obj> > dis/<obj>.txt
+# Recuento de un bloque
+python -I scripts/vision/modelo_ciclos_dw.py contar dis/esp_nn_depthwise_conv_opt.c.obj.txt \
+    'esp_nn_depthwise_conv_s8_ch_mult_1$isra$0' 59c-5b1 5c2-694
+# Modelo (con D:/investigacion/NEUROYAMS-LAB/.tflite-venv)
+python -I scripts/vision/modelo_ciclos_dw.py modelo \
+    --capas D:/investigacion/NEUROYAMS-LAB/tmp-rutas/rutas-dw/capas-sin-ciclos.csv
+```
