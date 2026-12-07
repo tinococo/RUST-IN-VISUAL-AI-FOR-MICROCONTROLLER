@@ -68,7 +68,8 @@
   ".tflite-venv/Scripts/python.exe -I scripts/vision/comparar_mascaras_tract.py --binario <comparar_intermedios_tflite.exe> --tensores <LAB>/datasets/nano-u/tensores-tinyagri-test --datos <LAB>/datasets/nano-u/TinyAgri --modelo nanou-tinyagri=<tflite>=<LAB>/evidencia/intermedios/nanou-tinyagri/indice.json --modelo nanou-botanicgarden=<tflite>=<LAB>/evidencia/intermedios/nanou-botanicgarden/indice.json --trabajo <temporal> --salida results/fase1-nanou",
   ".tflite-venv/Scripts/python.exe -I scripts/vision/probar_concat_cuantizada.py --salida results/fase1-nanou/concat-cuantizada-tf215.json",
   "git show e43f226:results/fase1-3chan-placa/operadores.csv > <temporal>/ops3chan.csv && python -I scripts/vision/derivar_ciclos_nanou.py --placa <temporal>/ops3chan.csv --salida results/fase1-nanou/ciclos-por-mac-placa-3chan.csv",
-  "xtensa-esp32s3-elf-ar x <LAB>/tmp-mcu/b-espnn/esp-idf/esp-tflite-micro/libesp-tflite-micro.a resize_nearest_neighbor.cc.obj concatenation.cc.obj pooling.cc.obj && xtensa-esp32s3-elf-objdump -dr -C <obj>"
+  "xtensa-esp32s3-elf-ar x <LAB>/tmp-mcu/b-espnn/esp-idf/esp-tflite-micro/libesp-tflite-micro.a resize_nearest_neighbor.cc.obj concatenation.cc.obj pooling.cc.obj && xtensa-esp32s3-elf-objdump -dr -C <obj>",
+  ".tflite-venv/Scripts/python.exe -I scripts/vision/comparar_resolvedores_nanou.py --tensores <LAB>/datasets/nano-u/tensores-tinyagri-test --por-imagen results/fase1-nanou/exactitud-tinyagri-por-imagen.csv --modelo nanou-tinyagri=<LAB>/upstream/Nano-U/models/TinyAgri/nanou.tflite --modelo nanou-botanicgarden=<LAB>/upstream/Nano-U/models/BotanicGarden/nanou.tflite --salida results/fase1-nanou/resolvedores-tinyagri.json   (3chan, revisión del PR #80, 2026-12-07)"
  ],
  "sha256_resultados": {
   "ciclos-por-mac-placa-3chan.csv": "7c81e516bd9e0dd2189b00d92bda0d1c234f8e4e9efb0ed3a78f27307eb56124",
@@ -82,7 +83,8 @@
   "mascara-tract-tinyagri-por-imagen.csv": "281ddd0ec70819b19a5ebf706a703fd56ccd23c70b4a25871726851d1d274521",
   "mascara-tract-tinyagri.json": "ffec36764d33bab89d8bb5f1037d1e5b807be4b23990a6e1b6b580b61cd3b780",
   "operadores-sin-mac.csv": "1763aa1861d7045af3dd67db027a12f0e805d406e3da91b6e5e50c56a597680c",
-  "recuantizacion-nanou-tinyagri.json": "5db74b35cea51cafb577aa620742726d62ab1039d7187661719db98a2655f187"
+  "recuantizacion-nanou-tinyagri.json": "5db74b35cea51cafb577aa620742726d62ab1039d7187661719db98a2655f187",
+  "resolvedores-tinyagri.json": "41802dc60f196a2bacf3492ca231a8681841b500aed4be265551bf6a48570398"
  },
  "sha256_scripts": {
   "descargar_tinyagri_nanou.py": "b33d955b05a32a898833a111a24f1f983c4c01f84c8274dea0b65df9b89da131",
@@ -90,7 +92,8 @@
   "comparar_mascaras_tract.py": "716bfdbc147da0cede1c4dab1a56ac4d5d6844c0b6fa66e3b1bac7bd1bac41fa",
   "analizar_operadores_nanou.py": "e43c6cd1a6652f871069bf7c9e474656ccb6d49449887fe923972dbe2bc74a4a",
   "probar_concat_cuantizada.py": "49d221922bad9e4e0943cdb3f92885fd80af995b8c2874de0c8f1cb6d4b05a9e",
-  "derivar_ciclos_nanou.py": "f06141053402b32f1a120a431f768294667a597189a0662543ad8a0b3649a414"
+  "derivar_ciclos_nanou.py": "f06141053402b32f1a120a431f768294667a597189a0662543ad8a0b3649a414",
+  "comparar_resolvedores_nanou.py": "4b26b060a75e945b466ee656e9cf8e110208c031094512f88471f5383ccfc8e9"
  },
  "nota_hashes": "sha256_resultados y sha256_scripts son de los bytes tal como se generaron en Windows (CRLF en CSV y JSON). Git normaliza a LF (core.autocrlf=true), así que el blob guardado tiene otro SHA-256: está en sha256_resultados_blob_git.",
  "sha256_resultados_blob_git": {
@@ -105,6 +108,7 @@
   "mascara-tract-tinyagri-por-imagen.csv": "86ba6b0370eacede6de7763b325b92523f266dffaf86fdb1b5a29d303716976d",
   "mascara-tract-tinyagri.json": "bd10cc9a00cdc873a3734d19f373d8e10e1fdd3cea6815d78daa55e1cf7f7dc5",
   "operadores-sin-mac.csv": "b5a9289d7e3e3d5cf58757ae65747547bf81bc34e05f4dbbd69561a2a21d06e6",
-  "recuantizacion-nanou-tinyagri.json": "10e25e9fcccce923bcc16240fcd97f909cbf33f766302f8530afdea51a37769f"
+  "recuantizacion-nanou-tinyagri.json": "10e25e9fcccce923bcc16240fcd97f909cbf33f766302f8530afdea51a37769f",
+  "resolvedores-tinyagri.json": "2bf9585efd68ef56020c577f9bfd6dfc052ce190f0246bfe13190c5d74d08fdd"
  }
 }

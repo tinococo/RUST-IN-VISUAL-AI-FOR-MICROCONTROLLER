@@ -78,7 +78,7 @@ Datos estáticos por operador: `results/fase1-nanou/operadores-sin-mac.csv` (`sc
 
 - El bucle de x va de `0x988` a `0x9e6`. **Por píxel de salida** hace `float.s`, `add.s` y `mul.s`, una **llamada a `floorf`** (`0xa07`), `trunc.s`, `min`/`max`, `mull` y una **llamada a `memcpy`** de 8 o 16 bytes (`0x9de`).
 - La escala se calcula con `__divsf3` (división en software) **una vez por fila**, no por píxel (`0x976`, antes del bucle de x).
-- Total por inferencia: 6300 llamadas a `floorf`, 6300 a `memcpy` y 62 400 bytes copiados.
+- Total por inferencia: 6300 llamadas a `floorf` en el bucle de píxeles, 6300 a `memcpy` y 62 400 bytes copiados. La revisión de 3chan encontró en el desensamblado una llamada más a `floorf` por fila de salida (`0xaa8`, índice y) y un segundo `__divsf3` por fila (`0xa87`): **6405 `floorf` y 210 `__divsf3`** en total (inferido del desensamblado). La columna `llamadas_floorf` de `operadores-sin-mac.csv` cuenta solo los píxeles. El coste por píxel y la conclusión no cambian.
 
 **Coste medido** (placa, 3chan, `e43f226`, `operadores.csv`):
 
@@ -133,21 +133,21 @@ La frase «2 de Nano-U difieren por el redondeo de la recuantización» (PLAN.md
 
 En los dos modelos, el camino entero de referencia (multiplicador Q31, `SaturatingRoundingDoublingHighMul` y `RoundingDivideByPOT`: doble redondeo) reproduce TFLite en 14 400 de 14 400 valores. El redondeo del producto real reproduce tract en 14 400 de 14 400. En tinyagri, el error se acumula hasta 34 cuantos en la penúltima CONV_2D (`intermedios-nanou-tinyagri.csv`).
 
-**Tract coincide con el resolvedor por defecto de TFLite** (host, 181 imágenes de TinyAgri; `mascara-tract-tinyagri.json` y `exactitud-tinyagri.json`). Es el hallazgo nuevo:
+**Tract coincide con el resolvedor por defecto de TFLite** (host, 181 imágenes de TinyAgri; `mascara-tract-tinyagri.json` y `exactitud-tinyagri.json`). Los tres resolvedores de TFLite se comparan en `resolvedores-tinyagri.json`, que genera `scripts/vision/comparar_resolvedores_nanou.py` (añadido por 3chan en la revisión: versiona la fila sin delegados, que no tenía artefacto, y reproduce las demás cifras de la tabla). Es el hallazgo nuevo:
 
 | Comparación (868 800 valores por modelo) | nanou-tinyagri | nanou-botanicgarden* |
 |---|---|---|
 | tract frente a TFLite con el resolvedor por defecto (con nodo `DELEGATE`) | **868 800 idénticos** | **868 800 idénticos** |
 | tract frente a `BUILTIN_REF` | 505 389 idénticos; dif. máx. 24 | 438 655 idénticos; dif. máx. 38 |
 | Píxeles de la máscara distintos frente a `BUILTIN_REF` | **1682 (0,19 %)**, en 180 de 181 imágenes | 8284 (0,95 %), en 171 de 181 |
-| `BUILTIN_WITHOUT_DEFAULT_DELEGATES` frente a `BUILTIN_REF` (solo tinyagri) | 859 763 idénticos; dif. máx. 1 | — |
+| `BUILTIN_WITHOUT_DEFAULT_DELEGATES` frente a `BUILTIN_REF` | 859 763 idénticos (9037 distintos, en las 181 imágenes); dif. máx. 1; **0 píxeles de máscara** | 868 790 idénticos (10 distintos, en 10 imágenes); dif. máx. 1; 0 píxeles de máscara |
 
 \* nanou-botanicgarden se aplica a TinyAgri, fuera de su dominio. Esta fila solo mide el efecto numérico, no la exactitud.
 
 **Conclusiones:**
 
 - **Origen:** tract implementa la misma aritmética que el resolvedor por defecto de TFLite en host (el que lleva el nodo `DELEGATE`; en TF 2.x el delegado por defecto es XNNPACK, pero aquí no se ha comprobado por nombre), no el contrato de referencia de TFLM. La diferencia nace en los empates a ,5 del doble redondeo.
-- Los kernels optimizados sin delegado tampoco son bit-exactos con `BUILTIN_REF`: difieren en 9037 valores, con una diferencia máxima de 1 cuanto. Su causa no se ha investigado.
+- Los kernels optimizados sin delegado tampoco son bit-exactos con `BUILTIN_REF`: difieren en 9037 valores (tinyagri) y en 10 (botanicgarden), con una diferencia máxima de 1 cuanto y sin cambiar ningún píxel de la máscara (`resolvedores-tinyagri.json`). Su causa no se ha investigado.
 - **Efecto en la máscara** de nanou-tinyagri: cambia el 0,19 % de los píxeles. La métrica casi no se mueve: mIoU de 0,8935 (`BUILTIN_REF`) frente a 0,8930 (tract o por defecto) y F1 de 0,9430 frente a 0,9427.
 - **El ESP32-S3 sigue la referencia:** 3chan obtiene 24 de 24 salidas idénticas a `BUILTIN_REF` en la placa (`e43f226`).
 - **Consecuencia para el código oficial:** la evaluación de Nano-U usa `tf.lite.Interpreter(model_path=...)` sin resolvedor (`src/nanou/predictor.py:111`). Sus cifras de host salen de la aritmética del resolvedor por defecto, no de la del MCU. En TinyAgri la diferencia no cambia el redondeo a tres cifras de ninguna métrica (§5.2).
@@ -206,10 +206,12 @@ Por lo tanto, **no se descarga**. La exactitud de nanou-botanicgarden queda bloq
 
 Se cruza el perfil por operador de 3chan (`e43f226`, `results/fase1-3chan-placa/operadores.csv`, mediana de 2 ciclos) con los MAC del #52, mediante `scripts/vision/derivar_ciclos_nanou.py`. Resultado en `results/fase1-nanou/ciclos-por-mac-placa-3chan.csv`. Es un cálculo sobre una medición ajena.
 
+Convenciones: las fracciones son sobre la suma de los ciclos por operador (25 429 681), el 99,88 % de los 25 460 822 de `Invoke()`. A la precisión mostrada coinciden. Los pasos de esta sección, de la §3 y de `operadores-sin-mac.csv` se numeran desde 1; `intermedios-nanou-tinyagri.csv` y `operadores.csv` de 3chan, desde 0.
+
 | Grupo (nanou-tinyagri) | Fracción de ciclos | Fracción de MAC | Ciclos/MAC |
 |---|---|---|---|
 | 9 operadores con C_entrada < 8: DW de 3 y 4 canales a 60×80 y 30×40, y CONV 1×1 de 3 y 4 canales | **76,1 %** | 32,8 % | DW de 15,0 a 28,5; 1×1 de 34,5 a 42,8 |
-| DW con 8 canales (3) | 12,4 % | — | 5,8 a 5,9 |
+| DW con 8 canales (4: pasos 8, 11, 28 y 31) | 12,4 % | — | 5,8 a 5,9 |
 | 1×1 con 8 canales de entrada (4) | 3,4 % | — | 2,3 a 2,7 |
 | DW con 16 canales (6) | 3,0 % | — | 2,3 a 3,0 |
 | 1×1 con 16 canales de entrada (6) | 1,6 % | — | 0,96 a 1,29 |
@@ -253,7 +255,7 @@ Los dos modelos dan las mismas fracciones (mismo grafo).
 | Kernels de ESP-NN para C = 3 y 4 (DW 3×3 y 1×1) | Rutas C escalares (#61, #77); 15 a 43 ciclos/MAC | Hasta el 76 % del tiempo afectado | De **runtime**: debe ser bit-exacto con `BUILTIN_REF` en las 6 fixtures de 3chan y en las 181 imágenes |
 | RESIZE con índice entero o copia de filas completas (sin `floorf` ni `memcpy` por píxel) | Desensamblado (§3.1); índice entero = float32 en Nano-U | ≤ 3,2 % de `Invoke()` | De runtime: es una copia exacta, verificable byte a byte |
 | Fusionar RESIZE con la depthwise siguiente (leer con índice `o // f`) | La salida de 38 400 B está viva en el pico lógico (#52) | Reduce el head sin scratch (76 800 B). Con ESP-NN la arena la fija el scratch del paso 3 | De runtime: exige otro planificador o kernel. Equivalencia bit a bit |
-| Evitar el relleno de canales a 8 del scratch de DW (`dw_s16_canales_a_8`, 115 456 B) | #59: duplica la arena (de 76 800 a 153 856 B) | −77 056 B de arena si se resolviera | De runtime o de arquitectura (canales ≥ 8) |
+| Evitar el relleno de canales a 8 del scratch de DW (`dw_s16_canales_a_8`, 115 456 B) | #59: duplica el head de la arena (de 76 800 a 153 856 B; la arena total pasa de 84 700 a 161 760 B, ×1,91) | Cota superior de −77 056 B. Quitar solo el relleno (C = 4) daría unos −57,7 KB (inferido con la fórmula del #59) | De runtime o de arquitectura (canales ≥ 8) |
 | Comparación controlada del fork MicroFlow de los autores (Rust, grafo en compilación) frente a TFLM + ESP-NN | 581 ms (README) frente a 106,09 ms (3chan), sin controlar | Por determinar | Experimento de Fase II: misma placa, frecuencia, entrada y memoria, con equivalencia de la salida frente a `BUILTIN_REF` |
 | BU-Net con saltos | CONCATENATION es copia pura en TFLM, pero comparte la escala (§3.3) | Coste de precisión, no de tiempo | Solo relevante si se adoptan saltos |
 
@@ -269,12 +271,13 @@ Los dos modelos dan las mismas fracciones (mismo grafo).
 - La exactitud medida **en placa** sobre TinyAgri. Solo se ha medido en host con `BUILTIN_REF`. La igualdad con la placa se infiere de F1 (6 fixtures, no las 181 imágenes).
 - La causa de las diferencias de ≤ 1 cuanto de los kernels optimizados de TFLite sin delegado, y la identidad del delegado por defecto (XNNPACK) por nombre.
 - Cualquier ganancia de las oportunidades de la §9: ninguna se ha implementado ni medido.
+- La evaluación en placa que declaran los autores (README `:39`: ESP32 con su motor, 89,3 % de mIoU y 94,3 % de F1 en 180 frames de TinyAgri) es evidencia declarada, no reproducida aquí ni hecha con TFLM.
 - Las cifras del README de Nano-U (581 ms, 281 KB y 470 mW) no se han reproducido. La diferencia con TFLM + ESP-NN no está atribuida a ninguna causa.
 - El comportamiento de BU-Net cuantizado (no hay TFLite) y el de CONCATENATION en un modelo real.
 - El ensamblador de `esp_nn_max_pool_s8_esp32s3.S` (solo se leyó su despachador en C).
 
 ## Reproducción
 
-Los comandos exactos, las versiones y los SHA-256 están en `results/fase1-nanou/procedencia.json`. Los scripts son `scripts/vision/descargar_tinyagri_nanou.py`, `evaluar_nanou_tinyagri.py`, `comparar_mascaras_tract.py`, `analizar_operadores_nanou.py`, `probar_concat_cuantizada.py` y `derivar_ciclos_nanou.py`. Se reutilizan `volcar_intermedios.py`, `analizar_recuantizacion.py` y el binario `comparar_intermedios_tflite` sin cambios.
+Los comandos exactos, las versiones y los SHA-256 están en `results/fase1-nanou/procedencia.json`. Los scripts son `scripts/vision/descargar_tinyagri_nanou.py`, `evaluar_nanou_tinyagri.py`, `comparar_mascaras_tract.py`, `analizar_operadores_nanou.py`, `probar_concat_cuantizada.py`, `comparar_resolvedores_nanou.py` y `derivar_ciclos_nanou.py`. Se reutilizan `volcar_intermedios.py`, `analizar_recuantizacion.py` y el binario `comparar_intermedios_tflite` sin cambios.
 
 Los datos, los tensores por imagen y los builds quedan fuera del repositorio.
