@@ -91,5 +91,20 @@
   "analizar_operadores_nanou.py": "e43c6cd1a6652f871069bf7c9e474656ccb6d49449887fe923972dbe2bc74a4a",
   "probar_concat_cuantizada.py": "49d221922bad9e4e0943cdb3f92885fd80af995b8c2874de0c8f1cb6d4b05a9e",
   "derivar_ciclos_nanou.py": "f06141053402b32f1a120a431f768294667a597189a0662543ad8a0b3649a414"
+ },
+ "nota_hashes": "sha256_resultados y sha256_scripts son de los bytes tal como se generaron en Windows (CRLF en CSV y JSON). Git normaliza a LF (core.autocrlf=true), así que el blob guardado tiene otro SHA-256: está en sha256_resultados_blob_git.",
+ "sha256_resultados_blob_git": {
+  "ciclos-por-mac-placa-3chan.csv": "e388f752b3a6452f275b7158150a5d78c96926d9cca1bb9d539152d814086c5b",
+  "concat-cuantizada-tf215.json": "0ee7cc2dec1c4dd0baeb7cb9d85385cd3f5d3311aa327490a3f4806bf0fc2aff",
+  "descarga-tinyagri-test.json": "ddee7fa827a5e01d90ff43150dcf8492a437e89a1bdc23feac8448099a651f20",
+  "exactitud-tinyagri-por-imagen.csv": "5fd629625217eeca3b1602fe5b411a41bc34a82edc829d06c2181253f7f28c87",
+  "exactitud-tinyagri.json": "062addb51edfb294d9fc7e2e21024228fbffc7321d3a400bb761adb4c7ace5e1",
+  "intermedios-nanou-tinyagri.csv": "44ce932b05721ac8cb3e3abdb60fb74aa4eab6e7acdae236e9e1fa4c320c19a4",
+  "manifiesto-tinyagri-test.csv": "3cd3e1be8e2cd380460e1d5e377d2269a6f618fbb75206b8bbe8e4ac91d0a9cd",
+  "mascara-tract-fixture.csv": "15e67a0777d623938dbad9e9bcd4036548bb6441e34e5cd60a6bd8ff7b56bd96",
+  "mascara-tract-tinyagri-por-imagen.csv": "86ba6b0370eacede6de7763b325b92523f266dffaf86fdb1b5a29d303716976d",
+  "mascara-tract-tinyagri.json": "bd10cc9a00cdc873a3734d19f373d8e10e1fdd3cea6815d78daa55e1cf7f7dc5",
+  "operadores-sin-mac.csv": "b5a9289d7e3e3d5cf58757ae65747547bf81bc34e05f4dbbd69561a2a21d06e6",
+  "recuantizacion-nanou-tinyagri.json": "10e25e9fcccce923bcc16240fcd97f909cbf33f766302f8530afdea51a37769f"
  }
 }
