@@ -89,6 +89,8 @@ nav:
           - General: methodology/index.md
           - De Python a Rust: methodology/python-to-rust-inference.md
           - Empaquetado de baja precisión (SLBC): methodology/empaquetado-slbc.md
+  - Fase II:
+      - "Diseño técnico: motores Rust equivalente y optimizado": fase2/diseno-rust.md
   - NEUROYAMS LAB:
       - Presentación: lab/index.md
       - Manual de utilización: lab/manual.md
