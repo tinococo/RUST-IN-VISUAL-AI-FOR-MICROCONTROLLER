@@ -1,0 +1,2 @@
+modelo,datos,a,b,O,residuo_max_pct,residuo_max_sin_su_forma_pct,formas_distintas,cpi_unico_min_neto,cpi_unico_max_bruto,O_max,mult8_mcunet_in0,mult8_vww2
+ciclos = a*I_g + b*I_r + O,"micronets-vww2-oficial, 1-base-inicio, 11 capas",1.4827,1.0748,9176,1.58,2.09,8,1.0751,1.3134,7119,"17 capas, 2066688 MAC, 3042102 ciclos","15 capas, 1392544 MAC, 1565751 ciclos"
