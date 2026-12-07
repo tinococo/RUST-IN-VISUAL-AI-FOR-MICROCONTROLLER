@@ -1,0 +1,31 @@
+{
+ "repositorio": "federico-pizz/TinyAgri",
+ "revision": "e05697c87b8076f3fb760aa59436fef4d89b7b27",
+ "pares_por_split": {
+  "train": 1267,
+  "val": 362,
+  "test": 181
+ },
+ "archivos_listados_por_secuencia": {
+  "Crops/scene1": [
+   555,
+   274
+  ],
+  "Crops/scene2": [
+   768,
+   380
+  ],
+  "Tomatoes/scene1": [
+   800,
+   692
+  ],
+  "Tomatoes/scene2": [
+   536,
+   464
+  ]
+ },
+ "split": "test",
+ "bytes_originales_split": 82690555,
+ "pillow": "12.3.0",
+ "sha256_manifiesto": "e923959b38b949ed4112a73e1c5bb5e5a9731a93628ae25b7e0e8ed00eaa96e0"
+}

@@ -1,0 +1,156 @@
+{
+ "imagenes": 181,
+ "tensorflow": "2.15.1",
+ "modelos": {
+  "nanou-tinyagri": {
+   "sha256": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+   "entrada": {
+    "escala": 0.007843137718737125,
+    "zp": 0
+   },
+   "salida": {
+    "escala": 0.0674310103058815,
+    "zp": 0
+   },
+   "conteos": {
+    "tp": 403986,
+    "fp": 28595,
+    "fn": 20271,
+    "tn": 415948
+   },
+   "metricas": {
+    "miou": 0.8934812783656676,
+    "iou_frente": 0.8920927808641914,
+    "iou_fondo": 0.8948697758671437,
+    "precision": 0.9338967730896794,
+    "recall": 0.9522199987269622,
+    "f1": 0.9429693327816425
+   },
+   "por_secuencia": {
+    "Crops_scene1": {
+     "miou": 0.8291578110877976,
+     "iou_frente": 0.8080074848354497,
+     "iou_fondo": 0.8503081373401455,
+     "precision": 0.8439053154732644,
+     "recall": 0.9499876723482277,
+     "f1": 0.8938098393615297
+    },
+    "Crops_scene2": {
+     "miou": 0.8155438101320138,
+     "iou_frente": 0.7733700023340511,
+     "iou_fondo": 0.8577176179299765,
+     "precision": 0.86868333624633,
+     "recall": 0.8757528571835418,
+     "f1": 0.8722037217073503
+    },
+    "Tomatoes_scene1": {
+     "miou": 0.9331357112866903,
+     "iou_frente": 0.9433204247340695,
+     "iou_fondo": 0.9229509978393111,
+     "precision": 0.9725917301207754,
+     "recall": 0.9690819024147382,
+     "f1": 0.970833594032816
+    },
+    "Tomatoes_scene2": {
+     "miou": 0.928793279720542,
+     "iou_frente": 0.9282791753548837,
+     "iou_fondo": 0.9293073840862003,
+     "precision": 0.954767593396182,
+     "recall": 0.9709804787797894,
+     "f1": 0.9628057378984639
+    }
+   },
+   "salidas_ref_iguales_a_resolvedor_por_defecto": 0,
+   "ref_frente_a_resolvedor_por_defecto": {
+    "valores_iguales": 505389,
+    "dif_max": 24,
+    "pixeles_mascara_distintos": 1682,
+    "valores": 868800,
+    "metricas_resolvedor_por_defecto": {
+     "miou": 0.8930311021226518,
+     "iou_frente": 0.8916219176144431,
+     "iou_fondo": 0.8944402866308605,
+     "precision": 0.9337751560290221,
+     "recall": 0.951809869960672,
+     "f1": 0.942706216316799
+    }
+   },
+   "mascara_sigmoide_igual_a_q_mayor_que_zp": 181
+  },
+  "nanou-botanicgarden": {
+   "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+   "entrada": {
+    "escala": 0.007843137718737125,
+    "zp": 0
+   },
+   "salida": {
+    "escala": 0.08660414069890976,
+    "zp": -35
+   },
+   "conteos": {
+    "tp": 132690,
+    "fp": 8517,
+    "fn": 291567,
+    "tn": 436026
+   },
+   "metricas": {
+    "miou": 0.4494707741224405,
+    "iou_frente": 0.3066034466025439,
+    "iou_fondo": 0.5923381016423371,
+    "precision": 0.9396842932709145,
+    "recall": 0.3127585402243657,
+    "f1": 0.4693136588906045
+   },
+   "por_secuencia": {
+    "Crops_scene1": {
+     "miou": 0.49222463867118843,
+     "iou_frente": 0.3192914314748184,
+     "iou_fondo": 0.6651578458675584,
+     "precision": 0.8812744213962465,
+     "recall": 0.33364310504991057,
+     "f1": 0.4840346834308406
+    },
+    "Crops_scene2": {
+     "miou": 0.5756013762184189,
+     "iou_frente": 0.4229104415085273,
+     "iou_fondo": 0.7282923109283105,
+     "precision": 0.8952471033314754,
+     "recall": 0.44492757881064,
+     "f1": 0.5944301167730424
+    },
+    "Tomatoes_scene1": {
+     "miou": 0.29240579974833336,
+     "iou_frente": 0.13186998690449958,
+     "iou_fondo": 0.4529416125921672,
+     "precision": 0.9741894036695102,
+     "recall": 0.1323323323322644,
+     "f1": 0.23301258362289984
+    },
+    "Tomatoes_scene2": {
+     "miou": 0.6076358553290199,
+     "iou_frente": 0.5338741623024719,
+     "iou_fondo": 0.6813975483555679,
+     "precision": 0.9684992863103665,
+     "recall": 0.5433083910865585,
+     "f1": 0.6961120281042359
+    }
+   },
+   "salidas_ref_iguales_a_resolvedor_por_defecto": 0,
+   "ref_frente_a_resolvedor_por_defecto": {
+    "valores_iguales": 438655,
+    "dif_max": 38,
+    "pixeles_mascara_distintos": 8284,
+    "valores": 868800,
+    "metricas_resolvedor_por_defecto": {
+     "miou": 0.45022593994816384,
+     "iou_frente": 0.307627057923411,
+     "iou_fondo": 0.5928248219729166,
+     "precision": 0.9406347837756697,
+     "recall": 0.31371786440758465,
+     "f1": 0.47051188109723274
+    }
+   },
+   "mascara_sigmoide_igual_a_q_mayor_que_zp": 181
+  }
+ }
+}
