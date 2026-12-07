@@ -135,7 +135,8 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     FLATBUFFERS_LOCALE_INDEPENDENT=0
     FLATBUFFERS_PREFER_PRINTF=1)
 # Parámetros de ejecución opcionales (idf.py -D NY_INVOCACIONES=11 ...).
-foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS)
+foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM
+        NY_ESPNN_DOBLE_NUCLEO NY_ESPNN_SCRATCH_PRE NY_ESPNN_SCRATCH_PSRAM)
     if(DEFINED ${par})
         target_compile_definitions(${COMPONENT_LIB} PRIVATE ${par}=${${par}})
     endif()

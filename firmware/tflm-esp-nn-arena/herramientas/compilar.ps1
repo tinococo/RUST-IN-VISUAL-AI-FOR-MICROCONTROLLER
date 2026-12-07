@@ -4,11 +4,14 @@
 #   .\herramientas\compilar.ps1 -Variante ansi_c -Build D:\ruta\corta\b-ansi
 #   .\herramientas\compilar.ps1 -Variante espnn -Build <dir> -Lotes <dir lotes> -Invocaciones 3   # F1
 #
-# Variantes: espnn (base), ansi_c, sin_espnn, dcache32 y cpu160. Cada una añade
+# Variantes: espnn (base), ansi_c, sin_espnn, dcache32, cpu160 y cpu1. Cada una añade
 # sdkconfig.defaults.<variante> a sdkconfig.defaults (un factor cada vez).
 # -Lotes activa F1 (NY_LOTES_DIR); -Invocaciones, -PausaCicloMs, -F1Reps y
 # -F1Ciclos se pasan a CMake como NY_INVOCACIONES, NY_PAUSA_CICLO_MS, NY_F1_REPS
-# y NY_F1_CICLOS.
+# y NY_F1_CICLOS. -ArenaPsram y -DobleNucleo activan NY_ARENA_PSRAM y
+# NY_ESPNN_DOBLE_NUCLEO. -ArenaBytes fija NY_ARENA_BYTES; -ScratchPre reserva ese
+# scratch (B) del worker de ESP-NN al inicio y -ScratchPsram lo fuerza a PSRAM
+# (requieren -DobleNucleo).
 #
 # Requiere las variables de entorno NY_ESP_TFLITE_MICRO_DIR (esp-tflite-micro en
 # 131773e6) y NY_ESP_NN_DIR (esp-nn en 9f16d67, v1.6.0). Las rutas de los
@@ -16,13 +19,18 @@
 # NY_MODELO_MICRONETS_VWW2 y NY_MODELO_PERSON_DETECT (véase main/CMakeLists.txt).
 # Se recomienda un directorio de build corto, fuera del repositorio.
 param(
-    [ValidateSet("espnn", "ansi_c", "sin_espnn", "dcache32", "cpu160")] [string] $Variante = "espnn",
+    [ValidateSet("espnn", "ansi_c", "sin_espnn", "dcache32", "cpu160", "cpu1")] [string] $Variante = "espnn",
     [Parameter(Mandatory = $true)] [string] $Build,
     [string] $Lotes = "",
     [int] $Invocaciones = 0,
     [int] $PausaCicloMs = 0,
     [int] $F1Reps = 0,
     [int] $F1Ciclos = 0,
+    [switch] $ArenaPsram,
+    [switch] $DobleNucleo,
+    [int] $ArenaBytes = 0,
+    [int] $ScratchPre = 0,
+    [switch] $ScratchPsram,
     [string] $PerfilIdf = "C:\Espressif\tools\Microsoft.v5.5.4.PowerShell_profile.ps1"
 )
 $ErrorActionPreference = "Stop"
@@ -38,6 +46,12 @@ if ($Invocaciones -gt 0) { $extra += @("-D", "NY_INVOCACIONES=$Invocaciones") }
 if ($PausaCicloMs -gt 0) { $extra += @("-D", "NY_PAUSA_CICLO_MS=$PausaCicloMs") }
 if ($F1Reps -gt 0) { $extra += @("-D", "NY_F1_REPS=$F1Reps") }
 if ($F1Ciclos -gt 0) { $extra += @("-D", "NY_F1_CICLOS=$F1Ciclos") }
+# F2: H2e (arena en PSRAM) y H2h (ESP-NN de doble núcleo); F3 imprime HEAP siempre.
+if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
+if ($DobleNucleo) { $extra += @("-D", "NY_ESPNN_DOBLE_NUCLEO=1") }
+if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
+if ($ScratchPre -gt 0) { $extra += @("-D", "NY_ESPNN_SCRATCH_PRE=$ScratchPre") }
+if ($ScratchPsram) { $extra += @("-D", "NY_ESPNN_SCRATCH_PSRAM=1") }
 if ($Lotes) { $env:NY_LOTES_DIR = $Lotes } else { Remove-Item env:NY_LOTES_DIR -ErrorAction SilentlyContinue }
 Push-Location $proyecto
 try {

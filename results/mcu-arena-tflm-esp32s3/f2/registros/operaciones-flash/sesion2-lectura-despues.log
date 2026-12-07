@@ -1,0 +1,9 @@
+[2026-12-06T21:39:42Z INFO ] Serial port: 'COM12'
+[2026-12-06T21:39:42Z INFO ] Connecting...
+[2026-12-06T21:39:43Z INFO ] Using flash stub
+Chip type:         esp32s3 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size:        16MB
+Features:          WiFi, BLE, Embedded Flash
+MAC address:       ac:27:6e:aa:e9:1c
+[2026-12-06T21:40:54Z INFO ] Flash content successfully read and written to 'flash-despues.bin'!
