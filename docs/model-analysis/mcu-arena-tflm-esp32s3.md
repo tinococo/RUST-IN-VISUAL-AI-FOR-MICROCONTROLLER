@@ -500,3 +500,108 @@ Se repitió la configuración sin ESP-NN (`13-sin-espnn-s2`), con el mismo binar
 - El origen de la diferencia de ciclos al cambiar solo el binario, que se atribuye a la disposición en caché sin demostrarlo.
 - La causa exacta de los 16 B de arena entre ANSI C y TFLM en micronets-vww2-oficial. Ahora se sabe que vienen de los kernels y no del emulador.
 - La causa del reinicio inesperado sin ESP-NN. No se reprodujo en un arranque de 1 259 s con una captura que no toca DTR ni RTS.
+
+## 11. H2h controlado: doble núcleo con el scratch del *worker* en RAM interna
+
+Esta sección se escribió **antes de medir**, el 2026-12-07 hacia las 00:15 UTC. Es la repetición controlada de H2h que el usuario pidió a 1chan (AGENTS.md, «Trabajo inmediato»). La lleva a cabo 3chan porque 1chan está sin cuota. El mecanismo sale de la lectura de código y de los registros de la §10.4, sin mediciones nuevas.
+
+### 11.1 Mecanismo (lectura de código; lo inferido va marcado)
+
+#### 11.1.1 Qué reserva cada byte
+
+| Reserva | Código | Capabilities | Tamaño | Dónde acabó (PR #73) |
+|---|---|---|---|---|
+| Semáforo binario `s_done` y mutex `s_claim` | `esp-nn/src/common/esp_nn_multicore.c:105-106` (`xSemaphoreCreate*` → heap por defecto) | `malloc` de FreeRTOS (pequeño, < `ALWAYSINTERNAL`) | Unos 80-90 B cada uno [inferido] | Interna |
+| Pila del *worker* | `esp_nn_multicore.c:130-132`: `heap_caps_malloc_prefer(4096, 2 o 1, INTERNAL\|SIMD\|8BIT, SPIRAM\|8BIT)` | Primero interna con `MALLOC_CAP_SIMD`; PSRAM solo si `FREERTOS_TASK_CREATE_ALLOW_EXT_MEM` (`:53-57`) | `CONFIG_NN_DUAL_CORE_WORKER_STACK_SIZE` = 4 096 B (`sdkconfig`), fijo | Interna |
+| TCB del *worker* | `esp_nn_multicore.c:134`: `heap_caps_malloc(sizeof(StaticTask_t), INTERNAL\|8BIT)`; se crea con `xTaskCreateStaticPinnedToCore` (`:136-138`) | Interna | `sizeof(StaticTask_t)`, fijo | Interna |
+| **Scratch del *worker*** | `esp_nn_multicore.c:249-271` (`esp_nn_dual_core_scratch`): `heap_caps_aligned_alloc(16, size, INTERNAL\|8BIT\|SIMD)` y, si devuelve NULL, `heap_caps_aligned_alloc(16, size, SPIRAM\|8BIT\|SIMD)` | Explícitas: **no pasa por `malloc`** | Depende de la capa. Crece bajo demanda, nunca decrece, y la reserva nueva se hace **antes** de liberar la anterior (`:259-268`) | **PSRAM** |
+
+- **Los 4 632 B internos de `esp_nn_dual_core_enable()`** [medido: `antes_doble_nucleo` 66 835 → `tras_doble_nucleo` 62 203]. Son la pila (4 096 + 4 B de cabecera), el TCB y los dos semáforos, más sus cabeceras [inferido; no se desglosaron].
+- **Quién pide el scratch.** En el ESP32-S3 lo piden los kernels partidos:
+    - `esp_nn_conv_esp32s3.c:801`, `:952` y `:1003`;
+    - `esp_nn_conv_s8_3x3_opt_esp32s3.c:240`;
+    - `esp_nn_depthwise_conv_s8_esp32s3.c:881` (con un tope de 24 KB);
+    - `esp_nn_depthwise_conv_s8_kxk_esp32s3.c:1080`.
+
+    Cada uno pide su propio tamaño, que sale de las formas de la capa. Si recibe NULL, se queda en un solo núcleo.
+- **Los 37 060 B en PSRAM** son, con toda probabilidad, el scratch después de crecer [inferido; encaja con el código y con que la reserva aparece solo durante la primera `Invoke()`].
+    - En PSRAM, `MALLOC_CAP_SIMD` fuerza que la alineación sea la línea de caché externa (32 B) y redondea el tamaño a esa alineación: `esp_mm/heap_align_hw.c:25`, `:52-84` y `esp_mm/esp_cache_msync.c:279-292`.
+    - 37 060 − 4 B de cabecera = 37 056 = 1 158 × 32. **La petición máxima de los tres modelos estaría entre 37 025 y 37 056 B** [inferido]. La cabecera de 4 B es la misma que se midió con `g_op_ciclos` (§10.4 del documento).
+    - Después no hubo más crecimiento en ningún modelo, fase ni ciclo [medido]. La caída de 32 772 B en PSRAM entre el ciclo 1 y el 2 es `g_lote_disp` de F1 (`main.cc:726`, 32 768 B en `SPIRAM`), no ESP-NN.
+- **Los 9 772 B transitorios de `minima_interna_B`** solo aparecen con el doble núcleo: en `9-base-f3`, `minima_interna_B` no baja durante `Invoke()` [medido]. Encajan con un scratch que creció primero dentro de la RAM interna y se liberó al saltar a PSRAM, porque el bloque nuevo se reserva antes de liberar el viejo (`:259-268`) [inferido].
+
+#### 11.1.2 Por qué va a PSRAM con 61 719 B internos libres
+
+**`sdkconfig` de `b-f3-dual`** [código]:
+
+- `CONFIG_SPIRAM_USE_MALLOC=y`;
+- `CONFIG_SPIRAM_USE_CAPS_ALLOC` sin definir: es la alternativa de la misma `choice`, en `esp_psram/Kconfig.spiram.common:73-78`;
+- `CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384`;
+- `CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768`.
+
+1. **`ALWAYSINTERNAL` no interviene.** El umbral solo actúa en `heap_caps_malloc_default()`, es decir, en `malloc()` (`heap/heap_caps.c:107-133`; se activa en `esp_psram.c:135`).
+
+    El scratch usa `heap_caps_aligned_alloc` con capabilities explícitas. En `heap_caps_base.c:140-147`, un heap solo es candidato si `(get_all_caps(heap) & caps) == caps`. Cambiar `ALWAYSINTERNAL` no movería el scratch [código].
+2. **No toda la RAM «interna» admite `MALLOC_CAP_SIMD`.** `heap_caps_get_free_size(MALLOC_CAP_INTERNAL)`, que es la cifra de la línea `HEAP`, suma todos los heaps con `INTERNAL` (`heap_caps.c:73-76` y `:280-287`). El scratch exige además `SIMD`. Esta es la clave [código]:
+
+    | Heap (arranque de `11-doble-nucleo`, registro:65-74) | Tamaño bruto | Capabilities | ¿Admite el scratch? |
+    |---|---:|---|---|
+    | H1 `RAM` 0x3FCD95C0 (desde `_heap_start`, tras `.bss` con la arena de 245 760 B) | 65 872 B | `DIRAM`: `INTERNAL\|DMA\|…\|SIMD` (`memory_layout.c:62`) | Sí |
+    | H2 `RAM` 0x3FCE9710 (pila de la ROM, recuperada; `memory_layout.c:82`, `:95`) | 22 308 B | `DIRAM`, con `SIMD` | Sí |
+    | H3 `RTCRAM` 0x600FE000 | 8 168 B | `RTCRAM`, `INTERNAL`, **sin `SIMD`** (`memory_layout.c:49`, `:66`) | No |
+    | H4 reserva DMA/interna de 32 KB (`app_startup.c:174-176` → `esp_psram.c:551-577`) | 32 768 B | `{0, DMA\|INTERNAL, 8BIT\|32BIT}` (`esp_psram.c:569`), **sin `SIMD`** | No |
+
+    H4 se recorta del mayor bloque `DMA|INTERNAL`, que es H1 (`esp_psram.c:560-564`). Así, 32 KB de la RAM apta para SIMD se convierten en un heap que el scratch no puede usar. `malloc()` tampoco consume H3 ni H4 mientras H1 y H2 tengan sitio: en ellos, `DEFAULT|INTERNAL` solo aparece en las prioridades 1 y 2. Por eso siguen casi enteros en la cifra «libre interna».
+3. **Estimación** [inferido]. En `tras_allocate`, el heap apto para SIMD tendría libres unos 61 719 − (≈31-32,7 K de H4) − (≈7-8,1 K de H3) ≈ **21-24 KB**, repartidos entre H1 y H2.
+
+    El total ya es menor que los ≈37 056 B pedidos. Además, mientras crece, el bloque viejo, de ≤ 9,7 KB, sigue reservado. **La causa no es principalmente la fragmentación, sino la capacidad apta para SIMD:** los 32 KB de `RESERVE_INTERNAL` y la RTCRAM cuentan como «internos» pero no admiten el scratch, y la arena estática de 245 760 B deja a H1 con solo ≈ 64 KB brutos.
+4. **El campo propuesto, `heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL)`, no basta para discriminar.** Puede devolver el bloque de H4, de unos 32 KB, que es inútil para el scratch. Hay que registrar también `heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT | MALLOC_CAP_SIMD)` y el libre con esas mismas capabilities, que es lo que comprueba `esp_nn_multicore.c:257-258`.
+
+### 11.2 Configuraciones
+
+Todas usan el mismo `sdkconfig` del PR #73 (`sdkconfig.defaults`, variante `espnn`), `NY_ARENA_BYTES=165888`, `NY_INVOCACIONES=11`, 3 arranques × 3 ciclos y F1 en el ciclo 1. El scratch se reserva una sola vez antes del ciclo 1, con `S_pre = 40 960 B` (≥ 37 056, con margen), para que ningún kernel lo haga crecer durante las medidas.
+
+| ID | Macros | Propósito |
+|---|---|---|
+| **C0** | `NY_ESPNN_DOBLE_NUCLEO=0` | Control de un núcleo con la arena reducida |
+| **T1** | `NY_ESPNN_DOBLE_NUCLEO=1`, `NY_ESPNN_SCRATCH_PRE=40960`, `NY_ESPNN_SCRATCH_PSRAM=0` | Doble núcleo con el scratch en RAM interna |
+| **T2** | `NY_ESPNN_DOBLE_NUCLEO=1`, `NY_ESPNN_SCRATCH_PRE=40960`, `NY_ESPNN_SCRATCH_PSRAM=1` | Doble núcleo con el scratch en PSRAM, forzado con un lastre interno que se libera después |
+| M0 (diagnóstico, 1 arranque, 1 ciclo; sin tiempos) | Arena de 245 760 B, `NY_ESPNN_DOBLE_NUCLEO=1` y la línea `HEAP` nueva | Prueba directa del mecanismo en el estado del PR #73 |
+
+Contrastes:
+
+- **T1/C0** = efecto del doble núcleo.
+- **T2/T1** = efecto del scratch en PSRAM.
+- **T2/C0** debe reproducir `11-doble-nucleo`/`9-base-f3`.
+- **C0/`9-base-f3`** = efecto de reducir la arena con un solo núcleo, que debe ser del orden del cambio de binario de la §10.2.
+
+Orden recomendado en la placa: C0, T1, T2, T1, C0 para controlar la deriva, o al menos C0 al principio y al final, como en la sesión 2.
+
+*Alternativa, si los efectos por operador resultan menores del ±2 %:* un solo binario que rota C0, T1 y T2 por ciclo, con `esp_nn_dual_core_disable()` y `esp_nn_dual_core_enable()` (`esp_nn_multicore.h:54-61`). Elimina el efecto de cambiar de binario, pero ese camino de código no está probado.
+
+### 11.3 Predicciones refutables
+
+- **P0 (M0, mecanismo).** En `tras_allocate` del ciclo 1 de mcunet-in0:
+    - `libre_simd_interna_B` ≈ 21-24 KB y `mayor_bloque_simd_interna_B` < 37 056.
+    - `libre_interna_B − libre_simd_interna_B` ≈ 38-41 KB (H3 + H4).
+    - `tras_invoke` informa `scratch_worker=psram`.
+    - **Se refuta** si `mayor_bloque_simd_interna_B` ≥ 46 828 (37 056 + 9 772) y el scratch acaba aun así en PSRAM. Eso indicaría otra causa: una reserva durante la `Invoke()`, la alineación o un orden de búsqueda distinto.
+- **P1 (T1).** En `tras_scratch`:
+    - `scratch_worker=interna`, Δ`libre_interna_B` = −40 964 ± 16 y Δ`libre_psram_B` = 0.
+    - `mayor_bloque_simd_interna_B` es ≥ 40 976 en `antes_scratch`.
+    - **Se refuta** si va a PSRAM con la arena reducida.
+- **P2 (T2).** En `tras_scratch`:
+    - `scratch_worker=psram`, Δ`libre_psram_B` = −40 964 ± 32 y Δ`libre_interna_B` = 0 ± 16, porque el lastre ya se ha liberado.
+- **P3 (validez de T1 y T2).** En todas las fases A, todos los modelos y todos los ciclos:
+    - Δ`libre_interna_B` = Δ`libre_psram_B` = 0 entre `antes` y `tras_invoke`, y `minima_interna_B` no baja durante `Invoke()`: desaparecen los 9 772 B transitorios.
+    - Si falla, alguna capa pide más de 40 960 B: la serie no es válida y hay que subir `S_pre`.
+- **P4 (arena, control).** En C0, T1 y T2:
+    - `arena_used_bytes`, el *head* y la arena mínima son iguales al byte que con 245 760 B (164 044 / 87 040 / 164 048 en mcunet-in0, etc.). La fase R no da `ERROR`.
+    - F1 da 192/192 y T1 y T2 dan salidas idénticas a C0.
+- **P5 (réplica).** T2/C0 en ciclos totales reproduce 0,9100, 0,9664 y 0,8159 con una diferencia de ±1 %.
+- **P6 (hipótesis enfrentadas sobre las CONV_2D finales lentas,** ×1,089 en la 97 de mcunet-in0 y ×1,094 en la 20 de person-detect-tflm**).**
+    - **H-psram (el scratch en PSRAM las ralentiza):** T1/C0 ≤ 1,01 y T2/T1 ≈ 1,08-1,09 en esos operadores.
+    - **H-reparto (el reparto entre núcleos las ralentiza, p. ej., por el ancho de banda de los pesos en flash, §10.6):** T1/C0 ≈ 1,08-1,09 y T2/T1 ≈ 1,00 ± 0,01.
+    - Un resultado intermedio indica que actúan los dos factores.
+- **P7 (dirección).** T2/T1 ≥ 1,00 en el total de los tres modelos: el scratch en RAM interna no debería ser más lento. No hay predicción de magnitud.
+- **Criterio de ruido:** como en la §10.2, ≈ 0,03 % en el total y ±1 % por operador entre binarios distintos. No es un umbral estadístico.
