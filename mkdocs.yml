@@ -78,6 +78,8 @@ nav:
           - Kernels de ESP-NN (bucles y recuantización): model-analysis/kernels-esp-nn.md
           - Validación en Rust de los TFLite: model-analysis/validacion-rust-tflite.md
           - Universo de arquitecturas de los 20 papers: model-analysis/universo-arquitecturas.md
+          - Fase I de 3chan (estado, análisis estático y predicciones): model-analysis/fase1-3chan.md
+          - STResNet y STYOLO (análisis desde el artículo): model-analysis/styolo-stresnet.md
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
