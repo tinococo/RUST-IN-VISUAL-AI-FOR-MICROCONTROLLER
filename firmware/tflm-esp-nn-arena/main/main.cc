@@ -182,9 +182,13 @@ uint8_t* g_arena = g_arena_estatica;
 #endif
 
 // Salida copiada de la última inferencia (la mayor es la de mcunet-in0: 1000 B).
-uint8_t g_salida[4096];
+// Salida máxima comparable (NY_SALIDA_MAX_B; 4096 por defecto, 8192 para Nano-U, de 4800 B).
+#ifndef NY_SALIDA_MAX_B
+#define NY_SALIDA_MAX_B 4096
+#endif
+uint8_t g_salida[NY_SALIDA_MAX_B];
 
-using Resolver = tflite::MicroMutableOpResolver<14>;
+using Resolver = tflite::MicroMutableOpResolver<15>;
 
 // Perfilador de ciclos por operador (MicroProfilerInterface). Solo registra si
 // `activo`; los eventos llegan desde micro_interpreter_graph.cc (ScopedMicroProfiler).
@@ -232,6 +236,7 @@ void Registrar(Resolver& r) {
   // Fase I de 1chan: tinyengine-mcunetv2-large usa MUL y TRANSPOSE.
   r.AddMul();
   r.AddTranspose();
+  r.AddResizeNearestNeighbor();  // Nano-U (3chan); no cambia nada en los demás modelos
 }
 
 const char* NombreAsignacion(int i) {

@@ -1,7 +1,10 @@
 """Resume los registros NY,1 de la Fase I de 1chan (Issue #18) en CSV.
 
 Uso:
-    python scripts/vision/resumir_fase1_1chan.py
+    python scripts/vision/resumir_fase1_1chan.py [--resultados results/fase1-3chan-placa]
+
+--resultados elige la carpeta (por defecto results/mcu-fase1-1chan). 3chan lo
+usa con results/fase1-3chan-placa, que tiene la misma estructura.
 
 Lee results/mcu-fase1-1chan/registros/<configuracion>__arranque<k>.txt (captura
 íntegra de un arranque con herramientas/capturar_arranque.py) y
@@ -19,6 +22,7 @@ results/mcu-fase1-1chan/:
 - resumen.csv: por modelo, la arena, F1 acumulado y el Invoke mediano.
 Los ciclos incompletos (sin FIN) se descartan.
 """
+import argparse
 import csv
 import re
 import statistics as st
@@ -188,4 +192,8 @@ def main():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--resultados", default="results/mcu-fase1-1chan",
+                    help="carpeta con predicciones.csv y registros/, relativa a la raíz del repositorio")
+    RES = RAIZ / ap.parse_args().resultados
     main()

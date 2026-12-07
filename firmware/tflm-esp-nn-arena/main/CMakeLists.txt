@@ -209,7 +209,7 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     FLATBUFFERS_PREFER_PRINTF=1)
 # Parámetros de ejecución opcionales (idf.py -D NY_INVOCACIONES=11 ...).
 # NY_ARENA_PSRAM=1 reserva la arena en PSRAM (mismo diseño que el PR #73).
-foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM)
+foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM NY_SALIDA_MAX_B)
     if(DEFINED ${par})
         target_compile_definitions(${COMPONENT_LIB} PRIVATE ${par}=${${par}})
     endif()

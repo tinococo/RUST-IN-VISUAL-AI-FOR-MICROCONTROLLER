@@ -15,6 +15,7 @@
 #   -ArenaBytes <B>       tamaño de la arena (NY_ARENA_BYTES); por defecto 245760.
 #   -ArenaPsram           arena en la PSRAM (NY_ARENA_PSRAM=1); por defecto, RAM interna.
 #   -MaxOps <n>           operadores del perfil por operador (NY_MAX_OPS); por defecto 128.
+#   -SalidaMaxBytes <n>   mayor salida comparable (NY_SALIDA_MAX_B); por defecto 4096.
 #   -ParticionGrande      añade sdkconfig.defaults.particion_grande (aplicación de 0xFF0000 B).
 #
 # Requiere las variables de entorno NY_ESP_TFLITE_MICRO_DIR (esp-tflite-micro en
@@ -34,6 +35,7 @@ param(
     [int] $ArenaBytes = 0,
     [switch] $ArenaPsram,
     [int] $MaxOps = 0,
+    [int] $SalidaMaxBytes = 0,
     [switch] $ParticionGrande,
     [string] $PerfilIdf = "C:\Espressif\tools\Microsoft.v5.5.4.PowerShell_profile.ps1"
 )
@@ -54,6 +56,7 @@ if ($Modelos) { $extra += @("-D", "NY_MODELOS=$($Modelos.Replace('\', '/'))") }
 if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
 if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
 if ($MaxOps -gt 0) { $extra += @("-D", "NY_MAX_OPS=$MaxOps") }
+if ($SalidaMaxBytes -gt 0) { $extra += @("-D", "NY_SALIDA_MAX_B=$SalidaMaxBytes") }
 if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }
 if ($Lotes) { $env:NY_LOTES_DIR = $Lotes } else { Remove-Item env:NY_LOTES_DIR -ErrorAction SilentlyContinue }
 Push-Location $proyecto
