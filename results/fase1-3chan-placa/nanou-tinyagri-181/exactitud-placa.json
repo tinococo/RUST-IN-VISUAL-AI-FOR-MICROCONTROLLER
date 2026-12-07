@@ -3,10 +3,12 @@
  "imagenes": 181,
  "registros": [
   "nanou181__arranque1.txt",
-  "nanou181__arranque2.txt"
+  "nanou181__arranque2.txt",
+  "nanou181__arranque3.txt"
  ],
  "arranques_completos": [
-  1
+  1,
+  3
  ],
  "arranques_incompletos": [
   2

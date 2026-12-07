@@ -113,7 +113,14 @@
           "intento_fallido_1": "03:54:33Z-04:24:33Z: espflash monitor se quedó en «Connecting...» 1800 s sin recibir datos; el segundo intento de captura lo detuvo Claude Code por falta de memoria del sistema. Registros en nanou-tinyagri-181/intento-fallido-1/",
           "arranque1": "~05:05Z, completo (FIN, f1_ok=1, 296,1 s), tras comprobar la conexión con espflash board-info",
           "arranque2": "~05:10Z, cortado al cerrarse la sesión: 1893 de 2172 líneas CASO (se detuvo en nanou-tinyagri, arena mínima, caso de orden 87); sin línea FIN",
-          "restauracion": "pendiente: la placa quedó con este firmware; 1chan la restaura desde flash-antes-1.bin tras su medición del PR #81"
+          "restauracion": "1chan restauró flash-antes-1.bin tras su medición del PR #81 (COM12 liberado a las 2026-12-07T18:10:42Z, relectura 9d355683…)",
+          "arranque3": {
+            "descripcion": "repite el arranque 2 cortado, en otra sesión de placa",
+            "respaldo": "respaldos-flash/2026-12-07-3chan-nanou181-b: dos lecturas idénticas 9d355683… (13:16:28-13:19:07 −05:00)",
+            "flasheo": "2026-12-07T18:20:17Z, esptool write_flash @flash_args, rc=0 (3 «Hash of data verified»), seguido de espflash board-info",
+            "captura": "completa: FIN f1_ok=1, 296,1 s, 2172 líneas CASO; cabecera fw_commit=31f60c962391",
+            "restauracion": "espflash write-bin 0x0 flash-antes-1.bin a las 18:26:35Z; relectura 9d355683… idéntica; arranque «neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo»; COM12 liberado a las 18:28:20Z"
+          }
         }
       }
     }

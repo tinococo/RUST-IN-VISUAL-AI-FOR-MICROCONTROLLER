@@ -215,7 +215,7 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 
 | Predicción | Resultado | Estado |
 |---|---|---|
-| P-N1: salidas idénticas a `BUILTIN_REF` en los 181 casos × 3 repeticiones × 2 arenas × 2 modelos y 2 arranques | **Arranque 1, completo:** 2172 de 2172 líneas idénticas, con `entrada_ok=1` y SHA-256 igual al del CSV por imagen del PR #80. **Arranque 2, cortado** al cerrarse la sesión en el caso 87 de `nanou-tinyagri` con la arena mínima: 1893 de 1893 idénticas | **Se cumple** en todo lo capturado. Falta repetir el arranque 2 completo |
+| P-N1: salidas idénticas a `BUILTIN_REF` en los 181 casos × 3 repeticiones × 2 arenas × 2 modelos y 2 arranques | **Arranques 1 y 3, completos:** 2172 de 2172 líneas idénticas en cada uno, con `entrada_ok=1` y SHA-256 igual al del CSV por imagen del PR #80. **Arranque 2, cortado** al cerrarse la sesión en el caso 87 de `nanou-tinyagri` con la arena mínima: 1893 de 1893 idénticas. El 3 repite el 2 completo (otra sesión de placa, 18:20Z) | **Se cumple** |
 | P-N2: exactitud en placa igual a la de host con `BUILTIN_REF` | mIoU **0,8935**, F1 **0,9430**, precisión 0,9339 y recall 0,9522 (tp 403 986, fp 28 595, fn 20 271 y tn 415 948) | **Se cumple**. Es la primera exactitud medida en placa de este estudio |
 | P-N3: arena sin cambios | 161 756 B usados y 161 760 B de mínima en los dos modelos y arranques | Se cumple |
 | P-N4: `Invoke()` de 106,09 ms ± 0,5 % | Mediana de 106,089 ms (tinyagri) y 106,090 ms (botanicgarden), de 25 461 197 y 25 461 419 ciclos | Se cumple (+375 ciclos frente a `e43f226`, un 0,0015 %) |
@@ -236,7 +236,6 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 ## 5. No demostrado
 
 - La exactitud en la placa de ColabNAS, wv-* y MobileNet: solo hay exactitud en host (PR #76), y con el resolvedor por defecto. F1 demuestra igualdad con `BUILTIN_REF` en los casos probados. La exactitud con `BUILTIN_REF` está en curso. La de Nano-U en TinyAgri sí se midió en placa (§4.2).
-- El segundo arranque completo de §4.2.
 - Las latencias con arena en PSRAM no son comparables con las de RAM interna: H2e del PR #73 da ×1,05-1,23 en tres modelos int8.
 - Los mecanismos por capa: por qué cada ruta cuesta lo que cuesta.
     - `1x1_fallback` está analizado en el PR #77.
@@ -275,4 +274,9 @@ python -I scripts/vision/resumir_tinyagri_placa.py --registro <arranque1> --regi
 - **§4.2 (TinyAgri):**
     - Reserva desde las 03:55Z, con nuevo respaldo doble idéntico (`9d355683…`) y flasheo a las 03:54:33Z.
     - La sesión se cerró a las ~05:18Z **sin restaurar la imagen del LAB**.
-    - 1chan la restaura desde ese respaldo tras su medición del PR #81, el 2026-12-07 por la tarde.
+    - 1chan la restauró desde ese respaldo tras su medición del PR #81, y liberó COM12 a las 18:10:42Z.
+- **Arranque 3 de §4.2:**
+    - Reserva desde las 18:17Z, con nuevo respaldo doble idéntico (`9d355683…`, en `respaldos-flash/2026-12-07-3chan-nanou181-b`).
+    - Flasheo del mismo build (app `52d8e781…`) a las 18:20:17Z, `espflash board-info` y captura completa.
+    - Restauración a las 18:26:35Z; la relectura da el mismo SHA-256 y la placa arranca con `neuroyams-lab-fw-idf 0.2.0 … listo`.
+    - **COM12 liberado** a las 18:28:20Z.
