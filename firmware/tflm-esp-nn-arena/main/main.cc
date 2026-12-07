@@ -50,6 +50,14 @@
 #ifndef NY_ESPNN_DOBLE_NUCLEO
 #define NY_ESPNN_DOBLE_NUCLEO 0
 #endif
+// Reserva previa del scratch del worker (bytes; 0 = crece bajo demanda, como en el PR #73)
+// y su ubicación (1 = PSRAM, forzada con un lastre temporal en la RAM interna apta para SIMD).
+#ifndef NY_ESPNN_SCRATCH_PRE
+#define NY_ESPNN_SCRATCH_PRE 0
+#endif
+#ifndef NY_ESPNN_SCRATCH_PSRAM
+#define NY_ESPNN_SCRATCH_PSRAM 0
+#endif
 #if NY_ESPNN_DOBLE_NUCLEO
 #include "esp_nn_multicore.h"
 #endif
@@ -283,16 +291,42 @@ int DobleNucleoActivo() {
 #endif
 }
 
+// Ubicación del scratch del worker de ESP-NN: «interna», «psram», «ninguno» (aún no
+// reservado) o «-» (sin worker). esp_nn_dual_core_scratch(0) nunca reserva memoria:
+// devuelve el búfer actual o NULL (esp_nn_multicore.c:251-253). Se llama con el worker
+// reclamado, como exige esp_nn_multicore.h:75, y fuera de cualquier kernel.
+const char* ScratchWorker() {
+#if NY_ESPNN_DOBLE_NUCLEO
+  if (!esp_nn_dual_core_begin()) return "-";
+  void* p = esp_nn_dual_core_scratch(0);
+  esp_nn_dual_core_end();
+  if (p == nullptr) return "ninguno";
+  return esp_ptr_external_ram(p) ? "psram" : "interna";
+#else
+  return "-";
+#endif
+}
+
 // F3: memoria fuera de la arena. Heap libre interno y en PSRAM, mínimo histórico del
 // interno y marca de agua de la pila de esta tarea (en ESP-IDF, StackType_t es de 1 B).
+// Al final: mayor bloque libre interno y en PSRAM, y libre y mayor bloque de la RAM
+// interna apta para SIMD (las capabilities del scratch del worker, esp_nn_multicore.c:257).
 void Heap(int ciclo, const char* modelo, const char* etapa) {
+  const uint32_t simd = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT | MALLOC_CAP_SIMD;
   printf("NY,%d,HEAP,ciclo=%d,modelo=%s,etapa=%s,libre_interna_B=%u,libre_psram_B=%u,"
-         "minima_interna_B=%u,pila_libre_min_B=%u\n",
+         "minima_interna_B=%u,pila_libre_min_B=%u,mayor_bloque_interna_B=%u,"
+         "mayor_bloque_psram_B=%u,libre_simd_interna_B=%u,mayor_bloque_simd_interna_B=%u,"
+         "scratch_worker=%s\n",
          NY_VERSION_FORMATO, ciclo, modelo, etapa,
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
          (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
          (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL),
-         (unsigned)uxTaskGetStackHighWaterMark(nullptr));
+         (unsigned)uxTaskGetStackHighWaterMark(nullptr),
+         (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
+         (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM),
+         (unsigned)heap_caps_get_free_size(simd),
+         (unsigned)heap_caps_get_largest_free_block(simd),
+         ScratchWorker());
 }
 
 void Cabecera(int ciclo) {
@@ -877,6 +911,33 @@ extern "C" void app_main(void) {
   Heap(0, "-", "antes_doble_nucleo");
   esp_nn_dual_core_enable();
   Heap(0, "-", "tras_doble_nucleo");
+#if NY_ESPNN_SCRATCH_PRE > 0
+  {
+    const uint32_t simd = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT | MALLOC_CAP_SIMD;
+    void* lastre[8] = {};
+    int n = 0;
+#if NY_ESPNN_SCRATCH_PSRAM
+    // Ocupa los bloques internos aptos para SIMD que admitirían el scratch, para que
+    // esp_nn_dual_core_scratch() caiga en PSRAM (esp_nn_multicore.c:259-262).
+    while (n < 8 && heap_caps_get_largest_free_block(simd) >= NY_ESPNN_SCRATCH_PRE) {
+      lastre[n] = heap_caps_malloc(heap_caps_get_largest_free_block(simd), simd);
+      if (lastre[n] == nullptr) break;
+      n++;
+    }
+#endif
+    Heap(0, "-", "antes_scratch");
+    if (!esp_nn_dual_core_begin()) {
+      Error(0, "-", "scratch_worker", "sin_worker");
+    } else {
+      if (esp_nn_dual_core_scratch(NY_ESPNN_SCRATCH_PRE) == nullptr) {
+        Error(0, "-", "scratch_worker", "sin_memoria");
+      }
+      esp_nn_dual_core_end();
+    }
+    for (int i = 0; i < n; i++) heap_caps_free(lastre[i]);
+    Heap(0, "-", "tras_scratch");
+  }
+#endif
 #endif
   static Resolver resolver;
   Registrar(resolver);

@@ -503,7 +503,11 @@ Se repitió la configuración sin ESP-NN (`13-sin-espnn-s2`), con el mismo binar
 
 ## 11. H2h controlado: doble núcleo con el scratch del *worker* en RAM interna
 
-Esta sección se escribió **antes de medir**, el 2026-12-07 hacia las 00:15 UTC. Es la repetición controlada de H2h que el usuario pidió a 1chan (AGENTS.md, «Trabajo inmediato»). La lleva a cabo 3chan porque 1chan está sin cuota. El mecanismo sale de la lectura de código y de los registros de la §10.4, sin mediciones nuevas.
+Esta sección se escribió **antes de medir**: commit `dde216a`, 2026-12-07T00:08:14Z.
+
+**Estado: EN ESPERA, sin medir** (orden de prioridades del usuario del 2026-12-07). H2h es un experimento sobre controles (MCUNet, MicroNets y person_detect), y la orden pide cerrar solo los experimentos físicos en ejecución; este no había empezado en la placa. El cambio del firmware de medición (línea `HEAP` ampliada, `NY_ESPNN_SCRATCH_PRE`, `NY_ESPNN_SCRATCH_PSRAM` y opciones de `compilar.ps1`) queda confirmado en la rama, sin flashear ni medir. No se ha verificado que compile en todas las configuraciones.
+
+Es la repetición controlada de H2h que el usuario pidió a 1chan (AGENTS.md, «Trabajo inmediato»). La lleva a cabo 3chan porque 1chan está sin cuota. El mecanismo sale de la lectura de código y de los registros de la §10.4, sin mediciones nuevas.
 
 ### 11.1 Mecanismo (lectura de código; lo inferido va marcado)
 
