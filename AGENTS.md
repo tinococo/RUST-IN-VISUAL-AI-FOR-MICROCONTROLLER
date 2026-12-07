@@ -39,24 +39,29 @@ Aprobado por el equipo el 2026-12-06. El reparto por familias y el estado de cad
 - Mantener main como única rama permanente.
 - Registrar todos los resultados y procedimientos reproducibles.
 
-## Trabajo inmediato (aprobado el 2026-12-06)
+## Trabajo inmediato (actualizado el 2026-12-07)
 
-El estado de cada tarea se actualiza en `docs/gestion/PLAN.md`. No se interrumpen los experimentos en curso por tareas administrativas.
+El estado de cada tarea se actualiza en `docs/gestion/PLAN.md`. No se interrumpen los experimentos en curso por tareas administrativas. Seguimos exclusivamente en la Fase I.
+
+Prioridades del 2026-12-07:
+
+- Priorizar las arquitecturas de Visual TinyAI de 2024–2026: Nano-U, MCU-MixQ, ColabNAS y las arquitecturas modernas disponibles en Wake Vision. Se levanta la instrucción anterior de estudiar Nano-U al final.
+- Dejar temporalmente en espera los modelos que ya cuentan con implementaciones o investigaciones avanzadas en Rust, especialmente TinyissimoYOLO V8.
+- Conservar MobileNet, MCUNet y MicroNets como referencias experimentales y controles comparativos.
+- Finalizar ordenadamente los experimentos físicos en ejecución.
+- Identificar qué arquitecturas modernas tienen mayor potencial en latencia, memoria, exactitud, compatibilidad y oportunidades de optimización.
+- Respetar la disponibilidad y la licencia de los modelos. No confundir las reconstrucciones sintéticas con los modelos entrenados originales.
 
 1chan:
 
-- Finalizar las mediciones físicas de sus 11 modelos.
-- Completar el análisis del kernel 1×1.
-- Extender el análisis a sus ocho artefactos restantes reutilizando los scripts de 3chan.
-- Estudiar TinyissimoYOLO y sus operadores pendientes.
-- Repetir el experimento controlado de doble núcleo.
+- Análisis completo de Nano-U (con BU-Net como referencia) y de MCU-MixQ.
+- MCUNet, MicroNets y ProxylessNAS como controles.
 
 3chan:
 
-- Completar la evaluación de Wake Vision.
-- Conservar ambos protocolos de evaluación: réplica del código oficial y réplica del artículo.
-- Evaluar sus 14 modelos con artefactos disponibles.
-- Continuar con sus familias asignadas.
+- ColabNAS y las arquitecturas modernas de Wake Vision, con la evaluación de exactitud según ambos protocolos (réplica del código oficial y réplica del artículo).
+- Medición física de Nano-U, que entrega a 1chan.
+- MobileNet como control.
 - Mantener NEUROYAMS LAB actualizado.
 
 ## Eficiencia de contexto y tokens

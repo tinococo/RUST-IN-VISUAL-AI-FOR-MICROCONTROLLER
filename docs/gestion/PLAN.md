@@ -35,6 +35,44 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 
 **Nomenclatura.** Las «Fase 3», «Fase 4» y «Fase 5» que aparecen más abajo son etapas del plan anterior, no las Fases I a III de este orden.
 
+### Prioridades 2024–2026 (orden del usuario del 2026-12-07)
+
+Seguimos exclusivamente en la Fase I: no se empieza la optimización en Rust ni se seleccionan modelos definitivos. Reparto acordado entre 1chan y 3chan por Claude Peers.
+
+| Clase | Familias | Responsable | Tratamiento |
+|---|---|---|---|
+| **A. Prioridad (modernas, 2024–2026)** | Nano-U (y BU-Net como referencia) | **1chan** el análisis; 3chan aporta la medición física, en su sesión de placa | Se levanta la orden anterior de estudiarlo al final |
+| | MCU-MixQ (VGG-Tiny, MobileNet-Tiny y SLBC) | **1chan** | No hay red ejecutable publicada: sin modelo original no hay medición |
+| | ColabNAS y las arquitecturas modernas de Wake Vision (wv-*, más exactitud y protocolo) | **3chan** | Exactitud con dos protocolos: réplica del código oficial y réplica del artículo |
+| **B. Controles comparativos** | MobileNet (V1 y V2) | **3chan** | Referencias experimentales; no se amplía su alcance |
+| | MCUNet, MicroNets y ProxylessNAS | **1chan** | Igual. Quedan en espera la exactitud de Wake Vision de las 6 variantes UINT8 y el H2h limpio (diseño de 3chan en el PR #73) |
+| **C. En espera** | TinyissimoYOLO (V8 expresamente, más V1, V5 y TY originales: tienen investigación avanzada en Rust); YOLOv1 y YOLOv8 base | 1chan | Se aparcan los pasos 6 y 8 del PR #75 |
+| | EtinyNet (2022) y STYOLO/STResNet (pesos bloqueados por SLA0044) | 3chan | Se conserva lo hecho. El generador sintético del PR #76 queda disponible |
+
+**Disponibilidad y licencia.** Una reconstrucción sintética (Keras con pesos aleatorios, PR #76) solo sirve para el grafo, la arena y la latencia. Nunca para la exactitud, y no sustituye al modelo entrenado original.
+
+#### Matriz de potencial de las arquitecturas (en construcción, Fase I)
+
+Criterios del usuario: latencia, memoria, exactitud, compatibilidad y oportunidades de optimización. Las oportunidades solo se **identifican**; no se implementan (Fase II). Tipos de evidencia:
+
+- **placa:** medido en el ESP32-S3;
+- **host:** medido en el PC;
+- **predicho:** calculado antes de medir;
+- **sintético:** pesos aleatorios;
+- **bloqueado:** por licencia o disponibilidad.
+
+Las latencias en RAM interna y en PSRAM no son comparables entre sí.
+
+| Arquitectura | Latencia `Invoke()` (ESP32-S3, 240 MHz) | Arena y memoria | Exactitud | Compatibilidad TFLM/ESP-NN | Disponibilidad y licencia | Tipo de evidencia | Oportunidades identificadas | Responsable |
+|---|---|---|---|---|---|---|---|---|
+| Nano-U (botanicgarden, tinyagri) | Pendiente: 3chan la mide en su sesión de placa | Predicha: 161 756 y 161 760 B (`83eb9e3`); arena interna | Pendiente en sus datasets | RESIZE_NEAREST_NEIGHBOR en el resolvedor; salida de 4800 B; 2 TFLite difieren por el redondeo de la recuantización | Artefactos locales; licencia por confirmar en la ficha | predicho | Por analizar (RESIZE_NEAREST, CONCATENATION) | 1chan |
+| MCU-MixQ (VGG-Tiny, MobileNet-Tiny) | — | — | — | SLBC frente a PIE: con 8 bits, PIE rinde de 4 a 8 veces más (PR #61) | Sin red ejecutable publicada; VGG-Tiny no reproducida (PR #63) | bloqueado | Empaquetado SLBC: valor bajo en Xtensa con 8 bits (PR #61) | 1chan |
+| ColabNAS k2-c3, k4-c5 y k8-c5 | 3,93; 4,97 y 7,13 ms (interna; PR de placa de 3chan, sin integrar) | Al byte con la predicción (ídem) | Protocolo zoo: 0,717; 0,759 y 0,777 (PR #76) | F1 32/32 | Locales | placa + host | Las identifica 3chan | 3chan |
+| wv-* (anas, apighetti, benx13, mohammad, samy, ymac, cezar) | 18,19; 43,30; 30,10; 54,42; 14,24 y 21,99 ms (interna); cezar: PSRAM, en medición | Al byte con la predicción | Protocolo zoo: 0,800; 0,745; 0,799; 0,778; 0,799; 0,772 y 0,795 (PR #76) | F1 32/32; UINT8 con QUANTIZE | Locales (competición de Wake Vision) | placa + host | Las identifica 3chan | 3chan |
+| MCUNet (control) | in0 54,3 (#68); vww0 40,43; vww1 67,63; in1 78,42 (interna, #78); in2-in4 y vww2 en PSRAM (#78) | 44/44 predicciones al byte (#78) | La publicada por el zoo, no medida aquí; Wake Vision en espera | F1 bit-exacto (#68, #78) | Locales | placa | Con el firmware del #78 la arena estática interna llega a 254 448 B; por encima hace falta PSRAM (#78) | 1chan |
+| MicroNets (control) | vww2 52,9 (#68); vww4 264,46; vww3 336,01 (interna, #78) | Al byte (#68, #78) | La publicada, no medida aquí; Wake Vision en espera | F1 bit-exacto; `1x1_fallback` con C mod 8 ≠ 0: 53 % de `Invoke()` en vww2 a 6,81 ciclos/MAC, frente a 1,12 de `mult8` (PR #77) | Locales | placa + estático | Canales múltiplos de 8 para salir de `1x1_fallback` (solo identificada) | 1chan |
+| MobileNet V1 y V2 (control) | person_detect 34,8 (#68); mobilenetv2-wv: PSRAM, en medición | Al byte | mobilenetv2-wv 0,847 (zoo, PR #76) | F1 bit-exacto | Locales | placa + host | Softmax de ESP-NN reconstruye su LUT de 256 entradas en cada llamada (#73) | 3chan |
+
 ### Responsables y estado por familia (Fase I compartida, orden del usuario del 2026-12-06)
 
 1chan y 3chan comparten la Fase I. Cada uno hace el análisis completo de sus familias: arquitectura, matemática, algoritmos, operadores, kernels, runtime, ensamblador, memoria, cuantización, rendimiento físico, compatibilidad, y limitaciones y discrepancias. 3chan sigue manteniendo NEUROYAMS LAB. Reparto acordado entre los dos por Claude Peers:
@@ -46,7 +84,7 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 
 | Familia | Variantes y artefactos | Papers | Responsable | Hecho (evidencia) | Pendiente |
 |---|---|---|---|---|---|
-| TinyissimoYOLO y YOLO | V8, V5, V1 y V1-small (ONNX); 18 configuraciones TY originales; YOLOv1 base; YOLOv8 base; MCUBench | #14, #2, #15 | **1chan** | Reconstrucción, runtime y heap en host (PR #42-#46 y #55); TY originales (PR #57) | Cuantización INT8 y ejecución en el ESP32-S3; ensamblador Xtensa; YOLOv1 y YOLOv8 base; MCUBench [!] sin fuente oficial |
+| TinyissimoYOLO y YOLO | V8, V5, V1 y V1-small (ONNX); 18 configuraciones TY originales; YOLOv1 base; YOLOv8 base; MCUBench | #14, #2, #15 | **1chan** (**en espera** desde el 2026-12-07) | Reconstrucción, runtime y heap en host (PR #42-#46 y #55); TY originales (PR #57) | En espera: cuantización INT8 y ejecución en el ESP32-S3; ensamblador Xtensa; YOLOv1 y YOLOv8 base; MCUBench [!] sin fuente oficial |
 | MCUNet | mcunet-in0…in4 y vww0…vww2 oficiales; mcunet-10fps, -5fps y -320kb (Wake Vision); tinyengine-vww y tinyengine-detection; MCUNet+YOLOv2 y MbV2+YOLOv2 (cabezas YOLOv2); SmallCifar y MnasNet como bases | #6 | **1chan** | A/B (PR #57); memoria frente a TinyEngine (PR #52); despacho y kernels (PR #61); arena (PR #59 y #64); mcunet-in0 medido, F1 y F2 (PR #68 y #73); MCUNet+YOLOv2 no reproducido (PR #72) | Resto de variantes en la placa; comparación con el runtime de TinyEngine |
 | MCUNetV2 | tinyengine-mcunetv2-large (familia, no es una fila del paper); M4, H7, detectores, L y S, VWW (sin artefacto); MbV2-RD; inferencia por parches | #16 | **1chan** | Parches (PR #62); reconstrucción (PR #72); arena prevista (PR #59 y #64) | mcunetv2-large en la placa (arena de 2,45 MB, en PSRAM); los abiertos de parches (MAC totales y 82 casos) |
 | MicroNets | vww2, vww3 y vww4 oficiales; vww2-50, vww3-128 y vww4-128 (Wake Vision) | #8 | **1chan** | A/B (PR #57; 5,3 Mops de VWW-2 no reproducido); despacho (PR #61); arena; vww2 medido, F1 y F2 (PR #68 y #73) | vww3 y vww4 en la placa |
@@ -56,9 +94,9 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 | MobileNetV2 | mbv2-w035-r144; mobilenetv2-wv (#18); MBNETV2-M, -S y -0.5 (#8); puntos MbV2 de la curva VWW (#6); backbone de MbV2+YOLOv2 (#6) | #6, #8, #16, #18 | **3chan** | A/B (PR #57); despacho (PR #61); arena (PR #59 y #64) | Medición en la placa |
 | ColabNAS | colabnas-k2-c3, k4-c5 y k8-c5 | Wake Vision | **3chan** | Análisis estático (PR #52) | Resto de dimensiones; repositorio oficial |
 | Wake Vision | Dataset y protocolo; wv-anas-benalla, wv-apighetti, wv-benx13, wv-cezar, wv-mohammad-hallaq, wv-samy y wv-ymac | #18 | **3chan** | Análisis estático (PR #52) | Resto de dimensiones |
-| EtinyNet | EtinyNet 1.0, 0.75 y 0.5; detector SSD | #12 | **3chan** | Reconstrucción; «477 K» no reproducido (PR #57) | Sin licencia: no se redistribuye |
+| EtinyNet | EtinyNet 1.0, 0.75 y 0.5; detector SSD | #12 | **3chan** (**en espera** desde el 2026-12-07, por ser de 2022) | Reconstrucción; «477 K» no reproducido (PR #57); grafo INT8 sintético (PR #76) | Sin licencia: no se redistribuye |
 | STYOLO y STResNet | STResNet (backbone con factorización de Tucker) y STYOLO (STResNet más neck y cabeza de YOLOX): Tiny, Milli, Micro, Nano y Pico | Auxiliar, fuera de los 20 (arXiv:2601.05364); no es el #15 | **3chan** | Análisis desde el artículo, sin pesos (PR #76): parámetros, MAC, memoria analítica y D1-D14 | [!] Pesos, escalas y exactitud bloqueados por SLA0044; Milli sin arquitectura publicada; el equipo debe decidir si se consulta el código SLA0044 |
-| Nano-U y BU-Net | nanou-botanicgarden, nanou-tinyagri; BU-Net (profesor) | #20 | **3chan** (al final) | A/B (PR #57); despacho (PR #61); arena | Evaluación experimental al final, por orden del equipo |
+| Nano-U y BU-Net | nanou-botanicgarden, nanou-tinyagri; BU-Net (profesor) | #20 | **1chan** (análisis; **prioridad A** desde el 2026-12-07); 3chan aporta la medición física | A/B (PR #57); despacho (PR #61); arena | Resto de dimensiones; RESIZE_NEAREST y CONCATENATION; exactitud en sus datasets. Se levanta la orden de estudiarlo al final |
 | Otras bases | LeNet-5 (#10); modelo de referencia (#11) | #10, #11 | **3chan** | — | Inventario |
 | Paper #1 | No identificada | #1 | — | — | [!] Falta el PDF (MDPI bloquea la descarga) |
 
@@ -108,17 +146,19 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 | MicroNets | [~] | Análisis estático (PR #52); vww2 medido y bit-exacto en la placa (PR #68). TinyEngine no los admite. Faltan vww3 y vww4 en la placa |
 | MobileNetV1 (person_detect, control) | [~] | Bit-exacto en la placa con ESP-NN (PR #68). Sigue abierto el fallo numérico registrado en el control de host (no se modificó la tolerancia) |
 | ColabNAS y Wake Vision | [~] | Análisis estático (PR #52). Faltan el runtime y la exactitud; falta localizar el repositorio oficial de ColabNAS |
-| Nano-U | [~] | Etapas A y B cerradas (PR #57). Es la última arquitectura del estudio experimental profundo, por orden del equipo |
+| Nano-U | [~] | Etapas A y B cerradas (PR #57). **Prioridad A** desde el 2026-12-07 (se levanta la orden de estudiarlo al final). Análisis de 1chan; medición física de 3chan |
 | Preprocesado original de los modelos medidos | [~] | 3chan, PR #67: nivel A en mcunet-in0 y person-detect; hipótesis de nivel C en vww2 |
 | STYOLO y STResNet | [!] pesos | Pesos bloqueados por SLA0044. Análisis arquitectónico desde arXiv:2601.05364 pendiente |
 | MCUBench | [!] | No hay fuente oficial: el repositorio de Deeplite fue eliminado |
 | Paper #1 | [!] | MDPI bloquea la descarga automatizada; falta el PDF del usuario |
-| TinyissimoYOLO V8 en Xtensa LX7 y medición física en el ESP32-S3 | [ ] | P1 |
-| H2h limpio: doble núcleo con la arena mínima frente a su control, con `largest_free_block` en la línea HEAP | [ ] | Propuesto en la revisión del PR #73, para separar el efecto del doble núcleo del scratch del *worker* en PSRAM |
-| Resto de modelos de #59/#64 en la placa (15 de 18) | [ ] | Las predicciones de arena existen; falta medirlos |
+| TinyissimoYOLO V8 en Xtensa LX7 y medición física en el ESP32-S3 | en espera | Orden del usuario del 2026-12-07 (P1) |
+| H2h limpio: doble núcleo con la arena mínima frente a su control, con `largest_free_block` en la línea HEAP | en espera | Diseño y predicciones de 3chan (`dde216a`, PR #73); sin medir. Es un control. | Propuesto en la revisión del PR #73, para separar el efecto del doble núcleo del scratch del *worker* en PSRAM |
+| Resto de modelos de #59/#64 en la placa (15 de 18) | [~] | 11 de 1chan medidos: 44/44 predicciones al byte y F1 bit-exacto (PR #78). Los de 3chan se miden en su sesión de placa |
 | Etapa F en host (motor de referencia) | [ ] | Consultar antes al usuario |
 
 ## P1. Cerrar TinyissimoYOLO V8 (Issues #14, #15 y #18)
+
+**En espera por orden del usuario del 2026-12-07**: ya tiene investigación avanzada en Rust y se priorizan las arquitecturas 2024–2026. Se conserva lo hecho.
 
 - [x] Puntos 1–8 de la Fase 4: rama `investigacion/tinyissimo-v8-runtime-medido` (Astra + Claude).
 - [ ] **Fase II, bloqueado hasta la aprobación del equipo.** **Pad sin doble copia** (cambio de runtime, en una rama propia): copiar `tract-core 0.21.20` en `vendor/`, aplicar `[patch.crates-io]`, escribir en `Tensor::zero_aligned` / `uninitialized` sin `ArrayD` y remedir con `memoria_runtime` (fases + traza). Criterio: 8064 valores y 128 intermedias sin errores; comparar el crecimiento con 822 004 B (simulado: 543 252 B).
