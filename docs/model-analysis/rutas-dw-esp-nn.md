@@ -10,7 +10,7 @@
 
 No hay mediciones nuevas. El modelo se construyó **a ciegas**: no se abrió ningún archivo con ciclos medidos (ver «Regla ciega»). Se registró en `157d733` y después se contrastó con los ciclos medidos en la placa en el PR #79 (`56868ce`): 64 de 77 capas caen dentro del intervalo predicho.
 
-La sección «Operadores no convolucionales: mecanismo y modelo ciego» extiende el mismo método a 106 operadores FULLY_CONNECTED, ADD, PAD, MAX_POOL_2D y SOFTMAX; su contraste con la placa está pendiente.
+La sección «Operadores no convolucionales: mecanismo y modelo ciego» extiende el mismo método a 106 operadores FULLY_CONNECTED, ADD, PAD, MAX_POOL_2D y SOFTMAX. Se registró en `02bdb28` y después se contrastó con la misma medición. Caen dentro del intervalo 27 de 36 operadores con la arena interna y 29 de 70 en PSRAM, donde el término de memoria resultó ser solo una cota superior.
 
 ## Objetivo
 
@@ -394,9 +394,9 @@ Ciclos por elemento de salida predichos, por ruta:
 
 La anchura de los intervalos de PAD y ADD en PSRAM viene casi entera del supuesto de PSRAM heredado, que va de 1× a 4× el tiempo del tráfico.
 
-### Contraste con la placa (pendiente)
+### Contraste con la placa
 
-La predicción queda registrada sin contrastar. El criterio será el mismo que en el modelo depthwise: la medida de cada operador debe caer en [`ciclos_min`, `ciclos_max`].
+La predicción se registró sin contrastar en `02bdb28`. El criterio será el mismo que en el modelo depthwise: la medida de cada operador debe caer en [`ciclos_min`, `ciclos_max`].
 
 Las hipótesis que discriminará el contraste:
 
@@ -404,6 +404,61 @@ Las hipótesis que discriminará el contraste:
 - **H2, SOFTMAX:** la tabla de 256 entradas se reconstruye en cada llamada. Si se reutilizara, la medida bajaría a unos pocos miles de ciclos.
 - **H3, ADD y PAD en PSRAM:** se comprueba si la memoria se suma al cómputo (caché bloqueante) o queda oculta por la residencia en la DCache. Esto último daría una medida por debajo del mínimo.
 - **H4, MAX_POOL:** el salto ANSI/SIMD es de ≈ 10–50× por elemento según C % 4.
+
+#### Resultado (2026-12-07)
+
+- **Medida:** mediana caliente `ciclos_mediana` de `results/fase1-3chan-placa/operadores.csv`, la misma medición del PR #79 (`56868ce`) que usó el contraste depthwise.
+- **Script:** `scripts/vision/contrastar_modelo_otros_ops.py`.
+- **Salidas:** `results/fase1-rutas-dw/contraste-placa-otros-ops.csv` (por operador) y `contraste-placa-otros-ops-resumen.csv` (por ruta).
+- **Ajustes:** no se ajustó ninguna constante.
+
+**56 de 106 operadores caen dentro del intervalo.** El resultado depende mucho de dónde está la arena:
+
+| Operador | Arena | n | Dentro | Fuera | Ciclos/elemento predichos | Medidos (agregado) |
+|---|---|---:|---:|---|---|---:|
+| ADD | interna | 10 | 9 | 1 por encima (+2,4 %) | 35,6–37,2 | 37,2 |
+| ADD | PSRAM | 14 | 8 | 6 por debajo (0,7–8,0 %) | 39,9–54,4 | 44,0 |
+| PAD | PSRAM | 56 | 21 | 35 por debajo (1–75 %) | 3,6–12,4 | 8,4 |
+| MAX_POOL ANSI | interna | 8 | 5 | 3 por encima (2,0–5,9 %) | 73,3–81,5 | 84,4 |
+| MAX_POOL `.Lgen` | interna | 5 | 3 | 2 por encima (0,3 y 1,7 %) | 5,0–7,2 | 7,1 |
+| MAX_POOL `.Lk2c4` | interna | 4 | 3 | 1 por encima (11,6 %) | 4,5–5,5 | 5,4 |
+| MAX_POOL `.Lk2c16_q` | interna | 3 | 3 | — | 1,4–2,2 | 1,7 |
+| SOFTMAX | interna | 4 | 3 | 1 por encima (1,1 %) | 74 511–83 632 por llamada | 82 052–84 517 |
+| FULLY_CONNECTED | interna | 2 | 1 | 1 por encima (+26 %, 1 195 ciclos) | — | — |
+
+**Arena interna: 27 de 36 dentro, mediana del error respecto al centro +2,9 %.**
+
+- Los 9 que quedan fuera están todos por encima.
+- Siete de esas excursiones son de ≤ 6 %. Las otras dos son:
+    - el MAX_POOL `.Lk2c4` op2 de wv-apighetti, +11,6 %;
+    - el FC op12 de wv-apighetti, +26 %, pero en un operador de solo 5 725 ciclos.
+- El sesgo es el mismo que en el modelo depthwise: el modelo subestima un poco el coste fijo por llamada (envoltorios de TFLM y del glue, y bloques estimados en vez de contados).
+
+**PSRAM: 29 de 70 dentro.**
+
+- Todas las medidas que quedan fuera están **por debajo** del mínimo.
+- Las 70 quedan **por encima** de `ciclos_min_sin_memoria`: el modelo no sobrestima el cómputo; lo que falla es el término de memoria.
+- Por operador, la fracción observada del coste mínimo de memoria va:
+    - en PAD, de 0,06 a 3,5 (mediana 0,66);
+    - en ADD, de 0,29 a 2,2 (mediana 1,25).
+- Los agregados por modelo sí caen dentro:
+    - PAD de mbv2-w035-r144: 9,90 M en [4,83 M, 16,7 M];
+    - PAD de mobilenetv2-wv: 8,55 M en [3,03 M, 10,5 M];
+    - ADD de mobilenetv2-wv y de wv-cezar.
+- Eso no es una validación: los intervalos de PSRAM son de 2,7–3,5× y las desviaciones por operador se compensan.
+
+Hipótesis:
+
+- **H1 (FC op11, fallo en flujo desde flash): se mantiene.** Mide 2 483 350 ciclos, dentro de [1 710 068, 2 641 692], unas 40 veces el cómputo solo (≈ 60 000). La lectura de los 274 560 B de pesos domina.
+- **H2 (SOFTMAX reconstruye la tabla exp en cada llamada): se mantiene.** Las cuatro llamadas miden 82 051–84 517 ciclos calientes. Si la tabla se reutilizara serían unos pocos miles.
+- **H3 (memoria sumada al cómputo en PSRAM): refutada por operador.**
+    - El tráfico de PSRAM no se suma entero al cómputo: en PAD, la mediana de lo observado es el 66 % del mínimo supuesto.
+    - Varía mucho de un operador a otro: capas de la misma forma en mbv2-w035-r144 miden 18 303–32 217 ciclos.
+    - Es compatible con que la DCache retenga parte del tensor, que la escritura en PSRAM se solape con el cómputo, o con ambas cosas. Con esta medición no se pueden separar; hace falta un microbenchmark de PSRAM.
+    - Para estos operadores, el modelo de PSRAM heredado del PR #82 solo vale como cota superior.
+- **H4 (salto ANSI/SIMD en MAX_POOL): se mantiene.** El agregado medido es de 84,4 ciclos por elemento en ANSI, frente a 1,7–7,1 en las rutas S3: entre 12 y 50 veces.
+
+En el total de los 106 operadores, la placa mide 37,2 M ciclos, dentro de [24,3 M, 49,5 M].
 
 ### Oportunidades para la Fase II en estos operadores (identificadas, no implementadas)
 
@@ -423,7 +478,7 @@ Las hipótesis que discriminará el contraste:
 - **MAX_POOL con C % 4 != 0:** una ruta SIMD con cola escalar.
 - **FC:** copiar los pesos a la RAM interna o precargar la caché. Hay que valorarlo frente al presupuesto de SRAM.
 
-Ninguna de estas oportunidades se ha implementado ni medido. Su beneficio real depende del contraste pendiente.
+Ninguna de estas oportunidades se ha implementado ni medido. El contraste respalda los mecanismos de FC, SOFTMAX y MAX_POOL ANSI (H1, H2 y H4). En PAD y ADD en PSRAM, el término de memoria es solo una cota superior (H3), así que el ahorro de esas dos oportunidades no se puede estimar con este modelo.
 
 ### Limitaciones y regla ciega
 
@@ -438,6 +493,7 @@ Reproducción (con `D:/investigacion/NEUROYAMS-LAB/.tflite-venv`):
 ```text
 python -I scripts/vision/modelo_ciclos_otros_ops.py verificar --dis <directorio con b-int_<obj>.txt>
 python -I scripts/vision/modelo_ciclos_otros_ops.py modelo --operadores <operadores-sin-ciclos.csv>
+python -I scripts/vision/contrastar_modelo_otros_ops.py --medido results/fase1-3chan-placa/operadores.csv \n    --modelo results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fase1-rutas-dw
 ```
 
 ## Oportunidades para la Fase II (no implementadas)
