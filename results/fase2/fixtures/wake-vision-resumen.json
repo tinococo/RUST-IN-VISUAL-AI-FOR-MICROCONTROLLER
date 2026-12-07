@@ -1,0 +1,27 @@
+{
+  "N": 500,
+  "positivos": 248,
+  "negativos": 252,
+  "criterio_seleccion": "las 500 primeras filas en orden de parquet (nombre de archivo y fila), igual que evaluar_wake_vision.py --limite 500",
+  "protocolo": "zoo (decode_image + tf.image.resize bilineal sin antialias + trunc uint8)",
+  "fuente": "Harvard-Edge/Wake-Vision, test",
+  "sha256_de_SHA256SUMS_del_dataset": "5868adb4a04c6c5c9f31fdb4628c560f28f5678594b1640684d07562625bfcc6",
+  "primer_parquet": "test-00000-of-00032.parquet",
+  "acierto_builtin_ref": {
+    "colabnas-k2-c3": {
+      "aciertos": 359,
+      "n": 500,
+      "porcentaje": 71.8
+    },
+    "wv-anas-benalla": {
+      "aciertos": 417,
+      "n": 500,
+      "porcentaje": 83.4
+    },
+    "wv-benx13": {
+      "aciertos": 410,
+      "n": 500,
+      "porcentaje": 82.0
+    }
+  }
+}

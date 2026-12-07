@@ -1,0 +1,12 @@
+{
+  "tensorflow": "2.15.1",
+  "numpy": "1.26.4",
+  "interprete": "tf.lite.Interpreter(BUILTIN_REF, experimental_preserve_all_tensors=True, num_threads=1)",
+  "tflite_sha256": {
+    "colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+    "wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+    "wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+  },
+  "commit_base": "2b0dad83d93f6125afaaf9d6ed6d8c562e94d33f",
+  "fecha_utc": "2026-12-07T23:36:55Z"
+}
