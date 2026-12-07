@@ -35,7 +35,12 @@ Este documento cierra la Fase I con una matriz de todas las arquitecturas medida
 
 ### 2.1 Medición y exactitud
 
-Exactitud de Wake Vision: partición test (55 762 imágenes), intérprete de TFLite 2.15.1 en host con el resolvedor por defecto (XNNPACK). Se dan dos protocolos: réplica del código oficial («zoo») y réplica del artículo (PR #76, `7a5dd76`, `results/fase1-3chan/exactitud-wake-vision/exactitud.csv`). La exactitud con `BUILTIN_REF`, la aritmética de la placa, está **pendiente (3chan;** evaluador con `--resolvedores`, `5afccc1`, PR #76).
+Exactitud de Wake Vision: partición test (55 762 imágenes), intérprete de TFLite 2.15.1 en host con el resolvedor por defecto (XNNPACK). Se dan dos protocolos: réplica del código oficial («zoo») y réplica del artículo (PR #76, `7a5dd76`, `results/fase1-3chan/exactitud-wake-vision/exactitud.csv`). **Exactitud con `BUILTIN_REF`, la aritmética de la placa** (3chan, PR #84, `096f4b7`, `results/fase1-3chan/exactitud-wake-vision-builtin-ref/`):
+
+- **En 10 de 11 modelos** no difiere de forma significativa del resolvedor por defecto: McNemar exacto con p ≥ 0,34 y como mucho 0,04 puntos. Las cifras de la matriz valen para la placa, y la frontera de Pareto y la puntuación no cambian.
+    - ColabNAS k2, k4 y k8: 0,7169, 0,7585 y 0,7772.
+    - wv-anas-benalla 0,8000, wv-samy 0,7992 y wv-benx13 0,7984.
+- **wv-apighetti es la excepción:** sube de 0,7447 a 0,7496, con p = 1,3·10⁻¹⁴. Es el único modelo con una sola salida y umbral; sigue dominado.
 
 F1 = salidas idénticas byte a byte a TFLite `BUILTIN_REF` (casos × arena normal y mínima × arranques).
 
@@ -248,7 +253,7 @@ Los controles (MCUNet y MicroNets) no son modernos y quedan entre los puestos 11
 
 **Riesgos de la propuesta:**
 
-- La exactitud de ColabNAS y Wake Vision es de host. La de `BUILTIN_REF` está pendiente (3chan), y F1 con salidas de 1-2 bytes prueba poco.
+- La exactitud de ColabNAS y Wake Vision es de host. Con `BUILTIN_REF` (PR #84) equivale a la de la placa, porque F1 es bit a bit. Aun así, F1 con salidas de 1-2 bytes prueba poco por sí solo.
 - Las entradas de las plazas 1 y 2 son de 50×50. En la Fase III hay que medir con resoluciones de captura y de entrada diferenciadas (AGENTS.md), sin afirmar inferencia nativa a alta resolución.
 - La puntuación depende de los pesos. La plaza 1 cambia de k2 a k4 con los pesos alternativos, y la plaza 3 solo pasa a Nano-U con el último esquema (§4.2).
 

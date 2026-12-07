@@ -90,7 +90,7 @@ La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y e
 | Familia | Estado de cierre | Motivo o qué la desbloquearía |
 |---|---|---|
 | Nano-U | CERRADA | Botanic Garden bloqueado: sin licencia y sin partición publicada |
-| ColabNAS y wv-* (Wake Vision) | CERRADA | Salvo la exactitud con `BUILTIN_REF`, que 3chan está terminando (PR #76) |
+| ColabNAS y wv-* (Wake Vision) | CERRADA | Exactitud con `BUILTIN_REF` en el PR #84 (3chan): igual a la del resolvedor por defecto en 10 de 11 modelos; wv-apighetti +0,49 puntos |
 | MobileNet (control) | CERRADA | La exactitud ImageNet de mbv2-w035-r144 está BLOQUEADA: falta acceso a ImageNet, lo decide el usuario |
 | MCUNet, MicroNets, ProxylessNAS y MCUNetV2 (controles) | CERRADA | La exactitud es la publicada por los autores. La de Wake Vision de las variantes UINT8 queda en espera |
 | MCU-MixQ | BLOQUEADA | No hay red ejecutable publicada, y TFLM no ejecuta precisión mixta por debajo de 8 bits |
@@ -190,7 +190,7 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 | MCUNet | [x] control | Memoria frente a TinyEngine (PR #52); in0 (PR #68); in1-in4 y vww0-vww2 medidos en la placa con 44/44 predicciones de arena al byte y F1 bit-exacto (PR #78); parches (PR #62) |
 | MicroNets | [x] control | vww2 (PR #68); vww3 y vww4 medidos en la placa (PR #78); ruta `1x1_fallback` (PR #77) |
 | MobileNetV1 (person_detect, control) | [~] | Bit-exacto en la placa con ESP-NN (PR #68). Sigue abierto el fallo numérico registrado en el control de host (no se modificó la tolerancia) |
-| ColabNAS y Wake Vision | [x] | Placa (PR #79), exactitud con dos protocolos (PR #76), rutas y ciclos/MAC (`56868ce`) y rutas DW (PR #82). Falta solo la exactitud con `BUILTIN_REF` (3chan, en curso) |
+| ColabNAS y Wake Vision | [x] | Placa (PR #79), exactitud con dos protocolos (PR #76), rutas y ciclos/MAC (`56868ce`) y rutas DW (PR #82). Exactitud con `BUILTIN_REF` en el PR #84 |
 | Nano-U | [x] | Análisis completo (PR #80); placa y exactitud en placa sobre TinyAgri (PR #79, `e827eae`/`29a0e61`); motor Rust de los autores medido (PR #81). Botanic Garden bloqueado (sin licencia) |
 | Preprocesado original de los modelos medidos | [~] | 3chan, PR #67: nivel A en mcunet-in0 y person-detect; hipótesis de nivel C en vww2 |
 | STYOLO y STResNet | [!] pesos | Pesos bloqueados por SLA0044. Análisis arquitectónico desde arXiv:2601.05364 pendiente |
