@@ -1,0 +1,236 @@
+{
+  "issue": [
+    6,
+    18
+  ],
+  "descripcion": "Fase I en placa (ESP32-S3) de los modelos de 3chan y de Nano-U: arena, F1 y F2 base, con el método del PR #78",
+  "placa": {
+    "puerto": "COM12",
+    "chip": "ESP32-S3 revisión v0.2",
+    "mac": "ac:27:6e:aa:e9:1c",
+    "flash_B": 16777216,
+    "psram_B": 8388608
+  },
+  "fechas": {
+    "reserva_COM12": "2026-12-06T23:48Z (aviso a 1chan por Claude Peers)",
+    "respaldo_previo": "2026-12-06T23:48:06Z a 23:50:45Z, dos lecturas de 16 MB con SHA-256 9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
+    "flasheo_interna_fallida": "2026-12-06T23:59:05Z (d48306c; bucle de reinicios, véase la §3.1 del documento)",
+    "flasheo_interna": "2026-12-07T00:11:13Z a 00:11:32Z (6fbf175); capturas hasta 00:12:44Z",
+    "pausa": "00:12Z a 03:11Z: la placa quedó con la imagen interna, sin capturas, mientras la cuota estaba agotada",
+    "flasheo_psram": "2026-12-07T03:11:23Z a 03:12:29Z (6fbf175); capturas hasta 03:25:15Z",
+    "flasheo_nanou": "2026-12-07T03:25:24Z a 03:25:32Z (ebc9e18); capturas hasta 03:26:19Z",
+    "restauracion": "2026-12-07T03:26:23Z a 03:27:28Z; relectura completa 03:28:36Z con SHA-256 idéntico (9d355683…); arranque «neuroyams-lab-fw-idf 0.2.0 … listo»",
+    "liberacion_COM12": "2026-12-07T03:28:53Z"
+  },
+  "firmware": {
+    "base": "firmware generalizado de 1chan (PR #78, 6566d17), con los cambios de 3chan d48306c, 6fbf175 y ebc9e18",
+    "nota_dirty": "La cabecera indica -dirty porque dependencies.lock (versionado, con rutas de upstream/ que no tienen third_party/) se apartó durante la compilación y se restauró después. Ningún archivo compilado tenía cambios sin confirmar: véanse los SHA-256 de las fuentes en su commit.",
+    "esp_idf": "v5.5.4 (cabecera: v5.5.4-dirty)",
+    "compilador": "xtensa-esp-elf 14.2.0 (esp-14.2.0_20260121)",
+    "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338 (clon en tmp-mcu/esp-tflite-micro)",
+    "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6 (clon en tmp-mcu/esp-nn)",
+    "herramientas": {
+      "esptool": "del entorno de ESP-IDF v5.5.4 (flasheo)",
+      "espflash": "4.7.0 (respaldo, monitor y restauración)"
+    },
+    "configuraciones": {
+      "interna": {
+        "commit_fuentes": "6fbf175",
+        "compilar_ps1": "-Variante espnn -Lotes <tmp-mcu/fase1-3chan/lotes> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-3chan-interna.csv -ArenaBytes 254448 -MaxOps 256 -ParticionGrande",
+        "sha256_fuentes_compiladas": {
+          "main/main.cc": "28e350a793735e8ac81d0de8853d3bab9295feef0b7cd7365ea219090a8df5c4",
+          "main/CMakeLists.txt": "d542229b4637570c3236cfd0f32fbf93767c75332428ee0385354356f538868c",
+          "main/sha256.c": "16517390017cf8b06c47f5b7014179df2e250db05226232d6e6ea70b267c22ae",
+          "main/sha256.h": "4aaf82ca732a16c284ef7c10ee081a94f83c5c5363f0c6963322c5e76ee7facd",
+          "main/idf_component.yml": "f44ede1be422e11f69b06c32bf7b91b934827c3a571a0bb3514302f8bbb9b27c",
+          "sdkconfig.defaults": "a4f0286ba5d17259f19a670fccdd4a29fe3927cbc53fedc37d7a2881078d4df7",
+          "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+          "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+          "herramientas/compilar.ps1": "e1f11703a7abeb96a544430c3c3ec381f35bb0ee6f8c4635467df82f08ad2182",
+          "listas/fase1-3chan-interna.csv": "955a9b9e8143b924cdd548c7feddaa631baaf88b47b1169c8850a7e594fae39a"
+        },
+        "sha256_app_bin": "9f909a338a7d4bf7ad7311417a00516b6ae097c2eb8a9c71e683a22cfc91ecd5",
+        "bytes_app_bin": 2019344
+      },
+      "psram": {
+        "commit_fuentes": "6fbf175",
+        "compilar_ps1": "-Variante espnn -Lotes <tmp-mcu/fase1-3chan/lotes> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-3chan-psram.csv -ArenaBytes 3145728 -ArenaPsram -MaxOps 256 -ParticionGrande",
+        "sha256_fuentes_compiladas": {
+          "main/main.cc": "28e350a793735e8ac81d0de8853d3bab9295feef0b7cd7365ea219090a8df5c4",
+          "main/CMakeLists.txt": "d542229b4637570c3236cfd0f32fbf93767c75332428ee0385354356f538868c",
+          "main/sha256.c": "16517390017cf8b06c47f5b7014179df2e250db05226232d6e6ea70b267c22ae",
+          "main/sha256.h": "4aaf82ca732a16c284ef7c10ee081a94f83c5c5363f0c6963322c5e76ee7facd",
+          "main/idf_component.yml": "f44ede1be422e11f69b06c32bf7b91b934827c3a571a0bb3514302f8bbb9b27c",
+          "sdkconfig.defaults": "a4f0286ba5d17259f19a670fccdd4a29fe3927cbc53fedc37d7a2881078d4df7",
+          "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+          "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+          "herramientas/compilar.ps1": "e1f11703a7abeb96a544430c3c3ec381f35bb0ee6f8c4635467df82f08ad2182",
+          "listas/fase1-3chan-psram.csv": "cde1381a7cefa71ef8f118f87b5ce7519bc91fb0ba224c9b4ca4ebcd769c6392"
+        },
+        "sha256_app_bin": "4d8e4ff3cb0ec0b1c48187d3f47729e838bb700e94bce2a80d0f8d1ddf603bd0",
+        "bytes_app_bin": 8760896
+      },
+      "nanou": {
+        "commit_fuentes": "ebc9e18",
+        "compilar_ps1": "-Variante espnn -Lotes <tmp-mcu/fase1-3chan/lotes-nanou> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-3chan-nanou.csv -ArenaBytes 196608 -MaxOps 256 -ParticionGrande -SalidaMaxBytes 8192",
+        "sha256_fuentes_compiladas": {
+          "main/main.cc": "25369c38f0ed57c34a809743c6922917793967152ab8d890300c9177fe110367",
+          "main/CMakeLists.txt": "eab87d4213fd0a6f1052c85bc628cfbe2392f3af5c9217ce28e04e13298c42dd",
+          "main/sha256.c": "16517390017cf8b06c47f5b7014179df2e250db05226232d6e6ea70b267c22ae",
+          "main/sha256.h": "4aaf82ca732a16c284ef7c10ee081a94f83c5c5363f0c6963322c5e76ee7facd",
+          "main/idf_component.yml": "f44ede1be422e11f69b06c32bf7b91b934827c3a571a0bb3514302f8bbb9b27c",
+          "sdkconfig.defaults": "a4f0286ba5d17259f19a670fccdd4a29fe3927cbc53fedc37d7a2881078d4df7",
+          "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+          "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+          "herramientas/compilar.ps1": "71123669e18039cdb78c5aee18ee1273847ea8b68941b4b1bb68d5db5e501fd0",
+          "listas/fase1-3chan-nanou.csv": "95fe82b6c44ef216bd57c3f5272ade993e23cfee9078f9d1624b069b6b245814"
+        },
+        "sha256_app_bin": "b6aaea620f04be803ca0fee100f0016c3d39159e5a0d3162cc3b248da8afe42f",
+        "bytes_app_bin": 783968
+      },
+      "nanou-tinyagri-181": {
+        "commit_fuentes": "ebc9e18 (fuentes del firmware sin cambios hasta 31f60c9: git diff ebc9e18 31f60c9 -- firmware/ vacío)",
+        "compilar_ps1": "-Variante espnn -Lotes <tmp-mcu/fase1-3chan/lotes-tinyagri> -Invocaciones 11 -Modelos firmware/tflm-esp-nn-arena/listas/fase1-3chan-nanou.csv -ArenaBytes 196608 -MaxOps 256 -ParticionGrande -SalidaMaxBytes 8192",
+        "sha256_fuentes_compiladas": {
+          "main/main.cc": "25369c38f0ed57c34a809743c6922917793967152ab8d890300c9177fe110367",
+          "main/CMakeLists.txt": "eab87d4213fd0a6f1052c85bc628cfbe2392f3af5c9217ce28e04e13298c42dd",
+          "main/sha256.c": "16517390017cf8b06c47f5b7014179df2e250db05226232d6e6ea70b267c22ae",
+          "main/sha256.h": "4aaf82ca732a16c284ef7c10ee081a94f83c5c5363f0c6963322c5e76ee7facd",
+          "main/idf_component.yml": "f44ede1be422e11f69b06c32bf7b91b934827c3a571a0bb3514302f8bbb9b27c",
+          "sdkconfig.defaults": "a4f0286ba5d17259f19a670fccdd4a29fe3927cbc53fedc37d7a2881078d4df7",
+          "sdkconfig.defaults.particion_grande": "7d2280ed0b273e31e94efea05107613275205a117a7fa6e9e8942119777fab3b",
+          "partitions-grande.csv": "8fe9ccc0f1c9fb2249c0809f07682e05db973c86cb006cea9a140497eb201b1a",
+          "herramientas/compilar.ps1": "71123669e18039cdb78c5aee18ee1273847ea8b68941b4b1bb68d5db5e501fd0",
+          "listas/fase1-3chan-nanou.csv": "95fe82b6c44ef216bd57c3f5272ade993e23cfee9078f9d1624b069b6b245814"
+        },
+        "sha256_app_bin": "52d8e781790ce47bc45e4247bdd1980075fcbfc7d48a3d324127f68d0c7586ad",
+        "bytes_app_bin": 7559264,
+        "lotes": "nanou-tinyagri-181/lotes.json (preparar_lotes_tinyagri.py; tensores del PR #80, 9ace2be; 362 salidas reverificadas en host con BUILTIN_REF)",
+        "predicciones": "nanou-tinyagri-181/predicciones.md, commit 31f60c9 (2026-12-07T03:46:26Z), antes de flashear",
+        "sesion": {
+          "respaldo": "respaldos-flash/2026-12-07-3chan-nanou181 (fuera del repositorio): dos lecturas de 16 MB idénticas, SHA-256 9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1 (imagen del LAB)",
+          "flasheo": "2026-12-07T03:54:33Z, esptool write_flash @flash_args, rc=0",
+          "intento_fallido_1": "03:54:33Z-04:24:33Z: espflash monitor se quedó en «Connecting...» 1800 s sin recibir datos; el segundo intento de captura lo detuvo Claude Code por falta de memoria del sistema. Registros en nanou-tinyagri-181/intento-fallido-1/",
+          "arranque1": "~05:05Z, completo (FIN, f1_ok=1, 296,1 s), tras comprobar la conexión con espflash board-info",
+          "arranque2": "~05:10Z, cortado al cerrarse la sesión: 1893 de 2172 líneas CASO (se detuvo en nanou-tinyagri, arena mínima, caso de orden 87); sin línea FIN",
+          "restauracion": "1chan restauró flash-antes-1.bin tras su medición del PR #81 (COM12 liberado a las 2026-12-07T18:10:42Z, relectura 9d355683…)",
+          "arranque3": {
+            "descripcion": "repite el arranque 2 cortado, en otra sesión de placa",
+            "respaldo": "respaldos-flash/2026-12-07-3chan-nanou181-b: dos lecturas idénticas 9d355683… (13:16:28-13:19:07 −05:00)",
+            "flasheo": "2026-12-07T18:20:17Z, esptool write_flash @flash_args, rc=0 (3 «Hash of data verified»), seguido de espflash board-info",
+            "captura": "completa: FIN f1_ok=1, 296,1 s, 2172 líneas CASO; cabecera fw_commit=31f60c962391",
+            "restauracion": "espflash write-bin 0x0 flash-antes-1.bin a las 18:26:35Z; relectura 9d355683… idéntica; arranque «neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo»; COM12 liberado a las 18:28:20Z"
+          }
+        }
+      }
+    }
+  },
+  "lotes": {
+    "generador": "scripts/vision/tensores_referencia_fisicos.py (casos uint8 y --tflite; no regresión idéntica con el PR #71 y el #78)",
+    "tensores": "tensores/ (15 modelos) y tensores-nanou/ (2 modelos); procedencia.json y SHA256SUMS en cada uno"
+  },
+  "modelos": {
+    "colabnas-k2-c3": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_k_2_c_3.tflite",
+      "bytes": 7848,
+      "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+      "tipo": "artefacto original"
+    },
+    "colabnas-k4-c5": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_k_4_c_5.tflite",
+      "bytes": 18936,
+      "sha256": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+      "tipo": "artefacto original"
+    },
+    "colabnas-k8-c5": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_k_8_c_5.tflite",
+      "bytes": 45632,
+      "sha256": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+      "tipo": "artefacto original"
+    },
+    "wv-anas-benalla": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_anas_benalla.tflite",
+      "bytes": 107056,
+      "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+      "tipo": "artefacto original"
+    },
+    "wv-apighetti": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_apighetti.tflite",
+      "bytes": 285040,
+      "sha256": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+      "tipo": "artefacto original"
+    },
+    "wv-benx13": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite",
+      "bytes": 97232,
+      "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+      "tipo": "artefacto original"
+    },
+    "wv-mohammad-hallaq": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_mohammad_hallaq.tflite",
+      "bytes": 131400,
+      "sha256": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+      "tipo": "artefacto original"
+    },
+    "wv-samy": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_samy.tflite",
+      "bytes": 35376,
+      "sha256": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+      "tipo": "artefacto original"
+    },
+    "wv-ymac": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_ymac.tflite",
+      "bytes": 28432,
+      "sha256": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+      "tipo": "artefacto original"
+    },
+    "mbv2-w035-r144": {
+      "ruta": "lab:upstream/mcunet-release/mbv2-w0.35-r144_imagenet.tflite",
+      "bytes": 989616,
+      "sha256": "00c87d2a5f2d96deb7a7e8afe000b786e5198384ab66f21c714dd3ed43d00f8c",
+      "tipo": "artefacto original"
+    },
+    "mobilenetv2-wv": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_mobilenetv2.tflite",
+      "bytes": 420400,
+      "sha256": "865e1b04e0c8fadb7c2f21cf6911fb100467aac638f0b4815008ff84c41d6bd1",
+      "tipo": "artefacto original"
+    },
+    "wv-cezar": {
+      "ruta": "lab:upstream/Wake_Vision/model_zoo/wv_quality_cezar.tflite",
+      "bytes": 58600,
+      "sha256": "6387126b7f7db3480fe4b8e80730035f8c546a6f501ae95eb2d37f46ddb7c3f7",
+      "tipo": "artefacto original"
+    },
+    "etinynet-1.0-r224-sintetico": {
+      "ruta": "lab:modelos-generados/sinteticos/etinynet-1.0-r224-sintetico.tflite",
+      "bytes": 1200008,
+      "sha256": "6a4b2fad8a854f221d9ea41c6067f23839c7adcb426014b972940c9e101a5a47",
+      "tipo": "sintético: pesos aleatorios (PR #76); no es el modelo entrenado original"
+    },
+    "etinynet-0.75-r224-sintetico": {
+      "ruta": "lab:modelos-generados/sinteticos/etinynet-0.75-r224-sintetico.tflite",
+      "bytes": 844776,
+      "sha256": "c203765292248f4ca07df5052b27eed029fc914541ffa8a04d36befd3cb9ef07",
+      "tipo": "sintético: pesos aleatorios (PR #76); no es el modelo entrenado original"
+    },
+    "etinynet-0.5-r224-sintetico": {
+      "ruta": "lab:modelos-generados/sinteticos/etinynet-0.5-r224-sintetico.tflite",
+      "bytes": 538984,
+      "sha256": "183747e1bef4f277ca86ab62d0eb88e028398e18e4defe1176688605e8ae055e",
+      "tipo": "sintético: pesos aleatorios (PR #76); no es el modelo entrenado original"
+    },
+    "nanou-botanicgarden": {
+      "ruta": "lab:upstream/Nano-U/models/BotanicGarden/nanou.tflite",
+      "bytes": 34136,
+      "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+      "tipo": "artefacto original"
+    },
+    "nanou-tinyagri": {
+      "ruta": "lab:upstream/Nano-U/models/TinyAgri/nanou.tflite",
+      "bytes": 34136,
+      "sha256": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+      "tipo": "artefacto original"
+    }
+  }
+}

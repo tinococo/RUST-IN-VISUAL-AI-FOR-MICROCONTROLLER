@@ -20,6 +20,14 @@
 #   -MaxOps <n>           operadores del perfil por operador (NY_MAX_OPS); por defecto 128.
 #   -ParticionGrande      añade sdkconfig.defaults.particion_grande (aplicación de 0xFF0000 B).
 #
+# Parámetros de build de la Fase I de 1chan (véase README.md):
+#   -Modelos <lista.csv>  lista de modelos (NY_MODELOS); por defecto, los 3 del PR #68.
+#   -ArenaBytes <B>       tamaño de la arena (NY_ARENA_BYTES); por defecto 245760.
+#   -ArenaPsram           arena en la PSRAM (NY_ARENA_PSRAM=1); por defecto, RAM interna.
+#   -MaxOps <n>           operadores del perfil por operador (NY_MAX_OPS); por defecto 128.
+#   -SalidaMaxBytes <n>   mayor salida comparable (NY_SALIDA_MAX_B); por defecto 4096.
+#   -ParticionGrande      añade sdkconfig.defaults.particion_grande (aplicación de 0xFF0000 B).
+#
 # Requiere las variables de entorno NY_ESP_TFLITE_MICRO_DIR (esp-tflite-micro en
 # 131773e6) y NY_ESP_NN_DIR (esp-nn en 9f16d67, v1.6.0). Las rutas de los
 # modelos se pueden sobrescribir con NY_MODELO_MCUNET_IN0,
@@ -37,6 +45,8 @@ param(
     [int] $ArenaBytes = 0,
     [switch] $ArenaPsram,
     [int] $MaxOps = 0,
+    [int] $SalidaMaxBytes = 0,
+    [switch] $ParticionGrande,
     [switch] $ParticionGrande,
     [switch] $ArenaPsram,
     [switch] $DobleNucleo,
@@ -62,6 +72,8 @@ if ($Modelos) { $extra += @("-D", "NY_MODELOS=$($Modelos.Replace('\', '/'))") }
 if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
 if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
 if ($MaxOps -gt 0) { $extra += @("-D", "NY_MAX_OPS=$MaxOps") }
+if ($SalidaMaxBytes -gt 0) { $extra += @("-D", "NY_SALIDA_MAX_B=$SalidaMaxBytes") }
+if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }
 if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }
 # F2: H2e (arena en PSRAM) y H2h (ESP-NN de doble núcleo); F3 imprime HEAP siempre.
 if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }

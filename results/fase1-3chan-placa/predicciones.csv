@@ -1,0 +1,18 @@
+modelo,configuracion,arena_B_firmware,pred59_head_64K_B,pred64_requisito_final_B,pred64_cola_persistente_final_B,pred64_arena_minima_estimada_B,prediccion_salida_F1
+colabnas-k2-c3,interna,254448,15504,18188,2684,18192,identica a BUILTIN_REF en todos los casos
+colabnas-k4-c5,interna,254448,27568,31260,3692,31264,identica a BUILTIN_REF en todos los casos
+colabnas-k8-c5,interna,254448,45360,49660,4300,49664,identica a BUILTIN_REF en todos los casos
+wv-anas-benalla,interna,254448,36656,53484,16828,53488,identica a BUILTIN_REF en todos los casos
+wv-apighetti,interna,254448,45008,48444,3436,48448,identica a BUILTIN_REF en todos los casos
+wv-benx13,interna,254448,90576,107612,17036,107616,identica a BUILTIN_REF en todos los casos
+wv-mohammad-hallaq,interna,254448,108160,133372,25212,133376,identica a BUILTIN_REF en todos los casos
+wv-samy,interna,254448,73728,77356,3628,77360,identica a BUILTIN_REF en todos los casos
+wv-ymac,interna,254448,27840,34092,6252,34096,identica a BUILTIN_REF en todos los casos
+mbv2-w035-r144,psram,3145728,511680,585916,74236,585920,identica a BUILTIN_REF en todos los casos
+mobilenetv2-wv,psram,3145728,1215024,1269244,54220,1269248,identica a BUILTIN_REF en todos los casos
+wv-cezar,psram,3145728,246880,256508,9628,256512,identica a BUILTIN_REF en todos los casos
+etinynet-1.0-r224-sintetico,psram,3145728,802816,877132,74316,877136,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
+etinynet-0.75-r224-sintetico,psram,3145728,602112,663884,61772,663888,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
+etinynet-0.5-r224-sintetico,psram,3145728,401408,450636,49228,450640,identica a BUILTIN_REF en todos los casos (salida constante en el host: F1 no discrimina entradas)
+nanou-botanicgarden,nanou,196608,153856,161756,7900,161760,identica a BUILTIN_REF en todos los casos
+nanou-tinyagri,nanou,196608,153856,161756,7900,161760,identica a BUILTIN_REF en todos los casos

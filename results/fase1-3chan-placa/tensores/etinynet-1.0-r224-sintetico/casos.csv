@@ -1,0 +1,5 @@
+orden,caso,categoria,semilla,descripcion,sha256_entrada,sha256_salida,entrada_min,entrada_max,salida_argmax,salida_max,salida_frac_saturada,salida_primeros
+0,a00,aleatoria,0,"uniforme int8 en [-128, 127]",6645cd8f32de9703f6a842b58cb1fa20111097cedbae39c99ba25c61c3b1657f,7e3ed143ccfff8e869fdb656ea7db5e3186ab28095c2c48e22b33eff5c671eaf,-128,127,195,127,0.002,71 16 63 5
+1,e_zp,extremo,,todo el tensor al punto cero de entrada (-128),4517d4effbf0eb3f7590c341b1c18a8d4ef25fe40983afb6fa0462c7656c4e73,7e3ed143ccfff8e869fdb656ea7db5e3186ab28095c2c48e22b33eff5c671eaf,-128,-128,195,127,0.002,71 16 63 5
+2,e_min,extremo,,todo -128,4517d4effbf0eb3f7590c341b1c18a8d4ef25fe40983afb6fa0462c7656c4e73,7e3ed143ccfff8e869fdb656ea7db5e3186ab28095c2c48e22b33eff5c671eaf,-128,-128,195,127,0.002,71 16 63 5
+3,e_max,extremo,,todo 127,0748107f4221d0bb4ed8bada6a865b9348fb3b2a4c83b46f8e5eee704078b0ca,7e3ed143ccfff8e869fdb656ea7db5e3186ab28095c2c48e22b33eff5c671eaf,127,127,195,127,0.002,71 16 63 5

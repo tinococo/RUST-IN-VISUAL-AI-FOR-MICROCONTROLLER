@@ -1,0 +1,82 @@
+modelo,configuracion,ruta,clase,capas,MAC,ciclos,ciclos_por_MAC_agregado,ciclos_por_MAC_mediana_capas,fraccion_ciclos_invoke
+colabnas-k2-c3,interna,CONV_2D:general_asm,SIMD/asm,1,15552,51947,3.3402,3.3402,0.0552
+colabnas-k2-c3,interna,CONV_2D:im2col_s3,SIMD/asm,3,211104,643051,3.0461,2.9289,0.683
+colabnas-k4-c5,interna,CONV_2D:3x3_staged,SIMD/asm,1,124416,92938,0.747,0.747,0.0779
+colabnas-k4-c5,interna,CONV_2D:general_asm,SIMD/asm,3,81882,176916,2.1606,2.1177,0.1482
+colabnas-k4-c5,interna,CONV_2D:im2col_s3,SIMD/asm,2,450000,776693,1.726,1.726,0.6508
+colabnas-k8-c5,interna,CONV_2D:3x3_staged,SIMD/asm,3,1450944,670051,0.4618,0.3497,0.3945
+colabnas-k8-c5,interna,CONV_2D:general_asm,SIMD/asm,2,93942,191890,2.0426,4.04,0.113
+colabnas-k8-c5,interna,CONV_2D:im2col_s3,SIMD/asm,1,540000,649851,1.2034,1.2034,0.3826
+etinynet-0.5-r224-sintetico,psram,ADD:add_s8,SIMD/asm,9,0,4912569,,,0.0154
+etinynet-0.5-r224-sintetico,psram,ADD:tflm_referencia,C ANSI (referencia),29,0,249526815,,,0.7823
+etinynet-0.5-r224-sintetico,psram,CONV_2D:1x1_batched,SIMD/asm,13,19869696,12879795,0.6482,0.4871,0.0404
+etinynet-0.5-r224-sintetico,psram,CONV_2D:1x1_oc_panel,SIMD/asm,2,1861632,3594721,1.931,5.7201,0.0113
+etinynet-0.5-r224-sintetico,psram,CONV_2D:im2col_s3,SIMD/asm,1,5419008,5652373,1.0431,1.0431,0.0177
+etinynet-0.5-r224-sintetico,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,28,8227296,25976732,3.1574,3.1225,0.0814
+etinynet-0.75-r224-sintetico,psram,ADD:add_s8,SIMD/asm,9,0,7809159,,,0.016
+etinynet-0.75-r224-sintetico,psram,ADD:tflm_referencia,C ANSI (referencia),29,0,372612704,,,0.7656
+etinynet-0.75-r224-sintetico,psram,CONV_2D:1x1_batched,SIMD/asm,11,41545728,22864121,0.5503,0.3729,0.047
+etinynet-0.75-r224-sintetico,psram,CONV_2D:1x1_oc_panel,SIMD/asm,4,7157760,7117674,0.9944,0.4712,0.0146
+etinynet-0.75-r224-sintetico,psram,CONV_2D:im2col_s3,SIMD/asm,1,8128512,8102202,0.9968,0.9968,0.0166
+etinynet-0.75-r224-sintetico,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,28,12340944,44128386,3.5758,3.5308,0.0907
+etinynet-1.0-r224-sintetico,psram,ADD:add_s8,SIMD/asm,9,0,10747877,,,0.0165
+etinynet-1.0-r224-sintetico,psram,ADD:tflm_referencia,C ANSI (referencia),29,0,495770036,,,0.7588
+etinynet-1.0-r224-sintetico,psram,CONV_2D:1x1_batched,SIMD/asm,9,59408384,29068225,0.4893,0.7314,0.0445
+etinynet-1.0-r224-sintetico,psram,CONV_2D:1x1_oc_panel,SIMD/asm,6,27004928,16586027,0.6142,0.4395,0.0254
+etinynet-1.0-r224-sintetico,psram,CONV_2D:im2col_s3,SIMD/asm,1,10838016,10697344,0.987,0.987,0.0164
+etinynet-1.0-r224-sintetico,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,28,16454592,58567045,3.5593,3.6019,0.0896
+mbv2-w035-r144,psram,ADD:add_s8,SIMD/asm,10,0,1401933,,,0.0274
+mbv2-w035-r144,psram,CONV_2D:1x1_batched,SIMD/asm,32,15010560,19009151,1.2664,0.9736,0.3711
+mbv2-w035-r144,psram,CONV_2D:1x1_oc_panel,SIMD/asm,3,2643200,6121899,2.3161,0.8182,0.1195
+mbv2-w035-r144,psram,CONV_2D:im2col_s3,SIMD/asm,1,2239488,2483452,1.1089,1.1089,0.0485
+mbv2-w035-r144,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,17,3605904,12262513,3.4007,3.0705,0.2394
+mobilenetv2-wv,psram,ADD:add_s8,SIMD/asm,11,0,6943861,,,0.0781
+mobilenetv2-wv,psram,CONV_2D:1x1_batched,SIMD/asm,33,21914368,36382061,1.6602,1.0156,0.4091
+mobilenetv2-wv,psram,CONV_2D:1x1_oc_panel,SIMD/asm,1,5017600,4122480,0.8216,0.8216,0.0464
+mobilenetv2-wv,psram,CONV_2D:im2col_s3,SIMD/asm,1,2709504,3425416,1.2642,1.2642,0.0385
+mobilenetv2-wv,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,16,5376672,19115544,3.5553,3.0259,0.215
+mobilenetv2-wv,psram,DEPTHWISE_CONV_2D:dw_s16_3x3,SIMD/asm,1,903168,7852237,8.6941,8.6941,0.0883
+nanou-botanicgarden,nanou,CONV_2D:1x1_batched,SIMD/asm,10,755200,1272032,1.6844,1.2927,0.05
+nanou-botanicgarden,nanou,CONV_2D:1x1_fallback,mixto SIMD + C escalar,5,268800,9815251,36.5151,34.726,0.386
+nanou-botanicgarden,nanou,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,6,316800,765327,2.4158,2.5046,0.0301
+nanou-botanicgarden,nanou,DEPTHWISE_CONV_2D:dw_s16_3x3,SIMD/asm,4,540000,3160381,5.8526,5.8679,0.1243
+nanou-botanicgarden,nanou,DEPTHWISE_CONV_2D:dw_s16_chpad,mixto SIMD + C escalar,3,388800,5850788,15.0483,15.0439,0.2301
+nanou-botanicgarden,nanou,DEPTHWISE_CONV_2D:dw_s8_opt,C genérico,1,129600,3697118,28.5271,28.5271,0.1454
+nanou-tinyagri,nanou,CONV_2D:1x1_batched,SIMD/asm,10,755200,1271750,1.684,1.2927,0.05
+nanou-tinyagri,nanou,CONV_2D:1x1_fallback,mixto SIMD + C escalar,5,268800,9815248,36.5151,34.726,0.386
+nanou-tinyagri,nanou,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,6,316800,765327,2.4158,2.5046,0.0301
+nanou-tinyagri,nanou,DEPTHWISE_CONV_2D:dw_s16_3x3,SIMD/asm,4,540000,3160383,5.8526,5.8679,0.1243
+nanou-tinyagri,nanou,DEPTHWISE_CONV_2D:dw_s16_chpad,mixto SIMD + C escalar,3,388800,5850875,15.0485,15.0439,0.2301
+nanou-tinyagri,nanou,DEPTHWISE_CONV_2D:dw_s8_opt,C genérico,1,129600,3697118,28.5271,28.5271,0.1454
+wv-anas-benalla,interna,CONV_2D:1x1_batched,SIMD/asm,14,2205312,1642141,0.7446,0.954,0.3778
+wv-anas-benalla,interna,CONV_2D:im2col_s3,SIMD/asm,1,1125000,811608,0.7214,0.7214,0.1867
+wv-anas-benalla,interna,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,13,1552200,1781953,1.148,1.3151,0.41
+wv-apighetti,interna,ADD:add_s8,SIMD/asm,1,0,139460,,,0.0134
+wv-apighetti,interna,CONV_2D:1x1_fallback,mixto SIMD + C escalar,3,296232,6738406,22.7471,42.508,0.6479
+wv-apighetti,interna,DEPTHWISE_CONV_2D:dw_s16_chpad,mixto SIMD + C escalar,1,41600,200286,4.8146,4.8146,0.0193
+wv-apighetti,interna,DEPTHWISE_CONV_2D:dw_s8_opt,C genérico,1,15552,452546,29.0989,29.0989,0.0435
+wv-benx13,interna,ADD:add_s8,SIMD/asm,3,0,140202,,,0.0194
+wv-benx13,interna,CONV_2D:1x1_batched,SIMD/asm,12,787968,661156,0.8391,0.874,0.0916
+wv-benx13,interna,CONV_2D:1x1_fallback,mixto SIMD + C escalar,3,414720,4592831,11.0745,12.3694,0.636
+wv-benx13,interna,CONV_2D:im2col_s3,SIMD/asm,1,186624,170504,0.9136,0.9136,0.0236
+wv-benx13,interna,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,6,176256,387295,2.1973,2.5252,0.0536
+wv-benx13,interna,DEPTHWISE_CONV_2D:dw_s16_chpad,mixto SIMD + C escalar,2,108864,1166029,10.7109,10.7769,0.1615
+wv-cezar,psram,ADD:add_s8,SIMD/asm,3,0,7150668,,,0.2272
+wv-cezar,psram,CONV_2D:1x1_batched,SIMD/asm,6,14080000,8574370,0.609,0.5855,0.2724
+wv-cezar,psram,CONV_2D:general_asm,SIMD/asm,1,1280000,3729994,2.9141,2.9141,0.1185
+wv-cezar,psram,CONV_2D:im2col_s3,SIMD/asm,1,2160000,2181438,1.0099,1.0099,0.0693
+wv-cezar,psram,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,6,2700000,9342565,3.4602,3.3628,0.2969
+wv-mohammad-hallaq,interna,ADD:add_s8,SIMD/asm,10,0,1058350,,,0.081
+wv-mohammad-hallaq,interna,CONV_2D:1x1_batched,SIMD/asm,17,1414400,987865,0.6984,0.8019,0.0756
+wv-mohammad-hallaq,interna,CONV_2D:1x1_fallback,mixto SIMD + C escalar,17,482229,7723612,16.0165,12.4446,0.5914
+wv-mohammad-hallaq,interna,CONV_2D:im2col_s3,SIMD/asm,1,1382400,1092602,0.7904,0.7904,0.0837
+wv-mohammad-hallaq,interna,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,1,460800,1063772,2.3085,2.3085,0.0815
+wv-mohammad-hallaq,interna,DEPTHWISE_CONV_2D:dw_s16_chpad,mixto SIMD + C escalar,15,67653,773152,11.4282,9.8489,0.0592
+wv-mohammad-hallaq,interna,DEPTHWISE_CONV_2D:dw_s8_opt,C genérico,1,10800,313584,29.0356,29.0356,0.024
+wv-samy,interna,CONV_2D:3x3_staged,SIMD/asm,4,4204800,1792084,0.4262,0.3233,0.5259
+wv-samy,interna,CONV_2D:im2col_s3,SIMD/asm,1,1382400,1456538,1.0536,1.0536,0.4274
+wv-ymac,interna,CONV_2D:1x1_batched,SIMD/asm,5,176344,308712,1.7506,1.3635,0.0586
+wv-ymac,interna,CONV_2D:1x1_fallback,mixto SIMD + C escalar,1,60000,2559294,42.6549,42.6549,0.4862
+wv-ymac,interna,DEPTHWISE_CONV_2D:dw_kxk,SIMD/asm,4,31464,104078,3.3078,3.9305,0.0198
+wv-ymac,interna,DEPTHWISE_CONV_2D:dw_s16_3x3,SIMD/asm,1,45000,270931,6.0207,6.0207,0.0515
+wv-ymac,interna,DEPTHWISE_CONV_2D:dw_s8_opt,C genérico,1,67500,1925160,28.5209,28.5209,0.3657

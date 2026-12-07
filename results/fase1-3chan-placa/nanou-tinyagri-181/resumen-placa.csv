@@ -1,0 +1,13 @@
+arranque,modelo,arena,arena_B,casos,lineas_caso,entrada_ok,identicas,sha256_igual_a_builtin_ref_csv,lote_validos,lote_identicos,lote_max_abs_dif,arena_used_B,arena_minima_B,fin_errores,fin_f1_ok
+1,nanou-botanicgarden,minima,161760,181,543,543,543,543,181,181,0,161756,161760,0,1
+1,nanou-botanicgarden,normal,196608,181,543,543,543,543,181,181,0,161756,161760,0,1
+1,nanou-tinyagri,minima,161760,181,543,543,543,543,181,181,0,161756,161760,0,1
+1,nanou-tinyagri,normal,196608,181,543,543,543,543,181,181,0,161756,161760,0,1
+2,nanou-botanicgarden,minima,161760,181,543,543,543,543,181,181,0,161756,161760,sin FIN,
+2,nanou-botanicgarden,normal,196608,181,543,543,543,543,181,181,0,161756,161760,sin FIN,
+2,nanou-tinyagri,minima,,88,264,264,264,264,,,,161756,161760,sin FIN,
+2,nanou-tinyagri,normal,196608,181,543,543,543,543,181,181,0,161756,161760,sin FIN,
+3,nanou-botanicgarden,minima,161760,181,543,543,543,543,181,181,0,161756,161760,0,1
+3,nanou-botanicgarden,normal,196608,181,543,543,543,543,181,181,0,161756,161760,0,1
+3,nanou-tinyagri,minima,161760,181,543,543,543,543,181,181,0,161756,161760,0,1
+3,nanou-tinyagri,normal,196608,181,543,543,543,543,181,181,0,161756,161760,0,1
