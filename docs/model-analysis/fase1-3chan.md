@@ -227,6 +227,35 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
 !!! note "Por qué no se predicen ciclos"
     El despacho es una lectura estática del código de ESP-NN: dice qué función se ejecuta, no cuánto tarda. Los ciclos se medirán con el protocolo del PR #71 cuando el firmware de 1chan acepte la lista de modelos y el tamaño de arena como parámetros de build.
 
+## Paso 1 de 1chan ejecutado por 3chan (8 artefactos, controles)
+
+1chan se quedó sin cuota el 2026-12-06, y el usuario pidió a 3chan que continuara su trabajo. Se ejecutaron los mismos scripts con `--modelos` sobre los 8 artefactos de Wake Vision y TinyEngine del inventario de 1chan (PR #75). Los resultados están en `results/fase1-1chan/`.
+
+**Cambio en `arena_tflm_persistente.py`.** Faltaba el modelo de memoria de SHAPE, STRIDED_SLICE y PACK. Se añadió leyendo el código de TFLM `c30ea54c`, con citas en el código:
+
+- SHAPE: datos builtin de 4 B; ni Init ni Prepare reservan nada.
+- STRIDED_SLICE: datos builtin de 24 B, un `OpData` de 84 B en Init y 5 `TfLiteTensor` temporales en Prepare.
+- PACK: datos builtin de 8 B; no tiene Prepare.
+
+Los tamaños son de Xtensa, compilados con GCC 16.1 y leídos del `.rodata`. TRANSPOSE y RESIZE_NEAREST_NEIGHBOR ya estaban modelados.
+
+**No regresión:** sin `--modelos`, y con los 10 modelos de `results/fase1-3chan/`, los CSV son idénticos byte a byte, y los 82 tamaños anteriores no cambian.
+
+| Artefacto | Requisito final (B) | Arena mínima (B) | MAC (M) | Fracción de MAC SIMD/asm | Fracción en C escalar |
+|---|---:|---:|---:|---:|---:|
+| mcunet-10fps-vww | 166 204 | 166 208 | 5,96 | 1,000 | 0,000 |
+| mcunet-5fps-vww | 225 244 | 225 248 | 11,58 | 1,000 | 0,000 |
+| mcunet-320kb-1mb-vww | 398 364 | 398 368 | 55,77 | 1,000 | 0,000 |
+| micronets-vww2-50 | 108 396 | 108 400 | 3,14 | 0,643 | 0,055 |
+| micronets-vww3-128 | 253 788 | 253 792 | 22,57 | 0,388 | 0,046 |
+| micronets-vww4-128 | 186 540 | 186 544 | 18,83 | 0,404 | 0,046 |
+| tinyengine-vww | 220 248 | 220 256 | 11,58 | 1,000 | 0,000 |
+| tinyengine-detection | 380 504 | 380 512 | 18,30 | 1,000 | 0,000 |
+
+**Son predicciones, no mediciones.** Los 8 artefactos tienen interfaz uint8 con QUANTIZE y SHAPE, STRIDED_SLICE y PACK, que no se han medido en la placa. Quedan fuera del dominio validado al byte: 3 modelos int8 en el PR #68, más los 11 del PR #78 y los 9 uint8 de 3chan medidos el 2026-12-07.
+
+**Pendiente** (son controles y quedan en espera con la orden del 2026-12-07): su exactitud en Wake Vision. La evaluación se interrumpió en la fila 20 581 de 55 763 al agotarse la cuota y no dejó resultados parciales.
+
 ## Limitaciones
 
 - Nada de esta página se midió en el ESP32-S3. Son lecturas estáticas del código y simulaciones del planificador en el host.
