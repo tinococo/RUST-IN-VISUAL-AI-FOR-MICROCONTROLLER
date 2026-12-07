@@ -1,0 +1,5 @@
+[2026-12-06T23:24:27Z INFO ] Serial port: 'COM12'
+[2026-12-06T23:24:27Z INFO ] Connecting...
+neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo
+
+# capturar_arranque.py: fin=tiempo segundos=15.0

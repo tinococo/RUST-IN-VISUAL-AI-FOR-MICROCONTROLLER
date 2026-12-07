@@ -1,0 +1,1166 @@
+modelo,tipo,id,nombre,bytes,primero,ultimo,alineados,offset
+mcunet-10fps-vww,tensor,0,serving_default_input_1:0,12288,0,1,12288,0
+mcunet-10fps-vww,tensor,94,tfl.quantize,12288,1,2,12288,13072
+mcunet-10fps-vww,tensor,95,model/zero_padding2d/Pad,13068,2,3,13072,0
+mcunet-10fps-vww,tensor,96,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d_5/Conv2D;model/conv2d/Conv2D1,16384,3,4,16384,18496
+mcunet-10fps-vww,tensor,97,model/zero_padding2d_1/Pad,18496,4,5,18496,0
+mcunet-10fps-vww,tensor,98,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd;model/conv2d_5/Conv2D1,16384,5,6,16384,18496
+mcunet-10fps-vww,tensor,99,model/zero_padding2d_2/Pad,16384,6,7,16384,0
+mcunet-10fps-vww,tensor,100,model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D;model/conv2d_1/BiasAdd/ReadVariableOp,8192,7,8,8192,16384
+mcunet-10fps-vww,tensor,101,model/zero_padding2d_3/Pad,8192,8,9,8192,0
+mcunet-10fps-vww,tensor,102,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_2/Conv2D1,49152,9,10,49152,62208
+mcunet-10fps-vww,tensor,103,model/zero_padding2d_4/Pad,62208,10,11,62208,0
+mcunet-10fps-vww,tensor,104,model/re_lu_3/Relu6;model/batch_normalization_3/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd;model/conv2d_21/Conv2D1,12288,11,12,12288,62208
+mcunet-10fps-vww,tensor,105,model/zero_padding2d_5/Pad,12288,12,13,12288,0
+mcunet-10fps-vww,tensor,106,model/conv2d_3/BiasAdd;model/conv2d_5/Conv2D;model/conv2d_3/Conv2D;model/conv2d_3/BiasAdd/ReadVariableOp,4096,13,20,4096,37120
+mcunet-10fps-vww,tensor,107,model/zero_padding2d_6/Pad,4096,14,15,4096,0
+mcunet-10fps-vww,tensor,108,model/re_lu_4/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/depthwise_conv2d_2/depthwise;model/conv2d_4/Conv2D1,16384,15,16,16384,20736
+mcunet-10fps-vww,tensor,109,model/zero_padding2d_7/Pad,20736,16,17,20736,0
+mcunet-10fps-vww,tensor,110,model/re_lu_5/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd1,16384,17,18,16384,20736
+mcunet-10fps-vww,tensor,111,model/zero_padding2d_8/Pad,16384,18,19,16384,0
+mcunet-10fps-vww,tensor,112,model/conv2d_5/BiasAdd;model/conv2d_5/Conv2D;model/conv2d_5/BiasAdd/ReadVariableOp,4096,19,20,4096,16384
+mcunet-10fps-vww,tensor,113,model/add/add,4096,20,21,4096,4096
+mcunet-10fps-vww,tensor,114,model/zero_padding2d_9/Pad,4096,21,22,4096,0
+mcunet-10fps-vww,tensor,115,model/re_lu_6/Relu6;model/batch_normalization_6/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/depthwise_conv2d_3/depthwise;model/conv2d_6/Conv2D1,20480,22,23,20480,25920
+mcunet-10fps-vww,tensor,116,model/zero_padding2d_10/Pad,25920,23,24,25920,0
+mcunet-10fps-vww,tensor,117,model/re_lu_7/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd1,5120,24,25,5120,25920
+mcunet-10fps-vww,tensor,118,model/zero_padding2d_11/Pad,5120,25,26,5120,0
+mcunet-10fps-vww,tensor,119,model/conv2d_7/BiasAdd;model/conv2d_11/Conv2D;model/conv2d_7/Conv2D;model/conv2d_7/BiasAdd/ReadVariableOp,1536,26,33,1536,20608
+mcunet-10fps-vww,tensor,120,model/zero_padding2d_12/Pad,1536,27,28,1536,2944
+mcunet-10fps-vww,tensor,121,model/re_lu_8/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_8/Conv2D1,6144,28,29,6144,9600
+mcunet-10fps-vww,tensor,122,model/zero_padding2d_13/Pad,9600,29,30,9600,0
+mcunet-10fps-vww,tensor,123,model/re_lu_9/Relu6;model/batch_normalization_9/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/conv2d_25/Conv2D1,6144,30,31,6144,9600
+mcunet-10fps-vww,tensor,124,model/zero_padding2d_14/Pad,6144,31,32,6144,0
+mcunet-10fps-vww,tensor,125,model/conv2d_9/BiasAdd;model/conv2d_11/Conv2D;model/conv2d_9/Conv2D;model/conv2d_9/BiasAdd/ReadVariableOp,1536,32,33,1536,9088
+mcunet-10fps-vww,tensor,126,model/add_1/add,1536,33,40,1536,19072
+mcunet-10fps-vww,tensor,127,model/zero_padding2d_15/Pad,1536,34,35,1536,2944
+mcunet-10fps-vww,tensor,128,model/re_lu_10/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_10/Conv2D1,6144,35,36,6144,9600
+mcunet-10fps-vww,tensor,129,model/zero_padding2d_16/Pad,9600,36,37,9600,0
+mcunet-10fps-vww,tensor,130,model/re_lu_11/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/conv2d_25/Conv2D1,6144,37,38,6144,9600
+mcunet-10fps-vww,tensor,131,model/zero_padding2d_17/Pad,6144,38,39,6144,0
+mcunet-10fps-vww,tensor,132,model/conv2d_11/BiasAdd;model/conv2d_11/Conv2D;model/conv2d_11/BiasAdd/ReadVariableOp,1536,39,40,1536,9088
+mcunet-10fps-vww,tensor,133,model/add_2/add,1536,40,41,1536,0
+mcunet-10fps-vww,tensor,134,model/zero_padding2d_18/Pad,1536,41,42,1536,3520
+mcunet-10fps-vww,tensor,135,model/re_lu_12/Relu6;model/batch_normalization_12/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_12/Conv2D1,7680,42,43,7680,12000
+mcunet-10fps-vww,tensor,136,model/zero_padding2d_19/Pad,12000,43,44,12000,0
+mcunet-10fps-vww,tensor,137,model/re_lu_13/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd;model/depthwise_conv2d_9/depthwise1,1920,44,45,1920,20160
+mcunet-10fps-vww,tensor,138,model/zero_padding2d_20/Pad,1920,45,46,1920,3904
+mcunet-10fps-vww,tensor,139,model/conv2d_13/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_13/Conv2D;model/conv2d_13/BiasAdd/ReadVariableOp,640,46,53,640,13696
+mcunet-10fps-vww,tensor,140,model/zero_padding2d_21/Pad,640,47,48,640,4864
+mcunet-10fps-vww,tensor,141,model/re_lu_14/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/conv2d_27/Conv2D;model/conv2d_14/Conv2D1,2560,48,49,2560,5760
+mcunet-10fps-vww,tensor,142,model/zero_padding2d_22/Pad,5760,49,50,5760,0
+mcunet-10fps-vww,tensor,143,model/re_lu_15/Relu6;model/batch_normalization_15/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd;model/conv2d_27/Conv2D1,2560,50,51,2560,11136
+mcunet-10fps-vww,tensor,144,model/zero_padding2d_23/Pad,2560,51,52,2560,4864
+mcunet-10fps-vww,tensor,145,model/conv2d_15/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_15/Conv2D;model/conv2d_15/BiasAdd/ReadVariableOp,640,52,53,640,7424
+mcunet-10fps-vww,tensor,146,model/add_3/add,640,53,60,640,49712
+mcunet-10fps-vww,tensor,147,model/zero_padding2d_24/Pad,640,54,55,640,5824
+mcunet-10fps-vww,tensor,148,model/re_lu_16/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_16/Conv2D1,1920,55,56,1920,3904
+mcunet-10fps-vww,tensor,149,model/zero_padding2d_25/Pad,12000,56,57,12000,35792
+mcunet-10fps-vww,tensor,150,model/re_lu_17/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd;model/depthwise_conv2d_9/depthwise1,1920,57,58,1920,47792
+mcunet-10fps-vww,tensor,151,model/zero_padding2d_26/Pad,1920,58,59,1920,3904
+mcunet-10fps-vww,tensor,152,model/conv2d_17/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_17/BiasAdd/ReadVariableOp,640,59,60,640,5824
+mcunet-10fps-vww,tensor,153,model/add_4/add,640,60,61,640,0
+mcunet-10fps-vww,tensor,154,model/zero_padding2d_27/Pad,640,61,62,640,5824
+mcunet-10fps-vww,tensor,155,model/re_lu_18/Relu6;model/batch_normalization_18/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_18/Conv2D1,1920,62,63,1920,3904
+mcunet-10fps-vww,tensor,156,model/zero_padding2d_28/Pad,4320,63,64,4320,6624
+mcunet-10fps-vww,tensor,157,model/re_lu_19/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd1,1920,64,65,1920,10944
+mcunet-10fps-vww,tensor,158,model/zero_padding2d_29/Pad,1920,65,66,1920,4096
+mcunet-10fps-vww,tensor,159,model/conv2d_19/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_19/Conv2D;model/conv2d_19/BiasAdd/ReadVariableOp,768,66,73,768,16416
+mcunet-10fps-vww,tensor,160,model/zero_padding2d_30/Pad,768,67,68,768,5824
+mcunet-10fps-vww,tensor,161,model/re_lu_20/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_20/Conv2D1,3072,68,69,3072,6912
+mcunet-10fps-vww,tensor,162,model/zero_padding2d_31/Pad,6912,69,70,6912,0
+mcunet-10fps-vww,tensor,163,model/re_lu_21/Relu6;model/batch_normalization_21/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,3072,70,71,3072,13344
+mcunet-10fps-vww,tensor,164,model/zero_padding2d_32/Pad,3072,71,72,3072,5824
+mcunet-10fps-vww,tensor,165,model/conv2d_21/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_21/BiasAdd/ReadVariableOp,768,72,73,768,8896
+mcunet-10fps-vww,tensor,166,model/add_5/add,768,73,74,768,0
+mcunet-10fps-vww,tensor,167,model/zero_padding2d_33/Pad,768,74,75,768,10816
+mcunet-10fps-vww,tensor,168,model/re_lu_22/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/depthwise_conv2d_11/depthwise;model/conv2d_22/Conv2D1,3840,75,76,3840,6976
+mcunet-10fps-vww,tensor,169,model/zero_padding2d_34/Pad,24000,76,77,24000,57152
+mcunet-10fps-vww,tensor,170,model/re_lu_23/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd1,960,77,78,960,81152
+mcunet-10fps-vww,tensor,171,model/zero_padding2d_35/Pad,960,78,79,960,8128
+mcunet-10fps-vww,tensor,172,model/conv2d_23/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_23/Conv2D;model/conv2d_23/BiasAdd/ReadVariableOp,384,79,86,384,42800
+mcunet-10fps-vww,tensor,173,model/zero_padding2d_36/Pad,384,80,81,384,26432
+mcunet-10fps-vww,tensor,174,model/re_lu_24/Relu6;model/batch_normalization_24/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_24/Conv2D1,1920,81,82,1920,40880
+mcunet-10fps-vww,tensor,175,model/zero_padding2d_37/Pad,17280,82,83,17280,23600
+mcunet-10fps-vww,tensor,176,model/re_lu_25/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd1,1920,83,84,1920,40880
+mcunet-10fps-vww,tensor,177,model/zero_padding2d_38/Pad,1920,84,85,1920,29504
+mcunet-10fps-vww,tensor,178,model/conv2d_25/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_25/BiasAdd/ReadVariableOp,384,85,86,384,31424
+mcunet-10fps-vww,tensor,179,model/add_6/add,384,86,87,384,0
+mcunet-10fps-vww,tensor,180,model/zero_padding2d_39/Pad,384,87,88,384,26432
+mcunet-10fps-vww,tensor,181,model/re_lu_26/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_26/Conv2D1,1536,88,89,1536,24896
+mcunet-10fps-vww,tensor,182,model/zero_padding2d_40/Pad,24576,89,90,24576,80672
+mcunet-10fps-vww,tensor,183,model/re_lu_27/Relu6;model/batch_normalization_27/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,1536,90,91,1536,105248
+mcunet-10fps-vww,tensor,184,model/zero_padding2d_41/Pad,1536,91,92,1536,28224
+mcunet-10fps-vww,tensor,185,model/conv2d_27/BiasAdd;model/conv2d_27/Conv2D;model/conv2d_27/BiasAdd/ReadVariableOp,640,92,93,640,29760
+mcunet-10fps-vww,tensor,186,model/average_pooling2d/AvgPool,160,93,94,160,3952
+mcunet-10fps-vww,tensor,187,model/conv2d_28/BiasAdd;model/conv2d_28/Conv2D;model/conv2d_28/BiasAdd/ReadVariableOp,2,94,98,16,4112
+mcunet-10fps-vww,tensor,188,model/reshape/Shape,16,95,96,16,0
+mcunet-10fps-vww,tensor,189,model/reshape/strided_slice,4,96,97,16,16
+mcunet-10fps-vww,tensor,190,model/reshape/Reshape/shape,8,97,98,16,0
+mcunet-10fps-vww,tensor,191,StatefulPartitionedCall:01,2,98,99,16,16
+mcunet-10fps-vww,tensor,192,StatefulPartitionedCall:0,2,99,99,16,0
+mcunet-10fps-vww,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,13072
+mcunet-10fps-vww,scratch,1,scratch paso 5 DEPTHWISE_CONV_2D #0,1072,5,5,1072,34880
+mcunet-10fps-vww,scratch,2,scratch paso 7 CONV_2D #0,640,7,7,640,24576
+mcunet-10fps-vww,scratch,3,scratch paso 9 CONV_2D #0,1408,9,9,1408,8192
+mcunet-10fps-vww,scratch,4,scratch paso 11 DEPTHWISE_CONV_2D #0,2640,11,11,2640,74496
+mcunet-10fps-vww,scratch,5,scratch paso 13 CONV_2D #0,1600,13,13,1600,12288
+mcunet-10fps-vww,scratch,6,scratch paso 15 CONV_2D #0,1984,15,15,1984,4096
+mcunet-10fps-vww,scratch,7,scratch paso 17 DEPTHWISE_CONV_2D #0,2400,17,17,2400,41216
+mcunet-10fps-vww,scratch,8,scratch paso 19 CONV_2D #0,1984,19,19,1984,20480
+mcunet-10fps-vww,scratch,9,scratch paso 22 CONV_2D #0,2368,22,22,2368,4096
+mcunet-10fps-vww,scratch,10,scratch paso 24 DEPTHWISE_CONV_2D #0,2800,24,24,2800,31040
+mcunet-10fps-vww,scratch,11,scratch paso 26 CONV_2D #0,2560,26,26,2560,5120
+mcunet-10fps-vww,scratch,12,scratch paso 28 CONV_2D #0,2944,28,28,2944,0
+mcunet-10fps-vww,scratch,13,scratch paso 30 DEPTHWISE_CONV_2D #0,3328,30,30,3328,15744
+mcunet-10fps-vww,scratch,14,scratch paso 32 CONV_2D #0,2944,32,32,2944,6144
+mcunet-10fps-vww,scratch,15,scratch paso 35 CONV_2D #0,2944,35,35,2944,0
+mcunet-10fps-vww,scratch,16,scratch paso 37 DEPTHWISE_CONV_2D #0,3328,37,37,3328,15744
+mcunet-10fps-vww,scratch,17,scratch paso 39 CONV_2D #0,2944,39,39,2944,6144
+mcunet-10fps-vww,scratch,18,scratch paso 42 CONV_2D #0,3520,42,42,3520,0
+mcunet-10fps-vww,scratch,19,scratch paso 44 DEPTHWISE_CONV_2D #0,8160,44,44,8160,12000
+mcunet-10fps-vww,scratch,20,scratch paso 46 CONV_2D #0,3904,46,46,3904,0
+mcunet-10fps-vww,scratch,21,scratch paso 48 CONV_2D #0,4864,48,48,4864,0
+mcunet-10fps-vww,scratch,22,scratch paso 50 DEPTHWISE_CONV_2D #0,5376,50,50,5376,5760
+mcunet-10fps-vww,scratch,23,scratch paso 52 CONV_2D #0,4864,52,52,4864,0
+mcunet-10fps-vww,scratch,24,scratch paso 55 CONV_2D #0,3904,55,55,3904,0
+mcunet-10fps-vww,scratch,25,scratch paso 57 DEPTHWISE_CONV_2D #0,35792,57,57,35792,0
+mcunet-10fps-vww,scratch,26,scratch paso 59 CONV_2D #0,3904,59,59,3904,0
+mcunet-10fps-vww,scratch,27,scratch paso 62 CONV_2D #0,3904,62,62,3904,0
+mcunet-10fps-vww,scratch,28,scratch paso 64 DEPTHWISE_CONV_2D #0,6624,64,64,6624,0
+mcunet-10fps-vww,scratch,29,scratch paso 66 CONV_2D #0,4096,66,66,4096,0
+mcunet-10fps-vww,scratch,30,scratch paso 68 CONV_2D #0,5824,68,68,5824,0
+mcunet-10fps-vww,scratch,31,scratch paso 70 DEPTHWISE_CONV_2D #0,6432,70,70,6432,6912
+mcunet-10fps-vww,scratch,32,scratch paso 72 CONV_2D #0,5824,72,72,5824,0
+mcunet-10fps-vww,scratch,33,scratch paso 75 CONV_2D #0,6976,75,75,6976,0
+mcunet-10fps-vww,scratch,34,scratch paso 77 DEPTHWISE_CONV_2D #0,57152,77,77,57152,0
+mcunet-10fps-vww,scratch,35,scratch paso 79 CONV_2D #0,8128,79,79,8128,0
+mcunet-10fps-vww,scratch,36,scratch paso 81 CONV_2D #0,26432,81,81,26432,0
+mcunet-10fps-vww,scratch,37,scratch paso 83 DEPTHWISE_CONV_2D #0,23600,83,83,23600,0
+mcunet-10fps-vww,scratch,38,scratch paso 85 CONV_2D #0,29504,85,85,29504,0
+mcunet-10fps-vww,scratch,39,scratch paso 88 CONV_2D #0,24896,88,88,24896,0
+mcunet-10fps-vww,scratch,40,scratch paso 90 DEPTHWISE_CONV_2D #0,80672,90,90,80672,0
+mcunet-10fps-vww,scratch,41,scratch paso 92 CONV_2D #0,28224,92,92,28224,0
+mcunet-10fps-vww,scratch,42,scratch paso 94 CONV_2D #0,3952,94,94,3952,0
+mcunet-5fps-vww,tensor,0,serving_default_input_1:0,19200,0,1,19200,0
+mcunet-5fps-vww,tensor,100,tfl.quantize,19200,1,2,19200,20176
+mcunet-5fps-vww,tensor,101,model/zero_padding2d/Pad,20172,2,3,20176,0
+mcunet-5fps-vww,tensor,102,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d_7/Conv2D;model/conv2d/Conv2D1,25600,3,4,25600,28224
+mcunet-5fps-vww,tensor,103,model/zero_padding2d_1/Pad,28224,4,5,28224,0
+mcunet-5fps-vww,tensor,104,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd;model/conv2d_7/Conv2D1,25600,5,6,25600,28224
+mcunet-5fps-vww,tensor,105,model/zero_padding2d_2/Pad,25600,6,7,25600,0
+mcunet-5fps-vww,tensor,106,model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D;model/conv2d_1/BiasAdd/ReadVariableOp,12800,7,8,12800,25600
+mcunet-5fps-vww,tensor,107,model/zero_padding2d_3/Pad,12800,8,9,12800,0
+mcunet-5fps-vww,tensor,108,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_2/Conv2D1,76800,9,10,76800,84672
+mcunet-5fps-vww,tensor,109,model/zero_padding2d_4/Pad,84672,10,11,84672,0
+mcunet-5fps-vww,tensor,110,model/re_lu_3/Relu6;model/batch_normalization_3/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd;model/conv2d_21/Conv2D1,19200,11,12,19200,84672
+mcunet-5fps-vww,tensor,111,model/zero_padding2d_5/Pad,19200,12,13,19200,0
+mcunet-5fps-vww,tensor,112,model/conv2d_3/BiasAdd;model/conv2d_7/Conv2D;model/conv2d_3/Conv2D;model/conv2d_3/BiasAdd/ReadVariableOp,6400,13,20,6400,48832
+mcunet-5fps-vww,tensor,113,model/zero_padding2d_6/Pad,6400,14,15,6400,0
+mcunet-5fps-vww,tensor,114,model/re_lu_4/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_4/Conv2D1,19200,15,16,19200,23232
+mcunet-5fps-vww,tensor,115,model/zero_padding2d_7/Pad,23232,16,17,23232,0
+mcunet-5fps-vww,tensor,116,model/re_lu_5/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd;model/conv2d_21/Conv2D1,19200,17,18,19200,23232
+mcunet-5fps-vww,tensor,117,model/zero_padding2d_8/Pad,19200,18,19,19200,0
+mcunet-5fps-vww,tensor,118,model/conv2d_5/BiasAdd;model/conv2d_7/Conv2D;model/conv2d_5/Conv2D;model/conv2d_5/BiasAdd/ReadVariableOp,6400,19,20,6400,19200
+mcunet-5fps-vww,tensor,119,model/add/add,6400,20,27,6400,42432
+mcunet-5fps-vww,tensor,120,model/zero_padding2d_9/Pad,6400,21,22,6400,0
+mcunet-5fps-vww,tensor,121,model/re_lu_6/Relu6;model/batch_normalization_6/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_6/Conv2D1,19200,22,23,19200,23232
+mcunet-5fps-vww,tensor,122,model/zero_padding2d_10/Pad,23232,23,24,23232,0
+mcunet-5fps-vww,tensor,123,model/re_lu_7/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd;model/conv2d_21/Conv2D1,19200,24,25,19200,23232
+mcunet-5fps-vww,tensor,124,model/zero_padding2d_11/Pad,19200,25,26,19200,0
+mcunet-5fps-vww,tensor,125,model/conv2d_7/BiasAdd;model/conv2d_7/Conv2D;model/conv2d_7/BiasAdd/ReadVariableOp,6400,26,27,6400,19200
+mcunet-5fps-vww,tensor,126,model/add_1/add,6400,27,28,6400,6400
+mcunet-5fps-vww,tensor,127,model/zero_padding2d_12/Pad,6400,28,29,6400,0
+mcunet-5fps-vww,tensor,128,model/re_lu_8/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_8/Conv2D1,19200,29,30,19200,32448
+mcunet-5fps-vww,tensor,129,model/zero_padding2d_13/Pad,32448,30,31,32448,0
+mcunet-5fps-vww,tensor,130,model/re_lu_9/Relu6;model/batch_normalization_9/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/conv2d_21/Conv2D1,4800,31,32,4800,54656
+mcunet-5fps-vww,tensor,131,model/zero_padding2d_14/Pad,4800,32,33,4800,0
+mcunet-5fps-vww,tensor,132,model/conv2d_9/BiasAdd;model/conv2d_13/Conv2D;model/conv2d_9/Conv2D;model/conv2d_9/BiasAdd/ReadVariableOp,2400,33,40,2400,40080
+mcunet-5fps-vww,tensor,133,model/zero_padding2d_15/Pad,2400,34,35,2400,4096
+mcunet-5fps-vww,tensor,134,model/re_lu_10/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/depthwise_conv2d_7/depthwise;model/conv2d_10/Conv2D1,14400,35,36,14400,20736
+mcunet-5fps-vww,tensor,135,model/zero_padding2d_16/Pad,20736,36,37,20736,0
+mcunet-5fps-vww,tensor,136,model/re_lu_11/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/depthwise_conv2d_7/depthwise1,14400,37,38,14400,20736
+mcunet-5fps-vww,tensor,137,model/zero_padding2d_17/Pad,14400,38,39,14400,0
+mcunet-5fps-vww,tensor,138,model/conv2d_11/BiasAdd;model/conv2d_13/Conv2D;model/conv2d_11/Conv2D;model/conv2d_11/BiasAdd/ReadVariableOp,2400,39,40,2400,18496
+mcunet-5fps-vww,tensor,139,model/add_2/add,2400,40,47,2400,50944
+mcunet-5fps-vww,tensor,140,model/zero_padding2d_18/Pad,2400,41,42,2400,3520
+mcunet-5fps-vww,tensor,141,model/re_lu_12/Relu6;model/batch_normalization_12/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_12/Conv2D1,12000,42,43,12000,23520
+mcunet-5fps-vww,tensor,142,model/zero_padding2d_19/Pad,23520,43,44,23520,0
+mcunet-5fps-vww,tensor,143,model/re_lu_13/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd1,12000,44,45,12000,38944
+mcunet-5fps-vww,tensor,144,model/zero_padding2d_20/Pad,12000,45,46,12000,0
+mcunet-5fps-vww,tensor,145,model/conv2d_13/BiasAdd;model/conv2d_13/Conv2D;model/conv2d_13/BiasAdd/ReadVariableOp,2400,46,47,2400,15520
+mcunet-5fps-vww,tensor,146,model/add_3/add,2400,47,48,2400,0
+mcunet-5fps-vww,tensor,147,model/zero_padding2d_21/Pad,2400,48,49,2400,18496
+mcunet-5fps-vww,tensor,148,model/re_lu_14/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/depthwise_conv2d_7/depthwise;model/conv2d_14/Conv2D1,14400,49,50,14400,0
+mcunet-5fps-vww,tensor,149,model/zero_padding2d_22/Pad,36864,50,51,36864,46400
+mcunet-5fps-vww,tensor,150,model/re_lu_15/Relu6;model/batch_normalization_15/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd1,3600,51,52,3600,83264
+mcunet-5fps-vww,tensor,151,model/zero_padding2d_23/Pad,3600,52,53,3600,4480
+mcunet-5fps-vww,tensor,152,model/conv2d_15/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_15/Conv2D;model/conv2d_15/BiasAdd/ReadVariableOp,1000,53,60,1008,95552
+mcunet-5fps-vww,tensor,153,model/zero_padding2d_24/Pad,1000,54,55,1008,12784
+mcunet-5fps-vww,tensor,154,model/re_lu_16/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/depthwise_conv2d_11/depthwise;model/conv2d_16/Conv2D1,6000,55,56,6000,6784
+mcunet-5fps-vww,tensor,155,model/zero_padding2d_25/Pad,29040,56,57,29040,60512
+mcunet-5fps-vww,tensor,156,model/re_lu_17/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd;model/depthwise_conv2d_11/depthwise1,6000,57,58,6000,89552
+mcunet-5fps-vww,tensor,157,model/zero_padding2d_26/Pad,6000,58,59,6000,6784
+mcunet-5fps-vww,tensor,158,model/conv2d_17/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_17/BiasAdd/ReadVariableOp,1000,59,60,1008,12784
+mcunet-5fps-vww,tensor,159,model/add_4/add,1000,60,61,1008,0
+mcunet-5fps-vww,tensor,160,model/zero_padding2d_27/Pad,1000,61,62,1008,6784
+mcunet-5fps-vww,tensor,161,model/re_lu_18/Relu6;model/batch_normalization_18/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/depthwise_conv2d_11/depthwise;model/conv2d_18/Conv2D1,6000,62,63,6000,11760
+mcunet-5fps-vww,tensor,162,model/zero_padding2d_28/Pad,11760,63,64,11760,0
+mcunet-5fps-vww,tensor,163,model/re_lu_19/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd;model/depthwise_conv2d_11/depthwise1,6000,64,65,6000,19792
+mcunet-5fps-vww,tensor,164,model/zero_padding2d_29/Pad,6000,65,66,6000,6976
+mcunet-5fps-vww,tensor,165,model/conv2d_19/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_19/Conv2D;model/conv2d_19/BiasAdd/ReadVariableOp,1200,66,73,1200,20656
+mcunet-5fps-vww,tensor,166,model/zero_padding2d_30/Pad,1200,67,68,1200,5824
+mcunet-5fps-vww,tensor,167,model/re_lu_20/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_20/Conv2D1,4800,68,69,4800,9408
+mcunet-5fps-vww,tensor,168,model/zero_padding2d_31/Pad,9408,69,70,9408,0
+mcunet-5fps-vww,tensor,169,model/re_lu_21/Relu6;model/batch_normalization_21/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,4800,70,71,4800,15856
+mcunet-5fps-vww,tensor,170,model/zero_padding2d_32/Pad,4800,71,72,4800,5824
+mcunet-5fps-vww,tensor,171,model/conv2d_21/BiasAdd;model/conv2d_21/Conv2D;model/conv2d_21/BiasAdd/ReadVariableOp,1200,72,73,1200,10624
+mcunet-5fps-vww,tensor,172,model/add_5/add,1200,73,74,1200,0
+mcunet-5fps-vww,tensor,173,model/zero_padding2d_33/Pad,1200,74,75,1200,6976
+mcunet-5fps-vww,tensor,174,model/re_lu_22/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/depthwise_conv2d_11/depthwise;model/conv2d_22/Conv2D1,6000,75,76,6000,19440
+mcunet-5fps-vww,tensor,175,model/zero_padding2d_34/Pad,19440,76,77,19440,0
+mcunet-5fps-vww,tensor,176,model/re_lu_23/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd1,2160,77,78,2160,31280
+mcunet-5fps-vww,tensor,177,model/zero_padding2d_35/Pad,2160,78,79,2160,8128
+mcunet-5fps-vww,tensor,178,model/conv2d_23/BiasAdd;model/conv2d_27/Conv2D;model/conv2d_23/Conv2D;model/conv2d_23/BiasAdd/ReadVariableOp,864,79,86,864,38144
+mcunet-5fps-vww,tensor,179,model/zero_padding2d_36/Pad,864,80,81,864,26432
+mcunet-5fps-vww,tensor,180,model/re_lu_24/Relu6;model/batch_normalization_24/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_24/Conv2D1,4320,81,82,4320,27936
+mcunet-5fps-vww,tensor,181,model/zero_padding2d_37/Pad,12000,82,83,12000,15936
+mcunet-5fps-vww,tensor,182,model/re_lu_25/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd1,4320,83,84,4320,33824
+mcunet-5fps-vww,tensor,183,model/zero_padding2d_38/Pad,4320,84,85,4320,29504
+mcunet-5fps-vww,tensor,184,model/conv2d_25/BiasAdd;model/conv2d_27/Conv2D;model/conv2d_25/Conv2D;model/conv2d_25/BiasAdd/ReadVariableOp,864,85,86,864,33824
+mcunet-5fps-vww,tensor,185,model/add_6/add,864,86,93,864,31520
+mcunet-5fps-vww,tensor,186,model/zero_padding2d_39/Pad,864,87,88,864,28352
+mcunet-5fps-vww,tensor,187,model/re_lu_26/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_26/Conv2D1,3456,88,89,3456,24896
+mcunet-5fps-vww,tensor,188,model/zero_padding2d_40/Pad,9600,89,90,9600,12768
+mcunet-5fps-vww,tensor,189,model/re_lu_27/Relu6;model/batch_normalization_27/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,3456,90,91,3456,22368
+mcunet-5fps-vww,tensor,190,model/zero_padding2d_41/Pad,3456,91,92,3456,27200
+mcunet-5fps-vww,tensor,191,model/conv2d_27/BiasAdd;model/conv2d_27/Conv2D;model/conv2d_27/BiasAdd/ReadVariableOp,864,92,93,864,30656
+mcunet-5fps-vww,tensor,192,model/add_7/add,864,93,94,864,0
+mcunet-5fps-vww,tensor,193,model/zero_padding2d_42/Pad,864,94,95,864,25952
+mcunet-5fps-vww,tensor,194,model/re_lu_28/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/conv2d_28/BiasAdd/ReadVariableOp;model/conv2d_28/BiasAdd;model/depthwise_conv2d_14/depthwise;model/conv2d_28/Conv2D1,2592,95,96,2592,23360
+mcunet-5fps-vww,tensor,195,model/zero_padding2d_43/Pad,23328,96,97,23328,64544
+mcunet-5fps-vww,tensor,196,model/re_lu_29/Relu6;model/batch_normalization_29/FusedBatchNormV3;model/depthwise_conv2d_14/depthwise;model/depthwise_conv2d_14/BiasAdd/ReadVariableOp;model/depthwise_conv2d_14/BiasAdd1,2592,97,98,2592,87872
+mcunet-5fps-vww,tensor,197,model/zero_padding2d_44/Pad,2592,98,99,2592,25920
+mcunet-5fps-vww,tensor,198,model/conv2d_29/BiasAdd;model/conv2d_29/Conv2D;model/conv2d_29/BiasAdd/ReadVariableOp,1440,99,100,1440,28512
+mcunet-5fps-vww,tensor,199,model/average_pooling2d/AvgPool,160,100,101,160,3952
+mcunet-5fps-vww,tensor,200,model/conv2d_30/BiasAdd;model/conv2d_30/Conv2D;model/conv2d_30/BiasAdd/ReadVariableOp,2,101,105,16,4112
+mcunet-5fps-vww,tensor,201,model/reshape/Shape,16,102,103,16,0
+mcunet-5fps-vww,tensor,202,model/reshape/strided_slice,4,103,104,16,16
+mcunet-5fps-vww,tensor,203,model/reshape/Reshape/shape,8,104,105,16,0
+mcunet-5fps-vww,tensor,204,StatefulPartitionedCall:01,2,105,106,16,16
+mcunet-5fps-vww,tensor,205,StatefulPartitionedCall:0,2,106,106,16,0
+mcunet-5fps-vww,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,20176
+mcunet-5fps-vww,scratch,1,scratch paso 5 DEPTHWISE_CONV_2D #0,1200,5,5,1200,53824
+mcunet-5fps-vww,scratch,2,scratch paso 7 CONV_2D #0,640,7,7,640,38400
+mcunet-5fps-vww,scratch,3,scratch paso 9 CONV_2D #0,1408,9,9,1408,12800
+mcunet-5fps-vww,scratch,4,scratch paso 11 DEPTHWISE_CONV_2D #0,1936,11,11,1936,103872
+mcunet-5fps-vww,scratch,5,scratch paso 13 CONV_2D #0,1600,13,13,1600,19200
+mcunet-5fps-vww,scratch,6,scratch paso 15 CONV_2D #0,1600,15,15,1600,6400
+mcunet-5fps-vww,scratch,7,scratch paso 17 DEPTHWISE_CONV_2D #0,1936,17,17,1936,42432
+mcunet-5fps-vww,scratch,8,scratch paso 19 CONV_2D #0,1600,19,19,1600,25600
+mcunet-5fps-vww,scratch,9,scratch paso 22 CONV_2D #0,1600,22,22,1600,6400
+mcunet-5fps-vww,scratch,10,scratch paso 24 DEPTHWISE_CONV_2D #0,1936,24,24,1936,48832
+mcunet-5fps-vww,scratch,11,scratch paso 26 CONV_2D #0,1600,26,26,1600,25600
+mcunet-5fps-vww,scratch,12,scratch paso 29 CONV_2D #0,1600,29,29,1600,6400
+mcunet-5fps-vww,scratch,13,scratch paso 31 DEPTHWISE_CONV_2D #0,22208,31,31,22208,32448
+mcunet-5fps-vww,scratch,14,scratch paso 33 CONV_2D #0,1792,33,33,1792,4800
+mcunet-5fps-vww,scratch,15,scratch paso 35 CONV_2D #0,4096,35,35,4096,0
+mcunet-5fps-vww,scratch,16,scratch paso 37 DEPTHWISE_CONV_2D #0,4944,37,37,4944,35136
+mcunet-5fps-vww,scratch,17,scratch paso 39 CONV_2D #0,4096,39,39,4096,14400
+mcunet-5fps-vww,scratch,18,scratch paso 42 CONV_2D #0,3520,42,42,3520,0
+mcunet-5fps-vww,scratch,19,scratch paso 44 DEPTHWISE_CONV_2D #0,15424,44,44,15424,23520
+mcunet-5fps-vww,scratch,20,scratch paso 46 CONV_2D #0,3520,46,46,3520,12000
+mcunet-5fps-vww,scratch,21,scratch paso 49 CONV_2D #0,4096,49,49,4096,14400
+mcunet-5fps-vww,scratch,22,scratch paso 51 DEPTHWISE_CONV_2D #0,46400,51,51,46400,0
+mcunet-5fps-vww,scratch,23,scratch paso 53 CONV_2D #0,4480,53,53,4480,0
+mcunet-5fps-vww,scratch,24,scratch paso 55 CONV_2D #0,6784,55,55,6784,0
+mcunet-5fps-vww,scratch,25,scratch paso 57 DEPTHWISE_CONV_2D #0,60512,57,57,60512,0
+mcunet-5fps-vww,scratch,26,scratch paso 59 CONV_2D #0,6784,59,59,6784,0
+mcunet-5fps-vww,scratch,27,scratch paso 62 CONV_2D #0,6784,62,62,6784,0
+mcunet-5fps-vww,scratch,28,scratch paso 64 DEPTHWISE_CONV_2D #0,8032,64,64,8032,11760
+mcunet-5fps-vww,scratch,29,scratch paso 66 CONV_2D #0,6976,66,66,6976,0
+mcunet-5fps-vww,scratch,30,scratch paso 68 CONV_2D #0,5824,68,68,5824,0
+mcunet-5fps-vww,scratch,31,scratch paso 70 DEPTHWISE_CONV_2D #0,6448,70,70,6448,9408
+mcunet-5fps-vww,scratch,32,scratch paso 72 CONV_2D #0,5824,72,72,5824,0
+mcunet-5fps-vww,scratch,33,scratch paso 75 CONV_2D #0,6976,75,75,6976,0
+mcunet-5fps-vww,scratch,34,scratch paso 77 DEPTHWISE_CONV_2D #0,11840,77,77,11840,19440
+mcunet-5fps-vww,scratch,35,scratch paso 79 CONV_2D #0,8128,79,79,8128,0
+mcunet-5fps-vww,scratch,36,scratch paso 81 CONV_2D #0,26432,81,81,26432,0
+mcunet-5fps-vww,scratch,37,scratch paso 83 DEPTHWISE_CONV_2D #0,15936,83,83,15936,0
+mcunet-5fps-vww,scratch,38,scratch paso 85 CONV_2D #0,29504,85,85,29504,0
+mcunet-5fps-vww,scratch,39,scratch paso 88 CONV_2D #0,24896,88,88,24896,0
+mcunet-5fps-vww,scratch,40,scratch paso 90 DEPTHWISE_CONV_2D #0,12768,90,90,12768,0
+mcunet-5fps-vww,scratch,41,scratch paso 92 CONV_2D #0,27200,92,92,27200,0
+mcunet-5fps-vww,scratch,42,scratch paso 95 CONV_2D #0,23360,95,95,23360,0
+mcunet-5fps-vww,scratch,43,scratch paso 97 DEPTHWISE_CONV_2D #0,64544,97,97,64544,0
+mcunet-5fps-vww,scratch,44,scratch paso 99 CONV_2D #0,25920,99,99,25920,0
+mcunet-5fps-vww,scratch,45,scratch paso 101 CONV_2D #0,3952,101,101,3952,0
+mcunet-320kb-1mb-vww,tensor,0,serving_default_input_1:0,62208,0,1,62208,0
+mcunet-320kb-1mb-vww,tensor,142,tfl.quantize,62208,1,2,62208,63952
+mcunet-320kb-1mb-vww,tensor,143,model/zero_padding2d/Pad,63948,2,3,63952,0
+mcunet-320kb-1mb-vww,tensor,144,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d_9/Conv2D;model/conv2d/Conv2D1,82944,3,4,82944,87616
+mcunet-320kb-1mb-vww,tensor,145,model/zero_padding2d_1/Pad,87616,4,5,87616,0
+mcunet-320kb-1mb-vww,tensor,146,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd;model/conv2d_9/Conv2D1,82944,5,6,82944,87616
+mcunet-320kb-1mb-vww,tensor,147,model/zero_padding2d_2/Pad,82944,6,7,82944,0
+mcunet-320kb-1mb-vww,tensor,148,model/conv2d_1/BiasAdd;model/conv2d_1/Conv2D;model/conv2d_1/BiasAdd/ReadVariableOp,41472,7,8,41472,82944
+mcunet-320kb-1mb-vww,tensor,149,model/zero_padding2d_3/Pad,41472,8,9,41472,0
+mcunet-320kb-1mb-vww,tensor,150,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_2/Conv2D1,124416,9,10,124416,131424
+mcunet-320kb-1mb-vww,tensor,151,model/zero_padding2d_4/Pad,131424,10,11,131424,0
+mcunet-320kb-1mb-vww,tensor,152,model/re_lu_3/Relu6;model/batch_normalization_3/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd;model/conv2d_17/Conv2D1,31104,11,12,31104,131424
+mcunet-320kb-1mb-vww,tensor,153,model/zero_padding2d_5/Pad,31104,12,13,31104,0
+mcunet-320kb-1mb-vww,tensor,154,model/conv2d_3/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_3/Conv2D;model/conv2d_3/BiasAdd/ReadVariableOp,20736,13,20,20736,219200
+mcunet-320kb-1mb-vww,tensor,155,model/zero_padding2d_6/Pad,20736,14,15,20736,0
+mcunet-320kb-1mb-vww,tensor,156,model/re_lu_4/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/depthwise_conv2d_5/depthwise;model/conv2d_4/Conv2D1,103680,15,16,103680,115520
+mcunet-320kb-1mb-vww,tensor,157,model/zero_padding2d_7/Pad,115520,16,17,115520,0
+mcunet-320kb-1mb-vww,tensor,158,model/re_lu_5/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd;model/depthwise_conv2d_5/depthwise1,103680,17,18,103680,115520
+mcunet-320kb-1mb-vww,tensor,159,model/zero_padding2d_8/Pad,103680,18,19,103680,0
+mcunet-320kb-1mb-vww,tensor,160,model/conv2d_5/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_5/Conv2D;model/conv2d_5/BiasAdd/ReadVariableOp,20736,19,20,20736,103680
+mcunet-320kb-1mb-vww,tensor,161,model/add/add,20736,20,27,20736,278016
+mcunet-320kb-1mb-vww,tensor,162,model/zero_padding2d_9/Pad,20736,21,22,20736,0
+mcunet-320kb-1mb-vww,tensor,163,model/re_lu_6/Relu6;model/batch_normalization_6/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_6/Conv2D1,124416,22,23,124416,153600
+mcunet-320kb-1mb-vww,tensor,164,model/zero_padding2d_10/Pad,153600,23,24,153600,0
+mcunet-320kb-1mb-vww,tensor,165,model/re_lu_7/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd;model/conv2d_41/Conv2D1,124416,24,25,124416,153600
+mcunet-320kb-1mb-vww,tensor,166,model/zero_padding2d_11/Pad,124416,25,26,124416,0
+mcunet-320kb-1mb-vww,tensor,167,model/conv2d_7/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_7/Conv2D;model/conv2d_7/BiasAdd/ReadVariableOp,20736,26,27,20736,152256
+mcunet-320kb-1mb-vww,tensor,168,model/add_1/add,20736,27,34,20736,131520
+mcunet-320kb-1mb-vww,tensor,169,model/zero_padding2d_12/Pad,20736,28,29,20736,0
+mcunet-320kb-1mb-vww,tensor,170,model/re_lu_8/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_33/Conv2D;model/conv2d_8/Conv2D1,62208,29,30,62208,69312
+mcunet-320kb-1mb-vww,tensor,171,model/zero_padding2d_13/Pad,69312,30,31,69312,0
+mcunet-320kb-1mb-vww,tensor,172,model/re_lu_9/Relu6;model/batch_normalization_9/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/conv2d_33/Conv2D1,62208,31,32,62208,69312
+mcunet-320kb-1mb-vww,tensor,173,model/zero_padding2d_14/Pad,62208,32,33,62208,0
+mcunet-320kb-1mb-vww,tensor,174,model/conv2d_9/BiasAdd;model/conv2d_9/Conv2D;model/conv2d_9/BiasAdd/ReadVariableOp,20736,33,34,20736,62208
+mcunet-320kb-1mb-vww,tensor,175,model/add_2/add,20736,34,35,20736,20736
+mcunet-320kb-1mb-vww,tensor,176,model/zero_padding2d_15/Pad,20736,35,36,20736,0
+mcunet-320kb-1mb-vww,tensor,177,model/re_lu_10/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/depthwise_conv2d_5/depthwise;model/conv2d_10/Conv2D1,103680,36,37,103680,141120
+mcunet-320kb-1mb-vww,tensor,178,model/zero_padding2d_16/Pad,141120,37,38,141120,0
+mcunet-320kb-1mb-vww,tensor,179,model/re_lu_11/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd1,25920,38,39,25920,196032
+mcunet-320kb-1mb-vww,tensor,180,model/zero_padding2d_17/Pad,25920,39,40,25920,0
+mcunet-320kb-1mb-vww,tensor,181,model/conv2d_11/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_11/Conv2D;model/conv2d_11/BiasAdd/ReadVariableOp,7776,40,47,7776,77568
+mcunet-320kb-1mb-vww,tensor,182,model/zero_padding2d_18/Pad,7776,41,42,7776,0
+mcunet-320kb-1mb-vww,tensor,183,model/re_lu_12/Relu6;model/batch_normalization_12/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_12/Conv2D1,31104,42,43,31104,46464
+mcunet-320kb-1mb-vww,tensor,184,model/zero_padding2d_19/Pad,46464,43,44,46464,0
+mcunet-320kb-1mb-vww,tensor,185,model/re_lu_13/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd;model/conv2d_41/Conv2D1,31104,44,45,31104,46464
+mcunet-320kb-1mb-vww,tensor,186,model/zero_padding2d_20/Pad,31104,45,46,31104,0
+mcunet-320kb-1mb-vww,tensor,187,model/conv2d_13/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_13/Conv2D;model/conv2d_13/BiasAdd/ReadVariableOp,7776,46,47,7776,31104
+mcunet-320kb-1mb-vww,tensor,188,model/add_3/add,7776,47,54,7776,69504
+mcunet-320kb-1mb-vww,tensor,189,model/zero_padding2d_21/Pad,7776,48,49,7776,0
+mcunet-320kb-1mb-vww,tensor,190,model/re_lu_14/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_14/Conv2D1,31104,49,50,31104,38400
+mcunet-320kb-1mb-vww,tensor,191,model/zero_padding2d_22/Pad,38400,50,51,38400,0
+mcunet-320kb-1mb-vww,tensor,192,model/re_lu_15/Relu6;model/batch_normalization_15/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd;model/conv2d_41/Conv2D1,31104,51,52,31104,38400
+mcunet-320kb-1mb-vww,tensor,193,model/zero_padding2d_23/Pad,31104,52,53,31104,0
+mcunet-320kb-1mb-vww,tensor,194,model/conv2d_15/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_15/Conv2D;model/conv2d_15/BiasAdd/ReadVariableOp,7776,53,54,7776,31104
+mcunet-320kb-1mb-vww,tensor,195,model/add_4/add,7776,54,61,7776,192128
+mcunet-320kb-1mb-vww,tensor,196,model/zero_padding2d_24/Pad,7776,55,56,7776,0
+mcunet-320kb-1mb-vww,tensor,197,model/re_lu_16/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_16/Conv2D1,46656,56,57,46656,82944
+mcunet-320kb-1mb-vww,tensor,198,model/zero_padding2d_25/Pad,82944,57,58,82944,0
+mcunet-320kb-1mb-vww,tensor,199,model/re_lu_17/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd;model/depthwise_conv2d_16/depthwise1,46656,58,59,46656,145472
+mcunet-320kb-1mb-vww,tensor,200,model/zero_padding2d_26/Pad,46656,59,60,46656,0
+mcunet-320kb-1mb-vww,tensor,201,model/conv2d_17/BiasAdd;model/conv2d_17/Conv2D;model/conv2d_17/BiasAdd/ReadVariableOp,7776,60,61,7776,46656
+mcunet-320kb-1mb-vww,tensor,202,model/add_5/add,7776,61,62,7776,7776
+mcunet-320kb-1mb-vww,tensor,203,model/zero_padding2d_27/Pad,7776,62,63,7776,0
+mcunet-320kb-1mb-vww,tensor,204,model/re_lu_18/Relu6;model/batch_normalization_18/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_18/Conv2D1,46656,63,64,46656,57600
+mcunet-320kb-1mb-vww,tensor,205,model/zero_padding2d_28/Pad,57600,64,65,57600,0
+mcunet-320kb-1mb-vww,tensor,206,model/re_lu_19/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd;model/depthwise_conv2d_16/depthwise1,11664,65,66,11664,57600
+mcunet-320kb-1mb-vww,tensor,207,model/zero_padding2d_29/Pad,11664,66,67,11664,0
+mcunet-320kb-1mb-vww,tensor,208,model/conv2d_19/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_19/Conv2D;model/conv2d_19/BiasAdd/ReadVariableOp,3240,67,74,3248,147392
+mcunet-320kb-1mb-vww,tensor,209,model/zero_padding2d_30/Pad,3240,68,69,3248,26224
+mcunet-320kb-1mb-vww,tensor,210,model/re_lu_20/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_20/Conv2D1,19440,69,70,19440,0
+mcunet-320kb-1mb-vww,tensor,211,model/zero_padding2d_31/Pad,54000,70,71,54000,73952
+mcunet-320kb-1mb-vww,tensor,212,model/re_lu_21/Relu6;model/batch_normalization_21/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,19440,71,72,19440,127952
+mcunet-320kb-1mb-vww,tensor,213,model/zero_padding2d_32/Pad,19440,72,73,19440,0
+mcunet-320kb-1mb-vww,tensor,214,model/conv2d_21/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_21/Conv2D;model/conv2d_21/BiasAdd/ReadVariableOp,3240,73,74,3248,26224
+mcunet-320kb-1mb-vww,tensor,215,model/add_6/add,3240,74,81,3248,48016
+mcunet-320kb-1mb-vww,tensor,216,model/zero_padding2d_33/Pad,3240,75,76,3248,4864
+mcunet-320kb-1mb-vww,tensor,217,model/re_lu_22/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/conv2d_43/Conv2D;model/conv2d_22/Conv2D1,12960,76,77,12960,27040
+mcunet-320kb-1mb-vww,tensor,218,model/zero_padding2d_34/Pad,27040,77,78,27040,0
+mcunet-320kb-1mb-vww,tensor,219,model/re_lu_23/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd;model/conv2d_43/Conv2D1,12960,78,79,12960,27040
+mcunet-320kb-1mb-vww,tensor,220,model/zero_padding2d_35/Pad,12960,79,80,12960,0
+mcunet-320kb-1mb-vww,tensor,221,model/conv2d_23/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_23/Conv2D;model/conv2d_23/BiasAdd/ReadVariableOp,3240,80,81,3248,17824
+mcunet-320kb-1mb-vww,tensor,222,model/add_7/add,3240,81,88,3248,54320
+mcunet-320kb-1mb-vww,tensor,223,model/zero_padding2d_36/Pad,3240,82,83,3248,5824
+mcunet-320kb-1mb-vww,tensor,224,model/re_lu_24/Relu6;model/batch_normalization_24/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_24/Conv2D1,16200,83,84,16208,24208
+mcunet-320kb-1mb-vww,tensor,225,model/zero_padding2d_37/Pad,24200,84,85,24208,0
+mcunet-320kb-1mb-vww,tensor,226,model/re_lu_25/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd;model/depthwise_conv2d_13/depthwise1,16200,85,86,16208,24208
+mcunet-320kb-1mb-vww,tensor,227,model/zero_padding2d_38/Pad,16200,86,87,16208,0
+mcunet-320kb-1mb-vww,tensor,228,model/conv2d_25/BiasAdd;model/conv2d_25/Conv2D;model/conv2d_25/BiasAdd/ReadVariableOp,3240,87,88,3248,22032
+mcunet-320kb-1mb-vww,tensor,229,model/add_8/add,3240,88,89,3248,0
+mcunet-320kb-1mb-vww,tensor,230,model/zero_padding2d_39/Pad,3240,89,90,3248,5824
+mcunet-320kb-1mb-vww,tensor,231,model/re_lu_26/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_26/Conv2D1,16200,90,91,16208,33808
+mcunet-320kb-1mb-vww,tensor,232,model/zero_padding2d_40/Pad,33800,91,92,33808,0
+mcunet-320kb-1mb-vww,tensor,233,model/re_lu_27/Relu6;model/batch_normalization_27/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,16200,92,93,16208,57696
+mcunet-320kb-1mb-vww,tensor,234,model/zero_padding2d_41/Pad,16200,93,94,16208,0
+mcunet-320kb-1mb-vww,tensor,235,model/conv2d_27/BiasAdd;model/conv2d_33/Conv2D;model/conv2d_27/Conv2D;model/conv2d_27/BiasAdd/ReadVariableOp,3888,94,101,3888,43232
+mcunet-320kb-1mb-vww,tensor,236,model/zero_padding2d_42/Pad,3888,95,96,3888,4672
+mcunet-320kb-1mb-vww,tensor,237,model/re_lu_28/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/conv2d_28/BiasAdd/ReadVariableOp;model/conv2d_28/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_28/Conv2D1,11664,96,97,11664,24336
+mcunet-320kb-1mb-vww,tensor,238,model/zero_padding2d_43/Pad,24336,97,98,24336,0
+mcunet-320kb-1mb-vww,tensor,239,model/re_lu_29/Relu6;model/batch_normalization_29/FusedBatchNormV3;model/depthwise_conv2d_14/depthwise;model/depthwise_conv2d_14/BiasAdd/ReadVariableOp;model/depthwise_conv2d_14/BiasAdd;model/depthwise_conv2d_16/depthwise1,11664,98,99,11664,24336
+mcunet-320kb-1mb-vww,tensor,240,model/zero_padding2d_44/Pad,11664,99,100,11664,0
+mcunet-320kb-1mb-vww,tensor,241,model/conv2d_29/BiasAdd;model/conv2d_33/Conv2D;model/conv2d_29/Conv2D;model/conv2d_29/BiasAdd/ReadVariableOp,3888,100,101,3888,16336
+mcunet-320kb-1mb-vww,tensor,242,model/add_9/add,3888,101,108,3888,47120
+mcunet-320kb-1mb-vww,tensor,243,model/zero_padding2d_45/Pad,3888,102,103,3888,5824
+mcunet-320kb-1mb-vww,tensor,244,model/re_lu_30/Relu6;model/batch_normalization_30/FusedBatchNormV3;model/conv2d_30/BiasAdd/ReadVariableOp;model/conv2d_30/BiasAdd;model/depthwise_conv2d_17/depthwise;model/conv2d_30/Conv2D1,15552,103,104,15552,23232
+mcunet-320kb-1mb-vww,tensor,245,model/zero_padding2d_46/Pad,23232,104,105,23232,0
+mcunet-320kb-1mb-vww,tensor,246,model/re_lu_31/Relu6;model/batch_normalization_31/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/depthwise_conv2d_15/BiasAdd/ReadVariableOp;model/depthwise_conv2d_15/BiasAdd;model/depthwise_conv2d_17/depthwise1,15552,105,106,15552,23232
+mcunet-320kb-1mb-vww,tensor,247,model/zero_padding2d_47/Pad,15552,106,107,15552,0
+mcunet-320kb-1mb-vww,tensor,248,model/conv2d_31/BiasAdd;model/conv2d_33/Conv2D;model/conv2d_31/Conv2D;model/conv2d_31/BiasAdd/ReadVariableOp,3888,107,108,3888,21376
+mcunet-320kb-1mb-vww,tensor,249,model/add_10/add,3888,108,115,3888,43232
+mcunet-320kb-1mb-vww,tensor,250,model/zero_padding2d_48/Pad,3888,109,110,3888,4672
+mcunet-320kb-1mb-vww,tensor,251,model/re_lu_32/Relu6;model/batch_normalization_32/FusedBatchNormV3;model/conv2d_32/BiasAdd/ReadVariableOp;model/conv2d_32/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_32/Conv2D1,11664,110,111,11664,24336
+mcunet-320kb-1mb-vww,tensor,252,model/zero_padding2d_49/Pad,24336,111,112,24336,0
+mcunet-320kb-1mb-vww,tensor,253,model/re_lu_33/Relu6;model/batch_normalization_33/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise;model/depthwise_conv2d_16/BiasAdd/ReadVariableOp;model/depthwise_conv2d_16/BiasAdd1,11664,112,113,11664,24336
+mcunet-320kb-1mb-vww,tensor,254,model/zero_padding2d_50/Pad,11664,113,114,11664,0
+mcunet-320kb-1mb-vww,tensor,255,model/conv2d_33/BiasAdd;model/conv2d_33/Conv2D;model/conv2d_33/BiasAdd/ReadVariableOp,3888,114,115,3888,16336
+mcunet-320kb-1mb-vww,tensor,256,model/add_11/add,3888,115,116,3888,0
+mcunet-320kb-1mb-vww,tensor,257,model/zero_padding2d_51/Pad,3888,116,117,3888,5824
+mcunet-320kb-1mb-vww,tensor,258,model/re_lu_34/Relu6;model/batch_normalization_34/FusedBatchNormV3;model/conv2d_34/BiasAdd/ReadVariableOp;model/conv2d_34/BiasAdd;model/depthwise_conv2d_17/depthwise;model/conv2d_34/Conv2D1,15552,117,118,15552,23232
+mcunet-320kb-1mb-vww,tensor,259,model/zero_padding2d_52/Pad,23232,118,119,23232,0
+mcunet-320kb-1mb-vww,tensor,260,model/re_lu_35/Relu6;model/batch_normalization_35/FusedBatchNormV3;model/depthwise_conv2d_17/depthwise;model/depthwise_conv2d_17/BiasAdd/ReadVariableOp;model/depthwise_conv2d_17/BiasAdd1,4800,119,120,4800,29680
+mcunet-320kb-1mb-vww,tensor,261,model/zero_padding2d_53/Pad,4800,120,121,4800,6976
+mcunet-320kb-1mb-vww,tensor,262,model/conv2d_35/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_35/Conv2D;model/conv2d_35/BiasAdd/ReadVariableOp,2400,121,128,2400,74528
+mcunet-320kb-1mb-vww,tensor,263,model/zero_padding2d_54/Pad,2400,122,123,2400,26432
+mcunet-320kb-1mb-vww,tensor,264,model/re_lu_36/Relu6;model/batch_normalization_36/FusedBatchNormV3;model/conv2d_36/BiasAdd/ReadVariableOp;model/conv2d_36/BiasAdd;model/depthwise_conv2d_21/depthwise;model/conv2d_36/Conv2D1,12000,123,124,12000,38880
+mcunet-320kb-1mb-vww,tensor,265,model/zero_padding2d_55/Pad,38880,124,125,38880,0
+mcunet-320kb-1mb-vww,tensor,266,model/re_lu_37/Relu6;model/batch_normalization_37/FusedBatchNormV3;model/depthwise_conv2d_18/depthwise;model/depthwise_conv2d_18/BiasAdd/ReadVariableOp;model/depthwise_conv2d_18/BiasAdd;model/depthwise_conv2d_21/depthwise1,12000,125,126,12000,62528
+mcunet-320kb-1mb-vww,tensor,267,model/zero_padding2d_56/Pad,12000,126,127,12000,29504
+mcunet-320kb-1mb-vww,tensor,268,model/conv2d_37/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_37/Conv2D;model/conv2d_37/BiasAdd/ReadVariableOp,2400,127,128,2400,41504
+mcunet-320kb-1mb-vww,tensor,269,model/add_12/add,2400,128,135,2400,59648
+mcunet-320kb-1mb-vww,tensor,270,model/zero_padding2d_57/Pad,2400,129,130,2400,24896
+mcunet-320kb-1mb-vww,tensor,271,model/re_lu_38/Relu6;model/batch_normalization_38/FusedBatchNormV3;model/conv2d_38/BiasAdd/ReadVariableOp;model/conv2d_38/BiasAdd;model/depthwise_conv2d_20/depthwise;model/conv2d_38/Conv2D1,9600,130,131,9600,31104
+mcunet-320kb-1mb-vww,tensor,272,model/zero_padding2d_58/Pad,31104,131,132,31104,0
+mcunet-320kb-1mb-vww,tensor,273,model/re_lu_39/Relu6;model/batch_normalization_39/FusedBatchNormV3;model/depthwise_conv2d_19/depthwise;model/depthwise_conv2d_19/BiasAdd/ReadVariableOp;model/depthwise_conv2d_19/BiasAdd;model/depthwise_conv2d_20/depthwise1,9600,132,133,9600,50048
+mcunet-320kb-1mb-vww,tensor,274,model/zero_padding2d_59/Pad,9600,133,134,9600,27200
+mcunet-320kb-1mb-vww,tensor,275,model/conv2d_39/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_39/Conv2D;model/conv2d_39/BiasAdd/ReadVariableOp,2400,134,135,2400,36800
+mcunet-320kb-1mb-vww,tensor,276,model/add_13/add,2400,135,142,2400,46400
+mcunet-320kb-1mb-vww,tensor,277,model/zero_padding2d_60/Pad,2400,136,137,2400,34496
+mcunet-320kb-1mb-vww,tensor,278,model/re_lu_40/Relu6;model/batch_normalization_40/FusedBatchNormV3;model/conv2d_40/BiasAdd/ReadVariableOp;model/conv2d_40/BiasAdd;model/depthwise_conv2d_20/depthwise;model/conv2d_40/Conv2D1,9600,137,138,9600,24896
+mcunet-320kb-1mb-vww,tensor,279,model/zero_padding2d_61/Pad,18816,138,139,18816,0
+mcunet-320kb-1mb-vww,tensor,280,model/re_lu_41/Relu6;model/batch_normalization_41/FusedBatchNormV3;model/depthwise_conv2d_20/depthwise;model/depthwise_conv2d_20/BiasAdd/ReadVariableOp;model/depthwise_conv2d_20/BiasAdd1,9600,139,140,9600,36800
+mcunet-320kb-1mb-vww,tensor,281,model/zero_padding2d_62/Pad,9600,140,141,9600,27200
+mcunet-320kb-1mb-vww,tensor,282,model/conv2d_41/BiasAdd;model/conv2d_41/Conv2D;model/conv2d_41/BiasAdd/ReadVariableOp,2400,141,142,2400,36800
+mcunet-320kb-1mb-vww,tensor,283,model/add_14/add,2400,142,143,2400,0
+mcunet-320kb-1mb-vww,tensor,284,model/zero_padding2d_63/Pad,2400,143,144,2400,38432
+mcunet-320kb-1mb-vww,tensor,285,model/re_lu_42/Relu6;model/batch_normalization_42/FusedBatchNormV3;model/conv2d_42/BiasAdd/ReadVariableOp;model/conv2d_42/BiasAdd;model/depthwise_conv2d_21/depthwise;model/conv2d_42/Conv2D1,12000,144,145,12000,26432
+mcunet-320kb-1mb-vww,tensor,286,model/zero_padding2d_64/Pad,23520,145,146,23520,0
+mcunet-320kb-1mb-vww,tensor,287,model/re_lu_43/Relu6;model/batch_normalization_43/FusedBatchNormV3;model/depthwise_conv2d_21/depthwise;model/depthwise_conv2d_21/BiasAdd/ReadVariableOp;model/depthwise_conv2d_21/BiasAdd1,12000,146,147,12000,42528
+mcunet-320kb-1mb-vww,tensor,288,model/zero_padding2d_65/Pad,12000,147,148,12000,30528
+mcunet-320kb-1mb-vww,tensor,289,model/conv2d_43/BiasAdd;model/conv2d_43/Conv2D;model/conv2d_43/BiasAdd/ReadVariableOp,4000,148,149,4000,42528
+mcunet-320kb-1mb-vww,tensor,290,model/average_pooling2d/AvgPool,160,149,150,160,3952
+mcunet-320kb-1mb-vww,tensor,291,model/conv2d_44/BiasAdd;model/conv2d_44/Conv2D;model/conv2d_44/BiasAdd/ReadVariableOp,2,150,154,16,4112
+mcunet-320kb-1mb-vww,tensor,292,model/reshape/Shape,16,151,152,16,0
+mcunet-320kb-1mb-vww,tensor,293,model/reshape/strided_slice,4,152,153,16,16
+mcunet-320kb-1mb-vww,tensor,294,model/reshape/Reshape/shape,8,153,154,16,0
+mcunet-320kb-1mb-vww,tensor,295,StatefulPartitionedCall:01,2,154,155,16,16
+mcunet-320kb-1mb-vww,tensor,296,StatefulPartitionedCall:0,2,155,155,16,0
+mcunet-320kb-1mb-vww,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,63952
+mcunet-320kb-1mb-vww,scratch,1,scratch paso 5 DEPTHWISE_CONV_2D #0,1712,5,5,1712,170560
+mcunet-320kb-1mb-vww,scratch,2,scratch paso 7 CONV_2D #0,640,7,7,640,124416
+mcunet-320kb-1mb-vww,scratch,3,scratch paso 9 CONV_2D #0,832,9,9,832,41472
+mcunet-320kb-1mb-vww,scratch,4,scratch paso 11 DEPTHWISE_CONV_2D #0,8768,11,11,8768,162528
+mcunet-320kb-1mb-vww,scratch,5,scratch paso 13 CONV_2D #0,1024,13,13,1024,31104
+mcunet-320kb-1mb-vww,scratch,6,scratch paso 15 CONV_2D #0,2368,15,15,2368,20736
+mcunet-320kb-1mb-vww,scratch,7,scratch paso 17 DEPTHWISE_CONV_2D #0,3248,17,17,3248,239936
+mcunet-320kb-1mb-vww,scratch,8,scratch paso 19 CONV_2D #0,2368,19,19,2368,124416
+mcunet-320kb-1mb-vww,scratch,9,scratch paso 22 CONV_2D #0,2752,22,22,2752,20736
+mcunet-320kb-1mb-vww,scratch,10,scratch paso 24 DEPTHWISE_CONV_2D #0,5312,24,24,5312,298752
+mcunet-320kb-1mb-vww,scratch,11,scratch paso 26 CONV_2D #0,2752,26,26,2752,124416
+mcunet-320kb-1mb-vww,scratch,12,scratch paso 29 CONV_2D #0,1600,29,29,1600,20736
+mcunet-320kb-1mb-vww,scratch,13,scratch paso 31 DEPTHWISE_CONV_2D #0,2192,31,31,2192,152256
+mcunet-320kb-1mb-vww,scratch,14,scratch paso 33 CONV_2D #0,1600,33,33,1600,82944
+mcunet-320kb-1mb-vww,scratch,15,scratch paso 36 CONV_2D #0,2368,36,36,2368,20736
+mcunet-320kb-1mb-vww,scratch,16,scratch paso 38 DEPTHWISE_CONV_2D #0,54912,38,38,54912,141120
+mcunet-320kb-1mb-vww,scratch,17,scratch paso 40 CONV_2D #0,2560,40,40,2560,25920
+mcunet-320kb-1mb-vww,scratch,18,scratch paso 42 CONV_2D #0,2944,42,42,2944,7776
+mcunet-320kb-1mb-vww,scratch,19,scratch paso 44 DEPTHWISE_CONV_2D #0,5024,44,44,5024,85344
+mcunet-320kb-1mb-vww,scratch,20,scratch paso 46 CONV_2D #0,2944,46,46,2944,38880
+mcunet-320kb-1mb-vww,scratch,21,scratch paso 49 CONV_2D #0,2944,49,49,2944,7776
+mcunet-320kb-1mb-vww,scratch,22,scratch paso 51 DEPTHWISE_CONV_2D #0,3488,51,51,3488,77280
+mcunet-320kb-1mb-vww,scratch,23,scratch paso 53 CONV_2D #0,2944,53,53,2944,38880
+mcunet-320kb-1mb-vww,scratch,24,scratch paso 56 CONV_2D #0,4096,56,56,4096,7776
+mcunet-320kb-1mb-vww,scratch,25,scratch paso 58 DEPTHWISE_CONV_2D #0,62528,58,58,62528,82944
+mcunet-320kb-1mb-vww,scratch,26,scratch paso 60 CONV_2D #0,4096,60,60,4096,54432
+mcunet-320kb-1mb-vww,scratch,27,scratch paso 63 CONV_2D #0,4096,63,63,4096,7776
+mcunet-320kb-1mb-vww,scratch,28,scratch paso 65 DEPTHWISE_CONV_2D #0,4928,65,65,4928,69264
+mcunet-320kb-1mb-vww,scratch,29,scratch paso 67 CONV_2D #0,4480,67,67,4480,11664
+mcunet-320kb-1mb-vww,scratch,30,scratch paso 69 CONV_2D #0,6784,69,69,6784,19440
+mcunet-320kb-1mb-vww,scratch,31,scratch paso 71 DEPTHWISE_CONV_2D #0,73952,71,71,73952,0
+mcunet-320kb-1mb-vww,scratch,32,scratch paso 73 CONV_2D #0,6784,73,73,6784,19440
+mcunet-320kb-1mb-vww,scratch,33,scratch paso 76 CONV_2D #0,4864,76,76,4864,0
+mcunet-320kb-1mb-vww,scratch,34,scratch paso 78 DEPTHWISE_CONV_2D #0,8016,78,78,8016,40000
+mcunet-320kb-1mb-vww,scratch,35,scratch paso 80 CONV_2D #0,4864,80,80,4864,12960
+mcunet-320kb-1mb-vww,scratch,36,scratch paso 83 CONV_2D #0,5824,83,83,5824,0
+mcunet-320kb-1mb-vww,scratch,37,scratch paso 85 DEPTHWISE_CONV_2D #0,13904,85,85,13904,40416
+mcunet-320kb-1mb-vww,scratch,38,scratch paso 87 CONV_2D #0,5824,87,87,5824,16208
+mcunet-320kb-1mb-vww,scratch,39,scratch paso 90 CONV_2D #0,5824,90,90,5824,0
+mcunet-320kb-1mb-vww,scratch,40,scratch paso 92 DEPTHWISE_CONV_2D #0,23888,92,92,23888,33808
+mcunet-320kb-1mb-vww,scratch,41,scratch paso 94 CONV_2D #0,6016,94,94,6016,16208
+mcunet-320kb-1mb-vww,scratch,42,scratch paso 96 CONV_2D #0,4672,96,96,4672,0
+mcunet-320kb-1mb-vww,scratch,43,scratch paso 98 DEPTHWISE_CONV_2D #0,7232,98,98,7232,36000
+mcunet-320kb-1mb-vww,scratch,44,scratch paso 100 CONV_2D #0,4672,100,100,4672,11664
+mcunet-320kb-1mb-vww,scratch,45,scratch paso 103 CONV_2D #0,5824,103,103,5824,0
+mcunet-320kb-1mb-vww,scratch,46,scratch paso 105 DEPTHWISE_CONV_2D #0,6512,105,105,6512,38784
+mcunet-320kb-1mb-vww,scratch,47,scratch paso 107 CONV_2D #0,5824,107,107,5824,15552
+mcunet-320kb-1mb-vww,scratch,48,scratch paso 110 CONV_2D #0,4672,110,110,4672,0
+mcunet-320kb-1mb-vww,scratch,49,scratch paso 112 DEPTHWISE_CONV_2D #0,7232,112,112,7232,36000
+mcunet-320kb-1mb-vww,scratch,50,scratch paso 114 CONV_2D #0,4672,114,114,4672,11664
+mcunet-320kb-1mb-vww,scratch,51,scratch paso 117 CONV_2D #0,5824,117,117,5824,0
+mcunet-320kb-1mb-vww,scratch,52,scratch paso 119 DEPTHWISE_CONV_2D #0,6448,119,119,6448,23232
+mcunet-320kb-1mb-vww,scratch,53,scratch paso 121 CONV_2D #0,6976,121,121,6976,0
+mcunet-320kb-1mb-vww,scratch,54,scratch paso 123 CONV_2D #0,26432,123,123,26432,0
+mcunet-320kb-1mb-vww,scratch,55,scratch paso 125 DEPTHWISE_CONV_2D #0,23648,125,125,23648,38880
+mcunet-320kb-1mb-vww,scratch,56,scratch paso 127 CONV_2D #0,29504,127,127,29504,0
+mcunet-320kb-1mb-vww,scratch,57,scratch paso 130 CONV_2D #0,24896,130,130,24896,0
+mcunet-320kb-1mb-vww,scratch,58,scratch paso 132 DEPTHWISE_CONV_2D #0,18944,132,132,18944,31104
+mcunet-320kb-1mb-vww,scratch,59,scratch paso 134 CONV_2D #0,27200,134,134,27200,0
+mcunet-320kb-1mb-vww,scratch,60,scratch paso 137 CONV_2D #0,24896,137,137,24896,0
+mcunet-320kb-1mb-vww,scratch,61,scratch paso 139 DEPTHWISE_CONV_2D #0,12800,139,139,12800,18816
+mcunet-320kb-1mb-vww,scratch,62,scratch paso 141 CONV_2D #0,27200,141,141,27200,0
+mcunet-320kb-1mb-vww,scratch,63,scratch paso 144 CONV_2D #0,26432,144,144,26432,0
+mcunet-320kb-1mb-vww,scratch,64,scratch paso 146 DEPTHWISE_CONV_2D #0,15968,146,146,15968,23520
+mcunet-320kb-1mb-vww,scratch,65,scratch paso 148 CONV_2D #0,30528,148,148,30528,0
+mcunet-320kb-1mb-vww,scratch,66,scratch paso 150 CONV_2D #0,3952,150,150,3952,0
+micronets-vww2-50,tensor,0,serving_default_input_1:0,2500,0,1,2512,0
+micronets-vww2-50,tensor,115,tfl.quantize,2500,1,2,2512,10800
+micronets-vww2-50,tensor,116,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/conv2d_18/Conv2D;model/conv2d/Conv2D1,7500,2,3,7504,0
+micronets-vww2-50,tensor,117,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_1/BiasAdd/ReadVariableOp;model/conv2d_1/BiasAdd;model/depthwise_conv2d/depthwise;model/conv2d_1/Conv2D1,2500,3,4,2512,17776
+micronets-vww2-50,tensor,118,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd1,2500,4,5,2512,15264
+micronets-vww2-50,tensor,119,model/batch_normalization_3/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_2/Conv2D,5000,5,6,5008,0
+micronets-vww2-50,tensor,120,model/re_lu_3/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_3/BiasAdd/ReadVariableOp;model/conv2d_3/BiasAdd;model/conv2d_26/Conv2D;model/conv2d_3/Conv2D1,17500,6,7,17504,46384
+micronets-vww2-50,tensor,121,model/re_lu_4/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd;model/conv2d_26/Conv2D1,4732,7,8,4736,63888
+micronets-vww2-50,tensor,122,model/batch_normalization_6/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_16/Conv2D;model/conv2d_4/Conv2D,4056,8,13,4064,26672
+micronets-vww2-50,tensor,123,model/re_lu_5/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/conv2d_5/BiasAdd/ReadVariableOp;model/conv2d_5/BiasAdd;model/conv2d_26/Conv2D;model/conv2d_5/Conv2D1,4732,9,10,4736,21936
+micronets-vww2-50,tensor,124,model/re_lu_6/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd;model/conv2d_26/Conv2D1,4732,10,11,4736,17200
+micronets-vww2-50,tensor,125,model/batch_normalization_9/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/conv2d_6/Conv2D,3380,11,12,3392,4064
+micronets-vww2-50,tensor,126,model/zero_padding2d/Pad,4056,12,13,4064,0
+micronets-vww2-50,tensor,127,model/add/add,4056,13,14,4064,21632
+micronets-vww2-50,tensor,128,model/re_lu_7/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_7/BiasAdd/ReadVariableOp;model/conv2d_7/BiasAdd;model/conv2d_35/Conv2D;model/conv2d_7/Conv2D1,21632,14,15,21632,0
+micronets-vww2-50,tensor,129,model/re_lu_8/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd;model/conv2d_35/Conv2D1,6272,15,16,6272,31760
+micronets-vww2-50,tensor,130,model/batch_normalization_12/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_26/Conv2D;model/conv2d_8/Conv2D,1372,16,21,1376,26032
+micronets-vww2-50,tensor,131,model/re_lu_9/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/conv2d_9/BiasAdd/ReadVariableOp;model/conv2d_9/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_9/Conv2D1,7448,17,18,7456,17200
+micronets-vww2-50,tensor,132,model/re_lu_10/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/depthwise_conv2d_6/depthwise1,7448,18,19,7456,9744
+micronets-vww2-50,tensor,133,model/batch_normalization_15/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_10/Conv2D,784,19,20,784,4096
+micronets-vww2-50,tensor,134,model/zero_padding2d_1/Pad,1372,20,21,1376,0
+micronets-vww2-50,tensor,135,model/add_1/add,1372,21,25,1376,24656
+micronets-vww2-50,tensor,136,model/re_lu_11/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_11/BiasAdd/ReadVariableOp;model/conv2d_11/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_11/Conv2D1,7448,22,23,7456,17200
+micronets-vww2-50,tensor,137,model/re_lu_12/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/depthwise_conv2d_6/depthwise1,7448,23,24,7456,9744
+micronets-vww2-50,tensor,138,model/batch_normalization_18/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/conv2d_26/Conv2D;model/conv2d_12/Conv2D,1372,24,25,1376,5760
+micronets-vww2-50,tensor,139,model/add_2/add,1372,25,26,1376,4384
+micronets-vww2-50,tensor,140,model/re_lu_13/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/conv2d_13/BiasAdd/ReadVariableOp;model/conv2d_13/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_13/Conv2D1,7448,26,27,7456,9696
+micronets-vww2-50,tensor,141,model/re_lu_14/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd1,2432,27,28,2432,17152
+micronets-vww2-50,tensor,142,model/batch_normalization_21/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/conv2d_16/Conv2D;model/conv2d_14/Conv2D,384,28,32,384,9776
+micronets-vww2-50,tensor,143,model/re_lu_15/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_15/BiasAdd/ReadVariableOp;model/conv2d_15/BiasAdd;model/depthwise_conv2d_8/depthwise;model/conv2d_15/Conv2D1,1792,29,30,1792,7600
+micronets-vww2-50,tensor,144,model/re_lu_16/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd;model/depthwise_conv2d_8/depthwise1,1792,30,31,1792,5808
+micronets-vww2-50,tensor,145,model/batch_normalization_24/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/conv2d_16/Conv2D,384,31,32,384,3328
+micronets-vww2-50,tensor,146,model/add_3/add,384,32,37,384,9392
+micronets-vww2-50,tensor,147,model/re_lu_17/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/conv2d_17/BiasAdd/ReadVariableOp;model/conv2d_17/BiasAdd;model/depthwise_conv2d_8/depthwise;model/conv2d_17/Conv2D1,1792,33,34,1792,7600
+micronets-vww2-50,tensor,148,model/re_lu_18/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd1,1792,34,35,1792,5808
+micronets-vww2-50,tensor,149,model/batch_normalization_27/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/conv2d_18/Conv2D,192,35,36,192,3040
+micronets-vww2-50,tensor,150,model/zero_padding2d_2/Pad,384,36,37,384,0
+micronets-vww2-50,tensor,151,model/add_4/add,384,37,41,384,8688
+micronets-vww2-50,tensor,152,model/re_lu_19/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/conv2d_19/BiasAdd/ReadVariableOp;model/conv2d_19/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_19/Conv2D1,1216,38,39,1216,7472
+micronets-vww2-50,tensor,153,model/re_lu_20/Relu6;model/batch_normalization_29/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd;model/depthwise_conv2d_10/depthwise1,1216,39,40,1216,6256
+micronets-vww2-50,tensor,154,model/batch_normalization_30/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/conv2d_34/Conv2D;model/conv2d_20/Conv2D,512,40,42,512,3168
+micronets-vww2-50,tensor,155,model/zero_padding2d_3/Pad,512,41,42,512,0
+micronets-vww2-50,tensor,156,model/add_5/add,512,42,43,512,2656
+micronets-vww2-50,tensor,157,model/re_lu_21/Relu6;model/batch_normalization_31/FusedBatchNormV3;model/conv2d_21/BiasAdd/ReadVariableOp;model/conv2d_21/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_21/Conv2D1,1216,43,44,1216,7472
+micronets-vww2-50,tensor,158,model/re_lu_22/Relu6;model/batch_normalization_32/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,1216,44,45,1216,6256
+micronets-vww2-50,tensor,159,model/batch_normalization_33/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_22/Conv2D,256,45,49,256,5152
+micronets-vww2-50,tensor,160,model/re_lu_23/Relu6;model/batch_normalization_34/FusedBatchNormV3;model/conv2d_23/BiasAdd/ReadVariableOp;model/conv2d_23/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_23/Conv2D1,896,46,47,896,4256
+micronets-vww2-50,tensor,161,model/re_lu_24/Relu6;model/batch_normalization_35/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd;model/depthwise_conv2d_13/depthwise1,896,47,48,896,3360
+micronets-vww2-50,tensor,162,model/batch_normalization_36/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/conv2d_26/Conv2D;model/conv2d_24/Conv2D,448,48,50,448,2080
+micronets-vww2-50,tensor,163,model/zero_padding2d_4/Pad,448,49,50,448,0
+micronets-vww2-50,tensor,164,model/add_6/add,448,50,54,448,5152
+micronets-vww2-50,tensor,165,model/re_lu_25/Relu6;model/batch_normalization_37/FusedBatchNormV3;model/conv2d_25/BiasAdd/ReadVariableOp;model/conv2d_25/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_25/Conv2D1,896,51,52,896,4256
+micronets-vww2-50,tensor,166,model/re_lu_26/Relu6;model/batch_normalization_38/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd;model/depthwise_conv2d_13/depthwise1,896,52,53,896,3360
+micronets-vww2-50,tensor,167,model/batch_normalization_39/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/conv2d_26/Conv2D,448,53,54,448,2528
+micronets-vww2-50,tensor,168,model/add_7/add,448,54,55,448,2080
+micronets-vww2-50,tensor,169,model/re_lu_27/Relu6;model/batch_normalization_40/FusedBatchNormV3;model/conv2d_27/BiasAdd/ReadVariableOp;model/conv2d_27/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_27/Conv2D1,896,55,56,896,3136
+micronets-vww2-50,tensor,170,model/re_lu_28/Relu6;model/batch_normalization_41/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,224,56,57,224,4032
+micronets-vww2-50,tensor,171,model/batch_normalization_42/FusedBatchNormV3;model/conv2d_28/BiasAdd/ReadVariableOp;model/conv2d_28/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_28/Conv2D,64,57,61,64,5216
+micronets-vww2-50,tensor,172,model/re_lu_29/Relu6;model/batch_normalization_43/FusedBatchNormV3;model/conv2d_29/BiasAdd/ReadVariableOp;model/conv2d_29/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_29/Conv2D1,384,58,59,384,4768
+micronets-vww2-50,tensor,173,model/re_lu_30/Relu6;model/batch_normalization_44/FusedBatchNormV3;model/depthwise_conv2d_14/depthwise;model/depthwise_conv2d_14/BiasAdd/ReadVariableOp;model/depthwise_conv2d_14/BiasAdd;model/depthwise_conv2d_16/depthwise1,384,59,60,384,4384
+micronets-vww2-50,tensor,174,model/batch_normalization_45/FusedBatchNormV3;model/conv2d_30/BiasAdd/ReadVariableOp;model/conv2d_30/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_30/Conv2D,64,60,61,64,2752
+micronets-vww2-50,tensor,175,model/add_8/add,64,61,65,64,5152
+micronets-vww2-50,tensor,176,model/re_lu_31/Relu6;model/batch_normalization_46/FusedBatchNormV3;model/conv2d_31/BiasAdd/ReadVariableOp;model/conv2d_31/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_31/Conv2D1,384,62,63,384,4768
+micronets-vww2-50,tensor,177,model/re_lu_32/Relu6;model/batch_normalization_47/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/depthwise_conv2d_15/BiasAdd/ReadVariableOp;model/depthwise_conv2d_15/BiasAdd;model/depthwise_conv2d_16/depthwise1,384,63,64,384,4384
+micronets-vww2-50,tensor,178,model/batch_normalization_48/FusedBatchNormV3;model/conv2d_32/BiasAdd/ReadVariableOp;model/conv2d_32/BiasAdd;model/conv2d_32/Conv2D,64,64,65,64,2816
+micronets-vww2-50,tensor,179,model/add_9/add,64,65,66,64,2752
+micronets-vww2-50,tensor,180,model/re_lu_33/Relu6;model/batch_normalization_49/FusedBatchNormV3;model/conv2d_33/BiasAdd/ReadVariableOp;model/conv2d_33/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_33/Conv2D1,384,66,67,384,4768
+micronets-vww2-50,tensor,181,model/re_lu_34/Relu6;model/batch_normalization_50/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise;model/depthwise_conv2d_16/BiasAdd/ReadVariableOp;model/depthwise_conv2d_16/BiasAdd1,384,67,68,384,4384
+micronets-vww2-50,tensor,182,model/batch_normalization_51/FusedBatchNormV3;model/conv2d_34/BiasAdd/ReadVariableOp;model/conv2d_34/BiasAdd;model/conv2d_34/Conv2D,128,68,69,128,4768
+micronets-vww2-50,tensor,183,model/re_lu_35/Relu6;model/batch_normalization_52/FusedBatchNormV3;model/conv2d_35/BiasAdd/ReadVariableOp;model/conv2d_35/BiasAdd;model/conv2d_35/Conv2D1,512,69,70,512,3904
+micronets-vww2-50,tensor,184,model/average_pooling2d/AvgPool,128,70,71,128,3184
+micronets-vww2-50,tensor,185,model/conv2d_36/BiasAdd;model/conv2d_36/Conv2D;model/conv2d_36/BiasAdd/ReadVariableOp,2,71,75,16,3312
+micronets-vww2-50,tensor,186,model/reshape/Shape,16,72,73,16,0
+micronets-vww2-50,tensor,187,model/reshape/strided_slice,4,73,74,16,16
+micronets-vww2-50,tensor,188,model/reshape/Reshape/shape,8,74,75,16,0
+micronets-vww2-50,tensor,189,StatefulPartitionedCall:01,2,75,76,16,16
+micronets-vww2-50,tensor,190,StatefulPartitionedCall:0,2,76,76,16,0
+micronets-vww2-50,scratch,0,scratch paso 2 CONV_2D #0,3289,2,2,3296,7504
+micronets-vww2-50,scratch,1,scratch paso 3 CONV_2D #0,448,3,3,448,7504
+micronets-vww2-50,scratch,2,scratch paso 4 DEPTHWISE_CONV_2D #0,15264,4,4,15264,0
+micronets-vww2-50,scratch,3,scratch paso 5 CONV_2D #0,352,5,5,352,5008
+micronets-vww2-50,scratch,4,scratch paso 6 CONV_2D #0,928,6,6,928,5008
+micronets-vww2-50,scratch,5,scratch paso 7 DEPTHWISE_CONV_2D #0,46384,7,7,46384,0
+micronets-vww2-50,scratch,6,scratch paso 8 CONV_2D #0,1312,8,8,1312,0
+micronets-vww2-50,scratch,7,scratch paso 9 CONV_2D #0,1312,9,9,1312,0
+micronets-vww2-50,scratch,8,scratch paso 10 DEPTHWISE_CONV_2D #0,17200,10,10,17200,0
+micronets-vww2-50,scratch,9,scratch paso 11 CONV_2D #0,1216,11,11,1216,0
+micronets-vww2-50,scratch,10,scratch paso 14 CONV_2D #0,3712,14,14,3712,25696
+micronets-vww2-50,scratch,11,scratch paso 15 DEPTHWISE_CONV_2D #0,10128,15,15,10128,21632
+micronets-vww2-50,scratch,12,scratch paso 16 CONV_2D #0,3808,16,16,3808,0
+micronets-vww2-50,scratch,13,scratch paso 17 CONV_2D #0,4384,17,17,4384,0
+micronets-vww2-50,scratch,14,scratch paso 18 DEPTHWISE_CONV_2D #0,9744,18,18,9744,0
+micronets-vww2-50,scratch,15,scratch paso 19 CONV_2D #0,4096,19,19,4096,0
+micronets-vww2-50,scratch,16,scratch paso 22 CONV_2D #0,4384,22,22,4384,0
+micronets-vww2-50,scratch,17,scratch paso 23 DEPTHWISE_CONV_2D #0,9744,23,23,9744,0
+micronets-vww2-50,scratch,18,scratch paso 24 CONV_2D #0,4384,24,24,4384,0
+micronets-vww2-50,scratch,19,scratch paso 26 CONV_2D #0,4384,26,26,4384,0
+micronets-vww2-50,scratch,20,scratch paso 27 DEPTHWISE_CONV_2D #0,9696,27,27,9696,0
+micronets-vww2-50,scratch,21,scratch paso 28 CONV_2D #0,4288,28,28,4288,0
+micronets-vww2-50,scratch,22,scratch paso 29 CONV_2D #0,3328,29,29,3328,0
+micronets-vww2-50,scratch,23,scratch paso 30 DEPTHWISE_CONV_2D #0,5808,30,30,5808,0
+micronets-vww2-50,scratch,24,scratch paso 31 CONV_2D #0,3328,31,31,3328,0
+micronets-vww2-50,scratch,25,scratch paso 33 CONV_2D #0,3328,33,33,3328,0
+micronets-vww2-50,scratch,26,scratch paso 34 DEPTHWISE_CONV_2D #0,5808,34,34,5808,0
+micronets-vww2-50,scratch,27,scratch paso 35 CONV_2D #0,3040,35,35,3040,0
+micronets-vww2-50,scratch,28,scratch paso 38 CONV_2D #0,2464,38,38,2464,0
+micronets-vww2-50,scratch,29,scratch paso 39 DEPTHWISE_CONV_2D #0,6256,39,39,6256,0
+micronets-vww2-50,scratch,30,scratch paso 40 CONV_2D #0,2656,40,40,2656,0
+micronets-vww2-50,scratch,31,scratch paso 43 CONV_2D #0,2656,43,43,2656,0
+micronets-vww2-50,scratch,32,scratch paso 44 DEPTHWISE_CONV_2D #0,6256,44,44,6256,0
+micronets-vww2-50,scratch,33,scratch paso 45 CONV_2D #0,2272,45,45,2272,0
+micronets-vww2-50,scratch,34,scratch paso 46 CONV_2D #0,1792,46,46,1792,0
+micronets-vww2-50,scratch,35,scratch paso 47 DEPTHWISE_CONV_2D #0,3360,47,47,3360,0
+micronets-vww2-50,scratch,36,scratch paso 48 CONV_2D #0,2080,48,48,2080,0
+micronets-vww2-50,scratch,37,scratch paso 51 CONV_2D #0,2080,51,51,2080,0
+micronets-vww2-50,scratch,38,scratch paso 52 DEPTHWISE_CONV_2D #0,3360,52,52,3360,0
+micronets-vww2-50,scratch,39,scratch paso 53 CONV_2D #0,2080,53,53,2080,0
+micronets-vww2-50,scratch,40,scratch paso 55 CONV_2D #0,2080,55,55,2080,0
+micronets-vww2-50,scratch,41,scratch paso 56 DEPTHWISE_CONV_2D #0,3136,56,56,3136,0
+micronets-vww2-50,scratch,42,scratch paso 57 CONV_2D #0,1792,57,57,1792,0
+micronets-vww2-50,scratch,43,scratch paso 58 CONV_2D #0,2752,58,58,2752,0
+micronets-vww2-50,scratch,44,scratch paso 59 DEPTHWISE_CONV_2D #0,4384,59,59,4384,0
+micronets-vww2-50,scratch,45,scratch paso 60 CONV_2D #0,2752,60,60,2752,0
+micronets-vww2-50,scratch,46,scratch paso 62 CONV_2D #0,2752,62,62,2752,0
+micronets-vww2-50,scratch,47,scratch paso 63 DEPTHWISE_CONV_2D #0,4384,63,63,4384,0
+micronets-vww2-50,scratch,48,scratch paso 64 CONV_2D #0,2752,64,64,2752,0
+micronets-vww2-50,scratch,49,scratch paso 66 CONV_2D #0,2752,66,66,2752,0
+micronets-vww2-50,scratch,50,scratch paso 67 DEPTHWISE_CONV_2D #0,4384,67,67,4384,0
+micronets-vww2-50,scratch,51,scratch paso 68 CONV_2D #0,3136,68,68,3136,0
+micronets-vww2-50,scratch,52,scratch paso 69 CONV_2D #0,3904,69,69,3904,0
+micronets-vww2-50,scratch,53,scratch paso 71 CONV_2D #0,3184,71,71,3184,0
+micronets-vww3-128,tensor,0,serving_default_input_1:0,16384,0,1,16384,0
+micronets-vww3-128,tensor,116,tfl.quantize,16384,1,2,16384,54048
+micronets-vww3-128,tensor,117,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d/Conv2D1,36864,2,3,36864,0
+micronets-vww3-128,tensor,118,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_1/BiasAdd/ReadVariableOp;model/conv2d_1/BiasAdd;model/depthwise_conv2d/depthwise;model/conv2d_1/Conv2D1,12288,3,4,12288,36864
+micronets-vww3-128,tensor,119,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd1,12288,4,5,12288,24576
+micronets-vww3-128,tensor,120,model/batch_normalization_3/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_2/Conv2D,24576,5,6,24576,0
+micronets-vww3-128,tensor,121,model/re_lu_3/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_3/BiasAdd/ReadVariableOp;model/conv2d_3/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d_3/Conv2D1,36864,6,7,36864,147952
+micronets-vww3-128,tensor,122,model/re_lu_4/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd1,9216,7,8,9216,184816
+micronets-vww3-128,tensor,123,model/batch_normalization_6/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_4/Conv2D,14336,8,12,14336,156624
+micronets-vww3-128,tensor,124,model/re_lu_5/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/conv2d_5/BiasAdd/ReadVariableOp;model/conv2d_5/BiasAdd;model/depthwise_conv2d_3/depthwise;model/conv2d_5/Conv2D1,28672,9,10,28672,127952
+micronets-vww3-128,tensor,125,model/re_lu_6/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd;model/depthwise_conv2d_3/depthwise1,28672,10,11,28672,99280
+micronets-vww3-128,tensor,126,model/batch_normalization_9/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_6/Conv2D,16384,11,13,16384,32768
+micronets-vww3-128,tensor,127,model/zero_padding2d/Pad,16384,12,13,16384,16384
+micronets-vww3-128,tensor,128,model/add/add,16384,13,14,16384,0
+micronets-vww3-128,tensor,129,model/re_lu_7/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_7/BiasAdd/ReadVariableOp;model/conv2d_7/BiasAdd;model/depthwise_conv2d_3/depthwise;model/conv2d_7/Conv2D1,28672,14,15,28672,74704
+micronets-vww3-128,tensor,130,model/re_lu_8/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd1,7168,15,16,7168,103376
+micronets-vww3-128,tensor,131,model/batch_normalization_12/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_34/Conv2D;model/conv2d_8/Conv2D,8192,16,21,8192,162848
+micronets-vww3-128,tensor,132,model/re_lu_9/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/conv2d_9/BiasAdd/ReadVariableOp;model/conv2d_9/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_9/Conv2D1,29440,17,18,29440,125216
+micronets-vww3-128,tensor,133,model/re_lu_10/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/depthwise_conv2d_13/depthwise1,29440,18,19,29440,95776
+micronets-vww3-128,tensor,134,model/batch_normalization_15/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/conv2d_10/Conv2D,6400,19,20,6400,8192
+micronets-vww3-128,tensor,135,model/zero_padding2d_1/Pad,8192,20,21,8192,0
+micronets-vww3-128,tensor,136,model/add_1/add,8192,21,25,8192,154656
+micronets-vww3-128,tensor,137,model/re_lu_11/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_11/BiasAdd/ReadVariableOp;model/conv2d_11/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_11/Conv2D1,29440,22,23,29440,125216
+micronets-vww3-128,tensor,138,model/re_lu_12/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/depthwise_conv2d_13/depthwise1,29440,23,24,29440,95776
+micronets-vww3-128,tensor,139,model/batch_normalization_18/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/conv2d_34/Conv2D;model/conv2d_12/Conv2D,8192,24,25,8192,8192
+micronets-vww3-128,tensor,140,model/add_2/add,8192,25,26,8192,0
+micronets-vww3-128,tensor,141,model/re_lu_13/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/conv2d_13/BiasAdd/ReadVariableOp;model/conv2d_13/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_13/Conv2D1,44032,26,27,44032,106672
+micronets-vww3-128,tensor,142,model/re_lu_14/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd1,11008,27,28,11008,150704
+micronets-vww3-128,tensor,143,model/batch_normalization_21/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/conv2d_16/Conv2D;model/conv2d_14/Conv2D,3264,28,32,3264,108576
+micronets-vww3-128,tensor,144,model/re_lu_15/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_15/BiasAdd/ReadVariableOp;model/conv2d_15/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_15/Conv2D1,19648,29,30,19648,88928
+micronets-vww3-128,tensor,145,model/re_lu_16/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd;model/depthwise_conv2d_9/depthwise1,19648,30,31,19648,69280
+micronets-vww3-128,tensor,146,model/batch_normalization_24/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/conv2d_16/Conv2D,3264,31,32,3264,8656
+micronets-vww3-128,tensor,147,model/add_3/add,3264,32,37,3264,111840
+micronets-vww3-128,tensor,148,model/re_lu_17/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/conv2d_17/BiasAdd/ReadVariableOp;model/conv2d_17/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_17/Conv2D1,19648,33,34,19648,88928
+micronets-vww3-128,tensor,149,model/re_lu_18/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd;model/depthwise_conv2d_9/depthwise1,19648,34,35,19648,69280
+micronets-vww3-128,tensor,150,model/batch_normalization_27/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/conv2d_18/Conv2D,2816,35,36,2816,8496
+micronets-vww3-128,tensor,151,model/zero_padding2d_2/Pad,3264,36,37,3264,0
+micronets-vww3-128,tensor,152,model/add_4/add,3264,37,41,3264,108576
+micronets-vww3-128,tensor,153,model/re_lu_19/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/conv2d_19/BiasAdd/ReadVariableOp;model/conv2d_19/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_19/Conv2D1,19648,38,39,19648,88928
+micronets-vww3-128,tensor,154,model/re_lu_20/Relu6;model/batch_normalization_29/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd1,19648,39,40,19648,69280
+micronets-vww3-128,tensor,155,model/batch_normalization_30/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/conv2d_20/Conv2D,3648,40,42,3648,10608
+micronets-vww3-128,tensor,156,model/zero_padding2d_3/Pad,3648,41,42,3648,0
+micronets-vww3-128,tensor,157,model/add_5/add,3648,42,43,3648,6960
+micronets-vww3-128,tensor,158,model/re_lu_21/Relu6;model/batch_normalization_31/FusedBatchNormV3;model/conv2d_21/BiasAdd/ReadVariableOp;model/conv2d_21/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_21/Conv2D1,14720,43,44,14720,66240
+micronets-vww3-128,tensor,159,model/re_lu_22/Relu6;model/batch_normalization_32/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,14720,44,45,14720,51520
+micronets-vww3-128,tensor,160,model/batch_normalization_33/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/conv2d_24/Conv2D;model/conv2d_22/Conv2D,3072,45,49,3072,66240
+micronets-vww3-128,tensor,161,model/re_lu_23/Relu6;model/batch_normalization_34/FusedBatchNormV3;model/conv2d_23/BiasAdd/ReadVariableOp;model/conv2d_23/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_23/Conv2D1,18432,46,47,18432,18432
+micronets-vww3-128,tensor,162,model/re_lu_24/Relu6;model/batch_normalization_35/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd;model/depthwise_conv2d_12/depthwise1,18432,47,48,18432,0
+micronets-vww3-128,tensor,163,model/batch_normalization_36/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/conv2d_24/Conv2D,3072,48,49,3072,26560
+micronets-vww3-128,tensor,164,model/add_6/add,3072,49,53,3072,55184
+micronets-vww3-128,tensor,165,model/re_lu_25/Relu6;model/batch_normalization_37/FusedBatchNormV3;model/conv2d_25/BiasAdd/ReadVariableOp;model/conv2d_25/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_25/Conv2D1,18432,50,51,18432,18432
+micronets-vww3-128,tensor,166,model/re_lu_26/Relu6;model/batch_normalization_38/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd1,18432,51,52,18432,0
+micronets-vww3-128,tensor,167,model/batch_normalization_39/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/conv2d_26/Conv2D,4864,52,54,4864,27232
+micronets-vww3-128,tensor,168,model/zero_padding2d_4/Pad,4864,53,54,4864,4864
+micronets-vww3-128,tensor,169,model/add_7/add,4864,54,55,4864,0
+micronets-vww3-128,tensor,170,model/re_lu_27/Relu6;model/batch_normalization_40/FusedBatchNormV3;model/conv2d_27/BiasAdd/ReadVariableOp;model/conv2d_27/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_27/Conv2D1,7360,55,56,7360,20896
+micronets-vww3-128,tensor,171,model/re_lu_28/Relu6;model/batch_normalization_41/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,1840,56,57,1840,28256
+micronets-vww3-128,tensor,172,model/batch_normalization_42/FusedBatchNormV3;model/conv2d_28/BiasAdd/ReadVariableOp;model/conv2d_28/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_28/Conv2D,256,57,61,256,8320
+micronets-vww3-128,tensor,173,model/re_lu_29/Relu6;model/batch_normalization_43/FusedBatchNormV3;model/conv2d_29/BiasAdd/ReadVariableOp;model/conv2d_29/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_29/Conv2D1,1536,58,59,1536,6528
+micronets-vww3-128,tensor,174,model/re_lu_30/Relu6;model/batch_normalization_44/FusedBatchNormV3;model/depthwise_conv2d_14/depthwise;model/depthwise_conv2d_14/BiasAdd/ReadVariableOp;model/depthwise_conv2d_14/BiasAdd;model/depthwise_conv2d_16/depthwise1,1536,59,60,1536,4992
+micronets-vww3-128,tensor,175,model/batch_normalization_45/FusedBatchNormV3;model/conv2d_30/BiasAdd/ReadVariableOp;model/conv2d_30/BiasAdd;model/conv2d_32/Conv2D;model/conv2d_30/Conv2D,256,60,61,256,2752
+micronets-vww3-128,tensor,176,model/add_8/add,256,61,65,256,8064
+micronets-vww3-128,tensor,177,model/re_lu_31/Relu6;model/batch_normalization_46/FusedBatchNormV3;model/conv2d_31/BiasAdd/ReadVariableOp;model/conv2d_31/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_31/Conv2D1,1536,62,63,1536,6528
+micronets-vww3-128,tensor,178,model/re_lu_32/Relu6;model/batch_normalization_47/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/depthwise_conv2d_15/BiasAdd/ReadVariableOp;model/depthwise_conv2d_15/BiasAdd;model/depthwise_conv2d_16/depthwise1,1536,63,64,1536,4992
+micronets-vww3-128,tensor,179,model/batch_normalization_48/FusedBatchNormV3;model/conv2d_32/BiasAdd/ReadVariableOp;model/conv2d_32/BiasAdd;model/conv2d_32/Conv2D,256,64,65,256,3008
+micronets-vww3-128,tensor,180,model/add_9/add,256,65,66,256,2752
+micronets-vww3-128,tensor,181,model/re_lu_33/Relu6;model/batch_normalization_49/FusedBatchNormV3;model/conv2d_33/BiasAdd/ReadVariableOp;model/conv2d_33/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_33/Conv2D1,1536,66,67,1536,6528
+micronets-vww3-128,tensor,182,model/re_lu_34/Relu6;model/batch_normalization_50/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise;model/depthwise_conv2d_16/BiasAdd/ReadVariableOp;model/depthwise_conv2d_16/BiasAdd1,1536,67,68,1536,4992
+micronets-vww3-128,tensor,183,model/batch_normalization_51/FusedBatchNormV3;model/conv2d_34/BiasAdd/ReadVariableOp;model/conv2d_34/BiasAdd;model/conv2d_34/Conv2D,512,68,69,512,6528
+micronets-vww3-128,tensor,184,model/re_lu_35/Relu6;model/batch_normalization_52/FusedBatchNormV3;model/conv2d_35/BiasAdd/ReadVariableOp;model/conv2d_35/BiasAdd;model/conv2d_35/Conv2D1,2048,69,70,2048,3904
+micronets-vww3-128,tensor,185,model/average_pooling2d/AvgPool,128,70,71,128,3184
+micronets-vww3-128,tensor,186,model/conv2d_36/BiasAdd;model/conv2d_36/Conv2D;model/conv2d_36/BiasAdd/ReadVariableOp,2,71,75,16,3312
+micronets-vww3-128,tensor,187,model/reshape/Shape,16,72,73,16,0
+micronets-vww3-128,tensor,188,model/reshape/strided_slice,4,73,74,16,16
+micronets-vww3-128,tensor,189,model/reshape/Reshape/shape,8,74,75,16,0
+micronets-vww3-128,tensor,190,StatefulPartitionedCall:01,2,75,76,16,16
+micronets-vww3-128,tensor,191,StatefulPartitionedCall:0,2,76,76,16,0
+micronets-vww3-128,scratch,0,scratch paso 2 CONV_2D #0,17173,2,2,17184,36864
+micronets-vww3-128,scratch,1,scratch paso 3 CONV_2D #0,352,3,3,352,49152
+micronets-vww3-128,scratch,2,scratch paso 4 DEPTHWISE_CONV_2D #0,32,4,4,32,0
+micronets-vww3-128,scratch,3,scratch paso 5 CONV_2D #0,280,5,5,288,36864
+micronets-vww3-128,scratch,4,scratch paso 6 CONV_2D #0,424,6,6,432,24576
+micronets-vww3-128,scratch,5,scratch paso 7 DEPTHWISE_CONV_2D #0,147952,7,7,147952,0
+micronets-vww3-128,scratch,6,scratch paso 8 CONV_2D #0,616,8,8,624,0
+micronets-vww3-128,scratch,7,scratch paso 9 CONV_2D #0,1072,9,9,1072,0
+micronets-vww3-128,scratch,8,scratch paso 10 DEPTHWISE_CONV_2D #0,99280,10,10,99280,0
+micronets-vww3-128,scratch,9,scratch paso 11 CONV_2D #0,1120,11,11,1120,0
+micronets-vww3-128,scratch,10,scratch paso 14 CONV_2D #0,1120,14,14,1120,16384
+micronets-vww3-128,scratch,11,scratch paso 15 DEPTHWISE_CONV_2D #0,74704,15,15,74704,0
+micronets-vww3-128,scratch,12,scratch paso 16 CONV_2D #0,1504,16,16,1504,0
+micronets-vww3-128,scratch,13,scratch paso 17 CONV_2D #0,3592,17,17,3600,0
+micronets-vww3-128,scratch,14,scratch paso 18 DEPTHWISE_CONV_2D #0,95776,18,18,95776,0
+micronets-vww3-128,scratch,15,scratch paso 19 CONV_2D #0,3424,19,19,3424,0
+micronets-vww3-128,scratch,16,scratch paso 22 CONV_2D #0,3592,22,22,3600,0
+micronets-vww3-128,scratch,17,scratch paso 23 DEPTHWISE_CONV_2D #0,95776,23,23,95776,0
+micronets-vww3-128,scratch,18,scratch paso 24 CONV_2D #0,3592,24,24,3600,0
+micronets-vww3-128,scratch,19,scratch paso 26 CONV_2D #0,4960,26,26,4960,8192
+micronets-vww3-128,scratch,20,scratch paso 27 DEPTHWISE_CONV_2D #0,106672,27,27,106672,0
+micronets-vww3-128,scratch,21,scratch paso 28 CONV_2D #0,5416,28,28,5424,0
+micronets-vww3-128,scratch,22,scratch paso 29 CONV_2D #0,8656,29,29,8656,0
+micronets-vww3-128,scratch,23,scratch paso 30 DEPTHWISE_CONV_2D #0,69280,30,30,69280,0
+micronets-vww3-128,scratch,24,scratch paso 31 CONV_2D #0,8656,31,31,8656,0
+micronets-vww3-128,scratch,25,scratch paso 33 CONV_2D #0,8656,33,33,8656,0
+micronets-vww3-128,scratch,26,scratch paso 34 DEPTHWISE_CONV_2D #0,69280,34,34,69280,0
+micronets-vww3-128,scratch,27,scratch paso 35 CONV_2D #0,8488,35,35,8496,0
+micronets-vww3-128,scratch,28,scratch paso 38 CONV_2D #0,8656,38,38,8656,0
+micronets-vww3-128,scratch,29,scratch paso 39 DEPTHWISE_CONV_2D #0,69280,39,39,69280,0
+micronets-vww3-128,scratch,30,scratch paso 40 CONV_2D #0,8800,40,40,8800,0
+micronets-vww3-128,scratch,31,scratch paso 43 CONV_2D #0,6952,43,43,6960,0
+micronets-vww3-128,scratch,32,scratch paso 44 DEPTHWISE_CONV_2D #0,51520,44,44,51520,0
+micronets-vww3-128,scratch,33,scratch paso 45 CONV_2D #0,6736,45,45,6736,0
+micronets-vww3-128,scratch,34,scratch paso 46 CONV_2D #0,8128,46,46,8128,0
+micronets-vww3-128,scratch,35,scratch paso 47 DEPTHWISE_CONV_2D #0,18320,47,47,18320,36864
+micronets-vww3-128,scratch,36,scratch paso 48 CONV_2D #0,8128,48,48,8128,18432
+micronets-vww3-128,scratch,37,scratch paso 50 CONV_2D #0,8128,50,50,8128,0
+micronets-vww3-128,scratch,38,scratch paso 51 DEPTHWISE_CONV_2D #0,18320,51,51,18320,36864
+micronets-vww3-128,scratch,39,scratch paso 52 CONV_2D #0,8800,52,52,8800,18432
+micronets-vww3-128,scratch,40,scratch paso 55 CONV_2D #0,4648,55,55,4656,4864
+micronets-vww3-128,scratch,41,scratch paso 56 DEPTHWISE_CONV_2D #0,20896,56,56,20896,0
+micronets-vww3-128,scratch,42,scratch paso 57 CONV_2D #0,3208,57,57,3216,0
+micronets-vww3-128,scratch,43,scratch paso 58 CONV_2D #0,2752,58,58,2752,0
+micronets-vww3-128,scratch,44,scratch paso 59 DEPTHWISE_CONV_2D #0,4992,59,59,4992,0
+micronets-vww3-128,scratch,45,scratch paso 60 CONV_2D #0,2752,60,60,2752,0
+micronets-vww3-128,scratch,46,scratch paso 62 CONV_2D #0,2752,62,62,2752,0
+micronets-vww3-128,scratch,47,scratch paso 63 DEPTHWISE_CONV_2D #0,4992,63,63,4992,0
+micronets-vww3-128,scratch,48,scratch paso 64 CONV_2D #0,2752,64,64,2752,0
+micronets-vww3-128,scratch,49,scratch paso 66 CONV_2D #0,2752,66,66,2752,0
+micronets-vww3-128,scratch,50,scratch paso 67 DEPTHWISE_CONV_2D #0,4992,67,67,4992,0
+micronets-vww3-128,scratch,51,scratch paso 68 CONV_2D #0,3136,68,68,3136,0
+micronets-vww3-128,scratch,52,scratch paso 69 CONV_2D #0,3904,69,69,3904,0
+micronets-vww3-128,scratch,53,scratch paso 71 CONV_2D #0,3184,71,71,3184,0
+micronets-vww4-128,tensor,0,serving_default_input_1:0,16384,0,1,16384,0
+micronets-vww4-128,tensor,116,tfl.quantize,16384,1,2,16384,49904
+micronets-vww4-128,tensor,117,model/re_lu/Relu6;model/batch_normalization/FusedBatchNormV3;model/conv2d/BiasAdd/ReadVariableOp;model/conv2d/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d/Conv2D1,32768,2,3,32768,0
+micronets-vww4-128,tensor,118,model/re_lu_1/Relu6;model/batch_normalization_1/FusedBatchNormV3;model/conv2d_1/BiasAdd/ReadVariableOp;model/conv2d_1/BiasAdd;model/conv2d_2/Conv2D;model/conv2d_1/Conv2D1,16384,3,4,16384,114944
+micronets-vww4-128,tensor,119,model/re_lu_2/Relu6;model/batch_normalization_2/FusedBatchNormV3;model/depthwise_conv2d/depthwise;model/depthwise_conv2d/BiasAdd/ReadVariableOp;model/depthwise_conv2d/BiasAdd;model/conv2d_2/Conv2D1,16384,4,5,16384,98560
+micronets-vww4-128,tensor,120,model/batch_normalization_3/FusedBatchNormV3;model/conv2d_2/BiasAdd/ReadVariableOp;model/conv2d_2/BiasAdd;model/conv2d_2/Conv2D,16384,5,6,16384,0
+micronets-vww4-128,tensor,121,model/re_lu_3/Relu6;model/batch_normalization_4/FusedBatchNormV3;model/conv2d_3/BiasAdd/ReadVariableOp;model/conv2d_3/BiasAdd;model/depthwise_conv2d_1/depthwise;model/conv2d_3/Conv2D1,32768,6,7,32768,65712
+micronets-vww4-128,tensor,122,model/re_lu_4/Relu6;model/batch_normalization_5/FusedBatchNormV3;model/depthwise_conv2d_1/depthwise;model/depthwise_conv2d_1/BiasAdd/ReadVariableOp;model/depthwise_conv2d_1/BiasAdd1,8192,7,8,8192,98480
+micronets-vww4-128,tensor,123,model/batch_normalization_6/FusedBatchNormV3;model/conv2d_4/BiasAdd/ReadVariableOp;model/conv2d_4/BiasAdd;model/conv2d_4/Conv2D,12288,8,12,12288,78320
+micronets-vww4-128,tensor,124,model/re_lu_5/Relu6;model/batch_normalization_7/FusedBatchNormV3;model/conv2d_5/BiasAdd/ReadVariableOp;model/conv2d_5/BiasAdd;model/depthwise_conv2d_2/depthwise;model/conv2d_5/Conv2D1,14336,9,10,14336,63984
+micronets-vww4-128,tensor,125,model/re_lu_6/Relu6;model/batch_normalization_8/FusedBatchNormV3;model/depthwise_conv2d_2/depthwise;model/depthwise_conv2d_2/BiasAdd/ReadVariableOp;model/depthwise_conv2d_2/BiasAdd1,14336,10,11,14336,49648
+micronets-vww4-128,tensor,126,model/batch_normalization_9/FusedBatchNormV3;model/conv2d_6/BiasAdd/ReadVariableOp;model/conv2d_6/BiasAdd;model/conv2d_30/Conv2D;model/conv2d_6/Conv2D,16384,11,13,16384,32768
+micronets-vww4-128,tensor,127,model/zero_padding2d/Pad,16384,12,13,16384,16384
+micronets-vww4-128,tensor,128,model/add/add,16384,13,14,16384,0
+micronets-vww4-128,tensor,129,model/re_lu_7/Relu6;model/batch_normalization_10/FusedBatchNormV3;model/conv2d_7/BiasAdd/ReadVariableOp;model/conv2d_7/BiasAdd;model/conv2d_12/Conv2D;model/conv2d_7/Conv2D1,28672,14,15,28672,74704
+micronets-vww4-128,tensor,130,model/re_lu_8/Relu6;model/batch_normalization_11/FusedBatchNormV3;model/depthwise_conv2d_3/depthwise;model/depthwise_conv2d_3/BiasAdd/ReadVariableOp;model/depthwise_conv2d_3/BiasAdd;model/conv2d_12/Conv2D1,7168,15,16,7168,103376
+micronets-vww4-128,tensor,131,model/batch_normalization_12/FusedBatchNormV3;model/conv2d_8/BiasAdd/ReadVariableOp;model/conv2d_8/BiasAdd;model/conv2d_34/Conv2D;model/conv2d_8/Conv2D,8192,16,21,8192,65984
+micronets-vww4-128,tensor,132,model/re_lu_9/Relu6;model/batch_normalization_13/FusedBatchNormV3;model/conv2d_9/BiasAdd/ReadVariableOp;model/conv2d_9/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_9/Conv2D1,24576,17,18,24576,24576
+micronets-vww4-128,tensor,133,model/re_lu_10/Relu6;model/batch_normalization_14/FusedBatchNormV3;model/depthwise_conv2d_4/depthwise;model/depthwise_conv2d_4/BiasAdd/ReadVariableOp;model/depthwise_conv2d_4/BiasAdd;model/depthwise_conv2d_16/depthwise1,24576,18,19,24576,0
+micronets-vww4-128,tensor,134,model/batch_normalization_15/FusedBatchNormV3;model/conv2d_10/BiasAdd/ReadVariableOp;model/conv2d_10/BiasAdd;model/conv2d_12/Conv2D;model/conv2d_10/Conv2D,7168,19,20,7168,24576
+micronets-vww4-128,tensor,135,model/zero_padding2d_1/Pad,8192,20,21,8192,0
+micronets-vww4-128,tensor,136,model/add_1/add,8192,21,26,8192,57792
+micronets-vww4-128,tensor,137,model/re_lu_11/Relu6;model/batch_normalization_16/FusedBatchNormV3;model/conv2d_11/BiasAdd/ReadVariableOp;model/conv2d_11/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_11/Conv2D1,24576,22,23,24576,24576
+micronets-vww4-128,tensor,138,model/re_lu_12/Relu6;model/batch_normalization_17/FusedBatchNormV3;model/depthwise_conv2d_5/depthwise;model/depthwise_conv2d_5/BiasAdd/ReadVariableOp;model/depthwise_conv2d_5/BiasAdd;model/depthwise_conv2d_16/depthwise1,24576,23,24,24576,0
+micronets-vww4-128,tensor,139,model/batch_normalization_18/FusedBatchNormV3;model/conv2d_12/BiasAdd/ReadVariableOp;model/conv2d_12/BiasAdd;model/conv2d_12/Conv2D,7168,24,25,7168,24576
+micronets-vww4-128,tensor,140,model/zero_padding2d_2/Pad,8192,25,26,8192,0
+micronets-vww4-128,tensor,141,model/add_2/add,8192,26,27,8192,38912
+micronets-vww4-128,tensor,142,model/re_lu_13/Relu6;model/batch_normalization_19/FusedBatchNormV3;model/conv2d_13/BiasAdd/ReadVariableOp;model/conv2d_13/BiasAdd;model/depthwise_conv2d_6/depthwise;model/conv2d_13/Conv2D1,38912,27,28,38912,0
+micronets-vww4-128,tensor,143,model/re_lu_14/Relu6;model/batch_normalization_20/FusedBatchNormV3;model/depthwise_conv2d_6/depthwise;model/depthwise_conv2d_6/BiasAdd/ReadVariableOp;model/depthwise_conv2d_6/BiasAdd1,9728,28,29,9728,52512
+micronets-vww4-128,tensor,144,model/batch_normalization_21/FusedBatchNormV3;model/conv2d_14/BiasAdd/ReadVariableOp;model/conv2d_14/BiasAdd;model/conv2d_20/Conv2D;model/conv2d_14/Conv2D,2816,29,34,2816,97520
+micronets-vww4-128,tensor,145,model/re_lu_15/Relu6;model/batch_normalization_22/FusedBatchNormV3;model/conv2d_15/BiasAdd/ReadVariableOp;model/conv2d_15/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_15/Conv2D1,17152,30,31,17152,77552
+micronets-vww4-128,tensor,146,model/re_lu_16/Relu6;model/batch_normalization_23/FusedBatchNormV3;model/depthwise_conv2d_7/depthwise;model/depthwise_conv2d_7/BiasAdd/ReadVariableOp;model/depthwise_conv2d_7/BiasAdd;model/depthwise_conv2d_9/depthwise1,17152,31,32,17152,60400
+micronets-vww4-128,tensor,147,model/batch_normalization_24/FusedBatchNormV3;model/conv2d_16/BiasAdd/ReadVariableOp;model/conv2d_16/BiasAdd;model/conv2d_16/Conv2D,2560,32,33,2560,7456
+micronets-vww4-128,tensor,148,model/zero_padding2d_3/Pad,2816,33,34,2816,0
+micronets-vww4-128,tensor,149,model/add_3/add,2816,34,38,2816,94704
+micronets-vww4-128,tensor,150,model/re_lu_17/Relu6;model/batch_normalization_25/FusedBatchNormV3;model/conv2d_17/BiasAdd/ReadVariableOp;model/conv2d_17/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_17/Conv2D1,17152,35,36,17152,77552
+micronets-vww4-128,tensor,151,model/re_lu_18/Relu6;model/batch_normalization_26/FusedBatchNormV3;model/depthwise_conv2d_8/depthwise;model/depthwise_conv2d_8/BiasAdd/ReadVariableOp;model/depthwise_conv2d_8/BiasAdd;model/depthwise_conv2d_9/depthwise1,17152,36,37,17152,60400
+micronets-vww4-128,tensor,152,model/batch_normalization_27/FusedBatchNormV3;model/conv2d_18/BiasAdd/ReadVariableOp;model/conv2d_18/BiasAdd;model/conv2d_18/Conv2D,3328,37,39,3328,7744
+micronets-vww4-128,tensor,153,model/zero_padding2d_4/Pad,3328,38,39,3328,0
+micronets-vww4-128,tensor,154,model/add_4/add,3328,39,44,3328,94704
+micronets-vww4-128,tensor,155,model/re_lu_19/Relu6;model/batch_normalization_28/FusedBatchNormV3;model/conv2d_19/BiasAdd/ReadVariableOp;model/conv2d_19/BiasAdd;model/depthwise_conv2d_9/depthwise;model/conv2d_19/Conv2D1,17152,40,41,17152,77552
+micronets-vww4-128,tensor,156,model/re_lu_20/Relu6;model/batch_normalization_29/FusedBatchNormV3;model/depthwise_conv2d_9/depthwise;model/depthwise_conv2d_9/BiasAdd/ReadVariableOp;model/depthwise_conv2d_9/BiasAdd1,17152,41,42,17152,60400
+micronets-vww4-128,tensor,157,model/batch_normalization_30/FusedBatchNormV3;model/conv2d_20/BiasAdd/ReadVariableOp;model/conv2d_20/BiasAdd;model/conv2d_20/Conv2D,2816,42,43,2816,7552
+micronets-vww4-128,tensor,158,model/zero_padding2d_5/Pad,3328,43,44,3328,0
+micronets-vww4-128,tensor,159,model/add_5/add,3328,44,45,3328,5920
+micronets-vww4-128,tensor,160,model/re_lu_21/Relu6;model/batch_normalization_31/FusedBatchNormV3;model/conv2d_21/BiasAdd/ReadVariableOp;model/conv2d_21/BiasAdd;model/depthwise_conv2d_10/depthwise;model/conv2d_21/Conv2D1,12288,45,46,12288,12288
+micronets-vww4-128,tensor,161,model/re_lu_22/Relu6;model/batch_normalization_32/FusedBatchNormV3;model/depthwise_conv2d_10/depthwise;model/depthwise_conv2d_10/BiasAdd/ReadVariableOp;model/depthwise_conv2d_10/BiasAdd1,12288,46,47,12288,0
+micronets-vww4-128,tensor,162,model/batch_normalization_33/FusedBatchNormV3;model/conv2d_22/BiasAdd/ReadVariableOp;model/conv2d_22/BiasAdd;model/conv2d_24/Conv2D;model/conv2d_22/Conv2D,4352,47,51,4352,65456
+micronets-vww4-128,tensor,163,model/re_lu_23/Relu6;model/batch_normalization_34/FusedBatchNormV3;model/conv2d_23/BiasAdd/ReadVariableOp;model/conv2d_23/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_23/Conv2D1,11008,48,49,11008,50096
+micronets-vww4-128,tensor,164,model/re_lu_24/Relu6;model/batch_normalization_35/FusedBatchNormV3;model/depthwise_conv2d_11/depthwise;model/depthwise_conv2d_11/BiasAdd/ReadVariableOp;model/depthwise_conv2d_11/BiasAdd;model/depthwise_conv2d_12/depthwise1,11008,49,50,11008,39088
+micronets-vww4-128,tensor,165,model/batch_normalization_36/FusedBatchNormV3;model/conv2d_24/BiasAdd/ReadVariableOp;model/conv2d_24/BiasAdd;model/conv2d_24/Conv2D,4352,50,51,4352,5824
+micronets-vww4-128,tensor,166,model/add_6/add,4352,51,56,4352,61104
+micronets-vww4-128,tensor,167,model/re_lu_25/Relu6;model/batch_normalization_37/FusedBatchNormV3;model/conv2d_25/BiasAdd/ReadVariableOp;model/conv2d_25/BiasAdd;model/depthwise_conv2d_12/depthwise;model/conv2d_25/Conv2D1,11008,52,53,11008,50096
+micronets-vww4-128,tensor,168,model/re_lu_26/Relu6;model/batch_normalization_38/FusedBatchNormV3;model/depthwise_conv2d_12/depthwise;model/depthwise_conv2d_12/BiasAdd/ReadVariableOp;model/depthwise_conv2d_12/BiasAdd1,11008,53,54,11008,39088
+micronets-vww4-128,tensor,169,model/batch_normalization_39/FusedBatchNormV3;model/conv2d_26/BiasAdd/ReadVariableOp;model/conv2d_26/BiasAdd;model/conv2d_26/Conv2D,3072,54,55,3072,5344
+micronets-vww4-128,tensor,170,model/zero_padding2d_6/Pad,4352,55,56,4352,0
+micronets-vww4-128,tensor,171,model/add_7/add,4352,56,57,4352,27040
+micronets-vww4-128,tensor,172,model/re_lu_27/Relu6;model/batch_normalization_40/FusedBatchNormV3;model/conv2d_27/BiasAdd/ReadVariableOp;model/conv2d_27/BiasAdd;model/depthwise_conv2d_13/depthwise;model/conv2d_27/Conv2D1,18432,57,58,18432,0
+micronets-vww4-128,tensor,173,model/re_lu_28/Relu6;model/batch_normalization_41/FusedBatchNormV3;model/depthwise_conv2d_13/depthwise;model/depthwise_conv2d_13/BiasAdd/ReadVariableOp;model/depthwise_conv2d_13/BiasAdd1,4608,58,59,4608,35824
+micronets-vww4-128,tensor,174,model/batch_normalization_42/FusedBatchNormV3;model/conv2d_28/BiasAdd/ReadVariableOp;model/conv2d_28/BiasAdd;model/conv2d_30/Conv2D;model/conv2d_28/Conv2D,256,59,63,256,8320
+micronets-vww4-128,tensor,175,model/re_lu_29/Relu6;model/batch_normalization_43/FusedBatchNormV3;model/conv2d_29/BiasAdd/ReadVariableOp;model/conv2d_29/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_29/Conv2D1,1536,60,61,1536,6528
+micronets-vww4-128,tensor,176,model/re_lu_30/Relu6;model/batch_normalization_44/FusedBatchNormV3;model/depthwise_conv2d_14/depthwise;model/depthwise_conv2d_14/BiasAdd/ReadVariableOp;model/depthwise_conv2d_14/BiasAdd;model/depthwise_conv2d_16/depthwise1,1536,61,62,1536,4992
+micronets-vww4-128,tensor,177,model/batch_normalization_45/FusedBatchNormV3;model/conv2d_30/BiasAdd/ReadVariableOp;model/conv2d_30/BiasAdd;model/conv2d_30/Conv2D,256,62,63,256,2752
+micronets-vww4-128,tensor,178,model/add_8/add,256,63,67,256,8064
+micronets-vww4-128,tensor,179,model/re_lu_31/Relu6;model/batch_normalization_46/FusedBatchNormV3;model/conv2d_31/BiasAdd/ReadVariableOp;model/conv2d_31/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_31/Conv2D1,1536,64,65,1536,6528
+micronets-vww4-128,tensor,180,model/re_lu_32/Relu6;model/batch_normalization_47/FusedBatchNormV3;model/depthwise_conv2d_15/depthwise;model/depthwise_conv2d_15/BiasAdd/ReadVariableOp;model/depthwise_conv2d_15/BiasAdd;model/depthwise_conv2d_16/depthwise1,1536,65,66,1536,4992
+micronets-vww4-128,tensor,181,model/batch_normalization_48/FusedBatchNormV3;model/conv2d_32/BiasAdd/ReadVariableOp;model/conv2d_32/BiasAdd;model/conv2d_34/Conv2D;model/conv2d_32/Conv2D,512,66,68,512,3648
+micronets-vww4-128,tensor,182,model/zero_padding2d_7/Pad,512,67,68,512,0
+micronets-vww4-128,tensor,183,model/add_9/add,512,68,69,512,3136
+micronets-vww4-128,tensor,184,model/re_lu_33/Relu6;model/batch_normalization_49/FusedBatchNormV3;model/conv2d_33/BiasAdd/ReadVariableOp;model/conv2d_33/BiasAdd;model/depthwise_conv2d_16/depthwise;model/conv2d_33/Conv2D1,1536,69,70,1536,6528
+micronets-vww4-128,tensor,185,model/re_lu_34/Relu6;model/batch_normalization_50/FusedBatchNormV3;model/depthwise_conv2d_16/depthwise;model/depthwise_conv2d_16/BiasAdd/ReadVariableOp;model/depthwise_conv2d_16/BiasAdd1,1536,70,71,1536,4992
+micronets-vww4-128,tensor,186,model/batch_normalization_51/FusedBatchNormV3;model/conv2d_34/BiasAdd/ReadVariableOp;model/conv2d_34/BiasAdd;model/conv2d_34/Conv2D,512,71,72,512,6528
+micronets-vww4-128,tensor,187,model/re_lu_35/Relu6;model/batch_normalization_52/FusedBatchNormV3;model/conv2d_35/BiasAdd/ReadVariableOp;model/conv2d_35/BiasAdd;model/conv2d_35/Conv2D1,2048,72,73,2048,3904
+micronets-vww4-128,tensor,188,model/average_pooling2d/AvgPool,128,73,74,128,3184
+micronets-vww4-128,tensor,189,model/conv2d_36/BiasAdd;model/conv2d_36/Conv2D;model/conv2d_36/BiasAdd/ReadVariableOp,2,74,78,16,3312
+micronets-vww4-128,tensor,190,model/reshape/Shape,16,75,76,16,0
+micronets-vww4-128,tensor,191,model/reshape/strided_slice,4,76,77,16,16
+micronets-vww4-128,tensor,192,model/reshape/Reshape/shape,8,77,78,16,0
+micronets-vww4-128,tensor,193,StatefulPartitionedCall:01,2,78,79,16,16
+micronets-vww4-128,tensor,194,StatefulPartitionedCall:0,2,79,79,16,0
+micronets-vww4-128,scratch,0,scratch paso 2 CONV_2D #0,17121,2,2,17136,32768
+micronets-vww4-128,scratch,1,scratch paso 3 CONV_2D #0,352,3,3,352,32768
+micronets-vww4-128,scratch,2,scratch paso 4 DEPTHWISE_CONV_2D #0,98560,4,4,98560,0
+micronets-vww4-128,scratch,3,scratch paso 5 CONV_2D #0,256,5,5,256,16384
+micronets-vww4-128,scratch,4,scratch paso 6 CONV_2D #0,352,6,6,352,16384
+micronets-vww4-128,scratch,5,scratch paso 7 DEPTHWISE_CONV_2D #0,65712,7,7,65712,0
+micronets-vww4-128,scratch,6,scratch paso 8 CONV_2D #0,544,8,8,544,0
+micronets-vww4-128,scratch,7,scratch paso 9 CONV_2D #0,688,9,9,688,0
+micronets-vww4-128,scratch,8,scratch paso 10 DEPTHWISE_CONV_2D #0,49648,10,10,49648,0
+micronets-vww4-128,scratch,9,scratch paso 11 CONV_2D #0,784,11,11,784,0
+micronets-vww4-128,scratch,10,scratch paso 14 CONV_2D #0,1120,14,14,1120,16384
+micronets-vww4-128,scratch,11,scratch paso 15 DEPTHWISE_CONV_2D #0,74704,15,15,74704,0
+micronets-vww4-128,scratch,12,scratch paso 16 CONV_2D #0,1504,16,16,1504,0
+micronets-vww4-128,scratch,13,scratch paso 17 CONV_2D #0,3136,17,17,3136,0
+micronets-vww4-128,scratch,14,scratch paso 18 DEPTHWISE_CONV_2D #0,8640,18,18,8640,49152
+micronets-vww4-128,scratch,15,scratch paso 19 CONV_2D #0,3040,19,19,3040,31744
+micronets-vww4-128,scratch,16,scratch paso 22 CONV_2D #0,3136,22,22,3136,0
+micronets-vww4-128,scratch,17,scratch paso 23 DEPTHWISE_CONV_2D #0,8640,23,23,8640,49152
+micronets-vww4-128,scratch,18,scratch paso 24 CONV_2D #0,3040,24,24,3040,31744
+micronets-vww4-128,scratch,19,scratch paso 27 CONV_2D #0,4480,27,27,4480,47104
+micronets-vww4-128,scratch,20,scratch paso 28 DEPTHWISE_CONV_2D #0,13600,28,28,13600,38912
+micronets-vww4-128,scratch,21,scratch paso 29 CONV_2D #0,4768,29,29,4768,0
+micronets-vww4-128,scratch,22,scratch paso 30 CONV_2D #0,7552,30,30,7552,0
+micronets-vww4-128,scratch,23,scratch paso 31 DEPTHWISE_CONV_2D #0,60400,31,31,60400,0
+micronets-vww4-128,scratch,24,scratch paso 32 CONV_2D #0,7456,32,32,7456,0
+micronets-vww4-128,scratch,25,scratch paso 35 CONV_2D #0,7552,35,35,7552,0
+micronets-vww4-128,scratch,26,scratch paso 36 DEPTHWISE_CONV_2D #0,60400,36,36,60400,0
+micronets-vww4-128,scratch,27,scratch paso 37 CONV_2D #0,7744,37,37,7744,0
+micronets-vww4-128,scratch,28,scratch paso 40 CONV_2D #0,7744,40,40,7744,0
+micronets-vww4-128,scratch,29,scratch paso 41 DEPTHWISE_CONV_2D #0,60400,41,41,60400,0
+micronets-vww4-128,scratch,30,scratch paso 42 CONV_2D #0,7552,42,42,7552,0
+micronets-vww4-128,scratch,31,scratch paso 45 CONV_2D #0,5920,45,45,5920,0
+micronets-vww4-128,scratch,32,scratch paso 46 DEPTHWISE_CONV_2D #0,12256,46,46,12256,24576
+micronets-vww4-128,scratch,33,scratch paso 47 CONV_2D #0,6304,47,47,6304,12288
+micronets-vww4-128,scratch,34,scratch paso 48 CONV_2D #0,5824,48,48,5824,0
+micronets-vww4-128,scratch,35,scratch paso 49 DEPTHWISE_CONV_2D #0,39088,49,49,39088,0
+micronets-vww4-128,scratch,36,scratch paso 50 CONV_2D #0,5824,50,50,5824,0
+micronets-vww4-128,scratch,37,scratch paso 52 CONV_2D #0,5824,52,52,5824,0
+micronets-vww4-128,scratch,38,scratch paso 53 DEPTHWISE_CONV_2D #0,39088,53,53,39088,0
+micronets-vww4-128,scratch,39,scratch paso 54 CONV_2D #0,5344,54,54,5344,0
+micronets-vww4-128,scratch,40,scratch paso 57 CONV_2D #0,8608,57,57,8608,18432
+micronets-vww4-128,scratch,41,scratch paso 58 DEPTHWISE_CONV_2D #0,17392,58,58,17392,18432
+micronets-vww4-128,scratch,42,scratch paso 59 CONV_2D #0,7360,59,59,7360,0
+micronets-vww4-128,scratch,43,scratch paso 60 CONV_2D #0,2752,60,60,2752,0
+micronets-vww4-128,scratch,44,scratch paso 61 DEPTHWISE_CONV_2D #0,4992,61,61,4992,0
+micronets-vww4-128,scratch,45,scratch paso 62 CONV_2D #0,2752,62,62,2752,0
+micronets-vww4-128,scratch,46,scratch paso 64 CONV_2D #0,2752,64,64,2752,0
+micronets-vww4-128,scratch,47,scratch paso 65 DEPTHWISE_CONV_2D #0,4992,65,65,4992,0
+micronets-vww4-128,scratch,48,scratch paso 66 CONV_2D #0,3136,66,66,3136,0
+micronets-vww4-128,scratch,49,scratch paso 69 CONV_2D #0,3136,69,69,3136,0
+micronets-vww4-128,scratch,50,scratch paso 70 DEPTHWISE_CONV_2D #0,4992,70,70,4992,0
+micronets-vww4-128,scratch,51,scratch paso 71 CONV_2D #0,3136,71,71,3136,0
+micronets-vww4-128,scratch,52,scratch paso 72 CONV_2D #0,3904,72,72,3904,0
+micronets-vww4-128,scratch,53,scratch paso 74 CONV_2D #0,3184,74,74,3184,0
+tinyengine-vww,tensor,8,input.31_te_transform,19200,18,19,19200,32448
+tinyengine-vww,tensor,11,input.9_te_transform_1_te_transform_2,20172,2,3,20176,0
+tinyengine-vww,tensor,12,input.57_te_transform_1,1200,40,44,1200,25072
+tinyengine-vww,tensor,13,blocks_14_mobile_inverted_conv_point_linear_bn.1,1440,59,60,1440,1920
+tinyengine-vww,tensor,15,input.41_te_transform,12000,26,27,12000,27424
+tinyengine-vww,tensor,17,input.71_te_transform,4320,48,49,4320,33824
+tinyengine-vww,tensor,22,fuse_transform_27,2400,28,29,2400,3520
+tinyengine-vww,tensor,23,input.1_te_transform,2592,56,57,2592,36032
+tinyengine-vww,tensor,25,input.45_te_transform_1_te_transform_2,36864,31,32,36864,46400
+tinyengine-vww,tensor,26,fuse_transform_15,864,54,55,864,27200
+tinyengine-vww,tensor,27,input.37_te_transform,14400,22,23,14400,14400
+tinyengine-vww,tensor,28,fuse_transform_8,864,51,55,864,31808
+tinyengine-vww,tensor,29,fuse_transform_18,1000,36,37,1008,7792
+tinyengine-vww,tensor,30,input.43_te_transform,2400,29,30,2400,18496
+tinyengine-vww,tensor,33,input.11_te_transform,25600,3,4,25600,25600
+tinyengine-vww,tensor,35,fuse_transform_11,6400,13,17,6400,44800
+tinyengine-vww,tensor,37,fuse_transform_6,864,50,51,864,33824
+tinyengine-vww,tensor,38,input.51_te_transform,6000,34,35,6000,41552
+tinyengine-vww,tensor,39,Xq.1,2,62,63,16,16
+tinyengine-vww,tensor,47,input.23_te_transform,19200,10,11,19200,19200
+tinyengine-vww,tensor,49,1355_te_transform,4320,49,50,4320,29504
+tinyengine-vww,tensor,52,input.47_te_transform,3600,32,33,3600,83264
+tinyengine-vww,tensor,54,input.9_te_transform,19200,1,2,19200,76800
+tinyengine-vww,tensor,57,1178_te_transform,12000,27,28,12000,15424
+tinyengine-vww,tensor,58,1385_te_transform,3456,53,54,3456,28352
+tinyengine-vww,tensor,60,mean_0_f.1,480,60,61,480,3360
+tinyengine-vww,tensor,62,input.57_te_transform,6000,39,40,6000,19072
+tinyengine-vww,tensor,63,1089_te_transform,19200,15,16,19200,19200
+tinyengine-vww,tensor,71,1296_te_transform,4800,42,43,4800,15280
+tinyengine-vww,tensor,78,1422,8,63,63,16,0
+tinyengine-vww,tensor,79,fuse_transform_26,2400,25,29,2400,41328
+tinyengine-vww,tensor,80,blocks_14_mobile_inverted_conv_point_linear_bn.1_te_transform,2592,57,58,2592,33440
+tinyengine-vww,tensor,86,input.13_te_transform,25600,4,5,25600,0
+tinyengine-vww,tensor,87,1148_te_transform,14400,23,24,14400,0
+tinyengine-vww,tensor,88,input.65_te_transform,6000,45,46,6000,22640
+tinyengine-vww,tensor,91,input.29_te_transform,6400,17,18,6400,6400
+tinyengine-vww,tensor,92,input.77_te_transform,864,55,56,864,23360
+tinyengine-vww,tensor,95,input.61_te_transform,4800,41,42,4800,10480
+tinyengine-vww,tensor,102,1059_te_transform,19200,11,12,19200,0
+tinyengine-vww,tensor,104,input.15_te_transform,12800,5,6,12800,25600
+tinyengine-vww,tensor,105,blocks_14_mobile_inverted_conv_point_linear_bn.1_te_transform_1,1440,58,59,1440,25920
+tinyengine-vww,tensor,106,input.33_te_transform_1,2400,21,25,2400,38928
+tinyengine-vww,tensor,109,fuse_transform_9,6400,12,13,6400,19200
+tinyengine-vww,tensor,113,input.19_te_transform,19200,8,9,19200,84672
+tinyengine-vww,tensor,114,1237_te_transform,6000,35,36,6000,35552
+tinyengine-vww,tensor,117,input.33_te_transform,4800,20,21,4800,54656
+tinyengine-vww,tensor,118,input.53_te_transform,1000,37,38,1008,6784
+tinyengine-vww,tensor,121,input.19_te_transform_1,6400,9,13,6400,38400
+tinyengine-vww,tensor,122,input.27_te_transform,19200,14,15,19200,0
+tinyengine-vww,tensor,123,fuse_transform_12,6400,16,17,6400,0
+tinyengine-vww,tensor,124,input.47_te_transform_1,1000,33,37,1008,47552
+tinyengine-vww,tensor,127,input_0_f.1,76800,0,1,76800,0
+tinyengine-vww,tensor,128,input.45_te_transform,14400,30,31,14400,0
+tinyengine-vww,tensor,129,input.67_te_transform_1,864,47,51,864,38144
+tinyengine-vww,tensor,130,input.63_te_transform,1200,44,45,1200,7024
+tinyengine-vww,tensor,134,input.17_te_transform_1_te_transform_2,84672,7,8,84672,0
+tinyengine-vww,tensor,137,input.17_te_transform,76800,6,7,76800,84672
+tinyengine-vww,tensor,139,fuse_transform_21,1200,43,44,1200,5824
+tinyengine-vww,tensor,140,input.67_te_transform,2160,46,47,2160,28640
+tinyengine-vww,tensor,144,956,160,61,62,160,640
+tinyengine-vww,tensor,145,fuse_transform_24,2400,24,25,2400,18496
+tinyengine-vww,tensor,147,input.55_te_transform,6000,38,39,6000,13072
+tinyengine-vww,tensor,156,input.31_te_transform_1_te_transform_2,32448,19,20,32448,0
+tinyengine-vww,tensor,157,input.75_te_transform,3456,52,53,3456,24896
+tinyengine-vww,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,20176
+tinyengine-vww,scratch,1,scratch paso 4 DEPTHWISE_CONV_2D #0,3216,4,4,3216,51200
+tinyengine-vww,scratch,2,scratch paso 5 CONV_2D #0,640,5,5,640,38400
+tinyengine-vww,scratch,3,scratch paso 6 CONV_2D #0,1408,6,6,1408,0
+tinyengine-vww,scratch,4,scratch paso 8 DEPTHWISE_CONV_2D #0,1936,8,8,1936,103872
+tinyengine-vww,scratch,5,scratch paso 9 CONV_2D #0,1600,9,9,1600,0
+tinyengine-vww,scratch,6,scratch paso 10 CONV_2D #0,1600,10,10,1600,0
+tinyengine-vww,scratch,7,scratch paso 11 DEPTHWISE_CONV_2D #0,5104,11,11,5104,44800
+tinyengine-vww,scratch,8,scratch paso 12 CONV_2D #0,1600,12,12,1600,25600
+tinyengine-vww,scratch,9,scratch paso 14 CONV_2D #0,1600,14,14,1600,19200
+tinyengine-vww,scratch,10,scratch paso 15 DEPTHWISE_CONV_2D #0,5104,15,15,5104,38400
+tinyengine-vww,scratch,11,scratch paso 16 CONV_2D #0,1600,16,16,1600,6400
+tinyengine-vww,scratch,12,scratch paso 18 CONV_2D #0,1600,18,18,1600,0
+tinyengine-vww,scratch,13,scratch paso 20 DEPTHWISE_CONV_2D #0,22208,20,20,22208,32448
+tinyengine-vww,scratch,14,scratch paso 21 CONV_2D #0,1792,21,21,1792,0
+tinyengine-vww,scratch,15,scratch paso 22 CONV_2D #0,4096,22,22,4096,0
+tinyengine-vww,scratch,16,scratch paso 23 DEPTHWISE_CONV_2D #0,10128,23,23,10128,28800
+tinyengine-vww,scratch,17,scratch paso 24 CONV_2D #0,4096,24,24,4096,14400
+tinyengine-vww,scratch,18,scratch paso 26 CONV_2D #0,3520,26,26,3520,0
+tinyengine-vww,scratch,19,scratch paso 27 DEPTHWISE_CONV_2D #0,15424,27,27,15424,0
+tinyengine-vww,scratch,20,scratch paso 28 CONV_2D #0,3520,28,28,3520,0
+tinyengine-vww,scratch,21,scratch paso 30 CONV_2D #0,4096,30,30,4096,14400
+tinyengine-vww,scratch,22,scratch paso 32 DEPTHWISE_CONV_2D #0,46400,32,32,46400,0
+tinyengine-vww,scratch,23,scratch paso 33 CONV_2D #0,4480,33,33,4480,0
+tinyengine-vww,scratch,24,scratch paso 34 CONV_2D #0,6784,34,34,6784,0
+tinyengine-vww,scratch,25,scratch paso 35 DEPTHWISE_CONV_2D #0,35552,35,35,35552,0
+tinyengine-vww,scratch,26,scratch paso 36 CONV_2D #0,6784,36,36,6784,0
+tinyengine-vww,scratch,27,scratch paso 38 CONV_2D #0,6784,38,38,6784,0
+tinyengine-vww,scratch,28,scratch paso 39 DEPTHWISE_CONV_2D #0,13072,39,39,13072,0
+tinyengine-vww,scratch,29,scratch paso 40 CONV_2D #0,6976,40,40,6976,0
+tinyengine-vww,scratch,30,scratch paso 41 CONV_2D #0,5824,41,41,5824,0
+tinyengine-vww,scratch,31,scratch paso 42 DEPTHWISE_CONV_2D #0,10480,42,42,10480,0
+tinyengine-vww,scratch,32,scratch paso 43 CONV_2D #0,5824,43,43,5824,0
+tinyengine-vww,scratch,33,scratch paso 45 CONV_2D #0,6976,45,45,6976,0
+tinyengine-vww,scratch,34,scratch paso 46 DEPTHWISE_CONV_2D #0,22640,46,46,22640,0
+tinyengine-vww,scratch,35,scratch paso 47 CONV_2D #0,8128,47,47,8128,0
+tinyengine-vww,scratch,36,scratch paso 48 CONV_2D #0,26432,48,48,26432,0
+tinyengine-vww,scratch,37,scratch paso 49 DEPTHWISE_CONV_2D #0,23136,49,49,23136,0
+tinyengine-vww,scratch,38,scratch paso 50 CONV_2D #0,29504,50,50,29504,0
+tinyengine-vww,scratch,39,scratch paso 52 CONV_2D #0,24896,52,52,24896,0
+tinyengine-vww,scratch,40,scratch paso 53 DEPTHWISE_CONV_2D #0,18528,53,53,18528,0
+tinyengine-vww,scratch,41,scratch paso 54 CONV_2D #0,27200,54,54,27200,0
+tinyengine-vww,scratch,42,scratch paso 56 CONV_2D #0,23360,56,56,23360,0
+tinyengine-vww,scratch,43,scratch paso 57 DEPTHWISE_CONV_2D #0,33440,57,57,33440,0
+tinyengine-vww,scratch,44,scratch paso 58 CONV_2D #0,25920,58,58,25920,0
+tinyengine-vww,scratch,45,scratch paso 60 MEAN #0,1920,60,60,1920,0
+tinyengine-vww,scratch,46,scratch paso 60 MEAN #1,16,60,60,16,3856
+tinyengine-vww,scratch,47,scratch paso 60 MEAN #2,4,60,60,16,3840
+tinyengine-vww,scratch,48,scratch paso 61 MEAN #0,640,61,61,640,0
+tinyengine-vww,scratch,49,scratch paso 61 MEAN #1,12,61,61,16,816
+tinyengine-vww,scratch,50,scratch paso 61 MEAN #2,4,61,61,16,800
+tinyengine-detection,tensor,1,1642_te_transform,1280,51,53,1280,27584
+tinyengine-detection,tensor,2,fuse_transform_16,5120,49,50,5120,10240
+tinyengine-detection,tensor,5,fuse_transform_3,5760,58,60,5760,15360
+tinyengine-detection,tensor,9,1493_te_transform,3840,34,35,3840,14320
+tinyengine-detection,tensor,10,fuse_transform_24,5120,46,50,5120,25600
+tinyengine-detection,tensor,14,fuse_transform_27,2560,62,64,2560,7680
+tinyengine-detection,tensor,15,input.1_te_transform,3840,76,77,3840,52160
+tinyengine-detection,tensor,17,input.15_te_transform,81920,5,6,81920,0
+tinyengine-detection,tensor,24,input.47_te_transform,2560,27,28,2560,19696
+tinyengine-detection,tensor,30,1671_te_transform,5120,59,61,5120,0
+tinyengine-detection,tensor,31,input.89_te_transform,960,74,75,960,5824
+tinyengine-detection,tensor,32,898_transform,1280,44,45,1280,5120
+tinyengine-detection,tensor,34,fuse_transform_10,5120,16,17,5120,0
+tinyengine-detection,tensor,35,input.33_te_transform_1_te_transform_2,19008,19,20,19008,0
+tinyengine-detection,tensor,36,fuse_transform_2,1440,70,72,1440,13120
+tinyengine-detection,tensor,41,1536_te_transform,7680,41,42,7680,7680
+tinyengine-detection,tensor,42,fuse_transform_18,5120,50,52,5120,20480
+tinyengine-detection,tensor,43,fuse_transform_39,2560,39,43,2560,22176
+tinyengine-detection,tensor,44,Xq.70_te_transform,7680,68,70,7680,0
+tinyengine-detection,tensor,45,input.17_te_transform,163840,6,7,163840,173184
+tinyengine-detection,tensor,46,input.81_te_transform,5120,64,66,5120,0
+tinyengine-detection,tensor,47,fuse_transform_19,960,31,32,960,5824
+tinyengine-detection,tensor,48,input.13_te_transform,81920,4,5,81920,81920
+tinyengine-detection,tensor,55,fuse_transform_28,2560,42,43,2560,3136
+tinyengine-detection,tensor,58,input.47_te_transform_1,960,28,32,960,22256
+tinyengine-detection,tensor,59,input.11_te_transform,81920,3,4,81920,0
+tinyengine-detection,tensor,61,input.23_te_transform,81920,10,11,81920,91392
+tinyengine-detection,tensor,62,fuse_transform_15,960,36,67,960,54400
+tinyengine-detection,tensor,63,input.73_te_transform,20480,54,56,20480,20480
+tinyengine-detection,tensor,65,fuse_transform_21,960,32,36,960,18160
+tinyengine-detection,tensor,67,input.45_te_transform,10240,25,26,10240,15360
+tinyengine-detection,tensor,68,1763_te_transform,1920,71,73,1920,5296
+tinyengine-detection,tensor,69,input.41_te_transform,15360,23,24,15360,15360
+tinyengine-detection,tensor,72,input.19_te_transform,40960,8,9,40960,173184
+tinyengine-detection,tensor,74,input.33_te_transform,15360,18,19,15360,19008
+tinyengine-detection,tensor,79,input.35_te_transform,3840,20,21,3840,19008
+tinyengine-detection,tensor,80,input.91_te_transform,3840,75,76,3840,10480
+tinyengine-detection,tensor,83,input.9_te_transform,61440,1,2,61440,245760
+tinyengine-detection,tensor,85,1808,23040,60,79,23040,23360
+tinyengine-detection,tensor,86,input.41_te_transform_1,2560,24,39,2560,30720
+tinyengine-detection,tensor,90,input.71_te_transform,20480,52,54,20480,0
+tinyengine-detection,tensor,91,fuse_transform_34,960,73,74,960,3520
+tinyengine-detection,tensor,95,1346_te_transform,15360,15,16,15360,15360
+tinyengine-detection,tensor,96,1806,1440,79,79,1440,0
+tinyengine-detection,tensor,97,fuse_transform_13,960,35,36,960,5824
+tinyengine-detection,tensor,100,input.9_te_transform_1_te_transform_2,63180,2,3,63184,81920
+tinyengine-detection,tensor,104,input.67_te_transform,10240,47,48,10240,10240
+tinyengine-detection,tensor,109,input.87_te_transform,1920,69,71,1920,11200
+tinyengine-detection,tensor,110,fuse_transform_31,2560,53,55,2560,51840
+tinyengine-detection,tensor,111,fuse_transform_22,5120,45,46,5120,0
+tinyengine-detection,tensor,112,Xq.56_te_transform,15360,56,58,15360,0
+tinyengine-detection,tensor,117,input.17_te_transform_1_te_transform_2,173184,7,8,173184,0
+tinyengine-detection,tensor,120,input.83_te_transform,5120,66,68,5120,7680
+tinyengine-detection,tensor,122,input.25_te_transform_1,5120,13,17,5120,30720
+tinyengine-detection,tensor,123,fuse_transform_37,2560,38,39,2560,0
+tinyengine-detection,tensor,125,input.23_te_transform_1_te_transform_2,91392,11,12,91392,0
+tinyengine-detection,tensor,128,fuse_transform_7,960,65,67,960,17664
+tinyengine-detection,tensor,129,input.51_te_transform,3840,29,30,3840,14320
+tinyengine-detection,tensor,132,input.25_te_transform,20480,12,13,20480,91392
+tinyengine-detection,tensor,135,input.55_te_transform,3840,33,34,3840,10480
+tinyengine-detection,tensor,138,fuse_transform_30,2560,43,55,2560,49280
+tinyengine-detection,tensor,140,input.61_te_transform,7680,40,41,7680,0
+tinyengine-detection,tensor,143,fuse_transform_9,960,67,74,960,16704
+tinyengine-detection,tensor,144,fuse_transform_25,2560,61,62,2560,5120
+tinyengine-detection,tensor,148,input_0_f.1,245760,0,1,245760,0
+tinyengine-detection,tensor,149,input.21_te_transform,20480,9,10,20480,0
+tinyengine-detection,tensor,151,1579_te_transform,10240,48,49,10240,0
+tinyengine-detection,tensor,157,input.45_te_transform_1_te_transform_2,15360,26,27,15360,0
+tinyengine-detection,tensor,159,input.37_te_transform,2560,21,22,2560,22848
+tinyengine-detection,tensor,161,input.39_te_transform,15360,22,23,15360,0
+tinyengine-detection,tensor,163,Xq.1_te_transform,2880,77,78,2880,56000
+tinyengine-detection,tensor,166,fuse_transform_33,2560,55,62,2560,46400
+tinyengine-detection,tensor,167,input.77_te_transform,5120,57,59,5120,21120
+tinyengine-detection,tensor,170,1807,5760,72,79,5760,46400
+tinyengine-detection,tensor,171,833_transform,640,37,38,640,2560
+tinyengine-detection,tensor,172,1734_te_transform,640,63,65,640,10240
+tinyengine-detection,tensor,175,fuse_transform_1,360,78,79,368,3952
+tinyengine-detection,tensor,176,fuse_transform_12,5120,17,46,5120,44160
+tinyengine-detection,tensor,178,input.29_te_transform,15360,14,15,15360,0
+tinyengine-detection,tensor,184,1463_te_transform,3840,30,31,3840,10480
+tinyengine-detection,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,145104
+tinyengine-detection,scratch,1,scratch paso 4 DEPTHWISE_CONV_2D #0,5776,4,4,5776,163840
+tinyengine-detection,scratch,2,scratch paso 5 CONV_2D #0,832,5,5,832,163840
+tinyengine-detection,scratch,3,scratch paso 6 CONV_2D #0,1216,6,6,1216,81920
+tinyengine-detection,scratch,4,scratch paso 8 DEPTHWISE_CONV_2D #0,1728,8,8,1728,214144
+tinyengine-detection,scratch,5,scratch paso 9 CONV_2D #0,1216,9,9,1216,20480
+tinyengine-detection,scratch,6,scratch paso 10 CONV_2D #0,1984,10,10,1984,20480
+tinyengine-detection,scratch,7,scratch paso 12 DEPTHWISE_CONV_2D #0,2464,12,12,2464,111872
+tinyengine-detection,scratch,8,scratch paso 13 CONV_2D #0,1984,13,13,1984,0
+tinyengine-detection,scratch,9,scratch paso 14 CONV_2D #0,1600,14,14,1600,15360
+tinyengine-detection,scratch,10,scratch paso 15 DEPTHWISE_CONV_2D #0,5104,15,15,5104,35840
+tinyengine-detection,scratch,11,scratch paso 16 CONV_2D #0,1600,16,16,1600,5120
+tinyengine-detection,scratch,12,scratch paso 18 CONV_2D #0,1600,18,18,1600,0
+tinyengine-detection,scratch,13,scratch paso 20 DEPTHWISE_CONV_2D #0,1776,20,20,1776,22848
+tinyengine-detection,scratch,14,scratch paso 21 CONV_2D #0,1984,21,21,1984,0
+tinyengine-detection,scratch,15,scratch paso 22 CONV_2D #0,5440,22,22,5440,15360
+tinyengine-detection,scratch,16,scratch paso 23 DEPTHWISE_CONV_2D #0,13440,23,23,13440,30720
+tinyengine-detection,scratch,17,scratch paso 24 CONV_2D #0,5440,24,24,5440,0
+tinyengine-detection,scratch,18,scratch paso 25 CONV_2D #0,3904,25,25,3904,0
+tinyengine-detection,scratch,19,scratch paso 27 DEPTHWISE_CONV_2D #0,4336,27,27,4336,15360
+tinyengine-detection,scratch,20,scratch paso 28 CONV_2D #0,4288,28,28,4288,0
+tinyengine-detection,scratch,21,scratch paso 29 CONV_2D #0,5824,29,29,5824,0
+tinyengine-detection,scratch,22,scratch paso 30 DEPTHWISE_CONV_2D #0,10480,30,30,10480,0
+tinyengine-detection,scratch,23,scratch paso 31 CONV_2D #0,5824,31,31,5824,0
+tinyengine-detection,scratch,24,scratch paso 33 CONV_2D #0,5824,33,33,5824,0
+tinyengine-detection,scratch,25,scratch paso 34 DEPTHWISE_CONV_2D #0,10480,34,34,10480,0
+tinyengine-detection,scratch,26,scratch paso 35 CONV_2D #0,5824,35,35,5824,0
+tinyengine-detection,scratch,27,scratch paso 37 CONV_2D #0,1984,37,37,1984,0
+tinyengine-detection,scratch,28,scratch paso 40 CONV_2D #0,3136,40,40,3136,7680
+tinyengine-detection,scratch,29,scratch paso 41 DEPTHWISE_CONV_2D #0,6816,41,41,6816,15360
+tinyengine-detection,scratch,30,scratch paso 42 CONV_2D #0,3136,42,42,3136,0
+tinyengine-detection,scratch,31,scratch paso 44 CONV_2D #0,1216,44,44,1216,0
+tinyengine-detection,scratch,32,scratch paso 47 CONV_2D #0,1216,47,47,1216,0
+tinyengine-detection,scratch,33,scratch paso 48 DEPTHWISE_CONV_2D #0,3520,48,48,3520,20480
+tinyengine-detection,scratch,34,scratch paso 49 CONV_2D #0,1216,49,49,1216,15360
+tinyengine-detection,scratch,35,scratch paso 52 CONV_2D #0,1984,52,52,1984,25600
+tinyengine-detection,scratch,36,scratch paso 53 CONV_2D #0,1216,53,53,1216,20480
+tinyengine-detection,scratch,37,scratch paso 54 DEPTHWISE_CONV_2D #0,6688,54,54,6688,40960
+tinyengine-detection,scratch,38,scratch paso 56 CONV_2D #0,2752,56,56,2752,15360
+tinyengine-detection,scratch,39,scratch paso 57 CONV_2D #0,2368,57,57,2368,15360
+tinyengine-detection,scratch,40,scratch paso 58 CONV_2D #0,1648,58,58,1648,26240
+tinyengine-detection,scratch,41,scratch paso 59 DEPTHWISE_CONV_2D #0,4608,59,59,4608,5120
+tinyengine-detection,scratch,42,scratch paso 61 CONV_2D #0,2368,61,61,2368,7680
+tinyengine-detection,scratch,43,scratch paso 64 CONV_2D #0,2368,64,64,2368,5120
+tinyengine-detection,scratch,44,scratch paso 65 CONV_2D #0,1984,65,65,1984,5120
+tinyengine-detection,scratch,45,scratch paso 66 DEPTHWISE_CONV_2D #0,4608,66,66,4608,12800
+tinyengine-detection,scratch,46,scratch paso 68 CONV_2D #0,3904,68,68,3904,12800
+tinyengine-detection,scratch,47,scratch paso 69 CONV_2D #0,3520,69,69,3520,7680
+tinyengine-detection,scratch,48,scratch paso 70 CONV_2D #0,2800,70,70,2800,7680
+tinyengine-detection,scratch,49,scratch paso 71 DEPTHWISE_CONV_2D #0,5296,71,71,5296,0
+tinyengine-detection,scratch,50,scratch paso 73 CONV_2D #0,3520,73,73,3520,0
+tinyengine-detection,scratch,51,scratch paso 75 CONV_2D #0,5824,75,75,5824,0
+tinyengine-detection,scratch,52,scratch paso 76 DEPTHWISE_CONV_2D #0,10480,76,76,10480,0
+tinyengine-detection,scratch,53,scratch paso 77 CONV_2D #0,23360,77,77,23360,0
+tinyengine-detection,scratch,54,scratch paso 78 CONV_2D #0,3952,78,78,3952,0

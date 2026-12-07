@@ -1,0 +1,34 @@
+{
+ "por_imagen": "exactitud-tinyagri-por-imagen-pr80.csv",
+ "sha256_por_imagen": "5fd629625217eeca3b1602fe5b411a41bc34a82edc829d06c2181253f7f28c87",
+ "reverificado_en_host": {
+  "nanou-tinyagri": {
+   "sha256_tflite": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+   "tensorflow": "2.15.1",
+   "resolvedor": "BUILTIN_REF"
+  },
+  "nanou-botanicgarden": {
+   "sha256_tflite": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+   "tensorflow": "2.15.1",
+   "resolvedor": "BUILTIN_REF"
+  }
+ },
+ "modelos": {
+  "nanou-tinyagri": {
+   "casos": 181,
+   "bytes_lote_entradas": 2606400,
+   "sha256_lote_entradas": "097bfe31d109bb62c3bae1b89175625b2f40ddb42f90e9c494fbda4efb7e8ca6",
+   "bytes_lote_salidas": 868800,
+   "sha256_lote_salidas": "12caec201ffacfa674779dc5979ef228759c3ac1006380b4708956b66a20aaef",
+   "sha256_casos_txt": "77996461de483e217cc3384169ccdd1508c0f69782a6308c8aa3ae4485088f21"
+  },
+  "nanou-botanicgarden": {
+   "casos": 181,
+   "bytes_lote_entradas": 2606400,
+   "sha256_lote_entradas": "097bfe31d109bb62c3bae1b89175625b2f40ddb42f90e9c494fbda4efb7e8ca6",
+   "bytes_lote_salidas": 868800,
+   "sha256_lote_salidas": "e0047cdcb21e0bddad47aa1129fa555970560628a938162bb55f3b910631da5c",
+   "sha256_casos_txt": "7123fd7c872b4aad80afe762e373405bb6a7da44da4ba86345e8fb8b3f5f3b08"
+  }
+ }
+}

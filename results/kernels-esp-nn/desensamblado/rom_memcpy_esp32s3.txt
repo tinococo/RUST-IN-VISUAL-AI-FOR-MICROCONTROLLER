@@ -1,0 +1,140 @@
+# memcpy de la ROM del ESP32-S3 (llamada desde esp_nn_conv_s8_1x1 con callx8)
+# ROM ELF: esp-rom-elfs/20241011/esp32s3_rev0_rom.elf, sha256 c0ce0f338d1de1bdc6efbef1591779a2a42c1ab7d759d3c6ae8ae63a7dd34cfd
+
+
+Disassembly of section .fixed.test:
+
+400011f4 <__call_memcpy>:
+400011f4:	ffff91        	l32r	a9, 400011f0 <__call_memset+0x8> (40056f44 <memcpy>)
+400011f7:	0009a0        	jx	a9
+
+Disassembly of section .text:
+
+40056f04 <__memcpy_aux>:
+40056f04:	00          	.byte	00
+40056f05:	099476        	loopnez	a4, 40056f12 <__memcpy_aux+0xe>
+40056f08:	000362        	l8ui	a6, a3, 0
+40056f0b:	331b      	addi.n	a3, a3, 1
+40056f0d:	004562        	s8i	a6, a5, 0
+40056f10:	551b      	addi.n	a5, a5, 1
+40056f12:	f01d      	retw.n
+40056f14:	ed74b6        	bltui	a4, 7, 40056f05 <__memcpy_aux+0x1>
+40056f17:	000362        	l8ui	a6, a3, 0
+40056f1a:	331b      	addi.n	a3, a3, 1
+40056f1c:	ffc442        	addi	a4, a4, -1
+40056f1f:	004562        	s8i	a6, a5, 0
+40056f22:	01c552        	addi	a5, a5, 1
+40056f25:	276517        	bbci	a5, 1, 40056f50 <memcpy+0xc>
+40056f28:	d964b6        	bltui	a4, 6, 40056f05 <__memcpy_aux+0x1>
+40056f2b:	000362        	l8ui	a6, a3, 0
+40056f2e:	010372        	l8ui	a7, a3, 1
+40056f31:	332b      	addi.n	a3, a3, 2
+40056f33:	fec442        	addi	a4, a4, -2
+40056f36:	004562        	s8i	a6, a5, 0
+40056f39:	014572        	s8i	a7, a5, 1
+40056f3c:	552b      	addi.n	a5, a5, 2
+40056f3e:	000386        	j	40056f50 <memcpy+0xc>
+40056f41:	000000        	ill
+
+40056f44 <memcpy>:
+40056f44:	002136        	entry	a1, 16
+40056f47:	205220        	or	a5, a2, a2
+40056f4a:	c6e207        	bbsi	a2, 0, 40056f14 <__memcpy_aux+0x10>
+40056f4d:	d7e217        	bbsi	a2, 1, 40056f28 <__memcpy_aux+0x24>
+40056f50:	417440        	srli	a7, a4, 4
+40056f53:	018320        	slli	a8, a3, 30
+40056f56:	05a856        	bnez	a8, 40056fb4 <memcpy+0x70>
+40056f59:	159776        	loopnez	a7, 40056f72 <memcpy+0x2e>
+40056f5c:	0368      	l32i.n	a6, a3, 0
+40056f5e:	1378      	l32i.n	a7, a3, 4
+40056f60:	0569      	s32i.n	a6, a5, 0
+40056f62:	2368      	l32i.n	a6, a3, 8
+40056f64:	1579      	s32i.n	a7, a5, 4
+40056f66:	3378      	l32i.n	a7, a3, 12
+40056f68:	2569      	s32i.n	a6, a5, 8
+40056f6a:	10c332        	addi	a3, a3, 16
+40056f6d:	3579      	s32i.n	a7, a5, 12
+40056f6f:	10c552        	addi	a5, a5, 16
+40056f72:	0b6437        	bbci	a4, 3, 40056f81 <memcpy+0x3d>
+40056f75:	0368      	l32i.n	a6, a3, 0
+40056f77:	1378      	l32i.n	a7, a3, 4
+40056f79:	338b      	addi.n	a3, a3, 8
+40056f7b:	0569      	s32i.n	a6, a5, 0
+40056f7d:	1579      	s32i.n	a7, a5, 4
+40056f7f:	558b      	addi.n	a5, a5, 8
+40056f81:	07e427        	bbsi	a4, 2, 40056f8c <memcpy+0x48>
+40056f84:	14e417        	bbsi	a4, 1, 40056f9c <memcpy+0x58>
+40056f87:	21e407        	bbsi	a4, 0, 40056fac <memcpy+0x68>
+40056f8a:	f01d      	retw.n
+40056f8c:	0368      	l32i.n	a6, a3, 0
+40056f8e:	334b      	addi.n	a3, a3, 4
+40056f90:	0569      	s32i.n	a6, a5, 0
+40056f92:	554b      	addi.n	a5, a5, 4
+40056f94:	04e417        	bbsi	a4, 1, 40056f9c <memcpy+0x58>
+40056f97:	11e407        	bbsi	a4, 0, 40056fac <memcpy+0x68>
+40056f9a:	f01d      	retw.n
+40056f9c:	001362        	l16ui	a6, a3, 0
+40056f9f:	332b      	addi.n	a3, a3, 2
+40056fa1:	005562        	s16i	a6, a5, 0
+40056fa4:	552b      	addi.n	a5, a5, 2
+40056fa6:	02e407        	bbsi	a4, 0, 40056fac <memcpy+0x68>
+40056fa9:	f01d      	retw.n
+40056fab:	00          	.byte	00
+40056fac:	000362        	l8ui	a6, a3, 0
+40056faf:	004562        	s8i	a6, a5, 0
+40056fb2:	f01d      	retw.n
+40056fb4:	ffa416        	beqz	a4, 40056fb2 <memcpy+0x6e>
+40056fb7:	402300        	ssa8l	a3
+40056fba:	15be80        	extui	a11, a8, 30, 2
+40056fbd:	c033b0        	sub	a3, a3, a11
+40056fc0:	0368      	l32i.n	a6, a3, 0
+40056fc2:	219776        	loopnez	a7, 40056fe7 <memcpy+0xa3>
+40056fc5:	1378      	l32i.n	a7, a3, 4
+40056fc7:	2388      	l32i.n	a8, a3, 8
+40056fc9:	816760        	src	a6, a7, a6
+40056fcc:	0569      	s32i.n	a6, a5, 0
+40056fce:	3398      	l32i.n	a9, a3, 12
+40056fd0:	817870        	src	a7, a8, a7
+40056fd3:	1579      	s32i.n	a7, a5, 4
+40056fd5:	4368      	l32i.n	a6, a3, 16
+40056fd7:	818980        	src	a8, a9, a8
+40056fda:	2589      	s32i.n	a8, a5, 8
+40056fdc:	10c332        	addi	a3, a3, 16
+40056fdf:	819690        	src	a9, a6, a9
+40056fe2:	3599      	s32i.n	a9, a5, 12
+40056fe4:	10c552        	addi	a5, a5, 16
+40056fe7:	156437        	bbci	a4, 3, 40057000 <memcpy+0xbc>
+40056fea:	1378      	l32i.n	a7, a3, 4
+40056fec:	2388      	l32i.n	a8, a3, 8
+40056fee:	816760        	src	a6, a7, a6
+40056ff1:	0569      	s32i.n	a6, a5, 0
+40056ff3:	338b      	addi.n	a3, a3, 8
+40056ff5:	817870        	src	a7, a8, a7
+40056ff8:	1579      	s32i.n	a7, a5, 4
+40056ffa:	08c552        	addi	a5, a5, 8
+40056ffd:	206880        	or	a6, a8, a8
+40057000:	0c6427        	bbci	a4, 2, 40057010 <memcpy+0xcc>
+40057003:	1378      	l32i.n	a7, a3, 4
+40057005:	334b      	addi.n	a3, a3, 4
+40057007:	816760        	src	a6, a7, a6
+4005700a:	0569      	s32i.n	a6, a5, 0
+4005700c:	554b      	addi.n	a5, a5, 4
+4005700e:	076d      	mov.n	a6, a7
+40057010:	33ba      	add.n	a3, a3, a11
+40057012:	06e417        	bbsi	a4, 1, 4005701c <memcpy+0xd8>
+40057015:	18e407        	bbsi	a4, 0, 40057031 <memcpy+0xed>
+40057018:	f01d      	retw.n
+4005701a:	00          	.byte	00
+4005701b:	00          	.byte	00
+4005701c:	000362        	l8ui	a6, a3, 0
+4005701f:	010372        	l8ui	a7, a3, 1
+40057022:	332b      	addi.n	a3, a3, 2
+40057024:	004562        	s8i	a6, a5, 0
+40057027:	014572        	s8i	a7, a5, 1
+4005702a:	552b      	addi.n	a5, a5, 2
+4005702c:	01e407        	bbsi	a4, 0, 40057031 <memcpy+0xed>
+4005702f:	f01d      	retw.n
+40057031:	000362        	l8ui	a6, a3, 0
+40057034:	004562        	s8i	a6, a5, 0
+40057037:	f01d      	retw.n
+40057039:	000000        	ill

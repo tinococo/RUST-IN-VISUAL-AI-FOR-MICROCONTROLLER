@@ -1,0 +1,46 @@
+{
+ "nanou-tinyagri": {
+  "imagenes": 181,
+  "valores": 868800,
+  "iguales": 505389,
+  "dif_max": 24,
+  "pixeles_mascara_distintos": 1682,
+  "imagenes_con_mascara_distinta": 180,
+  "tract_igual_a_defecto": 868800,
+  "mascara_tract_distinta_de_defecto": 0,
+  "metricas_tflite": {
+   "miou": 0.8934812783656676,
+   "precision": 0.9338967730896794,
+   "recall": 0.9522199987269622,
+   "f1": 0.9429693327816425
+  },
+  "metricas_tract": {
+   "miou": 0.8930311021226518,
+   "precision": 0.9337751560290221,
+   "recall": 0.951809869960672,
+   "f1": 0.942706216316799
+  }
+ },
+ "nanou-botanicgarden": {
+  "imagenes": 181,
+  "valores": 868800,
+  "iguales": 438655,
+  "dif_max": 38,
+  "pixeles_mascara_distintos": 8284,
+  "imagenes_con_mascara_distinta": 171,
+  "tract_igual_a_defecto": 868800,
+  "mascara_tract_distinta_de_defecto": 0,
+  "metricas_tflite": {
+   "miou": 0.4494707741224405,
+   "precision": 0.9396842932709145,
+   "recall": 0.3127585402243657,
+   "f1": 0.4693136588906045
+  },
+  "metricas_tract": {
+   "miou": 0.45022593994816384,
+   "precision": 0.9406347837756697,
+   "recall": 0.31371786440758465,
+   "f1": 0.47051188109723274
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "tensorflow": "2.15.1",
+ "ramas_rango_1_a_20": {
+  "operadores": [
+   "CONV_2D",
+   "CONV_2D",
+   "CONCATENATION",
+   "CONV_2D"
+  ],
+  "concatenaciones": [
+   {
+    "entradas": [
+     [
+      0.020740246400237083,
+      -1
+     ],
+     [
+      0.020740246400237083,
+      -1
+     ]
+    ],
+    "salida": [
+     0.020740246400237083,
+     -1
+    ],
+    "todas_iguales_a_salida": true
+   }
+  ]
+ },
+ "subida_tipo_bu_net": {
+  "operadores": [
+   "CONV_2D",
+   "MAX_POOL_2D",
+   "CONV_2D",
+   "RESIZE_NEAREST_NEIGHBOR",
+   "CONCATENATION",
+   "CONV_2D"
+  ],
+  "concatenaciones": [
+   {
+    "entradas": [
+     [
+      0.005662993993610144,
+      -128
+     ],
+     [
+      0.005662993993610144,
+      -128
+     ]
+    ],
+    "salida": [
+     0.005662993993610144,
+     -128
+    ],
+    "todas_iguales_a_salida": true
+   }
+  ]
+ }
+}
