@@ -92,7 +92,8 @@ def cargar_contrato(archivo: Path, verificar: bool = True) -> ContratoModelo:
         # Ruta relativa a la raíz del repositorio (lab/ está en su raíz).
         ruta = Path(__file__).resolve().parents[2] / salida["etiquetas_archivo"]
         salida["etiquetas"] = leer_etiquetas(ruta)
-        n = salida["forma"][-1]
+        # `binaria_umbral`: una salida y dos etiquetas (sin persona / persona).
+        n = 2 if salida.get("tipo") == "binaria_umbral" else salida["forma"][-1]
         if len(salida["etiquetas"]) != n:
             raise ValueError(f"{archivo}: {len(salida['etiquetas'])} etiquetas para {n} clases")
     c = ContratoModelo(id=d["id"], nombre=d["nombre"], familia=d.get("familia", ""),

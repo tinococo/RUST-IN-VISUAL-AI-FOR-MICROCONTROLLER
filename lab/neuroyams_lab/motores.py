@@ -4,6 +4,7 @@ Los campos que un motor no expone valen `None`; nunca se rellenan con estimacion
 """
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -178,8 +179,12 @@ class MotorDispositivo:
             raise ValueError(f"Modo desconocido: {modo}")
         e = self.contrato.entrada if self.contrato else {}
         self._configurar(modo)
+        # Relojes del PC (perf_counter) alrededor de cada fase USB; no son tiempos del dispositivo.
+        t0 = time.perf_counter()
         id_t = self.cliente.enviar_tensor(x, escala=e.get("escala"), punto_cero=e.get("punto_cero"))
+        t1 = time.perf_counter()
         r, meta, salida = self.cliente.inferir(id_t, repeticiones if modo == "benchmark" else 1)
+        t2 = time.perf_counter()
         if self.neuronal and self.contrato is not None and (
                 r.get("motor") != self.motor_dispositivo or r.get("modelo") != self.contrato.id_dispositivo):
             self._configurado = None
@@ -195,7 +200,10 @@ class MotorDispositivo:
             extra={"motor_dispositivo": r.get("motor"), "modelo": r.get("modelo"),
                    "modo_dispositivo": r.get("modo"), "meta_salida": meta,
                    "ciclos_motor": r.get("ciclos_motor"),
-                   "preparado": self.preparado})
+                   "preparado": self.preparado,
+                   "usb_host_ms": {"envio_tensor": (t1 - t0) * 1e3, "peticion_inferir": (t2 - t1) * 1e3,
+                                   "fuente": "reloj del PC; la petición INFERIR incluye el Invoke() "
+                                             "del dispositivo y la devolución de la salida"}})
 
 
 def crear_motor(tipo: str, cliente=None, motor_dispositivo: str = "identidad", proceso=None):

@@ -42,9 +42,20 @@ endfunction()
 ny_ruta(m_in0 NY_MODELO_MCUNET_IN0 "${ny_lab}/upstream/mcunet-release/mcunet-10fps_imagenet.tflite")
 ny_ruta(m_vww2 NY_MODELO_MICRONETS_VWW2 "${ny_lab}/upstream/mlzoo-micronets/vww2_50_50_INT8.tflite")
 ny_ruta(m_pd NY_MODELO_PERSON_DETECT "${ny_lab}/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/.vision-data/person_detect.tflite")
+ny_ruta(m_ck2c3 NY_MODELO_COLABNAS_K2_C3 "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_k_2_c_3.tflite")
+ny_ruta(m_ck4c5 NY_MODELO_COLABNAS_K4_C5 "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_k_4_c_5.tflite")
+ny_ruta(m_ck8c5 NY_MODELO_COLABNAS_K8_C5 "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_k_8_c_5.tflite")
+ny_ruta(m_wvanas NY_MODELO_WV_ANAS_BENALLA "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_anas_benalla.tflite")
+ny_ruta(m_wvapi NY_MODELO_WV_APIGHETTI "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_apighetti.tflite")
+ny_ruta(m_wvben NY_MODELO_WV_BENX13 "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite")
+ny_ruta(m_wvhal NY_MODELO_WV_MOHAMMAD_HALLAQ "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_mohammad_hallaq.tflite")
+ny_ruta(m_wvsamy NY_MODELO_WV_SAMY "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_samy.tflite")
+ny_ruta(m_wvymac NY_MODELO_WV_YMAC "${ny_lab}/upstream/Wake_Vision/model_zoo/wv_quality_ymac.tflite")
+ny_ruta(m_nuta NY_MODELO_NANOU_TINYAGRI "${ny_lab}/upstream/Nano-U/models/TinyAgri/nanou.tflite")
+ny_ruta(m_nubg NY_MODELO_NANOU_BOTANICGARDEN "${ny_lab}/upstream/Nano-U/models/BotanicGarden/nanou.tflite")
 set_source_files_properties(modelos.S PROPERTIES
-    COMPILE_DEFINITIONS "NY_RUTA_IN0_MODELO=\"${m_in0}\";NY_RUTA_VWW2_MODELO=\"${m_vww2}\";NY_RUTA_PD_MODELO=\"${m_pd}\""
-    OBJECT_DEPENDS "${m_in0};${m_vww2};${m_pd}")
+    COMPILE_DEFINITIONS "NY_RUTA_IN0_MODELO=\"${m_in0}\";NY_RUTA_VWW2_MODELO=\"${m_vww2}\";NY_RUTA_PD_MODELO=\"${m_pd}\";NY_RUTA_CK2C3_MODELO=\"${m_ck2c3}\";NY_RUTA_CK4C5_MODELO=\"${m_ck4c5}\";NY_RUTA_CK8C5_MODELO=\"${m_ck8c5}\";NY_RUTA_WVANAS_MODELO=\"${m_wvanas}\";NY_RUTA_WVAPI_MODELO=\"${m_wvapi}\";NY_RUTA_WVBEN_MODELO=\"${m_wvben}\";NY_RUTA_WVHAL_MODELO=\"${m_wvhal}\";NY_RUTA_WVSAMY_MODELO=\"${m_wvsamy}\";NY_RUTA_WVYMAC_MODELO=\"${m_wvymac}\";NY_RUTA_NUTA_MODELO=\"${m_nuta}\";NY_RUTA_NUBG_MODELO=\"${m_nubg}\""
+    OBJECT_DEPENDS "${m_in0};${m_vww2};${m_pd};${m_ck2c3};${m_ck4c5};${m_ck8c5};${m_wvanas};${m_wvapi};${m_wvben};${m_wvhal};${m_wvsamy};${m_wvymac};${m_nuta};${m_nubg}")
 
 # --- Procedencia -----------------------------------------------------------------
 function(ny_git var dir)

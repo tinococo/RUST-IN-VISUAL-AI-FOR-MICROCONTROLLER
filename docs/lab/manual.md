@@ -51,6 +51,8 @@ De cada archivo se registra su SHA-256 en el manifiesto de la ejecución.
     - `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm` tienen validación numérica en el ESP32-S3: la de 1chan (PR #68) y la de 3chan a través de la aplicación ([resultados](tflm-esp32s3.md)).
     - El preprocesado de cada contrato sale del código o la documentación del autor del modelo, con su nivel de evidencia ([preprocesado de los modelos](preprocesado-modelos.md)). No se deduce de los parámetros de cuantización. El de `micronets-vww2-oficial` es una **hipótesis**: la interfaz lo avisa con una banda amarilla.
     - `mcunet-vww-10fps` sigue pendiente de validación.
+    - **ColabNAS, Wake Vision y Nano-U (11 contratos nuevos).** Su validación numérica es bit a bit en la placa, pero con el firmware de **medición** `firmware/tflm-esp-nn-arena` (PR #79, integrado en `5d1a5c6`, `results/fase1-3chan-placa/`; Nano-U con las 181 imágenes de TinyAgri, `e827eae` y `29a0e61`). Con el firmware del **LAB** está **pendiente**, y la semántica también. Preprocesado y evidencia en [preprocesado de los modelos](preprocesado-modelos.md#4-wake-vision-colabnas-y-nano-u-2026-12-07).
+    - **Tipos de salida:** `clasificacion` (2 clases con etiquetas), `binaria_umbral` (`wv-apighetti`: `p = q/255` y umbral 0,5) y `segmentacion` (Nano-U: máscara 60×80 sobre la imagen original reescalada, pestaña «Segmentación», y porcentaje de primer plano).
 - **Motor:**
     - *TFLite host (proceso aparte)*: `tf.lite.Interpreter` 2.15.1 con kernels de referencia y un hilo. Sus tiempos son del PC y **no se extrapolan al ESP32-S3**.
     - *Simulador*: motores de diagnóstico, con datos marcados como SIMULADO.
@@ -72,6 +74,14 @@ TF 2.15.1 rechaza el `person_detect.tflite` original (`quantized_dimension must 
 - **Clasificación:** top-5 con etiqueta, probabilidad y valor `q`. La columna de origen indica si la probabilidad es el softmax del modelo o un softmax calculado en el host sobre los logits.
 - **Métricas del dispositivo:** `Invoke()` en ciclos y µs, medido con CCOUNT; llamada completa; mediana, mínimo y máximo en `benchmark`; arena usada y total; SRAM y PSRAM libres; número de operadores. Lo que el dispositivo no mide aparece como «no disponible».
 - **Por operador:** solo en `inspeccion`, con perfilador. No es comparable con `benchmark`.
+
+### Modo continuo (webcam y video)
+
+- El botón **Continuo** (grupo «Modo continuo») solo se habilita con una fuente Webcam o Video ya abierta. Un hilo lee y otro infiere; no bloquea la interfaz y se detiene con el mismo botón.
+- **Una sola inferencia en vuelo.** Si llegan cuadros mientras se procesa, solo se conserva el más reciente y los demás se descartan y se cuentan (leídos = procesados + descartados). El video avanza al ritmo de su `fps`. Mientras corre se desactivan *Monitor USB* y los botones de ejecución, de modo que el cliente USB sigue con su control de flujo habitual (ACK por fragmento, sin ráfagas ni reconfigurar el puerto; ver [causa del fallo USB](causa-fallo-usb.md)).
+- **Métricas en vivo:** FPS de extremo a extremo (instantáneo, media móvil de 20 cuadros y global), latencia captura→resultado, `Invoke()` del dispositivo en ciclos y ms, tiempo de envío del tensor y de la petición `INFERIR` (relojes del PC), la espera USB derivada (petición − `Invoke()`, informada aparte) y los cuadros descartados. Con el motor host, el tiempo se marca «host (no extrapolable)» y no hay `Invoke()`. El simulador da valores sintéticos y no informa de `Invoke()`.
+- **CSV opcional** (`<almacén>/<origen>/continuo/<fecha>/cuadros.csv` y `manifiesto-continuo.json`): solo métricas y resultados; **nunca imágenes**.
+- No aplica estímulos ni repeticiones: el modo `benchmark` se ejecuta como `observacion`.
 
 ## 5. Laboratorio de estímulos
 
@@ -171,6 +181,9 @@ Con la placa reservada para el experimento, desde `lab/`:
 - `python -m neuroyams_lab.experimento_usb --puerto COM12 --salida <dir> [--rondas 6]` mide las pérdidas de tramas host → dispositivo con y sin transferencias de control USB (ver [Causa del fallo USB](causa-fallo-usb.md)). Con el firmware actual, todas las condiciones deben dar `no recibidas 0`.
 
 ## 11. Limitaciones actuales
+
+- **Modelos nuevos (ColabNAS, Wake Vision, Nano-U):** el firmware de la rama `infraestructura/neuroyams-lab-modelos-a` ya los embebe, pero está solo compilado. Hasta validarlo en la placa, la app únicamente se ha probado con el motor host. Los modelos no están validados semánticamente. `bilineal_tf` solo se verificó con TF 2.15.1 y RGB. Nano-U reproduce el protocolo original (Pillow BILINEAR a 80×60 y luego normalización): en las 181 imágenes de test de TinyAgri da tensores idénticos a la evaluación oficial (`preprocesado-modelos.md` §4.2). La regla `p/255` de `wv-apighetti` usa el valor crudo, sin descuantizar.
+- **Modo continuo:** probado con el simulador y un video sintético, sin placa ni webcam real; el ritmo real de FPS con el ESP32-S3 está sin medir. Los FPS con el host no se extrapolan.
 
 - **Desconexión física del cable:** no se ha probado todavía (`prueba_reconexion --modo manual`). El reinicio por RTS sí está probado: 5/5 y, con el transporte corregido, 3/3.
 - **Validación semántica:** solo usa 3 imágenes etiquetadas por modelo, así que no mide exactitud. `mcunet-in0` no tiene imágenes con etiqueta ImageNet. La validación numérica sí es amplia: F4, 96 casos.

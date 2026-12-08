@@ -32,6 +32,17 @@ extern "C" {
 extern const uint8_t ny_in0_modelo[], ny_in0_modelo_fin[];
 extern const uint8_t ny_vww2_modelo[], ny_vww2_modelo_fin[];
 extern const uint8_t ny_pd_modelo[], ny_pd_modelo_fin[];
+extern const uint8_t ny_ck2c3_modelo[], ny_ck2c3_modelo_fin[];
+extern const uint8_t ny_ck4c5_modelo[], ny_ck4c5_modelo_fin[];
+extern const uint8_t ny_ck8c5_modelo[], ny_ck8c5_modelo_fin[];
+extern const uint8_t ny_wvanas_modelo[], ny_wvanas_modelo_fin[];
+extern const uint8_t ny_wvapi_modelo[], ny_wvapi_modelo_fin[];
+extern const uint8_t ny_wvben_modelo[], ny_wvben_modelo_fin[];
+extern const uint8_t ny_wvhal_modelo[], ny_wvhal_modelo_fin[];
+extern const uint8_t ny_wvsamy_modelo[], ny_wvsamy_modelo_fin[];
+extern const uint8_t ny_wvymac_modelo[], ny_wvymac_modelo_fin[];
+extern const uint8_t ny_nuta_modelo[], ny_nuta_modelo_fin[];
+extern const uint8_t ny_nubg_modelo[], ny_nubg_modelo_fin[];
 }
 
 namespace {
@@ -48,14 +59,26 @@ Modelo g_modelos[] = {
     {"mcunet-in0", ny_in0_modelo, ny_in0_modelo_fin, {}},
     {"micronets-vww2-oficial", ny_vww2_modelo, ny_vww2_modelo_fin, {}},
     {"person-detect-tflm", ny_pd_modelo, ny_pd_modelo_fin, {}},
+    {"colabnas-k2-c3", ny_ck2c3_modelo, ny_ck2c3_modelo_fin, {}},
+    {"colabnas-k4-c5", ny_ck4c5_modelo, ny_ck4c5_modelo_fin, {}},
+    {"colabnas-k8-c5", ny_ck8c5_modelo, ny_ck8c5_modelo_fin, {}},
+    {"wv-anas-benalla", ny_wvanas_modelo, ny_wvanas_modelo_fin, {}},
+    {"wv-apighetti", ny_wvapi_modelo, ny_wvapi_modelo_fin, {}},
+    {"wv-benx13", ny_wvben_modelo, ny_wvben_modelo_fin, {}},
+    {"wv-mohammad-hallaq", ny_wvhal_modelo, ny_wvhal_modelo_fin, {}},
+    {"wv-samy", ny_wvsamy_modelo, ny_wvsamy_modelo_fin, {}},
+    {"wv-ymac", ny_wvymac_modelo, ny_wvymac_modelo_fin, {}},
+    {"nanou-tinyagri", ny_nuta_modelo, ny_nuta_modelo_fin, {}},
+    {"nanou-botanicgarden", ny_nubg_modelo, ny_nubg_modelo_fin, {}},
 };
 constexpr int kNumModelos = sizeof(g_modelos) / sizeof(g_modelos[0]);
 
 // Arena estática en RAM interna, alineada a 16 B: igual que en el firmware de 1chan.
 alignas(16) uint8_t g_arena[NY_ARENA_BYTES];
 
-// Los 12 operadores del firmware de 1chan (main.cc, Registrar), en el mismo orden.
-using Resolver = tflite::MicroMutableOpResolver<12>;
+// Los 12 operadores del firmware de 1chan (main.cc, Registrar), en el mismo orden, más
+// ResizeNearestNeighbor al final (Nano-U).
+using Resolver = tflite::MicroMutableOpResolver<13>;
 Resolver g_resolver;
 
 class PerfilCiclos : public tflite::MicroProfilerInterface {
@@ -148,6 +171,7 @@ extern "C" void ny_tflm_iniciar(void) {
   g_resolver.AddDequantize();
   g_resolver.AddMean();
   g_resolver.AddMaxPool2D();
+  g_resolver.AddResizeNearestNeighbor();  // lo necesita Nano-U
   // SHA-256 de lo que realmente hay en la flash (el host lo compara con el contrato).
   for (auto& m : g_modelos) {
     mbedtls_sha256(m.ini, static_cast<size_t>(m.fin - m.ini), m.sha256, 0);
@@ -177,6 +201,11 @@ extern "C" int32_t ny_tflm_preparar(int32_t i, int32_t perfilar, NyPreparadoC* o
   g_con_perfil = perfilar != 0;
   g_perfil.activo = false;
   g_perfil.n = 0;
+  // Arena a cero: misma corrección del arnés que en firmware/tflm-esp-nn-arena (commit 6fbf175).
+  // AllocateNodeAndRegistrations() no pone a cero node_and_registrations; si AllocateTensors()
+  // falla a medias, ~MicroInterpreter() desreferencia un registration->free basura (bucle de
+  // reinicios LoadProhibited). Ver docs/model-analysis/mcu-fase1-3chan.md §3.1. TFLM no se modifica.
+  memset(g_arena, 0, NY_ARENA_BYTES);
   g_interprete = new (g_mem_interprete) tflite::MicroInterpreter(
       modelo, g_resolver, g_arena, NY_ARENA_BYTES, nullptr, g_con_perfil ? &g_perfil : nullptr);
   if (g_interprete->AllocateTensors() != kTfLiteOk) {

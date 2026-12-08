@@ -1,0 +1,6 @@
+966ee59bc62ce33a21911687e3a4792cf3bb8cf11b581434c787608e19422b90 *neuroyams_lab_fw_idf.bin
+f1aae82ca256d3e773282713baf8c93ef4ea5d14874a5890614b3c70877b9e36 *bootloader/bootloader.bin
+fabcbebf733457e9706b46544b2a1cb9672a8e1ce626f5dc7d7e6fb4738d5b0e *partition_table/partition-table.bin
+9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1 *respaldos-flash/2026-12-07-lab-modelos-a/flash-antes-1.bin
+9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1 *respaldos-flash/2026-12-07-lab-modelos-a/flash-antes-2.bin
+941c077585203b05fa8441388c0de5b7f6d223bb4171d53df94486ae078628a8 *respaldos-flash/2026-12-07-lab-modelos-a/flash-despues-lab-modelos-a.bin

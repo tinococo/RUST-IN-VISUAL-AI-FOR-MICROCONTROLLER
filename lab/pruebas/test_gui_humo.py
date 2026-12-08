@@ -182,3 +182,34 @@ def test_ventana_modelo_del_dispositivo_clasifica_y_compara(app, tmp_path, monke
         v.p_usb.cliente = None
         v.close()
     assert HostFalso.cerrado
+
+
+def test_ventana_modo_continuo_con_video_sintetico_y_simulador(app, tmp_path, monkeypatch):
+    """Webcam/Video: el control Continuo inicia, procesa con el simulador, termina y registra CSV."""
+    monkeypatch.setenv("NEUROYAMS_LAB_EJECUCIONES", str(tmp_path / "ejec"))
+    from neuroyams_lab.experimentos import Almacen
+    from neuroyams_lab.gui.ventana import Ventana
+    from test_continuo import video_sintetico
+
+    v = Ventana(Almacen(tmp_path / "ejec"))
+    try:
+        assert not v.b_cont.isEnabled()                         # sin fuente no hay modo continuo
+        v.p_fuente.abrir(video_sintetico(tmp_path / "v.avi", n=40, fps=40.0))
+        assert esperar(lambda: v.muestra is not None, app)
+        assert v.b_cont.isEnabled()
+        v.c_motor.setCurrentIndex(v.c_motor.findData("simulador"))
+        v.c_motor_disp.setCurrentText("estadisticas")
+        v.chk_csv.setChecked(True)
+        v._alternar_continuo()
+        assert esperar(lambda: v._bucle is not None, app)
+        assert v.b_cont.text() == "Continuo: detener" and not v.p_usb.isEnabled()
+        assert esperar(lambda: v._bucle is None, app, 30), "el video no terminó"
+        assert v.b_cont.text() == "Continuo: iniciar" and v.p_usb.isEnabled() and not v._trabajando
+        assert "Fin: fin del video" in v.txt_cont.toPlainText()
+        assert v.v_cont.arr is not None
+        csvs = list((tmp_path / "ejec").rglob("cuadros.csv"))
+        assert len(csvs) == 1 and csvs[0].parent.parent.name == "continuo"
+        assert not list((tmp_path / "ejec").rglob("*.png")) and not list((tmp_path / "ejec").rglob("*.jpg"))
+    finally:
+        v.close()
+        QCoreApplication.processEvents()

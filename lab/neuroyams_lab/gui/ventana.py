@@ -5,12 +5,15 @@ import logging
 from pathlib import Path
 
 import numpy as np
-from PySide6.QtCore import Qt
+import time
+
+from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDockWidget, QFormLayout, QGridLayout, QGroupBox,
-                               QHBoxLayout, QLabel, QMainWindow, QProgressBar, QPushButton, QScrollArea,
-                               QSpinBox, QTabWidget, QVBoxLayout, QWidget)
+                               QHBoxLayout, QLabel, QMainWindow, QPlainTextEdit, QProgressBar, QPushButton,
+                               QScrollArea, QSpinBox, QTabWidget, QVBoxLayout, QWidget)
 
 from .. import pipeline
+from .. import continuo
 from ..experimentos import Almacen
 from ..modelos import cargar_registro
 from .. import presentacion
@@ -32,6 +35,12 @@ MOTORES = [("host", "TFLite host (proceso aparte)"), ("simulador", "Simulador (S
            ("esp32s3", "ESP32-S3 por COM")]
 
 
+class _PuenteContinuo(QObject):
+    """Lleva al hilo de la interfaz lo que produce el bucle continuo (señales encoladas)."""
+    cuadro = Signal(object, object, object)   # (info, imagen, ResultadoMotor)
+    fin = Signal(str)
+
+
 class Ventana(QMainWindow):
     def __init__(self, almacen: Almacen | None = None):
         super().__init__()
@@ -46,6 +55,13 @@ class Ventana(QMainWindow):
         self.ultima = None          # última Ejecucion
         self._ocupaciones = 0
         self._trabajando = False
+        self._bucle = None          # BucleContinuo activo, si lo hay
+        self._contrato_continuo = None
+        self._identidad_continuo = None
+        self._t_gui = 0.0
+        self.puente = _PuenteContinuo()
+        self.puente.cuadro.connect(self._cuadro_continuo)
+        self.puente.fin.connect(self._fin_continuo)
 
         # ---- paneles ----
         self.p_fuente = PanelFuente()
@@ -147,12 +163,29 @@ class Ventana(QMainWindow):
         f.addRow(self.chk_host)
         f.addRow(self.chk_guardar)
         f.addRow(self.nota_modelo)
+        self.b_cont = QPushButton("Continuo: iniciar")
+        self.b_cont.setEnabled(False)
+        self.b_cont.setToolTip("Solo para las fuentes Webcam y Video. Una inferencia en vuelo; los cuadros "
+                               "que llegan mientras se procesa se descartan y se cuentan.")
+        self.b_cont.clicked.connect(self._alternar_continuo)
+        self.chk_csv = QCheckBox("Registrar métricas por cuadro en CSV (nunca guarda imágenes)")
+        self.chk_csv.setChecked(True)
+        self.txt_cont = QPlainTextEdit()
+        self.txt_cont.setReadOnly(True)
+        self.txt_cont.setMaximumHeight(150)
+        self.txt_cont.setPlainText("Modo continuo detenido.")
+        gc = QGroupBox("Modo continuo (webcam y video)")
+        lc = QVBoxLayout(gc)
+        lc.addWidget(self.b_cont)
+        lc.addWidget(self.chk_csv)
+        lc.addWidget(self.txt_cont)
         w = QWidget()
         lay = QVBoxLayout(w)
         lay.addWidget(self.p_fuente)
         lay.addWidget(g)
         lay.addWidget(self.b_run)
         lay.addWidget(self.b_seq)
+        lay.addWidget(gc)
         lay.addStretch(1)
         sc = QScrollArea()
         sc.setWidgetResizable(True)
@@ -165,12 +198,13 @@ class Ventana(QMainWindow):
         self.v_real = VistaImagen("Preprocesada (escala real 1:1)", "real")
         self.v_amp = VistaImagen("Preprocesada (ampliada)", "ampliada")
         self.v_sal = VistaSalida()
+        self.v_cont = VistaImagen("Continuo (resultado superpuesto)", "ajustar")
         w = QWidget()
         g = QGridLayout(w)
-        for i, v in enumerate((self.v_orig, self.v_est, self.v_real, self.v_amp)):
+        for i, v in enumerate((self.v_orig, self.v_est, self.v_real, self.v_amp, self.v_cont)):
             g.addWidget(v, 0, i)
         g.addWidget(self.v_sal, 1, 0, 1, 2)
-        g.addWidget(self.p_res, 1, 2, 1, 2)
+        g.addWidget(self.p_res, 1, 2, 1, 3)
         g.setRowStretch(0, 3)
         g.setRowStretch(1, 2)
         self.w_vistas = w
@@ -247,6 +281,8 @@ class Ventana(QMainWindow):
     # ---- muestra y vistas ----
     def _muestra(self, m, fuente):
         self.muestra, self.fuente = m, fuente
+        if self._bucle is None:
+            self.b_cont.setEnabled(getattr(fuente, "tipo", None) in ("webcam", "video"))
         self.v_orig.mostrar(m.imagen, f"· {Path(m.meta.get('ruta') or '').name}")
         if m.imagen is None:
             self.cuadro = None
@@ -391,6 +427,8 @@ class Ventana(QMainWindow):
         res = e.resultados[-1]
         self.v_sal.mostrar(res, contrato)
         self.p_res.mostrar(e.analisis[-1] if getattr(e, "analisis", None) else None)
+        self._superposicion_segmentacion(res, contrato,
+                                         e.fotogramas[-1][0] if e.fotogramas else (self.muestra.imagen if self.muestra else None))
         if e.fotogramas:
             self.v_est.mostrar(e.fotogramas[-1][0], f"· fotograma {len(e.fotogramas)}/{len(e.fotogramas)}")
         self.p_insp.mostrar(grafo, res, contrato)
@@ -403,6 +441,95 @@ class Ventana(QMainWindow):
                   + (f" guardada en {ruta}" if ruta else " sin guardar"))
         if e.modo == "inspeccion":
             self.tabs.setCurrentWidget(self.p_insp)
+
+    def _superposicion_segmentacion(self, res, contrato, imagen):
+        """Máscara 60×80 sobre la imagen original reescalada, solo para contratos `segmentacion`."""
+        m = presentacion.mascara_segmentacion(res.salida, contrato)
+        if m is None or imagen is None:
+            self.p_res.mostrar_superposicion(None)
+        else:
+            self.p_res.mostrar_superposicion(presentacion.superponer_mascara(imagen, m))
+
+    # ---- modo continuo ----
+    def _alternar_continuo(self):
+        if self._bucle is not None:
+            self.b_cont.setEnabled(False)
+            self.b_cont.setText("Continuo: deteniendo…")
+            self._bucle.detener(0.0)       # solo pide parar; `_fin_continuo` limpia al terminar
+            return
+        if self._trabajando or self.fuente is None or getattr(self.fuente, "tipo", None) not in ("webcam", "video"):
+            self._msg("El modo continuo necesita una fuente Webcam o Video ya abierta y sin otra tarea", True)
+            return
+        try:
+            motor, identidad = self._motor()
+        except ValueError as e:
+            self._msg(str(e), True)
+            return
+        contrato, modo = self.contrato(), self.c_modo.currentText()
+        if modo == "benchmark":
+            modo = "observacion"           # en continuo hay una sola repetición por cuadro
+        supuesto, fuente = self.chk_supuesto.isChecked(), self.fuente
+        self._trabajando = True
+        self._ocupado(True)
+        self.p_usb.setEnabled(False)       # un solo cliente USB activo: no hay peticiones concurrentes
+        self.b_cont.setEnabled(False)
+        self._msg("Preparando el modo continuo…")
+
+        def preparar():
+            if getattr(motor, "contrato", None) is not contrato or getattr(motor, "grafo", 1) is None:
+                motor.cargar(contrato)
+            return motor
+
+        def listo(m):
+            origen = "host" if identidad is None else ("simulador" if identidad.get("simulado") else "esp32s3")
+            d = continuo.dir_continuo(self.almacen.raiz, origen) if self.chk_csv.isChecked() else None
+            self._contrato_continuo, self._identidad_continuo = contrato, identidad
+            self._bucle = continuo.BucleContinuo(
+                fuente, m, contrato, modo, identidad, supuesto,
+                al_cuadro=self.puente.cuadro.emit, al_fin=self.puente.fin.emit, dir_salida=d)
+            self._bucle.iniciar()
+            self.b_cont.setText("Continuo: detener")
+            self.b_cont.setEnabled(True)
+            self._msg(f"Modo continuo en marcha ({origen}, {modo})" + (f"; CSV en {d}" if d else ""))
+
+        def fallo(msg):
+            self._reponer_tras_continuo()
+            self._msg(f"No se pudo iniciar el modo continuo: {msg}", True)
+        lanzar(preparar, listo, fallo)
+
+    def _cuadro_continuo(self, info, imagen, res):
+        ahora = time.monotonic()
+        if ahora - self._t_gui < 0.05:     # la interfaz no necesita más de ~20 refrescos por segundo
+            return
+        self._t_gui = ahora
+        contrato = self._contrato_continuo
+        self.v_cont.mostrar(continuo.superponer_resultado(imagen, info, contrato, res), f"· cuadro {info['cuadro']}")
+        self.txt_cont.setPlainText("\n".join(continuo.lineas_metricas_continuo(info)))
+        self.v_sal.mostrar(res, contrato)
+        a = presentacion.analisis_resultado(res, None, contrato, self._identidad_continuo, info["modo"])
+        self.p_res.mostrar(a)
+        m = presentacion.mascara_segmentacion(res.salida, contrato)
+        self.p_res.mostrar_superposicion(None if m is None else presentacion.superponer_mascara(imagen, m))
+
+    def _fin_continuo(self, motivo: str):
+        b = self._bucle
+        if b is not None:
+            b.detener(10.0)
+            est = b.estadisticas()
+            self.txt_cont.appendPlainText(
+                f"\nFin: {motivo}. Leídos {est['leidos']} · procesados {est['procesados']} · "
+                f"descartados {est['descartados']}" + (f". Error: {est['error']}" if est["error"] else "")
+                + (f"\nCSV: {b.ruta_csv}" if b.ruta_csv else ""))
+            self._msg(f"Modo continuo detenido: {motivo}", bool(est["error"]))
+        self._reponer_tras_continuo()
+
+    def _reponer_tras_continuo(self):
+        self._bucle = None
+        self._trabajando = False
+        self._ocupado(False)
+        self.p_usb.setEnabled(True)
+        self.b_cont.setText("Continuo: iniciar")
+        self.b_cont.setEnabled(getattr(self.fuente, "tipo", None) in ("webcam", "video"))
 
     # ---- arrastrar y soltar ----
     def dragEnterEvent(self, ev):
@@ -417,6 +544,8 @@ class Ventana(QMainWindow):
             ev.acceptProposedAction()
 
     def closeEvent(self, ev):
+        if self._bucle is not None:
+            self._bucle.detener(10.0)
         from PySide6.QtCore import QThreadPool
         QThreadPool.globalInstance().waitForDone(3000)
         self.p_fuente.cerrar()

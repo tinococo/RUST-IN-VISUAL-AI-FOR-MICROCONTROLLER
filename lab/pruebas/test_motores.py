@@ -64,11 +64,15 @@ def test_comparar_motores():
 
 
 VALIDADOS_PR68 = {"mcunet-in0", "micronets-vww2-oficial", "person-detect-tflm"}
+# Contratos de ColabNAS, Wake Vision y Nano-U (PR #79, firmware de medición); se prueban en test_contratos_wv_nanou.py.
+NUEVOS_PR79 = {"colabnas-k2-c3", "colabnas-k4-c5", "colabnas-k8-c5", "wv-anas-benalla", "wv-apighetti",
+               "wv-benx13", "wv-mohammad-hallaq", "wv-samy", "wv-ymac", "nanou-tinyagri",
+               "nanou-botanicgarden"}
 
 
 def test_registro_de_modelos():
     reg = {c.id: c for c in cargar_registro()}
-    assert VALIDADOS_PR68 <= set(reg)
+    assert VALIDADOS_PR68 | NUEVOS_PR79 <= set(reg)
     for c in reg.values():
         assert c.entrada["escala"] and c.entrada["dtype"]
         if c.presente:
@@ -84,7 +88,7 @@ def test_registro_de_modelos():
             assert c.id_dispositivo == c.id
             bytes_ = int(np.prod(c.entrada["forma"]))
             assert c.entrada["bytes"] == bytes_
-        else:
+        elif c.id not in NUEVOS_PR79:
             assert c.validacion["estado"] == "pendiente" and c.validacion["por"] is None
     assert reg["micronets-vww2-oficial"].entrada["estado_preprocesado"] == "hipotesis"
 

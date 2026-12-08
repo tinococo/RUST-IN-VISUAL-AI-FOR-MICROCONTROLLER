@@ -1,0 +1,87 @@
+{
+  "id": "wv-benx13",
+  "nombre": "Wake Vision benx13",
+  "familia": "Wake Vision (zoo)",
+  "paper": null,
+  "ruta": "upstream/Wake_Vision/model_zoo/wv_quality_benx13.tflite",
+  "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+  "bytes": 97232,
+  "entrada": {
+    "forma": [
+      1,
+      48,
+      48,
+      3
+    ],
+    "dtype": "uint8",
+    "escala": 1.0,
+    "punto_cero": 0,
+    "bytes": 6912,
+    "color": "RGB",
+    "ajuste": "directo",
+    "redimension": "bilineal_tf",
+    "aritmetica": "float32",
+    "conversion": "trunc_cuantizacion",
+    "normalizacion": "x",
+    "normalizacion_origen": "upstream/Wake_Vision/model_zoo/test.py: imagen RGB de 0..255 redimensionada con tf.image.resize bilineal (float, :65-74), luego image/escala + punto_cero y cast a uint8, que trunca (:87-90)",
+    "estado_preprocesado": "evaluacion_oficial_del_zoo",
+    "nivel_evidencia": {
+      "color": "A (color_mode del bloque de wv-benx13 en upstream/Wake_Vision/model_zoo/test.py:57-59)",
+      "redimension": "A (upstream/Wake_Vision/model_zoo/test.py:57-59: image_size 48x48; :65-74: image_dataset_from_directory con tf.image.resize bilineal; en el script no se fija antialias). Es el preprocesado de EVALUACIÓN del zoo; el de entrenamiento no se ha consultado",
+      "recorte": "A (sin recorte: la redimensión no conserva la proporción)",
+      "normalizacion": "A (sin normalización: el tensor del modelo es 0..255 con escala 1)",
+      "conversion": "A (upstream/Wake_Vision/model_zoo/test.py:87-90; replicado en scripts/vision/evaluar_wake_vision.py, protocolo zoo)"
+    },
+    "convencion": "q = clip(trunc(x_float32 / escala + punto_cero), 0, 255), todo en float32"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2
+    ],
+    "dtype": "uint8",
+    "escala": 0.02039806731045246,
+    "punto_cero": 130,
+    "bytes": 2,
+    "tipo": "clasificacion",
+    "softmax": false,
+    "etiquetas_archivo": "lab/modelos/etiquetas/wake_vision_etiquetas.txt",
+    "indice_positivo": 1,
+    "decision": "argmax (upstream/Wake_Vision/model_zoo/test.py:94-98)"
+  },
+  "validacion": {
+    "estado": "numerica_validada_en_placa_con_firmware_de_medicion; lab_pendiente; semantica_pendiente",
+    "numerica": {
+      "por": "3chan",
+      "pr": 79,
+      "commit_integracion": "5d1a5c6",
+      "firmware": "firmware de medición firmware/tflm-esp-nn-arena (no neuroyams-lab-fw-idf)",
+      "registro": "results/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
+      "referencia": "TFLite 2.15.1 en host, BUILTIN_REF",
+      "f1": {
+        "casos_x_arena_x_arranque": 32,
+        "validos": 32,
+        "identicos": 32,
+        "arranques": 2,
+        "ciclos": 2,
+        "arena": "interna",
+        "fixtures_identicas": "6/6"
+      },
+      "resultado": "salida de la placa idéntica a la referencia en todos los casos de F1 (max_abs_dif 0)"
+    },
+    "lab": {
+      "estado": "pendiente",
+      "nota": "no validado con el firmware del LAB (neuroyams-lab-fw-idf): este modelo no está embebido en él; la aplicación no puede ejecutarlo en el dispositivo hasta entonces"
+    },
+    "semantica": {
+      "estado": "pendiente",
+      "nota": "requiere imágenes etiquetadas y el preprocesado de este contrato"
+    },
+    "por": "3chan (numérica, firmware de medición)",
+    "referencia": null,
+    "motor": "tflm-esp-nn",
+    "tolerancia": "0 (byte a byte)"
+  },
+  "nota": "Preprocesado del script de evaluación del zoo (nivel A para la evaluación). Orden de etiquetas: persona = 1, ver etiquetas/PROCEDENCIA.md.",
+  "nombre_dispositivo": "wv-benx13"
+}
