@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QLabel, QPlainTextEdit, QTableWidget, QTableWidge
                                QVBoxLayout, QWidget)
 
 from .. import presentacion as pr
+from .vistas import VistaImagen
 
 COLS_CLASE = ["Etiqueta", "Probabilidad", "Origen de la probabilidad", "q"]
 COLS_OP = ["Índice", "Operador", "Ciclos", "% de la suma"]
@@ -33,12 +34,21 @@ class PanelResultado(QWidget):
         self.metricas.setReadOnly(True)
         self.comparacion = QPlainTextEdit()
         self.comparacion.setReadOnly(True)
+        self.seg_texto = QPlainTextEdit()
+        self.seg_texto.setReadOnly(True)
+        self.seg_texto.setMaximumHeight(90)
+        self.v_mascara = VistaImagen("Máscara sobre la imagen original (reescalada)", "ajustar")
+        w_seg = QWidget()
+        lay_seg = QVBoxLayout(w_seg)
+        lay_seg.addWidget(self.seg_texto)
+        lay_seg.addWidget(self.v_mascara, 1)
         w_op = QWidget()
         lay_op = QVBoxLayout(w_op)
         lay_op.addWidget(self.t_op, 1)
         lay_op.addWidget(self.nota_op)
         self.tabs = QTabWidget()
         self.tabs.addTab(self.t_clase, "Clasificación")
+        self.tabs.addTab(w_seg, "Segmentación")
         self.tabs.addTab(self.metricas, "Métricas del dispositivo")
         self.tabs.addTab(w_op, "Por operador")
         self.tabs.addTab(self.comparacion, "Comparación con el host")
@@ -51,8 +61,14 @@ class PanelResultado(QWidget):
         self.aviso.hide()
         self.t_clase.setRowCount(0)
         self.t_op.setRowCount(0)
+        self.seg_texto.setPlainText("Sin segmentación.")
+        self.v_mascara.mostrar(None)
         self.metricas.setPlainText("Sin resultado.")
         self.comparacion.setPlainText("Sin resultado.")
+
+    def mostrar_superposicion(self, imagen):
+        """Máscara de segmentación sobre la imagen original reescalada (RGB uint8), o None."""
+        self.v_mascara.mostrar(imagen, "· máscara en rojo" if imagen is not None else "")
 
     def mostrar(self, a: dict | None):
         """`a` es el dict de `presentacion.analisis_resultado` (o None)."""
@@ -65,11 +81,24 @@ class PanelResultado(QWidget):
         else:
             self.aviso.hide()
         cl = a["clasificacion"]
-        self.t_clase.setRowCount(len(cl))
-        for r, f in enumerate(cl):
-            for c, v in enumerate((f["etiqueta"], f"{f['probabilidad']:.4f}", f["probabilidad_origen"],
-                                   f["q"])):
+        b = a.get("binaria")
+        if b:    # tipo binaria_umbral: una sola salida y decisión con umbral
+            filas = [(b["etiqueta"], f"{b['probabilidad']:.4f}",
+                      f"q/255 sobre el valor crudo; decisión con umbral {b['umbral']}", b["q"])]
+        else:
+            filas = [(f["etiqueta"], f"{f['probabilidad']:.4f}", f["probabilidad_origen"], f["q"]) for f in cl]
+        self.t_clase.setRowCount(len(filas))
+        for r, fila in enumerate(filas):
+            for c, v in enumerate(fila):
                 self.t_clase.setItem(r, c, QTableWidgetItem(str(v)))
+        seg = a.get("segmentacion")
+        self.seg_texto.setPlainText("\n".join(pr.lineas_segmentacion(seg)))
+        if seg is None:
+            self.v_mascara.mostrar(None)
+        if seg and self.tabs.currentIndex() == 0:
+            self.tabs.setCurrentIndex(1)          # pestaña «Segmentación»
+        elif (b or cl) and self.tabs.currentIndex() == 1:
+            self.tabs.setCurrentIndex(0)
         m = a["metricas_dispositivo"]
         self.metricas.setPlainText("\n".join(pr.lineas_metricas(m)) if m else
                                    "Las métricas del dispositivo no aplican: la ejecución no fue en un dispositivo.")
