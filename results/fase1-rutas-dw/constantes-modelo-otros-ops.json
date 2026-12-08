@@ -1,0 +1,691 @@
+{
+  "descripcion": "Constantes del modelo ciego de ciclos de los operadores no convolucionales (FULLY_CONNECTED, ADD, PAD, MAX_POOL_2D, SOFTMAX) en ESP32-S3. Reutiliza los supuestos de cauce, glue, flash y PSRAM de constantes-modelo.json (PR #82). Cada bloque da instrucciones contadas en el desensamblado (objdump -dr) de la biblioteca medida, con riesgos por adyacencia; los saltos tomados se declaran a mano. No se usó ninguna medición de ciclos.",
+  "fecha": "2026-12-07",
+  "procedencia": {
+    "esp_nn": "D:/investigacion/NEUROYAMS-LAB/tmp-mcu/esp-nn @ 9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+    "glue_tflm": "D:/investigacion/NEUROYAMS-LAB/tmp-mcu/esp-tflite-micro @ 131773e66a9860ae88a32bde952676af4615f338, tensorflow/lite/micro/kernels/esp_nn/{add,fully_connected,pad,pooling,softmax}.cc",
+    "bibliotecas_medidas": {
+      "b-int": {
+        "libesp-nn.a": "sha256 3c381417e6670a14a094ac051c1f739db99e1803c170e95ddf1c75c1ed93e7d7",
+        "libesp-tflite-micro.a": "sha256 36c6e2eaed45b0f3dbf4a308e8121f780fb6e2863a9cf7c0eb5ac585ec4c6828"
+      },
+      "b-psram": {
+        "libesp-nn.a": "sha256 66b0415301113336e97ee7f6d14245e07e11ffa8711bd8fccd3035fba6389de6",
+        "libesp-tflite-micro.a": "sha256 e849bc95e2ff27a7990f1c8501fecc36e77b45c05002a20a7362650be57771d5"
+      }
+    },
+    "equivalencia_objeto": "Los 60 .obj de libesp-nn.a y los 183 de libesp-tflite-micro.a de b-int y b-psram dan el mismo texto con objdump -dr (comparación byte a byte sin la cabecera de archivo). Los .a difieren en el hash, no en el código.",
+    "rom": "C:/Espressif/tools/esp-rom-elfs/20241011/esp32s3_rev0_rom.elf; el firmware enlaza memcpy = 0x400011f4 y memset = 0x400011e8 (b-int/tflm_esp_nn_arena.map), trampolines l32r + jx a memcpy 0x40056f44 y memset 0x400570c8 de la ROM.",
+    "toolchain": "C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121, xtensa-esp32s3-elf-objdump",
+    "flags": "ESP-NN: -O2 -fno-unroll-loops; glue de TFLM: -O2 ... -O3 con -DESP_NN (gana -O3) (compile_commands.json de b-int).",
+    "condiciones": "240 MHz, un núcleo, DCache 64 KB/8 vías/línea 32 B, flash QIO 80 MHz (CONFIG_ESPTOOLPY_FLASHMODE_QIO, FLASHFREQ_80M), PSRAM octal 80 MHz; arena interna (b-int) salvo wv-cezar, mbv2-w035-r144 y mobilenetv2-wv (b-psram, arena en PSRAM).",
+    "contador": "scripts/vision/modelo_ciclos_otros_ops.py contar <objdump.txt> <función> <ini-fin> ...; verificar --dis <dir> recuenta todos los bloques."
+  },
+  "supuestos": {
+    "base": "Se reutilizan de results/fase1-rutas-dw/constantes-modelo.json: cpi_base, salto_tomado_extra, carga_uso_extra, mul_uso_dist1/2_extra, pie_carga_uso_extra (aplicado también a ee.vldbc, ee.ld.128.usar y a la lectura de ACCX tras el último MAC), llamada_extra, glue_tflm_y_perfilador [500, 2500], fallo_linea_flash [0, 250] y psram_bytes_por_ciclo [0,667; 0,333].",
+    "rom_libc": {
+      "memcpy_instr_por_16B_alineado": 10,
+      "memcpy_instr_por_16B_no_alineado": 14,
+      "memset_instr_por_16B": 5,
+      "base_por_llamada": {
+        "min": 15,
+        "max": 45
+      },
+      "origen": "Contado en la ROM (esp32s3_rev0_rom.elf): bucle de memcpy con origen alineado 0x40056f59-0x40056f6f (4 l32i + 4 s32i + 2 addi por 16 B), con origen desalineado 0x40056fc2-0x40056fe4 (4 l32i + 4 src + 4 s32i + 2 addi), bucle de memset 0x400570e5-0x400570f0 (4 s32i + addi). Base por llamada: supuesto (trampolín l32r+jx, entry, alineación del destino byte a byte, colas de 8/4/2/1 B y retw). Supuesto: la ROM del chip coincide con esp32s3_rev0_rom.elf."
+    },
+    "fallo_linea_flash_flujo": {
+      "min": 192,
+      "max": 300,
+      "origen": "Para pesos mayores que la DCache (64 KB), cuyo recorrido secuencial expulsa cada línea antes de reutilizarla: todas las líneas fallan en cada invocación. Mínimo: fase de datos de una línea de 32 B en QIO a 80 MHz = 64 ciclos SPI = 0,8 µs = 192 ciclos de CPU a 240 MHz (cota física). Máximo: 84 ciclos SPI de una lectura QIO completa (8 de comando, 6 de dirección, 2 de modo, 4 de dummy y 64 de datos; mismo recuento que el #82) = 252 ciclos, más ~50 de latencia del controlador de caché (supuesto). Sin solapamiento útil: el cómputo por línea (2 bloques de 16 B, ~6 instrucciones) es mucho menor que el fallo."
+    },
+    "psram_trafico": "Igual que el #82: obligatorio = bytes leídos de la arena + bytes escritos; mínimo a 0,667 B/ciclo y máximo 2x tráfico a 0,333 B/ciclo, sumado al cómputo (caché bloqueante). No se descuenta la residencia en DCache de tensores recién producidos (< 64 KB): si la hubiera, el valor real podría quedar por debajo del mínimo; la columna ciclos_min_sin_memoria da la cota sin PSRAM.",
+    "alineacion": "Supuesto heredado del #82: los tensores de la arena de TFLM están alineados a 16 B y los buffers del flatbuffer (pesos del FC) también (schema: force_align 16). Con eso ADD toma el bucle vectorial, MAX_POOL las rutas .Lk2c16_q/.Lk2c4/.Lgen y FC la ruta de una pasada (fused).",
+    "saltos_condicionales": "Los saltos que dependen de los datos (signo del producto en SAT_HIGH_MUL, bgeu de acarreo) se cuentan como en el camino más frecuente; el error es de pocos ciclos por elemento."
+  },
+  "bloques": {
+    "add_prologo": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "0-12",
+        "18-55",
+        "5b-7a"
+      ],
+      "N": 46,
+      "carga_uso": 2,
+      "saltos": 2,
+      "fuente": "esp_nn_add_s8_esp32s3.S:60-121: spill, -shift y 1<<(e-1) de las 3 recuantizaciones; bgei 0x12 y 0x55 tomados"
+    },
+    "add_carga1": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "7d-a5"
+      ],
+      "N": 15,
+      "fuente": "S:124-140: carga de 8 s8 de input1, signo, zip a s16, +offset, zip a s32, <<left_shift"
+    },
+    "add_rq1": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "a8-160"
+      ],
+      "N": 68,
+      "mul_uso2": 1,
+      "fuente": "S:142-233: SaturatingRoundingDoublingHighMul escalar de 8 lanes (8 mull + 8 mulsh) con movi.32.a/q; blti de la división"
+    },
+    "add_div1": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "163-181"
+      ],
+      "N": 11,
+      "fuente": "S:235-245: división por 2^-shift1 vectorial (si -shift1 >= 1)"
+    },
+    "add_carga2": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "184-1a7"
+      ],
+      "N": 13,
+      "fuente": "S:250-262: ídem para input2"
+    },
+    "add_rq2": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "1aa-264"
+      ],
+      "N": 68,
+      "mul_uso2": 1,
+      "fuente": "S:265-358: 8 lanes de input2"
+    },
+    "add_div2": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "267-285"
+      ],
+      "N": 11,
+      "fuente": "S:360-370"
+    },
+    "add_suma": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "288-28b"
+      ],
+      "N": 2,
+      "fuente": "S:374-375: suma s32"
+    },
+    "add_rqo": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "28e-348"
+      ],
+      "N": 68,
+      "mul_uso2": 1,
+      "fuente": "S:377-470: recuantización de salida, 8 lanes"
+    },
+    "add_divo": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "34b-369"
+      ],
+      "N": 11,
+      "fuente": "S:471-481"
+    },
+    "add_salida": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "36c-3ad"
+      ],
+      "N": 25,
+      "pie_carga_uso": 2,
+      "saltos": 1,
+      "fuente": "S:486-511: +offset, clamp, vunzip, ee.vst.l.64, control del bucle (bge relajado a blt + j)"
+    },
+    "add_epilogo": {
+      "obj": "esp_nn_add_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_add_elementwise_s8_esp32s3",
+      "rangos": [
+        "3b0-3bb",
+        "48d-48d"
+      ],
+      "N": 6,
+      "saltos": 1,
+      "fuente": "S:513-518 y retw: sin cola escalar (n % 8 == 0)"
+    },
+    "add_mt_pequeno": {
+      "obj": "esp_nn_add_mt_esp32s3.c.obj",
+      "funcion": "esp_nn_add_elementwise_s8_mt_esp32s3",
+      "rangos": [
+        "0-e",
+        "ec-12c"
+      ],
+      "N": 33,
+      "carga_uso": 4,
+      "saltos": 1,
+      "fuente": "esp_nn_add_mt_esp32s3.c:58 (size < 8192) y :83-87"
+    },
+    "add_mt_grande": {
+      "obj": "esp_nn_add_mt_esp32s3.c.obj",
+      "funcion": "esp_nn_add_elementwise_s8_mt_esp32s3",
+      "rangos": [
+        "0-b",
+        "11-1d",
+        "ec-12c"
+      ],
+      "N": 37,
+      "carga_uso": 4,
+      "saltos": 2,
+      "N_extra": 6,
+      "fuente": "esp_nn_add_mt_esp32s3.c:58 con esp_nn_dual_core_begin() (N_extra: cuerpo de begin, que devuelve false en esp_nn_multicore.c:204-205)"
+    },
+    "pad_preparacion": {
+      "obj": "pad.cc.obj",
+      "funcion": "_ZN6tflite5micro12_GLOBAL__N_17PadEvalEPNS0_13TfLiteContextEPNS0_10TfLiteNodeE",
+      "rangos": [
+        "ac5-ac8",
+        "ad8-afd",
+        "b03-b2e",
+        "b34-b89"
+      ],
+      "N": 66,
+      "carga_uso": 11,
+      "mul_uso2": 3,
+      "saltos": 3,
+      "fuente": "esp_nn/pad.cc:37-59: comprobaciones de PadSpatialFast, tamaños de fila y memset superior (llamada aparte)"
+    },
+    "pad_fila": {
+      "obj": "pad.cc.obj",
+      "funcion": "_ZN6tflite5micro12_GLOBAL__N_17PadEvalEPNS0_13TfLiteContextEPNS0_10TfLiteNodeE",
+      "rangos": [
+        "bc9-c16"
+      ],
+      "N": 30,
+      "saltos": 1,
+      "fuente": "pad.cc:60-66: por fila, memset izquierdo, memcpy de la fila y memset derecho (3 callx8)"
+    },
+    "pad_cierre": {
+      "obj": "pad.cc.obj",
+      "funcion": "_ZN6tflite5micro12_GLOBAL__N_17PadEvalEPNS0_13TfLiteContextEPNS0_10TfLiteNodeE",
+      "rangos": [
+        "b8c-b97",
+        "c19-c19",
+        "b9a-bc6"
+      ],
+      "N": 23,
+      "carga_uso": 1,
+      "saltos": 3,
+      "fuente": "pad.cc:67-68: memset inferior y salida del bucle de lotes"
+    },
+    "mps_rows_entrada": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_rows",
+      "rangos": [
+        "658-65d",
+        "681-681"
+      ],
+      "N": 4,
+      "carga_uso": 1,
+      "fuente": "esp_nn_max_pool_s8_esp32s3.S:722-725, 742"
+    },
+    "mps_rows_fila": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_rows",
+      "rangos": [
+        "660-67e"
+      ],
+      "N": 15,
+      "carga_uso": 3,
+      "saltos": 1,
+      "fuente": "S:726-741: una call8 a _run por fila de salida"
+    },
+    "mps_run_entrada": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "0-1c"
+      ],
+      "N": 11,
+      "carga_uso": 2,
+      "mul_uso2": 1,
+      "fuente": "S:51-61: entry, row_skip (mull), act_min/max en q6/q7, fw==fh y fw==2"
+    },
+    "mps_k2c16_despacho": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1f-21",
+        "15a-164",
+        "1de-1de"
+      ],
+      "N": 8,
+      "carga_uso": 1,
+      "saltos": 2,
+      "fuente": "S:62-63, 205-210 (entrada y salida a 16 B) y retw"
+    },
+    "mps_k2c16_pixel": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1b2-1ba",
+        "1d7-1db"
+      ],
+      "N": 8,
+      "saltos": 1,
+      "fuente": "S:241-246, 255-258: 4 punteros, loopnez y avance"
+    },
+    "mps_k2c16_trozo": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1bd-1d4"
+      ],
+      "N": 8,
+      "fuente": "S:247-254: 2 ee.vld.128 + 2 ee.vmax.s8.ld.incp + 2 vmax + vmin + ee.vst.128 por 16 canales"
+    },
+    "mps_k2c4_despacho": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1f-26",
+        "4bb-4be",
+        "1e0-1e6",
+        "219-219"
+      ],
+      "N": 11,
+      "carga_uso": 2,
+      "saltos": 2,
+      "fuente": "S:62-65, 562-563 (bltui relajado a bgeui + j) y 261-265"
+    },
+    "mps_k2c4_pixel": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1e9-1ed",
+        "212-216"
+      ],
+      "N": 6,
+      "saltos": 1,
+      "fuente": "S:266-269, 282-285"
+    },
+    "mps_k2c4_trozo": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1f0-210"
+      ],
+      "N": 12,
+      "fuente": "S:270-281: 4 ee.vldbc.32 + 4 vmax + vmin + movi.32.a + s32i por 4 canales"
+    },
+    "mps_gen_despacho": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "1f-29",
+        "3d-42",
+        "156-156"
+      ],
+      "N": 9,
+      "carga_uso": 2,
+      "saltos": 1,
+      "fuente": "S:62-67, 75-78 (.Lgen; bnei 0x29 tomado) y retw"
+    },
+    "mps_gen_pixel": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "45-4a",
+        "92-94",
+        "e2-e4",
+        "14d-153"
+      ],
+      "N": 11,
+      "carga_uso": 4,
+      "saltos": 3,
+      "fuente": "S:79-82, 111-113, 149-151, 198-202: comprobación de n32, n16, n4 y avance"
+    },
+    "mps_gen_c16_ini": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "96-9a"
+      ],
+      "N": 3,
+      "saltos": 1,
+      "fuente": "S:114-116 (salto: bnez de fila tomado fh-1 = 1 vez)"
+    },
+    "mps_gen_c16_fila": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "9d-9d",
+        "a9-af"
+      ],
+      "N": 4,
+      "fuente": "S:117-118, 122-125"
+    },
+    "mps_gen_c16_col": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "a0-a6"
+      ],
+      "N": 3,
+      "pie_carga_uso": 1,
+      "fuente": "S:119-121: ee.vld.l.64 + ee.vld.h.64 + vmax por píxel de la ventana"
+    },
+    "mps_gen_c16_fin": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "b2-bb"
+      ],
+      "N": 4,
+      "fuente": "S:126-129"
+    },
+    "mps_gen_c8_ini": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "be-c6"
+      ],
+      "N": 5,
+      "carga_uso": 1,
+      "saltos": 1,
+      "fuente": "S:132-136 (salto: bnez de fila tomado una vez)"
+    },
+    "mps_gen_c8_fila": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "c9-c9",
+        "d2-d6"
+      ],
+      "N": 4,
+      "fuente": "S:137-138, 141-144"
+    },
+    "mps_gen_c8_col": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "cc-cf"
+      ],
+      "N": 2,
+      "pie_carga_uso": 1,
+      "fuente": "S:139-140: ee.vld.l.64.xp + vmax"
+    },
+    "mps_gen_c8_fin": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.S.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3_run",
+      "rangos": [
+        "d9-df"
+      ],
+      "N": 3,
+      "fuente": "S:145-147"
+    },
+    "mp_front_fila": {
+      "obj": "esp_nn_max_pool_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_max_pool_s8_esp32s3",
+      "rangos": [
+        "29c-2a7"
+      ],
+      "N": 6,
+      "saltos": 1,
+      "fuente": "esp_nn_max_pool_s8_esp32s3.c:167-170: rows++ por fila de la banda"
+    },
+    "mpa_prologo": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "0-47",
+        "158-158"
+      ],
+      "N": 29,
+      "fuente": "esp_nn_max_pool_ansi.c:19-36 y retw"
+    },
+    "mpa_fila": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "50-85",
+        "13d-155"
+      ],
+      "N": 34,
+      "saltos": 1,
+      "fuente": "max_pool_ansi.c:36-38 por fila de salida"
+    },
+    "mpa_pixel": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "88-96",
+        "99-b8",
+        "11a-13a"
+      ],
+      "N": 37,
+      "carga_uso": 2,
+      "saltos": 2,
+      "fuente": "max_pool_ansi.c:38-45: recorte de la ventana por píxel"
+    },
+    "mpa_canal": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "109-117",
+        "e6-ed",
+        "f3-106"
+      ],
+      "N": 19,
+      "saltos": 3,
+      "fuente": "max_pool_ansi.c:45-46, 57-62: por canal, clamp y s8i"
+    },
+    "mpa_fila_filtro": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "db-e0",
+        "bc-be",
+        "d2-d8"
+      ],
+      "N": 9,
+      "saltos": 1,
+      "fuente": "max_pool_ansi.c:48-49"
+    },
+    "mpa_tap": {
+      "obj": "esp_nn_max_pool_ansi.c.obj",
+      "funcion": "esp_nn_max_pool_s8_ansi",
+      "rangos": [
+        "c1-d0"
+      ],
+      "N": 6,
+      "fuente": "max_pool_ansi.c:50-53: l8ui con índice, 2 sext, max, extui, avance (cuerpo de loop)"
+    },
+    "sm_prologo": {
+      "obj": "esp_nn_softmax_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_softmax_s8_esp32s3",
+      "rangos": [
+        "0-1a",
+        "39-65"
+      ],
+      "N": 28,
+      "saltos": 1,
+      "fuente": "esp_nn_softmax_s8_esp32s3.c:79-100: scratch no nulo, preparación del loop de 256"
+    },
+    "sm_lut_entrada": {
+      "obj": "esp_nn_softmax_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_softmax_s8_esp32s3",
+      "rangos": [
+        "68-6a",
+        "70-17d",
+        "180-180",
+        "190-1a1",
+        "1a4-1cb",
+        "219-3b1",
+        "3b8-3c0"
+      ],
+      "N": 284,
+      "carga_uso": 11,
+      "mul_uso2": 12,
+      "saltos": 4,
+      "fuente": "esp_nn_softmax_s8_esp32s3.c:100-109: SAT_HIGH_MUL(diff*mask, mult), esp_nn_exp_on_negative_values (softmax_common.h:66-104: 4 SAT_HIGH_MUL del polinomio + 7 selecciones por bit con SAT_HIGH_MUL) y DIV_POW2; camino con producto negativo (d >= 1)"
+    },
+    "sm_lut_cero": {
+      "obj": "esp_nn_softmax_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_softmax_s8_esp32s3",
+      "rangos": [
+        "68-6d",
+        "3b4-3c0"
+      ],
+      "N": 10,
+      "carga_uso": 1,
+      "saltos": 2,
+      "fuente": "esp_nn_softmax_s8_esp32s3.c:106-108 (diff < diff_min)"
+    },
+    "fca_prologo": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "0-5b",
+        "d5-fd"
+      ],
+      "N": 49,
+      "carga_uso": 3,
+      "saltos": 1,
+      "fuente": "esp_nn_fc_fused_s8_esp32s3.c:224-262: io_hi/io_lo, filas alineadas, per-tensor, variante io_lo"
+    },
+    "fca_fila_ini": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "100-115"
+      ],
+      "N": 8,
+      "fuente": "c:116-123 (FC_FUSED_ROW_ALIGNED): zero.accx, 3 cargas y loopgtz"
+    },
+    "fca_par": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "118-12b"
+      ],
+      "N": 6,
+      "fuente": "c:124-126 con io_lo != 0: 6 ee.vmulas.s8.accx (4 con carga) por 32 B de fila"
+    },
+    "fca_cola_impar": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "12e-12e",
+        "140-152"
+      ],
+      "N": 8,
+      "saltos": 1,
+      "fuente": "c:128, 133-138 (nm1 impar: bbsi tomado)"
+    },
+    "fca_cola_par": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "12e-13c"
+      ],
+      "N": 6,
+      "saltos": 1,
+      "fuente": "c:128-132 (nm1 par)"
+    },
+    "fca_requant": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "155-19d"
+      ],
+      "N": 28,
+      "mul_uso2": 1,
+      "saltos": 1,
+      "pie_manual": 1,
+      "fuente": "c:139-141, 183-187 y esp_nn_fc_requant_esp32s3.h:17-34: srs.accx, bias, fc_requant, offset, clamp, s8i"
+    },
+    "fcu_prologo": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "0-4d",
+        "61-cf",
+        "549-56b"
+      ],
+      "N": 80,
+      "saltos": 2,
+      "fuente": "c:224-244 (tail en pila: memset + memcpy + 2 memset, llamadas aparte) y 269-271"
+    },
+    "fcu_fila_ini": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "56d-591"
+      ],
+      "N": 14,
+      "fuente": "c:166-171, 66-74 (FC_FUSED_ROW)"
+    },
+    "fcu_cuerpo": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "594-5a1"
+      ],
+      "N": 5,
+      "fuente": "c:75-78: src.q.qup + ld.usar + vmulas.ld + 2 vmulas (io_hi, io_lo) por 16 B"
+    },
+    "fcu_cola": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "5a4-5c7"
+      ],
+      "N": 13,
+      "pie_carga_uso": 3,
+      "saltos": 1,
+      "fuente": "c:79-90: último bloque del cuerpo y cola desde la copia en pila"
+    },
+    "fcu_requant": {
+      "obj": "esp_nn_fc_fused_s8_esp32s3.c.obj",
+      "funcion": "esp_nn_fc_fused_s8_esp32s3",
+      "rangos": [
+        "5ca-630"
+      ],
+      "N": 40,
+      "mul_uso2": 1,
+      "saltos": 1,
+      "pie_manual": 1,
+      "fuente": "c:91-92, 183-187"
+    },
+    "mp_front_c": {
+      "N": [
+        150,
+        300
+      ],
+      "fuente": "Estimado por inspección, no contado: esp_nn_max_pool_s8_esp32s3 (esp_nn_max_pool_s8_esp32s3.c:91-206) sin el bucle rows++: comprobaciones, s3mp_args_t, ox_lo/ox_hi (0 iteraciones con VALID), una llamada a _rows. La función ocupa 0x429 bytes; el camino ejecutado es una fracción."
+    },
+    "sm_fila_ancho2": {
+      "N": [
+        250,
+        450
+      ],
+      "fuente": "Estimado por inspección, no contado: una fila de ancho 2 en esp_nn_softmax_s8_esp32s3.c:112-157 (find_max escalar, suma con la tabla, clz, ONE_OVER_ONE_X con 7 SAT_HIGH_MUL en 0x524-0x798 y 2 salidas en 0x8d5-0x99b)."
+    },
+    "fc_envoltorios": {
+      "N": [
+        40,
+        80
+      ],
+      "fuente": "Estimado por inspección: esp_nn_fully_connected_s8_esp32s3 (fc_fused_wins, esp_nn_fully_connected_esp32s3.c:215-219) y esp_nn_fc_fused_s8_pt (:138-149), dos llamadas con ventana."
+    }
+  }
+}

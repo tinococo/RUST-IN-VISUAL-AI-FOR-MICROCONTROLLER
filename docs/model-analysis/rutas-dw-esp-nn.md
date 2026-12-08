@@ -10,6 +10,8 @@
 
 No hay mediciones nuevas. El modelo se construyó **a ciegas**: no se abrió ningún archivo con ciclos medidos (ver «Regla ciega»). Se registró en `157d733` y después se contrastó con los ciclos medidos en la placa en el PR #79 (`56868ce`): 64 de 77 capas caen dentro del intervalo predicho.
 
+La sección «Operadores no convolucionales: mecanismo y modelo ciego» extiende el mismo método a 106 operadores FULLY_CONNECTED, ADD, PAD, MAX_POOL_2D y SOFTMAX. Se registró en `02bdb28` y después se contrastó con la misma medición. Caen dentro del intervalo 27 de 36 operadores con la arena interna y 29 de 70 en PSRAM, donde el término de memoria resultó ser solo una cota superior.
+
 ## Objetivo
 
 Explicar por qué cuestan lo que cuestan cuatro rutas de `DEPTHWISE_CONV_2D` en ESP32-S3 y predecir su coste por capa con un intervalo, antes de contrastarlo con la placa:
@@ -270,6 +272,229 @@ Resultados en `results/fase1-rutas-dw/contraste-placa.csv` (por capa) y `contras
     - Para separar los componentes haría falta instrumentar el kernel, lo que modifica ESP-NN y no está autorizado, o variar las formas en un experimento controlado.
     - Por tanto, «la recuantización domina» sigue siendo una inferencia del modelo, compatible con la medición pero no medida.
 - **Coincidencia de 4 rutas con 77 capas de 7 modelos:** con constantes de CPI supuestas, la coincidencia sugiere que el modelo de emisión simple con las penalizaciones declaradas es adecuado para estos kernels. Es una conclusión de alcance limitado a estas rutas y a esta biblioteca.
+
+## Operadores no convolucionales: mecanismo y modelo ciego
+
+**Fecha:** 2026-12-07. **Tipo de evidencia:** lectura del código fuente (ESP-NN `9f16d67`, glue de TFLM `131773e6`), desensamblado de las bibliotecas medidas y de la ROM del ESP32-S3, y parámetros leídos de los flatbuffers. **No hay mediciones nuevas**: es una predicción ciega registrada antes del contraste.
+
+### Alcance y rutas
+
+Se modelan 106 operadores con el método de este documento: 2 FULLY_CONNECTED, 4 SOFTMAX, 24 ADD, 56 PAD y 20 MAX_POOL_2D, de 10 modelos. La lista sale de `tmp-rutas/rutas-dw/operadores-sin-ciclos.csv`. Las configuraciones son dos:
+
+- arena interna: colabnas-k2-c3, k4-c5, k8-c5, wv-anas-benalla, wv-apighetti, wv-mohammad-hallaq y wv-samy;
+- arena en PSRAM: wv-cezar, mobilenetv2-wv y mbv2-w035-r144.
+
+Todos los tensores son int8.
+
+El glue de TFLM sustituye los kernels add, fully_connected, pad, pooling y softmax por sus versiones `kernels/esp_nn/*.cc` (`esp-tflite-micro/CMakeLists.txt:59-69`; `-DESP_NN` en :122-123). **Ninguno de los 106 operadores cae en la referencia de TFLM.** Los objetos de b-int y b-psram dan el mismo desensamblado: 60 de ESP-NN y 183 de TFLM, comparados con `objdump -dr`.
+
+| Operador | Ruta | Condición que la selecciona | Función final |
+|---|---|---|---|
+| ADD (sin broadcast) | ESP-NN asm, un núcleo | `esp_nn/add.cc:116-118,136-154`; `esp_nn_esp32s3.h:276`; n ≥ 12, entradas alineadas a 16 B y salida a 8 B (`esp_nn_add_s8_esp32s3.S:101-112`) | `esp_nn_add_elementwise_s8_esp32s3` |
+| PAD | glue de TFLM, sin ESP-NN | int8, 4D, relleno solo en H y W (`esp_nn/pad.cc:33-70,113-117`); se usa también con relleno nulo | `PadSpatialFast` → `memset`/`memcpy` de la ROM |
+| MAX_POOL_2D, C % 4 == 0 | ESP-NN asm | `esp_nn/pooling.cc:123-145`; `esp_nn_max_pool_s8_esp32s3.c:113-118`; `n4 = 0` si C % 8 == 0 (:127) | `_rows` → `_run`: `.Lk2c16_q` (C = 16, 32), `.Lk2c4` (C = 4, 12), `.Lgen` (C = 8, 24) |
+| MAX_POOL_2D, C % 4 != 0 | ESP-NN ANSI | `esp_nn/pooling.cc:134-144` | `esp_nn_max_pool_s8_ansi` (C = 2, 3, 6, 15, 17, 26, 30, 34) |
+| SOFTMAX int8 | ESP-NN (C para ESP32-S3) | `esp_nn/softmax.cc:65-84`; scratch reservado en Prepare (:164-171), así que no cae en ANSI (`esp_nn_softmax_s8_esp32s3.c:79-85`) | `esp_nn_softmax_s8_esp32s3` |
+| FULLY_CONNECTED, pesos por tensor | ESP-NN, una pasada | `esp_nn/fully_connected.cc:244-292`; filter_offset 0, entrada a 16 B y row_len ≥ 16 (`esp_nn_fully_connected_esp32s3.c:130-134,215-219`); out < 192, sin reparto (`esp_nn_esp32s3.h:411`, `esp_nn_fully_connected_mt.h:33-34`) | `esp_nn_fc_fused_s8_esp32s3`, filas alineadas (op11) o no alineadas (op12) |
+
+Las rutas de ESP-NN dependen de que los tensores estén alineados. Se hereda el supuesto de alineación del modelo depthwise. Si un tensor no estuviera alineado, ADD pasaría a la cola escalar y MAX_POOL a ANSI.
+
+### Mecanismo por elemento
+
+**ADD.**
+
+- El bucle vectorial procesa 8 elementos por iteración en unas 292 instrucciones, es decir, **≈ 36 por elemento**.
+- Las cargas, el desplazamiento `<<20` y la suma usan PIE.
+- Las **tres recuantizaciones** son escalares: input1, input2 y salida. Cada una hace, por lane, una `SaturatingRoundingDoublingHighMul` de 64 bits con `mull` + `mulsh`, el nudge y un `src`. Son 68 instrucciones por cada 8 elementos y por recuantización (`esp_nn_add_s8_esp32s3.S:142-233, 265-358, 377-470`).
+- La división por 2^−shift solo se ejecuta si shift < 0. La entrada de mayor escala tiene shift 0 y la omite.
+- La recuantización es ≈ 80 % del cómputo.
+- Con n ≥ 8192 el envoltorio llama a `esp_nn_dual_core_begin()` (`esp_nn_add_mt_esp32s3.c:58`). Esa función devuelve false porque no hay worker (`esp_nn_multicore.c:202-206`), así que la suma corre en un solo núcleo.
+
+**PAD.**
+
+- `PadSpatialFast` no calcula nada. Por cada fila hace `memset` izquierdo, `memcpy` de W·C bytes y `memset` derecho; además hace un `memset` arriba y otro abajo. Son 3·H + 2 llamadas a la ROM.
+- Bucles de la ROM, contados en `esp32s3_rev0_rom.elf`:
+    - `memcpy`: 10 instrucciones cada 16 B con el origen alineado y 14 con el origen desalineado.
+    - `memset`: 5 instrucciones cada 16 B.
+- Coste de cómputo: ≈ 0,6–0,9 ciclos/B.
+- En mbv2-w035-r144 hay 52 PAD, muchos con relleno nulo (copias íntegras). Los 4 de mobilenetv2-wv rellenan solo abajo y a la derecha (`[0,1]` en H y W).
+
+**MAX_POOL_2D 2×2/2 VALID.**
+
+- Con ventanas sin recorte, el front en C hace **una sola** llamada a `_rows`, con rows = Ho (`esp_nn_max_pool_s8_esp32s3.c:139-206`). `_rows` llama a `_run` una vez por fila de salida.
+- Coste por píxel de salida, según la ruta:
+    - `.Lk2c16_q`: por cada 16 canales, 2 `ee.vld.128`, 2 `ee.vmax.s8.ld.incp`, 2 `vmax`, `vmin` y `ee.vst.128`. Son 8 instrucciones, **≈ 0,5 por canal**.
+    - `.Lk2c4`: por cada 4 canales, 4 `ee.vldbc.32` y 4 `vmax`, más `vmin`, `movi.32.a` y `s32i`. Son 12 instrucciones, ≈ 3 por canal.
+    - `.Lgen`: recorre la ventana con cargas de 64 bits por cada trozo de 8 y de 16 canales.
+    - ANSI: unas 60 instrucciones por salida y canal (`esp_nn_max_pool_ansi.c:36-62`).
+
+**SOFTMAX.**
+
+- `esp_nn_softmax_s8_esp32s3` reconstruye **en cada llamada** una tabla de 256 entradas (`esp_nn_softmax_s8_esp32s3.c:98-109`).
+- Cada entrada hace un `SAT_HIGH_MUL`, después `esp_nn_exp_on_negative_values` (12 `SAT_HIGH_MUL`, `softmax_common.h:66-104`) y por último un `DIV_POW2`. Son 284 instrucciones contadas en el camino d ≥ 1.
+- Con las escalas de entrada de estos modelos, `diff_min = −CalculateInputRadius(5, 21) = −992`. Por eso las 256 entradas calculan la exponencial.
+- La fila (ancho 2) cuesta unos cientos de instrucciones; la tabla es ≈ 98 % del operador.
+
+**FULLY_CONNECTED.**
+
+- Es un kernel de una pasada con `ee.vmulas.s8.accx`. El input_offset 128 se reparte entre dos difusiones, io_hi = 127 e io_lo = 1 (`esp_nn_fc_fused_s8_esp32s3.c:230-240`).
+- **op11 (1664 → 165):** filas alineadas, unas 349 instrucciones por fila. Sus pesos ocupan **274 560 B**, más que la DCache de 64 KB. Al recorrerlos de forma secuencial, cada línea se expulsa antes de reutilizarse: ≈ 8600 fallos de línea de flash por invocación, que dominan el operador.
+- **op12 (165 → 1):** filas no alineadas, con copia de la cola en la pila (memset + memcpy de la ROM).
+
+### Supuestos nuevos
+
+Los supuestos están en `results/fase1-rutas-dw/constantes-modelo-otros-ops.json`.
+
+- **Heredados del modelo depthwise** (`constantes-modelo.json`): las penalizaciones de cauce, la llamada con ventana, glue + perfilador [500, 2500] y el fallo de línea de flash [0, 250] para pesos que caben en la DCache.
+- **Fallo de flash en flujo**, para pesos mayores que la DCache: [192, 300] ciclos por línea de 32 B.
+    - El mínimo es la cota física de la fase de datos en QIO a 80 MHz: 64 ciclos SPI = 0,8 µs = 192 ciclos de CPU.
+    - El máximo es una lectura QIO completa de 84 ciclos SPI (= 252 ciclos de CPU), más ≈ 50 de latencia del controlador. Esa latencia es un **supuesto**.
+- **ROM:** las instrucciones por byte de `memcpy`/`memset` se contaron. La base por llamada, [15, 45] instrucciones más la llamada con ventana, es un **supuesto**.
+- **PSRAM:** igual que en el modelo depthwise. El tráfico obligatorio es la lectura más la escritura:
+    - ADD: 3n.
+    - PAD: entrada + salida.
+    - El mínimo es ese tráfico a 0,667 B/ciclo; el máximo, el doble de tráfico a 0,333 B/ciclo.
+
+    No se descuenta la residencia en la DCache de tensores recién escritos. Si la hubiera, la medida podría quedar **por debajo** del mínimo; el CSV da también `ciclos_min_sin_memoria`.
+- **Bloques estimados, no contados:**
+    - el front en C de MAX_POOL S3: [150, 300] instrucciones;
+    - la fila de SOFTMAX de ancho 2: [250, 450];
+    - los envoltorios del FC: [40, 80].
+
+    Los demás bloques, 57 en total, están contados y se comprueban con `verificar`.
+
+### Predicción
+
+Las cifras son ciclos a 240 MHz por operador. Las tablas agregan por modelo; el detalle por operador, con sus componentes, está en `results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv`.
+
+| Modelo (arena) | Operador | n | Ciclos predichos (suma) | Componente dominante |
+|---|---|---:|---:|---|
+| colabnas-k2-c3 (interna) | MAX_POOL_2D | 3 | [128 664, 145 172] | núcleo; op2 (C = 2, ANSI) = [108 281, 119 060] |
+| colabnas-k4-c5 (interna) | MAX_POOL_2D | 5 | [34 852, 49 494] | núcleo |
+| colabnas-k8-c5 (interna) | MAX_POOL_2D | 5 | [55 468, 77 704] | núcleo; op2 (C = 8, `.Lgen`) = [26 808, 38 092] |
+| wv-apighetti (interna) | MAX_POOL_2D | 3 | [317 508, 346 756] | núcleo; op4 (C = 26, ANSI) = [253 671, 274 983] |
+| wv-samy (interna) | MAX_POOL_2D | 4 | [84 207, 118 593] | núcleo; op2 (C = 8, `.Lgen`) = [66 498, 91 657] |
+| colabnas ×3, wv-anas-benalla (interna) | SOFTMAX [1,2] | 1 c/u | [74 511, 83 632] cada uno | tabla exp (≈ 98 %) |
+| wv-apighetti (interna) | FULLY_CONNECTED | 2 | [1 710 900, 2 646 222] | memoria: op11 = [1 710 068, 2 641 692], ≈ 97 % flash |
+| wv-mohammad-hallaq (interna) | ADD | 10 | [1 013 423, 1 058 528] | recuantización; ≈ 35–38 ciclos/elemento |
+| wv-cezar (PSRAM) | ADD | 3 | [6 381 458, 8 690 770] | recuantización; ≈ 40–54 ciclos/elemento |
+| mobilenetv2-wv (PSRAM) | ADD | 11 | [6 414 898, 8 750 714] | recuantización; op4 = [4 001 916, 5 448 533] |
+| mobilenetv2-wv (PSRAM) | PAD | 4 | [3 027 474, 10 539 250] | memoria; op6 = [2 211 133, 7 700 574] |
+| mbv2-w035-r144 (PSRAM) | PAD | 52 | [4 825 633, 16 711 625] | memoria; op8 (72×72×48) = [933 569, 3 249 091] |
+
+Ciclos por elemento de salida predichos, por ruta:
+
+| Ruta | Ciclos por elemento |
+|---|---|
+| ADD | 35–38 (interna) y 40–55 (PSRAM) |
+| PAD en PSRAM | 3–15 por elemento de entrada |
+| MAX_POOL `.Lk2c16_q` | 1,3–4,7 |
+| MAX_POOL `.Lk2c4` y `.Lgen` | 3,3–11 |
+| MAX_POOL ANSI | 68–95, y hasta 225 en la capa más pequeña |
+
+La anchura de los intervalos de PAD y ADD en PSRAM viene casi entera del supuesto de PSRAM heredado, que va de 1× a 4× el tiempo del tráfico.
+
+### Contraste con la placa
+
+La predicción se registró sin contrastar en `02bdb28`. El criterio será el mismo que en el modelo depthwise: la medida de cada operador debe caer en [`ciclos_min`, `ciclos_max`].
+
+Las hipótesis que discriminará el contraste:
+
+- **H1, FC op11:** el fallo en flujo domina. Se refutaría si la medida quedara cerca del cómputo solo, ≈ 60 000 ciclos.
+- **H2, SOFTMAX:** la tabla de 256 entradas se reconstruye en cada llamada. Si se reutilizara, la medida bajaría a unos pocos miles de ciclos.
+- **H3, ADD y PAD en PSRAM:** se comprueba si la memoria se suma al cómputo (caché bloqueante) o queda oculta por la residencia en la DCache. Esto último daría una medida por debajo del mínimo.
+- **H4, MAX_POOL:** el salto ANSI/SIMD es de ≈ 10–50× por elemento según C % 4.
+
+#### Resultado (2026-12-07)
+
+- **Medida:** mediana caliente `ciclos_mediana` de `results/fase1-3chan-placa/operadores.csv`, la misma medición del PR #79 (`56868ce`) que usó el contraste depthwise.
+- **Script:** `scripts/vision/contrastar_modelo_otros_ops.py`.
+- **Salidas:** `results/fase1-rutas-dw/contraste-placa-otros-ops.csv` (por operador) y `contraste-placa-otros-ops-resumen.csv` (por ruta).
+- **Ajustes:** no se ajustó ninguna constante.
+
+**56 de 106 operadores caen dentro del intervalo.** El resultado depende mucho de dónde está la arena:
+
+| Operador | Arena | n | Dentro | Fuera | Ciclos/elemento predichos | Medidos (agregado) |
+|---|---|---:|---:|---|---|---:|
+| ADD | interna | 10 | 9 | 1 por encima (+2,4 %) | 35,6–37,2 | 37,2 |
+| ADD | PSRAM | 14 | 8 | 6 por debajo (0,7–8,0 %) | 39,9–54,4 | 44,0 |
+| PAD | PSRAM | 56 | 21 | 35 por debajo (1–75 %) | 3,6–12,4 | 8,4 |
+| MAX_POOL ANSI | interna | 8 | 5 | 3 por encima (2,0–5,9 %) | 73,3–81,5 | 84,4 |
+| MAX_POOL `.Lgen` | interna | 5 | 3 | 2 por encima (0,3 y 1,7 %) | 5,0–7,2 | 7,1 |
+| MAX_POOL `.Lk2c4` | interna | 4 | 3 | 1 por encima (11,6 %) | 4,5–5,5 | 5,4 |
+| MAX_POOL `.Lk2c16_q` | interna | 3 | 3 | — | 1,4–2,2 | 1,7 |
+| SOFTMAX | interna | 4 | 3 | 1 por encima (1,1 %) | 74 511–83 632 por llamada | 82 052–84 517 |
+| FULLY_CONNECTED | interna | 2 | 1 | 1 por encima (+26 %, 1 195 ciclos) | — | — |
+
+**Arena interna: 27 de 36 dentro, mediana del error respecto al centro +2,9 %.**
+
+- Los 9 que quedan fuera están todos por encima.
+- Siete de esas excursiones son de ≤ 6 %. Las otras dos son:
+    - el MAX_POOL `.Lk2c4` op2 de wv-apighetti, +11,6 %;
+    - el FC op12 de wv-apighetti, +26 %, pero en un operador de solo 5 725 ciclos.
+- El sesgo es el mismo que en el modelo depthwise: el modelo subestima un poco el coste fijo por llamada (envoltorios de TFLM y del glue, y bloques estimados en vez de contados).
+
+**PSRAM: 29 de 70 dentro.**
+
+- Todas las medidas que quedan fuera están **por debajo** del mínimo.
+- Las 70 quedan **por encima** de `ciclos_min_sin_memoria`: el modelo no sobrestima el cómputo; lo que falla es el término de memoria.
+- Por operador, la fracción observada del coste mínimo de memoria va:
+    - en PAD, de 0,06 a 3,5 (mediana 0,66);
+    - en ADD, de 0,29 a 2,2 (mediana 1,25).
+- Los agregados por modelo sí caen dentro:
+    - PAD de mbv2-w035-r144: 9,90 M en [4,83 M, 16,7 M];
+    - PAD de mobilenetv2-wv: 8,55 M en [3,03 M, 10,5 M];
+    - ADD de mobilenetv2-wv y de wv-cezar.
+- Eso no es una validación: los intervalos de PSRAM son de 2,7–3,5× y las desviaciones por operador se compensan.
+
+Hipótesis:
+
+- **H1 (FC op11, fallo en flujo desde flash): se mantiene.** Mide 2 483 350 ciclos, dentro de [1 710 068, 2 641 692], unas 40 veces el cómputo solo (≈ 60 000). La lectura de los 274 560 B de pesos domina.
+- **H2 (SOFTMAX reconstruye la tabla exp en cada llamada): se mantiene.** Las cuatro llamadas miden 82 051–84 517 ciclos calientes. Si la tabla se reutilizara serían unos pocos miles.
+- **H3 (memoria sumada al cómputo en PSRAM): refutada por operador.**
+    - El tráfico de PSRAM no se suma entero al cómputo: en PAD, la mediana de lo observado es el 66 % del mínimo supuesto.
+    - Varía mucho de un operador a otro: capas de la misma forma en mbv2-w035-r144 miden 18 303–32 217 ciclos.
+    - Es compatible con que la DCache retenga parte del tensor, que la escritura en PSRAM se solape con el cómputo, o con ambas cosas. Con esta medición no se pueden separar; hace falta un microbenchmark de PSRAM.
+    - Para estos operadores, el modelo de PSRAM heredado del PR #82 solo vale como cota superior.
+- **H4 (salto ANSI/SIMD en MAX_POOL): se mantiene.** El agregado medido es de 84,4 ciclos por elemento en ANSI, frente a 1,7–7,1 en las rutas S3: entre 12 y 50 veces.
+
+En el total de los 106 operadores, la placa mide 37,2 M ciclos, dentro de [24,3 M, 49,5 M].
+
+### Oportunidades para la Fase II en estos operadores (identificadas, no implementadas)
+
+**Arquitectura (formas; exigen reentrenar o reexportar):**
+
+- **Canales de MAX_POOL múltiplos de 4, mejor de 16.** Hoy C = 2, 3, 6, 15, 17, 26, 30 y 34 caen en ANSI, con 68–95 ciclos por elemento frente a 1,3–11. wv-apighetti op4 (C = 26) es el MAX_POOL más caro de todos.
+- **Eliminar los PAD.**
+    - Los PAD con relleno nulo de mbv2-w035-r144 son copias íntegras.
+    - Los PAD asimétricos de mobilenetv2-wv corresponden al padding SAME de las convoluciones con stride 2. Exportar ese padding dentro de la convolución los eliminaría.
+- **FC con pesos menores que la DCache.** Los 274 560 B de wv-apighetti op11 se leen de flash en cada inferencia. Se podría reducir el ancho de la capa o el tamaño de la entrada aplanada.
+
+**Runtime (kernels; sin tocar la arquitectura):**
+
+- **SOFTMAX:** la tabla solo depende de mult, shift y diff_min, que son invariantes por operador. Calcularla en Prepare ahorraría ≈ 74 000 ciclos por llamada.
+- **ADD:** las tres recuantizaciones escalares son ≈ 80 % del cómputo. Una recuantización vectorial bit-exacta requiere demostrar su equivalencia con `SaturatingRoundingDoublingHighMul` + `RoundingDivideByPOT`. El reparto en dos núcleos ya existe, pero está inactivo porque no hay worker.
+- **PAD:** el relleno nulo podría tratarse como alias o no-op. También se podría fusionar el relleno en el consumidor, de modo que el kernel lea con bordes virtuales.
+- **MAX_POOL con C % 4 != 0:** una ruta SIMD con cola escalar.
+- **FC:** copiar los pesos a la RAM interna o precargar la caché. Hay que valorarlo frente al presupuesto de SRAM.
+
+Ninguna de estas oportunidades se ha implementado ni medido. El contraste respalda los mecanismos de FC, SOFTMAX y MAX_POOL ANSI (H1, H2 y H4). En PAD y ADD en PSRAM, el término de memoria es solo una cota superior (H3), así que el ahorro de esas dos oportunidades no se puede estimar con este modelo.
+
+### Limitaciones y regla ciega
+
+- El modelo es estático: no simula la caché ni la contención. Los saltos que dependen de los datos se cuentan en su camino más frecuente.
+- Supone que la ROM del chip coincide con `esp32s3_rev0_rom.elf`.
+- Solo se modelan las formas presentes: ADD sin broadcast con n % 8 == 0, MAX_POOL 2×2/2 VALID, PAD espacial y FC por tensor. Cualquier otra forma aborta el script.
+- **Regla ciega:** para esta extensión no se abrió ningún archivo con ciclos medidos, ni la sección «Contraste con la placa» de este documento, ni los PR #76 a #81.
+- La introducción y el historial de commits muestran el resultado agregado del contraste depthwise («64 de 77 capas»). Esa cifra no contiene ciclos de estos operadores.
+
+Reproducción (con `D:/investigacion/NEUROYAMS-LAB/.tflite-venv`):
+
+```text
+python -I scripts/vision/modelo_ciclos_otros_ops.py verificar --dis <directorio con b-int_<obj>.txt>
+python -I scripts/vision/modelo_ciclos_otros_ops.py modelo --operadores <operadores-sin-ciclos.csv>
+python -I scripts/vision/contrastar_modelo_otros_ops.py --medido results/fase1-3chan-placa/operadores.csv \n    --modelo results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fase1-rutas-dw
+```
 
 ## Oportunidades para la Fase II (no implementadas)
 

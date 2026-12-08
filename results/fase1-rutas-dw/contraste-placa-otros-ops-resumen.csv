@@ -1,0 +1,11 @@
+op,ruta,configuracion,operadores,operadores_dentro,ciclos_min,ciclos_max,ciclos_medidos,ciclos_min_sin_memoria,cpe_min,cpe_max,cpe_medido,posicion,error_centro
+ADD,add_s8_vec,interna,10,9,1013423,1058528,1058350,1013423,35.58,37.17,37.16,dentro,0.022
+ADD,add_s8_vec,psram,14,8,12796356,17441484,14094529,11353837,39.9,54.38,43.95,dentro,-0.068
+FULLY_CONNECTED,fc_fused_al,interna,1,1,1710068,2641692,2483350,58676,10364.05,16010.25,15050.61,dentro,0.141
+FULLY_CONNECTED,fc_fused_un,interna,1,0,832,4530,5725,832,832.0,4530.0,5725.0,por_encima,1.135
+MAX_POOL_2D,mp_ansi,interna,8,5,446712,497173,514467,446712,73.26,81.53,84.37,por_encima,0.09
+MAX_POOL_2D,mp_s3_gen,interna,5,3,111440,159244,156691,111440,5.02,7.17,7.05,dentro,0.158
+MAX_POOL_2D,mp_s3_k2c16,interna,3,3,13549,21150,16143,13549,1.43,2.23,1.7,dentro,-0.07
+MAX_POOL_2D,mp_s3_k2c4,interna,4,3,48998,60152,59209,48998,4.45,5.46,5.38,dentro,0.085
+PAD,pad_fast,psram,56,21,7853107,27250875,18452400,1482333,3.57,12.39,8.39,dentro,0.051
+SOFTMAX,softmax_s3_lut,interna,4,3,298044,334528,331815,298044,37255.5,41816.0,41476.88,dentro,0.049
