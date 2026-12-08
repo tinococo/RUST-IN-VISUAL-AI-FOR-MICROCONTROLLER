@@ -1,0 +1,12 @@
+modelo,protocolo,referencia,comparado,n,exactitud_referencia,exactitud_comparado,diferencia_puntos,clase_distinta,b_ref_acierta,c_comp_acierta,chi2_mcnemar,p_exacto,tensor_distinto,salida_elementos
+colabnas-k2-c3,zoo,builtin_ref,defecto,55762,0.716868,0.716922,-0.005,277,137,140,0.01,0.904,32661,2
+colabnas-k4-c5,zoo,builtin_ref,defecto,55762,0.758491,0.758796,-0.030,399,191,208,0.64,0.423,36102,2
+colabnas-k8-c5,zoo,builtin_ref,defecto,55762,0.777214,0.777268,-0.005,231,114,117,0.02,0.895,27433,2
+wv-anas-benalla,zoo,builtin_ref,defecto,55762,0.799989,0.799935,+0.005,713,358,355,0.01,0.94,41492,2
+wv-apighetti,zoo,builtin_ref,defecto,55762,0.749614,0.744737,+0.488,1246,759,487,58.94,1.28e-14,50064,1
+wv-benx13,zoo,builtin_ref,defecto,55762,0.798393,0.798501,-0.011,474,234,240,0.05,0.818,53341,2
+wv-cezar,zoo,builtin_ref,defecto,55762,0.795147,0.794878,+0.027,693,354,339,0.28,0.595,40236,2
+wv-mohammad-hallaq,zoo,builtin_ref,defecto,55762,0.777967,0.777806,+0.016,511,260,251,0.13,0.723,46797,2
+wv-samy,zoo,builtin_ref,defecto,55762,0.799218,0.799039,+0.018,358,184,174,0.23,0.634,48256,2
+wv-ymac,zoo,builtin_ref,defecto,55762,0.772282,0.772157,+0.013,1057,532,525,0.03,0.854,53831,2
+mobilenetv2-wv,zoo,builtin_ref,defecto,55762,0.846759,0.847118,-0.036,402,191,211,0.90,0.343,31784,2
