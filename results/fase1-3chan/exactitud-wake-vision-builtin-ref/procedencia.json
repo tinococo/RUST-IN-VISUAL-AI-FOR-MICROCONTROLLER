@@ -1,0 +1,333 @@
+{
+  "dataset": "Harvard-Edge/Wake-Vision, partición test",
+  "procedencia_descarga": {
+    "dataset": "Harvard-Edge/Wake-Vision",
+    "revision": "bfa4325b0f695248c5c360ed6f83b0c9a133f093",
+    "licencia": "cc-by-4.0",
+    "particion": "test",
+    "archivos": 32,
+    "bytes": 15826412488
+  },
+  "parquet": [
+    {
+      "archivo": "test-00000-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "63376dcda8facf05a36562b01f099ba796591e547f73249c0bee26174d8526e9"
+    },
+    {
+      "archivo": "test-00001-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "12b51003e964bcb3eebba34a16661417dfa00f75aecc9bd3adeb33d36105b14d"
+    },
+    {
+      "archivo": "test-00002-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "b52a9baaad0a59406477e7c951d442df188f71931a986c891bc04041380731f3"
+    },
+    {
+      "archivo": "test-00003-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "67b34778313a2f64e6b3ca839bcafb2194de3708dd8fb94a324c9a6ab240d462"
+    },
+    {
+      "archivo": "test-00004-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "bd79562b35a1c6fd72410ba3dc8d0da091dafa14417f005a1a100370a8bf156c"
+    },
+    {
+      "archivo": "test-00005-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "8a80933e6d39ca04de231a082cbfe62b4de1d5d20e6e1c897393095b07a13f58"
+    },
+    {
+      "archivo": "test-00006-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "f84d6304af9f2128ef29820cb1dd4bf0b000c89d688a8833e774c6e3a87dd373"
+    },
+    {
+      "archivo": "test-00007-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "7777d7f9ad20b0d004fcb3bc4ba891dba8e11d697126a9a379162ec3c69ec471"
+    },
+    {
+      "archivo": "test-00008-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "5fba78a0f00a94ed61e15ef71515fd6be1252ab23b4eb44a74f29160f0d97446"
+    },
+    {
+      "archivo": "test-00009-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "4978971acfab7ed24e2cfa363bc5854e0eaca2cf36ce47d8af1ec9b2558cfa81"
+    },
+    {
+      "archivo": "test-00010-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "bc42b589da19a6d7b9ba5df63b717f628b8d546e8cd143a75c1b76e6eb42fcb3"
+    },
+    {
+      "archivo": "test-00011-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "4efabbe5f7028aa5d2c3628705c7095a772b8b3c124513afa6b7bc59331e6490"
+    },
+    {
+      "archivo": "test-00012-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "625c73149358626ab60b03d6945d2c295503e4649c5d9028d3451d7621fcff0c"
+    },
+    {
+      "archivo": "test-00013-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "314c5c549df6c022e60b9154d7736f9236da148fab908eefe1bd24ed75a80d21"
+    },
+    {
+      "archivo": "test-00014-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "634c5c4ef69a36442e20384769cac3b70c6fdb728d21409cee2a09b2670a2afa"
+    },
+    {
+      "archivo": "test-00015-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "0fc4eeb35b80e774cc5bb393e851a2b73e153bc90a1c4acd4bd204359cf53221"
+    },
+    {
+      "archivo": "test-00016-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "472eda196ce6ee57b9ef9517e523d74e490de6437f737646647ed01046f4fb34"
+    },
+    {
+      "archivo": "test-00017-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "7579062a7bd0f612a60d59c569caa75ad19ddec0a0d5b5c338022c621ad77d79"
+    },
+    {
+      "archivo": "test-00018-of-00032.parquet",
+      "filas": 1743,
+      "sha256": "e7eb722167c09cbba4d8e00ce3b9ab4704eb53ef1dc8fd06bbdb7d9fdc7d40d9"
+    },
+    {
+      "archivo": "test-00019-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "df0c69b1340f59a80c1acd5e8f5b600d8f2682c3ef63fc419ad3d133d444b3c9"
+    },
+    {
+      "archivo": "test-00020-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "b55beacafa3c4cc88103e832020e8f63742495f847f8c3db09f7f47e83e8c5b4"
+    },
+    {
+      "archivo": "test-00021-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "92b7e3a2b2544ffb2c7cc850b3b96238b270320ffa7a44a1e8d9dc1add6e8816"
+    },
+    {
+      "archivo": "test-00022-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "228caeac1e9b93d6cfcb5c0042610a9d1e0466ea5fc8ddb1aa2de1a9e7513156"
+    },
+    {
+      "archivo": "test-00023-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "03f7fb40c6129ba3b8b37d574cdf1d5fbfb274f89d9375709f8a3237b41592f6"
+    },
+    {
+      "archivo": "test-00024-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "d14b7c217ecaf799c449f9bd202619d36b5565ac0ea9fc10a3ec49c0570d3432"
+    },
+    {
+      "archivo": "test-00025-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "7a9fbe26859c2db52e68874652526c95da12357429b374d2ca1ec6d1d0c24a79"
+    },
+    {
+      "archivo": "test-00026-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "eb2df739ee85ded5745f1b40e8178aa1b911a243890cada6976447507c3e16b4"
+    },
+    {
+      "archivo": "test-00027-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "29f656e5dd77a49a1e24c49390cf19ea78021df1a43216a3ce86cf186d114e39"
+    },
+    {
+      "archivo": "test-00028-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "0b66a06987dfa83811a0479d1aecc407971f8ec8ca962f81e12d19aa3f45b36a"
+    },
+    {
+      "archivo": "test-00029-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "6bf8e2ad12216118d970aea42f5fc427d89edb2bd9763667788f7e2a3117ab15"
+    },
+    {
+      "archivo": "test-00030-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "f60c1676d2de14ad08091076a07263ac084ed9cb3477dd8d59fe5d0f843f6f5f"
+    },
+    {
+      "archivo": "test-00031-of-00032.parquet",
+      "filas": 1742,
+      "sha256": "e000c469eb0b594f71b8a066d987e6e143f7cd304b4d774610d47dc8b3dee2d4"
+    }
+  ],
+  "filas_totales_en_parquet": 55763,
+  "filas_evaluadas": 55763,
+  "limite": null,
+  "resolvedores": {
+    "builtin_ref": "tf.lite.Interpreter(ruta, num_threads=1, experimental_op_resolver_type=OpResolverType.BUILTIN_REF)",
+    "defecto": "tf.lite.Interpreter(ruta), resolvedor por defecto con XNNPACK"
+  },
+  "esquema": {
+    "columnas_usadas": [
+      "image.bytes",
+      "person"
+    ],
+    "etiqueta_positiva": "person == 1"
+  },
+  "upstream": {
+    "repositorio": "Wake_Vision",
+    "commit": "bab1ce4a8ef20a7ef90858279b1a2a0796125946"
+  },
+  "versiones": {
+    "tensorflow": "2.15.1",
+    "pyarrow": "18.1.0",
+    "numpy": "1.26.4",
+    "python": "3.11.9"
+  },
+  "config_declarada_test_py": {
+    "wv_quality_mobilenetv2.tflite": {
+      "image_size": [
+        224,
+        224
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_micronets_vww2_50_50_INT8.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "grayscale"
+    },
+    "wv_quality_micronets_vww3_128_128_INT8.tflite": {
+      "image_size": [
+        128,
+        128
+      ],
+      "color_mode": "grayscale"
+    },
+    "wv_quality_micronets_vww4_128_128_INT8.tflite": {
+      "image_size": [
+        128,
+        128
+      ],
+      "color_mode": "grayscale"
+    },
+    "wv_quality_mcunet-10fps_vww.tflite": {
+      "image_size": [
+        64,
+        64
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_mcunet-5fps_vww.tflite": {
+      "image_size": [
+        80,
+        80
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_mcunet-320kb-1mb_vww.tflite": {
+      "image_size": [
+        144,
+        144
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_k_2_c_3.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_k_4_c_5.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_k_8_c_5.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_ymac.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_samy.tflite": {
+      "image_size": [
+        80,
+        80
+      ],
+      "color_mode": "rgb"
+    },
+    "0_wv_quality_anas_benalla.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_mohammad_hallaq.tflite": {
+      "image_size": [
+        80,
+        80
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_apighetti.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_benx13.tflite": {
+      "image_size": [
+        48,
+        48
+      ],
+      "color_mode": "rgb"
+    },
+    "wv_quality_cezar.tflite": {
+      "image_size": [
+        50,
+        50
+      ],
+      "color_mode": "rgb"
+    }
+  },
+  "discrepancias_con_test_py": [],
+  "diferencias_conocidas": [
+    "test.py (vía download_and_build_wake_vision_dataset.py) lee data[1:-1] del CSV de test, es decir descarta la última fila; aquí se evalúan todas las filas del parquet.",
+    "test.py recorre el conjunto con shuffle (seed=11); aquí el orden es el de los parquet y los resultados son agregados, independientes del orden.",
+    "Para salidas de 1 elemento se usa la regla de test.py: pred/255 >= 0.5 sobre el valor uint8 crudo, sin desquantizar.",
+    "Entrada uint8: image/scale + zero_point y cast a uint8 con truncamiento (no redondeo)."
+  ],
+  "protocolos": {
+    "zoo": "réplica de test.py",
+    "articulo": "resize bilinear al lado más corto + recorte central (apéndice G, sin normalizar a [-1, 1])"
+  },
+  "segundos_ejecucion": 8998.1,
+  "comandos": [
+    "python.exe -I scripts/vision/evaluar_wake_vision.py --protocolos zoo --resolvedores builtin_ref,defecto --salida results/fase1-3chan/exactitud-wake-vision-builtin-ref"
+  ]
+}

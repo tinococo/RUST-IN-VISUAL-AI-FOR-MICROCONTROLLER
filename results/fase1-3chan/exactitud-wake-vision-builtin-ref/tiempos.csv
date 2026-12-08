@@ -1,0 +1,12 @@
+modelo,protocolo,resolvedores,segundos_predecir_total
+colabnas-k2-c3,zoo,builtin_ref+defecto,39.3
+colabnas-k4-c5,zoo,builtin_ref+defecto,76.1
+colabnas-k8-c5,zoo,builtin_ref+defecto,176.5
+wv-anas-benalla,zoo,builtin_ref+defecto,551.0
+wv-apighetti,zoo,builtin_ref+defecto,84.0
+wv-benx13,zoo,builtin_ref+defecto,211.3
+wv-cezar,zoo,builtin_ref+defecto,2091.4
+wv-mohammad-hallaq,zoo,builtin_ref+defecto,500.3
+wv-samy,zoo,builtin_ref+defecto,467.7
+wv-ymac,zoo,builtin_ref+defecto,81.4
+mobilenetv2-wv,zoo,builtin_ref+defecto,4535.4

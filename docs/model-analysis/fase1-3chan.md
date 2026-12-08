@@ -113,8 +113,45 @@ Tamaños y canales coinciden con los que declara `test.py` en los 11 modelos. Ni
 
 **Limitaciones:**
 
-- El intérprete de TFLite de Python aplica por defecto el delegado XNNPACK, como el `test.py` oficial: aparece un operador `DELEGATE` en el grafo. En la placa se ejecutan TFLM y ESP-NN, que pueden diferir en el redondeo. La exactitud en la MCU no está medida.
+- El intérprete de TFLite de Python aplica por defecto el delegado XNNPACK, como el `test.py` oficial: aparece un operador `DELEGATE` en el grafo. En la placa se ejecutan TFLM y ESP-NN, que pueden diferir en el redondeo. La exactitud en la MCU no está medida. *Actualización del 2026-12-07:* la subsección siguiente la mide con `BUILTIN_REF`, la aritmética que la placa reproduce bit a bit.
 - Los datos provienen de los parquet de Hugging Face, no de los JPEG del Dataverse que usa el script oficial. No se comprobó que los bytes de imagen sean idénticos.
+
+### Exactitud con `BUILTIN_REF`: la aritmética que reproduce la placa (2026-12-07)
+
+**Motivo.** En el ESP32-S3, TFLM con ESP-NN reproduce bit a bit `BUILTIN_REF`: es lo que comprueba F1 en el PR #79. El resolvedor por defecto de TFLite en el host, con XNNPACK, no lo hace: en Nano-U difiere en 1682 píxeles de la máscara (PR #80). Por eso se repite la evaluación con los dos resolvedores en la misma pasada (`evaluar_wake_vision.py --resolvedores builtin_ref,defecto`, protocolo zoo, `5afccc1`).
+
+- **Resultados:** `results/fase1-3chan/exactitud-wake-vision-builtin-ref/` (`exactitud.csv`, `resolvedores.csv`, `procedencia.json` y `mcnemar.csv`).
+- **Prueba pareada:** la genera `scripts/vision/mcnemar_resolvedores_wake_vision.py`.
+- **Sanidad:** con `defecto`, n, tp, fp, tn y fn son **idénticos** a los de la evaluación publicada en los 11 modelos.
+
+| Modelo | `BUILTIN_REF` (placa) | Por defecto (`test.py`) | Diferencia (puntos) | Clase distinta | b / c | p (McNemar exacto) | Tensor de salida distinto |
+|---|---|---|---|---|---|---|---|
+| colabnas-k2-c3 | 0,7169 | 0,7169 | −0,005 | 277 | 137 / 140 | 0,90 | 32 661 |
+| colabnas-k4-c5 | 0,7585 | 0,7588 | −0,030 | 399 | 191 / 208 | 0,42 | 36 102 |
+| colabnas-k8-c5 | 0,7772 | 0,7773 | −0,005 | 231 | 114 / 117 | 0,90 | 27 433 |
+| wv-anas-benalla | 0,8000 | 0,7999 | +0,005 | 713 | 358 / 355 | 0,94 | 41 492 |
+| wv-apighetti | **0,7496** | 0,7447 | **+0,488** | 1246 | **759 / 487** | **1,3·10⁻¹⁴** | 50 064 |
+| wv-benx13 | 0,7984 | 0,7985 | −0,011 | 474 | 234 / 240 | 0,82 | 53 341 |
+| wv-cezar | 0,7951 | 0,7949 | +0,027 | 693 | 354 / 339 | 0,60 | 40 236 |
+| wv-mohammad-hallaq | 0,7780 | 0,7778 | +0,016 | 511 | 260 / 251 | 0,72 | 46 797 |
+| wv-samy | 0,7992 | 0,7990 | +0,018 | 358 | 184 / 174 | 0,63 | 48 256 |
+| wv-ymac | 0,7723 | 0,7722 | +0,013 | 1057 | 532 / 525 | 0,85 | 53 831 |
+| mobilenetv2-wv | 0,8468 | 0,8471 | −0,036 | 402 | 191 / 211 | 0,34 | 31 784 |
+
+En la tabla, n = 55 762 en todos los modelos. b son las imágenes en las que solo acierta `BUILTIN_REF`, y c aquellas en las que solo acierta el resolvedor por defecto.
+
+**Lectura (host; equivale a la placa porque F1 es bit a bit):**
+
+- **Los tensores de salida difieren en el 49-97 % de las imágenes**, pero la clase cambia solo en el 0,4-2,2 %.
+- **En 10 de 11 modelos, los aciertos que gana `BUILTIN_REF` y los que pierde se compensan (b ≈ c).** No hay diferencia significativa (p ≥ 0,34) y la exactitud se mueve como mucho 0,04 puntos.
+    - La simetría es de aciertos, no de sentido. Por diferencia de tp + fp, el número de cambios de negativo a positivo y de positivo a negativo no siempre se equilibra: en wv-benx13 son 268 frente a 206 (binomial bilateral, p = 0,005, sin corregir por comparaciones múltiples) y en colabnas-k4-c5, 223 frente a 176 (p = 0,02). Esos cambios se reparten entre las dos clases reales, así que la exactitud no se mueve.
+- **Las exactitudes publicadas valen, por tanto, para la placa** dentro de esa tolerancia, y la frontera de Pareto de PLAN.md no cambia.
+- **`wv-apighetti` es la excepción.** Con `BUILTIN_REF` la exactitud sube 0,49 puntos (p = 1,3·10⁻¹⁴) porque predice 1234 positivos menos (tp + fp: 31 171 frente a 32 405). Es el único modelo con una sola salida y umbral (`pred/255 ≥ 0,5`), así que el redondeo desplaza sistemáticamente las salidas cercanas al umbral.
+    - **Medido:** el sesgo y su signo.
+    - **Hipótesis, no comprobada:** que la causa sea el redondeo de la FULLY_CONNECTED final.
+    - **Revisión del 2026-12-07 (comentario del PR #84):** la hipótesis queda debilitada. En las salidas comparadas, la FULLY_CONNECTED final y la QUANTIZE solo mueven ±1 LSB, mientras que la diferencia medida entre resolvedores va de −21 a +9 LSB (moda −4). La desviación se acumula antes de la última capa. No se ha localizado la capa responsable: es una investigación secundaria y se cierra sin prolongarla, por orden del usuario del 2026-12-07.
+    - **Consecuencia:** para este modelo, la cifra de la placa es la de `BUILTIN_REF`, no la del `test.py` oficial.
+- Es coherente con lo observado en el PR #80 para Nano-U: el resolvedor por defecto **no** es una referencia válida para comparar con la placa bit a bit. Para la exactitud solo importa en los modelos con decisión por umbral.
 
 ## Análisis estático ampliado a ColabNAS y Wake Vision (comunidad)
 
@@ -154,7 +191,7 @@ En los 10 modelos:
 - **`wv-apighetti` y `wv-ymac`** ejecutan en C escalar el 51,5 % y el 33,5 % de sus MAC, respectivamente.
     - La causa son las rutas `1x1_fallback` y `dw_s16_chpad`, que dependen del número de canales (despacho del PR #61, filas 3b y 7).
     - El resto de los modelos de la comunidad está entre el 0 % y el 7,4 %, y ColabNAS en el 0 %.
-- **`wv-cezar`** necesita 256 508 B de arena. No cabe en la arena estática de 245 760 B del firmware de medición.
+- **`wv-cezar`** necesita 256 508 B de arena. No cabe en la arena estática de 245 760 B del firmware de medición (el del PR #68). *Nota del 2026-12-07:* con el firmware generalizado del PR #78, la arena interna máxima es de 254 448 B, así que tampoco cabe. Se midió en PSRAM (PR #79).
 
 ## EtinyNet: grafo INT8 con pesos sintéticos
 

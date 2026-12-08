@@ -1,0 +1,12 @@
+modelo,protocolo,referencia,comparado,n_comparables,clase_distinta,referencia_acierta_comparado_falla,referencia_falla_comparado_acierta,clase_distinta_ambos_fallan,tensor_distinto,tensor_distinto_misma_clase,salida_elementos
+colabnas-k2-c3,zoo,builtin_ref,defecto,55762,277,137,140,0,32661,32384,2
+colabnas-k4-c5,zoo,builtin_ref,defecto,55762,399,191,208,0,36102,35703,2
+colabnas-k8-c5,zoo,builtin_ref,defecto,55762,231,114,117,0,27433,27202,2
+wv-anas-benalla,zoo,builtin_ref,defecto,55762,713,358,355,0,41492,40779,2
+wv-apighetti,zoo,builtin_ref,defecto,55762,1246,759,487,0,50064,48818,1
+wv-benx13,zoo,builtin_ref,defecto,55762,474,234,240,0,53341,52867,2
+wv-cezar,zoo,builtin_ref,defecto,55762,693,354,339,0,40236,39543,2
+wv-mohammad-hallaq,zoo,builtin_ref,defecto,55762,511,260,251,0,46797,46286,2
+wv-samy,zoo,builtin_ref,defecto,55762,358,184,174,0,48256,47898,2
+wv-ymac,zoo,builtin_ref,defecto,55762,1057,532,525,0,53831,52774,2
+mobilenetv2-wv,zoo,builtin_ref,defecto,55762,402,191,211,0,31784,31382,2
