@@ -1,0 +1,12 @@
+modelo,protocolo,exactitud_builtin_ref,wilson95_inf,wilson95_sup,fuente
+colabnas-k2-c3,zoo,0.716868,0.713114,0.720592,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+colabnas-k4-c5,zoo,0.758491,0.754921,0.762026,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+colabnas-k8-c5,zoo,0.777214,0.773741,0.780649,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-anas-benalla,zoo,0.799989,0.796648,0.803289,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-apighetti,zoo,0.749614,0.746001,0.753193,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-benx13,zoo,0.798393,0.795043,0.801703,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-cezar,zoo,0.795147,0.791777,0.798477,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-mohammad-hallaq,zoo,0.777967,0.774498,0.781398,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-samy,zoo,0.799218,0.795873,0.802522,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+wv-ymac,zoo,0.772282,0.768783,0.775744,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)
+mobilenetv2-wv,zoo,0.846759,0.843746,0.849725,PR #84 (096f4b7): results/fase1-3chan/exactitud-wake-vision-builtin-ref/exactitud.csv (copia; el PR #84 no está integrado)

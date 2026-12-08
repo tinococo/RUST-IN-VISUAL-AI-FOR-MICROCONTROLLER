@@ -1,0 +1,19 @@
+modelo,familia_arquitectonica,tarea,invoke_ms,c_moderno,c_rapido,c_compatible,c_sin_rust,c_utilidad,c_riesgo,total,total_pesos_iguales,total_utilidad_x3,total_sin_rust_0_utilidad_x2,puesto
+colabnas-k2-c3,CNN plana (Conv 3x3 + MaxPool + Dense),vww-wake-vision,3.93,1.0,1.0,1.0,1.0,0.5,1.0,13.5,5.5,14.5,12.0,1
+colabnas-k4-c5,CNN plana (Conv 3x3 + MaxPool + Dense),vww-wake-vision,4.97,1.0,0.947,1.0,1.0,0.626,1.0,13.468,5.573,14.72,12.094,2
+colabnas-k8-c5,CNN plana (Conv 3x3 + MaxPool + Dense),vww-wake-vision,7.13,1.0,0.866,1.0,1.0,0.682,1.0,13.28,5.548,14.643,11.962,3
+wv-samy,CNN plana (Conv 3x3 + MaxPool + Dense),vww-wake-vision,14.24,1.0,0.711,1.0,1.0,0.747,1.0,12.879,5.458,14.374,11.626,4
+wv-anas-benalla,separable en profundidad tipo MobileNetV1 (DW + 1x1; sin residuales),vww-wake-vision,18.19,1.0,0.656,1.0,1.0,0.75,1.0,12.717,5.406,14.217,11.467,5
+wv-ymac,separable en profundidad tipo MobileNetV1 (DW + 1x1; sin residuales),vww-wake-vision,21.99,1.0,0.613,0.574,1.0,0.416,1.0,10.977,4.603,11.81,9.394,6
+wv-benx13,residual invertido tipo MobileNetV2,vww-wake-vision,30.1,1.0,0.542,0.601,1.0,0.496,1.0,10.926,4.639,11.918,9.422,7
+wv-apighetti,uNAS (no contrastable: el .h5 no está publicado),vww-wake-vision,43.3,1.0,0.461,0.645,1.0,0.334,1.0,10.65,4.439,11.317,8.983,8
+wv-mohammad-hallaq,residual invertido tipo MobileNetV2,vww-wake-vision,54.42,1.0,0.409,0.663,1.0,0.433,1.0,10.649,4.505,11.516,9.082,9
+nanou-tinyagri,codificador-decodificador de segmentación (Nano-U),segmentacion-tinyagri,106.09,1.0,0.259,0.619,0.0,1.0,0.989,8.625,3.868,10.625,9.625,10
+mcunet-vww0-oficial,MCUNet (TinyNAS),vww-coco,40.43,0.0,0.476,1.0,1.0,0.0,0.5,6.928,2.976,6.928,4.928,11
+person-detect-tflm,separable en profundidad tipo MobileNetV1 (DW + 1x1; sin residuales),vww-coco,34.77,0.0,0.51,1.0,1.0,0.0,0.333,6.863,2.843,6.863,4.863,12
+mcunet-in0,MCUNet (TinyNAS),imagenet,54.31,0.0,0.41,1.0,1.0,0.0,0.5,6.729,2.91,6.729,4.729,13
+mcunet-vww1-oficial,MCUNet (TinyNAS),vww-coco,67.63,0.0,0.36,1.0,1.0,0.0,0.5,6.581,2.86,6.581,4.581,14
+mcunet-in1,MCUNet (TinyNAS),imagenet,78.42,0.0,0.327,1.0,1.0,0.0,0.5,6.481,2.827,6.481,4.481,15
+micronets-vww2-oficial,MicroNets (DNAS),vww-coco,52.93,0.0,0.415,0.68,1.0,0.0,0.667,5.953,2.762,5.953,3.953,16
+micronets-vww4-oficial,MicroNets (DNAS),vww-coco,264.46,0.0,0.054,0.612,1.0,0.0,0.667,4.664,2.332,4.664,2.664,17
+micronets-vww3-oficial,MicroNets (DNAS),vww-coco,336.01,0.0,0.0,0.584,1.0,0.0,0.667,4.419,2.251,4.419,2.419,18
