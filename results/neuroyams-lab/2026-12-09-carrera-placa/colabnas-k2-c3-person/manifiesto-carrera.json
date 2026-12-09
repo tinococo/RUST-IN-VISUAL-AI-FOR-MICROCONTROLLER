@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-12-09T14:45:28",
+  "modelo": {
+    "id": "colabnas-k2-c3",
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+  },
+  "motores": {
+    "cpp": "tflm-esp-nn",
+    "rust": "rust-optimizado"
+  },
+  "modo": "observacion",
+  "identidad": {
+    "firmware": "neuroyams-lab-fw-idf",
+    "version": "0.2.0",
+    "commit": "8c9bdd79bcd2",
+    "origen": "esp32s3",
+    "cpu_mhz": 240,
+    "simulado": false
+  },
+  "origen": "esp32s3",
+  "cambios_de_motor": 101,
+  "resumen": {
+    "cuadros": 100,
+    "mediana_ms": {
+      "tflm-esp-nn": 4.540947916666667,
+      "rust-optimizado": 4.036245833333333
+    },
+    "fps": {
+      "tflm-esp-nn": 220.2183373056745,
+      "rust-optimizado": 247.75497858467907
+    },
+    "acumulado_ms": {
+      "tflm-esp-nn": 453.09455833333334,
+      "rust-optimizado": 402.7462833333332
+    },
+    "usb_mediana_ms": {
+      "tflm-esp-nn": 7.408299999951851,
+      "rust-optimizado": 6.746800000200892
+    },
+    "razon_cpp_sobre_rust": 1.1250424538478931,
+    "texto_razon": "Rust ×1,13 más rápido que C++",
+    "identicas": 100,
+    "texto_identicas": "salidas idénticas: 100/100",
+    "sintetico": false
+  },
+  "imagenes_guardadas": false,
+  "politica": "mismo tensor a los dos motores por fotograma; el orden se alterna (C++→Rust, Rust→C++); ms = ciclos_motor / (cpu_mhz·1000) medidos por el dispositivo con CCOUNT",
+  "tiempos": {
+    "ms_cpp/ms_rust": "inferencia en placa",
+    "usb_ms_*": "reloj del PC; incluye USB; no es inferencia"
+  },
+  "fuente": {
+    "tipo": "imagen",
+    "cada": 1
+  },
+  "puerto": "COM12",
+  "commit_host": {
+    "commit": "c1bcb5abd1f30a81d274dc70b6a5de6d1822ce70",
+    "sucio": true
+  }
+}

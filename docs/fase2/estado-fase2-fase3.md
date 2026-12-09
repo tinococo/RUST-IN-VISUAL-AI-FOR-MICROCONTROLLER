@@ -286,6 +286,17 @@ Build B3-v2 (`8c9bdd79`), dos arranques, `results/fase3/2026-12-09-v2/`. El equi
     - exactitud del test completo: solo 500 imágenes; las cifras completas son del PR #84;
     - causas no comprobadas: la dispersión de benx13 y el margen restante de anas, que serían trabajo futuro, fuera del alcance acordado.
 
+## 9. Incorporación al LAB (2026-12-09, aprobada por el usuario)
+
+- **Nueva imagen de referencia:** el build **B3-v2**, con los tres motores, pasa a ser la imagen de referencia del LAB (SHA-256 `e27b6bd2…`, estable entre arranques). Detalle en `docs/lab/validacion-lab-b3v2.md`.
+- **Validación con las herramientas del LAB** en los tres motores × tres modelos:
+    - el SHA del modelo coincide;
+    - en la semántica, el dispositivo da lo mismo que el host (3/3).
+- **Regresión F4:** 576/576 inferencias idénticas.
+- **Reconexión por RTS:** correcta.
+- **Contratos:** los tres modelos quedan con `lab: validado` y `motores_validados` = los tres motores.
+- **Pendiente:** probar la GUI de forma interactiva con los motores Rust.
+
 ## Registro de la noche
 
 | Hora UTC | Evento |
@@ -304,4 +315,7 @@ Build B3-v2 (`8c9bdd79`), dos arranques, `results/fase3/2026-12-09-v2/`. El equi
 | 15:23 | Flasheo de B3-v2, con el hash verificado y HOLA respondido (`8c9bdd79`, tres motores) |
 | 15:24-15:28 | Fase III de la v2, arranques 1 y 2: 6/6 medidos cada uno, 0 bytes distintos |
 | 15:28-15:31 | Restauración de `941c0775…`: relectura idéntica y el LAB responde |
+| 15:44-15:47 | Respaldo de `941c0775…` y flasheo de B3-v2 como nueva imagen de referencia del LAB, con lectura `e27b6bd2…` |
+| 15:48-15:50 | Validación en el LAB (3 motores × 3 modelos), F4 576/576 y reconexión por RTS correcta |
+| 15:52 | Relectura de 16 MB tras la validación: `e27b6bd2…`, idéntica |
 

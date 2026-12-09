@@ -19,12 +19,14 @@ from ..modelos import cargar_registro
 from .. import presentacion
 from ..motores import MODOS, MotorDispositivo, MotorTFLiteHost
 from ..preprocesado import preprocesar, tensor_a_imagen
+from .panel_carrera import PanelCarrera
 from .panel_consola import PanelConsola
 from .panel_estimulos import PanelEstimulos
 from .panel_fuente import PanelFuente
 from .panel_historial import PanelHistorial
 from .panel_inspeccion import PanelInspeccion
 from .panel_metricas import PanelMetricas
+from .panel_proceso import PanelProceso
 from .panel_resultado import PanelResultado
 from .panel_usb import PanelUSB
 from .utilidades import EtiquetaOrigen, ManejadorLog, lanzar
@@ -72,15 +74,24 @@ class Ventana(QMainWindow):
         self.p_met = PanelMetricas(self.almacen)
         self.p_hist = PanelHistorial(self.almacen)
         self.consola = PanelConsola()
+        self.p_carrera = PanelCarrera(self._contexto_carrera)
+        self.p_proceso = PanelProceso(self._contexto_carrera)
         self._montar_control()
         self._montar_vistas()
 
+        # Vistas simples primero; todo lo anterior (Original, Con estímulos, Preprocesada…) está en «Avanzado».
+        avanzado = QTabWidget()
+        avanzado.addTab(self.w_vistas, "Vistas")
+        avanzado.addTab(self.p_insp, "Inspección")
+        avanzado.addTab(self.p_met, "Métricas")
+        avanzado.addTab(self.p_hist, "Historial")
+        self.tabs_avanzado = avanzado
         tabs = QTabWidget()
-        tabs.addTab(self.w_vistas, "Vistas")
-        tabs.addTab(self.p_insp, "Inspección")
-        tabs.addTab(self.p_met, "Métricas")
-        tabs.addTab(self.p_hist, "Historial")
+        tabs.addTab(self.p_carrera, "Comparación C++ vs Rust")
+        tabs.addTab(self.p_proceso, "Proceso del modelo")
         tabs.addTab(self.p_usb, "Monitor USB")
+        tabs.addTab(avanzado, "Avanzado")
+        tabs.setCurrentWidget(self.p_carrera)
         self.tabs = tabs
         self.setCentralWidget(tabs)
 
@@ -118,6 +129,9 @@ class Ventana(QMainWindow):
         self.p_usb.ocupado.connect(self._ocupado)
         self.p_usb.conexion_cambiada.connect(self._cambio_conexion)
         self.p_usb.enlace_medido.connect(self.p_met.registrar_enlace)
+        for panel in (self.p_carrera, self.p_proceso):
+            panel.ocupado.connect(self._ocupado_vista)
+            panel.mensaje.connect(self._msg)
         self.c_motor.currentIndexChanged.connect(self._cambio_motor)
         self.c_modelo.currentIndexChanged.connect(lambda _: self._refrescar_preprocesado())
         self.chk_supuesto.toggled.connect(lambda _: self._refrescar_preprocesado())
@@ -222,6 +236,18 @@ class Ventana(QMainWindow):
         self.b_run.setEnabled(not ocupado)
         self.b_seq.setEnabled(not ocupado)
 
+    def _contexto_carrera(self) -> dict:
+        """Lo que necesitan las pestañas de comparación y de proceso; se pide al usarlas."""
+        return {"cliente": self.p_usb.cliente if self.p_usb.conectado else None, "fuente": self.fuente,
+                "muestra": self.muestra, "supuesto": hasattr(self, "chk_supuesto") and self.chk_supuesto.isChecked(),
+                "almacen_raiz": self.almacen.raiz, "registro": self.registro, "libre": not self._trabajando}
+
+    def _ocupado_vista(self, on: bool):
+        """Una pestaña de comparación o de proceso usa la placa: ninguna otra tarea ni cliente USB a la vez."""
+        self._trabajando = on
+        self._ocupado(on)
+        self.p_usb.setEnabled(not on)
+
     def _msg(self, texto: str, error: bool = False):
         self.statusBar().showMessage(texto, 10000)
         (log.error if error else log.info)(texto)
@@ -276,11 +302,14 @@ class Ventana(QMainWindow):
                 self.c_motor_disp.addItems(nombres)
                 self.c_motor_disp.blockSignals(False)
         self._poblar_modelos()
+        self.p_carrera.actualizar_dispositivo()
+        self.p_proceso.actualizar_dispositivo()
         self.statusBar().showMessage("Dispositivo conectado" if i else "Dispositivo desconectado", 5000)
 
     # ---- muestra y vistas ----
     def _muestra(self, m, fuente):
         self.muestra, self.fuente = m, fuente
+        self.p_carrera.fijar_fuente(fuente)
         if self._bucle is None:
             self.b_cont.setEnabled(getattr(fuente, "tipo", None) in ("webcam", "video"))
         self.v_orig.mostrar(m.imagen, f"· {Path(m.meta.get('ruta') or '').name}")
@@ -440,7 +469,8 @@ class Ventana(QMainWindow):
         self._msg(f"Ejecución {e.id} ({e.origen}, {e.modo}, {len(e.filas)} fotogramas)"
                   + (f" guardada en {ruta}" if ruta else " sin guardar"))
         if e.modo == "inspeccion":
-            self.tabs.setCurrentWidget(self.p_insp)
+            self.tabs.setCurrentWidget(self.tabs_avanzado)
+            self.tabs_avanzado.setCurrentWidget(self.p_insp)
 
     def _superposicion_segmentacion(self, res, contrato, imagen):
         """Máscara 60×80 sobre la imagen original reescalada, solo para contratos `segmentacion`."""
@@ -546,6 +576,7 @@ class Ventana(QMainWindow):
     def closeEvent(self, ev):
         if self._bucle is not None:
             self._bucle.detener(10.0)
+        self.p_carrera.cerrar()
         from PySide6.QtCore import QThreadPool
         QThreadPool.globalInstance().waitForDone(3000)
         self.p_fuente.cerrar()

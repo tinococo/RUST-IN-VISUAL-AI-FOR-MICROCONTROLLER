@@ -26,10 +26,41 @@ La aplicación arranca y funciona **sin el ESP32-S3 conectado**: el simulador y 
 - **Columna izquierda, «Controles»:**
     - pestaña *Fuente y ejecución*: fuentes, modelo, motor, modo y botones de ejecución;
     - pestaña *Estímulos*: el laboratorio de estímulos.
-- **Centro:** las pestañas *Vistas*, *Inspección*, *Métricas*, *Historial* y *Monitor USB*.
+- **Centro:** las pestañas *Comparación C++ vs Rust* (la que se abre al arrancar), *Proceso del modelo*, *Monitor USB* y *Avanzado*. Dentro de *Avanzado* siguen las vistas de siempre: *Vistas* (Original, Con estímulos, Preprocesada…), *Inspección*, *Métricas* e *Historial*.
 - **Abajo, «Consola de registros»:** la pestaña *Aplicación* recoge los registros de la aplicación; la pestaña *Dispositivo* recoge el texto de arranque y los mensajes `LOG` de la placa.
 
 Cada resultado lleva una **etiqueta de origen**: **HOST** en azul, **SIMULADO** en naranja y **ESP32-S3** en verde. Las métricas del simulador son sintéticas y nunca se presentan como medición.
+
+## 2b. Comparación C++ contra Rust (vista simple)
+
+Sirve para ver cuánto tarda el modelo con **C++** (TFLM + ESP-NN, motor `tflm-esp-nn`) y con **Rust optimizado** (`rust-optimizado`) en la placa, y cómo "corre" cada uno sobre el mismo video.
+
+1. En *Monitor USB* conecte la placa. Los modelos que aparecen son solo los que la placa tiene con **los dos motores** (hoy `colabnas-k2-c3`, `wv-anas-benalla` y `wv-benx13`). Si falta un motor, la pestaña lo dice y no se puede correr la carrera.
+2. En *Fuente y ejecución* (panel izquierdo) abra una imagen, un video o la webcam.
+3. En *Comparación C++ vs Rust* elija el modelo y pulse **Iniciar carrera**. Con un video se miden hasta N cuadros; con una imagen, esa misma imagen N veces.
+4. Se ven dos paneles con el mismo video: a la izquierda C++, a la derecha Rust. Arriba, en grande, el tiempo y los FPS de cada uno; sobre el cuadro, el resultado (por ejemplo «persona 97,3 %»); abajo, «Rust ×N más rápido/lento que C++» y «salidas idénticas: k/n».
+
+Qué significan los números:
+
+- **Tiempo en placa** = ciclos que la placa midió en el `Invoke()` dividido entre la frecuencia de la CPU (240 MHz). Es la métrica principal.
+- **Ritmo de cada panel** = ese tiempo medido en placa. Los paneles se reproducen **después** de medir: el que tarda menos avanza más rápido y llega antes. Si la carrera dura menos de unos 10 s, la reproducción va en cámara lenta (se indica el factor); se puede cambiar en *Velocidad*.
+- **Tiempo total con USB** se muestra aparte: es del reloj del PC e incluye enviar el tensor y recibir la salida. No es inferencia ni se usa para el ritmo.
+- La placa ejecuta **un motor a la vez**: cada cuadro se envía primero a uno y luego al otro (el orden se alterna), siempre con el mismo tensor de entrada. Las dos salidas se comparan byte a byte.
+- Con el simulador los tiempos son sintéticos y se marcan como SIMULADO. Un tiempo que la placa no informa se muestra «no disponible»; nunca se inventa.
+
+Si marca *Guardar la carrera*, se escribe `carrera.csv` (una fila por cuadro: ciclos y ms de cada motor, tiempo USB, salidas en hexadecimal, si son idénticas y el resultado) y `manifiesto-carrera.json` en `<almacén>/<origen>/carrera/<fecha>/`. No se guarda ninguna imagen.
+
+### Proceso del modelo
+
+La pestaña *Proceso del modelo* muestra, para un cuadro, las etapas de punta a punta: **1.** imagen original → **2.** lo que ve el modelo (la entrada ya preprocesada, p. ej. 48×48, ampliada sin suavizado) → **3.** barras con el tiempo de cada capa en C++ y en Rust, lado a lado (modo `inspeccion`, ciclos por paso) → **4.** resultado final. En un video, *Cuadro* elige cuál analizar. Los pasos de Rust pueden ser menos que los de C++ si fusiona operadores; no se emparejan a la fuerza. El perfilador por paso añade coste: sus tiempos no son comparables con los de la carrera.
+
+### Carrera sin interfaz (CLI)
+
+```powershell
+python -m neuroyams_lab.carrera --puerto COM12 --video <ruta> --modelo colabnas-k2-c3 --salida <carpeta>
+```
+
+Imprime un resumen por consola y escribe `carrera.csv` y `manifiesto-carrera.json`. Opciones: `--imagen` o `--webcam INDICE` en lugar de `--video`, `--max-cuadros` (100), `--cada N` y `--permitir-supuesto`. Código de salida: 0 si todas las salidas son idénticas, 3 si alguna difiere, 1 si falta un motor o falla la carrera. Pendiente de probar en la placa.
 
 ## 3. Fuentes de imagen
 
@@ -182,6 +213,7 @@ Con la placa reservada para el experimento, desde `lab/`:
 
 ## 11. Limitaciones actuales
 
+- **Motores Rust (desde el 2026-12-09):** la imagen de referencia del LAB es el build B3-v2 (`e27b6bd2…`). Para `colabnas-k2-c3`, `wv-anas-benalla` y `wv-benx13` ofrece `tflm-esp-nn`, `rust-equivalente` y `rust-optimizado`, validados en la placa (ver [Nueva imagen de referencia con los tres motores](validacion-lab-b3v2.md)). La GUI no se ha probado de forma interactiva con los motores Rust.
 - **Modelos nuevos (ColabNAS, Wake Vision, Nano-U):** el firmware de la rama `infraestructura/neuroyams-lab-modelos-a` ya los embebe, pero está solo compilado. Hasta validarlo en la placa, la app únicamente se ha probado con el motor host. Los modelos no están validados semánticamente. `bilineal_tf` solo se verificó con TF 2.15.1 y RGB. Nano-U reproduce el protocolo original (Pillow BILINEAR a 80×60 y luego normalización): en las 181 imágenes de test de TinyAgri da tensores idénticos a la evaluación oficial (`preprocesado-modelos.md` §4.2). La regla `p/255` de `wv-apighetti` usa el valor crudo, sin descuantizar.
 - **Modo continuo:** probado con el simulador y un video sintético, sin placa ni webcam real; el ritmo real de FPS con el ESP32-S3 está sin medir. Los FPS con el host no se extrapolan.
 
