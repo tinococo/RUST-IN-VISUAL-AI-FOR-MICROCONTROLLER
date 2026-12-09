@@ -14,7 +14,7 @@ RAIZ="$(cd "$(dirname "$0")/../.." && pwd)"
 ESP_NN="${ESP_NN:-$RAIZ/../upstream/esp-nn}"
 IDF="${IDF:-/c/esp/v5.5.4/esp-idf}"
 TC="${TC:-$HOME/.rustup/toolchains/esp/xtensa-esp-elf/bin}"
-SALIDA="${SALIDA:-$RAIZ/results/kernels-esp-nn/desensamblado}"
+SALIDA="${SALIDA:-$RAIZ/results/runtime/kernels-esp-nn/desensamblado}"
 BUILD="${1:-${TMPDIR:-/tmp}/neuroyams-esp-nn-build}"
 
 CC="$TC/xtensa-esp32s3-elf-gcc"

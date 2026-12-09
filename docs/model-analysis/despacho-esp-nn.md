@@ -25,7 +25,7 @@ Para cada `CONV_2D`, `DEPTHWISE_CONV_2D` y `ADD` de los 18 modelos, el objetivo 
     - escalas por canal y sesgos `int32`.
 
     El padding inicial se calcula como en TFLM (`upstream/tflite-micro` `c30ea54c`, `tensorflow/lite/micro/kernels/padding.h:51-65`). El `out_shift` por canal se calcula a partir de la escala efectiva `s_in·s_w/s_out` (`tensorflow/lite/micro/kernels/kernel_util.cc:413-418`), con `QuantizeMultiplier` (`tensorflow/lite/micro/kernels/internal/quantization_util.cc:54-95`).
-4. Se aplicó el árbol a las 1063 capas (CONV_2D, DEPTHWISE_CONV_2D y ADD) de los 18 modelos. Los pasos, operadores y MAC coinciden en los 18 modelos con `results/reconstruccion-arquitecturas/<modelo>/capas.csv`.
+4. Se aplicó el árbol a las 1063 capas (CONV_2D, DEPTHWISE_CONV_2D y ADD) de los 18 modelos. Los pasos, operadores y MAC coinciden en los 18 modelos con `results/modelos/reconstruccion-arquitecturas/<modelo>/capas.csv`.
 
 Cuando una capa reparte su trabajo entre hojas, el reparto se hace en proporción a posiciones × canales de salida. Por ejemplo, unos paneles van a `accx` y otros a `mult8`.
 
@@ -113,7 +113,7 @@ Cuando una capa reparte su trabajo entre hojas, el reparto se hace en proporció
 
 ## Resultados por modelo
 
-Datos completos: `results/kernels-esp-nn/rutas-por-capa.csv` y `results/kernels-esp-nn/resumen-rutas.csv`.
+Datos completos: `results/runtime/kernels-esp-nn/rutas-por-capa.csv` y `results/runtime/kernels-esp-nn/resumen-rutas.csv`.
 
 Las columnas `accx`, `mult8`, «dw KxK s8» y «dw s16» dan la fracción de los MAC de CONV_2D y DEPTHWISE_CONV_2D que ejecuta cada hoja, sea cual sea la ruta (1×1, im2col o paneles):
 
@@ -211,9 +211,9 @@ Otras rutas no cuentan como MAC genéricos, pero hacen trabajo auxiliar en C:
 
 ```powershell
 D:\investigacion\NEUROYAMS-LAB\.tflite-venv\Scripts\python.exe -I scripts/vision/despacho_esp_nn.py
-# escribe results/kernels-esp-nn/rutas-por-capa.csv y results/kernels-esp-nn/resumen-rutas.csv
+# escribe results/runtime/kernels-esp-nn/rutas-por-capa.csv y results/runtime/kernels-esp-nn/resumen-rutas.csv
 ```
 
-- Rutas de los modelos: `results/inventario-modelos/manifiesto.csv`, columna `ruta`, relativa a `D:\investigacion\NEUROYAMS-LAB`. `person-detect-tflm` se lee de `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER\.vision-data\person_detect.tflite`.
+- Rutas de los modelos: `results/modelos/inventario-modelos/manifiesto.csv`, columna `ruta`, relativa a `D:\investigacion\NEUROYAMS-LAB`. `person-detect-tflm` se lee de `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER\.vision-data\person_detect.tflite`.
 - Fuentes leídas: ESP-NN `9f16d67`; TFLM upstream `c30ea54c` (solo `QuantizeMultiplier`, padding, escala efectiva y alineación de la arena).
 - Para otro escenario, se usa `Escenario(dcache=..., doble_nucleo=..., alin_entrada=...)` con las funciones `despacho_conv`, `despacho_dw` y `despacho_add`.

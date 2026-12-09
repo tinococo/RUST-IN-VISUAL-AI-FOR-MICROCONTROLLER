@@ -40,7 +40,7 @@ date: 2026-12-04
 
 **Decisiones.**
 
-- No restaurar los resultados del PR #48. Se regeneran en `results/tinyai-tflite-auditado` con el analizador auditado.
+- No restaurar los resultados del PR #48. Se regeneran en `results/modelos/tinyai-tflite-auditado` con el analizador auditado.
 - Crear `.tinyengine-venv` aislado en lugar de modificar `.reverse-venv`.
 - No ejecutar modificaciones de runtime: el diseño de los experimentos A-E queda para revisión del equipo.
 

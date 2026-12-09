@@ -8,7 +8,7 @@ con S = 4 y B = 2. La nomenclatura es TY:C-k-R (clases, kernel de la primera cap
 Supuestos que se contrastan (no se dan por buenos): convoluciones con sesgo y BN con γ y β (3 parámetros por canal
 además de los pesos), padding «same» y división entera de la resolución en los max-pool.
 
-Uso: python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/reconstruccion-arquitecturas
+Uso: python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/modelos/reconstruccion-arquitecturas
 """
 import argparse
 import csv

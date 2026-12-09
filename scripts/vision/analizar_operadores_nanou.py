@@ -17,7 +17,7 @@ volcados existentes (`--volcados nombre=<dir tflite>,<dir tract>`).
 
 Uso (.tflite-venv):
     python -I scripts/vision/analizar_operadores_nanou.py --modelo nombre=ruta.tflite [...]
-        [--volcados nombre=<dir tflite>,<dir tract> ...] --salida results/fase1-nanou
+        [--volcados nombre=<dir tflite>,<dir tract> ...] --salida results/fases/fase1/fase1-nanou
 """
 
 import argparse

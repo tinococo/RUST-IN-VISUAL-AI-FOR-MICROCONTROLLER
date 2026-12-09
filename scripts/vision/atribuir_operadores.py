@@ -14,7 +14,7 @@ Reglas de atribución (por muestra; la primera que se cumple):
 4. «fuera»: el resto (bucle de prueba, clonado de la entrada, sistema).
 
 Entradas: <dir> de simbolizar_muestras.py (usa pilas.txt.gz) y, opcionalmente, el perfil
-instrumentado (`tiempos.csv` y `grafo.csv` de results/runtime-v8/tract) para comparar.
+instrumentado (`tiempos.csv` y `grafo.csv` de results/runtime/runtime-v8/tract) para comparar.
 Salidas: operadores.csv, operador_hojas.csv, llamadores_sistema.csv, kernel_por_operador.csv.
 Uso: python -I scripts/vision/atribuir_operadores.py <dir> [<tiempos.csv> <grafo.csv>]
 """

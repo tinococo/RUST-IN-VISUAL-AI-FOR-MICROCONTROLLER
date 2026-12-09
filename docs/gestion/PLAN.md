@@ -299,7 +299,7 @@ Para cada uno, aplicar la metodología de la Fase 5. Generalizar `analizar_grafo
     - la instrumentación de consumo, que hoy no existe.
 2. Hecho (por encargo del usuario, mientras 1chan estaba sin cuota): H2d, H2e, H2f, H2h y F3 de la Fase I en la placa (PR #73). Este trabajo vuelve a 1chan.
 3. Siguiente: diseñar en NEUROYAMS LAB la comparación entre las versiones originales y las optimizadas en las mismas condiciones. Las optimizaciones en sí no se adelantan: son de la Fase II.
-4. Hecho el 2026-12-06, con el firmware esp-hal `neuroyams-lab-fw` (`results/neuroyams-lab/2026-12-06-validacion-placa/enlace.csv`): el caudal y la latencia del enlace USB por tamaño de trama, de 16 B a 16 KB, en los modos `parada_y_espera` y `rafaga` y con `ECO`. Era el siguiente paso del plan anterior: flashear `firmware/neuroyams-lab-fw/dispositivo` y medir con *Medir enlace*.
+4. Hecho el 2026-12-06, con el firmware esp-hal `neuroyams-lab-fw` (`results/laboratorio/neuroyams-lab/2026-12-06-validacion-placa/enlace.csv`): el caudal y la latencia del enlace USB por tamaño de trama, de 16 B a 16 KB, en los modos `parada_y_espera` y `rafaga` y con `ECO`. Era el siguiente paso del plan anterior: flashear `firmware/neuroyams-lab-fw/dispositivo` y medir con *Medir enlace*.
 5. Cuando 1chan valide un modelo (tras la Fase II y con la aprobación del equipo):
     - actualizar `lab/modelos/<id>.json` a `validado`;
     - si procede, incorporar su motor al firmware mediante el trait `Motor`, sin intérprete propio y sin modificar los runtimes originales.

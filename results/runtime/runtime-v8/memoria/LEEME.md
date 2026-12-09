@@ -6,7 +6,7 @@ Desde la raíz de investigación, ejecutar las dos modalidades en procesos indep
 $env:CARGO_TARGET_DIR = Join-Path $env:TEMP 'neuroyams-runtime-target'
 cargo build --manifest-path firmware/tinyissimo-tract/Cargo.toml --release --locked --bin memoria_runtime
 $exe = Join-Path $env:CARGO_TARGET_DIR 'release/memoria_runtime.exe'
-$destino = 'results/runtime-v8/memoria'
+$destino = 'results/runtime/runtime-v8/memoria'
 & $exe ../tinyissimo-tract $destino fases
 & $exe ../tinyissimo-tract $destino traza
 python "$destino/atribuir.py" $destino

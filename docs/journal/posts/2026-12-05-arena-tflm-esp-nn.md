@@ -13,7 +13,7 @@ date: 2026-12-05
 - `scripts/vision/arena_tflm_esp_nn.py`: vidas y peticiones de scratch al estilo de TFLM, greedy de TFLM en Python, descomposición del pico y comparación con `comparacion.csv`.
 - `scripts/vision/arena_tflm_esp_nn_scratch.c`: shim que llama a las funciones de ESP-NN 1.6.0 que calculan el scratch en S3, compiladas en el host.
 - `scripts/vision/arena_tflm_esp_nn_planner.cc`: shim que ejecuta el `GreedyMemoryPlanner` original de TFLM.
-- `results/arena-tflm-esp-nn/`: tres CSV y `procedencia.json`.
+- `results/runtime/arena-tflm-esp-nn/`: tres CSV y `procedencia.json`.
 - `docs/model-analysis/arena-tflm-esp-nn.md` y una entrada en `mkdocs.yml`.
 
 **Pasos y comandos.**

@@ -9,7 +9,7 @@ Se obtiene un subtotal por pasada sumando los intervalos de los nodos atribuidos
 Para reproducir, generar primero `../tract/grafo.csv` y `../tract/tiempos.csv` con el ejecutable instrumentado, y después ejecutar desde la raíz:
 
 ```powershell
-python results/runtime-v8/kernels/atribuir.py
+python results/runtime/runtime-v8/kernels/atribuir.py
 ```
 
 `convoluciones.csv` enlaza los productos y preparadores, identifica los demás productores y conserva las medianas individuales. `muestras.csv` conserva los subtotales por pasada y `resumen.csv` las medianas por bloque. El código comprueba la unicidad del kernel candidato. Los valores corresponden al modelo, tensor y CPU de la ejecución instrumentada.

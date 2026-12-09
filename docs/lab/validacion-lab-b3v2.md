@@ -19,7 +19,7 @@ El firmware del LAB que queda grabado en la placa pasa a ser el **build B3-v2** 
 1. **Respaldo** de la imagen anterior, `941c0775…28a8`, en `respaldos-flash/2026-12-09-lab-b3v2/flash-antes.bin`.
 2. **Flasheo** con `esptool write_flash --after watchdog_reset` (bootloader, tabla de particiones y aplicación de `D:\nyb\b3v2`, aplicación `2f8379b3…`), con «Hash of data verified» en las tres escrituras.
 3. **Lectura de la imagen de referencia** (16 MB): `flash-referencia-lab-b3v2.bin`.
-4. **Validación** (`results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/`), lanzada desde `lab/`:
+4. **Validación** (`results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/`), lanzada desde `lab/`:
     - `python -m neuroyams_lab.validacion_modelos --puerto COM12 --motor <motor> --modelos colabnas-k2-c3 wv-anas-benalla wv-benx13`, una vez por motor;
     - `python -m neuroyams_lab.validacion_f4 …`: los 96 casos de referencia del PR #71, como prueba de regresión;
     - `python -m neuroyams_lab.prueba_reconexion --modo rts`.
@@ -33,7 +33,7 @@ El firmware del LAB que queda grabado en la placa pasa a ser el **build B3-v2** 
 |---|---|
 | Identidad | Los 3 modelos × 3 motores: el SHA-256 del modelo en el dispositivo coincide con el contrato |
 | Semántica (3 imágenes por modelo, `lab/datos/imagenes-validacion.json`) | Dispositivo == host en 3/3 en los tres motores. Frente a la etiqueta, 2/3 aciertos por modelo; es el comportamiento del modelo y es el mismo en el host |
-| Numérica de `validacion_modelos` | La herramienta informa «sin fixture disponible» (y por eso el resumen dice «CON DIFERENCIAS»), porque estos contratos no declaran fixture. **No hay bytes distintos:** la numérica amplia se hizo con el arnés de la Fase III a través del mismo protocolo y cliente del LAB, con 0 bytes distintos en 532 entradas × 2 arranques por motor (`results/fase3/2026-12-09/` y `results/fase3/2026-12-09-v2/`) |
+| Numérica de `validacion_modelos` | La herramienta informa «sin fixture disponible» (y por eso el resumen dice «CON DIFERENCIAS»), porque estos contratos no declaran fixture. **No hay bytes distintos:** la numérica amplia se hizo con el arnés de la Fase III a través del mismo protocolo y cliente del LAB, con 0 bytes distintos en 532 entradas × 2 arranques por motor (`results/fases/fase3/2026-12-09/` y `results/fases/fase3/2026-12-09-v2/`) |
 | Regresión F4 | **576/576 inferencias idénticas**, `H4 ACEPTADA`: la nueva imagen conserva la función original del LAB |
 | Reconexión por RTS | Correcta: el dispositivo se reinicia, se repite HOLA a los ~2,0 s y la salida es igual a la de referencia |
 

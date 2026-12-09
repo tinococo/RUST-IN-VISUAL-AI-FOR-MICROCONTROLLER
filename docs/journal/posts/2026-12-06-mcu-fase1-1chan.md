@@ -10,7 +10,7 @@ date: 2026-12-06
 
 **Resultado.** Las 44 predicciones de arena (total, *head*, cola y mínima) se cumplen al byte. F1 es idéntico en todos los casos, con la arena normal y la mínima, en dos arranques (32/32 por modelo int8; 4/4 en tinyengine-mcunetv2-large, que solo tiene un caso). `Invoke()` va de 40,43 ms (mcunet-vww0-oficial, RAM interna) a 1 227,84 ms (tinyengine-mcunetv2-large, arena en PSRAM). Los tiempos con la arena en PSRAM no son comparables con los de RAM interna.
 
-**Archivos.** `firmware/tflm-esp-nn-arena/` (lista de modelos como parámetro de build `NY_MODELOS`, `NY_ARENA_PSRAM` con el diseño del PR #73, `NY_MAX_OPS`, partición grande, `listas/`, `herramientas/capturar_arranque.py`, README); `scripts/vision/tensores_referencia_fisicos.py` (`--modelos`, `--casos`, `--destino`); `herramientas/preparar_lotes.py` (`--modelos`); `scripts/vision/resumir_fase1_1chan.py`; `results/mcu-fase1-1chan/`; `docs/model-analysis/mcu-fase1-1chan.md`; `mkdocs.yml`.
+**Archivos.** `firmware/tflm-esp-nn-arena/` (lista de modelos como parámetro de build `NY_MODELOS`, `NY_ARENA_PSRAM` con el diseño del PR #73, `NY_MAX_OPS`, partición grande, `listas/`, `herramientas/capturar_arranque.py`, README); `scripts/vision/tensores_referencia_fisicos.py` (`--modelos`, `--casos`, `--destino`); `herramientas/preparar_lotes.py` (`--modelos`); `scripts/vision/resumir_fase1_1chan.py`; `results/fases/fase1/mcu-fase1-1chan/`; `docs/model-analysis/mcu-fase1-1chan.md`; `mkdocs.yml`.
 
 **Pasos.**
 

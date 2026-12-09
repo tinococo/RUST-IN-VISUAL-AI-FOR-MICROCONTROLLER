@@ -19,7 +19,7 @@ Supuestos de semántica no contrastados con el TRM del ESP32-S3 (ver docs):
 ``ee.vadds.s32``/``ee.vsubs.s32`` saturan; ``ee.vsr.32`` es un desplazamiento
 aritmético; ``ee.vsl.32`` es lógico a la izquierda.
 
-Salida: ``results/kernels-esp-nn/recuantizacion-comparacion.csv``.
+Salida: ``results/runtime/kernels-esp-nn/recuantizacion-comparacion.csv``.
 """
 
 from __future__ import annotations
@@ -337,7 +337,7 @@ def clase_conv_realista(rng, n):
 def clase_conv_realista_m_negativo(rng, n):
     """Como conv_realista, pero con m ∈ [−2^31 + 1, −2^30]: escalas de peso negativas por canal.
 
-    Aparecen en 74 canales de 14 CONV_2D de mcunet-in3 (results/kernels-esp-nn/dominio-recuantizacion.csv).
+    Aparecen en 74 canales de 14 CONV_2D de mcunet-in3 (results/runtime/kernels-esp-nn/dominio-recuantizacion.csv).
     QuantizeMultiplier da entonces m < 0. Ninguno de esos canales tiene m = −2^31.
     """
     x = rng.integers(-(1 << 29) + 1, 1 << 29, size=n, dtype=np.int64)

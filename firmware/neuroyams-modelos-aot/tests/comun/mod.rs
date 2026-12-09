@@ -17,7 +17,7 @@ pub fn dir_aot() -> PathBuf {
 }
 
 pub fn dir_fixtures_repo() -> PathBuf {
-    raiz_repo().join("results/fase2/fixtures")
+    raiz_repo().join("results/fases/fase2/fixtures")
 }
 
 pub fn sha_hex(b: &[u8]) -> String {

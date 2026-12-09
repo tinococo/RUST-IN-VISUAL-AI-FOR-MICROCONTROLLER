@@ -53,7 +53,7 @@ Para ir más rápido trabajaron en paralelo dos subagentes, cada uno con sus pro
 |---|---|---|
 | PT1.1 | Kernels de referencia (conv, depthwise, FC, max-pool, mean, add, pad, requantize, softmax) y la aritmética de TFLM (SRDHM, RDBPOT) | Oráculo Python con 10⁶ casos aleatorios por función, más bordes [M-host] |
 | PT1.2 | Generador AOT y crate `neuroyams-modelos-aot` | Determinista: dos ejecuciones dan los mismos bytes [M-host] |
-| PT1.3 | Oráculo `BUILTIN_REF` y fixtures (32 entradas sintéticas por modelo, con el SHA de cada tensor intermedio) | `results/fase2/fixtures/` |
+| PT1.3 | Oráculo `BUILTIN_REF` y fixtures (32 entradas sintéticas por modelo, con el SHA de cada tensor intermedio) | `results/fases/fase2/fixtures/` |
 | PT1.4 | Pruebas del host y compilación para el ESP32-S3 | **96/96 salidas y 2656 intermedios idénticos** con las sintéticas. **1500/1500 salidas idénticas** en 3 × 500 imágenes de Wake Vision, con 359, 417 y 410 aciertos, los mismos que `BUILTIN_REF` [M-host]. Compila para `xtensa-esp32s3-none-elf` sin coma flotante ni `__muldi3`/`__divdi3` |
 | PT2.1 | Unión C/Rust (FFI) en el firmware del LAB: arena compartida con TFLM, SHA-256 y medición de pila | Compila con ESP-IDF v5.5.4 |
 | PT2.2 | `MotorAot`, un motor del LAB para cualquier variante Rust, con la **misma ventana de medición de ciclos (CCOUNT) que TFLM** (las copias de entrada y salida quedan fuera) | 5 pruebas de sesión verdes en el host |
@@ -63,7 +63,7 @@ Para ir más rápido trabajaron en paralelo dos subagentes, cada uno con sus pro
 
 ### 2.3 Versión optimizada (paquetes PT3)
 
-**Primero, la predicción (PT3.0).** Antes de escribir una línea de código optimizado y antes de medir nada se registró una **predicción refutable** (commit `164d1e7`, `results/fase2/prediccion-fase3.json`). Es el mismo método del PR #81: si la medición cae fuera del intervalo, la predicción queda refutada y se dice. Son millones de ciclos por inferencia [H]:
+**Primero, la predicción (PT3.0).** Antes de escribir una línea de código optimizado y antes de medir nada se registró una **predicción refutable** (commit `164d1e7`, `results/fases/fase2/prediccion-fase3.json`). Es el mismo método del PR #81: si la medición cae fuera del intervalo, la predicción queda refutada y se dice. Son millones de ciclos por inferencia [H]:
 
 | Modelo | TFLM + ESP-NN | Rust equivalente | Rust optimizado | Optimizado / TFLM |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ QEMU no emula las instrucciones PIE, así que la única forma de saber si los ke
 
 - **Firmware:** `neuroyams-autoprueba-pie` (ELF `fe6c4c43…`). Ejecuta cada kernel PIE frente al modelo portable con formas y parámetros aleatorios y extremos.
 - **Resultado [M-placa]:** 4 semillas × (750 CONV + 750 DW) = **6000 casos, 0 fallos y 0 omitidos**. Las huellas de los resultados (7520727d, 52d50354, 814d9b82 y 02727bd1) coinciden en la placa y en el PC. El firmware termina con `resultado=OK`.
-- **Registros brutos:** `results/fase2/optimizada/autoprueba-placa/` (commit `e365add`).
+- **Registros brutos:** `results/fases/fase2/optimizada/autoprueba-placa/` (commit `e365add`).
 
 ## 3. Fase III: qué se está midiendo ahora mismo
 
@@ -155,7 +155,7 @@ Se necesitan dos arranques para comprobar que no hay efectos de un solo arranque
 
 ## 6. Resultados de la Fase III con la v1 del optimizado (2026-12-09, [M-placa])
 
-**Fuente:** `results/fase3/2026-12-09/informe.md`, que se genera con `scripts/fase2/informe_fase3.py` a partir de dos arranques: `results/fase3/2026-12-09-arranque1` y `-arranque2`.
+**Fuente:** `results/fases/fase3/2026-12-09/informe.md`, que se genera con `scripts/fase2/informe_fase3.py` a partir de dos arranques: `results/fases/fase3/2026-12-09-arranque1` y `-arranque2`.
 
 - **Firmware:** B3, commit `9e7adf04c2dc`, con los tres motores en el mismo binario, a 240 MHz.
 - **Arranques:** el 2 se hizo tras un reinicio por watchdog. Los dos reproducen las medianas con una diferencia inferior al 0,01 %.
@@ -244,11 +244,11 @@ La CONV de entrada de colabnas usaba solo 2 de los 16 carriles.
 
 ### 7.3 Autoprueba PIE v2 en la placa
 
-**12 000 casos (v1 + v2), 0 fallos.** Las huellas coinciden con las del PC y el firmware termina con `resultado=OK` (`results/fase2/v2/autoprueba-placa/`). Valida en el chip `ee.ld.128.usar.ip`, `ee.src.q`, ACCX con `rur.accx_0` y `ee.vmulas.s8.qacc.ld.xp`.
+**12 000 casos (v1 + v2), 0 fallos.** Las huellas coinciden con las del PC y el firmware termina con `resultado=OK` (`results/fases/fase2/v2/autoprueba-placa/`). Valida en el chip `ee.ld.128.usar.ip`, `ee.src.q`, ACCX con `rur.accx_0` y `ee.vmulas.s8.qacc.ld.xp`.
 
 ### 7.4 Fase III de la v2
 
-Build B3-v2 (`8c9bdd79`), dos arranques, `results/fase3/2026-12-09-v2/`. El equivalente no cambió y no se repite.
+Build B3-v2 (`8c9bdd79`), dos arranques, `results/fases/fase3/2026-12-09-v2/`. El equivalente no cambió y no se repite.
 
 - **Equivalencia:** 12/12 combinaciones con 0 bytes distintos (32 sintéticas + 500 de Wake Vision).
 - **Exactitud:** idéntica a la de TFLM.

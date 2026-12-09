@@ -5,7 +5,7 @@ $ejecutable = Join-Path $ruta "target/release/tinyissimo-tract.exe"
 if ((Get-FileHash $ejecutable).Hash -ne "118d86ba7f78a797b0b350d48de03828a558c4e995ceb5422343d225fdcd7f42") {
     throw "El ejecutable no corresponde al mapa de direcciones auditado."
 }
-$resultados = (Resolve-Path "$PSScriptRoot/../../results/ingenieria-tinyissimo-v8").Path
+$resultados = (Resolve-Path "$PSScriptRoot/../../results/modelos/ingenieria-tinyissimo-v8").Path
 
 $trabajo = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString()))
 Copy-Item "$ruta/fixtures","$ruta/models" $trabajo -Recurse

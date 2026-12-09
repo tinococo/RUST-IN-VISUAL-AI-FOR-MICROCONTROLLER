@@ -76,9 +76,9 @@ espflash read-flash --chip esp32s3 --port COM12 0 0x1000000 flash-despues.bin   
 
 ## Evidencia
 
-- `results/neuroyams-lab/2026-12-06-causa-usb/`: `etapa1-prefijos-alterados.csv`, `idf/` y `esp-hal/`.
-- `results/neuroyams-lab/2026-12-06-f4/`.
-- `results/neuroyams-lab/2026-12-06-tflm-esp32s3/reconexion-rts-v4/`.
+- `results/laboratorio/neuroyams-lab/2026-12-06-causa-usb/`: `etapa1-prefijos-alterados.csv`, `idf/` y `esp-hal/`.
+- `results/laboratorio/neuroyams-lab/2026-12-06-f4/`.
+- `results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/reconexion-rts-v4/`.
 - Contratos: `validacion.numerica.f4_aplicacion`.
 - Pruebas: `lab/pruebas/test_transporte.py`.
 

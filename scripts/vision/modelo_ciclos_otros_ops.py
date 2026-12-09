@@ -20,8 +20,8 @@ Rutas modeladas:
 
 Cada componente es la suma de bloques del desensamblado (instrucciones contadas y riesgos
 de cauce por adyacencia) multiplicados por las veces que se ejecutan según la forma del
-operador. Las penalizaciones son las del PR #82 (results/fase1-rutas-dw/constantes-modelo.json);
-las constantes nuevas están en results/fase1-rutas-dw/constantes-modelo-otros-ops.json.
+operador. Las penalizaciones son las del PR #82 (results/fases/fase1/fase1-rutas-dw/constantes-modelo.json);
+las constantes nuevas están en results/fases/fase1/fase1-rutas-dw/constantes-modelo-otros-ops.json.
 
 Uso (en D:/investigacion/NEUROYAMS-LAB/.tflite-venv):
   python -I scripts/vision/modelo_ciclos_otros_ops.py modelo \
@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modelo_ciclos_dw import Coste, Modelo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
-SALIDA = RAIZ / "results/fase1-rutas-dw"
+SALIDA = RAIZ / "results/fases/fase1/fase1-rutas-dw"
 LAB = Path("D:/investigacion/NEUROYAMS-LAB")
 ZOO = LAB / "upstream/Wake_Vision/model_zoo"
 TFLITE = {

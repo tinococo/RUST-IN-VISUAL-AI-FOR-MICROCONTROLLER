@@ -165,7 +165,7 @@ fn carga(t: &Trama) -> Value {
 
 fn fixture(modelo: &str, caso: usize, f: &str) -> Vec<u8> {
     let ruta = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join(format!("../../../results/fase2/fixtures/{modelo}/sinteticas/{caso:02}/{f}.bin"));
+        .join(format!("../../../results/fases/fase2/fixtures/{modelo}/sinteticas/{caso:02}/{f}.bin"));
     std::fs::read(&ruta).unwrap_or_else(|e| panic!("{ruta:?}: {e}"))
 }
 

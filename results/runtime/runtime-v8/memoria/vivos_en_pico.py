@@ -1,6 +1,6 @@
 """Lista las reservas creadas durante la inferencia que siguen vivas en el pico global del heap.
 
-Uso desde la raíz: python results/runtime-v8/memoria/vivos_en_pico.py
+Uso desde la raíz: python results/runtime/runtime-v8/memoria/vivos_en_pico.py
 
 Reproduce el pico de `fases-traza.csv` a partir de `eventos.csv.gz` (tipo 1 reserva,
 2 liberación, 3 salida FP32 que abarca un intervalo) y escribe `vivos_en_pico.csv`.

@@ -12,7 +12,7 @@
 
 **MicroFlow** solo traduce `AVERAGE_POOL_2D`, `CONV_2D`, `DEPTHWISE_CONV_2D`, `FULLY_CONNECTED`, `RESHAPE`, `SOFTMAX` y `TRANSPOSE` (`microflow-macros/src/lib.rs`). Le faltan `ADD` (27 modelos), `PAD` (24), `QUANTIZE` (20), `MEAN` (12), `MAX_POOL_2D` (9), `PACK`, `STRIDED_SLICE` y `SHAPE` (6 cada uno), `DEQUANTIZE` y `RESIZE_NEAREST_NEIGHBOR` (3) y `MUL` (1).
 
-**tract-tflite** (`results/validacion-rust-tflite/carga-tract-0.21.20.csv` y `carga-tract-0.23.11.csv`):
+**tract-tflite** (`results/validaciones/rust-tflite/carga-tract-0.21.20.csv` y `carga-tract-0.23.11.csv`):
 
 | Causa raíz | 0.21.20 | 0.23.11 |
 |---|---|---|
@@ -71,9 +71,9 @@ Las 36 discrepancias están a menos de 0,0039 de un empate en ,5. Por ejemplo, u
 
 ```text
 cargo build --release --bin cargar_tflite --bin comparar_intermedios_tflite   (firmware/tflite-validacion; CARGO_TARGET_DIR fuera del repositorio)
-cargar_tflite results/inventario-modelos/manifiesto.csv results/tinyai-tflite-auditado results/validacion-rust-tflite/carga-tract-0.23.11.csv
+cargar_tflite results/modelos/inventario-modelos/manifiesto.csv results/modelos/tinyai-tflite-auditado results/validaciones/rust-tflite/carga-tract-0.23.11.csv
 .tflite-venv/Scripts/python.exe -I scripts/vision/volcar_intermedios.py --modelo <nanou.tflite> --entrada <fixtures/entrada.bin> --salida <dir>
-comparar_intermedios_tflite <nanou.tflite> <dir> results/validacion-rust-tflite/intermedios-nanou-botanicgarden.csv <dir tract>
+comparar_intermedios_tflite <nanou.tflite> <dir> results/validaciones/rust-tflite/intermedios-nanou-botanicgarden.csv <dir tract>
 .tflite-venv/Scripts/python.exe -I scripts/vision/analizar_recuantizacion.py --modelo <nanou.tflite> --tflite <dir> --otro <dir tract> --salida <json>
 ```
 

@@ -5,7 +5,7 @@ Lado dispositivo del protocolo USB v1 de NEUROYAMS LAB (`docs/lab/protocolo-usb.
 - **`dispositivo/`, `neuroyams-lab-fw` (esp-hal, Rust puro):** motores de diagnóstico `identidad` y `estadisticas`.
 - **`idf/`, `neuroyams-lab-fw-idf` (ESP-IDF v5.5.4):** añade el motor neuronal `tflm-esp-nn` (TFLite Micro + ESP-NN) con `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm`. Reutiliza las dependencias, los operadores, la arena y el `sdkconfig` validados por 1chan (PR #68).
 
-**Estado (2026-12-06):** los dos están validados en la placa, con mediciones en `docs/lab/tflm-esp32s3.md` y `results/neuroyams-lab/2026-12-06-tflm-esp32s3/`.
+**Estado (2026-12-06):** los dos están validados en la placa, con mediciones en `docs/lab/tflm-esp32s3.md` y `results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/`.
 
 ## Estructura
 

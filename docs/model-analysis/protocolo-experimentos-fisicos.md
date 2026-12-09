@@ -36,7 +36,7 @@ Este protocolo cubre los tres primeros puntos. El cuarto queda fuera de esta ron
 
 ## 2. Tensores de referencia
 
-**Generador:** `scripts/vision/tensores_referencia_fisicos.py`, en `.tflite-venv` con TensorFlow 2.15.1 y numpy 1.26.4. **Destino:** `results/protocolo-experimentos-fisicos/tensores/`.
+**Generador:** `scripts/vision/tensores_referencia_fisicos.py`, en `.tflite-venv` con TensorFlow 2.15.1 y numpy 1.26.4. **Destino:** `results/protocolos/protocolo-experimentos-fisicos/tensores/`.
 
 Cada modelo tiene 32 casos. Cada caso es un directorio con los tres archivos del formato de fixture que ya usa el proyecto (`scripts/vision/analizar_tflite.py:referencia`) y que NEUROYAMS LAB adopta:
 
@@ -90,7 +90,7 @@ Con la decodificación del hallazgo de 3chan, las dos imágenes se clasifican co
 
 ## 3. Predicciones disponibles
 
-### 3.1 Arena (`results/protocolo-experimentos-fisicos/predicciones-arena.csv`)
+### 3.1 Arena (`results/protocolos/protocolo-experimentos-fisicos/predicciones-arena.csv`)
 
 | Modelo | `arena_used_bytes()` (#64) | Arena mínima (#64) | Cola final (#64) | *Head* con caché de 64 KB (#59) | *Head* con caché de 32 KB (#59) | *Head* en ANSI C (#59) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -114,7 +114,7 @@ Para cada caso, `salida_tflite.bin`. El criterio es la igualdad byte a byte.
 
 **No hay predicción de latencia.** Lo que sí tiene base:
 
-- **Rutas de ESP-NN.** El análisis estático de `results/kernels-esp-nn/rutas-por-capa.csv` predice que la función final de **las 146 capas** CONV_2D, DEPTHWISE_CONV_2D y ADD de los tres modelos es la misma con el *worker* de doble núcleo y con 32 KB de caché de datos. Si cambian los ciclos, no será por un cambio de ruta.
+- **Rutas de ESP-NN.** El análisis estático de `results/runtime/kernels-esp-nn/rutas-por-capa.csv` predice que la función final de **las 146 capas** CONV_2D, DEPTHWISE_CONV_2D y ADD de los tres modelos es la misma con el *worker* de doble núcleo y con 32 KB de caché de datos. Si cambian los ciclos, no será por un cambio de ruta.
 - **Línea base medida en #68.** `scripts/vision/predicciones_experimentos_fisicos.py` une esas rutas con los ciclos por operador del PR #68 (placa, ciclo 4) en `linea-base-por-capa.csv` y `linea-base-por-ruta.csv`. Extracto:
 
 | Modelo | Ruta | Capas | Ciclos/MAC | Fracción de ciclos |
@@ -298,7 +298,7 @@ Las dos cosas pueden convivir. El byte 2 de una línea es `,` (0x2C) y no `versi
 
 1. **`por_operador` en `RESULTADO`.** `{"operador", "ciclos"}` no distingue dos capas `CONV_2D`. Añadir `"indice"`, como el `OP` de `NY,1`, para poder comparar con `linea-base-por-capa.csv`.
 2. **`memoria` en `RESULTADO`.** Proponemos esta correspondencia: `arena_bytes` = `arena_used_bytes()`, `persistente_bytes` = cola (`GetPersistentUsedBytes()`) y `scratch_bytes` = *head* (`GetNonPersistentUsedBytes()`). El *head* incluye las activaciones y el scratch de ESP-NN, así que el nombre `scratch_bytes` induce a error: conviene renombrarlo a `head_bytes` o documentarlo.
-3. **`validacion` del contrato.** Cuando F1 se acepte, `tolerancia` puede pasar a ser «0 LSB (`max_abs_dif = 0`) en los 32 casos de `results/protocolo-experimentos-fisicos/tensores/<modelo>`» y `referencia` a «PR #68 + F1». Hasta entonces, el estado debe seguir siendo `pendiente`.
+3. **`validacion` del contrato.** Cuando F1 se acepte, `tolerancia` puede pasar a ser «0 LSB (`max_abs_dif = 0`) en los 32 casos de `results/protocolos/protocolo-experimentos-fisicos/tensores/<modelo>`» y `referencia` a «PR #68 + F1». Hasta entonces, el estado debe seguir siendo `pendiente`.
 4. **Contrato `mcunet-vww-10fps` de `main`.** Su `normalizacion` `(x-127.5)/127.5` es una inferencia. El código oficial de evaluación de MCUNet usa q = p − 128 también para VWW (`upstream/mcunet/eval_tflite.py:40-44` y `:60`). Con la escala 2/255 y el punto cero −1 del contrato, la convención `q = rint((p−127.5)/127.5/escala) − 1` difiere de p − 128 en **128 de los 256 valores** de p, por −1 LSB. El redondeo al par de las medias unidades lo hace en host `numpy`, y se comprobó que la ruta `ToTensor` + `(x*255 − 128).astype(int8)` en float32 da exactamente p − 128 para los 256 valores.
 5. **BMP de prueba de `person_detect`.** Se adopta su hallazgo: `person.bmp` contiene int8 y `no_person.bmp` contiene uint8 (§2). La comprobación de la variación total en host es coherente con él. Los casos `n_person` y `n_no_person` ya vienen decodificados así, y `n_no_person_como_test` reproduce la entrada corrupta de la prueba oficial.
 
@@ -310,7 +310,7 @@ Las dos cosas pueden convivir. El byte 2 de una línea es `,` (0x2C) y no `versi
 # Predicciones y línea base (necesita el commit 956d0208 en el repositorio local)
 python -I scripts/vision/predicciones_experimentos_fisicos.py
 # Integridad
-(cd results/protocolo-experimentos-fisicos/tensores && sha256sum -c SHA256SUMS)
+(cd results/protocolos/protocolo-experimentos-fisicos/tensores && sha256sum -c SHA256SUMS)
 ```
 
 ## 9. Limitaciones

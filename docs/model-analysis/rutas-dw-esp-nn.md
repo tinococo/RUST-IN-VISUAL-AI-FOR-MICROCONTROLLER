@@ -164,7 +164,7 @@ Para cada capa se calcula `ciclos = Σ_componentes Σ_bloques (veces que se ejec
 
 ### Supuestos
 
-Todos son supuestos salvo donde se indica. Su origen está en `results/fase1-rutas-dw/constantes-modelo.json`.
+Todos son supuestos salvo donde se indica. Su origen está en `results/fases/fase1/fase1-rutas-dw/constantes-modelo.json`.
 
 | Supuesto | Mín. | Máx. | Base |
 |---|---|---|---|
@@ -188,7 +188,7 @@ El máximo **no** cubre estas paradas no modeladas:
 
 ### Resultado del modelo (ciclos por MAC, ponderados por MAC)
 
-Salida completa en `results/fase1-rutas-dw/modelo-ciclos-ciego.csv`: por capa, con los componentes, el intervalo y el componente dominante. El resumen está en `modelo-ciclos-ciego-resumen.csv`.
+Salida completa en `results/fases/fase1/fase1-rutas-dw/modelo-ciclos-ciego.csv`: por capa, con los componentes, el intervalo y el componente dominante. El resumen está en `modelo-ciclos-ciego-resumen.csv`.
 
 | Modelo | Ruta | Capas | MAC | Ciclos/MAC predichos [mín, máx] |
 |---|---|---|---|---|
@@ -226,9 +226,9 @@ Salida completa en `results/fase1-rutas-dw/modelo-ciclos-ciego.csv`: por capa, c
 
 **Orden de los commits:** el modelo se registró en `157d733` antes de abrir los ciclos medidos. El contraste se hizo después, sin cambiar ninguna constante.
 
-**Medición:** perfil por operador del ESP32-S3, mediana en caliente, de `ciclos-por-capa.csv` en `56868ce` (PR #79, `results/fase1-3chan-placa/`, configuraciones `interna`, `psram` y `nanou`). La unión es por `(modelo, paso)` y se comprueba que la ruta coincide en las 77 capas.
+**Medición:** perfil por operador del ESP32-S3, mediana en caliente, de `ciclos-por-capa.csv` en `56868ce` (PR #79, `results/fases/fase1/fase1-3chan-placa/`, configuraciones `interna`, `psram` y `nanou`). La unión es por `(modelo, paso)` y se comprueba que la ruta coincide en las 77 capas.
 
-Resultados en `results/fase1-rutas-dw/contraste-placa.csv` (por capa) y `contraste-placa-resumen.csv` (por ruta y modelo). Script: `scripts/vision/contrastar_modelo_dw.py`; la orden exacta está en su docstring.
+Resultados en `results/fases/fase1/fase1-rutas-dw/contraste-placa.csv` (por capa) y `contraste-placa-resumen.csv` (por ruta y modelo). Script: `scripts/vision/contrastar_modelo_dw.py`; la orden exacta está en su docstring.
 
 | Ruta | Modelo | Capas dentro del intervalo | Ciclos/MAC predichos [mín; máx] | Medido (placa) |
 |---|---|---|---|---|
@@ -343,7 +343,7 @@ Las rutas de ESP-NN dependen de que los tensores estén alineados. Se hereda el 
 
 ### Supuestos nuevos
 
-Los supuestos están en `results/fase1-rutas-dw/constantes-modelo-otros-ops.json`.
+Los supuestos están en `results/fases/fase1/fase1-rutas-dw/constantes-modelo-otros-ops.json`.
 
 - **Heredados del modelo depthwise** (`constantes-modelo.json`): las penalizaciones de cauce, la llamada con ventana, glue + perfilador [500, 2500] y el fallo de línea de flash [0, 250] para pesos que caben en la DCache.
 - **Fallo de flash en flujo**, para pesos mayores que la DCache: [192, 300] ciclos por línea de 32 B.
@@ -365,7 +365,7 @@ Los supuestos están en `results/fase1-rutas-dw/constantes-modelo-otros-ops.json
 
 ### Predicción
 
-Las cifras son ciclos a 240 MHz por operador. Las tablas agregan por modelo; el detalle por operador, con sus componentes, está en `results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv`.
+Las cifras son ciclos a 240 MHz por operador. Las tablas agregan por modelo; el detalle por operador, con sus componentes, está en `results/fases/fase1/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv`.
 
 | Modelo (arena) | Operador | n | Ciclos predichos (suma) | Componente dominante |
 |---|---|---:|---:|---|
@@ -407,9 +407,9 @@ Las hipótesis que discriminará el contraste:
 
 #### Resultado (2026-12-07)
 
-- **Medida:** mediana caliente `ciclos_mediana` de `results/fase1-3chan-placa/operadores.csv`, la misma medición del PR #79 (`56868ce`) que usó el contraste depthwise.
+- **Medida:** mediana caliente `ciclos_mediana` de `results/fases/fase1/fase1-3chan-placa/operadores.csv`, la misma medición del PR #79 (`56868ce`) que usó el contraste depthwise.
 - **Script:** `scripts/vision/contrastar_modelo_otros_ops.py`.
-- **Salidas:** `results/fase1-rutas-dw/contraste-placa-otros-ops.csv` (por operador) y `contraste-placa-otros-ops-resumen.csv` (por ruta).
+- **Salidas:** `results/fases/fase1/fase1-rutas-dw/contraste-placa-otros-ops.csv` (por operador) y `contraste-placa-otros-ops-resumen.csv` (por ruta).
 - **Ajustes:** no se ajustó ninguna constante.
 
 **56 de 106 operadores caen dentro del intervalo.** El resultado depende mucho de dónde está la arena:
@@ -493,7 +493,7 @@ Reproducción (con `D:/investigacion/NEUROYAMS-LAB/.tflite-venv`):
 ```text
 python -I scripts/vision/modelo_ciclos_otros_ops.py verificar --dis <directorio con b-int_<obj>.txt>
 python -I scripts/vision/modelo_ciclos_otros_ops.py modelo --operadores <operadores-sin-ciclos.csv>
-python -I scripts/vision/contrastar_modelo_otros_ops.py --medido results/fase1-3chan-placa/operadores.csv \n    --modelo results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fase1-rutas-dw
+python -I scripts/vision/contrastar_modelo_otros_ops.py --medido results/fases/fase1/fase1-3chan-placa/operadores.csv \n    --modelo results/fases/fase1/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fases/fase1/fase1-rutas-dw
 ```
 
 ## Oportunidades para la Fase II (no implementadas)
@@ -534,7 +534,7 @@ Ninguna de estas propuestas modifica los motores en esta fase. Cualquier cambio 
     - el directorio `registros/`;
     - los documentos de Fase I y el protocolo: `mcu-fase1-*`, `protocolo-experimentos-fisicos.md`, `fase1-nanou.md` y `PLAN.md`;
     - los PR #76 a #81.
-- **Qué se vio solo por nombre:** dos listados de directorio mostraron los nombres de `tmp-rutas/rutas-dw/ciclos-por-capa-56868ce.csv` y de `results/tinyai-tflite-auditado/*/operadores.csv`. No se abrió su contenido.
+- **Qué se vio solo por nombre:** dos listados de directorio mostraron los nombres de `tmp-rutas/rutas-dw/ciclos-por-capa-56868ce.csv` y de `results/modelos/tinyai-tflite-auditado/*/operadores.csv`. No se abrió su contenido.
 - **Qué se leyó del firmware:** las líneas de `main.cc` que definen cómo se miden los ciclos (perfilador). Ninguna contiene cifras.
 - **Conclusión:** no se vio ninguna cifra medida.
 

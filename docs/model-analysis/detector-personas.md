@@ -10,7 +10,7 @@ Este documento es una **selección**, no una implementación. No se usó la plac
 
 Convención: **publicado** es lo que declara la fuente; **leído** es lo extraído del archivo o del código, con ruta y línea; **estimado** es una derivación nuestra. Aquí no hay nada **medido** en la placa.
 
-Tabla completa con la columna `fuente`: `results/detector-personas/candidatos.csv`.
+Tabla completa con la columna `fuente`: `results/fases/fase1/detector-personas/candidatos.csv`.
 
 ## 1. Candidatos
 
@@ -67,7 +67,7 @@ Tabla completa con la columna `fuente`: `results/detector-personas/candidatos.cs
 
 ## 2. Despacho de ESP-NN y arena de TFLM (predicciones, no mediciones)
 
-Se ejecutaron los scripts existentes con `--tflite`. La salida está en `results/detector-personas/{estructura,despacho,arena}/`.
+Se ejecutaron los scripts existentes con `--tflite`. La salida está en `results/fases/fase1/detector-personas/{estructura,despacho,arena}/`.
 
 | Modelo | MAC | Rutas SIMD/asm (MAC) | C escalar | Arena *head* sin scratch | Con scratch de 64 KB |
 |---|---:|---|---:|---:|---:|

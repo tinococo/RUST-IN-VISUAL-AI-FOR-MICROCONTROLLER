@@ -4,14 +4,14 @@ Uso (cualquier Python 3 con la biblioteca estándar):
     python -I scripts/vision/predicciones_experimentos_fisicos.py
 
 Une, para mcunet-in0, micronets-vww2-oficial y person-detect-tflm:
-- arena predicha: results/arena-tflm-esp-nn/arena-por-modelo.csv (PR #59, head por caché) y
-  results/arena-tflm-persistente/arena-minima-por-modelo.csv (PR #64, total y mínima);
-- ruta de ESP-NN y MAC por capa: results/kernels-esp-nn/rutas-por-capa.csv, con la función
+- arena predicha: results/runtime/arena-tflm-esp-nn/arena-por-modelo.csv (PR #59, head por caché) y
+  results/runtime/arena-tflm-persistente/arena-minima-por-modelo.csv (PR #64, total y mínima);
+- ruta de ESP-NN y MAC por capa: results/runtime/kernels-esp-nn/rutas-por-capa.csv, con la función
   final prevista en las variantes de doble núcleo y caché de datos de 32 KB;
 - ciclos por operador MEDIDOS en la placa por el PR #68 (rama no integrada, commit fijado en
   PR68_COMMIT), leídos con `git show`: sirven de línea base de F2, no son una predicción.
 
-Salidas en results/protocolo-experimentos-fisicos/:
+Salidas en results/protocolos/protocolo-experimentos-fisicos/:
 - predicciones-arena.csv: lo que F3 y la repetición de F1 deben reproducir al byte.
 - linea-base-por-capa.csv: capa, MAC, ruta prevista por configuración y ciclos medidos (#68).
 - linea-base-por-ruta.csv: agregado por modelo y ruta (ciclos/MAC medidos en #68).
@@ -23,10 +23,10 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-DESTINO = RAIZ / "results/protocolo-experimentos-fisicos"
+DESTINO = RAIZ / "results/protocolos/protocolo-experimentos-fisicos"
 MODELOS = ["mcunet-in0", "micronets-vww2-oficial", "person-detect-tflm"]
 PR68_COMMIT = "956d0208ff957bb1b75cc01a4555f762955557d9"
-PR68_OPERADORES = "results/mcu-arena-tflm-esp32s3/operadores.csv"
+PR68_OPERADORES = "results/runtime/mcu-arena-tflm-esp32s3/operadores.csv"
 
 
 def leer(ruta):
@@ -42,8 +42,8 @@ def escribir(nombre, filas):
 
 def principal():
     DESTINO.mkdir(parents=True, exist_ok=True)
-    a59 = {r["modelo"]: r for r in leer("results/arena-tflm-esp-nn/arena-por-modelo.csv")}
-    a64 = {r["modelo"]: r for r in leer("results/arena-tflm-persistente/arena-minima-por-modelo.csv")}
+    a59 = {r["modelo"]: r for r in leer("results/runtime/arena-tflm-esp-nn/arena-por-modelo.csv")}
+    a64 = {r["modelo"]: r for r in leer("results/runtime/arena-tflm-persistente/arena-minima-por-modelo.csv")}
     filas = []
     for m in MODELOS:
         filas.append(dict(
@@ -71,7 +71,7 @@ def principal():
     for (m, _), (_, c, _) in ciclos.items():
         total[m] += c
     capas, agregado = [], defaultdict(lambda: [0, 0, 0])
-    for r in leer("results/kernels-esp-nn/rutas-por-capa.csv"):
+    for r in leer("results/runtime/kernels-esp-nn/rutas-por-capa.csv"):
         m = r["modelo"]
         if m not in MODELOS:
             continue

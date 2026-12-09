@@ -76,8 +76,8 @@ espflash write-bin --chip esp32s3 --port COM12 0x0 flash-antes.bin              
 
 ## Evidencia
 
-- `results/mcu-arena-tflm-esp32s3/f2/registros/{6..13}-*`, `f2/sesion2-*.csv`, `f2/frecuencia-vs-pesos.csv`, `f2/procedencia-sesion2.json` y `f2/sdkconfig/`.
-- `results/mcu-arena-tflm-esp32s3/f3/`: `heap.csv`, `diferencias.csv`, `doble_nucleo.csv`, `tamano.csv` y `tamano/`.
+- `results/runtime/mcu-arena-tflm-esp32s3/f2/registros/{6..13}-*`, `f2/sesion2-*.csv`, `f2/frecuencia-vs-pesos.csv`, `f2/procedencia-sesion2.json` y `f2/sdkconfig/`.
+- `results/runtime/mcu-arena-tflm-esp32s3/f3/`: `heap.csv`, `diferencias.csv`, `doble_nucleo.csv`, `tamano.csv` y `tamano/`.
 - Respaldo fuera del repositorio: `respaldos-flash/2026-12-06-3chan-f2f3/`.
 
 ## Limitaciones y próximos pasos

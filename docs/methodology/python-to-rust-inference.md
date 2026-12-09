@@ -236,7 +236,7 @@ En la muestra 0 hay empate de máximos entre 0 y 4; la regla de argmax seleccion
 
 Ejemplo de la muestra 2: TFLite devuelve [-5,-14,71,27,66,-25,47,15]. El manifest aportado confirma $s_y=0.13229292631149292$ y $z_y=39$. Para la clase 2, $0.13229293(71-39)\approx4.23337376$, frente a 4.2333736 de Rust. La diferencia aproximada procede de la representación/redondeo float. Con esa escala y zero point inferidos, los 64 valores impresos reconstruyen los mismos enteros que la referencia por redondeo; no constituye una verificación bit a bit del tensor interno ni del archivo original. La tolerancia predefinida sigue siendo dos pasos de cuantización, no se modifica después de observar los resultados.
 
-El registro textual de la terminal se conserva en results/neuroyams-lab/2026-11-29-vision-control/host-smoke-2026-11-29.txt. No se han publicado pesos, datos, fixtures completos ni rutas de perfil personal.
+El registro textual de la terminal se conserva en results/laboratorio/neuroyams-lab/2026-11-29-vision-control/host-smoke-2026-11-29.txt. No se han publicado pesos, datos, fixtures completos ni rutas de perfil personal.
 
 ## 10. Inspección y reproducibilidad
 

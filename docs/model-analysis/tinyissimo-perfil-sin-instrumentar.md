@@ -25,7 +25,7 @@ Todas las cifras son de **host x86-64**: Intel Core i7-13650HX, Windows 11, `tra
 | `OptMatMulPack` | 4,4 % | 4,6 % | 7,8 % |
 | Sigmoid (SiLU) | 4,0 % | 3,9 % | 3,5 % |
 
-Las fracciones están calculadas sobre las muestras dentro de la inferencia (`results/perfil-muestreo/v8-r1`). Sin instrumentación, `Resize` y `Softmax` (1–2 nodos) pesan más y `OptMatMulPack` (51 nodos) pesa menos: el coste fijo que la instrumentación añade a cada nodo infla a los operadores con muchos nodos.
+Las fracciones están calculadas sobre las muestras dentro de la inferencia (`results/runtime/perfil-muestreo/v8-r1`). Sin instrumentación, `Resize` y `Softmax` (1–2 nodos) pesan más y `OptMatMulPack` (51 nodos) pesa menos: el coste fijo que la instrumentación añade a cada nodo infla a los operadores con muchos nodos.
 
 **Coste de medir.** Con la misma afinidad, la latencia media es de 4,80 ms sin perfilador, 4,95 ms con el muestreador (+3 %) y 5,11 ms con ETW (+6 %).
 
@@ -33,7 +33,7 @@ Las fracciones están calculadas sobre las muestras dentro de la inferencia (`re
 
 La i7-13650HX combina núcleos P (procesadores lógicos 0–11, clase de eficiencia 1) y núcleos E (12–19, clase 0), según `GetSystemCpuSetInformation`.
 
-- En una ejecución sin afinidad, Windows colocó el 76,5 % de las muestras en núcleos E y la latencia subió a **7,11 ms** (`results/perfil-muestreo/v8-sin-afinidad`).
+- En una ejecución sin afinidad, Windows colocó el 76,5 % de las muestras en núcleos E y la latencia subió a **7,11 ms** (`results/runtime/perfil-muestreo/v8-sin-afinidad`).
 - Con `NEUROYAMS_AFINIDAD=0xFFF` (solo núcleos P), el 100 % de las muestras ETW cayó en núcleos P.
 
 **Toda comparación de latencia en este equipo debe fijar el tipo de núcleo.**
@@ -184,7 +184,7 @@ En las proyecciones 1×1, el 43 % de las muestras de `OptMatMulPack` está en `R
 - 16×6 y 24×4 necesitan 6 ciclos de FMA por iteración. Con 12 acumuladores independientes superan latencia × caudal (4 × 2 = 8), así que pueden ir a pleno caudal.
 - 8×8 tiene justo 8 acumuladores, uno por FMA. La iteración no puede bajar de 4 ciclos, y cualquier retardo de carga la alarga. En su bucle, las muestras se acumulan en la difusión que sigue a cada FMA (204–369 por instrucción) y no en las FMA (1–56). Es compatible con FMA a la espera de su acumulador, pero el *skid* impide afirmarlo sin contadores de hardware.
 
-**Contraste independiente con Ghidra.** Ghidra 12.2 (vía REA) decompiló el kernel 16×6 (`results/perfil-muestreo/v8-r1/ghidra/`) y reconstruyó dos niveles:
+**Contraste independiente con Ghidra.** Ghidra 12.2 (vía REA) decompiló el kernel 16×6 (`results/runtime/perfil-muestreo/v8-r1/ghidra/`) y reconstruyó dos niveles:
 
 - **Despacho exterior.** Un `do { switch (...) } while (true)` de 29 casos. Coincide con las 29 variantes del enum `FusedKerSpec` de `tract-linalg` (`src/frame/mmm/fuse.rs:73-111`):
     - `Done` (caso 0) devuelve 0.
@@ -226,7 +226,7 @@ Recuentos exactos por inferencia (ETW `VIRT_ALLOC`, ventana delimitada por las p
 
 **Interpretación.** El heap de Windows **devuelve al sistema** páginas de los bloques liberados (`DECOMMIT`) y las vuelve a pedir en la inferencia siguiente. Cada página nueva provoca un fallo de página y su puesta a cero (`KeZeroPages`). En V1 los dos bloques mayores (~2 MiB) se reservan y se liberan enteros con `VirtualAlloc`.
 
-**Control.** El mismo binario con el asignador `mimalloc` (`--features mimalloc`) sirve de comparación. Son tres réplicas alternadas de 1 000 inferencias con núcleos P (`results/perfil-muestreo/asignador.csv`):
+**Control.** El mismo binario con el asignador `mimalloc` (`--features mimalloc`) sirve de comparación. Son tres réplicas alternadas de 1 000 inferencias con núcleos P (`results/runtime/perfil-muestreo/asignador.csv`):
 
 | Modelo | Heap de Windows | mimalloc | Diferencia | Fallos/inferencia |
 |---|---:|---:|---:|---|
@@ -258,11 +258,11 @@ Se usó el mismo procedimiento (`scripts/vision/perfilar_modelo.sh`), con 3 000 
 | xperf (WPT 10.0.19041) | ETW con el registrador del kernel (`PROC_THREAD+LOADER+PROFILE+VIRT_ALLOC`). El xperf instalado no lee las trazas de WPR 10.0.26100 (`0x80070032`) |
 | `llvm-symbolizer` y PDB | Símbolos de Tract; PDB públicos de Microsoft para `ntdll`, `vcruntime140` y `ntoskrnl` |
 | Capstone 5.0.7 | Desensamblado por recorrido recursivo. El barrido lineal de `llvm-objdump` se desalinea por las tablas de salto incrustadas |
-| REA 7.0.0 + Ghidra 12.2 | `inspect-pe-unwind-ranges` (cobertura `.pdata`) y `decompile` del kernel 16×6. El análisis completo del binario de 16 MB superó primero el plazo de arranque (330 s) y después el heap de Java por defecto (2 GB). Funcionó con `GHIDRA_HEADLESS_MAXMEM=8G` en 9,3 min (`results/perfil-muestreo/v8-r1/ghidra/LEEME.txt`) |
+| REA 7.0.0 + Ghidra 12.2 | `inspect-pe-unwind-ranges` (cobertura `.pdata`) y `decompile` del kernel 16×6. El análisis completo del binario de 16 MB superó primero el plazo de arranque (330 s) y después el heap de Java por defecto (2 GB). Funcionó con `GHIDRA_HEADLESS_MAXMEM=8G` en 9,3 min (`results/runtime/perfil-muestreo/v8-r1/ghidra/LEEME.txt`) |
 | LLDB 23.1.7 | Recuento de llamadas al sistema. Bajo el depurador, Windows activa el *debug heap* y cambia la gestión de memoria: en una ejecución con una inferencia (carga del modelo incluida) hubo 548 llamadas a `NtAllocateVirtualMemory` con el *debug heap* y 212 con `_NO_DEBUG_HEAP=1`. Con 1, 3 y 5 inferencias los recuentos no crecieron de forma monótona y algunas sesiones perdieron la conexión, así que se sustituyeron por los eventos ETW |
 
 ```text
-NEUROYAMS_AFINIDAD=0xFFF sh scripts/vision/perfilar_modelo.sh v8 <tinyissimo-v8.onnx> <input.f32> results/perfil-muestreo/v8-r1
+NEUROYAMS_AFINIDAD=0xFFF sh scripts/vision/perfilar_modelo.sh v8 <tinyissimo-v8.onnx> <input.f32> results/runtime/perfil-muestreo/v8-r1
 ```
 
 Cada directorio de resultados guarda el SHA-256 del ejecutable y su `.pdb`, porque las direcciones de las muestras solo valen para ese binario.

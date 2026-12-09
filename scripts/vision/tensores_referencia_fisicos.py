@@ -34,7 +34,7 @@ aleatorias (a00, a01, ...) y los tres extremos (e_zp, e_min, e_max); los modelos
 con entrada float32 usan `default_rng(s).random()` (como
 `scripts/vision/analizar_tflite.py:referencia`) y sus extremos son 0.0, 1.0 y 0.5
 (se toman las N primeras). En los modelos sin fixture del PR #68, a00 se comprueba
-contra `results/tinyai-tflite-auditado/<modelo>/fixtures`.
+contra `results/modelos/tinyai-tflite-auditado/<modelo>/fixtures`.
 """
 import argparse
 import csv
@@ -54,7 +54,7 @@ sys.path.insert(0, str(AQUI))
 from arena_tflm_esp_nn import LAB, rutas_modelos  # noqa: E402
 
 RAIZ = AQUI.parents[1]
-DESTINO = RAIZ / "results/protocolo-experimentos-fisicos/tensores"
+DESTINO = RAIZ / "results/protocolos/protocolo-experimentos-fisicos/tensores"
 MODELOS = ["mcunet-in0", "micronets-vww2-oficial", "person-detect-tflm"]
 N_CASOS = 32
 FIXTURE_68 = {  # SHA-256 de la fixture única del PR #68 (docs/model-analysis/mcu-arena-tflm-esp32s3.md §4)
@@ -272,7 +272,7 @@ def principal():
         sys.exit("--lote debe estar fuera del repositorio")
     rutas = rutas_modelos()
     # Modelos del manifiesto que no figuran en arena_tflm_esp_nn.MODELOS (ColabNAS, Wake Vision comunidad...).
-    filas_man = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
+    filas_man = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/manifiesto.csv",
                                                              encoding="utf-8"))}
     for n in casos_por_modelo:
         if n not in rutas and n in filas_man:
@@ -355,11 +355,11 @@ def principal():
             if nombre in FIXTURE_68:
                 assert sha(lote_s[0]) == FIXTURE_68[nombre], f"{nombre}: a00 no reproduce la fixture del PR #68"
                 a00_fixture = dict(a00_igual_fixture_pr68=True)
-            elif not (RAIZ / "results/tinyai-tflite-auditado" / nombre / "fixtures" / "entrada.bin").is_file():
-                print(f"AVISO {nombre}: sin fixture en results/tinyai-tflite-auditado; a00 es solo un caso sintetico (no comprobado)")
+            elif not (RAIZ / "results/modelos/tinyai-tflite-auditado" / nombre / "fixtures" / "entrada.bin").is_file():
+                print(f"AVISO {nombre}: sin fixture en results/modelos/tinyai-tflite-auditado; a00 es solo un caso sintetico (no comprobado)")
                 a00_fixture = dict(a00_igual_fixture=None, nota_a00="sin fixture; solo casos sintéticos")
             else:
-                fx = RAIZ / "results/tinyai-tflite-auditado" / nombre / "fixtures"
+                fx = RAIZ / "results/modelos/tinyai-tflite-auditado" / nombre / "fixtures"
                 assert sha(lote_e[0]) == sha((fx / "entrada.bin").read_bytes()), f"{nombre}: entrada a00 distinta"
                 assert sha(lote_s[0]) == sha((fx / "salida_tflite.bin").read_bytes()), f"{nombre}: salida a00 distinta"
                 a00_fixture = dict(a00_igual_fixture_tinyai_tflite_auditado=True)
