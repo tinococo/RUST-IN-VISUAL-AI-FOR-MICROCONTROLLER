@@ -176,6 +176,9 @@ struct JMemoria {
     arena_bytes: Option<u64>,
     scratch_bytes: Option<u64>,
     persistente_bytes: Option<u64>,
+    /// Pila máxima usada por el motor durante la inferencia (método de pintado, igual para todos los
+    /// motores); `null` en `CONFIGURAR` y si la plataforma no lo mide.
+    pila_bytes: Option<u64>,
 }
 
 #[derive(Serialize)]
@@ -468,7 +471,7 @@ impl<P: Plataforma> Sesion<P> {
         self.modelo = c.modelo;
         // Después de fijar el modo: en `benchmark` los mensajes no se emiten.
         self.reenviar_mensajes(idx);
-        let memoria = self.memoria(idx);
+        let memoria = self.memoria(idx, None);
         let p = preparado.as_ref();
         let carga = json(&JAckConfigurar {
             secuencia_ref: t.secuencia,
@@ -581,6 +584,8 @@ impl<P: Plataforma> Sesion<P> {
         }
 
         // ---- medición: sin ningún LOG ni envío mientras dura ----
+        // El pintado de la pila va fuera de la ventana de ciclos (antes de la primera repetición).
+        let sp_ref = self.plat.pila_marcar();
         let motor = &mut self.motores[self.motor_actual];
         let (mut ciclos, mut tiempos) = (Vec::with_capacity(rep), Vec::with_capacity(rep));
         let mut ultima: Option<Salida> = None;
@@ -615,7 +620,8 @@ impl<P: Plataforma> Sesion<P> {
         let idx = self.motor_actual;
         self.reenviar_mensajes(idx);
         let perfil: Option<Vec<OpPerfil>> = self.motores[idx].por_operador();
-        let memoria = self.memoria(idx);
+        let pila = sp_ref.and_then(|r| self.plat.pila_pico(r)).map(|b| b as u64);
+        let memoria = self.memoria(idx, pila);
 
         let id_sal = self.siguiente_id;
         self.siguiente_id = self.siguiente_id.wrapping_add(1);
@@ -699,11 +705,11 @@ impl<P: Plataforma> Sesion<P> {
     }
 
     /// Memoria actual de la plataforma y del motor `idx`.
-    fn memoria(&self, idx: usize) -> JMemoria {
+    fn memoria(&self, idx: usize, pila_bytes: Option<u64>) -> JMemoria {
         let m: MemoriaMotor = self.motores[idx].memoria();
         JMemoria { sram_libre: self.plat.sram_libre(), psram_libre: self.plat.psram_libre(),
                    arena_total: m.arena_total, arena_bytes: m.arena_bytes,
-                   scratch_bytes: m.scratch_bytes, persistente_bytes: m.persistente_bytes }
+                   scratch_bytes: m.scratch_bytes, persistente_bytes: m.persistente_bytes, pila_bytes }
     }
 
     /// Reenvía como `LOG` los mensajes del runtime del motor `idx` (suprimidos en benchmark).

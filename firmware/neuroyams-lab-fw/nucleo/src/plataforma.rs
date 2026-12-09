@@ -17,6 +17,16 @@ pub trait Plataforma {
     fn cpu_mhz(&self) -> u32;
     fn sram_libre(&self) -> usize;
     fn psram_libre(&self) -> usize;
+    /// Pinta con un patrón la pila libre de la tarea actual y devuelve el puntero de pila (SP) de
+    /// referencia. Se llama antes de medir, fuera de la ventana de CCOUNT. `None` si la plataforma no
+    /// lo ofrece (valor por defecto): entonces `memoria.pila_bytes` sale a `null`.
+    fn pila_marcar(&mut self) -> Option<usize> {
+        None
+    }
+    /// Bytes de pila usados por debajo de `sp_ref` desde el último `pila_marcar`.
+    fn pila_pico(&self, _sp_ref: usize) -> Option<usize> {
+        None
+    }
     /// Datos fijos del firmware y del chip (se leen una vez al crear la sesión).
     fn info(&self) -> InfoPlataforma;
 }

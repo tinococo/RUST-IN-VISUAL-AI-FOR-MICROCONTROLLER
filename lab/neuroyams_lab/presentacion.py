@@ -193,7 +193,8 @@ def metricas_dispositivo(res, identidad: dict | None, modo: str) -> dict:
     cpu = (identidad or {}).get("cpu_mhz")
     ciclos_invoke = _estadisticas((res.extra or {}).get("ciclos_motor"))
     memoria = res.memoria or {}
-    claves = ("sram_libre", "psram_libre", "arena_total", "arena_bytes", "scratch_bytes", "persistente_bytes")
+    claves = ("sram_libre", "psram_libre", "arena_total", "arena_bytes", "scratch_bytes", "persistente_bytes",
+              "pila_bytes")
     sintetico = bool(res.sintetico) or res.origen == "simulador"
     return {"fuente": FUENTE_SINTETICA if sintetico else FUENTE_MEDIDA, "sintetico": sintetico,
             "cpu_mhz": cpu, "modo": modo,
@@ -231,6 +232,7 @@ def lineas_metricas(m: dict) -> list[str]:
             f"Llamada completa del motor, en ciclos: {_est_texto(m['llamada_ciclos'], 'ciclos')}",
             f"Arena usada / total: {arena}",
             f"Scratch: {_bytes(mem['scratch_bytes'])} · persistente: {_bytes(mem['persistente_bytes'])}",
+            f"Pila máxima del motor: {_bytes(mem.get('pila_bytes'))}",
             f"SRAM libre: {_bytes(mem['sram_libre'])} · PSRAM libre: {_bytes(mem['psram_libre'])}",
             f"Operadores: {NO_DISPONIBLE if m['operadores'] is None else m['operadores']}"]
 
