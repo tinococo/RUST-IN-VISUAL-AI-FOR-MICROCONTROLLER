@@ -103,6 +103,7 @@ nav:
       - Presentación: gestion/index.md
       - Instrucciones para los agentes: gestion/INSTRUCCIONES-AGENTES.md
       - Plan de actividades: gestion/PLAN.md
+      - "Nueva dirección del LAB y traspaso": gestion/nueva-direccion-lab.md
       - Traspaso entre sesiones: gestion/HANDOFF.md
       - Herramientas y versiones: gestion/ENVIRONMENT.md
       - Preprocesado de los modelos: lab/preprocesado-modelos.md
