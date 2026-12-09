@@ -213,6 +213,79 @@ Las dispersiones están entre el 0,05 % y el 1,87 %, todas por debajo del 2 %.
 - **El motivo está medido:** los kernels de convolución con PIE de la v1 son poco eficientes. No usan las cargas fusionadas, copian filas y tienen poco paralelismo en la convolución de entrada.
 - **Siguiente paso:** una **v2** que ataca exactamente esos bucles, con su predicción registrada antes de medir. Se medirá con el mismo protocolo, y la v1 se conserva como resultado.
 
+## 7. Segunda iteración: el optimizado v2 (2026-12-09, [M-placa])
+
+Detalle técnico en `docs/fase2/optimizada-v2.md`.
+
+### 7.1 Diagnóstico de la v1 [P + M-placa]
+
+Se desensamblaron `optimizado::conv` y `optimizado::dw` del ELF B3 y se construyó un modelo de instrucciones por región (`scripts/fase2/diagnostico_v1.py`). Cuadra con los ciclos medidos por paso, con un CPI casi constante: 1,57 en CONV y 1,68 en DW.
+
+**La v1 ejecutaba entre 90 y 120 instrucciones por salida, frente a 15-25 de ESP-NN.** Se repartían así:
+
+| Parte | Peso |
+|---|---|
+| Recuantización escalar | 48 % |
+| Desempaquetado de QACC byte a byte | 17-19 % |
+| Control | 14 % |
+| Copias | 5-13 % |
+| El MAC PIE propiamente dicho | 7-13 % |
+
+La CONV de entrada de colabnas usaba solo 2 de los 16 carriles.
+
+### 7.2 Qué cambió
+
+- **`conv_accx`:** cada salida es una reducción en el acumulador ACCX sobre los términos de la ventana, con las ventanas no alineadas cargadas al estilo de ESP-NN (`ee.ld.128.usar.ip` + `ee.src.q`), cargas fusionadas y la recuantización ACCX dentro del mismo `asm!` (Lema 3 de la Fase I, con sus precondiciones verificadas por capa).
+- **`dw_anillo`:** depthwise con un anillo de filas (cada fila se copia una sola vez), `ee.vmulas.s8.qacc.ld.xp` y la recuantización por lotes.
+
+**Se mantiene bit a bit [M-host]:** 96/96 sintéticas, 2272 intermedios y 1500/1500 imágenes de Wake Vision.
+
+**Predicción PT3.0-bis** (`f641708`), registrada antes de implementar y de medir: colabnas 0,68-1,07 M, anas 5,13-9,39 M y benx13 3,26-5,74 M.
+
+### 7.3 Autoprueba PIE v2 en la placa
+
+**12 000 casos (v1 + v2), 0 fallos.** Las huellas coinciden con las del PC y el firmware termina con `resultado=OK` (`results/fase2/v2/autoprueba-placa/`). Valida en el chip `ee.ld.128.usar.ip`, `ee.src.q`, ACCX con `rur.accx_0` y `ee.vmulas.s8.qacc.ld.xp`.
+
+### 7.4 Fase III de la v2
+
+Build B3-v2 (`8c9bdd79`), dos arranques, `results/fase3/2026-12-09-v2/`. El equivalente no cambió y no se repite.
+
+- **Equivalencia:** 12/12 combinaciones con 0 bytes distintos (32 sintéticas + 500 de Wake Vision).
+- **Exactitud:** idéntica a la de TFLM.
+
+| Modelo | TFLM + ESP-NN | Rust optimizado v1 | **Rust optimizado v2** | **v2 / TFLM** | Predicción v2 |
+|---|---|---|---|---|---|
+| colabnas-k2-c3 | 945 000 | 4 911 837 | **923 023** | **0,977 (−2,3 %)** | Se confirma |
+| wv-anas-benalla | 4 410 800 | 24 951 000 | **7 087 236** | **1,607 (+61 %)** | Se confirma |
+| wv-benx13 | 7 230 586 | 13 511 290 | **4 068 778** | **0,563 (−44 %)** | Se confirma |
+
+- **Reproducibilidad:** los dos arranques coinciden con una diferencia inferior al 0,01 %.
+- **Predicción v2:** se confirma en los 3 modelos y en **57 de 74 pasos** (`contraste-prediccion-v2*.csv`).
+- **Dispersión marcada:** la del optimizado en benx13 es del **2,68 %**, por encima del 2 % del criterio. Es igual en los dos arranques, y la dispersión dentro de cada entrada es del 0,076 %. Por tanto, la variación viene de la entrada y no es ruido de medida; la causa concreta es una hipótesis [H] sin comprobar.
+- **Memoria:** la arena es la misma que en la v1 (15 008, 34 672 y 29 536 B frente a 18 188, 53 484 y 107 612 B de TFLM). La pila es de 832-960 B, frente a 2 832-2 864 B de TFLM.
+- **Flash:** B3-v2 − B3-v1 = +1 236 B de `.text` y +18 624 B de `.rodata` (los parámetros ACCX). La DRAM no cambia.
+
+## 8. Conclusiones de las Fases II y III
+
+1. **Equivalencia [M-placa]:** los motores Rust (equivalente, optimizado v1 y v2) reproducen **bit a bit** la inferencia INT8 de TFLM + ESP-NN en el ESP32-S3 en los tres modelos: 0 bytes distintos en 30 combinaciones motor × modelo × arranque, con 532 entradas cada una. Por eso la exactitud es idéntica.
+2. **Latencia:**
+    - **El Rust equivalente** (escalar, transcripción de la referencia) es entre 12 y 50 veces más lento. Es lo esperado sin PIE.
+    - **El Rust optimizado v2:**
+        - es **un 44 % más rápido que ESP-NN en wv-benx13**, porque evita las rutas escalares lentas de ESP-NN con C mod 8 ≠ 0 que identificó la Fase I;
+        - está **en paridad en colabnas-k2-c3** (−2,3 %);
+        - es **un 61 % más lento en wv-anas-benalla**, donde ESP-NN ya va por rutas SIMD muy afinadas.
+    - **La v1 era entre 1,9 y 5,6 veces más lenta:** demuestra que el lenguaje no determina el resultado; lo determina el código máquina de los bucles internos.
+3. **Memoria:** Rust usa **menos arena** (entre −17 % y −73 %) y **unas 3 veces menos pila**, porque el plan de memoria es AOT y no hay intérprete. Ocupa **~150-170 KB más de flash** por motor, porque los tres conviven en el mismo binario.
+4. **Método:** las predicciones registradas antes de medir funcionaron como control:
+    - PT3.0 se refutó para la v1;
+    - el diagnóstico con el desensamblado explicó el porqué con un CPI casi constante;
+    - PT3.0-bis se confirmó para la v2 en 3 de 3 modelos.
+5. **Lo que no se afirma:**
+    - superioridad general de Rust: es un resultado por modelo y por ruta de kernel;
+    - energía: no hay instrumentación;
+    - exactitud del test completo: solo 500 imágenes; las cifras completas son del PR #84;
+    - causas no comprobadas: la dispersión de benx13 y el margen restante de anas, que serían trabajo futuro, fuera del alcance acordado.
+
 ## Registro de la noche
 
 | Hora UTC | Evento |
@@ -227,4 +300,8 @@ Las dispersiones están entre el 0,05 % y el 1,87 %, todas por debajo del 2 %.
 | 14:17-14:34 | Arranque 1 completo, en un proceso desacoplado de la sesión: 9/9 medidos |
 | 14:34-14:52 | Arranque 2 completo: 9/9 medidos, medianas iguales al arranque 1 con diferencia inferior al 0,01 % |
 | 14:52-14:55 | Restauración de `941c0775…`. La relectura de 16 MB da el mismo SHA y el LAB responde a HOLA (`neuroyams-lab-fw-idf 0.2.0`, `805ee9a8e59c`) |
+| 15:16-15:20 | Respaldo antes de la v2 (`941c0775…`). Autoprueba PIE v2: 12 000 casos, 0 fallos |
+| 15:23 | Flasheo de B3-v2, con el hash verificado y HOLA respondido (`8c9bdd79`, tres motores) |
+| 15:24-15:28 | Fase III de la v2, arranques 1 y 2: 6/6 medidos cada uno, 0 bytes distintos |
+| 15:28-15:31 | Restauración de `941c0775…`: relectura idéntica y el LAB responde |
 
