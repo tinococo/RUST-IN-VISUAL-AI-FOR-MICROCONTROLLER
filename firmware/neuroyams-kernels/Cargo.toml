@@ -8,6 +8,10 @@ publish = false
 # Crate independiente (no pertenece a ningún workspace superior).
 [workspace]
 
+[features]
+# Kernels PIE del ESP32-S3 (`asm!` con `ee.*`) en la variante optimizada; solo tiene efecto en Xtensa.
+pie = []
+
 [lib]
 crate-type = ["rlib"]
 
