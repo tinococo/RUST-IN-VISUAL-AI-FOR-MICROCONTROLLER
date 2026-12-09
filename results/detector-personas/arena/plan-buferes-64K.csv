@@ -1,0 +1,556 @@
+modelo,tipo,id,nombre,bytes,primero,ultimo,alineados,offset
+swift-yolo-person-192,tensor,1,fuse_transform_35,648,93,94,656,656
+swift-yolo-person-192,tensor,2,input.1_te_transform,5760,91,92,5760,28608
+swift-yolo-person-192,tensor,3,fuse_transform_30,2592,110,111,2592,2592
+swift-yolo-person-192,tensor,5,cat_14_f.1,2592,124,125,2592,0
+swift-yolo-person-192,tensor,11,fuse_transform_54,5760,80,81,5760,75760
+swift-yolo-person-192,tensor,12,2167,10368,128,129,10368,20736
+swift-yolo-person-192,tensor,16,1845_te_transform,11520,18,19,11520,52064
+swift-yolo-person-192,tensor,19,2112_te_transform,5760,79,80,5760,70000
+swift-yolo-person-192,tensor,20,input0.11_te_transform_1,23040,22,67,23040,106640
+swift-yolo-person-192,tensor,23,input.37_transform_1,2880,51,54,2880,16640
+swift-yolo-person-192,tensor,25,contiguous_2_f.1,648,96,97,656,0
+swift-yolo-person-192,tensor,26,add_7_f.1,3456,134,135,3456,3456
+swift-yolo-person-192,tensor,28,fuse_transform_42,11520,71,72,11520,29024
+swift-yolo-person-192,tensor,29,1337:0,3456,131,132,3456,17280
+swift-yolo-person-192,tensor,31,fuse_transform_34,648,92,93,656,4336
+swift-yolo-person-192,tensor,32,fuse_transform_43,11520,68,72,11520,57600
+swift-yolo-person-192,tensor,33,2074_te_transform,11520,70,71,11520,17504
+swift-yolo-person-192,tensor,36,fuse_transform_26,5760,28,29,5760,81520
+swift-yolo-person-192,tensor,37,1540,864,120,121,864,864
+swift-yolo-person-192,tensor,39,input0.1_te_transform,5760,90,91,5760,22848
+swift-yolo-person-192,tensor,41,fuse_transform_55,5760,77,81,5760,64240
+swift-yolo-person-192,tensor,42,1664:1,216,97,102,224,1328
+swift-yolo-person-192,tensor,44,fuse_transform_94,864,123,124,864,3456
+swift-yolo-person-192,tensor,46,fuse_transform_20,11520,20,21,11520,52064
+swift-yolo-person-192,tensor,53,2150_te_transform,2880,88,89,2880,63840
+swift-yolo-person-192,tensor,55,1560,2592,125,143,2592,31104
+swift-yolo-person-192,tensor,56,input.41_te_transform,5760,60,61,5760,23040
+swift-yolo-person-192,tensor,57,fuse_transform_90,11520,19,20,11520,40544
+swift-yolo-person-192,tensor,58,1502:1,864,114,119,864,5184
+swift-yolo-person-192,tensor,61,input0.17_te_transform,11520,36,37,11520,0
+swift-yolo-person-192,tensor,62,1532,864,118,124,864,4320
+swift-yolo-person-192,tensor,63,1947_te_transform,2880,42,43,2880,72720
+swift-yolo-person-192,tensor,64,input.39_te_transform_1,2880,56,85,2880,135440
+swift-yolo-person-192,tensor,66,fuse_transform_57,11520,16,17,11520,52064
+swift-yolo-person-192,tensor,69,1883_te_transform,5760,27,28,5760,75760
+swift-yolo-person-192,tensor,71,fuse_transform_39,5760,35,36,5760,11520
+swift-yolo-person-192,tensor,74,fuse_transform_70,23040,58,60,23040,0
+swift-yolo-person-192,tensor,75,input.9_te_transform,147456,1,2,147456,153664
+swift-yolo-person-192,tensor,77,fuse_transform_24,2880,86,90,2880,60960
+swift-yolo-person-192,tensor,79,input.9_te_transform_1,55296,3,5,55296,153664
+swift-yolo-person-192,tensor,82,fuse_transform_33,5760,32,35,5760,81520
+swift-yolo-person-192,tensor,85,input.49_te_transform,2880,87,88,2880,11584
+swift-yolo-person-192,tensor,89,1664:2,216,97,105,224,880
+swift-yolo-person-192,tensor,91,1382,3456,138,141,3456,13824
+swift-yolo-person-192,tensor,92,fuse_transform_29,2592,109,110,2592,0
+swift-yolo-person-192,tensor,94,input.27_te_transform_1_te_transform_2,15680,38,39,15680,42640
+swift-yolo-person-192,tensor,95,add_9_f.1,216,100,101,224,224
+swift-yolo-person-192,tensor,97,input.43_te_transform,11520,64,65,11520,11520
+swift-yolo-person-192,tensor,100,fuse_transform_74,23040,66,67,23040,46080
+swift-yolo-person-192,tensor,101,1698,216,102,103,224,224
+swift-yolo-person-192,tensor,103,1369,3456,135,141,3456,17280
+swift-yolo-person-192,tensor,104,input.17_te_transform_1,11520,14,17,11520,40544
+swift-yolo-person-192,tensor,105,fuse_transform_72,5760,59,63,5760,75760
+swift-yolo-person-192,tensor,109,input.9_te_transform_1_te_transform_2,153664,2,3,153664,0
+swift-yolo-person-192,tensor,111,fuse_transform_60,2880,84,85,2880,85280
+swift-yolo-person-192,tensor,113,fuse_transform_68,11520,57,58,11520,23040
+swift-yolo-person-192,tensor,114,1896_te_transform,5760,30,31,5760,81520
+swift-yolo-person-192,tensor,115,1536,864,119,120,864,0
+swift-yolo-person-192,tensor,116,input.15_te_transform,55296,10,11,55296,60000
+swift-yolo-person-192,tensor,117,input.15_te_transform_1,23040,12,14,23040,105808
+swift-yolo-person-192,tensor,119,cat_13_f.1,10368,141,142,10368,0
+swift-yolo-person-192,tensor,128,input0.33_te_transform_1,11520,82,109,11520,73760
+swift-yolo-person-192,tensor,129,1713,216,105,106,224,0
+swift-yolo-person-192,tensor,134,view_0_f.1,10368,129,130,10368,10368
+swift-yolo-person-192,tensor,136,fuse_transform_21,11520,13,21,11520,29024
+swift-yolo-person-192,tensor,137,fuse_transform_51,5760,75,76,5760,114320
+swift-yolo-person-192,tensor,138,1694,216,101,107,224,1104
+swift-yolo-person-192,tensor,139,input0.29_te_transform_1,23040,73,126,23040,91280
+swift-yolo-person-192,tensor,142,1670,216,98,99,224,224
+swift-yolo-person-192,tensor,143,fuse_transform_18,10368,126,127,10368,10368
+swift-yolo-person-192,tensor,145,2125_te_transform_1_te_transform_2,15680,83,84,15680,58080
+swift-yolo-person-192,tensor,146,fuse_transform_19,10368,127,128,10368,0
+swift-yolo-person-192,tensor,147,input0.25_te_transform,11520,63,64,11520,0
+swift-yolo-person-192,tensor,153,input.45_te_transform,11520,69,70,11520,46080
+swift-yolo-person-192,tensor,157,1832_te_transform,11520,15,16,11520,17504
+swift-yolo-person-192,tensor,158,fuse_transform_62,5760,85,87,5760,5824
+swift-yolo-person-192,tensor,159,input.33_te_transform,5760,46,47,5760,28608
+swift-yolo-person-192,tensor,161,1545,864,121,124,864,2592
+swift-yolo-person-192,tensor,162,1551,864,122,123,864,0
+swift-yolo-person-192,tensor,167,fuse_transform_76,46080,67,69,46080,0
+swift-yolo-person-192,tensor,169,fuse_transform_66,2880,53,54,2880,13760
+swift-yolo-person-192,tensor,175,fuse_transform_49,27648,4,9,27648,114784
+swift-yolo-person-192,tensor,178,input.27_te_transform_1,5760,39,41,5760,69840
+swift-yolo-person-192,tensor,182,fuse_transform_28,5760,29,32,5760,75760
+swift-yolo-person-192,tensor,183,input.35_transform_2,8000,48,49,8000,0
+swift-yolo-person-192,tensor,185,input0.29_te_transform,23040,72,73,23040,0
+swift-yolo-person-192,tensor,187,input0.17_te_transform_1,11520,37,58,11520,58320
+swift-yolo-person-192,tensor,188,1377,3456,137,138,3456,3456
+swift-yolo-person-192,tensor,189,fuse_transform_23,2880,89,90,2880,58080
+swift-yolo-person-192,tensor,190,2032_te_transform,5760,61,62,5760,70000
+swift-yolo-person-192,tensor,194,fuse_transform_80,2880,44,45,2880,0
+swift-yolo-person-192,tensor,195,1343,3456,132,133,3456,3456
+swift-yolo-person-192,tensor,199,1398,10368,142,143,10368,13616
+swift-yolo-person-192,tensor,204,input.7_te_transform,110592,0,1,110592,301120
+swift-yolo-person-192,tensor,207,input.39_te_transform,5760,55,56,5760,38208
+swift-yolo-person-192,tensor,208,input.47_te_transform,5760,78,79,5760,11520
+swift-yolo-person-192,tensor,210,sub_0_f.1,3456,133,134,3456,0
+swift-yolo-person-192,tensor,213,input0.21_te_transform,11520,54,55,11520,26688
+swift-yolo-person-192,tensor,215,input0.7_te_transform,55296,9,10,55296,0
+swift-yolo-person-192,tensor,216,add_8_f.1,864,117,118,864,864
+swift-yolo-person-192,tensor,221,view_2_f.1,648,95,96,656,656
+swift-yolo-person-192,tensor,223,view_1_f.1,2592,112,113,2592,2592
+swift-yolo-person-192,tensor,227,fuse_transform_71,5760,62,63,5760,64240
+swift-yolo-person-192,tensor,228,cat_15_f.1,648,107,108,656,0
+swift-yolo-person-192,tensor,231,contiguous_0_f.1,10368,130,131,10368,0
+swift-yolo-person-192,tensor,232,1508,864,115,116,864,864
+swift-yolo-person-192,tensor,238,input.15_te_transform_1_te_transform_2,60000,11,12,60000,0
+swift-yolo-person-192,tensor,239,fuse_transform_93,3456,140,141,3456,10368
+swift-yolo-person-192,tensor,242,input.21_te_transform_1_te_transform_2,27040,23,24,27040,79600
+swift-yolo-person-192,tensor,243,2172,2592,111,112,2592,0
+swift-yolo-person-192,tensor,247,1373,3456,136,137,3456,0
+swift-yolo-person-192,tensor,248,fuse_transform_95,216,106,107,224,880
+swift-yolo-person-192,tensor,250,input0.33_te_transform,11520,81,82,11520,0
+swift-yolo-person-192,tensor,253,1502:2,864,114,122,864,3456
+swift-yolo-person-192,tensor,256,input.37_transform_2,8000,50,51,8000,0
+swift-yolo-person-192,tensor,257,fuse_transform_53,11520,76,78,11520,0
+swift-yolo-person-192,tensor,258,2087_te_transform_1_te_transform_2,27040,74,75,27040,64240
+swift-yolo-person-192,tensor,260,input.21_te_transform_1,11520,24,26,11520,129680
+swift-yolo-person-192,tensor,263,input0.19_te_transform,5760,45,46,5760,22848
+swift-yolo-person-192,tensor,266,2177,648,94,95,656,0
+swift-yolo-person-192,tensor,267,fuse_transform_81,2880,40,45,2880,78480
+swift-yolo-person-192,tensor,268,fuse_transform_77,2880,43,44,2880,69840
+swift-yolo-person-192,tensor,271,input.23_te_transform_1,5760,26,29,5760,64240
+swift-yolo-person-192,tensor,272,1664:0,216,97,98,224,656
+swift-yolo-person-192,tensor,278,1724,648,108,143,656,33696
+swift-yolo-person-192,tensor,279,1502:0,864,114,115,864,2592
+swift-yolo-person-192,tensor,282,1909_te_transform,5760,33,34,5760,75760
+swift-yolo-person-192,tensor,285,input0.11_te_transform,23040,21,22,23040,0
+swift-yolo-person-192,tensor,286,1337:1,3456,131,136,3456,13824
+swift-yolo-person-192,tensor,287,1702,216,103,104,224,0
+swift-yolo-person-192,tensor,288,1337:2,3456,131,139,3456,10368
+swift-yolo-person-192,tensor,289,fuse_transform_59,11520,17,20,11520,17504
+swift-yolo-person-192,tensor,290,fuse_transform_40,5760,25,36,5760,70000
+swift-yolo-person-192,tensor,291,input.11_te_transform_1,27648,5,8,27648,87136
+swift-yolo-person-192,tensor,293,fuse_transform_31,5760,31,32,5760,64240
+swift-yolo-person-192,tensor,295,fuse_transform_48,27648,8,9,27648,59488
+swift-yolo-person-192,tensor,296,1389,3456,139,140,3456,0
+swift-yolo-person-192,tensor,301,input.35_transform_1,2880,49,54,2880,10880
+swift-yolo-person-192,tensor,302,1794_te_transform,27648,6,7,27648,59488
+swift-yolo-person-192,tensor,304,1707,216,104,107,224,656
+swift-yolo-person-192,tensor,305,fuse_transform_36,5760,34,35,5760,64240
+swift-yolo-person-192,tensor,306,sub_1_f.1,864,116,117,864,0
+swift-yolo-person-192,tensor,309,contiguous_1_f.1,2592,113,114,2592,0
+swift-yolo-person-192,tensor,311,input.43_te_transform_1,5760,65,76,5760,129680
+swift-yolo-person-192,tensor,312,input.29_te_transform_1,2880,41,44,2880,75600
+swift-yolo-person-192,tensor,317,1990_transform_2,8000,52,53,8000,0
+swift-yolo-person-192,tensor,319,sub_2_f.1,216,99,100,224,0
+swift-yolo-person-192,tensor,320,fuse_transform_45,27648,7,8,27648,31840
+swift-yolo-person-192,tensor,321,Xq.1,13608,143,143,13616,0
+swift-yolo-person-192,tensor,322,input.33_te_transform_1,2880,47,54,2880,8000
+swift-yolo-person-192,scratch,0,scratch paso 1 CONV_2D #0,118448,1,1,118448,0
+swift-yolo-person-192,scratch,1,scratch paso 3 CONV_2D #0,29536,3,3,29536,208960
+swift-yolo-person-192,scratch,2,scratch paso 4 CONV_2D #0,928,4,4,928,0
+swift-yolo-person-192,scratch,3,scratch paso 5 CONV_2D #0,928,5,5,928,0
+swift-yolo-person-192,scratch,4,scratch paso 6 CONV_2D #0,640,6,6,640,0
+swift-yolo-person-192,scratch,5,scratch paso 7 CONV_2D #0,31840,7,7,31840,0
+swift-yolo-person-192,scratch,6,scratch paso 10 CONV_2D #0,1216,10,10,1216,55296
+swift-yolo-person-192,scratch,7,scratch paso 12 CONV_2D #0,45808,12,12,45808,60000
+swift-yolo-person-192,scratch,8,scratch paso 13 CONV_2D #0,1504,13,13,1504,0
+swift-yolo-person-192,scratch,9,scratch paso 14 CONV_2D #0,1504,14,14,1504,0
+swift-yolo-person-192,scratch,10,scratch paso 15 CONV_2D #0,1024,15,15,1024,0
+swift-yolo-person-192,scratch,11,scratch paso 16 CONV_2D #0,17504,16,16,17504,0
+swift-yolo-person-192,scratch,12,scratch paso 18 CONV_2D #0,1024,18,18,1024,0
+swift-yolo-person-192,scratch,13,scratch paso 19 CONV_2D #0,17504,19,19,17504,0
+swift-yolo-person-192,scratch,14,scratch paso 22 CONV_2D #0,1984,22,22,1984,23040
+swift-yolo-person-192,scratch,15,scratch paso 24 CONV_2D #0,79600,24,24,79600,0
+swift-yolo-person-192,scratch,16,scratch paso 25 CONV_2D #0,2944,25,25,2944,0
+swift-yolo-person-192,scratch,17,scratch paso 26 CONV_2D #0,2944,26,26,2944,0
+swift-yolo-person-192,scratch,18,scratch paso 27 CONV_2D #0,1984,27,27,1984,0
+swift-yolo-person-192,scratch,19,scratch paso 28 CONV_2D #0,64240,28,28,64240,0
+swift-yolo-person-192,scratch,20,scratch paso 30 CONV_2D #0,1984,30,30,1984,0
+swift-yolo-person-192,scratch,21,scratch paso 31 CONV_2D #0,64240,31,31,64240,0
+swift-yolo-person-192,scratch,22,scratch paso 33 CONV_2D #0,1984,33,33,1984,0
+swift-yolo-person-192,scratch,23,scratch paso 34 CONV_2D #0,64240,34,34,64240,0
+swift-yolo-person-192,scratch,24,scratch paso 37 CONV_2D #0,3904,37,37,3904,11520
+swift-yolo-person-192,scratch,25,scratch paso 39 CONV_2D #0,42640,39,39,42640,0
+swift-yolo-person-192,scratch,26,scratch paso 40 CONV_2D #0,5824,40,40,5824,0
+swift-yolo-person-192,scratch,27,scratch paso 41 CONV_2D #0,5824,41,41,5824,0
+swift-yolo-person-192,scratch,28,scratch paso 42 CONV_2D #0,3904,42,42,3904,0
+swift-yolo-person-192,scratch,29,scratch paso 43 CONV_2D #0,58080,43,43,58080,0
+swift-yolo-person-192,scratch,30,scratch paso 46 CONV_2D #0,22848,46,46,22848,0
+swift-yolo-person-192,scratch,31,scratch paso 47 CONV_2D #0,5824,47,47,5824,0
+swift-yolo-person-192,scratch,32,scratch paso 55 CONV_2D #0,26688,55,55,26688,0
+swift-yolo-person-192,scratch,33,scratch paso 56 CONV_2D #0,5824,56,56,5824,0
+swift-yolo-person-192,scratch,34,scratch paso 59 CONV_2D #0,4864,59,59,4864,23040
+swift-yolo-person-192,scratch,35,scratch paso 60 CONV_2D #0,4864,60,60,4864,28800
+swift-yolo-person-192,scratch,36,scratch paso 61 CONV_2D #0,1984,61,61,1984,0
+swift-yolo-person-192,scratch,37,scratch paso 62 CONV_2D #0,64240,62,62,64240,0
+swift-yolo-person-192,scratch,38,scratch paso 64 CONV_2D #0,3904,64,64,3904,23040
+swift-yolo-person-192,scratch,39,scratch paso 65 CONV_2D #0,2944,65,65,2944,0
+swift-yolo-person-192,scratch,40,scratch paso 68 CONV_2D #0,2464,68,68,2464,46080
+swift-yolo-person-192,scratch,41,scratch paso 69 CONV_2D #0,2464,69,69,2464,69120
+swift-yolo-person-192,scratch,42,scratch paso 70 CONV_2D #0,1024,70,70,1024,0
+swift-yolo-person-192,scratch,43,scratch paso 71 CONV_2D #0,17504,71,71,17504,0
+swift-yolo-person-192,scratch,44,scratch paso 73 CONV_2D #0,1984,73,73,1984,23040
+swift-yolo-person-192,scratch,45,scratch paso 75 CONV_2D #0,64240,75,75,64240,0
+swift-yolo-person-192,scratch,46,scratch paso 77 CONV_2D #0,2944,77,77,2944,11520
+swift-yolo-person-192,scratch,47,scratch paso 78 CONV_2D #0,2944,78,78,2944,17280
+swift-yolo-person-192,scratch,48,scratch paso 79 CONV_2D #0,1984,79,79,1984,0
+swift-yolo-person-192,scratch,49,scratch paso 80 CONV_2D #0,64240,80,80,64240,0
+swift-yolo-person-192,scratch,50,scratch paso 82 CONV_2D #0,3904,82,82,3904,11520
+swift-yolo-person-192,scratch,51,scratch paso 84 CONV_2D #0,58080,84,84,58080,0
+swift-yolo-person-192,scratch,52,scratch paso 86 CONV_2D #0,5824,86,86,5824,0
+swift-yolo-person-192,scratch,53,scratch paso 87 CONV_2D #0,5824,87,87,5824,0
+swift-yolo-person-192,scratch,54,scratch paso 88 CONV_2D #0,3904,88,88,3904,0
+swift-yolo-person-192,scratch,55,scratch paso 89 CONV_2D #0,58080,89,89,58080,0
+swift-yolo-person-192,scratch,56,scratch paso 91 CONV_2D #0,22848,91,91,22848,0
+swift-yolo-person-192,scratch,57,scratch paso 92 CONV_2D #0,4336,92,92,4336,0
+swift-yolo-person-192,scratch,58,scratch paso 109 CONV_2D #0,2416,109,109,2416,2592
+swift-yolo-person-192,scratch,59,scratch paso 126 CONV_2D #0,1456,126,126,1456,0
+swift-yolo-nano-person-192,tensor,2,fuse_transform_74,36864,7,8,36864,147456
+swift-yolo-nano-person-192,tensor,3,1503:1,864,114,119,864,5184
+swift-yolo-nano-person-192,tensor,4,2169,10368,128,129,10368,20736
+swift-yolo-nano-person-192,tensor,5,input0.33_te_transform,18432,81,82,18432,0
+swift-yolo-nano-person-192,tensor,9,fuse_transform_43,9216,34,35,9216,68192
+swift-yolo-nano-person-192,tensor,10,input.11_te_transform_1,36864,5,8,36864,36864
+swift-yolo-nano-person-192,tensor,13,input0.25_te_transform,18432,63,64,18432,18432
+swift-yolo-nano-person-192,tensor,14,fuse_transform_47,9216,25,36,9216,138576
+swift-yolo-nano-person-192,tensor,16,input.9_te_transform,147456,1,2,147456,153664
+swift-yolo-nano-person-192,tensor,17,2179,648,94,95,656,1312
+swift-yolo-nano-person-192,tensor,19,fuse_transform_32,4608,43,44,4608,12816
+swift-yolo-nano-person-192,tensor,20,fuse_transform_54,4608,89,90,4608,12816
+swift-yolo-nano-person-192,tensor,23,input.45_te_transform,18432,69,70,18432,92160
+swift-yolo-nano-person-192,tensor,25,1715,216,105,106,224,0
+swift-yolo-nano-person-192,tensor,26,add_8_f.1,864,117,118,864,864
+swift-yolo-nano-person-192,tensor,27,input0.29_te_transform_1,36864,73,126,36864,93024
+swift-yolo-nano-person-192,tensor,28,input.21_te_transform_1,18432,24,26,18432,120144
+swift-yolo-nano-person-192,tensor,31,input.33_te_transform,9216,46,47,9216,35904
+swift-yolo-nano-person-192,tensor,32,1337:0,3456,131,132,3456,0
+swift-yolo-nano-person-192,tensor,34,1399,10368,142,143,10368,13616
+swift-yolo-nano-person-192,tensor,35,fuse_transform_59,9216,29,32,9216,120144
+swift-yolo-nano-person-192,tensor,39,fuse_transform_82,18432,76,78,18432,0
+swift-yolo-nano-person-192,tensor,43,fuse_transform_71,18432,71,72,18432,92160
+swift-yolo-nano-person-192,tensor,55,fuse_transform_70,9216,85,87,9216,24640
+swift-yolo-nano-person-192,tensor,56,input.37_transform_2,12800,50,51,12800,0
+swift-yolo-nano-person-192,tensor,57,2114_te_transform,9216,79,80,9216,68192
+swift-yolo-nano-person-192,tensor,60,1541,864,120,121,864,864
+swift-yolo-nano-person-192,tensor,63,input.23_te_transform_1,9216,26,29,9216,68192
+swift-yolo-nano-person-192,tensor,64,input.39_te_transform_1,4608,56,85,4608,166224
+swift-yolo-nano-person-192,tensor,65,1337:1,3456,131,136,3456,20736
+swift-yolo-nano-person-192,tensor,67,fuse_transform_50,10368,127,128,10368,10368
+swift-yolo-nano-person-192,tensor,68,1533,864,118,124,864,4320
+swift-yolo-nano-person-192,tensor,71,fuse_transform_95,216,106,107,224,1104
+swift-yolo-nano-person-192,tensor,77,fuse_transform_41,648,92,93,656,6640
+swift-yolo-nano-person-192,tensor,79,1665:2,216,97,105,224,1328
+swift-yolo-nano-person-192,tensor,82,input.15_te_transform_1_te_transform_2,80000,11,12,80000,0
+swift-yolo-nano-person-192,tensor,84,1370,3456,135,141,3456,17280
+swift-yolo-nano-person-192,tensor,85,1949_te_transform,4608,42,43,4608,8208
+swift-yolo-nano-person-192,tensor,86,fuse_transform_93,3456,140,141,3456,13824
+swift-yolo-nano-person-192,tensor,87,view_1_f.1,2592,112,113,2592,2592
+swift-yolo-nano-person-192,tensor,88,input.15_te_transform_1,36864,12,14,36864,122848
+swift-yolo-nano-person-192,tensor,90,fuse_transform_23,73728,67,69,73728,0
+swift-yolo-nano-person-192,tensor,91,fuse_transform_72,18432,68,72,18432,73728
+swift-yolo-nano-person-192,tensor,96,input0.7_te_transform,73728,9,10,73728,0
+swift-yolo-nano-person-192,tensor,97,2127_te_transform_1_te_transform_2,25088,83,84,25088,0
+swift-yolo-nano-person-192,tensor,98,fuse_transform_46,9216,35,36,9216,18432
+swift-yolo-nano-person-192,tensor,100,fuse_transform_29,18432,57,58,18432,120144
+swift-yolo-nano-person-192,tensor,101,input0.1_te_transform,9216,90,91,9216,35904
+swift-yolo-nano-person-192,tensor,102,sub_2_f.1,216,99,100,224,224
+swift-yolo-nano-person-192,tensor,103,1992_transform_2,12800,52,53,12800,0
+swift-yolo-nano-person-192,tensor,104,view_2_f.1,648,95,96,656,656
+swift-yolo-nano-person-192,tensor,106,fuse_transform_36,4608,40,45,4608,35904
+swift-yolo-nano-person-192,tensor,107,add_7_f.1,3456,134,135,3456,6912
+swift-yolo-nano-person-192,tensor,108,fuse_transform_21,36864,66,67,36864,120144
+swift-yolo-nano-person-192,tensor,109,fuse_transform_78,36864,4,9,36864,110592
+swift-yolo-nano-person-192,tensor,113,fuse_transform_60,2592,109,110,2592,5184
+swift-yolo-nano-person-192,tensor,115,1847_te_transform,18432,18,19,18432,79200
+swift-yolo-nano-person-192,tensor,119,fuse_transform_63,9216,77,81,9216,58976
+swift-yolo-nano-person-192,tensor,120,fuse_transform_27,4608,53,54,4608,29248
+swift-yolo-nano-person-192,tensor,123,cat_13_f.1,10368,141,142,10368,0
+swift-yolo-nano-person-192,tensor,125,input0.17_te_transform,18432,36,37,18432,0
+swift-yolo-nano-person-192,tensor,126,input.9_te_transform_1,73728,3,5,73728,153664
+swift-yolo-nano-person-192,tensor,129,fuse_transform_80,9216,75,76,9216,129888
+swift-yolo-nano-person-192,tensor,131,fuse_transform_49,10368,126,127,10368,0
+swift-yolo-nano-person-192,tensor,132,fuse_transform_18,9216,62,63,9216,68192
+swift-yolo-nano-person-192,tensor,134,1383,3456,138,141,3456,10368
+swift-yolo-nano-person-192,tensor,137,input.35_transform_2,12800,48,49,12800,0
+swift-yolo-nano-person-192,tensor,138,1885_te_transform,9216,27,28,9216,58976
+swift-yolo-nano-person-192,tensor,139,input.9_te_transform_1_te_transform_2,153664,2,3,153664,0
+swift-yolo-nano-person-192,tensor,142,2089_te_transform_1_te_transform_2,43264,74,75,43264,49760
+swift-yolo-nano-person-192,tensor,144,contiguous_2_f.1,648,96,97,656,0
+swift-yolo-nano-person-192,tensor,146,fuse_transform_68,4608,84,85,4608,65168
+swift-yolo-nano-person-192,tensor,148,fuse_transform_40,9216,32,35,9216,58976
+swift-yolo-nano-person-192,tensor,150,fuse_transform_55,4608,86,90,4608,65168
+swift-yolo-nano-person-192,tensor,153,input.15_te_transform,73728,10,11,73728,80000
+swift-yolo-nano-person-192,tensor,154,1665:1,216,97,102,224,1104
+swift-yolo-nano-person-192,tensor,155,input0.21_te_transform,18432,54,55,18432,120144
+swift-yolo-nano-person-192,tensor,156,1911_te_transform,9216,33,34,9216,49760
+swift-yolo-nano-person-192,tensor,158,fuse_transform_67,18432,17,20,18432,97632
+swift-yolo-nano-person-192,tensor,160,input.7_te_transform,110592,0,1,110592,301120
+swift-yolo-nano-person-192,tensor,161,1503:0,864,114,115,864,3456
+swift-yolo-nano-person-192,tensor,163,input.21_te_transform_1_te_transform_2,43264,23,24,43264,0
+swift-yolo-nano-person-192,tensor,166,1704,216,103,104,224,224
+swift-yolo-nano-person-192,tensor,170,fuse_transform_57,9216,28,29,9216,49760
+swift-yolo-nano-person-192,tensor,174,Xq.1,13608,143,143,13616,0
+swift-yolo-nano-person-192,tensor,175,input0.33_te_transform_1,18432,82,109,18432,46736
+swift-yolo-nano-person-192,tensor,176,2076_te_transform,18432,70,71,18432,42336
+swift-yolo-nano-person-192,tensor,178,1898_te_transform,9216,30,31,9216,58976
+swift-yolo-nano-person-192,tensor,180,1696,216,101,107,224,880
+swift-yolo-nano-person-192,tensor,184,fuse_transform_77,36864,8,9,36864,73728
+swift-yolo-nano-person-192,tensor,186,input.27_te_transform_1,9216,39,41,9216,65168
+swift-yolo-nano-person-192,tensor,192,fuse_transform_62,9216,80,81,9216,49760
+swift-yolo-nano-person-192,tensor,193,1561,2592,125,143,2592,31104
+swift-yolo-nano-person-192,tensor,194,input.47_te_transform,9216,78,79,9216,18432
+swift-yolo-nano-person-192,tensor,196,1665:0,216,97,98,224,656
+swift-yolo-nano-person-192,tensor,197,fuse_transform_94,864,123,124,864,2592
+swift-yolo-nano-person-192,tensor,198,1700,216,102,103,224,0
+swift-yolo-nano-person-192,tensor,199,1709,216,104,107,224,656
+swift-yolo-nano-person-192,tensor,200,fuse_transform_51,18432,20,21,18432,79200
+swift-yolo-nano-person-192,tensor,201,2152_te_transform,4608,88,89,4608,8208
+swift-yolo-nano-person-192,tensor,208,1343,3456,132,133,3456,6912
+swift-yolo-nano-person-192,tensor,209,input.39_te_transform,9216,55,56,9216,32832
+swift-yolo-nano-person-192,tensor,210,input.29_te_transform_1,4608,41,44,4608,24640
+swift-yolo-nano-person-192,tensor,211,1374,3456,136,137,3456,6912
+swift-yolo-nano-person-192,tensor,217,contiguous_0_f.1,10368,130,131,10368,10368
+swift-yolo-nano-person-192,tensor,218,1546,864,121,124,864,3456
+swift-yolo-nano-person-192,tensor,221,input0.19_te_transform,9216,45,46,9216,26688
+swift-yolo-nano-person-192,tensor,224,1509,864,115,116,864,864
+swift-yolo-nano-person-192,tensor,226,cat_14_f.1,2592,124,125,2592,0
+swift-yolo-nano-person-192,tensor,229,1503:2,864,114,122,864,2592
+swift-yolo-nano-person-192,tensor,230,fuse_transform_90,18432,19,20,18432,60768
+swift-yolo-nano-person-192,tensor,231,sub_1_f.1,864,116,117,864,0
+swift-yolo-nano-person-192,tensor,233,input.33_te_transform_1,4608,47,54,4608,24640
+swift-yolo-nano-person-192,tensor,235,sub_0_f.1,3456,133,134,3456,0
+swift-yolo-nano-person-192,tensor,236,fuse_transform_19,9216,59,63,9216,58976
+swift-yolo-nano-person-192,tensor,240,fuse_transform_61,2592,110,111,2592,2592
+swift-yolo-nano-person-192,tensor,242,input.49_te_transform,4608,87,88,4608,33856
+swift-yolo-nano-person-192,tensor,244,1796_te_transform,36864,6,7,36864,0
+swift-yolo-nano-person-192,tensor,245,input0.11_te_transform_1,36864,22,67,36864,83280
+swift-yolo-nano-person-192,tensor,252,input.37_transform_1,4608,51,54,4608,17408
+swift-yolo-nano-person-192,tensor,254,input0.29_te_transform,36864,72,73,36864,0
+swift-yolo-nano-person-192,tensor,257,1834_te_transform,18432,15,16,18432,97632
+swift-yolo-nano-person-192,tensor,261,input0.17_te_transform_1,18432,37,58,18432,46736
+swift-yolo-nano-person-192,tensor,265,add_9_f.1,216,100,101,224,0
+swift-yolo-nano-person-192,tensor,266,1378,3456,137,138,3456,0
+swift-yolo-nano-person-192,tensor,268,input.35_transform_1,4608,49,54,4608,12800
+swift-yolo-nano-person-192,tensor,269,1537,864,119,120,864,0
+swift-yolo-nano-person-192,tensor,270,input.1_te_transform,9216,91,92,9216,26688
+swift-yolo-nano-person-192,tensor,274,input.43_te_transform,18432,64,65,18432,0
+swift-yolo-nano-person-192,tensor,278,fuse_transform_35,4608,44,45,4608,0
+swift-yolo-nano-person-192,tensor,282,2034_te_transform,9216,61,62,9216,49760
+swift-yolo-nano-person-192,tensor,284,1337:2,3456,131,139,3456,3456
+swift-yolo-nano-person-192,tensor,285,input.43_te_transform_1,9216,65,76,9216,157008
+swift-yolo-nano-person-192,tensor,286,1552,864,122,123,864,0
+swift-yolo-nano-person-192,tensor,287,fuse_transform_65,18432,16,17,18432,79200
+swift-yolo-nano-person-192,tensor,289,input.41_te_transform,9216,60,61,9216,36864
+swift-yolo-nano-person-192,tensor,293,2174,2592,111,112,2592,0
+swift-yolo-nano-person-192,tensor,294,contiguous_1_f.1,2592,113,114,2592,0
+swift-yolo-nano-person-192,tensor,295,fuse_transform_31,36864,58,60,36864,0
+swift-yolo-nano-person-192,tensor,296,fuse_transform_42,648,93,94,656,0
+swift-yolo-nano-person-192,tensor,297,input.17_te_transform_1,18432,14,17,18432,60768
+swift-yolo-nano-person-192,tensor,299,fuse_transform_38,9216,31,32,9216,49760
+swift-yolo-nano-person-192,tensor,302,1726,648,108,143,656,33696
+swift-yolo-nano-person-192,tensor,306,view_0_f.1,10368,129,130,10368,0
+swift-yolo-nano-person-192,tensor,309,cat_15_f.1,648,107,108,656,0
+swift-yolo-nano-person-192,tensor,311,fuse_transform_52,18432,13,21,18432,42336
+swift-yolo-nano-person-192,tensor,317,1671,216,98,99,224,0
+swift-yolo-nano-person-192,tensor,318,input.27_te_transform_1_te_transform_2,25088,38,39,25088,0
+swift-yolo-nano-person-192,tensor,320,1390,3456,139,140,3456,0
+swift-yolo-nano-person-192,tensor,322,input0.11_te_transform,36864,21,22,36864,0
+swift-yolo-nano-person-192,scratch,0,scratch paso 1 CONV_2D #0,118448,1,1,118448,0
+swift-yolo-nano-person-192,scratch,1,scratch paso 3 CONV_2D #0,29664,3,3,29664,227392
+swift-yolo-nano-person-192,scratch,2,scratch paso 4 CONV_2D #0,1216,4,4,1216,0
+swift-yolo-nano-person-192,scratch,3,scratch paso 5 CONV_2D #0,1216,5,5,1216,0
+swift-yolo-nano-person-192,scratch,4,scratch paso 6 CONV_2D #0,832,6,6,832,73728
+swift-yolo-nano-person-192,scratch,5,scratch paso 7 CONV_2D #0,29408,7,7,29408,73728
+swift-yolo-nano-person-192,scratch,6,scratch paso 10 CONV_2D #0,1600,10,10,1600,73728
+swift-yolo-nano-person-192,scratch,7,scratch paso 12 CONV_2D #0,42848,12,12,42848,80000
+swift-yolo-nano-person-192,scratch,8,scratch paso 13 CONV_2D #0,2368,13,13,2368,0
+swift-yolo-nano-person-192,scratch,9,scratch paso 14 CONV_2D #0,2368,14,14,2368,0
+swift-yolo-nano-person-192,scratch,10,scratch paso 15 CONV_2D #0,1600,15,15,1600,0
+swift-yolo-nano-person-192,scratch,11,scratch paso 16 CONV_2D #0,42336,16,16,42336,0
+swift-yolo-nano-person-192,scratch,12,scratch paso 18 CONV_2D #0,1600,18,18,1600,0
+swift-yolo-nano-person-192,scratch,13,scratch paso 19 CONV_2D #0,42336,19,19,42336,0
+swift-yolo-nano-person-192,scratch,14,scratch paso 22 CONV_2D #0,3136,22,22,3136,36864
+swift-yolo-nano-person-192,scratch,15,scratch paso 24 CONV_2D #0,40016,24,24,40016,43264
+swift-yolo-nano-person-192,scratch,16,scratch paso 25 CONV_2D #0,4672,25,25,4672,0
+swift-yolo-nano-person-192,scratch,17,scratch paso 26 CONV_2D #0,4672,26,26,4672,0
+swift-yolo-nano-person-192,scratch,18,scratch paso 27 CONV_2D #0,3136,27,27,3136,0
+swift-yolo-nano-person-192,scratch,19,scratch paso 28 CONV_2D #0,49760,28,28,49760,0
+swift-yolo-nano-person-192,scratch,20,scratch paso 30 CONV_2D #0,3136,30,30,3136,0
+swift-yolo-nano-person-192,scratch,21,scratch paso 31 CONV_2D #0,49760,31,31,49760,0
+swift-yolo-nano-person-192,scratch,22,scratch paso 33 CONV_2D #0,3136,33,33,3136,0
+swift-yolo-nano-person-192,scratch,23,scratch paso 34 CONV_2D #0,49760,34,34,49760,0
+swift-yolo-nano-person-192,scratch,24,scratch paso 37 CONV_2D #0,6208,37,37,6208,18432
+swift-yolo-nano-person-192,scratch,25,scratch paso 39 CONV_2D #0,21648,39,39,21648,25088
+swift-yolo-nano-person-192,scratch,26,scratch paso 40 CONV_2D #0,24640,40,40,24640,0
+swift-yolo-nano-person-192,scratch,27,scratch paso 41 CONV_2D #0,24640,41,41,24640,0
+swift-yolo-nano-person-192,scratch,28,scratch paso 42 CONV_2D #0,6208,42,42,6208,0
+swift-yolo-nano-person-192,scratch,29,scratch paso 43 CONV_2D #0,8208,43,43,8208,0
+swift-yolo-nano-person-192,scratch,30,scratch paso 46 CONV_2D #0,26688,46,46,26688,0
+swift-yolo-nano-person-192,scratch,31,scratch paso 47 CONV_2D #0,24640,47,47,24640,0
+swift-yolo-nano-person-192,scratch,32,scratch paso 55 CONV_2D #0,32832,55,55,32832,0
+swift-yolo-nano-person-192,scratch,33,scratch paso 56 CONV_2D #0,24640,56,56,24640,0
+swift-yolo-nano-person-192,scratch,34,scratch paso 59 CONV_2D #0,7744,59,59,7744,36864
+swift-yolo-nano-person-192,scratch,35,scratch paso 60 CONV_2D #0,7744,60,60,7744,46080
+swift-yolo-nano-person-192,scratch,36,scratch paso 61 CONV_2D #0,3136,61,61,3136,0
+swift-yolo-nano-person-192,scratch,37,scratch paso 62 CONV_2D #0,49760,62,62,49760,0
+swift-yolo-nano-person-192,scratch,38,scratch paso 64 CONV_2D #0,6208,64,64,6208,36864
+swift-yolo-nano-person-192,scratch,39,scratch paso 65 CONV_2D #0,4672,65,65,4672,18432
+swift-yolo-nano-person-192,scratch,40,scratch paso 68 CONV_2D #0,3904,68,68,3904,92160
+swift-yolo-nano-person-192,scratch,41,scratch paso 69 CONV_2D #0,3904,69,69,3904,110592
+swift-yolo-nano-person-192,scratch,42,scratch paso 70 CONV_2D #0,1600,70,70,1600,0
+swift-yolo-nano-person-192,scratch,43,scratch paso 71 CONV_2D #0,42336,71,71,42336,0
+swift-yolo-nano-person-192,scratch,44,scratch paso 73 CONV_2D #0,3136,73,73,3136,36864
+swift-yolo-nano-person-192,scratch,45,scratch paso 75 CONV_2D #0,49760,75,75,49760,0
+swift-yolo-nano-person-192,scratch,46,scratch paso 77 CONV_2D #0,4672,77,77,4672,18432
+swift-yolo-nano-person-192,scratch,47,scratch paso 78 CONV_2D #0,4672,78,78,4672,27648
+swift-yolo-nano-person-192,scratch,48,scratch paso 79 CONV_2D #0,3136,79,79,3136,0
+swift-yolo-nano-person-192,scratch,49,scratch paso 80 CONV_2D #0,49760,80,80,49760,0
+swift-yolo-nano-person-192,scratch,50,scratch paso 82 CONV_2D #0,6208,82,82,6208,18432
+swift-yolo-nano-person-192,scratch,51,scratch paso 84 CONV_2D #0,21648,84,84,21648,25088
+swift-yolo-nano-person-192,scratch,52,scratch paso 86 CONV_2D #0,24640,86,86,24640,0
+swift-yolo-nano-person-192,scratch,53,scratch paso 87 CONV_2D #0,24640,87,87,24640,0
+swift-yolo-nano-person-192,scratch,54,scratch paso 88 CONV_2D #0,6208,88,88,6208,0
+swift-yolo-nano-person-192,scratch,55,scratch paso 89 CONV_2D #0,8208,89,89,8208,0
+swift-yolo-nano-person-192,scratch,56,scratch paso 91 CONV_2D #0,26688,91,91,26688,0
+swift-yolo-nano-person-192,scratch,57,scratch paso 92 CONV_2D #0,6640,92,92,6640,0
+swift-yolo-nano-person-192,scratch,58,scratch paso 109 CONV_2D #0,3568,109,109,3568,0
+swift-yolo-nano-person-192,scratch,59,scratch paso 126 CONV_2D #0,2032,126,126,2032,10368
+tinyengine-detection,tensor,1,1642_te_transform,1280,51,53,1280,27584
+tinyengine-detection,tensor,2,fuse_transform_16,5120,49,50,5120,10240
+tinyengine-detection,tensor,5,fuse_transform_3,5760,58,60,5760,15360
+tinyengine-detection,tensor,9,1493_te_transform,3840,34,35,3840,14320
+tinyengine-detection,tensor,10,fuse_transform_24,5120,46,50,5120,25600
+tinyengine-detection,tensor,14,fuse_transform_27,2560,62,64,2560,7680
+tinyengine-detection,tensor,15,input.1_te_transform,3840,76,77,3840,52160
+tinyengine-detection,tensor,17,input.15_te_transform,81920,5,6,81920,0
+tinyengine-detection,tensor,24,input.47_te_transform,2560,27,28,2560,19696
+tinyengine-detection,tensor,30,1671_te_transform,5120,59,61,5120,0
+tinyengine-detection,tensor,31,input.89_te_transform,960,74,75,960,5824
+tinyengine-detection,tensor,32,898_transform,1280,44,45,1280,5120
+tinyengine-detection,tensor,34,fuse_transform_10,5120,16,17,5120,0
+tinyengine-detection,tensor,35,input.33_te_transform_1_te_transform_2,19008,19,20,19008,0
+tinyengine-detection,tensor,36,fuse_transform_2,1440,70,72,1440,13120
+tinyengine-detection,tensor,41,1536_te_transform,7680,41,42,7680,7680
+tinyengine-detection,tensor,42,fuse_transform_18,5120,50,52,5120,20480
+tinyengine-detection,tensor,43,fuse_transform_39,2560,39,43,2560,22176
+tinyengine-detection,tensor,44,Xq.70_te_transform,7680,68,70,7680,0
+tinyengine-detection,tensor,45,input.17_te_transform,163840,6,7,163840,173184
+tinyengine-detection,tensor,46,input.81_te_transform,5120,64,66,5120,0
+tinyengine-detection,tensor,47,fuse_transform_19,960,31,32,960,5824
+tinyengine-detection,tensor,48,input.13_te_transform,81920,4,5,81920,81920
+tinyengine-detection,tensor,55,fuse_transform_28,2560,42,43,2560,3136
+tinyengine-detection,tensor,58,input.47_te_transform_1,960,28,32,960,22256
+tinyengine-detection,tensor,59,input.11_te_transform,81920,3,4,81920,0
+tinyengine-detection,tensor,61,input.23_te_transform,81920,10,11,81920,91392
+tinyengine-detection,tensor,62,fuse_transform_15,960,36,67,960,54400
+tinyengine-detection,tensor,63,input.73_te_transform,20480,54,56,20480,20480
+tinyengine-detection,tensor,65,fuse_transform_21,960,32,36,960,18160
+tinyengine-detection,tensor,67,input.45_te_transform,10240,25,26,10240,15360
+tinyengine-detection,tensor,68,1763_te_transform,1920,71,73,1920,5296
+tinyengine-detection,tensor,69,input.41_te_transform,15360,23,24,15360,15360
+tinyengine-detection,tensor,72,input.19_te_transform,40960,8,9,40960,173184
+tinyengine-detection,tensor,74,input.33_te_transform,15360,18,19,15360,19008
+tinyengine-detection,tensor,79,input.35_te_transform,3840,20,21,3840,19008
+tinyengine-detection,tensor,80,input.91_te_transform,3840,75,76,3840,10480
+tinyengine-detection,tensor,83,input.9_te_transform,61440,1,2,61440,245760
+tinyengine-detection,tensor,85,1808,23040,60,79,23040,23360
+tinyengine-detection,tensor,86,input.41_te_transform_1,2560,24,39,2560,30720
+tinyengine-detection,tensor,90,input.71_te_transform,20480,52,54,20480,0
+tinyengine-detection,tensor,91,fuse_transform_34,960,73,74,960,3520
+tinyengine-detection,tensor,95,1346_te_transform,15360,15,16,15360,15360
+tinyengine-detection,tensor,96,1806,1440,79,79,1440,0
+tinyengine-detection,tensor,97,fuse_transform_13,960,35,36,960,5824
+tinyengine-detection,tensor,100,input.9_te_transform_1_te_transform_2,63180,2,3,63184,81920
+tinyengine-detection,tensor,104,input.67_te_transform,10240,47,48,10240,10240
+tinyengine-detection,tensor,109,input.87_te_transform,1920,69,71,1920,11200
+tinyengine-detection,tensor,110,fuse_transform_31,2560,53,55,2560,51840
+tinyengine-detection,tensor,111,fuse_transform_22,5120,45,46,5120,0
+tinyengine-detection,tensor,112,Xq.56_te_transform,15360,56,58,15360,0
+tinyengine-detection,tensor,117,input.17_te_transform_1_te_transform_2,173184,7,8,173184,0
+tinyengine-detection,tensor,120,input.83_te_transform,5120,66,68,5120,7680
+tinyengine-detection,tensor,122,input.25_te_transform_1,5120,13,17,5120,30720
+tinyengine-detection,tensor,123,fuse_transform_37,2560,38,39,2560,0
+tinyengine-detection,tensor,125,input.23_te_transform_1_te_transform_2,91392,11,12,91392,0
+tinyengine-detection,tensor,128,fuse_transform_7,960,65,67,960,17664
+tinyengine-detection,tensor,129,input.51_te_transform,3840,29,30,3840,14320
+tinyengine-detection,tensor,132,input.25_te_transform,20480,12,13,20480,91392
+tinyengine-detection,tensor,135,input.55_te_transform,3840,33,34,3840,10480
+tinyengine-detection,tensor,138,fuse_transform_30,2560,43,55,2560,49280
+tinyengine-detection,tensor,140,input.61_te_transform,7680,40,41,7680,0
+tinyengine-detection,tensor,143,fuse_transform_9,960,67,74,960,16704
+tinyengine-detection,tensor,144,fuse_transform_25,2560,61,62,2560,5120
+tinyengine-detection,tensor,148,input_0_f.1,245760,0,1,245760,0
+tinyengine-detection,tensor,149,input.21_te_transform,20480,9,10,20480,0
+tinyengine-detection,tensor,151,1579_te_transform,10240,48,49,10240,0
+tinyengine-detection,tensor,157,input.45_te_transform_1_te_transform_2,15360,26,27,15360,0
+tinyengine-detection,tensor,159,input.37_te_transform,2560,21,22,2560,22848
+tinyengine-detection,tensor,161,input.39_te_transform,15360,22,23,15360,0
+tinyengine-detection,tensor,163,Xq.1_te_transform,2880,77,78,2880,56000
+tinyengine-detection,tensor,166,fuse_transform_33,2560,55,62,2560,46400
+tinyengine-detection,tensor,167,input.77_te_transform,5120,57,59,5120,21120
+tinyengine-detection,tensor,170,1807,5760,72,79,5760,46400
+tinyengine-detection,tensor,171,833_transform,640,37,38,640,2560
+tinyengine-detection,tensor,172,1734_te_transform,640,63,65,640,10240
+tinyengine-detection,tensor,175,fuse_transform_1,360,78,79,368,3952
+tinyengine-detection,tensor,176,fuse_transform_12,5120,17,46,5120,44160
+tinyengine-detection,tensor,178,input.29_te_transform,15360,14,15,15360,0
+tinyengine-detection,tensor,184,1463_te_transform,3840,30,31,3840,10480
+tinyengine-detection,scratch,0,scratch paso 3 CONV_2D #0,3776,3,3,3776,145104
+tinyengine-detection,scratch,1,scratch paso 4 DEPTHWISE_CONV_2D #0,5776,4,4,5776,163840
+tinyengine-detection,scratch,2,scratch paso 5 CONV_2D #0,832,5,5,832,163840
+tinyengine-detection,scratch,3,scratch paso 6 CONV_2D #0,1216,6,6,1216,81920
+tinyengine-detection,scratch,4,scratch paso 8 DEPTHWISE_CONV_2D #0,1728,8,8,1728,214144
+tinyengine-detection,scratch,5,scratch paso 9 CONV_2D #0,1216,9,9,1216,20480
+tinyengine-detection,scratch,6,scratch paso 10 CONV_2D #0,1984,10,10,1984,20480
+tinyengine-detection,scratch,7,scratch paso 12 DEPTHWISE_CONV_2D #0,2464,12,12,2464,111872
+tinyengine-detection,scratch,8,scratch paso 13 CONV_2D #0,1984,13,13,1984,0
+tinyengine-detection,scratch,9,scratch paso 14 CONV_2D #0,1600,14,14,1600,15360
+tinyengine-detection,scratch,10,scratch paso 15 DEPTHWISE_CONV_2D #0,5104,15,15,5104,35840
+tinyengine-detection,scratch,11,scratch paso 16 CONV_2D #0,1600,16,16,1600,5120
+tinyengine-detection,scratch,12,scratch paso 18 CONV_2D #0,1600,18,18,1600,0
+tinyengine-detection,scratch,13,scratch paso 20 DEPTHWISE_CONV_2D #0,1776,20,20,1776,22848
+tinyengine-detection,scratch,14,scratch paso 21 CONV_2D #0,1984,21,21,1984,0
+tinyengine-detection,scratch,15,scratch paso 22 CONV_2D #0,5440,22,22,5440,15360
+tinyengine-detection,scratch,16,scratch paso 23 DEPTHWISE_CONV_2D #0,13440,23,23,13440,30720
+tinyengine-detection,scratch,17,scratch paso 24 CONV_2D #0,5440,24,24,5440,0
+tinyengine-detection,scratch,18,scratch paso 25 CONV_2D #0,3904,25,25,3904,0
+tinyengine-detection,scratch,19,scratch paso 27 DEPTHWISE_CONV_2D #0,4336,27,27,4336,15360
+tinyengine-detection,scratch,20,scratch paso 28 CONV_2D #0,4288,28,28,4288,0
+tinyengine-detection,scratch,21,scratch paso 29 CONV_2D #0,5824,29,29,5824,0
+tinyengine-detection,scratch,22,scratch paso 30 DEPTHWISE_CONV_2D #0,10480,30,30,10480,0
+tinyengine-detection,scratch,23,scratch paso 31 CONV_2D #0,5824,31,31,5824,0
+tinyengine-detection,scratch,24,scratch paso 33 CONV_2D #0,5824,33,33,5824,0
+tinyengine-detection,scratch,25,scratch paso 34 DEPTHWISE_CONV_2D #0,10480,34,34,10480,0
+tinyengine-detection,scratch,26,scratch paso 35 CONV_2D #0,5824,35,35,5824,0
+tinyengine-detection,scratch,27,scratch paso 37 CONV_2D #0,1984,37,37,1984,0
+tinyengine-detection,scratch,28,scratch paso 40 CONV_2D #0,3136,40,40,3136,7680
+tinyengine-detection,scratch,29,scratch paso 41 DEPTHWISE_CONV_2D #0,6816,41,41,6816,15360
+tinyengine-detection,scratch,30,scratch paso 42 CONV_2D #0,3136,42,42,3136,0
+tinyengine-detection,scratch,31,scratch paso 44 CONV_2D #0,1216,44,44,1216,0
+tinyengine-detection,scratch,32,scratch paso 47 CONV_2D #0,1216,47,47,1216,0
+tinyengine-detection,scratch,33,scratch paso 48 DEPTHWISE_CONV_2D #0,3520,48,48,3520,20480
+tinyengine-detection,scratch,34,scratch paso 49 CONV_2D #0,1216,49,49,1216,15360
+tinyengine-detection,scratch,35,scratch paso 52 CONV_2D #0,1984,52,52,1984,25600
+tinyengine-detection,scratch,36,scratch paso 53 CONV_2D #0,1216,53,53,1216,20480
+tinyengine-detection,scratch,37,scratch paso 54 DEPTHWISE_CONV_2D #0,6688,54,54,6688,40960
+tinyengine-detection,scratch,38,scratch paso 56 CONV_2D #0,2752,56,56,2752,15360
+tinyengine-detection,scratch,39,scratch paso 57 CONV_2D #0,2368,57,57,2368,15360
+tinyengine-detection,scratch,40,scratch paso 58 CONV_2D #0,1648,58,58,1648,26240
+tinyengine-detection,scratch,41,scratch paso 59 DEPTHWISE_CONV_2D #0,4608,59,59,4608,5120
+tinyengine-detection,scratch,42,scratch paso 61 CONV_2D #0,2368,61,61,2368,7680
+tinyengine-detection,scratch,43,scratch paso 64 CONV_2D #0,2368,64,64,2368,5120
+tinyengine-detection,scratch,44,scratch paso 65 CONV_2D #0,1984,65,65,1984,5120
+tinyengine-detection,scratch,45,scratch paso 66 DEPTHWISE_CONV_2D #0,4608,66,66,4608,12800
+tinyengine-detection,scratch,46,scratch paso 68 CONV_2D #0,3904,68,68,3904,12800
+tinyengine-detection,scratch,47,scratch paso 69 CONV_2D #0,3520,69,69,3520,7680
+tinyengine-detection,scratch,48,scratch paso 70 CONV_2D #0,2800,70,70,2800,7680
+tinyengine-detection,scratch,49,scratch paso 71 DEPTHWISE_CONV_2D #0,5296,71,71,5296,0
+tinyengine-detection,scratch,50,scratch paso 73 CONV_2D #0,3520,73,73,3520,0
+tinyengine-detection,scratch,51,scratch paso 75 CONV_2D #0,5824,75,75,5824,0
+tinyengine-detection,scratch,52,scratch paso 76 DEPTHWISE_CONV_2D #0,10480,76,76,10480,0
+tinyengine-detection,scratch,53,scratch paso 77 CONV_2D #0,23360,77,77,23360,0
+tinyengine-detection,scratch,54,scratch paso 78 CONV_2D #0,3952,78,78,3952,0
