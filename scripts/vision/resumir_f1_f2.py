@@ -3,7 +3,7 @@
 Uso:
     python scripts/vision/resumir_f1_f2.py
 
-Lee results/mcu-arena-tflm-esp32s3/f1/registros/<config>__arranque<k>.txt y
+Lee results/runtime/mcu-arena-tflm-esp32s3/f1/registros/<config>__arranque<k>.txt y
 f2/registros/<orden>-<config>__arranque<k>.txt. Cada archivo es la captura
 íntegra de un arranque (espflash monitor reinicia el chip al abrir el puerto).
 Escribe:
@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-RES = RAIZ / "results/mcu-arena-tflm-esp32s3"
+RES = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3"
 LINEA = re.compile(r"^NY,1,([A-Z_]+),(.*)$")
 
 

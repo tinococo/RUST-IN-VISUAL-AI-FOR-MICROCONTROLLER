@@ -2,17 +2,17 @@
 
 Uso (cualquier Python 3 con la biblioteca estándar):
     python -I scripts/vision/ciclos_por_capa_placa.py \
-        --operadores results/fase1-3chan-placa/operadores.csv \
-        --rutas results/kernels-esp-nn/rutas-por-capa.csv \
-        --rutas results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv \
-        --salida results/fase1-3chan-placa
+        --operadores results/fases/fase1/fase1-3chan-placa/operadores.csv \
+        --rutas results/runtime/kernels-esp-nn/rutas-por-capa.csv \
+        --rutas results/fases/fase1/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv \
+        --salida results/fases/fase1/fase1-3chan-placa
 
 Une el perfil por operador medido en la placa (mediana en caliente, `ciclos_mediana`)
 con el despacho estático del PR #61 (`rutas-por-capa.csv`: ruta, clase y fracción de
 MAC en C escalar por capa). El índice del perfil es `paso - 1`; la unión se comprueba
 operador a operador y se aborta ante cualquier desajuste.
 
-`results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` (ColabNAS y Wake Vision de la
+`results/fases/fase1/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` (ColabNAS y Wake Vision de la
 comunidad) está en el PR #76. Sin ese archivo, esos modelos se omiten y se avisa.
 
 Escribe:

@@ -26,7 +26,7 @@ El ejemplo del diario, `4e59 0111 0000 c7d3 1800`, llegó como `2120 0000 0000 0
 - `21 20 00 00 00 00 07 00` es exactamente un paquete SETUP de la clase CDC: `bmRequestType = 0x21`, `bRequest = 0x20` (`SET_LINE_CODING`), `wValue = 0`, `wIndex = 0` y `wLength = 7`.
 - `5f d2` es su CRC16-USB: `crc16_usb(21 20 00 00 00 00 07 00) = 0xD25F`, que se transmite en orden little-endian.
 
-**Método.** Se tomó la salida original completa del diagnóstico de la etapa 1, de 2867 líneas, guardada a las 14:09 UTC en un archivo de resultados de la sesión de 3chan. En cada prefijo de 12 B que el dispositivo había tomado por consola, `clasificar_prefijo` (`lab/neuroyams_lab/experimento_usb.py`) busca un paquete DATA de USB completo: k bytes seguidos de su CRC16, con k ≤ 10, a partir del desplazamiento 0, 1 o 2. Los resultados están en `results/neuroyams-lab/2026-12-06-causa-usb/etapa1-prefijos-alterados.csv`.
+**Método.** Se tomó la salida original completa del diagnóstico de la etapa 1, de 2867 líneas, guardada a las 14:09 UTC en un archivo de resultados de la sesión de 3chan. En cada prefijo de 12 B que el dispositivo había tomado por consola, `clasificar_prefijo` (`lab/neuroyams_lab/experimento_usb.py`) busca un paquete DATA de USB completo: k bytes seguidos de su CRC16, con k ≤ 10, a partir del desplazamiento 0, 1 o 2. Los resultados están en `results/laboratorio/neuroyams-lab/2026-12-06-causa-usb/etapa1-prefijos-alterados.csv`.
 
 | Paquete reconocido al inicio del prefijo alterado | Muestras |
 |---|---:|
@@ -81,7 +81,7 @@ Las dos implementaciones leen la FIFO igual, byte a byte mientras `serial_out_ep
     - con esp-hal, entre 744 y 786 kB/s;
     - con ESP-IDF, entre 739 y 814 kB/s.
 
-Evidencia: `results/neuroyams-lab/2026-12-06-causa-usb/{esp-hal,idf}/` (`rafagas.csv`, `resumen.csv`, `manifiesto.json`).
+Evidencia: `results/laboratorio/neuroyams-lab/2026-12-06-causa-usb/{esp-hal,idf}/` (`rafagas.csv`, `resumen.csv`, `manifiesto.json`).
 
 ## 4. Interpretación
 

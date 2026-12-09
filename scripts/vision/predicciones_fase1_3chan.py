@@ -11,19 +11,19 @@ Se escribe ANTES de medir, como exige el protocolo del PR #71. Une, por modelo:
 
 Los modelos mbv2-w035-r144, mobilenetv2-wv y nanou-* ya estaban en los CSV de
 main. ColabNAS y Wake Vision (comunidad) se calcularon con los mismos scripts y la
-opción --modelos, en results/fase1-3chan/.
+opción --modelos, en results/fases/fase1/fase1-3chan/.
 
 No predice latencias: el despacho es una lectura estática del código y no da
 ciclos. La única predicción de tiempo es ordinal (véase la columna nota).
 
-Salida: results/fase1-3chan/predicciones-placa.csv
+Salida: results/fases/fase1/fase1-3chan/predicciones-placa.csv
 """
 import csv
 from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-F1 = RAIZ / "results/fase1-3chan"
+F1 = RAIZ / "results/fases/fase1/fase1-3chan"
 DESTINO = F1 / "predicciones-placa.csv"
 # Arena estática del firmware de medición (firmware/tflm-esp-nn-arena, NY_ARENA_BYTES).
 ARENA_ESTATICA_B = 245760
@@ -84,7 +84,7 @@ def principal():
             frac_MAC_mixto=round(por_clase.get("mixto SIMD + C escalar", 0.0), 3),
             frac_MAC_C_generico=round(por_clase.get("C genérico", 0.0), 3),
             frac_MAC_C_escalar=round(frac_esc, 3),
-            fuente=("main: #59, #64 y #61" if m in MAIN else "results/fase1-3chan (mismos scripts, --modelos)"),
+            fuente=("main: #59, #64 y #61" if m in MAIN else "results/fases/fase1/fase1-3chan (mismos scripts, --modelos)"),
             nota=("predicción al byte de requisito_final_B, head 64K, cola y arena mínima; ordinal: a igual "
                   "MAC, más frac_MAC_C_escalar implica menos MAC por ciclo; sin predicción de ciclos absolutos"),
         ))

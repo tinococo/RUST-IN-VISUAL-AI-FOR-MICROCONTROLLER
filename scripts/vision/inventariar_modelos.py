@@ -1,6 +1,6 @@
 """Inventario físico de modelos de NEUROYAMS.
 
-Lee el registro curado (results/inventario-modelos/registro.csv), localiza cada
+Lee el registro curado (results/modelos/inventario-modelos/registro.csv), localiza cada
 archivo bajo la raíz del laboratorio y comprueba su contenido real: tamaño,
 SHA-256 recalculado, firma binaria (TFLite «TFL3», ONNX protobuf o puntero Git
 LFS), dtypes y formas de entrada/salida, dtypes internos y tipo de cuantización
@@ -8,9 +8,9 @@ de los pesos. Contrasta el SHA-256 con procedencia.csv del PR #48 cuando existe.
 
 Uso (entorno .reverse-venv, que contiene `tflite` y `onnx`):
     python -I scripts/vision/inventariar_modelos.py --lab D:/investigacion/NEUROYAMS-LAB \
-        --registro results/inventario-modelos/registro.csv \
+        --registro results/modelos/inventario-modelos/registro.csv \
         --pr48 <evidencia>/results/tinyai-tflite/procedencia.csv \
-        --salida results/inventario-modelos/manifiesto.csv
+        --salida results/modelos/inventario-modelos/manifiesto.csv
 """
 import argparse
 import collections

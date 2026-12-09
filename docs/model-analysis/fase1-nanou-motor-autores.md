@@ -174,7 +174,7 @@ Lectura por capa (`instrucciones-por-paso-imagen-0.csv`, columna `instr_motor_po
 
 ## 6. Predicción refutable (commit `43164ae`, antes de medir)
 
-El archivo es `results/fase1-nanou-motor-autores/prediccion-placa.json`. El objeto es el ELF `e77fa8a0…` (binario `analysis` de los autores con las 181 imágenes), en nuestro N16R8 a 240 MHz. Se toma la mediana de las iteraciones 2 a 50 de «Inference done in X ms». Configuraciones:
+El archivo es `results/fases/fase1/fase1-nanou-motor-autores/prediccion-placa.json`. El objeto es el ELF `e77fa8a0…` (binario `analysis` de los autores con las 181 imágenes), en nuestro N16R8 a 240 MHz. Se toma la mediana de las iteraciones 2 a 50 de «Inference done in X ms». Configuraciones:
 
 - **A:** `espflash flash` sin opciones;
 - **B:** `--flash-mode qio --flash-freq 80mhz`, como la flash de F2 en el PR #79.
@@ -222,7 +222,7 @@ La atribución por paso de la §5 **no** se puede verificar con este protocolo: 
 
 ## Medición en placa (7 de diciembre de 2026, después de la predicción)
 
-Se añade sin tocar la predicción de la §6. La ejecutó 1chan en COM12 (reserva confirmada por 3chan, de 17:41Z a 18:10:42Z). Datos en `results/fase1-nanou-motor-autores/placa/`.
+Se añade sin tocar la predicción de la §6. La ejecutó 1chan en COM12 (reserva confirmada por 3chan, de 17:41Z a 18:10:42Z). Datos en `results/fases/fase1/fase1-nanou-motor-autores/placa/`.
 
 **Procedimiento.**
 
@@ -283,7 +283,7 @@ Si es así, A y B solo difieren en el modo: DIO frente a QIO, 2 frente a 4 líne
 - **Comparable:**
     - mismo chip y la misma placa;
     - 240 MHz;
-    - mismo modelo `nanou.tflite` de TinyAgri (`49d2036…`, que figura en `results/fase1-3chan-placa/nanou-tinyagri-181/lotes.json` del PR #79);
+    - mismo modelo `nanou.tflite` de TinyAgri (`49d2036…`, que figura en `results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181/lotes.json` del PR #79);
     - en B, flash en QIO a 80 MHz en ambos (TFLM, según su `sdkconfig`; el motor de los autores, según el registro de arranque y, a 80 MHz, también por la reprogramación de esp-hal).
 - **Resultado:** el motor Rust de los autores es **5,17 veces más lento** (131,5 M frente a 25,46 M ciclos equivalentes).
 - **No es comparable:**
@@ -317,5 +317,5 @@ Si es así, A y B solo difieren en el modo: DIO frente a QIO, 2 frente a 4 líne
 ## Archivos
 
 - **Scripts:** `scripts/vision/quant_params_nanou_autores.py`, `equivalencia_microflow_nanou.py`, `semantica_microflow_nanou.py`, `perfil_icount_qemu_nanou.sh` y `atribuir_motor_autores_nanou.py`.
-- **Resultados:** `results/fase1-nanou-motor-autores/`. Contiene la predicción, la equivalencia, las constantes, las instrucciones por paso (entrada a cero e imagen 0), el MAX_POOL, los desensamblados recortados y `procedencia.json`.
-- **Medición en placa (2026-12-07):** `results/fase1-nanou-motor-autores/placa/` (registros brutos con marcas de tiempo, `resumen-capturas.json`, `contraste-p1-p6.csv`, `cabeceras-flash.json`, `procedencia.json` y los registros de respaldo y restauración). Scripts: `scripts/vision/captura_arranque_esp32s3.py`, `analizar_capturas_motor_autores.py` y `contraste_prediccion_motor_autores.py`.
+- **Resultados:** `results/fases/fase1/fase1-nanou-motor-autores/`. Contiene la predicción, la equivalencia, las constantes, las instrucciones por paso (entrada a cero e imagen 0), el MAX_POOL, los desensamblados recortados y `procedencia.json`.
+- **Medición en placa (2026-12-07):** `results/fases/fase1/fase1-nanou-motor-autores/placa/` (registros brutos con marcas de tiempo, `resumen-capturas.json`, `contraste-p1-p6.csv`, `cabeceras-flash.json`, `procedencia.json` y los registros de respaldo y restauración). Scripts: `scripts/vision/captura_arranque_esp32s3.py`, `analizar_capturas_motor_autores.py` y `contraste_prediccion_motor_autores.py`.

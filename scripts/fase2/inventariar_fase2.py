@@ -2,7 +2,7 @@
 
 Uso (en D:/investigacion/NEUROYAMS-LAB/.tflite-venv, TensorFlow 2.15.1):
     python -I scripts/fase2/inventariar_fase2.py --lab D:/investigacion/NEUROYAMS-LAB \
-        --salida results/fase2/inventario
+        --salida results/fases/fase2/inventario
 
 Lee los tres .tflite de la Fase II (rutas y SHA-256 de lab/modelos/*.json, rama
 infraestructura/neuroyams-lab-modelos-a) y escribe:

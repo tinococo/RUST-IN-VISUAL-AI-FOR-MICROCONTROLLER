@@ -31,8 +31,8 @@ date: 2026-12-05
 
 ## Evidencia
 
-- `results/universo-arquitecturas/arquitecturas-por-paper.csv` (47 filas).
-- `results/universo-arquitecturas/clasificacion-modelos-locales.csv` (42 artefactos).
+- `results/modelos/universo-arquitecturas/arquitecturas-por-paper.csv` (47 filas).
+- `results/modelos/universo-arquitecturas/clasificacion-modelos-locales.csv` (42 artefactos).
 - `scripts/literature/universo_arquitecturas.py`, que regenera los CSV y la tabla.
 
 ## Limitaciones

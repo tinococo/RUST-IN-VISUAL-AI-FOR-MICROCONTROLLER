@@ -88,7 +88,7 @@ def main():
         entradas.append(f"@{tipo}{{{clave},\n{cuerpo}\n}}")
     with open(a.salida, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("% Generado por scripts/literature/generar_bib.py a partir de\n"
-                 "% results/bibliografia-verificacion/verificacion.csv. No editar a mano.\n\n")
+                 "% results/referencias/bibliografia-verificacion/verificacion.csv. No editar a mano.\n\n")
         fh.write("\n\n".join(entradas) + "\n")
     print(len(entradas), "entradas")
 

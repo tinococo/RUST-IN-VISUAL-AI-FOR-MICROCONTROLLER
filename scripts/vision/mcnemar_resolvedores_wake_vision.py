@@ -2,7 +2,7 @@
 
 Uso (cualquier Python 3, biblioteca estándar):
     python -I scripts/vision/mcnemar_resolvedores_wake_vision.py \
-        --resultados results/fase1-3chan/exactitud-wake-vision-builtin-ref
+        --resultados results/fases/fase1/fase1-3chan/exactitud-wake-vision-builtin-ref
 
 Lee `exactitud.csv` y `resolvedores.csv` de `evaluar_wake_vision.py --resolvedores` y escribe
 `mcnemar.csv`. Por modelo y protocolo da la exactitud con cada resolvedor, su diferencia

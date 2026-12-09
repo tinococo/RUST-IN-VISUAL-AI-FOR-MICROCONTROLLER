@@ -4,7 +4,7 @@ Uso (Python 3 de la biblioteca estándar; requiere `cargo +esp` y el binutils de
     python -I scripts/fase2/probar_asm_pie.py \
         --esp-nn D:/investigacion/NEUROYAMS-LAB/upstream/esp-nn \
         --binutils C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin \
-        --trabajo <directorio temporal> --salida results/fase2/toolchain/asm-pie.json
+        --trabajo <directorio temporal> --salida results/fases/fase2/toolchain/asm-pie.json
 
 1. Extrae de los .S de ESP-NN una línea de ejemplo por cada mnemónico `ee.*` y añade los cinco
    que solo aparecen en ensamblador en línea de los .c (con operandos de registro fijos).

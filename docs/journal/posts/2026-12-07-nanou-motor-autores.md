@@ -26,7 +26,7 @@ date: 2026-12-07
 - **Predicción refutable.** Se registró en el commit `43164ae`, antes de medir. P1: 523-639 ms tal cual. P2: entre 60 y 140 ms menos con la flash QIO a 80 MHz. P3-P6 cubren la dispersión, la pila, la cota frente a TFLM y el CPI.
 - **`MAX_POOL_2D` de ESP-NN.** Cuesta de 18 a 40 instrucciones de la hoja SIMD por píxel y de 5,7 a 7,9 ciclos por elemento en la placa. Suma el 0,21 % de `Invoke()`, coherente con el perfil `56868ce`.
 
-**Comandos.** Están en `results/fase1-nanou-motor-autores/procedencia.json`.
+**Comandos.** Están en `results/fases/fase1/fase1-nanou-motor-autores/procedencia.json`.
 
 **Decisiones.**
 

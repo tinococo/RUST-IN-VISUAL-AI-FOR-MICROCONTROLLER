@@ -13,7 +13,7 @@ Uso (.tflite-venv):
     python -I scripts/vision/comparar_mascaras_tract.py --binario <comparar_intermedios_tflite.exe>
         --tensores <dir de evaluar_nanou_tinyagri.py> --datos <dir con test/mask>
         --modelo nombre=ruta.tflite=<indice.json de referencia> [...] --trabajo <dir temporal>
-        --salida results/fase1-nanou
+        --salida results/fases/fase1/fase1-nanou
 """
 
 import argparse

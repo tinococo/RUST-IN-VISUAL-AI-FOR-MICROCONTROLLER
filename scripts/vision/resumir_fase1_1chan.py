@@ -1,16 +1,16 @@
 """Resume los registros NY,1 de la Fase I de 1chan (Issue #18) en CSV.
 
 Uso:
-    python scripts/vision/resumir_fase1_1chan.py [--resultados results/fase1-3chan-placa]
+    python scripts/vision/resumir_fase1_1chan.py [--resultados results/fases/fase1/fase1-3chan-placa]
 
---resultados elige la carpeta (por defecto results/mcu-fase1-1chan). 3chan lo
-usa con results/fase1-3chan-placa, que tiene la misma estructura.
+--resultados elige la carpeta (por defecto results/fases/fase1/mcu-fase1-1chan). 3chan lo
+usa con results/fases/fase1/fase1-3chan-placa, que tiene la misma estructura.
     python scripts/vision/resumir_fase1_1chan.py
 
-Lee results/mcu-fase1-1chan/registros/<configuracion>__arranque<k>.txt (captura
+Lee results/fases/fase1/mcu-fase1-1chan/registros/<configuracion>__arranque<k>.txt (captura
 íntegra de un arranque con herramientas/capturar_arranque.py) y
-results/mcu-fase1-1chan/predicciones.csv (fijado antes de medir). Escribe en
-results/mcu-fase1-1chan/:
+results/fases/fase1/mcu-fase1-1chan/predicciones.csv (fijado antes de medir). Escribe en
+results/fases/fase1/mcu-fase1-1chan/:
 - arena-contraste.csv: por configuración y modelo, la arena medida (valores
   únicos en todos los ciclos completos) frente a los PR #59 y #64, con las
   diferencias en B (medido − predicho).
@@ -31,7 +31,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-RES = RAIZ / "results/mcu-fase1-1chan"
+RES = RAIZ / "results/fases/fase1/mcu-fase1-1chan"
 LINEA = re.compile(r"NY,1,([A-Z_]+),(.*)$")
 NOMBRE = re.compile(r"^(?P<config>.+)__arranque(?P<k>\d+)")
 
@@ -194,7 +194,7 @@ def main():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--resultados", default="results/mcu-fase1-1chan",
+    ap.add_argument("--resultados", default="results/fases/fase1/mcu-fase1-1chan",
                     help="carpeta con predicciones.csv y registros/, relativa a la raíz del repositorio")
     RES = RAIZ / ap.parse_args().resultados
     main()

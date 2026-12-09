@@ -10,7 +10,7 @@ date: 2026-12-04
 
 ## Qué hizo cada agente
 
-- **Astra:** `src/bin/{perfil_runtime,memoria_runtime,validar_intermedios,medir_paneles}.rs`, los scripts `comparar_grafo_tract.py`, `contrastar_intermedios.py` y `perfilar_ort.py`, y toda la evidencia de `results/runtime-v8/{tract,onnx,memoria,kernels}`. También las tres compilaciones de Cargo y `informar.py`.
+- **Astra:** `src/bin/{perfil_runtime,memoria_runtime,validar_intermedios,medir_paneles}.rs`, los scripts `comparar_grafo_tract.py`, `contrastar_intermedios.py` y `perfilar_ort.py`, y toda la evidencia de `results/runtime/runtime-v8/{tract,onnx,memoria,kernels}`. También las tres compilaciones de Cargo y `informar.py`.
 - **Claude Code:** la auditoría de la evidencia y `informar.py`, que verificó sus invariantes (300 latencias por motor, 128 validaciones intermedias y una suma de clases de memoria que reproduce el pico). Además, `compilacion/comparar_pe.py`, `memoria/vivos_en_pico.py`, `compilacion/sanear_logs.py`, esta entrada y la página de análisis.
 
 ## Explicación técnica en Rust
@@ -23,14 +23,14 @@ date: 2026-12-04
 
 ```powershell
 $py = '../.reverse-venv/Scripts/python.exe'
-& $py -I results/runtime-v8/compilacion/comparar_pe.py ../tinyissimo-tract/target/release/tinyissimo-tract.exe "$env:TEMP/neuroyams-runtime-historico/release/tinyissimo-tract.exe" results/runtime-v8/compilacion/comparacion-pe.txt
-python -I results/runtime-v8/memoria/vivos_en_pico.py > results/runtime-v8/memoria/vivos_en_pico.txt
-python -I results/runtime-v8/compilacion/sanear_logs.py
-& $py -I results/runtime-v8/informar.py
+& $py -I results/runtime/runtime-v8/compilacion/comparar_pe.py ../tinyissimo-tract/target/release/tinyissimo-tract.exe "$env:TEMP/neuroyams-runtime-historico/release/tinyissimo-tract.exe" results/runtime/runtime-v8/compilacion/comparacion-pe.txt
+python -I results/runtime/runtime-v8/memoria/vivos_en_pico.py > results/runtime/runtime-v8/memoria/vivos_en_pico.txt
+python -I results/runtime/runtime-v8/compilacion/sanear_logs.py
+& $py -I results/runtime/runtime-v8/informar.py
 & "$env:TEMP/neuroyams-mkdocs-v8/Scripts/python.exe" -m mkdocs build --strict --site-dir "$env:TEMP/neuroyams-site-runtime"
 ```
 
-Las mediciones de Astra se reproducen con los comandos de `results/runtime-v8/memoria/LEEME.md` y `results/runtime-v8/kernels/metodo.md`.
+Las mediciones de Astra se reproducen con los comandos de `results/runtime/runtime-v8/memoria/LEEME.md` y `results/runtime/runtime-v8/kernels/metodo.md`.
 
 ## Decisiones
 

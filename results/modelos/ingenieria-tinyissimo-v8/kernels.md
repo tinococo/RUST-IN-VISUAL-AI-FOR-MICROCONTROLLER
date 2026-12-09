@@ -31,7 +31,7 @@ No se localizó un ELF de TinyissimoYOLO V8 para Xtensa LX7 en los directorios d
 ## Reproducción en PowerShell desde la raíz
 
 ~~~powershell
-python scripts/vision/simbolos_tract_v8.py ../tinyissimo-tract/target/release results/ingenieria-tinyissimo-v8/simbolos-x64.csv
+python scripts/vision/simbolos_tract_v8.py ../tinyissimo-tract/target/release results/modelos/ingenieria-tinyissimo-v8/simbolos-x64.csv
 ./scripts/vision/observar_kernels_v8.ps1 -Lldb 'C:/Program Files/JetBrains/CLion 2026.2.1/bin/lldb/win/x64/bin/lldb.exe'
 dumpbin /nologo /disasm:nobytes /range:0x140c77b80,0x140c78aaf ../tinyissimo-tract/target/release/tinyissimo-tract.exe
 ~~~

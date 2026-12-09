@@ -1,5 +1,7 @@
 # Selección de datasets — Issue #11
 
+Esta matriz conserva el anexo D1–D7 confirmado por el usuario. Describe candidatos y protocolos propuestos; no afirma que todos se hayan descargado ni evaluado. El estado real de uso está en [`uso.md`](uso.md). Los datasets no se agregan a las referencias bibliográficas como si fueran papers independientes.
+
 Registro del anexo D1–D7 confirmado por el usuario. Se conserva el conjunto completo; los experimentos concretos y la selección de arquitecturas requieren revisión del equipo. Los datasets no se agregan a las 40 referencias como si fueran papers independientes.
 
 | ID | Dataset | Tarea | Split y preparación propuestos | Métricas | Derechos |
@@ -14,8 +16,8 @@ Registro del anexo D1–D7 confirmado por el usuario. Se conserva el conjunto co
 
 ## Orden propuesto
 
-1. D6 BloodMNIST: primera prueba de ingeniería con imágenes pequeñas, sin cámara. Entrenar un clasificador lineal cuantizado; no es un modelo final ni diagnóstico clínico.
-2. D1/D2: primera tarea de visión general, utilizando un modelo de presencia de personas y comparando runtimes con exactamente los mismos pesos e inputs. D1 ofrece modelos preentrenados en su Model Zoo; comprobar operadores, pesos, licencias y preprocesamiento.
+1. D6 BloodMNIST: la prueba de ingeniería con imágenes pequeñas ya se realizó usando train, validation y fixtures; no es un modelo final ni diagnóstico clínico. El protocolo de esta tabla sigue sirviendo como referencia, mientras que el alcance realmente usado está en `uso.md`.
+2. D1/D2: tarea de visión general, utilizando un modelo de presencia de personas y comparando runtimes con exactamente los mismos pesos e inputs. D1 ofrece modelos preentrenados en su Model Zoo; comprobar operadores, pesos, licencias y preprocesamiento.
 3. D3: clasificación multiclase general.
 4. D4/D5: detección/segmentación, cuando haya soporte de operadores y postprocesamiento.
 5. D7: análisis de resolución y preprocesamiento; D6 deriva de D7 y no constituye evidencia independiente.

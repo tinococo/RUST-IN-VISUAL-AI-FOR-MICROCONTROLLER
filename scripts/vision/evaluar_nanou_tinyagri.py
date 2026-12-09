@@ -25,7 +25,7 @@ INT8 de cada imagen para comparar otros runtimes (tract) sin repetir el preproce
 Uso (.tflite-venv):
     python -I scripts/vision/evaluar_nanou_tinyagri.py --datos <dir con test/img y test/mask>
         --modelo nanou-tinyagri=<ruta.tflite> [--modelo nanou-botanicgarden=<ruta>]
-        --salida results/fase1-nanou --tensores <dir fuera del repositorio>
+        --salida results/fases/fase1/fase1-nanou --tensores <dir fuera del repositorio>
 """
 
 import argparse

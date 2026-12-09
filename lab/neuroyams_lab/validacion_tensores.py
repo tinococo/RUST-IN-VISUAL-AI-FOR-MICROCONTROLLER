@@ -6,7 +6,7 @@ Uso (PowerShell, desde lab/):
     ... --motor-host --salida <dir>      (ensayo en seco: BUILTIN_REF en el host, sin placa)
 
 Fuentes de tensores:
-1. Wake Vision y ColabNAS: `results/fase1-3chan-placa/tensores/<modelo>/<caso>/` con
+1. Wake Vision y ColabNAS: `results/fases/fase1/fase1-3chan-placa/tensores/<modelo>/<caso>/` con
    `entrada.bin`, `salida_tflite.bin` y `formato.json`; los SHA-256 de `SHA256SUMS` se
    comprueban antes de usar cada archivo.
 2. Nano-U TinyAgri (opcional): un subdirectorio por imagen con `entrada.bin` y
@@ -34,7 +34,7 @@ from .motores import MotorDispositivo, MotorTFLiteHost
 from .transporte import TransporteSerie
 from .validacion_modelos import MOTOR, REPO, _csv, _git
 
-DIR_TENSORES = REPO / "results/fase1-3chan-placa/tensores"
+DIR_TENSORES = REPO / "results/fases/fase1/fase1-3chan-placa/tensores"
 MODELOS_TENSORES = ["colabnas-k2-c3", "colabnas-k4-c5", "colabnas-k8-c5", "wv-anas-benalla",
                     "wv-apighetti", "wv-benx13", "wv-mohammad-hallaq", "wv-samy", "wv-ymac"]
 MODELOS_NANOU = ["nanou-tinyagri"]

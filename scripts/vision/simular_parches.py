@@ -35,7 +35,7 @@ Modelo (todas las cifras son de planificación en host, no mediciones en un MCU)
   con el reparto exacto (cómputo redundante del halo) y con el uniforme de TinyEngine.
 
 Prueba de regresión: sin parches (split = 0) debe reproducir pico_logico_B y
-pico_convencion_tinyengine_B de results/tinyai-tflite-auditado/comparacion.csv.
+pico_convencion_tinyengine_B de results/modelos/tinyai-tflite-auditado/comparacion.csv.
 
 Uso (entorno .tflite-venv, TensorFlow 2.15), desde la raíz del repositorio:
     python -I scripts/vision/simular_parches.py regresion --comparacion <csv> --raiz <raíz NEUROYAMS-LAB> --manifiesto <csv> --salida <dir>

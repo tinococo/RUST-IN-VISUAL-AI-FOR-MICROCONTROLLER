@@ -11,7 +11,7 @@ date: 2026-12-06
 **Archivos.**
 
 - `scripts/vision/reconstruir_faltantes.py`: nueva función `filas_6_2_16` y generadores de MobileNetV1 y MobileNetV2.
-- `results/reconstruccion-arquitecturas/faltantes.csv`: 125 filas nuevas al final. Las 39 anteriores son idénticas, comprobado por prefijo.
+- `results/modelos/reconstruccion-arquitecturas/faltantes.csv`: 125 filas nuevas al final. Las 39 anteriores son idénticas, comprobado por prefijo.
 - `scripts/literature/universo_arquitecturas.py`, más su CSV y su tabla regenerados.
 - `docs/model-analysis/universo-arquitecturas.md` y `reconstruccion-arquitecturas-directas.md`.
 
@@ -21,7 +21,7 @@ date: 2026-12-06
 2. #2: texto de Europe PMC (`literatura/texto-europepmc/02-PMC11945263.xml`). La Figura 12 se descargó del CDN de PMC al directorio temporal, sin copiarla al repositorio.
 3. Catálogo de MobileNetV1 de la documentación de Edge Impulse, consultado el 2026-12-06.
 4. Frase de la cabeza de YOLOv2 leída en el PDF de arXiv 1612.08242.
-5. `python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas`
+5. `python -I scripts/vision/reconstruir_faltantes.py --salida results/modelos/reconstruccion-arquitecturas`
 6. `python -I scripts/literature/universo_arquitecturas.py`
 
 **Resultados.**

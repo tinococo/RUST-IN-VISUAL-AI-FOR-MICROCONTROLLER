@@ -85,7 +85,7 @@ Pruebas: `pytest` (82), `cargo test` en `protocolo` y `nucleo` (7 de sesión), y
 - **Invoke:** a menos del 0,6 % de sus medianas.
 - **Enlace:** 0 errores de CRC, 0 pérdidas y 0 reintentos.
 
-Detalle completo y evidencia: [Inferencia física con TFLM y ESP-NN](../../lab/tflm-esp32s3.md) y `results/neuroyams-lab/2026-12-06-tflm-esp32s3/`.
+Detalle completo y evidencia: [Inferencia física con TFLM y ESP-NN](../../lab/tflm-esp32s3.md) y `results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/`.
 
 ## Coordinación de la placa
 

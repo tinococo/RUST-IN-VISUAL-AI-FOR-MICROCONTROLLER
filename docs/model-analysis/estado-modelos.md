@@ -1,6 +1,6 @@
 # Estado de los modelos
 
-**Fecha:** 4 de diciembre de 2026. **Generado por:** `scripts/vision/estado_modelos.py`. **Datos:** `results/inventario-modelos/estado-modelos.csv`.
+**Fecha:** 4 de diciembre de 2026. **Generado por:** `scripts/vision/estado_modelos.py`. **Datos:** `results/modelos/inventario-modelos/estado-modelos.csv`.
 
 **[Abrir la matriz interactiva por modelo](../dashboards/estado-modelos.html)**: se puede filtrar por familia y por estado, y al pasar el cursor por una celda se ve su evidencia.
 

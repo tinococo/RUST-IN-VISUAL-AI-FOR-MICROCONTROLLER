@@ -9,15 +9,15 @@ Entradas:
   ejecutadas en el emulador, no ciclos de la placa.
 - `--modelo`: el .tflite (para la forma y los MAC de cada operador; paso k = operador k-1).
 - `--ciclos-capa` y `--operadores`: perfiles de la placa del PR #79
-  (`56868ce:results/fase1-3chan-placa/ciclos-por-capa.csv` y
-  `e43f226:results/fase1-3chan-placa/operadores.csv`), TFLM + ESP-NN a 240 MHz.
+  (`56868ce:results/fases/fase1/fase1-3chan-placa/ciclos-por-capa.csv` y
+  `e43f226:results/fases/fase1/fase1-3chan-placa/operadores.csv`), TFLM + ESP-NN a 240 MHz.
 
 Salida: CSV por paso y JSON con los agregados por familia.
 
 Uso:
     ../.tflite-venv/Scripts/python.exe -I scripts/vision/atribuir_motor_autores_nanou.py \
         --icount <gdb-icount.log> --modelo <tflite> --ciclos-capa <csv> --operadores <csv> \
-        --salida results/fase1-nanou-motor-autores --sufijo entrada-cero
+        --salida results/fases/fase1/fase1-nanou-motor-autores --sufijo entrada-cero
 """
 import argparse
 import csv

@@ -72,7 +72,7 @@ def ejecutar(variante, upstream, entrada, artefactos, destino):
         tabla.writeheader()
         tabla.writerows(bloques)
     raiz = Path(__file__).resolve().parents[2]
-    subprocess.run([sys.executable, str(raiz / "results/ingenieria-tinyissimo-v8/analizar_grafo.py"),
+    subprocess.run([sys.executable, str(raiz / "results/modelos/ingenieria-tinyissimo-v8/analizar_grafo.py"),
                     str(ruta_modelo), str(carpeta), "--salida", str(out), "--nombre",
                     f"TinyissimoYOLO {variante.upper()}"], check=True)
     resumen = json.loads((out / "resumen.json").read_text(encoding="utf-8"))

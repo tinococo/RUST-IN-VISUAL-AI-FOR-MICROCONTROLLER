@@ -54,15 +54,15 @@ Todas las entradas son int8 pseudoaleatorias de rango completo, generadas con `n
 
 | Modelo | Entrada | Referencia |
 |---|---|---|
-| `mcunet-in0` | `results/tinyai-tflite-auditado/mcunet-in0/fixtures` (1×48×48×3) | TFLite en host sobre el modelo original. `scripts/vision/fixtures_mcu_arena.py` la regenera y coincide byte a byte |
-| `micronets-vww2-oficial` | `results/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures` (1×50×50×1) | Igual que la anterior |
-| `person-detect-tflm` | `results/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures` (1×96×96×1), nueva | **Referencia 1:** TFLite en host sobre una *copia reparada*. **Referencia 2:** el modelo original con ESP-NN en ANSI C en QEMU (§4) |
+| `mcunet-in0` | `results/modelos/tinyai-tflite-auditado/mcunet-in0/fixtures` (1×48×48×3) | TFLite en host sobre el modelo original. `scripts/vision/fixtures_mcu_arena.py` la regenera y coincide byte a byte |
+| `micronets-vww2-oficial` | `results/modelos/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures` (1×50×50×1) | Igual que la anterior |
+| `person-detect-tflm` | `results/runtime/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures` (1×96×96×1), nueva | **Referencia 1:** TFLite en host sobre una *copia reparada*. **Referencia 2:** el modelo original con ESP-NN en ANSI C en QEMU (§4) |
 
 El `person_detect.tflite` original (SHA-256 `808cfdfc…`) no carga en `tf.lite.Interpreter` 2.15.1. Devuelve el error literal `quantized_dimension must be in range [0, 1). Was 3`, que afecta a los tensores 33, 36, 40, …, 84. Son 14 sesgos INT32 1-D con una escala por elemento (cuantización por canal) y `quantized_dimension=3`, una dimensión que no existe en un tensor 1-D. Para la referencia 1 se repara una copia temporal igual que el script previo `scripts/vision/prepare_person_detect.py`: ese campo pasa a 0 y el resultado tiene SHA-256 `77cac99d…`. Las escalas y los datos no cambian. **El firmware embebe el modelo original sin reparar.** Como la reparación toca el modelo, se añade la referencia 2, que no lo modifica.
 
 ## 3. QEMU con ESP-NN optimizado: asignación exacta e instrucción PIE no emulada
 
-Registro íntegro: `results/mcu-arena-tflm-esp32s3/registros/qemu-espnn__2026-12-06.txt`.
+Registro íntegro: `results/runtime/mcu-arena-tflm-esp32s3/registros/qemu-espnn__2026-12-06.txt`.
 
 **Asignación (emulación).** La parte 1 termina para los tres modelos. Las cuatro magnitudes coinciden **al byte** con las predicciones:
 
@@ -91,7 +91,7 @@ La instrucción anterior, `ee.zero.q q7` (`:323`), sí se ejecutó. Esta instruc
 
 ## 4. QEMU con ESP-NN en ANSI C: separación entre fallo del emulador y defecto del firmware
 
-Registro íntegro: `results/mcu-arena-tflm-esp32s3/registros/qemu-ansi-c__2026-12-06.txt`, con 2 ciclos completos.
+Registro íntegro: `results/runtime/mcu-arena-tflm-esp32s3/registros/qemu-ansi-c__2026-12-06.txt`, con 2 ciclos completos.
 
 Con `CONFIG_NN_ANSI_C=y`, el mismo firmware completa los dos ciclos (`FIN … modelos_ok=3,errores=0`) sin excepciones. En los tres modelos y en los dos ciclos, la salida de `MicroInterpreter`, la de `RecordingMicroInterpreter` y la obtenida con la arena mínima son **idénticas byte a byte** a la referencia de host (`max_abs_dif=0`):
 
@@ -142,7 +142,7 @@ NY,<versión>,<TIPO>,clave=valor,clave=valor,...
 
 Los tipos `CASO` y `LOTE`, y las claves añadidas al final de otros tipos, no cambian la versión del formato (los lectores ignoran los tipos y las claves que no conocen). La única excepción de significado es `OP.ciclos`, que pasa de una invocación a una mediana: el lector debe distinguirlo por la presencia de `invocaciones` en la misma línea.
 
-`scripts/vision/contrastar_mcu_arena.py` es el lector de referencia del PR #68 y `scripts/vision/resumir_f1_f2.py` el de F1 y F2. Lee los archivos `results/mcu-arena-tflm-esp32s3/registros/<entorno>__<fecha>.txt` y genera los CSV. Para incorporar el formato a NEUROYAMS LAB basta con filtrar las líneas `^NY,1,` y separar los pares `clave=valor`.
+`scripts/vision/contrastar_mcu_arena.py` es el lector de referencia del PR #68 y `scripts/vision/resumir_f1_f2.py` el de F1 y F2. Lee los archivos `results/runtime/mcu-arena-tflm-esp32s3/registros/<entorno>__<fecha>.txt` y genera los CSV. Para incorporar el formato a NEUROYAMS LAB basta con filtrar las líneas `^NY,1,` y separar los pares `clave=valor`.
 
 ## 6. Medición en el ESP32-S3
 
@@ -220,7 +220,7 @@ python firmware/tflm-esp-nn-arena/herramientas/qemu_ejecutar.py --build <dir>/b-
 python scripts/vision/contrastar_mcu_arena.py
 ```
 
-Archivos de resultados en `results/mcu-arena-tflm-esp32s3/`: `registros/`, `arena-contraste.csv`, `asignaciones-contraste.csv`, `equivalencia.csv`, `tiempos.csv`, `operadores.csv`, `fixtures/`, `sdkconfig-efectivo-{espnn,ansi}.txt` y `procedencia.json`. El respaldo de la flash no se publica: solo se registran su tamaño y su SHA-256.
+Archivos de resultados en `results/runtime/mcu-arena-tflm-esp32s3/`: `registros/`, `arena-contraste.csv`, `asignaciones-contraste.csv`, `equivalencia.csv`, `tiempos.csv`, `operadores.csv`, `fixtures/`, `sdkconfig-efectivo-{espnn,ansi}.txt` y `procedencia.json`. El respaldo de la flash no se publica: solo se registran su tamaño y su SHA-256.
 
 ## 9. F1 y F2 (protocolo del PR #71)
 
@@ -230,7 +230,7 @@ Archivos de resultados en `results/mcu-arena-tflm-esp32s3/`: `registros/`, `aren
 
 Cambios respecto al PR #68, commits `69b3f73` y `cb2f3d0`:
 
-- Los lotes de los 32 casos por modelo se embeben con `.incbin` (`NY_LOTES_DIR`). `herramientas/preparar_lotes.py` los prepara fuera del repositorio a partir de `results/protocolo-experimentos-fisicos/tensores` de `6363783`, extraído con `git archive`. Antes comprueba `SHA256SUMS`, el SHA-256 de cada caso contra `casos.csv` y el de cada lote contra `procedencia.json`. Los tres lotes coinciden: `34515e14…`, `ec2b5308…` y `c29e5a25…` en las entradas, y `cd41b413…`, `2973b536…` y `05315a65…` en las salidas.
+- Los lotes de los 32 casos por modelo se embeben con `.incbin` (`NY_LOTES_DIR`). `herramientas/preparar_lotes.py` los prepara fuera del repositorio a partir de `results/protocolos/protocolo-experimentos-fisicos/tensores` de `6363783`, extraído con `git archive`. Antes comprueba `SHA256SUMS`, el SHA-256 de cada caso contra `casos.csv` y el de cada lote contra `procedencia.json`. Los tres lotes coinciden: `34515e14…`, `ec2b5308…` y `c29e5a25…` en las entradas, y `cd41b413…`, `2973b536…` y `05315a65…` en las salidas.
 - F1 recorre los casos con las mismas `CargarEntrada()` y `Comparar()`, primero con la arena normal (245 760 B) y después con la mínima de la fase M. El dispositivo calcula el SHA-256 de la entrada cargada y lo compara con el de `casos.csv`. Los registros son `CASO` y `LOTE`, y `DATOS` solo aparece si hay discrepancia (§5).
 - F2: `NY_INVOCACIONES` es configurable. La fase P perfila todas las invocaciones y da la mediana, el mínimo y el máximo en caliente, con la invocación en frío aparte. La fase A ya no imprime dentro del bucle. Se añade `CABECERA seccion=condiciones`.
 - Con 11 invocaciones, la tabla estática de ciclos por operador desbordaba `dram0_0_seg` por 2488 B. `cb2f3d0` la pasa al heap interno.

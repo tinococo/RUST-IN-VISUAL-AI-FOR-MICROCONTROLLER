@@ -21,7 +21,7 @@
   - #16: barrido de resolución de los MAC de `tinyengine-mcunetv2-large` desde su `capas.csv` (convención de MAC del
     PR #56) y contraste con las Tablas 2 y 3 y con `tinyengine-detection`.
 
-Uso: python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas
+Uso: python -I scripts/vision/reconstruir_faltantes.py --salida results/modelos/reconstruccion-arquitecturas
 """
 import argparse
 import ast
@@ -37,7 +37,7 @@ ETINY = LAB / "upstream/etinynet-aztc"
 CHECKPOINT = ETINY / "0.6662_imagenet_etinynet_477k-294-best.params"
 REPO = Path(__file__).resolve().parents[2]
 CONFIGS = LAB / "upstream/mcunet-release/configs"
-RECON = REPO / "results/reconstruccion-arquitecturas"
+RECON = REPO / "results/modelos/reconstruccion-arquitecturas"
 
 
 def bu_net(filtros=(64, 128, 256, 512, 1024), cuello=1024, cin=3):

@@ -39,4 +39,4 @@ firmware/host-smoke/generated/
 __pycache__/
 
 # Logs originales de Cargo con el PATH local; se publican saneados como .log.gz
-results/runtime-v8/compilacion/cargo-*.log
+results/runtime/runtime-v8/compilacion/cargo-*.log

@@ -106,7 +106,7 @@ El procedimiento entregado realiza 30 warm-up y 300 inferencias por motor, de ma
 
 Speedup Rust = media ONNX / media Rust = 0.2936361254123946. ONNX Runtime resulta aproximadamente 3.4056 veces más rápido en esta configuración; para igualar su media, Tract tendría que reducir su latencia alrededor de 70.64 %. No se ha demostrado una optimización de Rust ni una ventaja de C++ como lenguaje. Los datos se obtuvieron en Windows, no en el MCU. Las inferencias/s calculadas no son FPS de video medidos.
 
-Se incorporan los programas suministrados en firmware/tinyissimo-tract y el exportador en scripts/vision/prepare_tinyissimoyolo.py; son reconstrucciones a partir del código compartido, no copias verificadas del disco del operador. La evidencia textual y el CSV agregado están en `results/ingenieria-tinyissimo-v8/benchmark-2026-12-02/`. No se han recibido las 600 mediciones individuales, Cargo.lock ni hashes de los fixtures; no se inventan.
+Se incorporan los programas suministrados en firmware/tinyissimo-tract y el exportador en scripts/vision/prepare_tinyissimoyolo.py; son reconstrucciones a partir del código compartido, no copias verificadas del disco del operador. La evidencia textual y el CSV agregado están en `results/modelos/ingenieria-tinyissimo-v8/benchmark-2026-12-02/`. No se han recibido las 600 mediciones individuales, Cargo.lock ni hashes de los fixtures; no se inventan.
 
 ## Experimento 2: escalabilidad espacial FP32
 
@@ -121,7 +121,7 @@ Serie independiente del benchmark inicial. El procedimiento crea cuatro copias d
 
 Los MACs son estimaciones basadas en la cifra observada a 128×128 y el área de entrada; los hooks de las cuatro resoluciones requieren sus propios logs para confirmación. Al duplicar el lado de 128 a 256, el área crece 4×, la latencia media de Tract 3.71× y la de ONNX Runtime 3.45×. El modelo descriptivo T(N)≈aN²+b es una hipótesis razonable, no una ley verificada ni una atribución causal a kernels. La ventaja de ONNX Runtime oscila entre 2.82× y 3.31×; no constituye comparación aislada de lenguajes.
 
-Resultados originales resumidos por el operador: `results/ingenieria-tinyissimo-v8/benchmark-2026-12-02/tinyissimoyolo-v8-scaling.txt` y su CSV agregado. Código reconstruido del chat: firmware/tinyissimo-tract/prepare_scaling.py, src/bin/scaling.rs y compare_scaling.py; no se ha ejecutado esta copia independientemente. Los datos representan inferencia host sintética, no FPS reales, detección, cuantización o rendimiento MCU. Próximo paso: profiling y pruebas de optimización controladas con idéntico modelo y entrada, preservando el baseline.
+Resultados originales resumidos por el operador: `results/modelos/ingenieria-tinyissimo-v8/benchmark-2026-12-02/tinyissimoyolo-v8-scaling.txt` y su CSV agregado. Código reconstruido del chat: firmware/tinyissimo-tract/prepare_scaling.py, src/bin/scaling.rs y compare_scaling.py; no se ha ejecutado esta copia independientemente. Los datos representan inferencia host sintética, no FPS reales, detección, cuantización o rendimiento MCU. Próximo paso: profiling y pruebas de optimización controladas con idéntico modelo y entrada, preservando el baseline.
 
 ## Siguiente etapa
 

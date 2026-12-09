@@ -2,10 +2,10 @@
 
 Uso (Python 3, biblioteca estándar):
     python -I scripts/vision/resumir_tinyagri_placa.py \
-        --registro results/fase1-3chan-placa/nanou-tinyagri-181/registros/nanou181__arranque1.txt \
+        --registro results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181/registros/nanou181__arranque1.txt \
         --registro .../nanou181__arranque2.txt \
         --por-imagen <exactitud-tinyagri-por-imagen.csv del PR #80> \
-        --salida results/fase1-3chan-placa/nanou-tinyagri-181
+        --salida results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181
 
 Lee las líneas NY,1 del firmware y contrasta las predicciones P-N1 a P-N4:
 - CASO: por arranque, modelo, arena y repetición, comprueba que la entrada cargada es la

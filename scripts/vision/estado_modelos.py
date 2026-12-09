@@ -59,8 +59,8 @@ def variante(nombre):
 
 
 def reconstruccion(raiz):
-    """Evidencia de results/reconstruccion-arquitecturas: resumen por modelo y cifras publicadas contrastadas."""
-    base = raiz / "results/reconstruccion-arquitecturas"
+    """Evidencia de results/modelos/reconstruccion-arquitecturas: resumen por modelo y cifras publicadas contrastadas."""
+    base = raiz / "results/modelos/reconstruccion-arquitecturas"
     if not (base / "resumen.csv").exists():
         return {}, {}
     res = {r["modelo"]: r for r in csv.DictReader(open(base / "resumen.csv", encoding="utf-8"))}
@@ -133,8 +133,8 @@ def main():
     a = ap.parse_args()
     raiz = pathlib.Path(a.raiz)
     recon, cifras = reconstruccion(raiz)
-    man = list(csv.DictReader(open(raiz / "results/inventario-modelos/manifiesto.csv", encoding="utf-8")))
-    plan = {r["modelo"]: r["arena_B"] for r in csv.DictReader(open(raiz / "results/auditoria-politicas/tinyengine-plan.csv", encoding="utf-8"))
+    man = list(csv.DictReader(open(raiz / "results/modelos/inventario-modelos/manifiesto.csv", encoding="utf-8")))
+    plan = {r["modelo"]: r["arena_B"] for r in csv.DictReader(open(raiz / "results/runtime/auditoria-politicas/tinyengine-plan.csv", encoding="utf-8"))
             if r["inplace"] == "True" and not r["error"]}
     filas = []
     for f in man:
@@ -150,7 +150,7 @@ def main():
             est = bloqueada("Licencia SLA0044, cláusula 4: solo dispositivos ST")
             est["arquitectura"] = ("pendiente", "Análisis permitido a partir del artículo (arXiv:2601.05364)")
         else:
-            res = json.load(open(raiz / "results/tinyai-tflite-auditado" / n / "resumen.json", encoding="utf-8"))
+            res = json.load(open(raiz / "results/modelos/tinyai-tflite-auditado" / n / "resumen.json", encoding="utf-8"))
             est = tflite(f, res, plan)
             est["arquitectura"], est["matematica"] = arquitectura_y_matematica(n, recon, cifras, est["arquitectura"],
                                                                                 est["matematica"])

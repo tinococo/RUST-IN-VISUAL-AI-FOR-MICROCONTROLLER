@@ -8,7 +8,7 @@ Es trabajo de la **Fase I**: no se modifica ningún modelo, runtime ni kernel. E
 
 Esta sección se escribió el 2026-12-06 a las 23:53 UTC. Las compilaciones de esta sesión empezaron después y todavía no se ha flasheado nada.
 
-**Arena** (`results/fase1-3chan/predicciones-placa.csv` del PR #76, commit `83eb9e3` del 2026-12-06T18:02:05−05:00, y `results/fase1-3chan/sintetico/arena-tflm-persistente/` del commit `c17ea6e` del 2026-12-06T18:35:41−05:00). Las dos se registraron antes de esta sesión.
+**Arena** (`results/fases/fase1/fase1-3chan/predicciones-placa.csv` del PR #76, commit `83eb9e3` del 2026-12-06T18:02:05−05:00, y `results/fases/fase1/fase1-3chan/sintetico/arena-tflm-persistente/` del commit `c17ea6e` del 2026-12-06T18:35:41−05:00). Las dos se registraron antes de esta sesión.
 
 - **P-A1.** `arena_used_bytes()` es igual al byte a `pred_arena_used_bytes_B` en cada modelo.
 - **P-A2.** La arena mínima por bisección, con paso de 16 B, es igual a `pred_arena_minima_B`.
@@ -60,7 +60,7 @@ No se reanaliza ningún kernel.
 
 ## 3. Método
 
-**Configuraciones.** Todas usan ESP-IDF v5.5.4, esp-tflite-micro `131773e6`, esp-nn `9f16d67` (v1.6.0), ESP-NN optimizado, 240 MHz, caché de datos de 64 KB, `-O2`, un núcleo, partición grande, 11 `Invoke()` por modelo y F1 con 3 repeticiones. El `sdkconfig` efectivo es idéntico al de la configuración `interna` del PR #78 (`results/fase1-3chan-placa/sdkconfig/`).
+**Configuraciones.** Todas usan ESP-IDF v5.5.4, esp-tflite-micro `131773e6`, esp-nn `9f16d67` (v1.6.0), ESP-NN optimizado, 240 MHz, caché de datos de 64 KB, `-O2`, un núcleo, partición grande, 11 `Invoke()` por modelo y F1 con 3 repeticiones. El `sdkconfig` efectivo es idéntico al de la configuración `interna` del PR #78 (`results/fases/fase1/fase1-3chan-placa/sdkconfig/`).
 
 | Configuración | Modelos | Arena | Fuentes |
 |---|---|---|---|
@@ -72,7 +72,7 @@ No se reanaliza ningún kernel.
 
 - flasheo con `esptool`;
 - dos arranques por configuración, capturados con `herramientas/capturar_arranque.py`;
-- resumen con `scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan-placa`.
+- resumen con `scripts/vision/resumir_fase1_1chan.py --resultados results/fases/fase1/fase1-3chan-placa`.
 
 La cabecera de las imágenes marca `-dirty` porque `dependencies.lock` se apartó durante la compilación: está versionado con rutas de un clon sin `third_party/`. Ningún archivo compilado tenía cambios sin confirmar. Los SHA-256 de las fuentes están en `procedencia.json`.
 
@@ -90,7 +90,7 @@ Cambios en el firmware de medición, sin tocar TFLM ni ESP-NN:
 - 127 `Guru Meditation Error … LoadProhibited` en unos 9 minutos, con `EXCVADDR 0x00001d50`.
 - Ocurría siempre en la fase M de colabnas-k2-c3, en la primera prueba de la bisección, con 1024 B.
 - Traza decodificada con `addr2line` sobre el ELF: `MicroInterpreterGraph::FreeSubgraphs()` (`micro_interpreter_graph.cc:228`) ← `MicroInterpreter::~MicroInterpreter()` (`micro_interpreter.cc:84`) ← `Asigna()` ← `FaseM()`.
-- Extracto de la captura: `results/fase1-3chan-placa/registros/fallo-interna-d48306c-bucle-de-reinicios.txt`.
+- Extracto de la captura: `results/fases/fase1/fase1-3chan-placa/registros/fallo-interna-d48306c-bucle-de-reinicios.txt`.
 
 **Lectura de código** (esp-tflite-micro `131773e6`):
 
@@ -201,7 +201,7 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 - **Oportunidad identificada para la Fase II, no implementada:** las formas de canal compatibles con las rutas SIMD, que es un cambio de arquitectura con reentrenamiento, o los kernels de esas rutas, que es un cambio del runtime. AGENTS.md pide separar las dos cosas.
 - **EtinyNet sintético:** sus 29 ADD con *broadcast* van a `ADD:tflm_referencia`, como predice S7 del PR #61, y suman el 76-78 % de los ciclos.
 
-**Reproducción.** `results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` y `results/fase1-3chan/sintetico/kernels-esp-nn/rutas-por-capa.csv` vienen del PR #76 (commit `3f1894b`); se extrajeron con `git show` y se pasaron con `--rutas`. Hasta que se integre el #76, esos modelos solo se reproducen con esa extracción.
+**Reproducción.** `results/fases/fase1/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` y `results/fases/fase1/fase1-3chan/sintetico/kernels-esp-nn/rutas-por-capa.csv` vienen del PR #76 (commit `3f1894b`); se extrajeron con `git show` y se pasaron con `--rutas`. Hasta que se integre el #76, esos modelos solo se reproducen con esa extracción.
 
 ### 4.2 Nano-U con las 181 imágenes de test de TinyAgri: exactitud en placa
 
@@ -247,20 +247,20 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 
 ```powershell
 # Casos (.tflite-venv, TensorFlow 2.15.1)
-python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fase1-3chan-placa/tensores --casos 8 --lote <lotes> `
+python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fases/fase1/fase1-3chan-placa/tensores --casos 8 --lote <lotes> `
     --modelos mbv2-w035-r144 mobilenetv2-wv colabnas-k2-c3 colabnas-k4-c5 colabnas-k8-c5 wv-anas-benalla wv-apighetti `
               wv-benx13 wv-cezar wv-mohammad-hallaq wv-samy wv-ymac etinynet-1.0-r224-sintetico:4 etinynet-0.75-r224-sintetico:4 etinynet-0.5-r224-sintetico:4 `
     --tflite etinynet-1.0-r224-sintetico=<sinteticos>/etinynet-1.0-r224-sintetico.tflite (y 0.75, 0.5)
-python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fase1-3chan-placa/tensores-nanou --casos 6 --lote <lotes-nanou> --modelos nanou-botanicgarden nanou-tinyagri
+python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fases/fase1/fase1-3chan-placa/tensores-nanou --casos 6 --lote <lotes-nanou> --modelos nanou-botanicgarden nanou-tinyagri
 python -I firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores <tensores> --salida <lotes> --modelos <modelos>
-# Firmware: los argumentos exactos de compilar.ps1 están en results/fase1-3chan-placa/procedencia.json
+# Firmware: los argumentos exactos de compilar.ps1 están en results/fases/fase1/fase1-3chan-placa/procedencia.json
 python -I firmware/tflm-esp-nn-arena/herramientas/capturar_arranque.py --puerto COM12 --salida <config>__arranque<k>.txt --ciclos 1
-python -I scripts/vision/resumir_fase1_1chan.py --resultados results/fase1-3chan-placa
+python -I scripts/vision/resumir_fase1_1chan.py --resultados results/fases/fase1/fase1-3chan-placa
 # §4.2 (TinyAgri): tensores de evaluar_nanou_tinyagri.py (PR #80) y su CSV por imagen
 python -I scripts/vision/preparar_lotes_tinyagri.py --tensores <tensores-tinyagri-test> --por-imagen <exactitud-tinyagri-por-imagen.csv> `
     --tflite nanou-tinyagri=<TinyAgri/nanou.tflite> --tflite nanou-botanicgarden=<BotanicGarden/nanou.tflite> `
-    --salida <lotes-tinyagri> --resumen results/fase1-3chan-placa/nanou-tinyagri-181/lotes.json
-python -I scripts/vision/resumir_tinyagri_placa.py --registro <arranque1> --registro <arranque2> --por-imagen <csv> --salida results/fase1-3chan-placa/nanou-tinyagri-181
+    --salida <lotes-tinyagri> --resumen results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181/lotes.json
+python -I scripts/vision/resumir_tinyagri_placa.py --registro <arranque1> --registro <arranque2> --por-imagen <csv> --salida results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181
 ```
 
 ## 7. Uso de la placa

@@ -176,8 +176,8 @@ def main():
     args = ap.parse_args()
 
     repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    salida = args.salida or os.path.join(repo, "results/fase1-3chan/exactitud-wake-vision")
-    manifiesto = args.manifiesto or os.path.join(repo, "results/inventario-modelos/manifiesto.csv")
+    salida = args.salida or os.path.join(repo, "results/fases/fase1/fase1-3chan/exactitud-wake-vision")
+    manifiesto = args.manifiesto or os.path.join(repo, "results/modelos/inventario-modelos/manifiesto.csv")
     protocolos = args.protocolos.split(",")
     resolvedores = args.resolvedores.split(",")
     if not set(resolvedores) <= {"defecto", "builtin_ref"} or len(set(resolvedores)) != len(resolvedores):

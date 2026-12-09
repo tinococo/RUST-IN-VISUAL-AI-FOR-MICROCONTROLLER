@@ -6,7 +6,7 @@
 
 El objetivo es comprobar que cada modelo de estudio está realmente en el laboratorio. Que exista un repositorio, un enlace o un CSV no basta.
 
-- **Registro curado:** `results/inventario-modelos/registro.csv`. Recoge familia, variante, arquitectura, ruta relativa al laboratorio, URL oficial, commit, licencias y estado de entrenamiento.
+- **Registro curado:** `results/modelos/inventario-modelos/registro.csv`. Recoge familia, variante, arquitectura, ruta relativa al laboratorio, URL oficial, commit, licencias y estado de entrenamiento.
 - **Manifiesto:** `scripts/vision/inventariar_modelos.py` (entorno `.reverse-venv`) genera `manifiesto.csv`. Para cada archivo registra:
     - Tamaño y SHA-256 recalculado.
     - Firma binaria: `TFL3` para TFLite, protobuf para ONNX y la cabecera `version https://git-lfs` para un puntero LFS.
@@ -56,7 +56,7 @@ El planificador de TinyEngine produce el mismo plan para ambos (ver [auditoría 
 1. La primera ejecución descargó y verificó 30 modelos y se detuvo por esa redirección.
 2. Tras usar la URL nueva, la segunda completó los 5 restantes.
 
-En total, 35 de 35 modelos tienen el mismo SHA-256 que el laboratorio. La salida está en `results/inventario-modelos/adquisicion-prueba.txt`. No se alteraron los 562 borrados preparados de `upstream/ML-zoo`.
+En total, 35 de 35 modelos tienen el mismo SHA-256 que el laboratorio. La salida está en `results/modelos/inventario-modelos/adquisicion-prueba.txt`. No se alteraron los 562 borrados preparados de `upstream/ML-zoo`.
 
 ## Licencias y redistribución
 

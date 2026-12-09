@@ -56,7 +56,7 @@ El crate `firmware/slbc-empaquetado` es aislado y sin dependencias. **No forma p
 | `operandos_de_32_bits_y_peor_caso_negativo` | 448 configuraciones óptimas: $R_1$ y $R_2$ caben en 32 bits, y el peor caso negativo con signo se recupera | Igual |
 | `un_bit_menos_falla_en_el_peor_caso` | Ajuste de la cota | Falla, como se espera, con $S - 1$ |
 
-`cargo test --release`: **6 de 6 pruebas superadas**. La tabla `results/slbc-empaquetado/tabla.csv` tiene 512 configuraciones: $T \in \{1, 4, 16, 64\}$, $W \in \{32, 64\}$, con y sin signo y $1 \le b \le a \le 8$. Para cada una da la configuración $(N_s, N_k, S)$ que maximiza los MAC por multiplicación. En las 512, el peor caso acumulado se recupera exactamente.
+`cargo test --release`: **6 de 6 pruebas superadas**. La tabla `results/runtime/slbc-empaquetado/tabla.csv` tiene 512 configuraciones: $T \in \{1, 4, 16, 64\}$, $W \in \{32, 64\}$, con y sin signo y $1 \le b \le a \le 8$. Para cada una da la configuración $(N_s, N_k, S)$ que maximiza los MAC por multiplicación. En las 512, el peor caso acumulado se recupera exactamente.
 
 ## 4. Resultados: MAC por multiplicación (con signo)
 
@@ -95,7 +95,7 @@ Lectura:
 ```text
 cd firmware/slbc-empaquetado
 cargo test --release
-cargo run --release > ../../results/slbc-empaquetado/tabla.csv
+cargo run --release > ../../results/runtime/slbc-empaquetado/tabla.csv
 ```
 
 ## Limitaciones

@@ -54,7 +54,7 @@ Son clasificadores binarios: dicen si hay persona, **no cuentan personas**. Los 
 | `wv-anas-benalla` | Separable tipo BlazeFace | Ver su contrato | 83,4 % |
 | `wv-benx13` | Residual invertida tipo MobileNetV2 | 48×48×3 | 82,0 % |
 
-**Fase III, ciclos en caliente**: la mediana de `ciclos_motor`, en dos arranques, a 240 MHz [M-placa] (`results/fase3/2026-12-09*/`).
+**Fase III, ciclos en caliente**: la mediana de `ciclos_motor`, en dos arranques, a 240 MHz [M-placa] (`results/fases/fase3/2026-12-09*/`).
 
 | Modelo | C++ (TFLM + ESP-NN) | Rust equivalente | Rust optimizado v1 | **Rust optimizado v2** | v2 / C++ |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Son clasificadores binarios: dicen si hay persona, **no cuentan personas**. Los 
 | wv-anas-benalla | 4,41 M (18,4 ms) | 219,5 M | 24,95 M | **7,09 M** | **1,61** |
 | wv-benx13 | 7,23 M (30,1 ms) | 84,6 M | 13,51 M | **4,07 M** | **0,56** |
 
-**Carrera en el LAB por fotograma** [M-placa, 2026-12-09]. Son 100 fotogramas con las imágenes de prueba de TFLM (`person.bmp` y `no_person.bmp`), en `results/neuroyams-lab/2026-12-09-carrera-placa/`. Cada fotograma reconfigura el motor, así que **son tiempos en frío**, más altos que los de la tabla anterior y coherentes con la «fría» de la Fase III.
+**Carrera en el LAB por fotograma** [M-placa, 2026-12-09]. Son 100 fotogramas con las imágenes de prueba de TFLM (`person.bmp` y `no_person.bmp`), en `results/laboratorio/neuroyams-lab/2026-12-09-carrera-placa/`. Cada fotograma reconfigura el motor, así que **son tiempos en frío**, más altos que los de la tabla anterior y coherentes con la «fría» de la Fase III.
 
 | Modelo | C++ | Rust optimizado v2 | Comparación | Salidas idénticas |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Son clasificadores binarios: dicen si hay persona, **no cuentan personas**. Los 
 
 ### 3.2 Detectores para contar personas: ampliación aprobada, Fase I de selección hecha
 
-La selección está en el PR #90, con su documento `docs/model-analysis/detector-personas.md` y la tabla `results/detector-personas/candidatos.csv`. Las descargas oficiales están fuera del repositorio: `upstream/sscma-person-swift-yolo/` y `upstream/esp-dl-pedestrian-detect/` (commit `28b6fa8`).
+La selección está en el PR #90, con su documento `docs/model-analysis/detector-personas.md` y la tabla `results/fases/fase1/detector-personas/candidatos.csv`. Las descargas oficiales están fuera del repositorio: `upstream/sscma-person-swift-yolo/` y `upstream/esp-dl-pedestrian-detect/` (commit `28b6fa8`).
 
 | Papel | Modelo | Pesos y licencia | Formato y entrada | MAC | Compatibilidad | Latencia en ESP32-S3 |
 |---|---|---|---|---|---|---|
@@ -175,9 +175,9 @@ Dos líneas lanzadas en paralelo. Si se cortan, su estado está en los commits d
 | Firmware de medición | `firmware/tflm-esp-nn-arena/` |
 | Aplicación del LAB | `lab/neuroyams_lab/` (GUI en `gui/`; carrera en `carrera.py`) |
 | Arnés e informe de la Fase III | `scripts/fase2/arnes_fase3.py` y `informe_fase3.py` |
-| Resultados de la Fase III | `results/fase3/2026-12-09/` (v1) y `results/fase3/2026-12-09-v2/` (v2) |
-| Validación del LAB B3-v2 | `docs/lab/validacion-lab-b3v2.md` y `results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/` |
-| Carrera en la placa | `results/neuroyams-lab/2026-12-09-carrera-placa/` |
+| Resultados de la Fase III | `results/fases/fase3/2026-12-09/` (v1) y `results/fases/fase3/2026-12-09-v2/` (v2) |
+| Validación del LAB B3-v2 | `docs/lab/validacion-lab-b3v2.md` y `results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/` |
+| Carrera en la placa | `results/laboratorio/neuroyams-lab/2026-12-09-carrera-placa/` |
 | Detectores | `docs/model-analysis/detector-personas.md` (PR #90) |
 | Entornos | LAB: `D:\investigacion\NEUROYAMS-LAB\.lab-venv`. TFLite: `.tflite-venv`. ESP-IDF v5.5.4: `C:\Espressif\tools`. Rust: `cargo +esp`. Documentación: `$TEMP\neuroyams-mkdocs-v8` (`mkdocs build --strict`) |
 | Respaldos | Flash: `respaldos-flash\`. Ramas de la Fase II: `respaldos-git\2026-12-09-fase2\ramas-fase2.bundle` |

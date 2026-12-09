@@ -3,9 +3,9 @@
 Uso:
     python scripts/vision/contrastar_mcu_arena.py
 
-Lee results/mcu-arena-tflm-esp32s3/registros/<entorno>__*.txt (entorno:
+Lee results/runtime/mcu-arena-tflm-esp32s3/registros/<entorno>__*.txt (entorno:
 qemu-espnn, qemu-ansi-c, placa-espnn, ...) y escribe en
-results/mcu-arena-tflm-esp32s3/:
+results/runtime/mcu-arena-tflm-esp32s3/:
 - arena-contraste.csv: arena medida frente al head del PR #59
   (arena_greedy_64K_B) y a la arena total, la cola y la arena mínima del PR #64.
 - asignaciones-contraste.csv: desglose de RecordingMicroAllocator frente a los
@@ -23,11 +23,11 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-RES = RAIZ / "results/mcu-arena-tflm-esp32s3"
+RES = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3"
 REG = RES / "registros"
 MODELOS = ["mcunet-in0", "micronets-vww2-oficial", "person-detect-tflm"]
-FUENTE59 = "origin/main:results/arena-tflm-esp-nn/arena-por-modelo.csv"
-FUENTE64 = "origin/main:results/arena-tflm-persistente/"
+FUENTE59 = "origin/main:results/runtime/arena-tflm-esp-nn/arena-por-modelo.csv"
+FUENTE64 = "origin/main:results/runtime/arena-tflm-persistente/"
 LINEA = re.compile(r"NY,1,([A-Z_]+),(.*)$")
 
 # Tipo de RecordingMicroAllocator -> conceptos del PR #64 que deberían sumar lo mismo.

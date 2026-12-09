@@ -1,4 +1,4 @@
-"""Contrasta la predicción PT3.0-bis (`results/fase2/prediccion-fase3-v2.json`) con la Fase III de la v2.
+"""Contrasta la predicción PT3.0-bis (`results/fases/fase2/prediccion-fase3-v2.json`) con la Fase III de la v2.
 
 Uso: python -I scripts/fase2/contrastar_prediccion_v2.py <dir_arranque1> [<dir_arranque2> ...] --salida <dir>
 Regla registrada: la predicción se refuta para un modelo si la mediana de `ciclos_motor` del
@@ -13,7 +13,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser()
 ap.add_argument("dirs", nargs="+", type=Path)
 ap.add_argument("--salida", type=Path, required=True)
-ap.add_argument("--prediccion", type=Path, default=Path("results/fase2/prediccion-fase3-v2.json"))
+ap.add_argument("--prediccion", type=Path, default=Path("results/fases/fase2/prediccion-fase3-v2.json"))
 a = ap.parse_args()
 pred = json.load(open(a.prediccion, encoding="utf-8"))["modelos"]
 filas, pasos_f = [], []

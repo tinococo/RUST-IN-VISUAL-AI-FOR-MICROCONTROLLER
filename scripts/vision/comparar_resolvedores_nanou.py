@@ -3,9 +3,9 @@
 Uso (.tflite-venv):
     python -I scripts/vision/comparar_resolvedores_nanou.py \
         --tensores <dir de --tensores de evaluar_nanou_tinyagri.py, fuera del repositorio> \
-        --por-imagen results/fase1-nanou/exactitud-tinyagri-por-imagen.csv \
+        --por-imagen results/fases/fase1/fase1-nanou/exactitud-tinyagri-por-imagen.csv \
         --modelo nanou-tinyagri=<ruta.tflite> [--modelo nanou-botanicgarden=<ruta.tflite>] \
-        --salida results/fase1-nanou/resolvedores-tinyagri.json
+        --salida results/fases/fase1/fase1-nanou/resolvedores-tinyagri.json
 
 Reutiliza la entrada INT8 que guardó `evaluar_nanou_tinyagri.py` y comprueba su SHA-256
 contra el CSV por imagen. Ejecuta cada entrada con:

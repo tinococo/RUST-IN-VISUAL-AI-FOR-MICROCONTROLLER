@@ -157,7 +157,7 @@ def principal(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--puerto", required=True)
     ap.add_argument("--tensores", type=Path, required=True,
-                    help="results/protocolo-experimentos-fisicos/tensores del PR #71")
+                    help="results/protocolos/protocolo-experimentos-fisicos/tensores del PR #71")
     ap.add_argument("--salida", type=Path, required=True)
     ap.add_argument("--inferencias", type=int, default=3, help="inferencias por caso y ciclo")
     ap.add_argument("--ciclos", type=int, default=2, help="ciclos separados por un reinicio por RTS")

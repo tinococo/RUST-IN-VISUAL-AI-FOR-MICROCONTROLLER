@@ -4,7 +4,7 @@ Uso (Python 3 con la biblioteca estándar, desde la raíz del repositorio):
     python -I scripts/vision/matriz_comparativa_fase1.py
 
 No mide nada: une resultados ya publicados en `main` y escribe en
-`results/fase1-matriz-comparativa/`:
+`results/fases/fase1/fase1-matriz-comparativa/`:
 
 - matriz.csv: una fila por artefacto medido en la placa (latencia, ciclos, arena, F1,
   exactitud, reparto por operador y por ruta de ESP-NN, metadatos).
@@ -15,15 +15,15 @@ No mide nada: une resultados ya publicados en `main` y escribe en
   y dos análisis de sensibilidad.
 
 Fuentes (todas en `main`):
-- results/mcu-fase1-1chan/{resumen,arena-contraste,operadores}.csv         PR #78, 1ec886b
-- results/fase1-3chan-placa/{resumen,arena-contraste,operadores}.csv       PR #79, 5d1a5c6
-- results/mcu-arena-tflm-esp32s3/f2/{resumen,operadores}.csv (1-base-inicio) PR #68 §9 y PR #73
-- results/kernels-esp-nn/rutas-por-capa.csv                                PR #61
-- results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv y sintetico/       PR #76, 136f466
-- results/fase1-3chan/exactitud-wake-vision/exactitud.csv                  PR #76 (7a5dd76)
-- results/fase1-3chan-placa/nanou-tinyagri-181/exactitud-placa.json        PR #79 (e827eae, 29a0e61)
-- results/fase1-matriz-comparativa/metadatos.csv                           este PR (columna fuente)
-- results/fase1-matriz-comparativa/exactitud-builtin-ref.csv               copia de las filas zoo de BUILTIN_REF del PR #84 (096f4b7), aún sin integrar
+- results/fases/fase1/mcu-fase1-1chan/{resumen,arena-contraste,operadores}.csv         PR #78, 1ec886b
+- results/fases/fase1/fase1-3chan-placa/{resumen,arena-contraste,operadores}.csv       PR #79, 5d1a5c6
+- results/runtime/mcu-arena-tflm-esp32s3/f2/{resumen,operadores}.csv (1-base-inicio) PR #68 §9 y PR #73
+- results/runtime/kernels-esp-nn/rutas-por-capa.csv                                PR #61
+- results/fases/fase1/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv y sintetico/       PR #76, 136f466
+- results/fases/fase1/fase1-3chan/exactitud-wake-vision/exactitud.csv                  PR #76 (7a5dd76)
+- results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181/exactitud-placa.json        PR #79 (e827eae, 29a0e61)
+- results/fases/fase1/fase1-matriz-comparativa/metadatos.csv                           este PR (columna fuente)
+- results/fases/fase1/fase1-matriz-comparativa/exactitud-builtin-ref.csv               copia de las filas zoo de BUILTIN_REF del PR #84 (096f4b7), aún sin integrar
 
 Los ciclos son medidos; la ruta y la clase de cada capa son la predicción del despacho
 estático (PR #61), como en `scripts/vision/ciclos_por_capa_placa.py` (PR #79).
@@ -99,7 +99,7 @@ def cargar_placa():
             "invoke_ciclos": float(r["ciclos_mediana"]),
             "arena_B": int(r["arena_used_bytes"]), "arena_minima_B": int(r["arena_minima_B"]),
             "f1": r["f1_identicos"], "f1_exacto": ide == tot,
-            "fuente_placa": "PR #68 §9 (9c1867f): results/mcu-arena-tflm-esp32s3/f2/resumen.csv, 1-base-inicio",
+            "fuente_placa": "PR #68 §9 (9c1867f): results/runtime/mcu-arena-tflm-esp32s3/f2/resumen.csv, 1-base-inicio",
             "firmware": "PR #68 (F2 base)",
         }
     return placa

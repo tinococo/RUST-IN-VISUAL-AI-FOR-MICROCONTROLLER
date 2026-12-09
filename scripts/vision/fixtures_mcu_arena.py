@@ -6,10 +6,10 @@ Uso (en .tflite-venv, TensorFlow 2.15):
 Reutiliza `referencia()` de analizar_tflite.py: intérprete de TFLite en host,
 un hilo, kernels de referencia (BUILTIN_REF), entrada int8 pseudoaleatoria de
 rango completo con numpy.random.default_rng(0). Es el mismo método con el que
-se generaron las fixtures de results/tinyai-tflite-auditado/<modelo>/fixtures.
+se generaron las fixtures de results/modelos/tinyai-tflite-auditado/<modelo>/fixtures.
 
 - person-detect-tflm no tiene fixture previa: se escribe en
-  results/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures.
+  results/runtime/mcu-arena-tflm-esp32s3/fixtures/person-detect-tflm/fixtures.
 - person_detect.tflite (SHA-256 808cfdfc…) no carga en tf.lite.Interpreter: 14
   sesgos INT32 1-D con cuantización por canal (una escala por elemento) declaran
   quantized_dimension=3, que no existe en un tensor 1-D. Para la referencia de
@@ -32,7 +32,7 @@ from analizar_tflite import referencia  # noqa: E402
 from arena_tflm_esp_nn import rutas_modelos  # noqa: E402
 
 RAIZ = AQUI.parents[1]
-DESTINO = RAIZ / "results/mcu-arena-tflm-esp32s3/fixtures"
+DESTINO = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3/fixtures"
 PREVIAS = {"mcunet-in0", "micronets-vww2-oficial"}
 
 
@@ -77,10 +77,10 @@ def main():
             with tempfile.TemporaryDirectory() as tmp:
                 d = Path(tmp)
                 referencia(ruta, d)
-                previa = RAIZ / "results/tinyai-tflite-auditado" / nombre / "fixtures"
+                previa = RAIZ / "results/modelos/tinyai-tflite-auditado" / nombre / "fixtures"
                 iguales = all((d / "fixtures" / f).read_bytes() == (previa / f).read_bytes()
                               for f in ("entrada.bin", "salida_tflite.bin"))
-                informe[nombre] = dict(origen=f"results/tinyai-tflite-auditado/{nombre}/fixtures",
+                informe[nombre] = dict(origen=f"results/modelos/tinyai-tflite-auditado/{nombre}/fixtures",
                                        regenerada_coincide=iguales,
                                        sha256_entrada=sha(previa / "entrada.bin"),
                                        sha256_salida=sha(previa / "salida_tflite.bin"))
@@ -89,7 +89,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True)
             with tempfile.TemporaryDirectory() as tmp:
                 referencia(reparar_person_detect(ruta, Path(tmp) / "person_detect_reparado.tflite"), d)
-            informe[nombre] = dict(origen=f"results/mcu-arena-tflm-esp32s3/fixtures/{nombre}/fixtures",
+            informe[nombre] = dict(origen=f"results/runtime/mcu-arena-tflm-esp32s3/fixtures/{nombre}/fixtures",
                                    regenerada_coincide=None,
                                    sha256_entrada=sha(d / "fixtures/entrada.bin"),
                                    sha256_salida=sha(d / "fixtures/salida_tflite.bin"),

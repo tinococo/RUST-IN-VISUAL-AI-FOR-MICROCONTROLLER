@@ -20,7 +20,7 @@ registra como `no_disponible` los que faltan (nunca estima). Para cada motor y m
   6. Exactitud top-1 en las 500 de Wake Vision con intervalo de Wilson.
 
 Fixtures (formato cerrado, lo genera el PT1.3):
-  - `results/fase2/fixtures/<modelo>/sinteticas.csv` (`indice,nombre,semilla,sha256_entrada,
+  - `results/fases/fase2/fixtures/<modelo>/sinteticas.csv` (`indice,nombre,semilla,sha256_entrada,
     sha256_salida`) y `sinteticas/<NN>/{entrada.bin,salida.bin}`.
   - `--fixtures-wv` (fuera del repositorio): `<modelo>/indice.csv` (`n,sha256_entrada,etiqueta,
     sha256_salida`) y `<nnn>/{entrada.bin,salida.bin}`.
@@ -58,7 +58,7 @@ MOTORES = ("tflm-esp-nn", "rust-equivalente", "rust-optimizado")
 MODELOS = ("colabnas-k2-c3", "wv-anas-benalla", "wv-benx13")
 UMBRAL_DISPERSION = 0.02
 DIR_WV_DEFECTO = Path("D:/investigacion/NEUROYAMS-LAB/tmp-fase2/fixtures-wv")
-DIR_SINTETICAS_DEFECTO = REPO / "results/fase2/fixtures"
+DIR_SINTETICAS_DEFECTO = REPO / "results/fases/fase2/fixtures"
 
 
 def wilson(k, n, z=1.96):
@@ -361,7 +361,7 @@ def principal(argv=None, transporte=None) -> int:
     g.add_argument("--puerto", help="puerto serie del ESP32-S3 (p. ej. COM12)")
     g.add_argument("--simulador", action="store_true")
     ap.add_argument("--arranque", type=int, default=1, help="etiqueta del arranque (los criterios piden 2)")
-    ap.add_argument("--salida", type=Path, help="por defecto results/fase3/<fecha UTC>")
+    ap.add_argument("--salida", type=Path, help="por defecto results/fases/fase3/<fecha UTC>")
     ap.add_argument("--modelos", nargs="*", default=list(MODELOS))
     ap.add_argument("--motores", nargs="*", default=list(MOTORES))
     ap.add_argument("--fixtures-sinteticas", type=Path, default=DIR_SINTETICAS_DEFECTO)
@@ -373,7 +373,7 @@ def principal(argv=None, transporte=None) -> int:
     inicio = datetime.now(timezone.utc)
     if a.salida is None:
         suf = "" if a.arranque == 1 else f"-arranque{a.arranque}"
-        a.salida = REPO / "results/fase3" / (inicio.strftime("%Y-%m-%d") + suf)
+        a.salida = REPO / "results/fases/fase3" / (inicio.strftime("%Y-%m-%d") + suf)
     a.salida.mkdir(parents=True, exist_ok=True)
     contratos = {c.id: c for c in cargar_registro(verificar=False)}
     if transporte is None:

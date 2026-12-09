@@ -12,7 +12,7 @@ Reutiliza el parser auditado de `analizar_tflite.py`: lee el flatbuffer sin el i
 admite archivos que TF 2.15 rechaza (p. ej. person_detect, con quantized_dimension=3 en tensores 1-D).
 
 Uso (venv de TFLite):
-  python -I scripts/vision/reconstruir_arquitectura.py --salida results/reconstruccion-arquitecturas
+  python -I scripts/vision/reconstruir_arquitectura.py --salida results/modelos/reconstruccion-arquitecturas
 """
 import argparse
 import csv
@@ -409,7 +409,7 @@ CLASE = {**{m: "directa" for m in ("mcunet-in0", "mcunet-in1", "mcunet-in2", "mc
 
 
 def modelos_a_procesar():
-    man = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv", encoding="utf-8"))}
+    man = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/manifiesto.csv", encoding="utf-8"))}
     lista = []
     for n, r in man.items():
         if r["formato"] != "tflite":

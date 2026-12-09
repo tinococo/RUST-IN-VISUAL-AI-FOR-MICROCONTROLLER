@@ -19,7 +19,7 @@ Repositorio de investigación y desarrollo de Visual AI para microcontroladores.
 | `firmware/` | Firmware, integración y pruebas de host. |
 | `lab/` | Aplicación NEUROYAMS LAB, datos propios, pruebas y herramientas. |
 | `scripts/` | Scripts de investigación, validación y análisis. |
-| `datasets/` | Criterios e información para seleccionar datasets; no almacena copias de datos restringidos. |
+| `datasets/` | Selección, uso, procedencia y licencias; consulta `datasets/uso.md`. Los datos brutos quedan fuera del repositorio. |
 | `models/` | Catálogo y referencias de modelos. |
 | `experiments/` | Protocolos y registros de actividades experimentales. |
 | `results/` | Evidencia original, tablas y artefactos derivados, organizados por tema o experimento. |

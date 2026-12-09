@@ -6,7 +6,7 @@
 
 - firmware del LAB del PR #85 (rama `infraestructura/neuroyams-lab-modelos-a`, `805ee9a`);
 - operadores no convolucionales del PR #86 (rama `investigacion/fase1-otros-ops-3chan`, `da9a15f`);
-- mediciones de la Fase I en la placa del PR #79 (`results/fase1-3chan-placa/`).
+- mediciones de la Fase I en la placa del PR #79 (`results/fases/fase1/fase1-3chan-placa/`).
 
 Este documento es un **diseño cerrado para programadores**. No implementa ningún kernel, no toca el firmware ni la placa y no modifica TFLM, ESP-NN ni ESP-IDF.
 
@@ -16,7 +16,7 @@ Este documento es un **diseño cerrado para programadores**. No implementa ning�
 |---|---|
 | **[F]** | Fuente ajena leída, con archivo:línea |
 | **[M]** | Medido en la placa en la Fase I (PR #79), reutilizado sin medir de nuevo |
-| **[P]** | Probado en este trabajo: script ejecutado, compilación o desensamblado, con su salida en `results/fase2/` |
+| **[P]** | Probado en este trabajo: script ejecutado, compilación o desensamblado, con su salida en `results/fases/fase2/` |
 | **[H]** | Hipótesis o inferencia. Ninguna cifra [H] es una medición |
 
 Fuentes citadas:
@@ -43,7 +43,7 @@ La placa con TFLM + ESP-NN reproduce `BUILTIN_REF` en estos tres modelos [M]: F1
 
 ## 2. Inventario de los tres modelos
 
-Script: `scripts/fase2/inventariar_fase2.py` [P]. Lee los `.tflite` de `upstream/` y comprueba el SHA-256 del contrato del LAB. Salidas en `results/fase2/inventario/`:
+Script: `scripts/fase2/inventariar_fase2.py` [P]. Lee los `.tflite` de `upstream/` y comprueba el SHA-256 del contrato del LAB. Salidas en `results/fases/fase2/inventario/`:
 
 - `modelos.csv`
 - `operadores.csv`: 86 filas
@@ -59,7 +59,7 @@ Script: `scripts/fase2/inventariar_fase2.py` [P]. Lee los `.tflite` de `upstream
 | `wv-benx13` | 1×48×48×3 uint8, s=1, zp=0 | [1,2], s=0,0204, zp=130 (sin SOFTMAX) | 40 | 1 674 512 | 42 972 B | 45 072 B | 107 612 B [M] |
 
 ¹ *Head* del `GreedyMemoryPlanner` reproducido por `scripts/vision/planificador_tflm.py`, sin scratch.
-² Incluye el scratch de ESP-NN y la cola persistente (`results/fase1-3chan-placa/arena-contraste.csv`). En `wv-benx13` el *head* medido es 90 576 B: el scratch de ESP-NN añade unos 45 KB.
+² Incluye el scratch de ESP-NN y la cola persistente (`results/fases/fase1/fase1-3chan-placa/arena-contraste.csv`). En `wv-benx13` el *head* medido es 90 576 B: el scratch de ESP-NN añade unos 45 KB.
 
 ### 2.2 Unión de operadores: los kernels comunes [P]
 
@@ -146,7 +146,7 @@ El generador los calcula en tiempo de generación con la **misma aritmética**: 
 - **`MultiplyByQuantizedMultiplierSmallerThanOneExp`** (ADD) = `RDBPOT(SRDHM(x, m), −shift)` [F: `common.h:390-394`].
 - **`MultiplyByQuantizedMultiplierGreaterThanOne`** (SOFTMAX) = `SRDHM(x·2^ls, m)` [F: `common.h:396-400`].
 - **Paso por canal:** acumulador + sesgo → `MBQM(acc, m[c], s[c])` → `+ zp_salida` → clamp [act_min, act_max] → int8. Así en CONV [F: `internal/reference/integer_ops/conv.h:118-131`], DW [F: `integer_ops/depthwise_conv.h:103-117`] y FC por tensor [F: `integer_ops/fully_connected.h:160-178`]. El acumulador suma `w·(x + input_offset)`, con `input_offset = −zp_in`. Los taps fuera de la imagen se omiten (`is_point_inside_image`).
-- **Forma rápida en Xtensa** [P, `results/fase2/toolchain/srdhm-xtensa.txt`]: la transcripción literal de SRDHM con división truncada baja a 45 instrucciones, con `mull` + `mulsh` y sin `__muldi3`. La forma suelo del Lema 1 de [Kernels de ESP-NN](../model-analysis/kernels-esp-nn.md), `(a·b + 2³⁰) >> 31`, baja a 13. Es exacta salvo en `a = b = INT32_MIN`, imposible aquí porque `m ∈ [2³⁰, 2³¹)`.
+- **Forma rápida en Xtensa** [P, `results/fases/fase2/toolchain/srdhm-xtensa.txt`]: la transcripción literal de SRDHM con división truncada baja a 45 instrucciones, con `mull` + `mulsh` y sin `__muldi3`. La forma suelo del Lema 1 de [Kernels de ESP-NN](../model-analysis/kernels-esp-nn.md), `(a·b + 2³⁰) >> 31`, baja a 13. Es exacta salvo en `a = b = INT32_MIN`, imposible aquí porque `m ∈ [2³⁰, 2³¹)`.
 - **Implementación equivalente:** usa la forma literal.
 - **Implementación optimizada:** usa la forma suelo (§5, O7).
 
@@ -205,10 +205,10 @@ TFLite 2.15.1 en `kReference` calcula los mismos parámetros [F: `kernels/activa
 
 Script: `scripts/fase2/evidencia_fase1.py` [P]. Salidas:
 
-- `results/fase2/inventario/ciclos-fase1-por-capa.csv`: ruta de ESP-NN, ciclos calientes medianos, fracción y optimización asignada;
+- `results/fases/fase2/inventario/ciclos-fase1-por-capa.csv`: ruta de ESP-NN, ciclos calientes medianos, fracción y optimización asignada;
 - `ciclos-fase1-por-optimizacion.csv`.
 
-Origen de los ciclos [M]: `results/fase1-3chan-placa/operadores.csv`, con arena interna, 2 arranques y el firmware de medición `tflm-esp-nn-arena`. **Es otro firmware que el del LAB**: los ciclos de TFLM de la Fase III se miden de nuevo (§9).
+Origen de los ciclos [M]: `results/fases/fase1/fase1-3chan-placa/operadores.csv`, con arena interna, 2 arranques y el firmware de medición `tflm-esp-nn-arena`. **Es otro firmware que el del LAB**: los ciclos de TFLM de la Fase III se miden de nuevo (§9).
 
 | Modelo | Suma de ops [M] | Capas dominantes [M] (ruta, ciclos, c/MAC) |
 |---|---:|---|
@@ -280,7 +280,7 @@ El target `xtensa-esp32s3-none-elf` no viene precompilado: se usa `build-std`.
 
 La compila `idf/herramientas/compilar.ps1:34-41` con `cargo +esp build --release` (:36). `idf/main/CMakeLists.txt:10-19` la enlaza con `add_prebuilt_library` a partir de `NY_NUCLEO_LIB`. El enlace es con GCC 14.2.0 de ESP-IDF v5.5.4 (ABI *windowed*).
 
-**`asm!` con `ee.*`: funciona en compilación [P].** `scripts/fase2/probar_asm_pie.py` → `results/fase2/toolchain/asm-pie.json`:
+**`asm!` con `ee.*`: funciona en compilación [P].** `scripts/fase2/probar_asm_pie.py` → `results/fases/fase2/toolchain/asm-pie.json`:
 
 - genera un `asm!` por cada uno de los **72 mnemónicos PIE** que usa ESP-NN: 67 de los `.S` y 5 que solo están en ensamblador en línea de C;
 - compila con `#![feature(asm_experimental_arch)]` y `cargo +esp build --release`: 0 errores;
@@ -472,7 +472,7 @@ Condiciones comunes a los tres motores:
 
 **Fixtures** (`scripts/fase2/oraculo_builtin_ref.py`, en `.tflite-venv`):
 
-- **Sintéticas, en el repositorio** (`results/fase2/fixtures/`), por modelo:
+- **Sintéticas, en el repositorio** (`results/fases/fase2/fixtures/`), por modelo:
     - 32 entradas uint8: todo 0, todo 255, damero 0/255, gradientes horizontal y vertical, canal único a 255 y 26 uniformes con las semillas 0..25;
     - salida de `tf.lite.Interpreter(..., experimental_op_resolver_type=BUILTIN_REF, experimental_preserve_all_tensors=True, num_threads=1)`;
     - SHA-256 de **cada tensor intermedio** (`intermedios.json`, por índice de tensor).
@@ -553,7 +553,7 @@ graph LR
 |---|---|---|---|
 | PT1.1 | `firmware/neuroyams-kernels/{Cargo.toml, src/lib.rs, src/aritmetica.rs, src/referencia/*.rs}`, `tests/aritmetica.rs`; `scripts/fase2/oraculo_aritmetica.py` | `aritmetica::*`, `referencia::*` y los tipos de la §7.2 | Prueba 1 de la §9 verde; `cargo +esp build` verde; sin `unsafe` salvo la reinterpretación u8/i8 |
 | PT1.2 | `scripts/fase2/generar_aot.py`, `firmware/neuroyams-modelos-aot/{Cargo.toml, src/lib.rs}` | CLI de la §8; `InfoModelo`, `EntradaModelo` y `MODELOS_EQUIVALENTE` | Genera los 3 modelos; determinista; aborta si no coincide el SHA; manifiestos con precondiciones |
-| PT1.3 | `scripts/fase2/oraculo_builtin_ref.py`, `results/fase2/fixtures/` (sintéticas, SHA de intermedios) | `--modelos`, `--sinteticas 32`, `--wake-vision N --salida-wv <fuera del repositorio>` | 3 × 32 fixtures; las de Wake Vision sin nombres; el registro solo con agregados |
+| PT1.3 | `scripts/fase2/oraculo_builtin_ref.py`, `results/fases/fase2/fixtures/` (sintéticas, SHA de intermedios) | `--modelos`, `--sinteticas 32`, `--wake-vision N --salida-wv <fuera del repositorio>` | 3 × 32 fixtures; las de Wake Vision sin nombres; el registro solo con agregados |
 | PT1.4 | `firmware/neuroyams-modelos-aot/tests/{modelos.rs, wake_vision.rs}` | `NY_AOT_DIR`, `NY_FIXTURES_DIR` y `NY_FIXTURES_WV` | Pruebas 2–4, 6 y 7 de la §9 verdes para la **equivalente** |
 
 ### PT2: integración en el firmware y la aplicación del LAB (`programador`, **sin flashear** hasta que se reserve COM12)
@@ -568,7 +568,7 @@ graph LR
 
 | PT | Contenido | Aceptación |
 |---|---|---|
-| PT3.0 | Predicción refutable por modelo y motor (ciclos y memoria), con intervalos, en `results/fase2/prediccion-fase3.json`. Commit **antes** de medir | Commit existente antes de la primera medición de la Fase III |
+| PT3.0 | Predicción refutable por modelo y motor (ciclos y memoria), con intervalos, en `results/fases/fase2/prediccion-fase3.json`. Commit **antes** de medir | Commit existente antes de la primera medición de la Fase III |
 | PT3.1 | O1 SOFTMAX por tabla `d`, O9 fusión de QUANTIZE | Exhaustiva de 65 536 pares + §9 para la optimizada |
 | PT3.2 | O5 fusión de PAD, O2 MAX_POOL SWAR | §9 + exhaustiva por carril; precondición de zp en el manifiesto |
 | PT3.3 | O7 escalar: SRDHM suelo, sesgo plegado, multiplicadores constantes y especialización por forma (O6, escalar) | §9; precondiciones (Lema A y dominio) verificadas por capa en el manifiesto |
@@ -584,7 +584,7 @@ graph LR
     2. Por cada motor de {`tflm-esp-nn`, `rust-equivalente`, `rust-optimizado`} y cada modelo: `CONFIGURAR` en `benchmark` y luego en `inspeccion`; envía las fixtures y ejecuta `INFERIR` con `repeticiones = 11`.
     3. Compara con `BUILTIN_REF`.
 - **Salidas:**
-    - `results/fase3/<fecha>/medidas.csv` (fila por motor × modelo × entrada × repetición);
+    - `results/fases/fase3/<fecha>/medidas.csv` (fila por motor × modelo × entrada × repetición);
     - `resumen.csv`;
     - `equivalencia.csv`;
     - `memoria.csv`;
@@ -625,14 +625,14 @@ graph LR
 
 ```text
 # Inventario (en .tflite-venv)
-python -I scripts/fase2/inventariar_fase2.py --lab D:/investigacion/NEUROYAMS-LAB --salida results/fase2/inventario
+python -I scripts/fase2/inventariar_fase2.py --lab D:/investigacion/NEUROYAMS-LAB --salida results/fases/fase2/inventario
 # Cruce con la Fase I (Python de la biblioteca estándar)
-python -I scripts/fase2/evidencia_fase1.py --inventario results/fase2/inventario/operadores.csv \
-    --placa results/fase1-3chan-placa --salida results/fase2/inventario
+python -I scripts/fase2/evidencia_fase1.py --inventario results/fases/fase2/inventario/operadores.csv \
+    --placa results/fases/fase1/fase1-3chan-placa --salida results/fases/fase2/inventario
 # Prueba de asm! con PIE (cargo +esp y binutils de ESP-IDF)
 python -I scripts/fase2/probar_asm_pie.py --esp-nn D:/investigacion/NEUROYAMS-LAB/upstream/esp-nn \
     --binutils C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin \
-    --trabajo <temporal> --salida results/fase2/toolchain/asm-pie.json
+    --trabajo <temporal> --salida results/fases/fase2/toolchain/asm-pie.json
 ```
 
-`results/fase2/toolchain/srdhm-xtensa.txt` contiene la fuente y el desensamblado de la prueba de SRDHM. Se generó a mano con `cargo +esp build --release` y `xtensa-esp32s3-elf-objdump -d`, como se describe en su cabecera.
+`results/fases/fase2/toolchain/srdhm-xtensa.txt` contiene la fuente y el desensamblado de la prueba de SRDHM. Se generó a mano con `cargo +esp build --release` y `xtensa-esp32s3-elf-objdump -d`, como se describe en su cabecera.

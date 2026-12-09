@@ -27,17 +27,17 @@ Las CONV y las DW concentran la pérdida (suma de los pasos, ciclos):
 
 ### 1.2 Método [P]
 
-1. Desensamblado de `optimizado::conv::conv::<Pie>` (0x4204e518, 3073 B) y `optimizado::dw::dw::<Pie>` (0x4204f11c, 2175 B) del ELF B3 con `xtensa-esp32s3-elf-objdump` (esp-14.2.0_20260121, ESP-IDF v5.5.4). Copia en `results/fase2/v2/desensamblado-v1/`.
+1. Desensamblado de `optimizado::conv::conv::<Pie>` (0x4204e518, 3073 B) y `optimizado::dw::dw::<Pie>` (0x4204f11c, 2175 B) del ELF B3 con `xtensa-esp32s3-elf-objdump` (esp-14.2.0_20260121, ESP-IDF v5.5.4). Copia en `results/fases/fase2/v2/desensamblado-v1/`.
 2. Recuento de instrucciones por región del camino caliente (direcciones en `scripts/fase2/diagnostico_v1.py`).
 3. Modelo de instrucciones dinámicas por capa: cada región multiplicada por su número de ejecuciones, que sale de las formas del manifiesto (píxeles, bloques de 16 carriles, tramos de QACC, canales reales, columnas copiadas). `memcpy`/`memset` de la ROM se cuentan a 20 instrucciones por llamada (estimación estática de `esp32s3_rev0_rom.elf`, 0x40056f44 y 0x400570c8).
-4. Contraste con los ciclos por paso medidos: `results/fase2/v2/diagnostico-v1.csv`.
+4. Contraste con los ciclos por paso medidos: `results/fases/fase2/v2/diagnostico-v1.csv`.
 
 Reproducción:
 
 ```text
 python -I scripts/fase2/diagnostico_v1.py --aot D:/investigacion/NEUROYAMS-LAB/tmp-fase2-opt/aot-b3 \
-    --por-paso <arranque1>/por_paso.csv --dis-conv results/fase2/v2/desensamblado-v1/conv_v1.s \
-    --dis-dw results/fase2/v2/desensamblado-v1/dw_v1.s --csv results/fase2/v2/diagnostico-v1.csv
+    --por-paso <arranque1>/por_paso.csv --dis-conv results/fases/fase2/v2/desensamblado-v1/conv_v1.s \
+    --dis-dw results/fases/fase2/v2/desensamblado-v1/dw_v1.s --csv results/fases/fase2/v2/diagnostico-v1.csv
 ```
 
 ### 1.3 Coste por región [P]
@@ -134,7 +134,7 @@ Es igual a `MBQM(x, m, −rs) + o_y` si |x| < 2^29, m ∈ [2^30, 2^31), 1 ≤ rs
 
 ### 2.4 Predicción refutable (PT3.0-bis) [H]
 
-Se registra en un commit propio antes de implementar y de medir: `results/fase2/prediccion-fase3-v2.json` (`scripts/fase2/prediccion_fase3_v2.py`). Ciclos del motor (`ciclos_motor`, mediana):
+Se registra en un commit propio antes de implementar y de medir: `results/fases/fase2/prediccion-fase3-v2.json` (`scripts/fase2/prediccion_fase3_v2.py`). Ciclos del motor (`ciclos_motor`, mediana):
 
 - los pasos que no cambian se toman de la v1 medida, ±5 %;
 - CONV/DW, presupuesto × [0,9; 1,2] × CPI [1,35; 1,80];
@@ -169,7 +169,7 @@ Lectura:
 | Copias con `memcpy` por columna y cada fila copiada `kh` veces | DW: anillo en el que cada fila se copia una vez, con palabras de 32 bits. CONV: una copia de fila entera por fila del núcleo (modo filas) o lectura en el sitio (modo directo) | `dw_anillo.rs`, `conv_accx.rs` |
 | Comprobaciones de límites y derrames a la pila dentro del bucle | Las comprobaciones se hacen una vez por capa (`assert!` de tamaños) y los bucles calientes van en `asm!` | todos |
 
-Rutas por modelo [P, `results/fase2/v2/generacion-resumen.json`]:
+Rutas por modelo [P, `results/fases/fase2/v2/generacion-resumen.json`]:
 
 - colabnas: 4 CONV `accx_conv` (modo filas).
 - anas: 15 `accx_conv` (1 en filas y 14 en directo) y 13 `dw_anillo`.
@@ -191,7 +191,7 @@ Los demás pasos no cambian. La arena es la misma que en la v1: 15 008, 34 672 y
 
 ### 3.3 Resultados en el host [M-host, P]
 
-Resumen en `results/fase2/v2/pruebas-host.json`.
+Resumen en `results/fases/fase2/v2/pruebas-host.json`.
 
 - **Kernels** (`cargo test --release`, 36 pruebas verdes):
     - Lema 3 exhaustivo en `|x| ≤ 2^21`: los acumuladores de los modelos cumplen `|x| ≤ 898 018`. Se prueba para cada `rs ∈ [1, 21]`, 3 puntos cero y 5 multiplicadores extremos.
@@ -203,11 +203,11 @@ Resumen en `results/fase2/v2/pruebas-host.json`.
     - **96/96 sintéticas** idénticas a `BUILTIN_REF`, con 2272 intermedios idénticos por SHA-256 (más 96 alias del ADD in situ).
     - **1500/1500** imágenes de Wake Vision idénticas. Aciertos: 359, 417 y 410, los de `BUILTIN_REF`.
     - Las fixtures de Wake Vision se regeneraron con `oraculo_builtin_ref.py` desde `datasets/wake-vision/test` en una copia aislada, y salieron byte a byte iguales a las anteriores.
-- **Xtensa** (`results/fase2/v2/xtensa-pie.json`): sin coma flotante, sin `__muldi3`/`__divdi3` y sin instrucciones de la FPU. Hay 255 instrucciones `ee.*` en `conv_accx` y 38 en `dw_anillo`.
+- **Xtensa** (`results/fases/fase2/v2/xtensa-pie.json`): sin coma flotante, sin `__muldi3`/`__divdi3` y sin instrucciones de la FPU. Hay 255 instrucciones `ee.*` en `conv_accx` y 38 en `dw_anillo`.
 
 ### 3.4 Autoprueba en la placa (pendiente: la ejecuta 1chan)
 
-El firmware `neuroyams-autoprueba-pie` 0.2.0 ejecuta primero la v1 (líneas `NY-AUTOPRUEBA-PIE`, huellas sin cambios) y después la v2 (líneas `NY-AUTOPRUEBA-PIE-V2`). Huellas esperadas del host: `results/fase2/v2/autoprueba-esperado-host.json` (`8aa75963`, `0f8d44a7`, `5885f3c8` y `af397b2a`).
+El firmware `neuroyams-autoprueba-pie` 0.2.0 ejecuta primero la v1 (líneas `NY-AUTOPRUEBA-PIE`, huellas sin cambios) y después la v2 (líneas `NY-AUTOPRUEBA-PIE-V2`). Huellas esperadas del host: `results/fases/fase2/v2/autoprueba-esperado-host.json` (`8aa75963`, `0f8d44a7`, `5885f3c8` y `af397b2a`).
 
 Instrucciones nuevas que valida:
 
@@ -258,7 +258,7 @@ $env:CARGO_TARGET_DIR = 'D:\nyb\autoprueba-v2'; cargo +esp build --release
 | App de B3-v2 | `D:\nyb\b3v2\neuroyams_lab_fw_idf.bin` | `2f8379b3a09671b79d3954cc736da41603a5b4d761202ebd8d1c106742e812d6` |
 | ELF de la autoprueba v2 | `D:\nyb\autoprueba-v2\xtensa-esp32s3-none-elf\release\neuroyams-autoprueba-pie` | `ff75dec15130f00a2124a8380802066697114a2d8b3c5e72df7e8874fb2e497e` |
 
-Diferencias de tamaño de B3-v2 frente al B3 v1 medido (`results/fase2/v2/tamanos-b3v2.json`):
+Diferencias de tamaño de B3-v2 frente al B3 v1 medido (`results/fases/fase2/v2/tamanos-b3v2.json`):
 
 - `.flash.text`: +1236 B;
 - `.flash.rodata`: +18 624 B. Son los parámetros ACCX: 16 B por canal, en lugar de los 9 B por canal de M, RS y el sesgo;
@@ -277,12 +277,12 @@ Diferencias de tamaño de B3-v2 frente al B3 v1 medido (`results/fase2/v2/tamano
 
 ```text
 espflash flash --chip esp32s3 --port COM12 D:\nyb\autoprueba-v2\xtensa-esp32s3-none-elf\release\neuroyams-autoprueba-pie
-#   criterio: results/fase2/v2/autoprueba-esperado-host.json (v1 y v2), línea final resultado=OK
+#   criterio: results/fases/fase2/v2/autoprueba-esperado-host.json (v1 y v2), línea final resultado=OK
 cd D:\nyb\b3v2; python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
 <lab-venv>\python scripts\fase2\arnes_fase3.py --puerto COM12 --arranque 1 --fixtures-wv <fixtures-wv> --salida results\fase3\<fecha>-v2-arranque1
 ```
 
-La comparación con la predicción se hace contra `results/fase2/prediccion-fase3-v2.json` (`ciclos_motor` de `rust-optimizado`).
+La comparación con la predicción se hace contra `results/fases/fase2/prediccion-fase3-v2.json` (`ciclos_motor` de `rust-optimizado`).
 
 ## 5. Lo que no está demostrado
 

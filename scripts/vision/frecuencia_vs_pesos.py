@@ -15,7 +15,7 @@ Es una prueba correlacional sobre la medición de 1chan (f2/ratio-por-operador.c
 configuración 4-cpu160). No demuestra dónde ocurre cada acceso: no hay contadores de
 fallos de caché.
 
-Escribe results/mcu-arena-tflm-esp32s3/f2/frecuencia-vs-pesos.csv y
+Escribe results/runtime/mcu-arena-tflm-esp32s3/f2/frecuencia-vs-pesos.csv y
 frecuencia-vs-pesos-robustez.csv, e imprime las correlaciones de Spearman por modelo.
 No se dan p-valores: los operadores de un mismo modelo no son independientes.
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 from tensorflow.lite.python import schema_py_generated as fb
 
 RAIZ = Path(__file__).resolve().parents[2]
-RES = RAIZ / "results/mcu-arena-tflm-esp32s3/f2"
+RES = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3/f2"
 MODELOS = {
     "mcunet-in0": "upstream/mcunet-release/mcunet-10fps_imagenet.tflite",
     "micronets-vww2-oficial": "upstream/mlzoo-micronets/vww2_50_50_INT8.tflite",

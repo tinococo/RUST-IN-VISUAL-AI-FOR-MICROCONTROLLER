@@ -3,7 +3,7 @@
 Uso (Python 3, biblioteca estándar), desde la raíz del repositorio:
     git show 56868ce:results/fase1-3chan-placa/ciclos-por-capa.csv > <temporal>/ciclos-por-capa.csv
     python -I scripts/vision/contrastar_modelo_dw.py --medido <temporal>/ciclos-por-capa.csv \
-        --modelo results/fase1-rutas-dw/modelo-ciclos-ciego.csv --salida results/fase1-rutas-dw
+        --modelo results/fases/fase1/fase1-rutas-dw/modelo-ciclos-ciego.csv --salida results/fases/fase1/fase1-rutas-dw
 
 `56868ce` está en la rama del PR #79 (investigacion/fase1-placa-3chan). El modelo se
 registró antes del contraste (`157d733`) y aquí no se ajusta ninguna constante. Une por

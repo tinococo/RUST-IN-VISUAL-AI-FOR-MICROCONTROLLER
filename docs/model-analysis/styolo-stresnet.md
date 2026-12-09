@@ -12,7 +12,7 @@
 | **[P]** | Misma obra en PMLR v318 (`proceedings.mlr.press/v318/sah26a.html`), CC BY 4.0 | Comprobación cruzada. Las tablas de arquitectura y de resultados tienen los mismos valores que [A]; solo cambia la numeración (Tabla 2 [A] = Tabla 2 [P]; Tablas 5-9 [A] = Tablas 3-7 [P]; Tablas 10-12 [A] = Tablas 8-10 [P]). Las Tablas 3 y 4 de [A] pasan al texto |
 | **[Z]** | README del `stm32ai-modelzoo` v4.1.0: `image_classification/st_resnet_pt/README.md`, `object_detection/st_yolodv2milli_pt/README.md` y `object_detection/st_yolodv2tiny_pt/README.md` | Cifras de despliegue publicadas por ST. Solo texto; sin pesos |
 | **[Y]** | Código de YOLOX (Megvii-BaseDetection/YOLOX, Apache-2.0, commit `6ddff482`): `yolo_pafpn.py`, `yolo_head.py`, `network_blocks.py`, `darknet.py`, `exps/default/yolox_nano.py`, `utils/model_utils.py` y `README.md` | Estructura del neck y de la cabeza que [A] declara como base sin detallarla |
-| **[C]** | `results/fase1-3chan/styolo-stresnet/recalculo.py` (`python -I recalculo.py`) | Cálculo propio: configuración, parámetros, MAC, memoria y rutas ESP-NN previstas |
+| **[C]** | `results/fases/fase1/fase1-3chan/styolo-stresnet/recalculo.py` (`python -I recalculo.py`) | Cálculo propio: configuración, parámetros, MAC, memoria y rutas ESP-NN previstas |
 
 Las afirmaciones marcadas como **inferencia** no están escritas en ninguna fuente: se deducen de ellas y se indica de qué.
 
@@ -30,7 +30,7 @@ Las afirmaciones marcadas como **inferencia** no están escritas en ninguna fuen
 - **YOLOv8 solo es un punto de comparación** en la Tabla 7. La única cabeza Ultralytics que se combina con STResNet es la de **YOLOv11** (§6.3, Tabla 9), no la de YOLOv8.
 - **El #15 es MCUBench** (arXiv:2409.18866, Deeplite; `literatura/pdf/15.pdf`), cuya familia usa la cabeza YOLOv8 (`universo-arquitecturas.md:58`). Comparte dos autores con [A]: Sudhakar Sah y Ravish Kumar. **Inferencia:** probablemente esa coincidencia originó la confusión. [A] no cita MCUBench (referencias 1-32).
 - **No está entre los 20 papers.** Coincide con `universo-arquitecturas.md:100` (auxiliar) y con `selection.md:18` (literatura complementaria).
-- **El manifiesto acierta en la cabeza, pero las variantes están incompletas.** `results/inventario-modelos/manifiesto.csv:42` dice «ResNet descompuesta + cabeza YOLOX», lo cual es correcto. Pero:
+- **El manifiesto acierta en la cabeza, pero las variantes están incompletas.** `results/modelos/inventario-modelos/manifiesto.csv:42` dice «ResNet descompuesta + cabeza YOLOX», lo cual es correcto. Pero:
     - [A] define cinco variantes de cada familia: Tiny, Milli, Micro, Nano y Pico (§4 y §5);
     - el zoo v4.1.0 publica STResNet en las cinco, pero STYOLO **solo en Tiny y Milli** (`st_yolodv2tiny_pt` y `st_yolodv2milli_pt`). No publica Micro.
 - **Texto que conviene corregir** (no se modificó aquí). `docs/gestion/PLAN.md` del PR #74:
@@ -68,7 +68,7 @@ La base es ResNet-18: un stem y cuatro capas de dos BasicBlock ([A] Tabla 1). Ca
 | Tiny | 3→3, 3→16 (s2), 16→32, 32→64 | c,c · c,c | c s2,96 · c,80 | c s2,192 · c,96 | 208s2,88 · 192,112 | [A] Tabla 11 |
 | Milli | — | — | — | — | — | **Sin tabla** en [A] ni en [P] |
 
-La configuración capa a capa está en `results/fase1-3chan/styolo-stresnet/configuracion-stresnet.csv` (212 filas).
+La configuración capa a capa está en `results/fases/fase1/fase1-3chan/styolo-stresnet/configuracion-stresnet.csv` (212 filas).
 
 - **Resolución de entrada.**
     - Clasificación: 224×224×3. [A] no la indica; sale de [Z] («224×224×3» y nombres `*_224`).
@@ -322,4 +322,4 @@ No es la política del asignador de Neural-ART ni la de TFLM. CSV: `memoria-acti
 2. Que el equipo decida si se consulta el código SLA0044 de `stm32ai-modelzoo-services` (§6.2) o si el análisis se limita al artículo.
 3. Si se aprueba, generar un TFLite INT8 de STResNet-Nano y de STResNet-Micro con pesos aleatorios a partir de [A], solo para estudiar el grafo, la arena y la latencia. Ese TFLite permitiría validar en el host la ruta `3x3_opt` de ESP-NN antes de medirla en el ESP32-S3.
 
-**Reproducción:** `python -I -X utf8 results/fase1-3chan/styolo-stresnet/recalculo.py`. Los archivos de salida están en la misma carpeta; la salida de consola queda en `salida-recalculo.txt`.
+**Reproducción:** `python -I -X utf8 results/fases/fase1/fase1-3chan/styolo-stresnet/recalculo.py`. Los archivos de salida están en la misma carpeta; la salida de consola queda en `salida-recalculo.txt`.

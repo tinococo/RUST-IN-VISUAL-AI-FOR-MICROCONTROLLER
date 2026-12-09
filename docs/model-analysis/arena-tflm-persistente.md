@@ -113,7 +113,7 @@ Tensores temporales por operador, en el orden de llamada:
 | `MEAN` | entrada, salida y ejes | `reduce_common.cc:237-242` |
 | `RESIZE_NEAREST_NEIGHBOR`, `TRANSPOSE` | 2 entradas y la salida | `resize_nearest_neighbor.cc:40-45`, `transpose.h:29-35` |
 
-El número de peticiones de scratch por nodo se toma de `results/arena-tflm-esp-nn/scratch-por-capa.csv`, variante de 64 KB. Para `MEAN` se cuenta con `reduce_common.cc:250-264`. El total coincide en los 18 modelos con `peticiones_scratch_64K` de la etapa E, y el número de tensores planificados con `tensores_planificados`. El script se detiene si no coinciden.
+El número de peticiones de scratch por nodo se toma de `results/runtime/arena-tflm-esp-nn/scratch-por-capa.csv`, variante de 64 KB. Para `MEAN` se cuenta con `reduce_common.cc:250-264`. El total coincide en los 18 modelos con `peticiones_scratch_64K` de la etapa E, y el número de tensores planificados con `tensores_planificados`. El script se detiene si no coinciden.
 
 ### 2.3 Requisito de cada fase
 
@@ -171,10 +171,10 @@ git clone --depth 1 --branch v25.9.23 https://github.com/google/flatbuffers.git 
     --flatbuffers "$T\\flatbuffers-src\\include" --compilacion "$T\\obj"
 # Sin toolchain de Xtensa, reutilizando los tamaños ya compilados:
 ../.tflite-venv/Scripts/python.exe -I scripts/vision/arena_tflm_persistente.py \
-    --reutilizar-tamanos results/arena-tflm-persistente/procedencia.json
+    --reutilizar-tamanos results/runtime/arena-tflm-persistente/procedencia.json
 ```
 
-Requiere el toolchain `~/.rustup/toolchains/esp/xtensa-esp-elf/bin/xtensa-esp32s3-elf-{g++,nm,objdump}` y los resultados de la etapa E en `results/arena-tflm-esp-nn/`. Escribe en `results/arena-tflm-persistente/`:
+Requiere el toolchain `~/.rustup/toolchains/esp/xtensa-esp-elf/bin/xtensa-esp32s3-elf-{g++,nm,objdump}` y los resultados de la etapa E en `results/runtime/arena-tflm-esp-nn/`. Escribe en `results/runtime/arena-tflm-persistente/`:
 
 - `arena-minima-por-modelo.csv`: una fila por modelo, con la cola por concepto, los requisitos de cada fase, la fase limitante, la arena mínima estimada y las fracciones.
 - `persistente-por-concepto.csv`: modelo, fase, concepto, número de reservas, bytes pedidos y bytes consumidos con alineación.

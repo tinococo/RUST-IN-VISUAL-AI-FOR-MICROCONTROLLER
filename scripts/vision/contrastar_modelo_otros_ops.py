@@ -2,8 +2,8 @@
 
 Uso (Python 3, biblioteca estándar), desde la raíz del repositorio:
     python -I scripts/vision/contrastar_modelo_otros_ops.py \
-        --medido results/fase1-3chan-placa/operadores.csv \
-        --modelo results/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fase1-rutas-dw
+        --medido results/fases/fase1/fase1-3chan-placa/operadores.csv \
+        --modelo results/fases/fase1/fase1-rutas-dw/modelo-ciclos-ciego-otros-ops.csv --salida results/fases/fase1/fase1-rutas-dw
 
 El modelo se registró antes del contraste (commit 02bdb28) y aquí no se ajusta ninguna constante.
 Une por (configuracion, modelo, indice), exige que el operador coincida y compara la mediana

@@ -14,7 +14,7 @@ reproduce ambas derivaciones en Python y cuenta las diferencias. No ejecuta el m
 
 Uso:
     ../.tflite-venv/Scripts/python.exe -I scripts/vision/semantica_microflow_nanou.py \
-        --modelo <tflite> --salida results/fase1-nanou-motor-autores/constantes-microflow-nanou.csv
+        --modelo <tflite> --salida results/fases/fase1/fase1-nanou-motor-autores/constantes-microflow-nanou.csv
 """
 import argparse
 import csv

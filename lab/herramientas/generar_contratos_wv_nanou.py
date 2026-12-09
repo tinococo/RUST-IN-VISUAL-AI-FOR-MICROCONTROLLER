@@ -6,7 +6,7 @@ Forma, dtype, escala, punto cero, bytes y SHA-256 se leen del propio `.tflite` (
 `.tflite-venv`, a través de `ProcesoTFLite`); no se copian de ninguna otra fuente. El
 preprocesado NO se deduce de la cuantización: sale del código de los autores (ver
 `docs/lab/preprocesado-modelos.md`). Las cifras de validación en placa se leen de
-`results/fase1-3chan-placa/resumen.csv`.
+`results/fases/fase1/fase1-3chan-placa/resumen.csv`.
 """
 import csv
 import json
@@ -42,7 +42,7 @@ NANOU = [
 
 
 def resumen_placa() -> dict:
-    ruta = REPO / "results/fase1-3chan-placa/resumen.csv"
+    ruta = REPO / "results/fases/fase1/fase1-3chan-placa/resumen.csv"
     with open(ruta, newline="", encoding="utf-8") as f:
         return {r["modelo"]: r for r in csv.DictReader(f)}
 
@@ -54,7 +54,7 @@ def validacion(id_: str, placa: dict) -> dict:
         "numerica": {
             "por": "3chan", "pr": 79, "commit_integracion": "5d1a5c6",
             "firmware": "firmware de medición firmware/tflm-esp-nn-arena (no neuroyams-lab-fw-idf)",
-            "registro": "results/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
+            "registro": "results/fases/fase1/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
             "referencia": "TFLite 2.15.1 en host, BUILTIN_REF",
             "f1": {"casos_x_arena_x_arranque": int(r["f1_casos_x_arena_x_arranque"]),
                    "validos": int(r["f1_validos"]), "identicos": int(r["f1_identicos"]),
@@ -74,7 +74,7 @@ def validacion(id_: str, placa: dict) -> dict:
     if id_ == "nanou-tinyagri":
         v["numerica"]["exactitud_181_imagenes"] = {
             "imagenes": 181, "commits": ["e827eae", "29a0e61"],
-            "registro": "results/fase1-3chan-placa/nanou-tinyagri-181/",
+            "registro": "results/fases/fase1/fase1-3chan-placa/nanou-tinyagri-181/",
             "resultado": "salidas de la placa idénticas byte a byte a BUILTIN_REF en todos los casos "
                          "(2172/2172 en el arranque 3, 29a0e61)"}
     return v

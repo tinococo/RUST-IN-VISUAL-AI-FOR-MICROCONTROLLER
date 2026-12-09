@@ -6,7 +6,7 @@ de la FPU en .text). Además cuenta las instrucciones PIE (`ee.*`) en .text, por
 kernels de carriles usan PIE.
 
 Uso: python -I scripts/fase2/comprobar_xtensa_optimizada.py --ny-aot-dir <NY_AOT_DIR> --objetivo <CARGO_TARGET_DIR>
-         --binutils <dir con xtensa-esp32s3-elf-objdump> [--salida results/fase2/optimizada/xtensa-pie.json]
+         --binutils <dir con xtensa-esp32s3-elf-objdump> [--salida results/fases/fase2/optimizada/xtensa-pie.json]
 """
 import argparse
 import json

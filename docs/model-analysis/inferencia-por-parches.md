@@ -240,17 +240,17 @@ Los fallos por «memory exceed» son coherentes con los halos uniformes de los c
 
 ## 10. Reproducción
 
-Desde la raíz del repositorio. Las rutas de los modelos están en `results/inventario-modelos/manifiesto.csv`, y `<raíz>` es `D:/investigacion/NEUROYAMS-LAB`.
+Desde la raíz del repositorio. Las rutas de los modelos están en `results/modelos/inventario-modelos/manifiesto.csv`, y `<raíz>` es `D:/investigacion/NEUROYAMS-LAB`.
 
 ```text
-# 1. Planificación real de TinyEngine (17 modelos con error vacío e inplace=True en results/auditoria-politicas/tinyengine-plan.csv)
-<raíz>/.tinyengine-venv/Scripts/python.exe -I scripts/vision/planificar_parches_tinyengine.py --tinyengine <raíz>/upstream/tinyengine --salida results/inferencia-parches/tinyengine-parches.csv <nombre=ruta.tflite ...>
+# 1. Planificación real de TinyEngine (17 modelos con error vacío e inplace=True en results/runtime/auditoria-politicas/tinyengine-plan.csv)
+<raíz>/.tinyengine-venv/Scripts/python.exe -I scripts/vision/planificar_parches_tinyengine.py --tinyengine <raíz>/upstream/tinyengine --salida results/runtime/inferencia-parches/tinyengine-parches.csv <nombre=ruta.tflite ...>
 # 2. Regresión sin parches (70/70)
-<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py regresion --salida results/inferencia-parches --raiz <raíz> --manifiesto results/inventario-modelos/manifiesto.csv --comparacion results/tinyai-tflite-auditado/comparacion.csv
+<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py regresion --salida results/runtime/inferencia-parches --raiz <raíz> --manifiesto results/modelos/inventario-modelos/manifiesto.csv --comparacion results/modelos/tinyai-tflite-auditado/comparacion.csv
 # 3. Simulación completa (35 modelos; simulacion.csv.gz, mejor-por-modelo.csv, limites-por-modelo.csv)
-<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py simular --salida results/inferencia-parches --raiz <raíz> --manifiesto results/inventario-modelos/manifiesto.csv
+<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py simular --salida results/runtime/inferencia-parches --raiz <raíz> --manifiesto results/modelos/inventario-modelos/manifiesto.csv
 # 4. Contraste y clasificación (contraste-tinyengine.csv, clasificacion-discrepancias.csv, separacion-por-modelo.csv)
-<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py contraste --salida results/inferencia-parches --raiz <raíz> --manifiesto results/inventario-modelos/manifiesto.csv --tinyengine results/inferencia-parches/tinyengine-parches.csv
+<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py contraste --salida results/runtime/inferencia-parches --raiz <raíz> --manifiesto results/modelos/inventario-modelos/manifiesto.csv --tinyengine results/runtime/inferencia-parches/tinyengine-parches.csv
 # 5. Validación con la MobileNetV2 del paper (validacion-mobilenetv2.csv; --modelo reutiliza un TFLite ya convertido)
-<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py mbv2-paper --salida results/inferencia-parches [--modelo <ruta temporal>.tflite]
+<raíz>/.tflite-venv/Scripts/python.exe -I scripts/vision/simular_parches.py mbv2-paper --salida results/runtime/inferencia-parches [--modelo <ruta temporal>.tflite]
 ```

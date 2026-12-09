@@ -38,20 +38,20 @@ Este documento cierra la Fase I con una matriz de todas las arquitecturas medida
 **Reglas.**
 
 - Todas las cifras de placa son a 240 MHz, con ESP-IDF v5.5.4, esp-tflite-micro `131773e6`, esp-nn `9f16d67` (ESP-NN optimizado), caché de datos de 64 KB, `-O2` y un núcleo. Salvo indicación, con el firmware generalizado del PR #78 (`6566d17`).
-    - Excepción: `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm` usan la base de F2 del PR #68 (`results/mcu-arena-tflm-esp32s3/f2/resumen.csv`, configuración `1-base-inicio`), con las mismas versiones.
+    - Excepción: `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm` usan la base de F2 del PR #68 (`results/runtime/mcu-arena-tflm-esp32s3/f2/resumen.csv`, configuración `1-base-inicio`), con las mismas versiones.
 - Varias medianas de ciclos tienen 0,5 ciclos (k4, k8, samy, cezar, mobilenetv2-wv y etinynet-0.75). Las tablas de este documento las **truncan** (k8: 1 709 843) y `matriz.csv` las redondea al par (1 709 844): la diferencia es de ±0,5 ciclos.
 - La latencia es la mediana en caliente de `Invoke()`. **Las latencias con la arena en RAM interna y en PSRAM no son comparables** (H2e del PR #73: ×1,05-1,23 en tres modelos).
 - La arena (`arena_used_bytes()`) no depende de su ubicación (H2e, PR #73). «Cabe en RAM interna» significa ≤ 254 448 B, la mayor arena estática que enlaza el firmware del PR #78.
 - Las exactitudes de tareas distintas no se comparan. Los modelos sintéticos no tienen exactitud.
 - Los PR #68-#82 están integrados en `main`. Se citan como texto (PR, commit del *squash* en `main` o de la rama, ruta).
 
-**Reproducción.** Todas las cifras de §2-§4 salen de `scripts/vision/matriz_comparativa_fase1.py`. El script no mide nada: une los CSV publicados y la tabla versionada `results/fase1-matriz-comparativa/metadatos.csv` (familia, año, licencia, motor Rust y dataset, cada fila con su columna `fuente`). Excepción: las cifras de `BUILTIN_REF` de §2.1 se copiaron del PR #84 (el script no lee sus CSV originales, que aún no están integrados); la copia versionada es `results/fase1-matriz-comparativa/exactitud-builtin-ref.csv` y alimenta la columna `exactitud_builtin_ref` de `matriz.csv`. Escribe en `results/fase1-matriz-comparativa/` `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv`. Comprueba operador a operador la unión del perfil con el despacho y reproduce las fracciones por ruta de `ciclos-por-ruta.csv` de 3chan (PR #79, `56868ce`) con un error ≤ 2·10⁻⁴.
+**Reproducción.** Todas las cifras de §2-§4 salen de `scripts/vision/matriz_comparativa_fase1.py`. El script no mide nada: une los CSV publicados y la tabla versionada `results/fases/fase1/fase1-matriz-comparativa/metadatos.csv` (familia, año, licencia, motor Rust y dataset, cada fila con su columna `fuente`). Excepción: las cifras de `BUILTIN_REF` de §2.1 se copiaron del PR #84 (el script no lee sus CSV originales, que aún no están integrados); la copia versionada es `results/fases/fase1/fase1-matriz-comparativa/exactitud-builtin-ref.csv` y alimenta la columna `exactitud_builtin_ref` de `matriz.csv`. Escribe en `results/fases/fase1/fase1-matriz-comparativa/` `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv`. Comprueba operador a operador la unión del perfil con el despacho y reproduce las fracciones por ruta de `ciclos-por-ruta.csv` de 3chan (PR #79, `56868ce`) con un error ≤ 2·10⁻⁴.
 
 ## 2. Matriz principal
 
 ### 2.1 Medición y exactitud
 
-Exactitud de Wake Vision: partición test (55 762 imágenes), intérprete de TFLite 2.15.1 en host con el resolvedor por defecto (XNNPACK). Se dan dos protocolos: réplica del código oficial («zoo») y réplica del artículo (PR #76, `7a5dd76`, `results/fase1-3chan/exactitud-wake-vision/exactitud.csv`). **Exactitud con `BUILTIN_REF`, la aritmética de la placa** (3chan, PR #84, `096f4b7`, `results/fase1-3chan/exactitud-wake-vision-builtin-ref/`):
+Exactitud de Wake Vision: partición test (55 762 imágenes), intérprete de TFLite 2.15.1 en host con el resolvedor por defecto (XNNPACK). Se dan dos protocolos: réplica del código oficial («zoo») y réplica del artículo (PR #76, `7a5dd76`, `results/fases/fase1/fase1-3chan/exactitud-wake-vision/exactitud.csv`). **Exactitud con `BUILTIN_REF`, la aritmética de la placa** (3chan, PR #84, `096f4b7`, `results/fases/fase1/fase1-3chan/exactitud-wake-vision-builtin-ref/`):
 
 - **En 10 de 11 modelos** no difiere de forma significativa del resolvedor por defecto: McNemar exacto con p ≥ 0,34 y como mucho 0,04 puntos. Las cifras de la matriz valen para la placa, y la frontera de Pareto y la puntuación no cambian.
     - ColabNAS k2, k4 y k8: 0,7169, 0,7585 y 0,7772.
@@ -104,12 +104,12 @@ En los 31 artefactos medidos, la arena, el *head*, la cola y la arena mínima co
 |---|---|---|---|
 | EtinyNet 0.5 / 0.75 / 1.0 (#12, 2023), **sintético** | EN ESPERA | Placa, PSRAM: 1 329,23 / 2 027,94 / 2 722,44 ms; arena 450 636 / 663 884 / 877 132 B (al byte); F1 16/16 (solo prueba el grafo). **Nunca exactitud**: pesos aleatorios y repositorio sin licencia | PR #79; generador `c17ea6e` (PR #76) |
 | MCU-MixQ (#17): VGG-Tiny, MobileNet-Tiny, SLBC | BLOQUEADA (clase A del plan) | Sin red ejecutable publicada; VGG-Tiny del código ≠ Tabla I (128 KiB de pico frente a 51,93 KB publicados). SLBC frente a PIE: con 8 bits, PIE rinde de 4 a 8 veces más MAC por instrucción (estático) | PR #58 (`08d7dda`), #61 (`4430f1a`), #63 (`7215d3e`) |
-| TinyissimoYOLO V8, V1, V1-small, V5 (#14, 2024) | EN ESPERA (orden del usuario) | Solo host y sin pesos entrenados: V8 con 839 392 parámetros y 44 901 120 MAC de convolución; runtime y heap en host | PR #42-#46, #55, #57; `results/inventario-modelos/estado-modelos.csv` |
+| TinyissimoYOLO V8, V1, V1-small, V5 (#14, 2024) | EN ESPERA (orden del usuario) | Solo host y sin pesos entrenados: V8 con 839 392 parámetros y 44 901 120 MAC de convolución; runtime y heap en host | PR #42-#46, #55, #57; `results/modelos/inventario-modelos/estado-modelos.csv` |
 | STYOLO / STResNet (arXiv:2601.05364, 2026) | BLOQUEADA (SLA0044) | Análisis desde el artículo, sin pesos: pico analítico de activaciones de 588 KiB a 224 | PR #76 (`283b999`) |
 
 ### 2.2 Compatibilidad, kernels y licencia
 
-«Rutas lentas»: fracción de los ciclos del perfil en rutas de ESP-NN mixtas (SIMD + C escalar), C genérico o referencia de TFLM. Es el perfil medido unido al despacho estático (PR #61; PR #76 para ColabNAS y Wake Vision). Ciclos/MAC entre paréntesis. Archivo: `results/fase1-matriz-comparativa/rutas-por-modelo.csv`.
+«Rutas lentas»: fracción de los ciclos del perfil en rutas de ESP-NN mixtas (SIMD + C escalar), C genérico o referencia de TFLM. Es el perfil medido unido al despacho estático (PR #61; PR #76 para ColabNAS y Wake Vision). Ciclos/MAC entre paréntesis. Archivo: `results/fases/fase1/fase1-matriz-comparativa/rutas-por-modelo.csv`.
 
 | Artefacto | Familia arquitectónica (definición) | Rutas o operadores dominantes (% de ciclos) | Rutas lentas | Fuera de ESP-NN | Licencia; motor Rust |
 |---|---|---|---:|---|---|
@@ -132,9 +132,9 @@ En los 31 artefactos medidos, la arena, el *head*, la cola y la arena mínima co
 | tinyengine-mcunetv2-large (PSRAM) | MCUNetV2 con SE | `1x1_batched` 29,0; `dw_kxk` 19,2; QUANTIZE 5,8; MEAN 5,4 | 0,7 % | DEQUANTIZE; 13 ADD con *broadcast* a la referencia de TFLM (0,3 %) | MIT; no |
 | etinynet-* (sintético, PSRAM) | EtinyNet (BN tras ReLU, sin fusionar) | `ADD:tflm_referencia` 75,9-78,2 | 75,9-78,2 % | 29 ADD con *broadcast* a la referencia de TFLM | Sin licencia; no |
 
-Las familias se comprobaron en la definición Keras oficial (`Wake_Vision@bab1ce4`) y en los recuentos de operadores de `results/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` (PR #76), que coinciden con los datos estructurales enviados por 3chan. **Licencias:** el `LICENSE` de la raíz de `Wake_Vision@bab1ce4` es Apache-2.0 y `model_zoo/` no tiene licencia propia. El manifiesto del PR #52 registra Apache-2.0 para ColabNAS y los wv-*. El PR #76 no registra licencias aparte. Nada impide proponerlos.
+Las familias se comprobaron en la definición Keras oficial (`Wake_Vision@bab1ce4`) y en los recuentos de operadores de `results/fases/fase1/fase1-3chan/kernels-esp-nn/rutas-por-capa.csv` (PR #76), que coinciden con los datos estructurales enviados por 3chan. **Licencias:** el `LICENSE` de la raíz de `Wake_Vision@bab1ce4` es Apache-2.0 y `model_zoo/` no tiene licencia propia. El manifiesto del PR #52 registra Apache-2.0 para ColabNAS y los wv-*. El PR #76 no registra licencias aparte. Nada impide proponerlos.
 
-«Motor Rust: no» significa que ningún motor Rust probado carga el modelo (MicroFlow `89ad16d`, tract-tflite 0.21.20 y 0.23.11; `results/inventario-modelos/estado-modelos.csv`, PR #57). Las fracciones de MicroNets vww3 y vww4 y de los modelos de MCUNet son **nuevas en este PR**: se calculan con el perfil del PR #78 y el despacho del PR #61. La de micronets-vww2 en `1x1_fallback` (53,3 %) reproduce la del PR #77 (53,2 %).
+«Motor Rust: no» significa que ningún motor Rust probado carga el modelo (MicroFlow `89ad16d`, tract-tflite 0.21.20 y 0.23.11; `results/modelos/inventario-modelos/estado-modelos.csv`, PR #57). Las fracciones de MicroNets vww3 y vww4 y de los modelos de MCUNet son **nuevas en este PR**: se calculan con el perfil del PR #78 y el despacho del PR #61. La de micronets-vww2 en `1x1_fallback` (53,3 %) reproduce la del PR #77 (53,2 %).
 
 **Límites de compatibilidad ya conocidos:**
 
@@ -197,7 +197,7 @@ Candidatos elegibles: los artefactos no sintéticos con arena en RAM interna (re
 
 | Criterio | Peso | Dato y cálculo | Fuente |
 |---|---:|---|---|
-| Moderno | 4 | 1 si el paper del corpus en el que aparece el artefacto es de 2024-2026; si no, 0 | `results/bibliografia-verificacion/verificacion.csv` (PR #52, `97a8d6e`) |
+| Moderno | 4 | 1 si el paper del corpus en el que aparece el artefacto es de 2024-2026; si no, 0 | `results/referencias/bibliografia-verificacion/verificacion.csv` (PR #52, `97a8d6e`) |
 | Rápido | 3 | ln(L_máx/L)/ln(L_máx/L_mín), con L = `Invoke()` en RAM interna (de 3,93 a 336,01 ms) | PR #68, #78 y #79 (§2.1) |
 | Compatible | 3 | Media de: F1 bit-exacto en placa (1/0) y fracción de ciclos en rutas SIMD de ESP-NN | PR #79 (`56868ce`) y este PR |
 | Sin Rust todavía | 2 | 1 si ningún motor Rust lo ejecuta; 0 si ya hay implementación en Rust | `estado-modelos.csv` (PR #57); PR #81 |
@@ -439,4 +439,4 @@ Se contrastó cada cifra de la matriz de potencial de PLAN.md (rama `gestion/ord
 python -I scripts/vision/matriz_comparativa_fase1.py
 ```
 
-Entradas: los CSV de `results/` citados en el *docstring* del script y `results/fase1-matriz-comparativa/metadatos.csv`. Salidas: `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv` en el mismo directorio. Las definiciones de las familias son del repositorio de Wake Vision en `bab1ce4` (fuera de git, en `upstream/Wake_Vision`). Las rutas citadas están en la columna `fuente` de `metadatos.csv`.
+Entradas: los CSV de `results/` citados en el *docstring* del script y `results/fases/fase1/fase1-matriz-comparativa/metadatos.csv`. Salidas: `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv` en el mismo directorio. Las definiciones de las familias son del repositorio de Wake Vision en `bab1ce4` (fuera de git, en `upstream/Wake_Vision`). Las rutas citadas están en la columna `fuente` de `metadatos.csv`.

@@ -93,7 +93,7 @@ La instrumentación contabilizó 64 llamadas Conv2d, 44 901 120 MACs y una salid
 Desde la raíz del repositorio de investigación y con el entorno local de upstream:
 
 ```powershell
-& ../upstream/TinyissimoYOLO/.venv/Scripts/python.exe scripts/vision/reconstruir_bloques_v8.py ../upstream/TinyissimoYOLO results/ingenieria-tinyissimo-v8/bloques.csv
+& ../upstream/TinyissimoYOLO/.venv/Scripts/python.exe scripts/vision/reconstruir_bloques_v8.py ../upstream/TinyissimoYOLO results/modelos/ingenieria-tinyissimo-v8/bloques.csv
 ```
 
 El script usa los pesos que PyTorch inicializa al construir el YAML y registra el grafo antes de fusionar BN. Como contraste de las ecuaciones, recupera los logits de los tres mapas, reconstruye DFL, anclas, coordenadas y Sigmoid en NumPy FP64 y compara los 8 064 valores con la salida PyTorch FP32. En la entrada de ceros el error absoluto máximo observado fue 1.29353511409×10⁻¹¹ y la comparación pasó con atol=10⁻⁴ y rtol=10⁻³. Esta entrada tiene poca diversidad de logits. La identificación del ONNX particular requiere su hash y su análisis separado.

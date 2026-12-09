@@ -21,7 +21,7 @@ Para cada modelo del manifiesto de Wake Vision:
 4. Compara el SHA-256 del TFLite local con el de `upstream/Wake_Vision/model_zoo`.
 
 Las discrepancias se informan literalmente; nunca se fuerzan ni se corrigen. Salida
-determinista (sin marcas de tiempo): results/fase1-3chan/contraste-wake-vision/.
+determinista (sin marcas de tiempo): results/fases/fase1/fase1-3chan/contraste-wake-vision/.
 """
 import ast
 import csv

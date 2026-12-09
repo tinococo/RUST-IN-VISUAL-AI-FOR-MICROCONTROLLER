@@ -9,7 +9,7 @@
     - La API de arXiv para los preprints, con la versión vigente y las fechas de la v1 y de la última versión.
     - Las etiquetas `citation_*` de las páginas oficiales de NeurIPS y MLSys, que no tienen DOI.
 
-    La respuesta cruda de cada fuente se guarda en `results/bibliografia-verificacion/crudo/`.
+    La respuesta cruda de cada fuente se guarda en `results/referencias/bibliografia-verificacion/crudo/`.
 
 2. **BibTeX.** `scripts/literature/generar_bib.py` escribe `references.bib` **solo con los metadatos oficiales**, nunca con la cita del entregable. Se completa por petición explícita del equipo y queda sujeto a revisión en el PR.
 3. **Textos completos.** `scripts/literature/obtener_textos.py` descarga los de acceso abierto, que se guardan fuera del repositorio. `scripts/literature/relacionar_literatura.py` extrae con `pdftotext` (Poppler) las menciones de hardware, memoria, cuantización, kernels, inferencia y benchmarking, cada una con su página, en `evidencia-por-dimension.csv`. Se descarta la bibliografía de cada artículo para no contar menciones de otros trabajos.

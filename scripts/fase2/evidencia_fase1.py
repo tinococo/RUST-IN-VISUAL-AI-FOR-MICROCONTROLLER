@@ -2,13 +2,13 @@
 
 Uso (Python 3 de la biblioteca estándar; no necesita TensorFlow):
     python -I scripts/fase2/evidencia_fase1.py \
-        --inventario results/fase2/inventario/operadores.csv \
-        --placa results/fase1-3chan-placa --salida results/fase2/inventario
+        --inventario results/fases/fase2/inventario/operadores.csv \
+        --placa results/fases/fase1/fase1-3chan-placa --salida results/fases/fase2/inventario
 
 Entradas (solo lectura, ya publicadas):
-- results/fase1-3chan-placa/operadores.csv: ciclos calientes por operador (mediana, arena
+- results/fases/fase1/fase1-3chan-placa/operadores.csv: ciclos calientes por operador (mediana, arena
   interna, 2 arranques), firmware de medición firmware/tflm-esp-nn-arena (PR #79);
-- results/fase1-3chan-placa/ciclos-por-capa.csv: ruta de ESP-NN de cada CONV_2D y
+- results/fases/fase1/fase1-3chan-placa/ciclos-por-capa.csv: ruta de ESP-NN de cada CONV_2D y
   DEPTHWISE_CONV_2D (columna «paso» = índice del operador + 1).
 
 Salida: ciclos-fase1-por-capa.csv, una fila por operador de los tres modelos, con su ruta,

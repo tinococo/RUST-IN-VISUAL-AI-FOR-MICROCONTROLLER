@@ -3,7 +3,7 @@
 Entorno experimental de escritorio para estudiar el procesamiento visual de las arquitecturas neuronales en nuestro ESP32-S3 N16R8. Responde al Issue #65.
 
 !!! warning "Qué es y qué no es"
-    Es **infraestructura experimental**, no un resultado. No selecciona arquitecturas, no incluye un intérprete INT8 y no modifica ningún runtime original. Las arquitecturas entran en el registro cuando 1chan las valida. Con autorización del equipo, el 2026-12-06 se flasheó el firmware, se validó el protocolo en la placa (16/16 pruebas) y se midió el enlace USB; después se restauró el firmware original, verificado por SHA-256. Los resultados están en `results/neuroyams-lab/2026-12-06-validacion-placa/`. **No hay todavía ningún motor neuronal en el firmware.**
+    Es **infraestructura experimental**, no un resultado. No selecciona arquitecturas, no incluye un intérprete INT8 y no modifica ningún runtime original. Las arquitecturas entran en el registro cuando 1chan las valida. Con autorización del equipo, el 2026-12-06 se flasheó el firmware, se validó el protocolo en la placa (16/16 pruebas) y se midió el enlace USB; después se restauró el firmware original, verificado por SHA-256. Los resultados están en `results/laboratorio/neuroyams-lab/2026-12-06-validacion-placa/`. **No hay todavía ningún motor neuronal en el firmware.**
 
 ## Componentes
 
@@ -32,7 +32,7 @@ En el firmware, la configuración y las versiones de esp-hal 1.2, esp-alloc 0.11
 
 ## Configuración recuperada del ESP32-S3
 
-Datos del bring-up del 2026-11-28 (`results/neuroyams-lab/2026-11-28-bringup/esp32s3-bringup-2026-11-28.txt`) y de la lectura pasiva de 1chan del 2026-12-06:
+Datos del bring-up del 2026-11-28 (`results/laboratorio/neuroyams-lab/2026-11-28-bringup/esp32s3-bringup-2026-11-28.txt`) y de la lectura pasiva de 1chan del 2026-12-06:
 
 - Chip ESP32-S3 revisión v0.2, cristal de 40 MHz, Flash de 16 MB y PSRAM octal de 8 MB.
 - Puerto `COM12`: el USB-Serial-JTAG nativo, VID `0x303A`, PID `0x1001`.

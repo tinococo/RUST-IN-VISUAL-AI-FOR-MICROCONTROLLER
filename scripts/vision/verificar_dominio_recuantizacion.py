@@ -1,7 +1,7 @@
 """Verifica, capa a capa y canal a canal, el dominio en el que la recuantización de ESP-NN es igual a la de TFLM.
 
 Uso (en .tflite-venv):
-    python -I scripts/vision/verificar_dominio_recuantizacion.py [--salida results/kernels-esp-nn]
+    python -I scripts/vision/verificar_dominio_recuantizacion.py [--salida results/runtime/kernels-esp-nn]
 
 docs/model-analysis/kernels-esp-nn.md (Proposición) demuestra que todas las variantes por defecto de
 ESP-NN 9f16d67 coinciden bit a bit con MultiplyByQuantizedMultiplier de TFLM (doble redondeo) si
@@ -120,7 +120,7 @@ def verificar(nombre, ruta):
 
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--salida", type=Path, default=RAIZ / "results/kernels-esp-nn")
+    p.add_argument("--salida", type=Path, default=RAIZ / "results/runtime/kernels-esp-nn")
     args = p.parse_args()
     filas = [verificar(n, ruta) for n, ruta in rutas_modelos().items()]
     assert [f["modelo"] for f in filas] == MODELOS

@@ -110,12 +110,12 @@ No se ha modificado ningún runtime. Se propone un experimento por política, ca
 ## Reproducción
 
 ```text
-.reverse-venv/Scripts/python.exe -I scripts/vision/auditar_politicas.py --salida results/auditoria-politicas <nombre=ruta.tflite ...>
-.tinyengine-venv/Scripts/python.exe -I scripts/vision/planificar_tinyengine.py --tinyengine upstream/tinyengine --trabajo <tmp> --salida results/auditoria-politicas/tinyengine-plan.csv <nombre=ruta.tflite ...>
-.tflite-venv/Scripts/python.exe -I scripts/vision/analizar_tflite.py --salida results/tinyai-tflite-auditado <nombre=ruta.tflite ...>
+.reverse-venv/Scripts/python.exe -I scripts/vision/auditar_politicas.py --salida results/runtime/auditoria-politicas <nombre=ruta.tflite ...>
+.tinyengine-venv/Scripts/python.exe -I scripts/vision/planificar_tinyengine.py --tinyengine upstream/tinyengine --trabajo <tmp> --salida results/runtime/auditoria-politicas/tinyengine-plan.csv <nombre=ruta.tflite ...>
+.tflite-venv/Scripts/python.exe -I scripts/vision/analizar_tflite.py --salida results/modelos/tinyai-tflite-auditado <nombre=ruta.tflite ...>
 ```
 
-Las listas `nombre=ruta` se generan desde `results/inventario-modelos/manifiesto.csv`.
+Las listas `nombre=ruta` se generan desde `results/modelos/inventario-modelos/manifiesto.csv`.
 
 ## Compatibilidad con TinyEngine
 
@@ -128,4 +128,4 @@ TinyEngine planifica 17 modelos y rechaza 18:
 | `pad_h` sin asignar, por los `PAD` de canales | MicroNets de ML-zoo |
 | `TypeError` en una escala escalar | wv-apighetti y Nano-U |
 
-Detalle en `results/auditoria-politicas/tinyengine-plan.csv`.
+Detalle en `results/runtime/auditoria-politicas/tinyengine-plan.csv`.

@@ -19,7 +19,7 @@ Uso:
     ../.tflite-venv/Scripts/python.exe -I scripts/vision/equivalencia_microflow_nanou.py \
         --microflow <LAB>/upstream/microflow-rs-nanou --modelo <tflite> \
         --tensores <LAB>/datasets/nano-u/tensores-tinyagri-test \
-        --trabajo <temporal> --salida results/fase1-nanou-motor-autores
+        --trabajo <temporal> --salida results/fases/fase1/fase1-nanou-motor-autores
 """
 import argparse
 import csv

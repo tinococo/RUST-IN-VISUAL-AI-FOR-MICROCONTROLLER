@@ -19,7 +19,7 @@ TinyissimoYOLO no se repite: su reconstrucción está en los PR #44–#46 y #55.
 
 - `scripts/vision/reconstruir_arquitectura.py` lee el flatbuffer con el parser auditado de `analizar_tflite.py`, sin el intérprete. Por eso admite `person_detect`, que TF 2.15 rechaza.
 - Procesa los 35 TFLite y el control.
-- Los resultados están en `results/reconstruccion-arquitecturas/`:
+- Los resultados están en `results/modelos/reconstruccion-arquitecturas/`:
     - Por modelo: `capas.csv`, `bloques.csv` y `distribucion-resolucion.csv`.
     - Globales: `resumen.csv`, `contraste-config-oficial.csv`, `contraste-cifras-publicadas.csv` y los dos censos de operadores.
 
@@ -242,7 +242,7 @@ A ellos se suman la recuantización por canal (punto fijo Q31) y el `ADD` con re
 
 ## 7. Arquitecturas sin TFLite, reconstruidas desde el código oficial
 
-`scripts/vision/reconstruir_faltantes.py` calcula analíticamente los parámetros y los MAC a partir del código publicado. Para EtinyNet, además, lee **solo los nombres y las formas** del checkpoint `.params` (formato NDArray V2 de MXNet) con `struct`, sin MXNet ni pickle. Los pesos no se copian ni se redistribuyen. Resultados en `results/reconstruccion-arquitecturas/faltantes.csv` y `etinynet-checkpoint-formas.csv`.
+`scripts/vision/reconstruir_faltantes.py` calcula analíticamente los parámetros y los MAC a partir del código publicado. Para EtinyNet, además, lee **solo los nombres y las formas** del checkpoint `.params` (formato NDArray V2 de MXNet) con `struct`, sin MXNet ni pickle. Los pesos no se copian ni se redistribuyen. Resultados en `results/modelos/reconstruccion-arquitecturas/faltantes.csv` y `etinynet-checkpoint-formas.csv`.
 
 ### BU-Net, el profesor de Nano-U (#20)
 
@@ -352,7 +352,7 @@ Las cifras del acelerador quedan un 0,5 % por encima en los dos casos, una difer
 | 112 | 250 880 B | 100 352 B |
 | 224 | 1 003 520 B | 401 408 B |
 
-La fusión de la convolución con el max-pool es una política conocida, no propia. Aquí solo se cuantifica. Resultados en `results/reconstruccion-arquitecturas/tinyissimo-original*.csv`.
+La fusión de la convolución con el max-pool es una política conocida, no propia. Aquí solo se cuantifica. Resultados en `results/modelos/reconstruccion-arquitecturas/tinyissimo-original*.csv`.
 
 ### VGG-Tiny y MobileNet-Tiny de MCU-MixQ (#17)
 
@@ -458,10 +458,10 @@ Con una cabeza `Flatten` + densa en lugar de GAP, los parámetros suben entre 16
 ## Reproducción
 
 ```text
-.tflite-venv/Scripts/python.exe -I scripts/vision/reconstruir_arquitectura.py --salida results/reconstruccion-arquitecturas
-python -I scripts/vision/reconstruir_faltantes.py --salida results/reconstruccion-arquitecturas
-python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/reconstruccion-arquitecturas
-python -I scripts/vision/estado_modelos.py --raiz . --csv results/inventario-modelos/estado-modelos.csv
+.tflite-venv/Scripts/python.exe -I scripts/vision/reconstruir_arquitectura.py --salida results/modelos/reconstruccion-arquitecturas
+python -I scripts/vision/reconstruir_faltantes.py --salida results/modelos/reconstruccion-arquitecturas
+python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/modelos/reconstruccion-arquitecturas
+python -I scripts/vision/estado_modelos.py --raiz . --csv results/modelos/inventario-modelos/estado-modelos.csv
 ```
 
 Necesita los TFLite del manifiesto en `NEUROYAMS-LAB/upstream`, las configuraciones JSON en `upstream/mcunet-release/configs` y `person_detect.tflite` en `.vision-data`. `estado_modelos.py` ya no regenera el HTML salvo que se pase `--html`.

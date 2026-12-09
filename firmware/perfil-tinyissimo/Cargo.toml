@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 
 # Mismo motor que las mediciones del PR #45 (tract-onnx 0.21.18 con tract-core/linalg 0.21.20,
-# fijados por el Cargo.lock copiado de results/runtime-v8/compilacion/fuente).
+# fijados por el Cargo.lock copiado de results/runtime/runtime-v8/compilacion/fuente).
 [dependencies]
 tract-onnx = "=0.21.18"
 anyhow = "=1.0.105"

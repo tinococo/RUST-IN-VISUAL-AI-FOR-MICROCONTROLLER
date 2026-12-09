@@ -3,7 +3,7 @@
 Uso:
     python preparar_lotes.py --tensores <dir tensores/> --salida <dir fuera del repositorio>
 
-<dir tensores/> es results/protocolo-experimentos-fisicos/tensores (rama
+<dir tensores/> es results/protocolos/protocolo-experimentos-fisicos/tensores (rama
 investigacion/protocolo-experimentos-fisicos). Para cada modelo concatena los 32
 casos en el orden de casos.csv y escribe:
 - <modelo>_entradas.bin y <modelo>_salidas.bin: lote crudo (int8);
@@ -14,7 +14,7 @@ procedencia.json; aborta ante cualquier diferencia. Equivale a
 `tensores_referencia_fisicos.py --lote`, sin regenerar los tensores.
 
 --modelos (Fase I de 1chan) elige los modelos; por defecto, los 3 del PR #71.
-Con --tensores results/mcu-fase1-1chan/tensores --modelos <...> prepara los
+Con --tensores results/fases/fase1/mcu-fase1-1chan/tensores --modelos <...> prepara los
 lotes de la lista de modelos de ese directorio.
 """
 import argparse
