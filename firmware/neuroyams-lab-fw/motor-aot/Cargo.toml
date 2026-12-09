@@ -1,0 +1,24 @@
+[package]
+name = "neuroyams-lab-motor-aot"
+version = "0.1.0"
+edition = "2024"
+description = "Motor Rust de NEUROYAMS LAB (Fase II): ejecuta los modelos generados AOT de neuroyams-modelos-aot detrás del trait Motor (no_std + alloc)"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+[dependencies]
+neuroyams-lab-nucleo = { path = "../nucleo" }
+# Requiere NY_AOT_DIR al compilar (código generado por scripts/fase2/generar_aot.py).
+neuroyams-modelos-aot = { path = "../../neuroyams-modelos-aot" }
+
+[dev-dependencies]
+neuroyams-lab-protocolo = { path = "../protocolo" }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2

@@ -15,10 +15,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "neuroyams-kernels"
+version = "0.1.0"
+
+[[package]]
 name = "neuroyams-lab-idf-ffi"
 version = "0.2.0"
 dependencies = [
+ "neuroyams-lab-motor-aot",
  "neuroyams-lab-nucleo",
+ "neuroyams-modelos-aot",
+]
+
+[[package]]
+name = "neuroyams-lab-motor-aot"
+version = "0.1.0"
+dependencies = [
+ "neuroyams-lab-nucleo",
+ "neuroyams-modelos-aot",
 ]
 
 [[package]]
@@ -33,6 +47,13 @@ dependencies = [
 [[package]]
 name = "neuroyams-lab-protocolo"
 version = "0.1.0"
+
+[[package]]
+name = "neuroyams-modelos-aot"
+version = "0.1.0"
+dependencies = [
+ "neuroyams-kernels",
+]
 
 [[package]]
 name = "proc-macro2"

@@ -11,9 +11,14 @@
 //! de 4 KiB o más van a PSRAM. Rust no contiene ningún kernel ni intérprete.
 #![no_std]
 
+#[cfg(all(feature = "sin-tflm", feature = "equivalente"))]
+compile_error!("los motores Rust comparten la arena y la comprobación de SHA con TFLM: `sin-tflm` no se combina con `equivalente`");
+
 extern crate alloc;
 
-use alloc::{boxed::Box, format, string::String, vec, vec::Vec};
+#[allow(unused_imports)] // en B0 (`sin-tflm`) no se registra ningún motor en caja
+use alloc::boxed::Box;
+use alloc::{format, string::String, vec, vec::Vec};
 use core::alloc::{GlobalAlloc, Layout};
 use core::ffi::{CStr, c_char};
 use core::fmt::Write;
@@ -211,6 +216,8 @@ fn panico(info: &core::panic::PanicInfo) -> ! {
 
 struct PlataformaIdf {
     p: &'static NyPlataformaC,
+    /// Componentes calculados al arrancar (versiones de los motores Rust, SHA-256 de los pesos).
+    extra: Vec<(&'static str, String)>,
 }
 
 /// Espera máxima de cada lectura: cede la CPU (vigilantes de FreeRTOS) sin retrasar el
@@ -239,6 +246,12 @@ impl Plataforma for PlataformaIdf {
     fn psram_libre(&self) -> usize {
         unsafe { (self.p.psram_libre)() }
     }
+    fn pila_marcar(&mut self) -> Option<usize> {
+        self.p.pila_marcar()
+    }
+    fn pila_pico(&self, sp_ref: usize) -> Option<usize> {
+        self.p.pila_pico(sp_ref)
+    }
     fn info(&self) -> InfoPlataforma {
         let p = self.p;
         let rev = texto(p.revision);
@@ -250,17 +263,33 @@ impl Plataforma for PlataformaIdf {
             revision: (!rev.is_empty()).then(|| String::from(rev)),
             flash_bytes: (p.flash_bytes > 0).then_some(p.flash_bytes as u64),
             psram_bytes: (p.psram_bytes > 0).then_some(p.psram_bytes as usize),
-            componentes: vec![
-                ("esp_idf", String::from(texto(p.idf))),
-                ("compilador_c", String::from(texto(p.compilador))),
-                ("esp_tflite_micro", String::from(texto(p.tflm_commit))),
-                ("esp_nn", String::from(texto(p.esp_nn_commit))),
-                ("opciones", String::from(texto(p.opciones))),
-                ("nucleo_rust", String::from(env!("CARGO_PKG_VERSION"))),
-            ],
+            componentes: {
+                let mut c = vec![
+                    ("esp_idf", String::from(texto(p.idf))),
+                    ("compilador_c", String::from(texto(p.compilador))),
+                    ("esp_tflite_micro", String::from(texto(p.tflm_commit))),
+                    ("esp_nn", String::from(texto(p.esp_nn_commit))),
+                    ("opciones", String::from(texto(p.opciones))),
+                    ("nucleo_rust", String::from(env!("CARGO_PKG_VERSION"))),
+                    ("variante_firmware", String::from(VARIANTE)),
+                ];
+                c.extend(self.extra.iter().cloned());
+                c
+            },
         }
     }
 }
+
+/// Variante de los builds diferenciales (B0-B3) con la que se compiló este núcleo.
+const VARIANTE: &str = if cfg!(feature = "sin-tflm") {
+    "B0:sin-tflm"
+} else if cfg!(feature = "optimizado") {
+    "B3:tflm+rust-equivalente+rust-optimizado"
+} else if cfg!(feature = "equivalente") {
+    "B2:tflm+rust-equivalente"
+} else {
+    "B1:tflm"
+};
 
 // ---- motor TFLM + ESP-NN ----
 
@@ -455,6 +484,68 @@ impl Motor for MotorTflm {
     }
 }
 
+// ---- motores Rust AOT (Fase II) ----
+
+/// Arena compartida con TFLM: `arena_compartida` libera el intérprete de TFLM y devuelve `g_arena`.
+#[cfg(feature = "equivalente")]
+struct FuenteArenaIdf;
+
+#[cfg(feature = "equivalente")]
+impl neuroyams_lab_motor_aot::FuenteArena for FuenteArenaIdf {
+    fn tomar(&mut self) -> Option<&'static mut [u8]> {
+        let (p, n) = plat().arena_compartida()?;
+        // SAFETY: `g_arena` es estática y de `n` bytes; solo el motor activo la usa a la vez
+        // (la sesión es de un solo hilo y TFLM queda liberado por `arena_compartida`).
+        Some(unsafe { core::slice::from_raw_parts_mut(p, n) })
+    }
+}
+
+/// Tamaño y SHA-256 que el firmware calculó al arrancar sobre el blob `.tflite` embebido con ese nombre.
+#[cfg(feature = "equivalente")]
+fn sha_blob(nombre: &str) -> Option<(usize, [u8; 32])> {
+    let p = plat();
+    let n = unsafe { (p.tflm_num_modelos)() };
+    (0..n).find_map(|i| {
+        let mut m = NyModeloC { nombre: ptr::null(), bytes: 0, sha256: [0; 32] };
+        let r = unsafe { (p.tflm_modelo)(i, &mut m) };
+        (r == NY_OK && texto(m.nombre) == nombre).then_some((m.bytes as usize, m.sha256))
+    })
+}
+
+#[cfg(feature = "equivalente")]
+const COMPONENTES_PESOS_EQUIVALENTE: [&str; 3] = [
+    "aot_colabnas-k2-c3_pesos",
+    "aot_wv-anas-benalla_pesos",
+    "aot_wv-benx13_pesos",
+];
+
+/// Registra los motores Rust y devuelve los componentes de procedencia para `IDENTIDAD`.
+#[cfg(feature = "equivalente")]
+fn registrar_motores_rust(motores: &mut Vec<Box<dyn Motor>>) -> Vec<(&'static str, String)> {
+    use neuroyams_lab_motor_aot::MotorAot;
+    let mut extra: Vec<(&'static str, String)> = vec![
+        ("rustc_esp", String::from(env!("NY_RUSTC_VERSION"))),
+        ("generador_aot", String::from(env!("NY_GENERADOR_AOT"))),
+    ];
+    let mut eq = MotorAot::new("rust-equivalente", &neuroyams_modelos_aot::MODELOS_EQUIVALENTE, FuenteArenaIdf, sha_blob);
+    // SHA-256 de los pesos estáticos calculado en el dispositivo (diseño §7.6).
+    for (k, s) in eq.verificar_pesos(&neuroyams_modelos_aot::PESOS_EQUIVALENTE, &COMPONENTES_PESOS_EQUIVALENTE,
+                                     |w| plat().sha256(w)) {
+        extra.push((*k, hex(s)));
+    }
+    motores.push(Box::new(eq));
+    // Punto de registro del motor optimizado (lo implementa implementacion/fase2-optimizada): descomentar
+    // cuando `neuroyams_modelos_aot::{MODELOS_OPTIMIZADO, PESOS_OPTIMIZADO}` existan.
+    #[cfg(feature = "optimizado")]
+    {
+        // let mut op = MotorAot::new("rust-optimizado", &neuroyams_modelos_aot::MODELOS_OPTIMIZADO, FuenteArenaIdf, sha_blob);
+        // for (k, s) in op.verificar_pesos(&neuroyams_modelos_aot::PESOS_OPTIMIZADO, &COMPONENTES_PESOS_OPTIMIZADO,
+        //                                  |w| plat().sha256(w)) { extra.push((*k, hex(s))); }
+        // motores.push(Box::new(op));
+    }
+    extra
+}
+
 /// Punto de entrada llamado desde `app_main` (plataforma.c). No vuelve.
 ///
 /// # Safety
@@ -464,8 +555,13 @@ pub unsafe extern "C" fn ny_nucleo_ejecutar(p: *const NyPlataformaC) {
     PLAT.store(p as *mut NyPlataformaC, Ordering::Release);
     let p = plat();
     let mut motores = motores_diagnostico();
+    #[cfg(not(feature = "sin-tflm"))]
     motores.push(Box::new(MotorTflm { p, activo: None }));
-    let mut sesion = Sesion::new(PlataformaIdf { p }, motores);
+    #[cfg(feature = "equivalente")]
+    let extra = registrar_motores_rust(&mut motores);
+    #[cfg(not(feature = "equivalente"))]
+    let extra = Vec::new();
+    let mut sesion = Sesion::new(PlataformaIdf { p, extra }, motores);
     let mut buf = vec![0u8; 4096];
     loop {
         sesion.paso(&mut buf);
