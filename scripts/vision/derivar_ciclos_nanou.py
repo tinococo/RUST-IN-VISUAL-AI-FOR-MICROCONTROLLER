@@ -1,12 +1,12 @@
 """Cruza el perfil por operador de Nano-U medido en placa por 3chan con los MAC estáticos del PR #52.
 
-Entrada: `results/fase1-3chan-placa/operadores.csv` del commit e43f226 de la rama
+Entrada: `results/fases/fase1/fase1-3chan-placa/operadores.csv` del commit e43f226 de la rama
 `investigacion/fase1-placa-3chan` (medido en placa por 3chan, sin integrar en main),
 extraído con `git show e43f226:results/fase1-3chan-placa/operadores.csv > <archivo>`,
-y `results/tinyai-tflite-auditado/<modelo>/operadores.csv` (PR #52).
+y `results/modelos/tinyai-tflite-auditado/<modelo>/operadores.csv` (PR #52).
 
 Salida: ciclos por MAC y fracción del total por operador, con la ruta de ESP-NN
-del PR #61 (`results/kernels-esp-nn/resumen-rutas.csv` no se usa: la ruta se
+del PR #61 (`results/runtime/kernels-esp-nn/resumen-rutas.csv` no se usa: la ruta se
 deduce de canales y kernel con las reglas documentadas en despacho-esp-nn.md).
 Es un cálculo derivado de una medición ajena; no es una medición nueva.
 
@@ -28,7 +28,7 @@ def main():
     placa = list(csv.DictReader(open(a.placa, encoding="utf-8")))
     filas = []
     for m in MODELOS:
-        est = list(csv.DictReader(open(f"results/tinyai-tflite-auditado/{m}/operadores.csv", encoding="utf-8")))
+        est = list(csv.DictReader(open(f"results/modelos/tinyai-tflite-auditado/{m}/operadores.csv", encoding="utf-8")))
         pl = [r for r in placa if r["modelo"] == m]
         assert len(est) == len(pl), m
         total = sum(float(r["ciclos_mediana"]) for r in pl)

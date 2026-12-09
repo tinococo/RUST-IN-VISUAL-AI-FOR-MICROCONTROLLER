@@ -18,12 +18,12 @@ Esta página no selecciona arquitecturas definitivas. Delimita el universo de es
     - **Base ejecutada:** los autores la entrenaron o la midieron.
     - **Referencia citada:** cifras de terceros o perfil analítico sin ejecución.
     - **Sin redes neuronales visuales:** papers sin arquitecturas que estudiar.
-4. **Cruce con el inventario.** Cada fila se cruzó con `results/inventario-modelos/manifiesto.csv` y con el estado de ingeniería inversa de `results/inventario-modelos/estado-modelos.csv`.
+4. **Cruce con el inventario.** Cada fila se cruzó con `results/modelos/inventario-modelos/manifiesto.csv` y con el estado de ingeniería inversa de `results/modelos/inventario-modelos/estado-modelos.csv`.
 5. **Disponibilidad.** Se comprobó en los repositorios oficiales: GitHub, PyPI y los model zoos citados.
 
 **Reproducción:** `python -I scripts/literature/universo_arquitecturas.py`.
 
-El script escribe dos CSV en `results/universo-arquitecturas/` y regenera la tabla de esta página:
+El script escribe dos CSV en `results/modelos/universo-arquitecturas/` y regenera la tabla de esta página:
 
 - `arquitecturas-por-paper.csv`: 47 filas.
 - `clasificacion-modelos-locales.csv`: 42 artefactos.
@@ -100,7 +100,7 @@ Esto no invalida el trabajo hecho sobre V8: la metodología, las herramientas y 
 | **Auxiliar** (no aparece en los 20 papers) | 15 | ColabNAS ×3, Wake Vision (comunidad) ×7, `tinyengine-detection`, `tinyissimo-v8`, `v5` y `v1-small`, y `styolo-stresnet` |
 | **Bloqueado** | 1 | `mcubench` |
 
-Detalle por modelo: `results/universo-arquitecturas/clasificacion-modelos-locales.csv`.
+Detalle por modelo: `results/modelos/universo-arquitecturas/clasificacion-modelos-locales.csv`.
 
 **Consecuencia para la ingeniería inversa.** Las redundantes no necesitan una ingeniería inversa propia: comparten grafo y kernels con su versión directa, y solo cambian los pesos, la interfaz (UINT8 o FLOAT32) y, en `tinyengine-vww`, el esquema del archivo.
 

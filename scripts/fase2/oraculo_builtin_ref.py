@@ -3,7 +3,7 @@
 
 Genera, para colabnas-k2-c3, wv-anas-benalla y wv-benx13:
   - 32 entradas sintéticas, su salida y el SHA-256 de cada tensor de activación
-    (en el repo: results/fase2/fixtures/<modelo>/);
+    (en el repo: results/fases/fase2/fixtures/<modelo>/);
   - los tensores intermedios completos (fuera del repo, NY_FIXTURES_DIR);
   - 500 imágenes de Wake Vision preprocesadas con el protocolo zoo (fuera del repo,
     NY_FIXTURES_WV), identificadas solo por n y SHA del tensor.
@@ -34,7 +34,7 @@ import tensorflow as tf
 RAIZ_LAB = "D:/investigacion/NEUROYAMS-LAB"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODELOS = ["colabnas-k2-c3", "wv-anas-benalla", "wv-benx13"]
-DIR_REPO = os.path.join(REPO, "results/fase2/fixtures")
+DIR_REPO = os.path.join(REPO, "results/fases/fase2/fixtures")
 DIR_TMP = os.environ.get("NY_FIXTURES_DIR", RAIZ_LAB + "/tmp-fase2/fixtures")
 DIR_WV = os.environ.get("NY_FIXTURES_WV", RAIZ_LAB + "/tmp-fase2/fixtures-wv")
 DATOS_WV = RAIZ_LAB + "/datasets/wake-vision/test"

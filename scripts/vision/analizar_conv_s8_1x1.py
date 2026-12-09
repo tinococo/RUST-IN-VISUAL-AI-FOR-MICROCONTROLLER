@@ -11,7 +11,7 @@ Modos:
 * ``--generar``: desensambla el objeto y ``memcpy`` de la ROM del ESP32-S3,
   comprueba que el ``.text`` del objeto coincide byte a byte con el del ELF
   medido (salvo los desplazamientos de ``l32r``) y guarda los listados en
-  ``results/kernels-esp-nn/desensamblado/``. Necesita el toolchain de ESP-IDF.
+  ``results/runtime/kernels-esp-nn/desensamblado/``. Necesita el toolchain de ESP-IDF.
 * Sin ``--generar`` (por defecto): lee esos listados y
 
   1. divide la función en bloques básicos y comprueba que coinciden con la
@@ -27,7 +27,7 @@ Modos:
      VWW-4 y VWW-3.
 
 Es un recuento estático de instrucciones ejecutadas, no de ciclos. No mide
-nada: los ciclos proceden de ``results/mcu-arena-tflm-esp32s3/f2/``.
+nada: los ciclos proceden de ``results/runtime/mcu-arena-tflm-esp32s3/f2/``.
 
 Uso (Git Bash, Python del sistema; no necesita numpy):
 

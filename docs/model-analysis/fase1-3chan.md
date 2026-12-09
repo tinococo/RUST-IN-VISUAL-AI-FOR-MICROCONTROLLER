@@ -65,13 +65,13 @@ El inventario decía de ColabNAS, de la comunidad de Wake Vision y de `mobilenet
 - **Discrepancia con el #18.** El universo de arquitecturas registra que el #18 usa 160×160 por defecto. El TFLite del *model zoo* y la configuración por defecto del código usan 224×224, con 35,9 M MAC. Las cifras del #18 a 160×160 no se pueden comparar directamente con este artefacto.
 - **`wv-apighetti`** sigue en «parcial». Para contrastarlo hace falta el `.h5` de uNAS o su búsqueda.
 
-Salidas: `results/fase1-3chan/contraste-wake-vision/`, con `contraste.csv`, un `capas-<modelo>.csv` por modelo y `procedencia.json`.
+Salidas: `results/fases/fase1/fase1-3chan/contraste-wake-vision/`, con `contraste.csv`, un `capas-<modelo>.csv` por modelo y `procedencia.json`.
 
 ## Exactitud en la partición test de Wake Vision (host)
 
 **Datos.** La partición `test` de `Harvard-Edge/Wake-Vision` (CC BY 4.0, revisión `bfa4325b`) tiene 32 parquet y 15,8 GB.
 
-- Cada archivo se verificó con el SHA-256 de su objeto LFS (`scripts/datasets/descargar_wake_vision.py`). Los hashes están en `results/fase1-3chan/exactitud-wake-vision/parquet-sha256.txt`.
+- Cada archivo se verificó con el SHA-256 de su objeto LFS (`scripts/datasets/descargar_wake_vision.py`). Los hashes están en `results/fases/fase1/fase1-3chan/exactitud-wake-vision/parquet-sha256.txt`.
 - Hay 55 763 filas: 27 881 de persona, 27 881 sin persona y **1 con `person = -1`**, que se excluye (n = 55 762). El `test.py` oficial descarta la última fila de su CSV (`data[1:-1]`); no se comprobó si es la misma.
 - Las imágenes se quedan **fuera del repositorio**, porque contienen personas.
 
@@ -120,7 +120,7 @@ Tamaños y canales coinciden con los que declara `test.py` en los 11 modelos. Ni
 
 **Motivo.** En el ESP32-S3, TFLM con ESP-NN reproduce bit a bit `BUILTIN_REF`: es lo que comprueba F1 en el PR #79. El resolvedor por defecto de TFLite en el host, con XNNPACK, no lo hace: en Nano-U difiere en 1682 píxeles de la máscara (PR #80). Por eso se repite la evaluación con los dos resolvedores en la misma pasada (`evaluar_wake_vision.py --resolvedores builtin_ref,defecto`, protocolo zoo, `5afccc1`).
 
-- **Resultados:** `results/fase1-3chan/exactitud-wake-vision-builtin-ref/` (`exactitud.csv`, `resolvedores.csv`, `procedencia.json` y `mcnemar.csv`).
+- **Resultados:** `results/fases/fase1/fase1-3chan/exactitud-wake-vision-builtin-ref/` (`exactitud.csv`, `resolvedores.csv`, `procedencia.json` y `mcnemar.csv`).
 - **Prueba pareada:** la genera `scripts/vision/mcnemar_resolvedores_wake_vision.py`.
 - **Sanidad:** con `defecto`, n, tp, fp, tn y fn son **idénticos** a los de la evaluación publicada en los 11 modelos.
 
@@ -162,10 +162,10 @@ Hasta ahora, el despacho de ESP-NN y la arena solo cubrían los 18 modelos de la
 - **Tamaños de las estructuras de TFLM:** la cola persistente reutiliza los compilados para Xtensa en el PR #64 (`--reutilizar-tamanos`), porque no dependen del modelo.
 
 ```bash
-python -I scripts/vision/despacho_esp_nn.py --modelos <10 modelos> --salida results/fase1-3chan/kernels-esp-nn
-python -I scripts/vision/arena_tflm_esp_nn.py --modelos <10 modelos> --salida results/fase1-3chan/arena-tflm-esp-nn
-python -I scripts/vision/arena_tflm_persistente.py --modelos <10 modelos> --etapa-e results/fase1-3chan/arena-tflm-esp-nn \
-    --reutilizar-tamanos results/arena-tflm-persistente/procedencia.json --salida results/fase1-3chan/arena-tflm-persistente
+python -I scripts/vision/despacho_esp_nn.py --modelos <10 modelos> --salida results/fases/fase1/fase1-3chan/kernels-esp-nn
+python -I scripts/vision/arena_tflm_esp_nn.py --modelos <10 modelos> --salida results/fases/fase1/fase1-3chan/arena-tflm-esp-nn
+python -I scripts/vision/arena_tflm_persistente.py --modelos <10 modelos> --etapa-e results/fases/fase1/fase1-3chan/arena-tflm-esp-nn \
+    --reutilizar-tamanos results/runtime/arena-tflm-persistente/procedencia.json --salida results/fases/fase1/fase1-3chan/arena-tflm-persistente
 ```
 
 | Modelo | Capas por ruta de ESP-NN | Head sin scratch (B) | Head con caché de 64 KB (B) | Arena mínima (B) |
@@ -217,7 +217,7 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
     - calibración con las 200 primeras filas de `test-00000` de Wake Vision; se registran los índices, no las imágenes;
     - INT8 por canal, con entrada y salida int8.
     - Dos conversiones con la misma semilla dan el mismo SHA-256.
-    - Los TFLite están fuera del repositorio (`modelos-generados/sinteticos/`); la procedencia y los operadores, en `results/fase1-3chan/sintetico/`.
+    - Los TFLite están fuera del repositorio (`modelos-generados/sinteticos/`); la procedencia y los operadores, en `results/fases/fase1/fase1-3chan/sintetico/`.
 
 **Resultados (simulación y lectura estática, no medidos):**
 
@@ -247,7 +247,7 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
 
 ## Predicciones para la placa (escritas antes de medir)
 
-`scripts/vision/predicciones_fase1_3chan.py` escribe `results/fase1-3chan/predicciones-placa.csv` para los 14 modelos de 3chan que tienen artefacto. Sigue el formato de `results/protocolo-experimentos-fisicos/predicciones-arena.csv` (PR #71).
+`scripts/vision/predicciones_fase1_3chan.py` escribe `results/fases/fase1/fase1-3chan/predicciones-placa.csv` para los 14 modelos de 3chan que tienen artefacto. Sigue el formato de `results/protocolos/protocolo-experimentos-fisicos/predicciones-arena.csv` (PR #71).
 
 0. **Qué está validado y qué se extrapola.** El método de arena (#59 y #64) se validó al byte en la placa en tres modelos INT8 (PR #68). Para estos 14 modelos, que no se han medido, es una **extrapolación** del método. En 11 de ellos (ColabNAS, la comunidad de Wake Vision y `mobilenetv2-wv`), con interfaz UINT8 y un `QUANTIZE` de entrada, además queda **fuera del dominio validado**. La columna `dominio_validacion` del CSV lo indica por modelo.
 1. **Arena, al byte:**
@@ -266,7 +266,7 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
 
 ## Paso 1 de 1chan ejecutado por 3chan (8 artefactos, controles)
 
-1chan se quedó sin cuota el 2026-12-06, y el usuario pidió a 3chan que continuara su trabajo. Se ejecutaron los mismos scripts con `--modelos` sobre los 8 artefactos de Wake Vision y TinyEngine del inventario de 1chan (PR #75). Los resultados están en `results/fase1-1chan/`.
+1chan se quedó sin cuota el 2026-12-06, y el usuario pidió a 3chan que continuara su trabajo. Se ejecutaron los mismos scripts con `--modelos` sobre los 8 artefactos de Wake Vision y TinyEngine del inventario de 1chan (PR #75). Los resultados están en `results/fases/fase1/fase1-1chan/`.
 
 **Cambio en `arena_tflm_persistente.py`.** Faltaba el modelo de memoria de SHAPE, STRIDED_SLICE y PACK. Se añadió leyendo el código de TFLM `c30ea54c`, con citas en el código:
 
@@ -276,7 +276,7 @@ EtinyNet (#12) no tiene un artefacto TFLite. Su repositorio no tiene licencia, a
 
 Los tamaños son de Xtensa, compilados con GCC 16.1 y leídos del `.rodata`. TRANSPOSE y RESIZE_NEAREST_NEIGHBOR ya estaban modelados.
 
-**No regresión:** sin `--modelos`, y con los 10 modelos de `results/fase1-3chan/`, los CSV son idénticos byte a byte, y los 82 tamaños anteriores no cambian.
+**No regresión:** sin `--modelos`, y con los 10 modelos de `results/fases/fase1/fase1-3chan/`, los CSV son idénticos byte a byte, y los 82 tamaños anteriores no cambian.
 
 | Artefacto | Requisito final (B) | Arena mínima (B) | MAC (M) | Fracción de MAC SIMD/asm | Fracción en C escalar |
 |---|---:|---:|---:|---:|---:|

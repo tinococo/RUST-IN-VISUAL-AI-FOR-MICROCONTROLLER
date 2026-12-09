@@ -17,7 +17,7 @@ date: 2026-12-06
     - gradientes, tableros e impulsos;
     - 3-4 estímulos naturales de `upstream/` con licencia.
 
-    El caso `a00` reproduce la fixture del PR #68, y el generador lo comprueba. Todo queda en `results/protocolo-experimentos-fisicos/tensores/`, con `casos.csv`, `procedencia.json` y `SHA256SUMS`.
+    El caso `a00` reproduce la fixture del PR #68, y el generador lo comprueba. Todo queda en `results/protocolos/protocolo-experimentos-fisicos/tensores/`, con `casos.csv`, `procedencia.json` y `SHA256SUMS`.
 2. **Predicciones.** `scripts/vision/predicciones_experimentos_fisicos.py` reúne:
     - la arena predicha por los PR #59 y #64 (`predicciones-arena.csv`);
     - una línea base por capa y por ruta de ESP-NN (`linea-base-por-capa.csv` y `linea-base-por-ruta.csv`), que une el análisis estático de rutas con los ciclos por operador medidos por el PR #68 (rama sin integrar, commit `956d0208`).

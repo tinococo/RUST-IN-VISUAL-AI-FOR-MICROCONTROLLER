@@ -10,12 +10,12 @@
 2. **Respaldo de la flash.** Dos lecturas completas de 16 MB con `espflash read-flash`, con SHA-256 idénticos `9d355683…97f1`. Es la imagen de referencia anterior del LAB. Los respaldos están fuera del repositorio, en `respaldos-flash/2026-12-07-lab-modelos-a/`.
 3. **Flasheo** con `esptool write_flash "@flash_args"` del bootloader, la tabla de particiones y la aplicación. El hash se verificó en las tres regiones.
 4. **Validación** con `python -m neuroyams_lab.validacion_tensores --puerto COM12 --salida <dir> --nanou-tensores <tensores-tinyagri-test> --repeticiones 5`.
-    - **Wake Vision y ColabNAS:** los 8 casos de `results/fase1-3chan-placa/tensores/<modelo>/` (aleatorios y extremos), con SHA comprobado contra `SHA256SUMS`.
+    - **Wake Vision y ColabNAS:** los 8 casos de `results/fases/fase1/fase1-3chan-placa/tensores/<modelo>/` (aleatorios y extremos), con SHA comprobado contra `SHA256SUMS`.
     - **Nano-U TinyAgri:** las 181 imágenes de test, comparadas con la salida `BUILTIN_REF` del host.
     - **Controles:** entrada de ceros, comparada con TFLite `BUILTIN_REF` en el host.
 5. **Nueva imagen de referencia del LAB:** se releyó la flash tras validar y su SHA-256 es `941c0775…28a8`.
 
-Los SHA completos están en `results/neuroyams-lab/2026-12-07-validacion-modelos-a/SHA256SUMS`.
+Los SHA completos están en `results/laboratorio/neuroyams-lab/2026-12-07-validacion-modelos-a/SHA256SUMS`.
 
 ## Resultado (medido)
 
@@ -40,7 +40,7 @@ Los SHA completos están en `results/neuroyams-lab/2026-12-07-validacion-modelos
 - La arena coincide exactamente con la que midió el firmware del PR #79.
 - Los ciclos de `Invoke()` quedan entre −0,3 % y +1,9 % de los de ese firmware. Son firmwares distintos (sesión USB, tareas de FreeRTOS y disposición de la flash), así que no se espera que coincidan exactamente.
 
-Archivos: `results/neuroyams-lab/2026-12-07-validacion-modelos-a/`, con `validacion-tensores.csv` (por caso), `resumen.csv` (por modelo) y `procedencia.json`.
+Archivos: `results/laboratorio/neuroyams-lab/2026-12-07-validacion-modelos-a/`, con `validacion-tensores.csv` (por caso), `resumen.csv` (por modelo) y `procedencia.json`.
 
 ## Limitaciones
 

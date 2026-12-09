@@ -23,7 +23,7 @@ categories:
     - Aleatorias en 226 configuraciones óptimas.
     - Acumulación con $T$ hasta 64.
     - Prueba de que la cota es ajustada: con un bit menos, el peor caso falla.
-- **Tabla de 512 configuraciones** en `results/slbc-empaquetado/tabla.csv`.
+- **Tabla de 512 configuraciones** en `results/runtime/slbc-empaquetado/tabla.csv`.
 
 ## Resultados
 

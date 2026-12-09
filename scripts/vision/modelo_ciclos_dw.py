@@ -13,7 +13,7 @@ Rutas modeladas (nombres de scripts/vision/despacho_esp_nn.py):
 Cada componente es la suma de bloques del desensamblado (instrucciones contadas y
 riesgos de cauce por adyacencia) multiplicados por las veces que se ejecutan según
 la forma de la capa. Las penalizaciones son intervalos supuestos que fija
-results/fase1-rutas-dw/constantes-modelo.json.
+results/fases/fase1/fase1-rutas-dw/constantes-modelo.json.
 
 Uso (en D:/investigacion/NEUROYAMS-LAB/.tflite-venv):
   python -I scripts/vision/modelo_ciclos_dw.py modelo \
@@ -31,7 +31,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-SALIDA = RAIZ / "results/fase1-rutas-dw"
+SALIDA = RAIZ / "results/fases/fase1/fase1-rutas-dw"
 COMPONENTES = ["conversion", "relleno", "nucleo", "recuantizacion", "copia", "memoria", "otros"]
 
 
@@ -317,7 +317,7 @@ def modelar(args):
     cache, filas_sal = {}, []
     for f in csv.DictReader(open(args.capas, encoding="utf-8")):
         ruta = f["ruta"].split(":", 1)[1]
-        archivo = json.load(open(RAIZ / f"results/tinyai-tflite-auditado/{f['modelo']}/resumen.json",
+        archivo = json.load(open(RAIZ / f"results/modelos/tinyai-tflite-auditado/{f['modelo']}/resumen.json",
                                  encoding="utf-8"))["archivo"]
         c = parametros_capa(archivo, int(f["paso"]), cache)
         if c["ruta_despacho"] != ruta:

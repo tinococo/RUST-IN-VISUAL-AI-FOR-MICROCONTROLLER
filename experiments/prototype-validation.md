@@ -21,7 +21,7 @@ El script descarga BloodMNIST desde Zenodo y comprueba el MD5 publicado. Entrena
     cargo +stable run --release
     Pop-Location
 
-El 29 de noviembre de 2026 se observó el error E0433: la macro `#[model]` genera código que referencia directamente `nalgebra`. El manifiesto debe declarar `nalgebra` 0.32 con `default-features = false` y `features = ["macros"]`; no basta con la dependencia transitiva de MicroFlow. La corrección fue probada por el operador en Windows: compilación exitosa y ocho PASS. Véase results/neuroyams-lab/2026-11-29-vision-control/host-smoke-2026-11-29.txt y docs/methodology/python-to-rust-inference.md.
+El 29 de noviembre de 2026 se observó el error E0433: la macro `#[model]` genera código que referencia directamente `nalgebra`. El manifiesto debe declarar `nalgebra` 0.32 con `default-features = false` y `features = ["macros"]`; no basta con la dependencia transitiva de MicroFlow. La corrección fue probada por el operador en Windows: compilación exitosa y ocho PASS. Véase results/laboratorio/neuroyams-lab/2026-11-29-vision-control/host-smoke-2026-11-29.txt y docs/methodology/python-to-rust-inference.md.
 
 MicroFlow está fijado a un commit; Cargo.lock debe registrarse tras el primer build exitoso. Si el host falla, investigar antes de cargar en la placa. Los valores de salida son logits, no probabilidades.
 
@@ -50,6 +50,6 @@ Revisar el ELF, tamaño de aplicación y stack antes de cargar. El binario nuevo
 
 ## Pendiente
 
-El operador generó los artefactos locales y ejecutó satisfactoriamente la inferencia host. Faltan manifest, hashes, Cargo.lock y log de entrenamiento; el operador reportó ocho PASS en ESP32-S3 el 29 de noviembre; véase results/neuroyams-lab/2026-11-29-vision-control/esp32s3-vision-2026-11-29.txt. La comparación textual con el host coincide para las ocho líneas. No se ha medido latencia ni memoria pico. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
+El operador generó los artefactos locales y ejecutó satisfactoriamente la inferencia host. Faltan manifest, hashes, Cargo.lock y log de entrenamiento; el operador reportó ocho PASS en ESP32-S3 el 29 de noviembre; véase results/laboratorio/neuroyams-lab/2026-11-29-vision-control/esp32s3-vision-2026-11-29.txt. La comparación textual con el host coincide para las ocho líneas. No se ha medido latencia ni memoria pico. El proyecto local original y el hardware no son accesibles desde este chat. No cerrar Issues #16–#18 sin evidencia real.
 
 La evaluación completa de validation se pospone por decisión del operador; no se utiliza el test set. No cerrar las Issues sin revisar la reproducibilidad y los criterios restantes.

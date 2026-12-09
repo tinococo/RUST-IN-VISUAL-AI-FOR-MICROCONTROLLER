@@ -12,7 +12,7 @@ date: 2026-12-07
 
 - `docs/model-analysis/fase1-matriz-comparativa.md`, nuevo, y su entrada en `mkdocs.yml`.
 - `scripts/vision/matriz_comparativa_fase1.py`, nuevo.
-- `results/fase1-matriz-comparativa/`:
+- `results/fases/fase1/fase1-matriz-comparativa/`:
     - `metadatos.csv`: la tabla de entrada versionada, con la columna `fuente`;
     - `matriz.csv`, `rutas-por-modelo.csv`, `pareto.csv` y `puntuacion.csv`: generados por el script.
 

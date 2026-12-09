@@ -3,12 +3,12 @@
 Los datos se extrajeron a mano de los textos completos, citando la tabla, la figura o la sección de
 cada paper (columna `evidencia`). Los textos son los PDF de `NEUROYAMS-LAB/literatura/pdf`, el XML de
 Europe PMC (#2 y #3) y el autoarchivo de JYX (#4); el #1 no es accesible. El estado de ingeniería
-inversa de cada modelo disponible se toma de `results/inventario-modelos/estado-modelos.csv`.
+inversa de cada modelo disponible se toma de `results/modelos/inventario-modelos/estado-modelos.csv`.
 
 Escribe:
-- results/universo-arquitecturas/arquitecturas-por-paper.csv: una fila por arquitectura o variante
+- results/modelos/universo-arquitecturas/arquitecturas-por-paper.csv: una fila por arquitectura o variante
   evaluada experimentalmente en cada paper, o por paper sin arquitecturas visuales.
-- results/universo-arquitecturas/clasificacion-modelos-locales.csv: los 39 modelos del manifiesto
+- results/modelos/universo-arquitecturas/clasificacion-modelos-locales.csv: los 39 modelos del manifiesto
   (35 TFLite + 4 ONNX) más los artefactos locales no inventariados, clasificados respecto a los papers.
 
 Uso: python -I scripts/literature/universo_arquitecturas.py
@@ -198,8 +198,8 @@ def escribir_tabla_md(filas):
 
 def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
-    manifiesto = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv", encoding="utf-8"))}
-    estado = {r["modelo"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/estado-modelos.csv", encoding="utf-8"))}
+    manifiesto = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/manifiesto.csv", encoding="utf-8"))}
+    estado = {r["modelo"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/estado-modelos.csv", encoding="utf-8"))}
     filas_p = [list(f) + [estado_fila(f, estado)] for f in P]
     with open(SALIDA / "arquitecturas-por-paper.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)

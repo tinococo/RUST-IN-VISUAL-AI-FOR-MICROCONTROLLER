@@ -1,5 +1,5 @@
 //! Tabla de configuraciones óptimas de empaquetado (MAC por multiplicación) para productos de 32 y 64 bits.
-//! Uso: cargo run --release > ../../results/slbc-empaquetado/tabla.csv
+//! Uso: cargo run --release > ../../results/runtime/slbc-empaquetado/tabla.csv
 use slbc_empaquetado::{acumulada_empaquetada, convolucion, mejor, peor_caso};
 
 fn main() {

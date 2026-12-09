@@ -2,9 +2,9 @@
 
 Uso (en .tflite-venv):
     python -I scripts/vision/arena_tflm_persistente.py --flatbuffers <flatbuffers v25.9.23>/include
-           --compilacion <directorio temporal> [--salida results/arena-tflm-persistente]
+           --compilacion <directorio temporal> [--salida results/runtime/arena-tflm-persistente]
     python -I scripts/vision/arena_tflm_persistente.py --reutilizar-tamanos
-           results/arena-tflm-persistente/procedencia.json      # sin toolchain
+           results/runtime/arena-tflm-persistente/procedencia.json      # sin toolchain
 
 Completa la etapa E (arena_tflm_esp_nn.py), que solo calcula la sección no
 persistente (head: activaciones y scratch). Aquí se reproduce, con aritmética de
@@ -406,7 +406,7 @@ def analizar(nombre, ruta, T, fila_head, scratch_capas):
 # ---------------------------------------------------------------- informe ----
 def principal():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--salida", type=Path, default=RAIZ / "results/arena-tflm-persistente")
+    p.add_argument("--salida", type=Path, default=RAIZ / "results/runtime/arena-tflm-persistente")
     p.add_argument("--compilacion", type=Path, help="directorio temporal para el objeto de la sonda")
     p.add_argument("--flatbuffers", type=Path, help="directorio include de flatbuffers v25.9.23")
     p.add_argument("--reutilizar-tamanos", type=Path, help="procedencia.json previo con los tamaños compilados")
@@ -414,7 +414,7 @@ def principal():
                    help="lista de modelos separada por comas que sustituye a MODELOS")
     p.add_argument("--tflite", action="append", metavar="NOMBRE=RUTA",
                    help="modelo fuera del manifiesto, nombre=ruta (repetible). Sin --modelos se analizan solo estos")
-    p.add_argument("--etapa-e", type=Path, default=RAIZ / "results/arena-tflm-esp-nn",
+    p.add_argument("--etapa-e", type=Path, default=RAIZ / "results/runtime/arena-tflm-esp-nn",
                    help="directorio con los CSV de la etapa E (arena_tflm_esp_nn.py)")
     args = p.parse_args()
     extra = analizar_opciones_tflite(args.tflite)

@@ -56,7 +56,7 @@
       "pr": 79,
       "commit_integracion": "5d1a5c6",
       "firmware": "firmware de medición firmware/tflm-esp-nn-arena (no neuroyams-lab-fw-idf)",
-      "registro": "results/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
+      "registro": "results/fases/fase1/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
       "referencia": "TFLite 2.15.1 en host, BUILTIN_REF",
       "f1": {
         "casos_x_arena_x_arranque": 32,
@@ -81,9 +81,9 @@
         "rust-equivalente",
         "rust-optimizado"
       ],
-      "numerica": "Fase III a través del protocolo y del cliente del LAB: 32 sintéticas + 500 de Wake Vision por motor, en dos arranques; 0 bytes distintos frente a BUILTIN_REF y entre motores (results/fase3/2026-12-09/ y results/fase3/2026-12-09-v2/). Top-1 sobre las 500: 359/500 (71,8 %), idéntico en los tres motores",
-      "herramienta_lab": "validacion_modelos --motor <motor> por motor: SHA-256 del modelo coincide; semántica 3 imágenes con dispositivo == host 3/3 en los tres motores (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/modelos-<motor>/). La comprobación numérica de esa herramienta informa 'sin fixture disponible' porque el contrato no declara fixture; la numérica se hizo con el arnés de la Fase III",
-      "regresion": "F4 con la nueva imagen: 576/576 inferencias idénticas (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/f4/); reconexión por RTS correcta (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/reconexion/)"
+      "numerica": "Fase III a través del protocolo y del cliente del LAB: 32 sintéticas + 500 de Wake Vision por motor, en dos arranques; 0 bytes distintos frente a BUILTIN_REF y entre motores (results/fases/fase3/2026-12-09/ y results/fases/fase3/2026-12-09-v2/). Top-1 sobre las 500: 359/500 (71,8 %), idéntico en los tres motores",
+      "herramienta_lab": "validacion_modelos --motor <motor> por motor: SHA-256 del modelo coincide; semántica 3 imágenes con dispositivo == host 3/3 en los tres motores (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/modelos-<motor>/). La comprobación numérica de esa herramienta informa 'sin fixture disponible' porque el contrato no declara fixture; la numérica se hizo con el arnés de la Fase III",
+      "regresion": "F4 con la nueva imagen: 576/576 inferencias idénticas (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/f4/); reconexión por RTS correcta (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/reconexion/)"
     },
     "semantica": {
       "estado": "parcial",

@@ -13,7 +13,7 @@ Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obl
 
 Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28baadf` de Astra y `a14b29b` de Claude), en el tablero como «In review», con comentarios en los Issues #14, #15 y #18. Sin integrar en `main`. Nuevos resultados, todos de host x86-64:
 
-1. **Build reproducible:** `.text` idéntica (13 255 168 B). Solo difieren 28 B: sellos de tiempo y GUID del PDB (`results/runtime-v8/compilacion/comparacion-pe.txt`).
+1. **Build reproducible:** `.text` idéntica (13 255 168 B). Solo difieren 28 B: sellos de tiempo y GUID del PDB (`results/runtime/runtime-v8/compilacion/comparacion-pe.txt`).
 2. **Grafo de Tract:** 547 nodos, 435 evaluados. Cada Conv se ejecuta como `Pad`→`LazyIm2col`→`OptMatMul`. Validación intermedia: 128/128 dentro de tolerancia.
 3. **Memoria:** heap base en inferencia de 5 303 944 B y pico de 6 125 948 B (**+822 004 B**). El pico está en `/model.1/conv/Conv.pad`, no en la SiLU: Tract ya escribe el `Mul` sobre la `Conv`. Causa verificada en el código fuente de `tract-core 0.21.20`: `Pad::eval_t` crea un `ArrayD` y `Tensor::from_datum` lo copia, de modo que coexisten dos copias de 278 784 B. Una simulación sin ese temporal (no es una medición) da +543 252 B.
 4. **Tiempo:** Tract 4,750 ms frente a ORT 2,158 ms de media (1 hilo, 300 observaciones). En el perfil instrumentado, el Softmax del DFL es 10× más lento que en ORT y los `Resize` ocupan el 13 %. Falta confirmarlo con WPR.
@@ -23,7 +23,7 @@ Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28b
 
 - **En `main`:** #45 a #49, #50 (revierte #48) y #51 (navegación de MkDocs). El PR #48 está **revertido**: no restaurarlo; su evidencia está en `evidencia/pr48-a19021f/`, extraída con `git archive`.
 - **Abierto: PR #52**, rama `investigacion/auditoria-tinyai-etapa2`, worktree `neuroyams-etapa2`, «In review». Contiene:
-    - Inventario físico (`results/inventario-modelos/`) y adquisición reproducible (`scripts/vision/adquirir_modelos.py`).
+    - Inventario físico (`results/modelos/inventario-modelos/`) y adquisición reproducible (`scripts/vision/adquirir_modelos.py`).
     - Verificación de las 20 referencias (`docs/literature/verificacion-20.md`) y `references.bib`.
     - Auditoría de políticas con el planificador real de TinyEngine (`docs/model-analysis/auditoria-politicas-memoria.md`).
     - Matriz de estado (`docs/model-analysis/estado-modelos.md` y `docs/dashboards/estado-modelos.html`).
@@ -78,7 +78,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
 - **Abierto: PR #55**, rama `investigacion/v8-ingenieria-inversa-profunda`, worktree `neuroyams-etapa2`, «In review» en el tablero. Contiene:
     - El análisis `docs/model-analysis/tinyissimo-perfil-sin-instrumentar.md` y el diario del 5 de diciembre.
     - Los dos crates `firmware/muestreador-cpu` y `firmware/perfil-tinyissimo`.
-    - Seis scripts en `scripts/vision/` y los resultados en `results/perfil-muestreo/`.
+    - Seis scripts en `scripts/vision/` y los resultados en `results/runtime/perfil-muestreo/`.
 - **Issues:** comentados #12 (metodología), #14, #15 y #18.
 - **Dashboard:** latencia, memoria, kernels y ensamblador de las cuatro variantes de TinyissimoYOLO pasan a «parcial» (solo host).
 - **Hallazgos (host x86-64, núcleo P; no extrapolar al MCU):**
@@ -89,7 +89,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
     - **Núcleos E:** sin afinidad, 7,11 ms frente a 4,80 ms.
 - **Ghidra/REA:**
     - `inspect-pe-unwind-ranges` funcionó: los kernels `fma_*` no tienen `.pdata`.
-    - Con el heap de Java por defecto de REA (2 GB), Ghidra se quedó sin memoria. Con `GHIDRA_HEADLESS_MAXMEM=8G`, `decompile` funcionó en 9,3 min. Reconstruyó el kernel 16×6 como un intérprete de las 29 operaciones `FusedKerSpec`, con el bucle `AddMatMul` de 12 acumuladores, lo que confirma a Capstone. Ver `results/perfil-muestreo/v8-r1/ghidra/LEEME.txt`.
+    - Con el heap de Java por defecto de REA (2 GB), Ghidra se quedó sin memoria. Con `GHIDRA_HEADLESS_MAXMEM=8G`, `decompile` funcionó en 9,3 min. Reconstruyó el kernel 16×6 como un intérprete de las 29 operaciones `FusedKerSpec`, con el bucle `AddMatMul` de 12 acumuladores, lo que confirma a Capstone. Ver `results/runtime/perfil-muestreo/v8-r1/ghidra/LEEME.txt`.
     - Ghidra no crea funciones en los kernels sin `.pdata`: usar `decompile` (decompilación al vuelo), no `instructions`. El snapshot `--snapshot %TEMP%/neuroyams-rea/v8-snapshot` puede reutilizarse.
 - **No hecho:**
     - Réplicas con el sistema en reposo (hubo carga ajena).
@@ -98,7 +98,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
     - Ningún cambio de runtime ni de arquitectura.
 - **Siguiente (aprobado por el usuario):** compatibilidad y recuantización de los TFLite (ver `PLAN.md`, P2b). Las propuestas de optimización del PR #55 y los experimentos A–E esperan la aprobación del equipo.
 - **Para Astra:**
-    - Para perfilar otro ONNX: `NEUROYAMS_AFINIDAD=0xFFF sh scripts/vision/perfilar_modelo.sh <nombre> <onnx> <entrada.f32> results/perfil-muestreo/<nombre>-r1`, desde una consola de administrador si se quiere ETW (`SIN_ETW=1` si no).
+    - Para perfilar otro ONNX: `NEUROYAMS_AFINIDAD=0xFFF sh scripts/vision/perfilar_modelo.sh <nombre> <onnx> <entrada.f32> results/runtime/perfil-muestreo/<nombre>-r1`, desde una consola de administrador si se quiere ETW (`SIN_ETW=1` si no).
     - Compilar antes los dos crates en sus `CARGO_TARGET_DIR`; ver `ENVIRONMENT.md`.
 
 ## Estado al 2026-12-05, noche (Claude Code): universo de arquitecturas y etapa «todas las arquitecturas»
@@ -109,11 +109,11 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
     - Continuar autónomamente con la ingeniería inversa A–F de todas las arquitecturas identificadas, salvo las variantes de TinyissimoYOLO ya estudiadas.
     - No crear HTML ni dashboards nuevos sin autorización. Usar Markdown, CSV, JSON, SVG y LaTeX.
 - **PR #56** (`investigacion/universo-arquitecturas`, «In review», Issue #5 comentado). Contiene:
-    - `docs/model-analysis/universo-arquitecturas.md`, `results/universo-arquitecturas/*.csv` y `scripts/literature/universo_arquitecturas.py`.
+    - `docs/model-analysis/universo-arquitecturas.md`, `results/modelos/universo-arquitecturas/*.csv` y `scripts/literature/universo_arquitecturas.py`.
     - Clave: 13 papers con arquitecturas visuales. El control MobileNet V1 es el `person_detect` de TFLM (hash verificado) y la base ejecutada de los papers #7, #8, #11 y #20. El #14 no evalúa TinyissimoYOLO V5 ni V8.
     - Faltan EtinyNet (`aztc/EtinyNet`, MXNet, sin licencia), LeNet-5 de Ariel-ML (MLIR) y BU-Net. MCUBench y MCU-MixQ están bloqueados.
 - **PR #57** (`investigacion/reconstruccion-arquitecturas`, «In review», Issue #6 comentado). No depende del #56. Contiene:
-    - `scripts/vision/reconstruir_arquitectura.py` y `results/reconstruccion-arquitecturas/`.
+    - `scripts/vision/reconstruir_arquitectura.py` y `results/modelos/reconstruccion-arquitecturas/`.
     - Configuraciones JSON oficiales de MCUNet en `upstream/mcunet-release/configs`, con SHA-256 en `procedencia.csv`.
     - Clave: 14/14 modelos iguales a la configuración oficial; $P_{TFLite} = P_{PyTorch} - \sum C_{BN}$ exacto; redundancia verificada por firma; `PAD` nulos en MCUNet (27–43); la convolución 1×1 concentra el 76 % de los MAC.
     - Abierto: MicroNet-VWW-2, con Mops +18,6 %, y los canales del decoder de Nano-U frente a su Tabla I.
@@ -122,16 +122,16 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
 - **Siguiente:** etapas C y D de los kernels INT8 compartidos: 1×1 (GEMM), depthwise k×k, recuantización Q31 y `ADD` con reescalado. Referencias: TFLM (`upstream/tflite-micro@c30ea54c`) y ESP-NN para Xtensa, con `xtensa-esp32s3-elf-gcc`/`objdump` de `ENVIRONMENT.md`.
 - **Actualización (2026-12-05, cierre por límite de uso):**
     - El PR #57 tiene un segundo commit, `3c268e8`: BU-Net con 12 850 472 parámetros, que coinciden con el paper; el decoder de Nano-U resuelto por el preset; y EtinyNet, cuyo checkpoint «imagenet» resulta ser un detector SSD.
-    - El subagente de ESP-NN (despacho, desensamblado Xtensa y recuantización) se **detuvo sin terminar**. Sus archivos parciales, si existen (`scripts/vision/despacho_esp_nn.py`, `results/kernels-esp-nn/`, `docs/model-analysis/kernels-esp-nn.md`), están sin revisar ni commitear en el worktree `neuroyams-etapa2`. Hay que revisarlos o rehacer la tarea antes de usarlos.
+    - El subagente de ESP-NN (despacho, desensamblado Xtensa y recuantización) se **detuvo sin terminar**. Sus archivos parciales, si existen (`scripts/vision/despacho_esp_nn.py`, `results/runtime/kernels-esp-nn/`, `docs/model-analysis/kernels-esp-nn.md`), están sin revisar ni commitear en el worktree `neuroyams-etapa2`. Hay que revisarlos o rehacer la tarea antes de usarlos.
     - ESP-NN se clonó en `upstream/esp-nn@9f16d67` (Apache-2.0).
 - **Actualización (2026-12-05, continuación tras el límite):**
     - PR #57, nuevos commits:
         - `a4cebf4`: validación manual de MicroNet-VWW-2 con la Figura 6(b) y de Nano-U con `create_nano_u`.
         - `f1918cd`: TinyissimoYOLO original (#14), 18 configuraciones. Parámetros: 14 de 18 exactos; los 4 restantes llevan el mismo desfase de +17 280. MAC coherentes con ciclos × MAC/ciclo.
     - Subagentes en marcha, que escriben sin git en `neuroyams-etapa2`, en la rama del #57:
-        1. **Despacho ESP-NN por capa:** `scripts/vision/despacho_esp_nn.py`, `results/kernels-esp-nn/rutas-*.csv` y `docs/model-analysis/despacho-esp-nn.md`.
-        2. **Bucles Xtensa y recuantización:** `results/kernels-esp-nn/{desensamblado,bucles-internos.csv,recuantizacion-comparacion.csv}`, `scripts/vision/emular_recuantizacion_esp_nn.py` y `docs/model-analysis/kernels-esp-nn.md`.
-        3. **Inferencia por parches** (MCUNetV2, contraste con TinyEngine y MbV2 frente a 1372/172 kB): `scripts/vision/{planificar_parches_tinyengine,simular_parches}.py`, `results/inferencia-parches/` y `docs/model-analysis/inferencia-por-parches.md`.
+        1. **Despacho ESP-NN por capa:** `scripts/vision/despacho_esp_nn.py`, `results/runtime/kernels-esp-nn/rutas-*.csv` y `docs/model-analysis/despacho-esp-nn.md`.
+        2. **Bucles Xtensa y recuantización:** `results/runtime/kernels-esp-nn/{desensamblado,bucles-internos.csv,recuantizacion-comparacion.csv}`, `scripts/vision/emular_recuantizacion_esp_nn.py` y `docs/model-analysis/kernels-esp-nn.md`.
+        3. **Inferencia por parches** (MCUNetV2, contraste con TinyEngine y MbV2 frente a 1372/172 kB): `scripts/vision/{planificar_parches_tinyengine,simular_parches}.py`, `results/runtime/inferencia-parches/` y `docs/model-analysis/inferencia-por-parches.md`.
     - No cambies de rama ese worktree mientras escriban: leen los `capas.csv` del #57.
     - Al terminar, publicar dos PR temáticos contra `main`: kernels ESP-NN (C/D) y parches (E).
 - **Actualización (2026-12-05, tarde):**
@@ -167,7 +167,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
         - Recuantización bit a bit igual a TFLM en los 117 703 canales de los 18 modelos (análisis + emulación).
         - Comparación estática de SLBC con PIE.
         - Revisión pedida a 3chan.
-    - **Siguiente:** inferencia por parches de MCUNetV2 desde `neuroyams-etapa2` (`simular_parches.py`, `planificar_parches_tinyengine.py`, `results/inferencia-parches/`, `inferencia-por-parches.md`). Según 3chan tiene errores: 95/2288 casos frente a TinyEngine y la MbV2 4×4 da 196-309 kB en lugar de 172.
+    - **Siguiente:** inferencia por parches de MCUNetV2 desde `neuroyams-etapa2` (`simular_parches.py`, `planificar_parches_tinyengine.py`, `results/runtime/inferencia-parches/`, `inferencia-por-parches.md`). Según 3chan tiene errores: 95/2288 casos frente a TinyEngine y la MbV2 4×4 da 196-309 kB en lugar de 172.
 - **1chan, 2026-12-05 (cierre de bloque):**
     - **PR #62** (`investigacion/inferencia-parches`, `32cadd2`), «In review»: inferencia por parches de MCUNetV2.
         - Corte correcto en el paso 15 (el bloque 0 es el stem).

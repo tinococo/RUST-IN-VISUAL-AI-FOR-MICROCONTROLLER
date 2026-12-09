@@ -27,7 +27,7 @@ En los YAML de V1 la reducción espacial ocurre en `MaxPool2d` **después** de l
 | V1-small | PyTorch / ONNX Runtime | 384 | 1,25e-8 / 2,98e-8 | 0 |
 | V5 | PyTorch / ONNX Runtime | 8064 | 3,97e-8 / 3,81e-6 | 0 |
 
-Tolerancias: `atol=1e-4` y `rtol=1e-3`. Al repetir la exportación y el análisis se obtuvo el mismo SHA-256 del resumen (`repeticion.txt`). Los hashes del YAML, el ONNX, la entrada y las referencias están en `results/variantes-tinyissimo/comparacion.csv`.
+Tolerancias: `atol=1e-4` y `rtol=1e-3`. Al repetir la exportación y el análisis se obtuvo el mismo SHA-256 del resumen (`repeticion.txt`). Los hashes del YAML, el ONNX, la entrada y las referencias están en `results/modelos/variantes-tinyissimo/comparacion.csv`.
 
 ## Interpretación para el ESP32-S3 (hipótesis, sin medir)
 
@@ -37,7 +37,7 @@ Solo la escala relativa es fiable. En INT8, el pico de V1 bajaría proporcionalm
 
 ```powershell
 $py = '../upstream/TinyissimoYOLO/.venv/Scripts/python.exe'
-& $py scripts/vision/validar_variantes.py ../upstream/TinyissimoYOLO ../tinyissimo-tract/fixtures/input.f32 $env:TEMP/neuroyams-variantes results/variantes-tinyissimo
+& $py scripts/vision/validar_variantes.py ../upstream/TinyissimoYOLO ../tinyissimo-tract/fixtures/input.f32 $env:TEMP/neuroyams-variantes results/modelos/variantes-tinyissimo
 cargo run --manifest-path firmware/tinyissimo-tract/Cargo.toml --release --locked --bin validar_variantes -- $env:TEMP/neuroyams-variantes
 ```
 

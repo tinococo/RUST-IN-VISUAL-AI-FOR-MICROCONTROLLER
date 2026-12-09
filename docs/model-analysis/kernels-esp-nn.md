@@ -26,7 +26,7 @@ Nada de este documento es una medición en el dispositivo. Un recuento de instru
 
 ### Compilación (b)
 
-`scripts/vision/compilar_kernels_esp_nn.sh` compila 15 fuentes de ESP-NN para ESP32-S3 sin tocar `upstream/`. Los objetos van a un directorio temporal y en `results/kernels-esp-nn/desensamblado/` solo quedan los desensamblados (`objdump -d -r`), `compilacion.log` y `simbolos.txt`.
+`scripts/vision/compilar_kernels_esp_nn.sh` compila 15 fuentes de ESP-NN para ESP32-S3 sin tocar `upstream/`. Los objetos van a un directorio temporal y en `results/runtime/kernels-esp-nn/desensamblado/` solo quedan los desensamblados (`objdump -d -r`), `compilacion.log` y `simbolos.txt`.
 
 - **Fuentes `.S`:** `-O2 -mlongcalls`.
 - **Fuentes `.c`:** las banderas privadas del componente para ESP32-S3 según `CMakeLists.txt` (`-O2 -mlongcalls -fno-unroll-loops -Wno-unused-function -Werror=vla`) más las globales de ESP-IDF (`-std=gnu17 -ffunction-sections -fdata-sections`).
@@ -94,7 +94,7 @@ En la transposición, $x+o_x$ con $x\in[-128,127]$ y $o_x\in[-127,128]$ cae en $
 
 ## Bucles internos
 
-Los fragmentos son copias literales de `results/kernels-esp-nn/desensamblado/` (dirección, código y mnemónico). Las líneas que empiezan por `##` son anotaciones de este documento.
+Los fragmentos son copias literales de `results/runtime/kernels-esp-nn/desensamblado/` (dirección, código y mnemónico). Las líneas que empiezan por `##` son anotaciones de este documento.
 
 ### Conv 1×1, `esp_nn_conv_s8_mult8_1x1_esp32s3` (`.S`)
 
@@ -380,7 +380,7 @@ Esto es coherente con el antecedente del proyecto. La referencia de TFLite repro
 Cifras estáticas de MAC por instrucción de multiplicación. No son ciclos: no incluyen el empaquetado, la extracción, las cargas ni la recuantización.
 
 - **PIE** (instrucciones vectoriales del ESP32-S3, según el desensamblado de arriba): `ee.vmulas.s8.*` hace 16 MAC y `ee.vsmulas.s16.*`/`ee.vmulas.s16.*` hacen 8. Los bucles internos medidos estáticamente rinden 6,74 MAC por instrucción (1×1 `mult8`, s16) y 6,25 (dw 5×5 `kxk`), con las cargas incluidas.
-- **SLBC** (`results/slbc-empaquetado/tabla.csv` del PR #58, con signo, T = 1 y operandos de 32 bits): con W = 32 basta `MULL` (1 instrucción) y con W = 64 hacen falta `MULL` + `MULSH` (2).
+- **SLBC** (`results/runtime/slbc-empaquetado/tabla.csv` del PR #58, con signo, T = 1 y operandos de 32 bits): con W = 32 basta `MULL` (1 instrucción) y con W = 64 hacen falta `MULL` + `MULSH` (2).
 
 | Bits (a = b) | SLBC W = 32 | SLBC W = 64 | PIE s8 | PIE s16 |
 |---|---:|---:|---:|---:|
@@ -410,15 +410,15 @@ Desde la raíz del worktree, con Git Bash, el toolchain `esp` de Rust y ESP-IDF 
 ```bash
 # 1. Compilar y desensamblar (el directorio de compilación es temporal y externo)
 bash scripts/vision/compilar_kernels_esp_nn.sh "$TMPDIR/neuroyams-esp-nn-build"
-# -> results/kernels-esp-nn/desensamblado/*.txt, compilacion.log, simbolos.txt
+# -> results/runtime/kernels-esp-nn/desensamblado/*.txt, compilacion.log, simbolos.txt
 
 # 2. Recuento de bucles (lee el paso 1)
 python scripts/vision/analizar_bucles_esp_nn.py
-# -> results/kernels-esp-nn/bucles-hw.csv, bucles-internos.csv
+# -> results/runtime/kernels-esp-nn/bucles-hw.csv, bucles-internos.csv
 
 # 3. Emulación de la recuantización (Python 3.14.3, numpy 2.5.3; unos 10 s)
 python scripts/vision/emular_recuantizacion_esp_nn.py
-# -> results/kernels-esp-nn/recuantizacion-comparacion.csv
+# -> results/runtime/kernels-esp-nn/recuantizacion-comparacion.csv
 ```
 
 Variables opcionales del paso 1: `ESP_NN` (por defecto `../upstream/esp-nn`), `IDF`, `TC` y `SALIDA`. El paso 3 admite `--escala` para multiplicar el número de casos y `--salida` para cambiar la ruta del CSV.
@@ -474,7 +474,7 @@ Consecuencias:
 - El `.text` del objeto y la función en el ELF medido (`0x4202628c`, 1579 B) son **idénticos byte a byte** salvo 18 bytes, todos en el campo de 16 bits de los 9 `l32r`.
 - El SHA-256 del `.bin` es `da4f8b79…7fcb`, el de F2 base.
 
-Listado: `results/kernels-esp-nn/desensamblado/conv_s8_1x1_fallback_f2.txt`.
+Listado: `results/runtime/kernels-esp-nn/desensamblado/conv_s8_1x1_fallback_f2.txt`.
 
 **Sensibilidad al compilador.** GCC 14.2 con el `sdkconfig.h` mínimo y las banderas del PR #61 genera la misma secuencia de 574 instrucciones. GCC 16.1, el compilador del PR #61, genera 551, también con la llamada a `memcpy`. Los recuentos de este apartado valen para GCC 14.2. Por la misma razón, las cifras del PR #61 de los kernels escritos en C (ACCX y `kxk`), obtenidas con GCC 16.1, podrían no coincidir con el firmware. No se ha comprobado.
 
@@ -530,7 +530,7 @@ Por cada tesela de 8 posiciones ($T=\lfloor P/8\rfloor$ teselas):
 - **MAC por instrucción.**
     - Cada `ee.vsmulas.s16.*` hace 8 MAC (con el mismo supuesto, no verificado con el TRM, que en el PR #61).
     - El bloque del grupo tiene 26 instrucciones, más 21 de `memcpy` en la ROM: 47 para 64 MAC, es decir, 1,36 MAC por instrucción. En el bucle `mac16` de `mult8` son 6,74.
-- **`memcpy`.** Es la función de la ROM, a través del trampolín `__call_memcpy` (`0x400011f4`, `l32r` + `jx`): el símbolo `memcpy` del ELF es absoluto y apunta a esa dirección. Con $n=8$ y el destino alineado a 16, se ejecutan 21 instrucciones si el origen está alineado a 4 B y 30 si no lo está (`results/kernels-esp-nn/desensamblado/rom_memcpy_esp32s3.txt`). Los filtros 1×1 de los tres flatbuffers empiezan en un desplazamiento múltiplo de 16 y el firmware los embebe con `.balign 16`. La dirección `filtro + oc·C + cg·8` es, por tanto, múltiplo de 4 si $C \bmod 4 = 0$: así ocurre en vww2 y en vww4 salvo con $C=14$, donde la mitad de los canales de salida dan un origen no alineado. En vww3, con $C$ impar, no está alineado en 3 de cada 4.
+- **`memcpy`.** Es la función de la ROM, a través del trampolín `__call_memcpy` (`0x400011f4`, `l32r` + `jx`): el símbolo `memcpy` del ELF es absoluto y apunta a esa dirección. Con $n=8$ y el destino alineado a 16, se ejecutan 21 instrucciones si el origen está alineado a 4 B y 30 si no lo está (`results/runtime/kernels-esp-nn/desensamblado/rom_memcpy_esp32s3.txt`). Los filtros 1×1 de los tres flatbuffers empiezan en un desplazamiento múltiplo de 16 y el firmware los embebe con `.balign 16`. La dirección `filtro + oc·C + cg·8` es, por tanto, múltiplo de 4 si $C \bmod 4 = 0$: así ocurre en vww2 y en vww4 salvo con $C=14$, donde la mitad de los canales de salida dan un origen no alineado. En vww3, con $C$ impar, no está alineado en 3 de cada 4.
 - **Carga y alineación.**
     - Los pesos se copian a `f_aligned`, en la pila y alineado a 16, porque `ee.vld.l.64.ip` ignora los bits bajos de la dirección (comentario en `:119-121`).
     - Las activaciones transpuestas (`tbuf`, en el scratch y alineado a 16) se cargan con `ee.vld.128.ip` y con las cargas fusionadas `.ld.incp`: 16 B por carga, 2 B de activación por MAC.
@@ -569,14 +569,14 @@ Coste por unidad, con sesgo y `memcpy` alineado:
 | 268 | 33 | 4 | 2570 | 2144 | 1,20 |
 | 64 (solo con punteros desalineados) | 8 | 0 | 1069 | 512 | 2,09 |
 
-Con $C=64$, la ruta `mult8` del PR #61 ejecuta 163 instrucciones para los mismos 512 MAC: 6,6 veces menos. La recuantización escalar exacta (583 instrucciones por canal de salida y tesela) domina cuando $C$ es pequeño. Cuando $C$ es grande domina el grupo de 47 instrucciones, en el que 21 son de `memcpy`. Las instrucciones de cada capa, separadas por partes, están en `results/kernels-esp-nn/conv-s8-1x1-coste-capas.csv`.
+Con $C=64$, la ruta `mult8` del PR #61 ejecuta 163 instrucciones para los mismos 512 MAC: 6,6 veces menos. La recuantización escalar exacta (583 instrucciones por canal de salida y tesela) domina cuando $C$ es pequeño. Cuando $C$ es grande domina el grupo de 47 instrucciones, en el que 21 son de `memcpy`. Las instrucciones de cada capa, separadas por partes, están en `results/runtime/kernels-esp-nn/conv-s8-1x1-coste-capas.csv`.
 
 ### Contraste con la medición existente de F2 (d, reanálisis)
 
 micronets-vww2-oficial, el modelo de la familia medido en F2 (PR #68), ya tiene **11 capas** en esta ruta. Su índice de operador en F2 es `paso − 1`, porque `despacho_esp_nn.py` numera desde 1, y el `.tflite` medido es el mismo que el del despacho (SHA-256 `0c295ece…324c`, en `procedencia.json`). En F2 base, con la mediana en caliente:
 
 - Esas 11 capas suman **6 756 086 ciclos**: el **53,2 %** de `Invoke()` (12 702 417) para el 31,6 % de los MAC. Son 6,81 ciclos/MAC, la misma cifra que el PR #71 obtuvo en frío.
-- Las 15 capas `mult8` puras de vww2 hacen 1,12 ciclos/MAC y las 17 de mcunet-in0, 1,47 (`results/kernels-esp-nn/conv-s8-1x1-rutas-f2.csv`).
+- Las 15 capas `mult8` puras de vww2 hacen 1,12 ciclos/MAC y las 17 de mcunet-in0, 1,47 (`results/runtime/kernels-esp-nn/conv-s8-1x1-rutas-f2.csv`).
 
 | Paso | Mapa | C | K | MAC | Instr. (b) | Instr./MAC | % instr. en grupo + `memcpy` | Ciclos F2 (d) | Ciclos/MAC | Ciclos/instr. | Residuo del ajuste | Residuo sin su forma | Ciclos 160 MHz / 240 MHz |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -682,7 +682,7 @@ En la configuración `interna` del PR #78, micronets-vww4-oficial se midió con 
 python scripts/vision/analizar_conv_s8_1x1.py --generar
 # Recuento, verificación del flujo, contraste con F2 y predicción (Python del sistema, sin numpy)
 python scripts/vision/analizar_conv_s8_1x1.py
-# -> results/kernels-esp-nn/conv-s8-1x1-{bloques,coste-capas,calibracion,prediccion,rutas-f2}.csv
+# -> results/runtime/kernels-esp-nn/conv-s8-1x1-{bloques,coste-capas,calibracion,prediccion,rutas-f2}.csv
 ```
 
 Dos ejecuciones de `--generar` producen listados idénticos byte a byte. El SHA-256 del objeto es `f2b2a102…88f9` y el de la ROM `esp32s3_rev0_rom.elf` (esp-rom-elfs 20241011), `c0ce0f33…4cfd`.

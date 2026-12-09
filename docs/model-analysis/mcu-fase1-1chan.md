@@ -4,12 +4,12 @@ Issue #18. Medición física, en la placa COM12 (ESP32-S3 WROOM-1, 16 MB de flas
 
 ## 1. Predicciones (escritas antes de medir)
 
-Esta sección y `results/mcu-fase1-1chan/predicciones.csv` se fijaron en un commit propio antes de flashear el firmware. Ninguna cifra de esta sección se ha ajustado después.
+Esta sección y `results/fases/fase1/mcu-fase1-1chan/predicciones.csv` se fijaron en un commit propio antes de flashear el firmware. Ninguna cifra de esta sección se ha ajustado después.
 
 **Arena.** Para cada modelo, con ESP-NN y la caché de datos de 64 KB:
 
-- `arena_used_bytes()` de `MicroInterpreter` justo después de `AllocateTensors()` = `requisito_final_B` de `results/arena-tflm-persistente/arena-minima-por-modelo.csv` (PR #64).
-- *head* de `RecordingMicroInterpreter` (`GetNonPersistentUsedBytes()`) = `arena_greedy_64K_B` de `results/arena-tflm-esp-nn/arena-por-modelo.csv` (PR #59).
+- `arena_used_bytes()` de `MicroInterpreter` justo después de `AllocateTensors()` = `requisito_final_B` de `results/runtime/arena-tflm-persistente/arena-minima-por-modelo.csv` (PR #64).
+- *head* de `RecordingMicroInterpreter` (`GetNonPersistentUsedBytes()`) = `arena_greedy_64K_B` de `results/runtime/arena-tflm-esp-nn/arena-por-modelo.csv` (PR #59).
 - Cola de `MicroInterpreter` (`arena_used_bytes()` − *head*) = `cola_persistente_final_B` (PR #64).
 - Arena mínima (bisección en pasos de 16 B) = `arena_minima_estimada_B` (PR #64).
 
@@ -52,7 +52,7 @@ Esta sección y `results/mcu-fase1-1chan/predicciones.csv` se fijaron en un comm
 
 La arena interna prevista en §1 (256 000 B) no enlazó: `dram0_0_seg` desbordó por 1536 B. Se usó la mayor que cabe, 254 448 B (múltiplo de 16), con 1648 B de margen sobre la mayor predicción (252 800 B). En el PR #68 el desborde de 256 KiB era de 3016 B, así que el espacio estático disponible ha bajado unos 4,6 KB. *Inferencia, no verificada con el mapa de enlace:* la mayor parte corresponde al búfer estático `primera_salida` de 4096 B que F2 añadió a `FaseA()` (`firmware/tflm-esp-nn-arena/main/main.cc`, «static uint8_t primera_salida[sizeof(g_salida)]»), posterior a aquella medición.
 
-**Casos de F1.** `scripts/vision/tensores_referencia_fisicos.py` se generalizó con `--modelos` (admite `nombre:N`), `--casos` y `--destino`. Sin argumentos reproduce el PR #71: se regeneró en un directorio temporal y su `SHA256SUMS` es idéntico al publicado. Para los diez modelos int8 hay 8 casos: a00 (la fixture de `results/tinyai-tflite-auditado/<modelo>/fixtures`, comprobada por SHA-256), a01-a04 aleatorias y los extremos e_zp, e_min y e_max. Para `tinyengine-mcunetv2-large` (entrada float32 de 602 112 B) hay **un solo caso**, a00 = su fixture, por el límite de 5 MB añadidos al repositorio. En total ocupan 4 675 837 B (`results/mcu-fase1-1chan/tensores/`, con `SHA256SUMS` y `procedencia.json`).
+**Casos de F1.** `scripts/vision/tensores_referencia_fisicos.py` se generalizó con `--modelos` (admite `nombre:N`), `--casos` y `--destino`. Sin argumentos reproduce el PR #71: se regeneró en un directorio temporal y su `SHA256SUMS` es idéntico al publicado. Para los diez modelos int8 hay 8 casos: a00 (la fixture de `results/modelos/tinyai-tflite-auditado/<modelo>/fixtures`, comprobada por SHA-256), a01-a04 aleatorias y los extremos e_zp, e_min y e_max. Para `tinyengine-mcunetv2-large` (entrada float32 de 602 112 B) hay **un solo caso**, a00 = su fixture, por el límite de 5 MB añadidos al repositorio. En total ocupan 4 675 837 B (`results/fases/fase1/mcu-fase1-1chan/tensores/`, con `SHA256SUMS` y `procedencia.json`).
 
 **Ejecución.** Para cada configuración: flasheo con `esptool.py` y dos arranques capturados con `herramientas/capturar_arranque.py` (`espflash monitor --non-interactive`, que reinicia el chip; cada arranque se identifica por `CABECERA ciclo=1` y `uptime_us` ≈ 3,1 s). En cada ciclo: ARENA (`MicroInterpreter` y `RecordingMicroInterpreter`), arena mínima por bisección (paso de 16 B), 11 `Invoke()` cronometrados y 11 con perfil por operador (mediana en caliente de las invocaciones 1-10 y la 0 aparte), `Invoke()` con `RecordingMicroInterpreter` y con la arena mínima, y en el ciclo 1 de cada arranque F1 con todos los casos, 3 `Invoke()` por caso, con la arena normal y con la mínima. Se capturaron 3 ciclos completos de `interna` (arranque 1: ciclo 1; arranque 2: ciclos 1 y 2) y 2 de `psram` (ciclo 1 de cada arranque; el ciclo con F1 dura 336 s).
 
@@ -60,7 +60,7 @@ La arena interna prevista en §1 (256 000 B) no enlazó: `dram0_0_seg` desbordó
 
 ### 4.1 Arena
 
-`results/mcu-fase1-1chan/arena-contraste.csv`. Todos los ciclos dan el mismo valor.
+`results/fases/fase1/mcu-fase1-1chan/arena-contraste.csv`. Todos los ciclos dan el mismo valor.
 
 | Modelo | `arena_used_bytes` medido (B) | dif. #64 (B) | *head* medido (B) | dif. #59 (B) | Mínima medida (B) | dif. #64 (B) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -80,12 +80,12 @@ Las 44 predicciones (total, *head*, cola y mínima de 11 modelos) se cumplen al 
 
 ### 4.2 Equivalencia (F1)
 
-`results/mcu-fase1-1chan/equivalencia.csv`. En los 11 modelos, **todos los casos son idénticos byte a byte** a la referencia de TFLite en host, con la arena normal y con la mínima, en las 3 repeticiones y en los 2 arranques: 32/32 casos × arena × arranque en los diez modelos int8 (8 casos × 2 arenas × 2 arranques, 96 `Invoke()`) y 4/4 en tinyengine-mcunetv2-large (1 caso). `max_abs_dif` es 0 y `entrada_ok` es 1 en todos (el SHA-256 de la entrada cargada coincide con `casos.txt`). La fixture también es idéntica en `MicroInterpreter`, `RecordingMicroInterpreter` y la arena mínima en todos los ciclos (9/9 en `interna`, 6/6 en `psram`), y las 11 invocaciones cronometradas dan la misma salida.
+`results/fases/fase1/mcu-fase1-1chan/equivalencia.csv`. En los 11 modelos, **todos los casos son idénticos byte a byte** a la referencia de TFLite en host, con la arena normal y con la mínima, en las 3 repeticiones y en los 2 arranques: 32/32 casos × arena × arranque en los diez modelos int8 (8 casos × 2 arenas × 2 arranques, 96 `Invoke()`) y 4/4 en tinyengine-mcunetv2-large (1 caso). `max_abs_dif` es 0 y `entrada_ok` es 1 en todos (el SHA-256 de la entrada cargada coincide con `casos.txt`). La fixture también es idéntica en `MicroInterpreter`, `RecordingMicroInterpreter` y la arena mínima en todos los ciclos (9/9 en `interna`, 6/6 en `psram`), y las 11 invocaciones cronometradas dan la misma salida.
 
 ### 4.3 Tiempos (F2 base)
 
-`results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs.
-`results/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs. En `psram` hay dos ciclos por modelo. Por eso la mediana de `resumen.csv` (`invoke_us_mediana`, `invoke_ciclos_mediana`) es la media de dos valores y puede terminar en ,5 (p. ej., 628 659,0 µs y 414 295,5 µs). En `interna` sale entera.
+`results/fases/fase1/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs.
+`results/fases/fase1/mcu-fase1-1chan/tiempos.csv` y `operadores.csv`. Mediana de las medianas de 11 `Invoke()` de cada ciclo. Entre ciclos y arranques la mediana varía como mucho 1 µs. En `psram` hay dos ciclos por modelo. Por eso la mediana de `resumen.csv` (`invoke_us_mediana`, `invoke_ciclos_mediana`) es la media de dos valores y puede terminar en ,5 (p. ej., 628 659,0 µs y 414 295,5 µs). En `interna` sale entera.
 
 | Modelo | Configuración | `Invoke()` (ms) | Ciclos (mediana) | Operadores dominantes (% de ciclos en caliente) |
 |---|---|---:|---:|---|
@@ -126,10 +126,10 @@ Ninguna en la arena ni en F1. La única desviación del plan es la arena interna
 
 ```powershell
 # Casos de referencia (.tflite-venv, TensorFlow 2.15.1)
-python -I scripts/vision/tensores_referencia_fisicos.py --destino results/mcu-fase1-1chan/tensores --casos 8 --lote <lotes> `
+python -I scripts/vision/tensores_referencia_fisicos.py --destino results/fases/fase1/mcu-fase1-1chan/tensores --casos 8 --lote <lotes> `
     --modelos mcunet-in1 mcunet-in2 mcunet-in3 mcunet-in4 mcunet-vww0-oficial mcunet-vww1-oficial mcunet-vww2-oficial `
               micronets-vww3-oficial micronets-vww4-oficial proxyless-w03-r176 tinyengine-mcunetv2-large:1
-python -I firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores results/mcu-fase1-1chan/tensores --salida <lotes> --modelos <los 11>
+python -I firmware/tflm-esp-nn-arena/herramientas/preparar_lotes.py --tensores results/fases/fase1/mcu-fase1-1chan/tensores --salida <lotes> --modelos <los 11>
 # Firmware (véase firmware/tflm-esp-nn-arena/README.md)
 firmware/tflm-esp-nn-arena/herramientas/compilar.ps1 -Variante espnn -Build <dir>/b-int -Lotes <lotes> -Invocaciones 11 `
     -Modelos firmware/tflm-esp-nn-arena/listas/fase1-1chan-interna.csv -ArenaBytes 254448 -MaxOps 256 -ParticionGrande
@@ -142,6 +142,6 @@ python -I scripts/vision/resumir_fase1_1chan.py
 
 ## 8. Uso de la placa
 
-COM12 reservado por 1chan (confirmado por 3chan). Respaldo previo: dos lecturas completas de 16 MB (17:51-17:54, −05:00) con SHA-256 `9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1`, el de la imagen del firmware de NEUROYAMS LAB (`neuroyams-lab-fw-idf 0.2.0`). Flasheo `interna` a las 18:04 y `psram` a las 18:08. Restauración con `espflash write-bin 0x0` a las 18:23. La relectura completa da el mismo SHA-256 y es idéntica byte a byte, y la placa vuelve a imprimir `neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo`. **COM12 se liberó a las 18:24:41 (−05:00), 23:24:41 UTC.** El respaldo no se publica; los registros de las operaciones están en `results/mcu-fase1-1chan/registros/operaciones-flash/`.
+COM12 reservado por 1chan (confirmado por 3chan). Respaldo previo: dos lecturas completas de 16 MB (17:51-17:54, −05:00) con SHA-256 `9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1`, el de la imagen del firmware de NEUROYAMS LAB (`neuroyams-lab-fw-idf 0.2.0`). Flasheo `interna` a las 18:04 y `psram` a las 18:08. Restauración con `espflash write-bin 0x0` a las 18:23. La relectura completa da el mismo SHA-256 y es idéntica byte a byte, y la placa vuelve a imprimir `neuroyams-lab-fw-idf 0.2.0 8b4072f5eced-dirty listo`. **COM12 se liberó a las 18:24:41 (−05:00), 23:24:41 UTC.** El respaldo no se publica; los registros de las operaciones están en `results/fases/fase1/mcu-fase1-1chan/registros/operaciones-flash/`.
 
-Archivos: `results/mcu-fase1-1chan/` (`predicciones.csv`, `arena-contraste.csv`, `equivalencia.csv`, `tiempos.csv`, `operadores.csv`, `resumen.csv`, `registros/`, `sdkconfig/`, `tensores/` y `procedencia.json`).
+Archivos: `results/fases/fase1/mcu-fase1-1chan/` (`predicciones.csv`, `arena-contraste.csv`, `equivalencia.csv`, `tiempos.csv`, `operadores.csv`, `resumen.csv`, `registros/`, `sdkconfig/`, `tensores/` y `procedencia.json`).

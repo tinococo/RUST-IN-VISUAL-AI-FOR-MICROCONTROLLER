@@ -61,7 +61,7 @@
       "pr": 79,
       "commit_integracion": "5d1a5c6",
       "firmware": "firmware de medición firmware/tflm-esp-nn-arena (no neuroyams-lab-fw-idf)",
-      "registro": "results/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
+      "registro": "results/fases/fase1/fase1-3chan-placa/ (resumen.csv, equivalencia.csv, procedencia.json)",
       "referencia": "TFLite 2.15.1 en host, BUILTIN_REF",
       "f1": {
         "casos_x_arena_x_arranque": 24,

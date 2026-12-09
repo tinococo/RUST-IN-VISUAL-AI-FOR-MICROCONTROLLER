@@ -138,7 +138,7 @@ Son las mismas rutas que, según el despacho por capa de 3chan, dejan parte de l
 
 ## 6. Comparación con la simulación anterior
 
-`results/tinyai-tflite-auditado/comparacion.csv` es la salida de `scripts/vision/analizar_tflite.py`. Contiene 17 de los 18 modelos; `person-detect-tflm` no está. El SHA-256 de los 17 coincide con los archivos leídos aquí.
+`results/modelos/tinyai-tflite-auditado/comparacion.csv` es la salida de `scripts/vision/analizar_tflite.py`. Contiene 17 de los 18 modelos; `person-detect-tflm` no está. El SHA-256 de los 17 coincide con los archivos leídos aquí.
 
 - **Pico lógico.** `pico_logico_B` coincide en los 17.
 - **`arena_greedy_alineada_B`** coincide con el greedy fiel a TFLM sin scratch en 15 de 17. Las diferencias son:
@@ -166,7 +166,7 @@ Se conservan los dos planificadores y se distinguen explícitamente:
 
 - `test_planificador_tflm.py`: los tres casos con valores esperados de `greedy_memory_planner_test.cc` (`:94-106`, `:112-138` y `:189-197`) y un contraejemplo mínimo en el que el greedy genérico da 64 B y el de TFLM 80 B. Las 5 pruebas se superan.
 - `arena_tflm_B` coincide, en el máximo y en todos los offsets, con `greedy_memory_planner.cc` original compilado en el host en los **35 de 35** modelos de `comparacion.csv`. En los 17 modelos comunes coincide también con el PR #59.
-- La regeneración de `results/tinyai-tflite-auditado/` solo añade esa clave y esa columna. Todas las columnas anteriores, `pico_convencion_tinyengine_B` incluida, y los archivos `operadores.csv`, `tensores.csv`, `memoria.csv` y las fixtures quedan idénticos. La comparación con TinyEngine (17/17) no cambia.
+- La regeneración de `results/modelos/tinyai-tflite-auditado/` solo añade esa clave y esa columna. Todas las columnas anteriores, `pico_convencion_tinyengine_B` incluida, y los archivos `operadores.csv`, `tensores.csv`, `memoria.csv` y las fixtures quedan idénticos. La comparación con TinyEngine (17/17) no cambia.
 
 **Antes y después (35 modelos; simulación en host, no medición).** En 32 modelos las dos arenas coinciden. Difieren en tres:
 
@@ -185,7 +185,7 @@ Para estimar la memoria en un firmware con TFLM debe usarse `arena_tflm_B`. `are
 ../.tflite-venv/Scripts/python.exe -I scripts/vision/arena_tflm_esp_nn.py
 ```
 
-El script compila los shims en `%TEMP%/neuroyams-arena-tflm-esp-nn/` y escribe en `results/arena-tflm-esp-nn/`:
+El script compila los shims en `%TEMP%/neuroyams-arena-tflm-esp-nn/` y escribe en `results/runtime/arena-tflm-esp-nn/`:
 
 - `arena-por-modelo.csv`: una fila por modelo, con todas las columnas de las secciones 4 y 6 para las variantes 64K, 32K y host, y la comprobación contra el planificador en C++.
 - `scratch-por-capa.csv`: una fila por operador con scratch (930), con la forma, el padding de TFLM, la rama, el scratch por variante, los tensores vivos y la demanda del ámbito.

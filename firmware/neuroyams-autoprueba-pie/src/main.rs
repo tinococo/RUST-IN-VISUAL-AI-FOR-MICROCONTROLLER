@@ -4,13 +4,13 @@
 //! `NY-AUTOPRUEBA-PIE`, con las mismas huellas que en la placa el 2026-12-09), ejecuta los kernels nuevos
 //! `conv_accx` (ACCX, ventanas no alineadas `ee.ld.128.usar.ip` + `ee.src.q`, `rur.accx_0`) y `dw_anillo`
 //! (`ee.vmulas.s8.qacc.ld.xp`), líneas `NY-AUTOPRUEBA-PIE-V2`. Huellas esperadas del host en
-//! `results/fase2/v2/autoprueba-esperado-host.json`.
+//! `results/fases/fase2/v2/autoprueba-esperado-host.json`.
 //!
 //! Ejecuta `neuroyams_kernels::optimizado::autoprueba` con los carriles PIE (`asm!` con `ee.*`) y, como control,
 //! con el modelo portable de carriles en la misma placa. Para cada semilla imprime una línea
 //! `NY-AUTOPRUEBA-PIE ...` con los casos, los bytes comparados, los casos con fallo y la huella FNV-1a de todas
 //! las salidas optimizadas. Criterio: 0 casos con fallo con PIE, y la huella de PIE igual a la del modelo en la
-//! placa y a la del host (`results/fase2/optimizada/autoprueba-placa/esperado-host.json`).
+//! placa y a la del host (`results/fases/fase2/optimizada/autoprueba-placa/esperado-host.json`).
 //!
 //! El coprocesador PIE es el CP3 (`cop_ai`) [F: ESP-IDF v5.5.4,
 //! components/xtensa/esp32s3/include/xtensa/config/tie.h:35-50]; en bare-metal CPENABLE arranca a 0, así que se

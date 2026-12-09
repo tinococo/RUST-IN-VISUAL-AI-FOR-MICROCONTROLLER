@@ -8,15 +8,15 @@ Se auditaron los Issues #6, #14, #15 y #18 sobre la base de investigación `98e5
 
 <!-- more -->
 
-El upstream corresponde a `19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25`. El repositorio local del ejecutable Rust carecía de commit HEAD. Por ello, `results/ingenieria-tinyissimo-v8/procedencia.csv` identifica por separado el código disponible, Cargo.lock, el ejecutable, la entrada y las referencias. Estos hashes permiten detectar cambios posteriores. La correspondencia exacta entre fuentes y binario histórico requiere además un registro de compilación.
+El upstream corresponde a `19bea4bd1ea1e2c29a6ee6b14bd7494ce8c6ba25`. El repositorio local del ejecutable Rust carecía de commit HEAD. Por ello, `results/modelos/ingenieria-tinyissimo-v8/procedencia.csv` identifica por separado el código disponible, Cargo.lock, el ejecutable, la entrada y las referencias. Estos hashes permiten detectar cambios posteriores. La correspondencia exacta entre fuentes y binario histórico requiere además un registro de compilación.
 
-Para validar la reconstrucción se ejecutó `target/release/tinyissimo-tract.exe` desde una carpeta temporal con copias de `models` y `fixtures`, porque el programa escribe su salida en disco. El registro original de esta ejecución está en `results/ingenieria-tinyissimo-v8/validacion-host.txt`. Los 8064 valores cumplieron la tolerancia frente a ambas referencias archivadas. Esta prueba cubre una entrada sintética. Los tiempos impresos corresponden a carga y primera inferencia en host. El profiling histórico sigue pendiente de confirmación, al igual que las mediciones de RAM y latencia física para este modelo en ESP32-S3.
+Para validar la reconstrucción se ejecutó `target/release/tinyissimo-tract.exe` desde una carpeta temporal con copias de `models` y `fixtures`, porque el programa escribe su salida en disco. El registro original de esta ejecución está en `results/modelos/ingenieria-tinyissimo-v8/validacion-host.txt`. Los 8064 valores cumplieron la tolerancia frente a ambas referencias archivadas. Esta prueba cubre una entrada sintética. Los tiempos impresos corresponden a carga y primera inferencia en host. El profiling histórico sigue pendiente de confirmación, al igual que las mediciones de RAM y latencia física para este modelo en ESP32-S3.
 
 ## Reproducción desde la raíz de investigación
 
 ```powershell
 $py = '../upstream/TinyissimoYOLO/.venv/Scripts/python.exe'
-$salida = 'results/ingenieria-tinyissimo-v8'
+$salida = 'results/modelos/ingenieria-tinyissimo-v8'
 & $py scripts/vision/reconstruir_bloques_v8.py ../upstream/TinyissimoYOLO "$salida/bloques.csv"
 & $py "$salida/analizar_grafo.py" ../tinyissimo-tract/models/tinyissimo-v8.onnx ../tinyissimo-tract/fixtures
 # En el entorno de documentación con requirements-docs.txt instalado

@@ -16,7 +16,7 @@ Fuentes:
 - STYOLO/STResNet: no se descargan (licencia SLA0044, cláusula 4). MCUBench: sin fuente oficial.
 
 Uso:
-    python -I scripts/vision/adquirir_modelos.py --manifiesto results/inventario-modelos/manifiesto.csv \
+    python -I scripts/vision/adquirir_modelos.py --manifiesto results/modelos/inventario-modelos/manifiesto.csv \
         --destino <directorio nuevo> [--solo nombre1,nombre2]
 """
 import argparse

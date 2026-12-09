@@ -1,7 +1,7 @@
 """Árbol de despacho de ESP-NN para ESP32-S3, reproducido a partir del código fuente.
 
 Uso (en .tflite-venv):
-    python -I scripts/vision/despacho_esp_nn.py [--salida results/kernels-esp-nn]
+    python -I scripts/vision/despacho_esp_nn.py [--salida results/runtime/kernels-esp-nn]
 
 Reproduce, como funciones puras de Python, la selección de kernel de las tres
 funciones de entrada de ESP-NN que TFLM llama en ESP32-S3:
@@ -566,7 +566,7 @@ def analizar_opciones_tflite(pares):
 def rutas_modelos(modelos=None, extra=None):
     """Rutas de los modelos del manifiesto; `extra` ({nombre: ruta}) añade modelos fuera de él."""
     extra = extra or {}
-    filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
+    filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/manifiesto.csv",
                                                          encoding="utf-8"))}
     res = {}
     for n in (modelos or ([] if extra else MODELOS)):
@@ -692,7 +692,7 @@ def texto_reparto(tr):
 
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--salida", type=Path, default=RAIZ / "results/kernels-esp-nn")
+    p.add_argument("--salida", type=Path, default=RAIZ / "results/runtime/kernels-esp-nn")
     p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
                    help="lista de modelos separada por comas que sustituye a MODELOS")
     p.add_argument("--tflite", action="append", metavar="NOMBRE=RUTA",

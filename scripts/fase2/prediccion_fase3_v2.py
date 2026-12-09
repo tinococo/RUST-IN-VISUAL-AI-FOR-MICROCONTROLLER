@@ -14,8 +14,8 @@ Base de la predicción:
 
 Uso (Python de la biblioteca estándar):
     python -I scripts/fase2/prediccion_fase3_v2.py --aot <aot-b3> --por-paso <por_paso.csv> \
-        --resumen <resumen.csv> --diagnostico results/fase2/v2/diagnostico-v1.csv \
-        --salida results/fase2/prediccion-fase3-v2.json
+        --resumen <resumen.csv> --diagnostico results/fases/fase2/v2/diagnostico-v1.csv \
+        --salida results/fases/fase2/prediccion-fase3-v2.json
 """
 import argparse
 import csv
@@ -72,7 +72,7 @@ def main():
     ap.add_argument("--aot", required=True)
     ap.add_argument("--por-paso", required=True)
     ap.add_argument("--resumen", required=True)
-    ap.add_argument("--diagnostico", required=True, help="results/fase2/v2/diagnostico-v1.csv")
+    ap.add_argument("--diagnostico", required=True, help="results/fases/fase2/v2/diagnostico-v1.csv")
     ap.add_argument("--salida", required=True)
     a = ap.parse_args()
     exceso = {}

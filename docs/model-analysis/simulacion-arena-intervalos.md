@@ -1,6 +1,6 @@
 # Simulación de arena por intervalos en TinyissimoYOLO V8
 
-El objetivo del Issue #15 es determinar cuánta memoria de activaciones puede reservar una arena estática que ejecute en serie el ONNX materializado de V8. Se reutilizó el CSV de vidas del PR #44 en el commit base `6e238eb8ab7741f056dfa78af48523205e45236d`. La simulación del 4 de diciembre de 2026 incluye 248 activaciones y la entrada. Las 74 constantes y los 76 inicializadores quedan fuera del presupuesto. Los offsets, la configuración con hash y las estadísticas del solver se conservan en `results/arena-intervalos-v8/`.
+El objetivo del Issue #15 es determinar cuánta memoria de activaciones puede reservar una arena estática que ejecute en serie el ONNX materializado de V8. Se reutilizó el CSV de vidas del PR #44 en el commit base `6e238eb8ab7741f056dfa78af48523205e45236d`. La simulación del 4 de diciembre de 2026 incluye 248 activaciones y la entrada. Las 74 constantes y los 76 inicializadores quedan fuera del presupuesto. Los offsets, la configuración con hash y las estadísticas del solver se conservan en `results/runtime/arena-intervalos-v8/`.
 
 | Estrategia simulada | Arena en bytes | Exceso sobre el máximo simultáneo |
 |---|---:|---:|
@@ -54,9 +54,9 @@ Se implementó aquí el simulador de planificación offline y su verificador. La
 Desde la raíz, con Python 3.11 en un entorno aislado, instalar las versiones registradas y ejecutar las pruebas y el simulador. Para otro modelo, aportar un CSV compatible con nombre único, clase, tamaño, productor, último uso y lista de consumidores por fila. La alineación y el presupuesto determinista de CP-SAT son configurables.
 
 ```powershell
-python -m pip install -r results/arena-intervalos-v8/requirements.txt
+python -m pip install -r results/runtime/arena-intervalos-v8/requirements.txt
 python scripts/vision/test_simular_arena.py
-python scripts/vision/simular_arena.py results/ingenieria-tinyissimo-v8/tensores.csv results/arena-intervalos-v8
+python scripts/vision/simular_arena.py results/modelos/ingenieria-tinyissimo-v8/tensores.csv results/runtime/arena-intervalos-v8
 python -m mkdocs build --strict
 ```
 

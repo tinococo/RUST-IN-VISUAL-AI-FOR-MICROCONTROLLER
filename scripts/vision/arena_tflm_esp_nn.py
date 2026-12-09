@@ -1,7 +1,7 @@
 """Arena de TFLM (GreedyMemoryPlanner) con los scratch de ESP-NN en ESP32-S3, simulada en el host (etapa E).
 
 Uso (en .tflite-venv, con clang y clang++ en el PATH):
-    python -I scripts/vision/arena_tflm_esp_nn.py [--salida results/arena-tflm-esp-nn]
+    python -I scripts/vision/arena_tflm_esp_nn.py [--salida results/runtime/arena-tflm-esp-nn]
 
 Reproduce, para los 18 modelos TFLite del despacho de ESP-NN, la sección no
 persistente (head) del arena de TFLM, que contiene las activaciones y los
@@ -174,7 +174,7 @@ def analizar_opciones_tflite(pares):
 def rutas_modelos(modelos=None, extra=None):
     """Rutas de los modelos del manifiesto; `extra` ({nombre: ruta}) añade modelos fuera de él."""
     extra = extra or {}
-    filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/inventario-modelos/manifiesto.csv",
+    filas = {r["nombre"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/inventario-modelos/manifiesto.csv",
                                                          encoding="utf-8"))}
     res = {}
     for n in (modelos or ([] if extra else MODELOS)):
@@ -312,7 +312,7 @@ def planificar(info, peticiones, plan):
 # ---------------------------------------------------------------- informe ----
 def principal():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--salida", type=Path, default=RAIZ / "results/arena-tflm-esp-nn")
+    p.add_argument("--salida", type=Path, default=RAIZ / "results/runtime/arena-tflm-esp-nn")
     p.add_argument("--compilacion", type=Path,
                    default=Path(os.environ.get("TEMP", tempfile.gettempdir())) / "neuroyams-arena-tflm-esp-nn")
     p.add_argument("--modelos", type=lambda s: [m for m in s.split(",") if m],
@@ -323,7 +323,7 @@ def principal():
     extra = analizar_opciones_tflite(args.tflite)
     args.salida.mkdir(parents=True, exist_ok=True)
     libs, plan, comandos = compilar(args.compilacion)
-    previa = {r["modelo"]: r for r in csv.DictReader(open(RAIZ / "results/tinyai-tflite-auditado/comparacion.csv",
+    previa = {r["modelo"]: r for r in csv.DictReader(open(RAIZ / "results/modelos/tinyai-tflite-auditado/comparacion.csv",
                                                           encoding="utf-8"))}
     filas_m, filas_c, filas_b = [], [], []
     for nombre, ruta in rutas_modelos(args.modelos, extra).items():

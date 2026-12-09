@@ -1,7 +1,7 @@
 # F4: los 96 casos de referencia a través de NEUROYAMS LAB (2026-12-06, 3chan)
 
 - **Protocolo:** el de 1chan, `docs/model-analysis/protocolo-experimentos-fisicos.md` §4.4 (commit `6363783`, PR #71).
-- **Comando:** `python -m neuroyams_lab.validacion_f4 --puerto COM12 --tensores <CLAUDE1-WORKSPACE>/results/protocolo-experimentos-fisicos/tensores --salida <dir>`, con 3 inferencias por caso y 2 ciclos separados por un reinicio por RTS.
+- **Comando:** `python -m neuroyams_lab.validacion_f4 --puerto COM12 --tensores <CLAUDE1-WORKSPACE>/results/protocolos/protocolo-experimentos-fisicos/tensores --salida <dir>`, con 3 inferencias por caso y 2 ciclos separados por un reinicio por RTS.
 - **Firmware:** `neuroyams-lab-fw-idf` 0.2.0, binario `a0335f41…`.
 - **Ejecución:** de 20:43:26 a 20:44:04 UTC.
 

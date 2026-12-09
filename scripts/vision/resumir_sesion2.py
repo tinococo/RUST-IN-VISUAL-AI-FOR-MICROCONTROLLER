@@ -23,7 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-F2 = RAIZ / "results/mcu-arena-tflm-esp32s3/f2"
+F2 = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3/f2"
 PARES = [
     ("7-cpu1", "6-base-s2", "H2d"),
     ("8-ansi-c", "6-base-s2", "H2f"),

@@ -14,12 +14,12 @@ date: 2026-12-05
 - `scripts/vision/test_planificador_tflm.py` (nuevo): 5 pruebas.
 - `scripts/vision/analizar_tflite.py`: añade la clave `arena_tflm_B` y documenta `arena_greedy` como genérico. Además añade el directorio del script a `sys.path`, porque `python -I` no lo hace.
 - `scripts/vision/arena_tflm_esp_nn.py`: usa el módulo compartido en lugar de su copia; sus CSV no cambian.
-- `results/tinyai-tflite-auditado/`: `comparacion.csv` y los 35 `resumen.json` regenerados.
+- `results/modelos/tinyai-tflite-auditado/`: `comparacion.csv` y los 35 `resumen.json` regenerados.
 
 **Pasos y comandos.**
 
 1. `python -I -m unittest discover -s scripts/vision -p test_planificador_tflm.py`.
-2. `analizar_tflite.py --salida <temporal>` sobre los 35 modelos, con las rutas absolutas del manifiesto, como en el análisis original. Después, `diff` contra `results/tinyai-tflite-auditado/`.
+2. `analizar_tflite.py --salida <temporal>` sobre los 35 modelos, con las rutas absolutas del manifiesto, como en el análisis original. Después, `diff` contra `results/modelos/tinyai-tflite-auditado/`.
 3. Contraste de `arena_tflm_B` con `greedy_memory_planner.cc` compilado en el host.
 4. `arena_tflm_esp_nn.py`, para comprobar que sus CSV no cambian.
 

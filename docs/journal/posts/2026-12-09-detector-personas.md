@@ -10,7 +10,7 @@ date: 2026-12-09
 
 **Hecho.**
 
-- Se revisaron 9 candidatos con su fuente fijada (commit o URL oficial): `results/detector-personas/candidatos.csv`.
+- Se revisaron 9 candidatos con su fuente fijada (commit o URL oficial): `results/fases/fase1/detector-personas/candidatos.csv`.
 - **Descargas** de fuentes oficiales, fuera del repositorio:
     - Swift-YOLO persona 192 y Nano 192 en INT8 (Seeed SSCMA), en `upstream/sscma-person-swift-yolo/`. Los md5 coinciden con los del JSON del zoo.
     - El `.espdl` de `pedestrian_detect` de `espressif/esp-dl@28b6fa8`, en `upstream/esp-dl-pedestrian-detect/`.
@@ -23,10 +23,10 @@ date: 2026-12-09
 **Comandos** (en `.tflite-venv`):
 
 ```bash
-python -I scripts/vision/analizar_tflite.py --salida results/detector-personas/estructura nombre=ruta ...
-python -I scripts/vision/despacho_esp_nn.py --salida results/detector-personas/despacho --tflite nombre=ruta ...
-python -I scripts/vision/arena_tflm_esp_nn.py --salida results/detector-personas/arena --tflite nombre=ruta ...
-python -I scripts/vision/leer_espdl.py upstream/esp-dl-pedestrian-detect/pedestrian_detect_pico_s8_v1.espdl --salida results/detector-personas/espdl-pedestrian
+python -I scripts/vision/analizar_tflite.py --salida results/fases/fase1/detector-personas/estructura nombre=ruta ...
+python -I scripts/vision/despacho_esp_nn.py --salida results/fases/fase1/detector-personas/despacho --tflite nombre=ruta ...
+python -I scripts/vision/arena_tflm_esp_nn.py --salida results/fases/fase1/detector-personas/arena --tflite nombre=ruta ...
+python -I scripts/vision/leer_espdl.py upstream/esp-dl-pedestrian-detect/pedestrian_detect_pico_s8_v1.espdl --salida results/fases/fase1/detector-personas/espdl-pedestrian
 ```
 
 **Recomendación** (pendiente de aprobación):

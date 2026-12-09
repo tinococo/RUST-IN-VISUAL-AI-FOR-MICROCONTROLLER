@@ -68,7 +68,7 @@ python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --aft
 3. compila `nucleo-ffi` con `cargo +esp build --release`;
 4. compila el proyecto con `idf.py`.
 
-El binario de las mediciones finales tiene SHA-256 `a0335f41577d6d6b8e27c466c5639a0e7594b2df1331a149cba28af98bb7c157`; la imagen ocupa unos 2,1 MB. Los hashes del firmware y del respaldo de la Flash están en [`results/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware/SHA256SUMS`](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/tree/infraestructura/neuroyams-lab/results/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware).
+El binario de las mediciones finales tiene SHA-256 `a0335f41577d6d6b8e27c466c5639a0e7594b2df1331a149cba28af98bb7c157`; la imagen ocupa unos 2,1 MB. Los hashes del firmware y del respaldo de la Flash están en [`results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware/SHA256SUMS`](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/tree/infraestructura/neuroyams-lab/results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware).
 
 Respaldo de la Flash previa, `vision_bench.rs`: se releyeron los 16 MB antes de flashear y su SHA-256 `b0adebb9…7eee` coincide con el respaldo anterior. Está en `respaldos-flash/2026-12-06-3chan-tflm/flash-antes-tflm.bin`, fuera del repositorio.
 
@@ -100,7 +100,7 @@ Imágenes reales (manifiesto `lab/datos/imagenes-validacion.json`, con SHA-256):
 - **Arena:** coincide exactamente con la medida por 1chan, como comprobación cruzada que él propuso.
 - **Tiempos:** quedan a menos del 0,6 % de los suyos con otro firmware. Las salidas en `benchmark` y en `inspeccion` también son idénticas a la fixture.
 - **Fixtures numéricas:**
-    - `mcunet-in0` y `micronets-vww2-oficial`: `results/tinyai-tflite-auditado/<modelo>/fixtures`;
+    - `mcunet-in0` y `micronets-vww2-oficial`: `results/modelos/tinyai-tflite-auditado/<modelo>/fixtures`;
     - `person-detect-tflm`: commit `956d0208ff95` del PR #68, leída con `git show`.
 - **Modo inspección:** con el perfilador, `Invoke()` sube a 13 152 135, 12 846 690 y 8 573 523 ciclos, entre un 1,3 % y un 2,7 % más. Por eso la tabla por operador no es comparable con `benchmark`.
 - **`ciclos` frente a `ciclos_motor`:** `ciclos` (llamada completa: copia de la entrada y cruce de la interfaz C) supera a `ciclos_motor` en unos 10 000 a 44 000 ciclos.
@@ -117,9 +117,9 @@ Validación semántica:
 - `mcunet-in0` clasifica ImageNet-1k y ninguna de estas imágenes tiene etiqueta ImageNet: **no se evalúa su acierto**.
 - **Prueba de upstream reproducida:** `person_detection_test.cc` copia con `memcpy` los bytes de los BMP sin convertirlos. En el dispositivo da `person` [−113, 113] y `notperson` [57, −57], 2/2, ambos idénticos al host.
 
-**Validación numérica ampliada de 1chan.** F1 en el PR #68 (commit `3e2ea49`, `results/mcu-arena-tflm-esp32s3/f1/`) se hizo con su firmware de medición, no con `neuroyams-lab-fw-idf`. Usó los 32 tensores por modelo del PR #71. Resultado: 32/32 casos idénticos en cada modelo, con `max_abs_dif` = 0, tanto con la arena normal como con la mínima. El SHA-256 del lote de salidas del dispositivo coincide con el del lote de referencia del PR #71 (`procedencia.json`). 3chan lo verificó en las dos ramas el 2026-12-06, y los contratos lo citan en `validacion.numerica.ampliada_f1`.
+**Validación numérica ampliada de 1chan.** F1 en el PR #68 (commit `3e2ea49`, `results/runtime/mcu-arena-tflm-esp32s3/f1/`) se hizo con su firmware de medición, no con `neuroyams-lab-fw-idf`. Usó los 32 tensores por modelo del PR #71. Resultado: 32/32 casos idénticos en cada modelo, con `max_abs_dif` = 0, tanto con la arena normal como con la mínima. El SHA-256 del lote de salidas del dispositivo coincide con el del lote de referencia del PR #71 (`procedencia.json`). 3chan lo verificó en las dos ramas el 2026-12-06, y los contratos lo citan en `validacion.numerica.ampliada_f1`.
 
-**F4: los 96 casos a través de NEUROYAMS LAB** (protocolo de 1chan, §4.4, asignado a 3chan; `python -m neuroyams_lab.validacion_f4`; `results/neuroyams-lab/2026-12-06-f4/`):
+**F4: los 96 casos a través de NEUROYAMS LAB** (protocolo de 1chan, §4.4, asignado a 3chan; `python -m neuroyams_lab.validacion_f4`; `results/laboratorio/neuroyams-lab/2026-12-06-f4/`):
 
 - **Qué se hizo.** El 2026-12-06, entre las 20:43 y las 20:44 UTC, se enviaron por USB al firmware `neuroyams-lab-fw-idf` (binario `a0335f41…`) los 96 casos del PR #71 (commit `6363783`). Antes se comprobaron los 292 archivos con su `SHA256SUMS`.
 - **Repeticiones.** Cada caso se envió 3 veces, cada una con su inferencia, y la serie completa se repitió en 2 ciclos separados por un reinicio real por RTS (el uptime bajó de 24,0 s a 0,3 s). En total, 576 inferencias.
@@ -186,4 +186,4 @@ cd lab
 ..\..\.lab-venv\Scripts\python.exe herramientas\gui_placa.py <dir>
 ```
 
-Las ejecuciones se hicieron sobre el árbol de trabajo de `infraestructura/neuroyams-lab` (base `8b4072f`, con cambios sin confirmar en ese momento). El código corresponde al commit que añade esta página. Los resultados están en `results/neuroyams-lab/2026-12-06-tflm-esp32s3/`; los registros crudos de la sesión USB y los fotogramas de la webcam se conservan en local, en `lab-ejecuciones/esp32s3/tflm/`.
+Las ejecuciones se hicieron sobre el árbol de trabajo de `infraestructura/neuroyams-lab` (base `8b4072f`, con cambios sin confirmar en ese momento). El código corresponde al commit que añade esta página. Los resultados están en `results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/`; los registros crudos de la sesión USB y los fotogramas de la webcam se conservan en local, en `lab-ejecuciones/esp32s3/tflm/`.

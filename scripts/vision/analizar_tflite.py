@@ -7,7 +7,7 @@ Para cada modelo reconstruye, a partir del flatbuffer:
 - operadores en orden de ejecución, con stride, padding, dilatación, activación
   fusionada y cuantización (operadores.csv);
 - tensores con productor, último consumidor y clase (tensores.csv, en el mismo
-  formato que results/ingenieria-tinyissimo-v8/tensores.csv, apto para
+  formato que results/modelos/ingenieria-tinyissimo-v8/tensores.csv, apto para
   scripts/vision/simular_arena.py);
 - memoria lógica por paso y pico de activaciones (memoria.csv);
 - MAC nominales, parámetros y bytes de pesos (resumen.json).

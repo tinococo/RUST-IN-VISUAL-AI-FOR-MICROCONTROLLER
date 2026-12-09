@@ -3,10 +3,10 @@
 Uso (Python de la biblioteca estándar):
     python -I scripts/fase2/prediccion_fase3.py \
         --manifiestos D:/investigacion/NEUROYAMS-LAB/tmp-fase2/aot \
-        --fase1 results/fase2/inventario/ciclos-fase1-por-capa.csv \
-        --placa results/fase1-3chan-placa/resumen.csv \
+        --fase1 results/fases/fase2/inventario/ciclos-fase1-por-capa.csv \
+        --placa results/fases/fase1/fase1-3chan-placa/resumen.csv \
         --desensamblado <kernels-ref.dis> \
-        --salida results/fase2/prediccion-fase3.json
+        --salida results/fases/fase2/prediccion-fase3.json
 
 Bases:
 - [M] ciclos por capa y de Invoke() de TFLM + ESP-NN en la placa (PR #79, `56868ce`; firmware de medición
@@ -278,7 +278,7 @@ def main():
         script="scripts/fase2/prediccion_fase3.py",
         bases=dict(
             M=["ciclos por capa e Invoke() de TFLM + ESP-NN en la placa, PR #79 y 56868ce "
-               "(results/fase2/inventario/ciclos-fase1-por-capa.csv, results/fase1-3chan-placa/resumen.csv); "
+               "(results/fases/fase2/inventario/ciclos-fase1-por-capa.csv, results/fases/fase1/fase1-3chan-placa/resumen.csv); "
                "firmware de medición tflm-esp-nn-arena, NO el del LAB",
                "CPI efectivo 1,38 de un motor Rust escalar (MicroFlow/Nano-U) en esta placa, PR #81, P6"],
             P=dict(descripcion="instrucciones por iteración de los bucles internos de neuroyams_kernels::referencia, "

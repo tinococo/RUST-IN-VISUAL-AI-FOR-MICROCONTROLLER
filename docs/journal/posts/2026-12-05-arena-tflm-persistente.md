@@ -12,7 +12,7 @@ date: 2026-12-05
 
 - `scripts/vision/arena_tflm_persistente_sizeof.cc`: sonda con `sizeof` y `alignof` de las estructuras de TFLM y del glue de ESP-NN.
 - `scripts/vision/arena_tflm_persistente.py`: compila la sonda con el toolchain de Xtensa, lee los tamaños del objeto y simula la cola y el *head*/temp en el orden del código.
-- `results/arena-tflm-persistente/`: tres CSV y `procedencia.json`.
+- `results/runtime/arena-tflm-persistente/`: tres CSV y `procedencia.json`.
 - `docs/model-analysis/arena-tflm-persistente.md` y una entrada en `mkdocs.yml`.
 
 **Pasos y comandos.**

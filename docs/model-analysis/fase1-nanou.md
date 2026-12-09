@@ -12,7 +12,7 @@
 
 | PR | Qué aporta a Nano-U |
 |---|---|
-| #52 | Análisis estático: 35 operadores, 2 399 200 MAC, 3351 parámetros entrenables y pico lógico de 76 800 B (`results/tinyai-tflite-auditado/nanou-*`) |
+| #52 | Análisis estático: 35 operadores, 2 399 200 MAC, 3351 parámetros entrenables y pico lógico de 76 800 B (`results/modelos/tinyai-tflite-auditado/nanou-*`) |
 | #57 | Etapas A y B: el TFLite coincide con `create_nano_u` y con el preset; el error está en la Tabla I del paper. BU-Net tiene 12 850 472 parámetros |
 | #59 y #64 | Arena con el scratch de ESP-NN (head de 153 856 B) y cola persistente (7 900 B) |
 | #61 | Despacho de ESP-NN de CONV_2D y DEPTHWISE_CONV_2D y dominio de la recuantización bit-exacta (0 canales fuera de dominio en Nano-U) |
@@ -51,7 +51,7 @@ Tipos de evidencia: **código** (lectura del fuente, con ruta y línea), **está
 
 Fuentes: tflite-micro `c30ea54c` y esp-tflite-micro `131773e6`. Los cuatro archivos implicados (`resize_nearest_neighbor.cc`, `concatenation.cc` y sus `reference/*.h`) son idénticos en los dos commits salvo los finales de línea (`diff --strip-trailing-cr`). Esp-tflite-micro no tiene versión de ESP-NN de RESIZE ni de CONCATENATION: `kernels/esp_nn/` solo contiene add, batch_matmul, conv, depthwise_conv, fully_connected, hard_swish, logistic, mul, pad, pooling, quantize, reduce, softmax y transpose.
 
-Datos estáticos por operador: `results/fase1-nanou/operadores-sin-mac.csv` (`scripts/vision/analizar_operadores_nanou.py`). Los dos modelos tienen el mismo grafo.
+Datos estáticos por operador: `results/fases/fase1/fase1-nanou/operadores-sin-mac.csv` (`scripts/vision/analizar_operadores_nanou.py`). Los dos modelos tienen el mismo grafo.
 
 ### 3.1. RESIZE_NEAREST_NEIGHBOR
 
@@ -109,7 +109,7 @@ Datos estáticos por operador: `results/fase1-nanou/operadores-sin-mac.csv` (`sc
 - `Eval` es una copia de `memcpy` por cada bloque externo y entrada (`reference/concatenation.h:64-72`). En el objeto compilado solo aparecen `memcpy` y `abort`, sin aritmética.
 - No hay kernel de ESP-NN.
 
-**Conversor** (host, sintético, `scripts/vision/probar_concat_cuantizada.py`, TF 2.15.1, `results/fase1-nanou/concat-cuantizada-tf215.json`):
+**Conversor** (host, sintético, `scripts/vision/probar_concat_cuantizada.py`, TF 2.15.1, `results/fases/fase1/fase1-nanou/concat-cuantizada-tf215.json`):
 
 - En dos grafos con pesos fijos (ramas con rango 1:20, y un bloque de subida tipo BU-Net con UpSampling2D + Concatenate), el conversor INT8 **unifica la escala y el zero point** de todas las entradas con la salida.
 - No inserta operadores de recuantización: los productores escriben directamente en la escala común.
@@ -179,7 +179,7 @@ Diferencias declaradas: se usa `BUILTIN_REF` (además del resolvedor por defecto
 - **Disponibilidad:** `huggingface.co/datasets/federico-pizz/TinyAgri`, licencia **MIT** (`cardData` del repositorio), revisión fijada `e05697c8`.
 - El plan reproduce los 1267/362/181 pares del README de Nano-U.
 - Se descargó **solo el split de test**: 181 pares y 82 690 555 B originales, por debajo del límite de 2 GB. El repositorio completo declara 2,56 GB de `usedStorage`.
-- Ubicación: `NEUROYAMS-LAB/datasets/nano-u/TinyAgri`, fuera de git. El SHA-256 de cada original y de cada procesado está en `results/fase1-nanou/manifiesto-tinyagri-test.csv`, sin imágenes.
+- Ubicación: `NEUROYAMS-LAB/datasets/nano-u/TinyAgri`, fuera de git. El SHA-256 de cada original y de cada procesado está en `results/fases/fase1/fase1-nanou/manifiesto-tinyagri-test.csv`, sin imágenes.
 
 | nanou-tinyagri, test (181 imágenes) | mIoU | F1 | Precisión | Recall |
 |---|---|---|---|---|
@@ -204,7 +204,7 @@ Por lo tanto, **no se descarga**. La exactitud de nanou-botanicgarden queda bloq
 
 ## 6. Rendimiento en placa: ciclos por MAC (derivado de la medición de 3chan)
 
-Se cruza el perfil por operador de 3chan (`e43f226`, `results/fase1-3chan-placa/operadores.csv`, mediana de 2 ciclos) con los MAC del #52, mediante `scripts/vision/derivar_ciclos_nanou.py`. Resultado en `results/fase1-nanou/ciclos-por-mac-placa-3chan.csv`. Es un cálculo sobre una medición ajena.
+Se cruza el perfil por operador de 3chan (`e43f226`, `results/fases/fase1/fase1-3chan-placa/operadores.csv`, mediana de 2 ciclos) con los MAC del #52, mediante `scripts/vision/derivar_ciclos_nanou.py`. Resultado en `results/fases/fase1/fase1-nanou/ciclos-por-mac-placa-3chan.csv`. Es un cálculo sobre una medición ajena.
 
 Convenciones: las fracciones son sobre la suma de los ciclos por operador (25 429 681), el 99,88 % de los 25 460 822 de `Invoke()`. A la precisión mostrada coinciden. Los pasos de esta sección, de la §3 y de `operadores-sin-mac.csv` se numeran desde 1; `intermedios-nanou-tinyagri.csv` y `operadores.csv` de 3chan, desde 0.
 
@@ -283,6 +283,6 @@ Los dos modelos dan las mismas fracciones (mismo grafo).
 
 ## Reproducción
 
-Los comandos exactos, las versiones y los SHA-256 están en `results/fase1-nanou/procedencia.json`. Los scripts son `scripts/vision/descargar_tinyagri_nanou.py`, `evaluar_nanou_tinyagri.py`, `comparar_mascaras_tract.py`, `analizar_operadores_nanou.py`, `probar_concat_cuantizada.py`, `comparar_resolvedores_nanou.py` y `derivar_ciclos_nanou.py`. Se reutilizan `volcar_intermedios.py`, `analizar_recuantizacion.py` y el binario `comparar_intermedios_tflite` sin cambios.
+Los comandos exactos, las versiones y los SHA-256 están en `results/fases/fase1/fase1-nanou/procedencia.json`. Los scripts son `scripts/vision/descargar_tinyagri_nanou.py`, `evaluar_nanou_tinyagri.py`, `comparar_mascaras_tract.py`, `analizar_operadores_nanou.py`, `probar_concat_cuantizada.py`, `comparar_resolvedores_nanou.py` y `derivar_ciclos_nanou.py`. Se reutilizan `volcar_intermedios.py`, `analizar_recuantizacion.py` y el binario `comparar_intermedios_tflite` sin cambios.
 
 Los datos, los tensores por imagen y los builds quedan fuera del repositorio.

@@ -1,8 +1,8 @@
-"""Informe de la Fase III (PT4): lee uno o varios `results/fase3/<fecha>/` y genera `informe.md` y SVG.
+"""Informe de la Fase III (PT4): lee uno o varios `results/fases/fase3/<fecha>/` y genera `informe.md` y SVG.
 
 Uso:
-    python scripts/fase2/informe_fase3.py results/fase3/2026-12-10 [otro_dir ...]
-        [--salida <dir>] [--tamanos tamanos.csv] [--prediccion results/fase2/prediccion-fase3.json]
+    python scripts/fase2/informe_fase3.py results/fases/fase3/2026-12-10 [otro_dir ...]
+        [--salida <dir>] [--tamanos tamanos.csv] [--prediccion results/fases/fase2/prediccion-fase3.json]
 
 Separa lo medido en placa de lo simulado: cada tabla de un origen `simulador` lleva la marca
 SIMULADO, y los ciclos del simulador son sintéticos (no son mediciones de hardware).
@@ -139,7 +139,7 @@ def seccion_flash(ruta: Path | None) -> str:
 
 def seccion_prediccion(ruta: Path | None, res, mem) -> str:
     if ruta is None or not ruta.is_file():
-        return ("_No existe `results/fase2/prediccion-fase3.json` (PT3.0): no hay contraste con "
+        return ("_No existe `results/fases/fase2/prediccion-fase3.json` (PT3.0): no hay contraste con "
                 "predicción._\n")
     try:
         preds = json.loads(ruta.read_text(encoding="utf-8"))["predicciones"]
@@ -329,7 +329,7 @@ def principal(argv=None) -> int:
     ap.add_argument("directorios", nargs="+", type=Path)
     ap.add_argument("--salida", type=Path, help="por defecto, el primer directorio")
     ap.add_argument("--tamanos", type=Path)
-    ap.add_argument("--prediccion", type=Path, default=REPO / "results/fase2/prediccion-fase3.json")
+    ap.add_argument("--prediccion", type=Path, default=REPO / "results/fases/fase2/prediccion-fase3.json")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     salida = a.salida or a.directorios[0]

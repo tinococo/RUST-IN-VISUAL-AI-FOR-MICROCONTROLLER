@@ -1,6 +1,6 @@
 """Prepara los logs de Cargo para un repositorio público sin alterar los originales.
 
-Uso desde la raíz: python results/runtime-v8/compilacion/sanear_logs.py
+Uso desde la raíz: python results/runtime/runtime-v8/compilacion/sanear_logs.py
 
 Para cada `cargo-*.log` (original, local e ignorado por Git) escribe `cargo-*.log.gz`
 sustituyendo únicamente el valor de la variable PATH (invocaciones de `rustc` y

@@ -110,7 +110,7 @@ La primera validación falló con un tensor de 230 400 B (15 fragmentos): CRC in
 
 ### Resultados de la validación final
 
-Comando: `python -m neuroyams_lab.validacion_placa --puerto COM12 --repeticiones 50` (`results/neuroyams-lab/2026-12-06-validacion-placa/`). **16/16 pruebas superadas** en el ESP32-S3:
+Comando: `python -m neuroyams_lab.validacion_placa --puerto COM12 --repeticiones 50` (`results/laboratorio/neuroyams-lab/2026-12-06-validacion-placa/`). **16/16 pruebas superadas** en el ESP32-S3:
 
 - identidad, ping y eco de 16 KB;
 - ida y vuelta exacta de tensores de 192 B a 230 400 B;

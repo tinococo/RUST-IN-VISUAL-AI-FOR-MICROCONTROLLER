@@ -2,7 +2,7 @@
 """Coste estático de los bucles internos de ESP-NN a partir del desensamblado.
 
 Lee los desensamblados generados por ``compilar_kernels_esp_nn.sh``
-(``results/kernels-esp-nn/desensamblado/*.txt``) y produce:
+(``results/runtime/kernels-esp-nn/desensamblado/*.txt``) y produce:
 
 * ``bucles-hw.csv``: todos los bucles de cero overhead (``loop``,
   ``loopnez``, ``loopgtz``) de cada objeto, con su cuerpo contado.

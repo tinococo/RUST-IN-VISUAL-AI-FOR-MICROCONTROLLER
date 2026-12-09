@@ -3,8 +3,8 @@
 Uso:
     python scripts/vision/resumir_f3.py [--registros DIR] [--salida DIR]
 
-Por defecto lee results/mcu-arena-tflm-esp32s3/f2/registros/<orden>-<config>__arranque<k>.txt,
-las mismas capturas que F2, y escribe en results/mcu-arena-tflm-esp32s3/f3/. Solo las
+Por defecto lee results/runtime/mcu-arena-tflm-esp32s3/f2/registros/<orden>-<config>__arranque<k>.txt,
+las mismas capturas que F2, y escribe en results/runtime/mcu-arena-tflm-esp32s3/f3/. Solo las
 imágenes compiladas con el bloque F3 emiten HEAP. Los registros anteriores a la línea HEAP
 ampliada (sin RAM apta para SIMD ni scratch_worker) se leen igual y dejan esas columnas vacías.
 Salidas:
@@ -26,7 +26,7 @@ import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-RES = RAIZ / "results/mcu-arena-tflm-esp32s3"
+RES = RAIZ / "results/runtime/mcu-arena-tflm-esp32s3"
 LINEA = re.compile(r"NY,1,HEAP,(.*)$")
 ETAPAS = ("antes", "tras_constructor", "tras_allocate", "tras_invoke")
 
