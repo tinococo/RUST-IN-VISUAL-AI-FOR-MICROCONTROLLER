@@ -153,6 +153,15 @@ En lugar de `--video` se puede usar `--imagen <ruta>` o `--webcam <índice>`; ha
     - medición con el arnés (`scripts/fase2/arnes_fase3.py`).
 5. **Opcional:** pasar los contratos con fixture para que `validacion_modelos` haga también la numérica, y añadir la desconexión física del cable y el modo continuo con la webcam real.
 
+## 7b. Trabajo en curso al cierre de 1chan (2026-12-09, ~20:40 UTC)
+
+Dos líneas lanzadas en paralelo. Si se cortan, su estado está en los commits de sus ramas y en los comentarios de los PR:
+
+| Línea | Rama y worktree | Qué hace | Qué falta después |
+|---|---|---|---|
+| Fase I de los detectores, sin placa | `investigacion/detector-personas` (PR #90), `D:\investigacion\NEUROYAMS-LAB\CLAUDE1-DETECTOR` | Decodificación de cajas y NMS de referencia en Python; descarga de MOT17 (uso académico); conteo y mAP50 en el host; **predicción refutable** de arena y latencia; firmware de medición compilado con los 2 detectores (arena en PSRAM); preparación del ejemplo ESP-DL | **Medición en la placa** (COM12): respaldo, flasheo del firmware de medición, captura, contraste con la predicción y **restauración de `e27b6bd2…`**, terminando con un reinicio por watchdog |
+| Fase II de los detectores: Rust equivalente | `implementacion/fase2-detectores`, `D:\investigacion\NEUROYAMS-LAB\CLAUDE1-DET-RUST` | Kernels Rust nuevos (CONCATENATION, MUL, LOGISTIC, RESIZE_NEAREST, PADV2, SPLIT_V, TRANSPOSE, QUANTIZE y DEQUANTIZE); oráculo y AOT para los 2 detectores; pruebas bit a bit en el host; compilación xtensa | La versión optimizada (con predicción previa), su integración en el firmware del LAB y la Fase III con la vista de conteo |
+
 ## 8. Rutas y archivos clave
 
 | Qué | Dónde |
