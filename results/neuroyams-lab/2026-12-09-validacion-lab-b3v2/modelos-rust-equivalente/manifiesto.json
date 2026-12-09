@@ -1,0 +1,299 @@
+{
+ "inicio_utc": "2026-12-09T15:48:40.216194+00:00",
+ "fin_utc": "2026-12-09T15:48:47.587293+00:00",
+ "puerto": "COM12",
+ "identidad": {
+  "protocolo": 1,
+  "origen": "esp32s3",
+  "firmware": "neuroyams-lab-fw-idf",
+  "version": "0.2.0",
+  "commit": "8c9bdd79bcd2",
+  "chip": "esp32s3",
+  "revision": "v0.2",
+  "flash_bytes": 16777216,
+  "psram_bytes": 8388608,
+  "cpu_mhz": 240,
+  "max_carga": 16384,
+  "max_tensor_bytes": 4194304,
+  "motores": [
+   {
+    "nombre": "identidad",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "estadisticas",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "tflm-esp-nn",
+    "tipo": "neuronal",
+    "modelos": [
+     "mcunet-in0",
+     "micronets-vww2-oficial",
+     "person-detect-tflm",
+     "colabnas-k2-c3",
+     "colabnas-k4-c5",
+     "colabnas-k8-c5",
+     "wv-anas-benalla",
+     "wv-apighetti",
+     "wv-benx13",
+     "wv-mohammad-hallaq",
+     "wv-samy",
+     "wv-ymac",
+     "nanou-tinyagri",
+     "nanou-botanicgarden"
+    ]
+   },
+   {
+    "nombre": "rust-equivalente",
+    "tipo": "neuronal",
+    "modelos": [
+     "colabnas-k2-c3",
+     "wv-anas-benalla",
+     "wv-benx13"
+    ]
+   },
+   {
+    "nombre": "rust-optimizado",
+    "tipo": "neuronal",
+    "modelos": [
+     "colabnas-k2-c3",
+     "wv-anas-benalla",
+     "wv-benx13"
+    ]
+   }
+  ],
+  "plataforma": "esp-idf",
+  "componentes": {
+   "aot_colabnas-k2-c3_pesos": "34406f7c81bad885bf6f4e335f43485b31f04e18206d348eab94caa6da5bf7a1",
+   "aot_colabnas-k2-c3_pesos_optimizada": "6cec400edd9ef802646754b2980eba8990c520e859aed3f4749de685f883c5d2",
+   "aot_wv-anas-benalla_pesos": "bea8623c2a1ddadacd5b98668ec011846b552d9e40c3e1a765a2ddea9be02a28",
+   "aot_wv-anas-benalla_pesos_optimizada": "af4a1b69fe30271165aeaec7db6b852be1b3b29f312cc047da244988bd73733c",
+   "aot_wv-benx13_pesos": "58b0749c851181c97b74a1b305a1e267ac56e841b6317335eca33eda171d5868",
+   "aot_wv-benx13_pesos_optimizada": "fbb5ab26df7aa194c5b86ded10c260ae08afee89cdad8d309f146ecf27ccaa81",
+   "compilador_c": "14.2.0",
+   "esp_idf": "v5.5.4-dirty",
+   "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+   "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338",
+   "generador_aot": "generar_aot.py 1.1.0 (sha256 del script ea7011d2edfb6eab)",
+   "nucleo_rust": "0.2.0",
+   "opciones": "use_esp_nn=1,esp_nn=optimizado,opt=perf(-O2),arena_bytes=245760,dcache_kb=0x10000",
+   "rust_optimizado_version": "2.0.0",
+   "rustc_esp": "rustc 1.97.0-nightly (8ea53bcd7)",
+   "variante_firmware": "B3:tflm+rust-equivalente+rust-optimizado"
+  },
+  "modelos": [
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "mcunet-in0",
+    "bytes": 998728,
+    "sha256": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "micronets-vww2-oficial",
+    "bytes": 280384,
+    "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "person-detect-tflm",
+    "bytes": 300568,
+    "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k4-c5",
+    "bytes": 18936,
+    "sha256": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k8-c5",
+    "bytes": 45632,
+    "sha256": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-apighetti",
+    "bytes": 285040,
+    "sha256": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-mohammad-hallaq",
+    "bytes": 131400,
+    "sha256": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-samy",
+    "bytes": 35376,
+    "sha256": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-ymac",
+    "bytes": 28432,
+    "sha256": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "nanou-tinyagri",
+    "bytes": 34136,
+    "sha256": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "nanou-botanicgarden",
+    "bytes": 34136,
+    "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   }
+  ],
+  "secuencia_ref": 0,
+  "simulado": false
+ },
+ "telemetria_final": {
+  "origen": "esp32s3",
+  "sintetico": false,
+  "uptime_us": 20847539,
+  "ciclos": 5277857970,
+  "cpu_mhz": 240,
+  "sram_libre": 54479,
+  "sram_minima": 54319,
+  "psram_libre": 8299512,
+  "tramas_rx": 82,
+  "tramas_tx": 135,
+  "errores_crc": 0,
+  "tramas_perdidas": 0,
+  "cabeceras_invalidas": 0,
+  "timeouts": 0,
+  "bytes_consola": 0,
+  "bytes_rx": 138017,
+  "bytes_tx": 30060,
+  "secuencia_ref": 40,
+  "simulado": false
+ },
+ "decodificador_host": {
+  "tramas": 68,
+  "errores_crc": 0,
+  "cabeceras_invalidas": 0,
+  "textos_ny": 0,
+  "timeouts": 0,
+  "bytes_consola": 0,
+  "perdidas": 0,
+  "ultima_secuencia": 135,
+  "reintentos_fragmento_host": 0
+ },
+ "commit_host": "fc9e0ccdcb3aa6d5988bd86f318a0b3481d2792f",
+ "arbol_sucio": true,
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "sistema": "Windows-10-10.0.26300-SP0",
+ "repeticiones": 10,
+ "motor": "rust-equivalente",
+ "imagenes": [
+  {
+   "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/person.bmp",
+   "sha256": "b50a4d51e86551ea13038c96c222b9c3aaf653f5946211e5e5fd3e60b029e4d2",
+   "persona": true,
+   "imagenet": null,
+   "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+   "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera persona)",
+   "formato": "BMP 96x96, 8 bits, gris",
+   "codificacion": "int8_xor_0x80",
+   "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de person.bmp son el tensor int8 (píxel XOR 0x80): leídos como uint8 la imagen muestra el envolvimiento típico en las zonas claras; aplicando XOR 0x80 se ve la foto natural. La imagen natural se obtiene con píxel = byte XOR 0x80.",
+   "prueba_upstream": {
+    "modelo": "person-detect-tflm",
+    "esperado": "person"
+   }
+  },
+  {
+   "ruta": "upstream/tflite-micro/tensorflow/lite/micro/examples/person_detection/testdata/no_person.bmp",
+   "sha256": "2322df94e6788b05e4051e531f7a3a95b6db54624d170ebc9af2f1d5a73e9f79",
+   "persona": false,
+   "imagenet": null,
+   "fuente": "tensorflow/tflite-micro@c30ea54c20a5ca2c0ac5d43280c61ceef78e7fb0 (Apache-2.0)",
+   "etiqueta_origen": "upstream: nombre del archivo y person_detection_test.cc (espera no persona)",
+   "formato": "BMP 96x96, 8 bits, gris",
+   "codificacion": "pixeles_uint8",
+   "nota_codificacion": "Comprobado por 3chan el 2026-12-06 (nivel A): generate_cc_arrays.py de tflite-micro convierte el BMP con PIL tobytes() y person_detection_test.cc lo copia con memcpy a input->data.int8 sin conversión. Los bytes de no_person.bmp son píxeles uint8 naturales (con XOR 0x80 aparece el envolvimiento). La prueba upstream los reinterpreta como int8 sin restar 128: su entrada no es la imagen preprocesada, aunque la prueba pasa.",
+   "prueba_upstream": {
+    "modelo": "person-detect-tflm",
+    "esperado": "notperson"
+   }
+  },
+  {
+   "ruta": "upstream/mcunet/assets/sample_images/person_det.jpg",
+   "sha256": "8e7bac90ac7b5212f6d25c0abb0d395d73e388713ab5d82cd3e757b5571da7af",
+   "persona": true,
+   "imagenet": null,
+   "fuente": "mit-han-lab/mcunet@9c164f8483003a5c6445871d94d30720aecc5918 (MIT)",
+   "etiqueta_origen": "inspección visual de 3chan (dos personas sentadas); no es una etiqueta del upstream",
+   "formato": "JPEG 1000x726, RGB",
+   "codificacion": "pixeles_uint8"
+  }
+ ],
+ "webcam_fotogramas": 0,
+ "contratos": {
+  "colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+  "wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+ },
+ "nota": "Validación numérica (fixtures) y semántica (imágenes reales) separadas. Ciclos medidos por el dispositivo con CCOUNT; invoke_us = ciclos/240 MHz. Las probabilidades de modelos que dan logits se calculan con softmax en el host. N de imágenes muy pequeño: no es una medida de exactitud del modelo."
+}

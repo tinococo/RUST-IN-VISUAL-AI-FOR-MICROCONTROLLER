@@ -182,6 +182,7 @@ Con la placa reservada para el experimento, desde `lab/`:
 
 ## 11. Limitaciones actuales
 
+- **Motores Rust (desde el 2026-12-09):** la imagen de referencia del LAB es el build B3-v2 (`e27b6bd2…`). Para `colabnas-k2-c3`, `wv-anas-benalla` y `wv-benx13` ofrece `tflm-esp-nn`, `rust-equivalente` y `rust-optimizado`, validados en la placa (ver [Nueva imagen de referencia con los tres motores](validacion-lab-b3v2.md)). La GUI no se ha probado de forma interactiva con los motores Rust.
 - **Modelos nuevos (ColabNAS, Wake Vision, Nano-U):** el firmware de la rama `infraestructura/neuroyams-lab-modelos-a` ya los embebe, pero está solo compilado. Hasta validarlo en la placa, la app únicamente se ha probado con el motor host. Los modelos no están validados semánticamente. `bilineal_tf` solo se verificó con TF 2.15.1 y RGB. Nano-U reproduce el protocolo original (Pillow BILINEAR a 80×60 y luego normalización): en las 181 imágenes de test de TinyAgri da tensores idénticos a la evaluación oficial (`preprocesado-modelos.md` §4.2). La regla `p/255` de `wv-apighetti` usa el valor crudo, sin descuantizar.
 - **Modo continuo:** probado con el simulador y un video sintético, sin placa ni webcam real; el ritmo real de FPS con el ESP32-S3 está sin medir. Los FPS con el host no se extrapolan.
 

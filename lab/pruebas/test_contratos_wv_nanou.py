@@ -5,6 +5,8 @@ import pytest
 from neuroyams_lab.modelos import cargar_registro
 from neuroyams_lab.rutas import tflite_disponible
 
+# Modelos de la Fase II validados en el LAB con los tres motores (2026-12-09, PR #88).
+VALIDADOS_LAB = {"colabnas-k2-c3", "wv-anas-benalla", "wv-benx13"}
 IDS = ["colabnas-k2-c3", "colabnas-k4-c5", "colabnas-k8-c5", "wv-anas-benalla", "wv-apighetti",
        "wv-benx13", "wv-mohammad-hallaq", "wv-samy", "wv-ymac", "nanou-tinyagri", "nanou-botanicgarden"]
 ARCHIVOS = {
@@ -51,7 +53,14 @@ def test_validacion_separa_medicion_lab_y_semantica(reg, id_):
     assert v["numerica"]["pr"] == 79 and v["numerica"]["commit_integracion"] == "5d1a5c6"
     assert "tflm-esp-nn-arena" in v["numerica"]["firmware"]
     assert v["numerica"]["f1"]["identicos"] == v["numerica"]["f1"]["validos"] > 0
-    assert v["lab"]["estado"] == "pendiente" and v["semantica"]["estado"] == "pendiente"
+    if id_ in VALIDADOS_LAB:
+        # Validados con el firmware del LAB B3-v2 (PR #88): los tres motores y su evidencia.
+        assert v["lab"]["estado"] == "validado"
+        assert v["lab"]["motores_validados"] == ["tflm-esp-nn", "rust-equivalente", "rust-optimizado"]
+        assert len(v["lab"]["imagen_referencia_sha256"]) == 64
+        assert v["semantica"]["estado"] == "parcial"
+    else:
+        assert v["lab"]["estado"] == "pendiente" and v["semantica"]["estado"] == "pendiente"
 
 
 def test_tipos_de_salida_y_etiquetas(reg):
