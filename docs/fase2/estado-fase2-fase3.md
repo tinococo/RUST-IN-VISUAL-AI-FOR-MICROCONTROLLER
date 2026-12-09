@@ -153,6 +153,66 @@ Se necesitan dos arranques para comprobar que no hay efectos de un solo arranque
 - **Revisar e integrar el PR** de las Fases II y III.
 - **Si la placa se quedara colgada:** el RST manual. Se indicará en el registro.
 
+## 6. Resultados de la Fase III con la v1 del optimizado (2026-12-09, [M-placa])
+
+**Fuente:** `results/fase3/2026-12-09/informe.md`, que se genera con `scripts/fase2/informe_fase3.py` a partir de dos arranques: `results/fase3/2026-12-09-arranque1` y `-arranque2`.
+
+- **Firmware:** B3, commit `9e7adf04c2dc`, con los tres motores en el mismo binario, a 240 MHz.
+- **Arranques:** el 2 se hizo tras un reinicio por watchdog. Los dos reproducen las medianas con una diferencia inferior al 0,01 %.
+- **Registros brutos:** `sesion/tramas.jsonl.gz` y `consola.log` se versionan. El volcado binario `comunicacion.bin` (42 MB por arranque) se guarda fuera del repositorio, en `NEUROYAMS-LAB/evidencia-fase3/`, con su SHA-256 en `sesion/SHA256SUMS`.
+
+### 6.1 Equivalencia y exactitud
+
+**18 de 18 combinaciones** (3 motores × 3 modelos × 2 arranques) dan **0 bytes distintos** frente a `BUILTIN_REF` y entre motores, en 32 entradas sintéticas y 500 imágenes de Wake Vision cada una. La exactitud top-1 sobre las 500 imágenes es idéntica en los tres motores y coincide con `BUILTIN_REF`:
+
+| Modelo | Top-1 | IC de Wilson 95 % |
+|---|---|---|
+| colabnas-k2-c3 | 71,80 % | 67,70–75,57 % |
+| wv-anas-benalla | 83,40 % | 79,89–86,40 % |
+| wv-benx13 | 82,00 % | 78,39–85,12 % |
+
+### 6.2 Latencia (`ciclos_motor`, mediana sin la invocación fría, arranque 1)
+
+Las dispersiones están entre el 0,05 % y el 1,87 %, todas por debajo del 2 %.
+
+| Modelo | TFLM + ESP-NN | Rust equivalente | Rust optimizado v1 | Equivalente / TFLM | Optimizado / TFLM |
+|---|---|---|---|---|---|
+| colabnas-k2-c3 | 943 432 (3,93 ms) | 12 988 280 | 4 911 837 | 13,8 | **5,2** |
+| wv-anas-benalla | 4 421 690 (18,4 ms) | 219 507 328 | 24 951 000 | 49,6 | **5,6** |
+| wv-benx13 | 7 237 321 (30,2 ms) | 84 622 531 | 13 511 290 | 11,7 | **1,9** |
+
+**Contraste con la predicción PT3.0 (`164d1e7`):**
+
+- **TFLM:** se cumplen los 3 intervalos.
+- **Equivalente:** se cumplen anas y benx13. **colabnas se refuta por poco:** 12,99 M frente a un máximo de 12,9 M.
+- **Optimizado:** **los 3 se refutan.** Es entre 2 y 10 veces más lento de lo previsto.
+
+**Atribución por operador** (modo `inspeccion`, `por_paso.csv`):
+
+- **Lo que sí mejora:** SOFTMAX (107 k → 0,6 k ciclos, gracias a la tabla de la O1), FULLY_CONNECTED (×0,36–0,40) y MEAN (×0,69–0,88).
+- **Lo que hunde a la v1:**
+    - las **CONV y DW con PIE**, entre 5 y 6 veces más lentas que ESP-NN en colabnas y anas;
+    - la CONV de entrada con C_in = 3 de colabnas: 0,42 M → 3,46 M;
+    - el PAD+DW fusionado de benx13: 4,33 M, frente a 1,74 M de PAD+DW en TFLM.
+
+### 6.3 Memoria y flash
+
+| Modelo | Arena TFLM (B) | Arena equivalente | Arena optimizada | Pila TFLM (B) | Pila equivalente | Pila optimizada |
+|---|---|---|---|---|---|---|
+| colabnas-k2-c3 | 18 188 | 15 008 | 15 008 | 2 544 | 752 | 1 040 |
+| wv-anas-benalla | 53 484 | 30 016 | 34 672 | 2 848 | 688 | 992 |
+| wv-benx13 | 107 612 | 45 072 | 29 536 | 2 832 | 688 | 992 |
+
+- **Los motores Rust usan menos arena** (entre −17 % y −73 %) **y menos pila**, entre 2,5 y 4 veces menos, porque el planificador AOT conoce el grafo en compilación.
+- **Flash:** el equivalente añade +142 620 B (B2 − B1) y el optimizado +151 220 B más (B3 − B2). Ninguno añade DRAM estática, porque la arena es compartida.
+
+### 6.4 Conclusión provisional
+
+- **Lo que se demuestra:** Rust puede reproducir **bit a bit** la inferencia INT8 de TFLM + ESP-NN en el ESP32-S3, con menos memoria.
+- **Lo que se refuta:** con la v1 del optimizado, Rust **no** es más rápido que ESP-NN; es entre 1,9 y 5,6 veces más lento.
+- **El motivo está medido:** los kernels de convolución con PIE de la v1 son poco eficientes. No usan las cargas fusionadas, copian filas y tienen poco paralelismo en la convolución de entrada.
+- **Siguiente paso:** una **v2** que ataca exactamente esos bucles, con su predicción registrada antes de medir. Se medirá con el mismo protocolo, y la v1 se conserva como resultado.
+
 ## Registro de la noche
 
 | Hora UTC | Evento |
@@ -162,3 +222,9 @@ Se necesitan dos arranques para comprobar que no hay efectos de un solo arranque
 | ~05:08 | Autoprueba PIE: 6000 casos, 0 fallos, `resultado=OK` |
 | 05:08 | Flasheo de B3, hash verificado |
 | 05:09 | Arranque 1 del arnés de la Fase III: conectado, tramas reales en curso |
+| 05:25 aprox. | El arranque 1 se interrumpe al cerrarse la sesión. Iba al 83 % (4315 inferencias) y no había escrito resultados. Se conserva fuera del repositorio |
+| 14:14-14:16 | La placa queda en modo descarga (`boot:0x0`) y no responde a HOLA. Se recupera con `esptool --after watchdog_reset` |
+| 14:17-14:34 | Arranque 1 completo, en un proceso desacoplado de la sesión: 9/9 medidos |
+| 14:34-14:52 | Arranque 2 completo: 9/9 medidos, medianas iguales al arranque 1 con diferencia inferior al 0,01 % |
+| 14:52-14:55 | Restauración de `941c0775…`. La relectura de 16 MB da el mismo SHA y el LAB responde a HOLA (`neuroyams-lab-fw-idf 0.2.0`, `805ee9a8e59c`) |
+
