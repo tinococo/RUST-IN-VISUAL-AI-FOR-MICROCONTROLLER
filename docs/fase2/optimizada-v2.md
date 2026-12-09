@@ -217,3 +217,77 @@ Instrucciones nuevas que valida:
 - la secuencia escalar `addx4`/`mulsh`/`addx2`/`ssr`/`sra` de los dos bucles `asm!` de recuantización.
 
 Criterio: `casos_con_fallo = 0` y `omitidos = 0` con PIE, y la huella de PIE igual a la del modelo en la placa y a la del host.
+
+### 3.5 Contraste estático con el presupuesto de la predicción [P]
+
+Recuento de instrucciones en el ELF de B3-v2, hecho **después** de registrar la predicción y sin modificarla:
+
+| Región | Presupuesto (§2) | Código emitido |
+|---|---:|---:|
+| `conv_accx`: un canal de salida (MAC + recuantización + `s8i` + bucle) | `nv + 22` | `nv + 22` (`zero.accx`, `vld`, `nv` MAC, 4 `l32i`, `rur`, 8 de cálculo, 2 de clamp, `s8i` y 4 de bucle) |
+| `dw_anillo`: una fila del núcleo | `2·kw + 6` | `2·kw + 6` |
+| `dw_anillo`: recuantización por salida (`recuantizar_lote`) | 18 | **21** (con el compilador, antes del `asm!`, eran 27) |
+
+La recuantización del DW supera el presupuesto en 3 instrucciones por salida. El presupuesto de las demás regiones (control por píxel, desempaquetado y copias) no se ha recontado.
+
+## 4. Builds y comandos exactos
+
+El código generado y los builds viven fuera del repositorio:
+
+- código AOT: `D:\nyb\aot-v2`;
+- B3-v2: `D:\nyb\b3v2`, con la biblioteca Rust en `D:\nyb\b3v2-rust`;
+- autoprueba: `D:\nyb\autoprueba-v2`.
+
+```powershell
+# Código AOT v2 (lo regenera también compilar.ps1; es determinista: mismos SHA-256 en dos ejecuciones)
+D:\investigacion\NEUROYAMS-LAB\.tflite-venv\Scripts\python.exe -I scripts\fase2\generar_aot.py `
+    --lab D:\investigacion\NEUROYAMS-LAB --contratos lab\modelos --variante ambas --salida D:\nyb\aot-v2
+
+# Build B3-v2 (TFLM + ESP-NN, rust-equivalente y rust-optimizado v2 en el mismo binario)
+cd D:\investigacion\NEUROYAMS-LAB\CLAUDE1-FASE2-V2\firmware\neuroyams-lab-fw\idf
+.\herramientas\compilar.ps1 -Build D:\nyb\b3v2 -Variante B3 -NyAotDir D:\nyb\aot-v2
+
+# Autoprueba PIE v2 (bare metal; incluye también la de la v1)
+cd D:\investigacion\NEUROYAMS-LAB\CLAUDE1-FASE2-V2\firmware\neuroyams-autoprueba-pie
+$env:CARGO_TARGET_DIR = 'D:\nyb\autoprueba-v2'; cargo +esp build --release
+```
+
+| Artefacto | Ruta | SHA-256 |
+|---|---|---|
+| ELF de B3-v2 | `D:\nyb\b3v2\neuroyams_lab_fw_idf.elf` | `19599061a02b3286d5645bcfc801c6e7c0add835dcc2b45899527957270bd458` |
+| App de B3-v2 | `D:\nyb\b3v2\neuroyams_lab_fw_idf.bin` | `2f8379b3a09671b79d3954cc736da41603a5b4d761202ebd8d1c106742e812d6` |
+| ELF de la autoprueba v2 | `D:\nyb\autoprueba-v2\xtensa-esp32s3-none-elf\release\neuroyams-autoprueba-pie` | `ff75dec15130f00a2124a8380802066697114a2d8b3c5e72df7e8874fb2e497e` |
+
+Diferencias de tamaño de B3-v2 frente al B3 v1 medido (`results/fase2/v2/tamanos-b3v2.json`):
+
+- `.flash.text`: +1236 B;
+- `.flash.rodata`: +18 624 B. Son los parámetros ACCX: 16 B por canal, en lugar de los 9 B por canal de M, RS y el sesgo;
+- DRAM (`.dram0.data` y `.dram0.bss`) e IRAM: sin cambios;
+- arena: la misma.
+
+`IDENTIDAD.componentes` anuncia `rust_optimizado_version = 2.0.0`. El motor se sigue llamando `rust-optimizado`.
+
+**Para 1chan (placa, COM12).** El orden es el mismo de la Fase III de la v1:
+
+1. respaldo;
+2. autoprueba;
+3. B3-v2;
+4. arnés en dos arranques;
+5. restauración.
+
+```text
+espflash flash --chip esp32s3 --port COM12 D:\nyb\autoprueba-v2\xtensa-esp32s3-none-elf\release\neuroyams-autoprueba-pie
+#   criterio: results/fase2/v2/autoprueba-esperado-host.json (v1 y v2), línea final resultado=OK
+cd D:\nyb\b3v2; python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+<lab-venv>\python scripts\fase2\arnes_fase3.py --puerto COM12 --arranque 1 --fixtures-wv <fixtures-wv> --salida results\fase3\<fecha>-v2-arranque1
+```
+
+La comparación con la predicción se hace contra `results/fase2/prediccion-fase3-v2.json` (`ciclos_motor` de `rust-optimizado`).
+
+## 5. Lo que no está demostrado
+
+- **La semántica de PIE en ejecución** de las instrucciones nuevas: ventanas `ee.ld.128.usar.ip` + `ee.src.q`, ACCX (`ee.vmulas.s8.accx[.ld.ip]`, `rur.accx_0`), `ee.vmulas.s8.qacc.ld.xp`, y `ssr`/`sra` dentro de `asm!`. Se tomó de ESP-NN y el host solo prueba el modelo portable. Lo decide la autoprueba en la placa. Sin ella no se debe ejecutar la Fase III de la v2.
+- **La latencia entre el último `ee.vmulas.s8.accx` y `rur.accx_0`:** hay cuatro cargas escalares en medio (ESP-NN pone dos `nop`). Si el hardware necesitara más, la autoprueba lo detectaría como discrepancia.
+- **SAR dentro de `asm!`:** el bloque modifica SAR sin declararlo, como hace ESP-NN en C. LLVM pone `ssr` inmediatamente antes de cada desplazamiento variable, pero no está demostrado que nunca reutilice un SAR anterior a través del bloque.
+- **Ciclos:** la PT3.0-bis es una predicción. La recuantización del DW tiene 3 instrucciones más por salida que el presupuesto (§3.5), y las demás regiones no se han recontado.
+- **mkdocs:** la documentación compila con `python -m mkdocs build --strict` en un entorno aislado (`D:\nyb\venv-docs`, `requirements-docs.txt`).

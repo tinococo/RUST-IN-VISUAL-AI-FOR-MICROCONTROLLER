@@ -3,7 +3,7 @@
  "compilacion": "ok",
  "crates": {
   "libneuroyams_kernels.rlib": {
-   "instrucciones_en_text": 15416,
+   "instrucciones_en_text": 15419,
    "rutinas_prohibidas": [],
    "mnemonicos_fp": [],
    "instrucciones_pie_en_text": 314,
@@ -15,7 +15,7 @@
    }
   },
   "libneuroyams_modelos_aot.rlib": {
-   "instrucciones_en_text": 11493,
+   "instrucciones_en_text": 11496,
    "rutinas_prohibidas": [],
    "mnemonicos_fp": [],
    "instrucciones_pie_en_text": 306,
