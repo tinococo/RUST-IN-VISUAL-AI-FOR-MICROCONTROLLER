@@ -136,7 +136,7 @@ impl<'a> Tomador<'a> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Fallo {
     pub caso: u32,
-    /// 0 = CONV, 1 = DEPTHWISE.
+    /// 0 = CONV, 1 = DEPTHWISE (v1); 2 = `conv_accx`, 3 = `dw_anillo` (v2).
     pub kernel: u8,
     pub indice: u32,
     pub esperado: i8,
@@ -341,4 +341,165 @@ fn caso_dw<C: Carriles>(c: &mut C, rng: &mut Rng, t: &mut Tomador, caso: u32, in
 #[cfg(all(feature = "pie", target_arch = "xtensa"))]
 pub fn ejecutar_pie(semilla: u64, casos: u32, trabajo: &mut [u8]) -> Informe {
     ejecutar(&mut super::carriles::Pie, semilla, casos, trabajo)
+}
+
+// ------------------------------------------------------------------------------------------------
+// v2: conv_accx y dw_anillo
+// ------------------------------------------------------------------------------------------------
+
+/// Parámetros por canal del dominio de la recuantización ACCX: `rs ∈ [1, 21]` (con los extremos) y sesgo en
+/// `±2^20`, para que `|acc + b'| < 2^29`.
+fn parametros_canal_v2(rng: &mut Rng, n: usize, mult: &mut [i32], shift: &mut [i8], b: &mut [i32]) {
+    for k in 0..n {
+        mult[k] = match rng.bajo(8) {
+            0 => 1 << 30,
+            1 => i32::MAX,
+            _ => rng.rango(1 << 30, i32::MAX as i64) as i32,
+        };
+        let rs = match rng.bajo(10) {
+            0 => 1,
+            1 => 21,
+            _ => rng.rango(2, 16),
+        };
+        shift[k] = -(rs as i8);
+        b[k] = rng.rango(-(1 << 20), 1 << 20) as i32;
+    }
+}
+
+/// Ejecuta `casos` casos v2 (la mitad `conv_accx`, la mitad `dw_anillo`) con la semilla dada. En el informe,
+/// `casos_conv` cuenta los de `conv_accx` y `casos_dw` los de `dw_anillo`.
+pub fn ejecutar_v2<A: super::accx::Accx, C: super::dw_anillo::MacAnillo>(
+    a: &mut A, c: &mut C, semilla: u64, casos: u32, trabajo: &mut [u8],
+) -> Informe {
+    let mut inf = Informe { semilla, huella: 0x811C_9DC5, ..Default::default() };
+    let mut rng = Rng(semilla ^ 0x5632_5632);
+    for caso in 0..casos {
+        let mut t = Tomador { resto: &mut *trabajo };
+        let r = if caso % 2 == 1 {
+            caso_dw_anillo(c, &mut rng, &mut t, caso, &mut inf)
+        } else {
+            caso_conv_accx(a, &mut rng, &mut t, caso, &mut inf)
+        };
+        if r.is_none() {
+            inf.omitidos += 1;
+        }
+    }
+    inf
+}
+
+fn caso_conv_accx<A: super::accx::Accx>(a: &mut A, rng: &mut Rng, t: &mut Tomador, caso: u32, inf: &mut Informe) -> Option<()> {
+    use super::accx::NV_MAX;
+    use super::conv_accx::{self, ConvAccx};
+    // Forma con nv = kh·⌈kw·cin/16⌉ <= 6.
+    let (k, cin) = loop {
+        let k = rng.elegir(&[1usize, 1, 1, 3, 3, 5]);
+        let cin = rng.elegir(&[1usize, 2, 3, 4, 6, 8, 12, 16, 24, 32, 36, 48, 64, 96]);
+        if k * (k * cin).div_ceil(16) <= NV_MAX {
+            break (k, cin);
+        }
+    };
+    let s = rng.elegir(&[1usize, 1, 2]);
+    let cout = rng.rango(1, 40) as usize;
+    let (h, pt, _, ho) = dims(rng, k, s);
+    let (w, pl, _, wo) = dims(rng, k, s);
+    let terminos = k * k * cin;
+    let fe = Forma { n: 1, h: h as u16, w: w as u16, c: cin as u16 };
+    let fs = Forma { n: 1, h: ho as u16, w: wo as u16, c: cout as u16 };
+    // Entrada a veces desalineada (ejercita el búfer de la pila del modo directo).
+    let desal = if rng.bajo(4) == 0 { rng.rango(1, 15) as usize } else { 0 };
+    let xb = t.i8s(fe.len() + desal, 16)?;
+    let x = &mut xb[desal..];
+    let wr = t.i8s(cout * terminos, 4)?;
+    let nseg = (k * cin).div_ceil(16);
+    let wp = t.i8s(cout * k * nseg * 16, 16)?;
+    let (b, mult) = (t.i32s(cout)?, t.i32s(cout)?);
+    let pk = t.i32s(4 * cout)?;
+    let shift = t.i8s(cout, 1)?;
+    let (sr, so) = (t.i8s(fs.len(), 4)?, t.i8s(fs.len(), 4)?);
+    let modo_x = rng.bajo(6) as u8;
+    let modo_w = rng.bajo(6) as u8;
+    rellenar(rng, x, modo_x);
+    rellenar(rng, wr, modo_w);
+    parametros_canal_v2(rng, cout, mult, shift, b);
+    let zp_e = rng.rango(-128, 127) as i32;
+    let o_x = -zp_e;
+    let zp_s = rng.rango(-128, 127) as i32;
+    let act = activacion(rng);
+    let pr = Conv {
+        stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
+        off_entrada: o_x, off_salida: zp_s, act, mult, shift,
+    };
+    let fw = Forma { n: cout as u16, h: k as u16, w: k as u16, c: cin as u16 };
+    referencia::conv2d(&pr, fe, x, fw, wr, b, fs, sr);
+    conv_accx::empaquetar(wr, cout, k, k, cin, wp);
+    let bp = t.i32s(cout)?;
+    plegar_sesgo(b, wr, o_x, cout, terminos, terminos, 1, bp)?;
+    // SAFETY: vista de `pk` como `[[i32; 4]]` (misma disposición, alineación de i32).
+    let params = unsafe { core::slice::from_raw_parts_mut(pk.as_mut_ptr() as *mut [i32; 4], cout) };
+    for oc in 0..cout {
+        params[oc] = super::aritmetica::param_accx(bp[oc], mult[oc], (-shift[oc]) as u32, zp_s);
+    }
+    let po = ConvAccx { kernel: (k as u8, k as u8), stride: (s as u8, s as u8), pad: (pt as u8, pl as u8),
+                        off_entrada: o_x, act, params, pesos: wp };
+    let sc = t.i8s(conv_accx::bytes_scratch(&po, fe, fs), 16)?;
+    so.fill(0x55);
+    conv_accx::conv_accx(a, &po, fe, x, fs, so, sc);
+    inf.casos_conv += 1;
+    comparar(inf, caso, 2, sr, so);
+    Some(())
+}
+
+fn caso_dw_anillo<C: super::dw_anillo::MacAnillo>(c: &mut C, rng: &mut Rng, t: &mut Tomador, caso: u32, inf: &mut Informe) -> Option<()> {
+    use super::dw_anillo::{self, DwAnillo};
+    let k = rng.elegir(&[3usize, 3, 5, 5, 1, 2]);
+    let s = rng.elegir(&[1usize, 1, 2]);
+    let ch = rng.elegir(&[1usize, 3, 8, 12, 12, 16, 24, 24, 36, 36, 48, 64, 96, 128]);
+    let (h, pt, _, ho) = dims(rng, k, s);
+    let (w, pl, _, wo) = dims(rng, k, s);
+    let tomas = k * k;
+    let fe = Forma { n: 1, h: h as u16, w: w as u16, c: ch as u16 };
+    let fs = Forma { n: 1, h: ho as u16, w: wo as u16, c: ch as u16 };
+    let x = t.i8s(fe.len(), 16)?;
+    let wr = t.i8s(tomas * ch, 4)?;
+    let wp = t.i8s(tomas * ch.div_ceil(16) * 16, 16)?;
+    let (b, bp, mult) = (t.i32s(ch)?, t.i32s(ch)?, t.i32s(ch)?);
+    let pk = t.i32s(4 * ch)?;
+    let shift = t.i8s(ch, 1)?;
+    let (sr, so) = (t.i8s(fs.len(), 4)?, t.i8s(fs.len(), 4)?);
+    let modo_x = rng.bajo(6) as u8;
+    let modo_w = rng.bajo(6) as u8;
+    rellenar(rng, x, modo_x);
+    rellenar(rng, wr, modo_w);
+    parametros_canal_v2(rng, ch, mult, shift, b);
+    let zp_e = rng.rango(-128, 127) as i32;
+    let o_x = -zp_e;
+    let zp_s = rng.rango(-128, 127) as i32;
+    let act = activacion(rng);
+    let pr = Conv {
+        stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
+        off_entrada: o_x, off_salida: zp_s, act, mult, shift,
+    };
+    let fw = Forma { n: 1, h: k as u16, w: k as u16, c: ch as u16 };
+    referencia::depthwise(&pr, 1, fe, x, fw, wr, b, fs, sr);
+    dw_anillo::empaquetar_pesos(wr, tomas, ch, wp);
+    plegar_sesgo(b, wr, o_x, ch, tomas, 1, ch, bp)?;
+    // SAFETY: vista de `pk` como `[[i32; 4]]` (misma disposición, alineación de i32).
+    let params = unsafe { core::slice::from_raw_parts_mut(pk.as_mut_ptr() as *mut [i32; 4], ch) };
+    for k2 in 0..ch {
+        params[k2] = super::aritmetica::param_accx(bp[k2], mult[k2], (-shift[k2]) as u32, zp_s);
+    }
+    let po = DwAnillo { kernel: (k as u8, k as u8), stride: (s as u8, s as u8), pad: (pt as u8, pl as u8),
+                        off_entrada: o_x, act, params, pesos: wp };
+    let sc = t.i8s(dw_anillo::bytes_scratch(&po, fe, fs), 16)?;
+    so.fill(0x55);
+    dw_anillo::dw_anillo(c, &po, fe, x, fs, so, sc);
+    inf.casos_dw += 1;
+    comparar(inf, caso, 3, sr, so);
+    Some(())
+}
+
+/// Autoprueba v2 con PIE (punto de entrada no genérico para el firmware).
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+pub fn ejecutar_pie_v2(semilla: u64, casos: u32, trabajo: &mut [u8]) -> Informe {
+    ejecutar_v2(&mut super::accx::Pie, &mut super::carriles::Pie, semilla, casos, trabajo)
 }

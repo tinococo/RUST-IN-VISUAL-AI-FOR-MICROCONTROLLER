@@ -1,5 +1,11 @@
 //! Autoprueba en la placa de los kernels PIE de la variante optimizada (PT3.4, diseño §10).
 //!
+//! **v2** (`docs/fase2/optimizada-v2.md`): además de los kernels de la v1 (`conv` y `dw`, líneas
+//! `NY-AUTOPRUEBA-PIE`, con las mismas huellas que en la placa el 2026-12-09), ejecuta los kernels nuevos
+//! `conv_accx` (ACCX, ventanas no alineadas `ee.ld.128.usar.ip` + `ee.src.q`, `rur.accx_0`) y `dw_anillo`
+//! (`ee.vmulas.s8.qacc.ld.xp`), líneas `NY-AUTOPRUEBA-PIE-V2`. Huellas esperadas del host en
+//! `results/fase2/v2/autoprueba-esperado-host.json`.
+//!
 //! Ejecuta `neuroyams_kernels::optimizado::autoprueba` con los carriles PIE (`asm!` con `ee.*`) y, como control,
 //! con el modelo portable de carriles en la misma placa. Para cada semilla imprime una línea
 //! `NY-AUTOPRUEBA-PIE ...` con los casos, los bytes comparados, los casos con fallo y la huella FNV-1a de todas
@@ -17,6 +23,7 @@ use esp_backtrace as _;
 use esp_hal::clock::CpuClock;
 use esp_hal::main;
 use esp_println::println;
+use neuroyams_kernels::optimizado::accx;
 use neuroyams_kernels::optimizado::autoprueba::{self, Informe};
 use neuroyams_kernels::optimizado::carriles::Modelo;
 
@@ -52,15 +59,23 @@ fn habilitar_pie() -> u32 {
 }
 
 fn imprimir(motor: &str, inf: &Informe) {
+    imprimir_con("NY-AUTOPRUEBA-PIE", "conv", "dw", motor, inf)
+}
+
+fn imprimir_v2(motor: &str, inf: &Informe) {
+    imprimir_con("NY-AUTOPRUEBA-PIE-V2", "conv_accx", "dw_anillo", motor, inf)
+}
+
+fn imprimir_con(etiqueta: &str, k0: &str, k1: &str, motor: &str, inf: &Informe) {
     let (caso, kernel, indice, esperado, obtenido) = match inf.primer_fallo {
         Some(f) => (f.caso as i64, f.kernel as i64, f.indice as i64, f.esperado as i64, f.obtenido as i64),
         None => (-1, -1, -1, 0, 0),
     };
     println!(
-        "NY-AUTOPRUEBA-PIE motor={} semilla={} conv={} dw={} omitidos={} bytes={} casos_con_fallo={} huella={:08x} \
+        "{} motor={} semilla={} {}={} {}={} omitidos={} bytes={} casos_con_fallo={} huella={:08x} \
          primer_fallo=caso:{},kernel:{},indice:{},esperado:{},obtenido:{}",
-        motor, inf.semilla, inf.casos_conv, inf.casos_dw, inf.omitidos, inf.bytes_comparados, inf.casos_con_fallo,
-        inf.huella, caso, kernel, indice, esperado, obtenido
+        etiqueta, motor, inf.semilla, k0, inf.casos_conv, k1, inf.casos_dw, inf.omitidos, inf.bytes_comparados,
+        inf.casos_con_fallo, inf.huella, caso, kernel, indice, esperado, obtenido
     );
 }
 
@@ -71,8 +86,8 @@ fn main() -> ! {
     // Margen para abrir la captura serie después del reinicio.
     retardo.delay_millis(3000);
     let cpenable_antes = habilitar_pie();
-    println!("NY-AUTOPRUEBA-PIE inicio version={} cpenable_antes={:#x} casos={} trabajo={}",
-             env!("CARGO_PKG_VERSION"), cpenable_antes, CASOS, BYTES_TRABAJO);
+    println!("NY-AUTOPRUEBA-PIE inicio version={} kernels={} cpenable_antes={:#x} casos={} trabajo={}",
+             env!("CARGO_PKG_VERSION"), neuroyams_kernels::optimizado::VERSION, cpenable_antes, CASOS, BYTES_TRABAJO);
     // SAFETY: único acceso al búfer estático, desde la única tarea del programa.
     let trabajo: &mut [u8] = unsafe { &mut (*core::ptr::addr_of_mut!(TRABAJO)).0 };
     let mut ok = true;
@@ -86,6 +101,17 @@ fn main() -> ! {
             && pie.omitidos == 0;
         informes[i] = (pie, modelo);
     }
+    // v2: conv_accx y dw_anillo.
+    let mut informes_v2 = [(Informe::default(), Informe::default()); SEMILLAS.len()];
+    for (i, &s) in SEMILLAS.iter().enumerate() {
+        let pie = autoprueba::ejecutar_pie_v2(s, CASOS, trabajo);
+        imprimir_v2("pie", &pie);
+        let modelo = autoprueba::ejecutar_v2(&mut accx::Modelo::default(), &mut Modelo::default(), s, CASOS, trabajo);
+        imprimir_v2("modelo", &modelo);
+        ok &= pie.casos_con_fallo == 0 && modelo.casos_con_fallo == 0 && pie.huella == modelo.huella
+            && pie.omitidos == 0;
+        informes_v2[i] = (pie, modelo);
+    }
     println!("NY-AUTOPRUEBA-PIE resultado={}", if ok { "OK" } else { "FALLO" });
     // Repite el resumen para que una captura abierta tarde lo vea entero.
     let mut vuelta = 0u32;
@@ -96,6 +122,10 @@ fn main() -> ! {
         for (pie, modelo) in informes.iter() {
             imprimir("pie", pie);
             imprimir("modelo", modelo);
+        }
+        for (pie, modelo) in informes_v2.iter() {
+            imprimir_v2("pie", pie);
+            imprimir_v2("modelo", modelo);
         }
         println!("NY-AUTOPRUEBA-PIE resultado={}", if ok { "OK" } else { "FALLO" });
     }

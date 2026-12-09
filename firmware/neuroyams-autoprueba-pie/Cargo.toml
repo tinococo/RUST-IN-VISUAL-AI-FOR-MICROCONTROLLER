@@ -1,6 +1,6 @@
 [package]
 name = "neuroyams-autoprueba-pie"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Autoprueba en la placa (PT3.4): kernels PIE de la variante optimizada frente a la referencia"
 publish = false
