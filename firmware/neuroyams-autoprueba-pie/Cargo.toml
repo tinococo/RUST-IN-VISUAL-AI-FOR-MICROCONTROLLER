@@ -1,0 +1,32 @@
+[package]
+name = "neuroyams-autoprueba-pie"
+version = "0.1.0"
+edition = "2024"
+description = "Autoprueba en la placa (PT3.4): kernels PIE de la variante optimizada frente a la referencia"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+[[bin]]
+name = "neuroyams-autoprueba-pie"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+neuroyams-kernels = { path = "../neuroyams-kernels", features = ["pie"] }
+esp-hal = { version = "~1.2.2", features = ["esp32s3"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32s3"] }
+esp-backtrace = { version = "0.20.0", features = ["esp32s3", "panic-handler", "println"] }
+esp-println = { version = "0.18.0", features = ["esp32s3"] }
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = "fat"
+opt-level = 2
+panic = "abort"

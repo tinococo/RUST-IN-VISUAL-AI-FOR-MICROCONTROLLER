@@ -519,6 +519,13 @@ const COMPONENTES_PESOS_EQUIVALENTE: [&str; 3] = [
     "aot_wv-benx13_pesos",
 ];
 
+#[cfg(feature = "optimizado")]
+const COMPONENTES_PESOS_OPTIMIZADO: [&str; 3] = [
+    "aot_colabnas-k2-c3_pesos_optimizada",
+    "aot_wv-anas-benalla_pesos_optimizada",
+    "aot_wv-benx13_pesos_optimizada",
+];
+
 /// Registra los motores Rust y devuelve los componentes de procedencia para `IDENTIDAD`.
 #[cfg(feature = "equivalente")]
 fn registrar_motores_rust(motores: &mut Vec<Box<dyn Motor>>) -> Vec<(&'static str, String)> {
@@ -534,14 +541,16 @@ fn registrar_motores_rust(motores: &mut Vec<Box<dyn Motor>>) -> Vec<(&'static st
         extra.push((*k, hex(s)));
     }
     motores.push(Box::new(eq));
-    // Punto de registro del motor optimizado (lo implementa implementacion/fase2-optimizada): descomentar
-    // cuando `neuroyams_modelos_aot::{MODELOS_OPTIMIZADO, PESOS_OPTIMIZADO}` existan.
+    // Motor optimizado (PT3, rama implementacion/fase2-optimizada): kernels con carriles PIE (característica
+    // `pie` de neuroyams-modelos-aot, activada por `optimizado`).
     #[cfg(feature = "optimizado")]
     {
-        // let mut op = MotorAot::new("rust-optimizado", &neuroyams_modelos_aot::MODELOS_OPTIMIZADO, FuenteArenaIdf, sha_blob);
-        // for (k, s) in op.verificar_pesos(&neuroyams_modelos_aot::PESOS_OPTIMIZADO, &COMPONENTES_PESOS_OPTIMIZADO,
-        //                                  |w| plat().sha256(w)) { extra.push((*k, hex(s))); }
-        // motores.push(Box::new(op));
+        let mut op = MotorAot::new("rust-optimizado", &neuroyams_modelos_aot::MODELOS_OPTIMIZADO, FuenteArenaIdf, sha_blob);
+        for (k, s) in op.verificar_pesos(&neuroyams_modelos_aot::PESOS_OPTIMIZADO, &COMPONENTES_PESOS_OPTIMIZADO,
+                                         |w| plat().sha256(w)) {
+            extra.push((*k, hex(s)));
+        }
+        motores.push(Box::new(op));
     }
     extra
 }

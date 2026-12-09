@@ -15,9 +15,8 @@ crate-type = ["staticlib"]
 sin-tflm = []
 # Motor `rust-equivalente` (kernels de referencia, bit a bit igual a BUILTIN_REF). Requiere NY_AOT_DIR.
 equivalente = ["dep:neuroyams-lab-motor-aot", "dep:neuroyams-modelos-aot"]
-# Motor `rust-optimizado`: punto de registro preparado; lo completa la rama implementacion/fase2-optimizada
-# (necesita `MODELOS_OPTIMIZADO` en neuroyams-modelos-aot). Hoy activarlo falla a propósito.
-optimizado = ["equivalente", "neuroyams-modelos-aot/optimizado"]
+# Motor `rust-optimizado` (PT3): kernels optimizados con carriles PIE del ESP32-S3 (`asm!` con `ee.*`).
+optimizado = ["equivalente", "neuroyams-modelos-aot/pie"]
 
 [dependencies]
 neuroyams-lab-nucleo = { path = "../../nucleo" }

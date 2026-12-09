@@ -400,7 +400,7 @@ def generar_optimizada(a, version, sha256_bytes):
     w("")
     snake = ident.replace("-", "_")
     w(f"#[cfg_attr(target_arch = \"xtensa\", unsafe(link_section = \".rodata.ny_aot_opt.{snake}\"))]")
-    w(f"static PESOS: Alineado16<[u8; {len(pesos)}]> = "
+    w(f"pub static PESOS: Alineado16<[u8; {len(pesos)}]> = "
       f"Alineado16(*include_bytes!(concat!(env!(\"NY_AOT_DIR\"), \"/{ident}/pesos-optimizada.bin\")));")
     w("")
     w("#[allow(dead_code)]")

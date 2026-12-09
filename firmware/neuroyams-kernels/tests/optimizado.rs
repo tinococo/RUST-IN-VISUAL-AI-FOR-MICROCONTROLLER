@@ -269,3 +269,18 @@ fn autoprueba_con_modelo_de_carriles() {
     }
     assert_eq!(total, 6000);
 }
+
+/// Huellas esperadas de la autoprueba de la placa (`firmware/neuroyams-autoprueba-pie`): mismas semillas, casos y
+/// búfer de 160 KiB. La placa debe imprimir las mismas huellas con PIE y con el modelo.
+#[test]
+fn autoprueba_huellas_esperadas_en_la_placa() {
+    let mut trabajo = vec![0u128; 160 * 1024 / 16];
+    // SAFETY de prueba: vista en bytes alineada a 16.
+    let t = unsafe { core::slice::from_raw_parts_mut(trabajo.as_mut_ptr() as *mut u8, 160 * 1024) };
+    for semilla in [1u64, 2, 3, 0xC0FFEE] {
+        let inf = autoprueba::ejecutar(&mut Modelo::default(), semilla, 1500, t);
+        assert_eq!((inf.casos_con_fallo, inf.omitidos), (0, 0), "{inf:?}");
+        println!("NY-AUTOPRUEBA-HOST semilla={} conv={} dw={} omitidos={} bytes={} casos_con_fallo={} huella={:08x}",
+                 inf.semilla, inf.casos_conv, inf.casos_dw, inf.omitidos, inf.bytes_comparados, inf.casos_con_fallo, inf.huella);
+    }
+}
