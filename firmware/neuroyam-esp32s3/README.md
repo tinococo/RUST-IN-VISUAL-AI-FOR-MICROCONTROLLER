@@ -8,7 +8,7 @@ Proyecto Rust `no_std` para el ESP32-S3 (módulo WROOM-1 octal PSRAM) importado 
 | --- | --- | --- |
 | `NEUROYAM` | `src/bin/main.rs` | Diagnóstico inicial: heap interno, PSRAM, prueba de memoria de 1 MiB y bucle «Hello world!». |
 | `vision` | `src/bin/vision.rs` | Humo del control lineal de BloodMNIST: 8 fixtures, imprime `SMOKE_TEST=PASS/FAIL`. |
-| `vision_bench` | `src/bin/vision_bench.rs` | Benchmark del mismo modelo: imprime `BENCH,...` y `BENCH_TEST=PASS` (ver `results/esp32s3-vision-benchmark-2026-11-29.txt`). Es el firmware que tenía la placa al 2026-12-06. |
+| `vision_bench` | `src/bin/vision_bench.rs` | Benchmark del mismo modelo: imprime `BENCH,...` y `BENCH_TEST=PASS` (ver `results/neuroyams-lab/2026-11-29-vision-control/esp32s3-vision-benchmark-2026-11-29.txt`). Es el firmware que tenía la placa al 2026-12-06. |
 
 `src/vision_smoke.rs` carga `generated/model.tflite` con la macro `#[model]` de MicroFlow (`microflow-rs`, fijado por `rev` en `Cargo.toml`) y compara con la referencia INT8 de TFLite.
 

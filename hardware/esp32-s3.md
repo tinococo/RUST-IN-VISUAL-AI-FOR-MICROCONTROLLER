@@ -25,4 +25,4 @@ El heap interno es únicamente la región registrada en el allocator, no toda la
 
 El diagnóstico utilizó un vector de bytes asignado dinámicamente y un patrón repetitivo. Como supera la capacidad del heap interno completo, la asignación exitosa constituye evidencia de memoria externa utilizable con esta configuración; no constituye un stress test de toda la memoria ni un benchmark de su ancho de banda.
 
-Consulta la [transcripción del diagnóstico](../results/esp32s3-bringup-2026-11-28.txt), las [mediciones](../results/esp32s3-bringup-2026-11-28.csv) y la [guía de configuración](../firmware/README.md). No se han medido inferencia de IA, latencia, potencia ni accuracy.
+Consulta la [transcripción del diagnóstico](../results/neuroyams-lab/2026-11-28-bringup/esp32s3-bringup-2026-11-28.txt), las [mediciones](../results/neuroyams-lab/2026-11-28-bringup/esp32s3-bringup-2026-11-28.csv) y la [guía de configuración](../firmware/README.md). No se han medido inferencia de IA, latencia, potencia ni accuracy.
