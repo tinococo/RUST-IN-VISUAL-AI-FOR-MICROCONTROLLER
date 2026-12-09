@@ -1,0 +1,115 @@
+paso,operador,nombre,entradas,salidas,forma_salida,atributos,MAC
+1,Conv,Conv_0,input;678;679,424,"[1, 112, 112, 16]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [2, 2]}",5419008
+2,Conv,Conv_2,424;681;682,427,"[1, 112, 112, 16]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 16, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+3,Conv,Conv_4,427;684;685,430,"[1, 112, 112, 16]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3211264
+4,Conv,Conv_6,430;687;688,433,"[1, 56, 56, 16]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 16, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [2, 2]}",451584
+5,Conv,Conv_8,433;690;691,436,"[1, 56, 56, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1605632
+6,Conv,Conv_10,436;693;694,439,"[1, 56, 56, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 32, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [1, 1]}",903168
+7,Conv,Conv_12,439;696;697,442,"[1, 56, 56, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3211264
+8,Conv,Conv_14,442;699;700,445,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 32, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [2, 2]}",225792
+9,Conv,Conv_16,445;702;703,448,"[1, 28, 28, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1204224
+10,Conv,Conv_18,448;705;706,451,"[1, 28, 28, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 48, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [1, 1]}",338688
+11,Conv,Conv_20,451;708;709,454,"[1, 28, 28, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+12,Conv,Conv_22,454;backbone.blocks5.0.depthwise_conv.conv.weight;backbone.blocks5.0.depthwise_conv.conv.bias,456,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 48, ""kernel_shape"": [3, 3], ""pads"": [1, 1, 1, 1], ""quant_type"": ""S8"", ""strides"": [2, 2]}",84672
+13,Conv,Conv_66,454;735;736,509,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1204224
+14,Conv,Conv_24,456;711;712,459,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",903168
+15,Conv,Conv_26,459;backbone.blocks5.1.depthwise_conv.conv.weight;backbone.blocks5.1.depthwise_conv.conv.bias,461,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",470400
+16,Conv,Conv_28,461;714;715,464,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+17,Conv,Conv_30,464;backbone.blocks5.2.depthwise_conv.conv.weight;backbone.blocks5.2.depthwise_conv.conv.bias,466,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",470400
+18,Conv,Conv_32,466;717;718,469,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+19,Conv,Conv_34,469;backbone.blocks5.3.depthwise_conv.conv.weight;backbone.blocks5.3.depthwise_conv.conv.bias,471,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",470400
+20,Conv,Conv_36,471;720;721,474,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+21,Conv,Conv_38,474;backbone.blocks5.4.depthwise_conv.conv.weight;backbone.blocks5.4.depthwise_conv.conv.bias,476,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",470400
+22,Conv,Conv_40,476;723;724,479,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+23,Conv,Conv_42,479;backbone.blocks5.5.depthwise_conv.conv.weight;backbone.blocks5.5.depthwise_conv.conv.bias,481,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",470400
+24,Conv,Conv_44,481;726;727,484,"[1, 14, 14, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1806336
+25,Conv,Conv_46,484;backbone.blocks6.0.depthwise_conv.conv.weight;backbone.blocks6.0.depthwise_conv.conv.bias,486,"[1, 7, 7, 96]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 96, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [2, 2]}",117600
+26,Conv,Conv_68,484;738;739,512,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",903168
+27,GlobalAveragePool,GlobalAveragePool_48,486,487,"[1, 1, 1, 96]","{""quant_type"": ""S8""}",
+28,Conv,Conv_49,487;backbone.blocks6.0.se.conv1.conv.weight;backbone.blocks6.0.se.conv1.conv.bias,489,"[1, 1, 1, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3072
+29,Conv,Conv_51,489;backbone.blocks6.0.se.conv2.conv.weight;backbone.blocks6.0.se.conv2.conv.bias,490,"[1, 1, 1, 96]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3072
+30,Sigmoid,Sigmoid_52,490,491,"[1, 1, 1, 96]","{""lut"": ""Sigmoid_lut_0"", ""quant_type"": ""S8""}",
+31,Mul,Mul_53,486;491,492,"[1, 7, 7, 96]","{""quant_type"": ""S8""}",
+32,Conv,Conv_54,492;729;730,495,"[1, 7, 7, 176]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",827904
+33,Conv,Conv_56,495;backbone.blocks6.1.depthwise_conv.conv.weight;backbone.blocks6.1.depthwise_conv.conv.bias,497,"[1, 7, 7, 176]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 176, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",215600
+34,GlobalAveragePool,GlobalAveragePool_58,497,498,"[1, 1, 1, 176]","{""quant_type"": ""S8""}",
+35,Conv,Conv_59,498;backbone.blocks6.1.se.conv1.conv.weight;backbone.blocks6.1.se.conv1.conv.bias,500,"[1, 1, 1, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",8448
+36,Conv,Conv_61,500;backbone.blocks6.1.se.conv2.conv.weight;backbone.blocks6.1.se.conv2.conv.bias,501,"[1, 1, 1, 176]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",8448
+37,Sigmoid,Sigmoid_62,501,502,"[1, 1, 1, 176]","{""lut"": ""Sigmoid_lut_1"", ""quant_type"": ""S8""}",
+38,Mul,Mul_63,497;502,503,"[1, 7, 7, 176]","{""quant_type"": ""S8""}",
+39,Conv,Conv_64,503;732;733,506,"[1, 7, 7, 176]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1517824
+40,Conv,Conv_70,506;741;742,515,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",689920
+41,Resize,Resize_72,515;;PPQ_Variable_0,520,"[1, 14, 14, 80]","{""coordinate_transformation_mode"": ""asymmetric"", ""cubic_coeff_a"": -0.75, ""mode"": ""nearest"", ""nearest_mode"": ""floor"", ""quant_type"": ""S8""}",
+42,Concat,Concat_73,520;512,521,"[1, 14, 14, 128]","{""axis"": 3, ""quant_type"": ""S8""}",
+43,Conv,Conv_74,521;744;745,524,"[1, 14, 14, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 128, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",627200
+44,Conv,Conv_76,524;747;748,527,"[1, 14, 14, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3211264
+45,Conv,Conv_78,527;750;751,530,"[1, 14, 14, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 128, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",627200
+46,Conv,Conv_80,530;753;754,533,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1204224
+47,Resize,Resize_82,533;;PPQ_Variable_1,538,"[1, 28, 28, 48]","{""coordinate_transformation_mode"": ""asymmetric"", ""cubic_coeff_a"": -0.75, ""mode"": ""nearest"", ""nearest_mode"": ""floor"", ""quant_type"": ""S8""}",
+48,Concat,Concat_83,538;509,539,"[1, 28, 28, 80]","{""axis"": 3, ""quant_type"": ""S8""}",
+49,Conv,Conv_84,539;756;757,542,"[1, 28, 28, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1568000
+50,Conv,Conv_86,542;759;760,545,"[1, 28, 28, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",5017600
+51,Conv,Conv_88,545;762;763,548,"[1, 28, 28, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1568000
+52,Conv,Conv_90,548;765;766,551,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",2007040
+53,Conv,Conv_92,551;768;769,554,"[1, 14, 14, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 32, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [2, 2]}",156800
+54,Conv,Conv_118,551;804;805,592,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 32, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",627200
+55,Conv,Conv_94,554;771;772,557,"[1, 14, 14, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",200704
+56,Conv,Conv_120,592;807;808,595,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",802816
+57,Concat,Concat_96,557;533,558,"[1, 14, 14, 80]","{""axis"": 3, ""quant_type"": ""S8""}",
+58,Conv,Conv_122,595;810;811,598,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 32, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",627200
+59,Conv,Conv_97,558;774;775,561,"[1, 14, 14, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",392000
+60,Conv,Conv_124,598;813;814,601,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",802816
+61,Conv,Conv_99,561;777;778,564,"[1, 14, 14, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1254400
+62,GlobalAveragePool,GlobalAveragePool_126,601,602,"[1, 1, 1, 32]","{""quant_type"": ""S8""}",
+63,Conv,Conv_135,601;819;820,614,"[1, 28, 28, 1]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",627200
+64,Conv,Conv_101,564;780;781,567,"[1, 14, 14, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",392000
+65,Conv,Conv_127,602;bbox_head.se.0.attention.fc.weight;bbox_head.se.0.attention.fc.bias,603,"[1, 1, 1, 32]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",1024
+66,Conv,Conv_137,614;822;823,821,"[1, 28, 28, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",784
+67,Conv,Conv_103,567;783;784,570,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",752640
+68,Sigmoid,Sigmoid_128,603,604,"[1, 1, 1, 32]","{""lut"": ""Sigmoid_lut_2"", ""quant_type"": ""S8""}",
+69,Sigmoid,Sigmoid_138,821,617,"[1, 28, 28, 1]","{""lut"": ""Sigmoid_lut_3"", ""quant_type"": ""S8""}",
+70,Conv,Conv_105,570;786;787,573,"[1, 7, 7, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 48, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [2, 2]}",58800
+71,Conv,Conv_140,570;825;826,621,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 48, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",235200
+72,Mul,Mul_129,601;604,605,"[1, 28, 28, 32]","{""quant_type"": ""S8""}",
+73,Conv,Conv_107,573;789;790,576,"[1, 7, 7, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",112896
+74,Conv,Conv_142,621;828;829,624,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",451584
+75,Conv,Conv_130,605;816;817,608,"[1, 28, 28, 32]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",802816
+76,Concat,Concat_109,576;515,577,"[1, 7, 7, 128]","{""axis"": 3, ""quant_type"": ""S8""}",
+77,Conv,Conv_144,624;831;832,627,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 48, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",235200
+78,Conv,Conv_132,608;bbox_head.pico_cls.0.weight;bbox_head.pico_cls.0.bias,609,"[1, 28, 28, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",25088
+79,Conv,Conv_133,608;bbox_head.pico_reg.0.weight;bbox_head.pico_reg.0.bias,bbox0,"[1, 28, 28, 32]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",802816
+80,Conv,Conv_110,577;792;793,580,"[1, 7, 7, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 128, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",156800
+81,Conv,Conv_146,627;834;835,630,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",451584
+82,Sigmoid,Sigmoid_134,609,611,"[1, 28, 28, 1]","{""lut"": ""Sigmoid_lut_4"", ""quant_type"": ""S8""}",
+83,Conv,Conv_112,580;795;796,583,"[1, 7, 7, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",802816
+84,GlobalAveragePool,GlobalAveragePool_148,630,631,"[1, 1, 1, 48]","{""quant_type"": ""S8""}",
+85,Conv,Conv_157,630;840;841,643,"[1, 14, 14, 1]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",235200
+86,Mul,Mul_139,611;617,score0,"[1, 28, 28, 1]","{""quant_type"": ""S8""}",
+87,Conv,Conv_114,583;798;799,586,"[1, 7, 7, 128]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 128, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",156800
+88,Conv,Conv_149,631;bbox_head.se.1.attention.fc.weight;bbox_head.se.1.attention.fc.bias,632,"[1, 1, 1, 48]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",2304
+89,Conv,Conv_159,643;843;844,842,"[1, 14, 14, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",196
+90,Conv,Conv_116,586;801;802,589,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",501760
+91,Sigmoid,Sigmoid_150,632,633,"[1, 1, 1, 48]","{""lut"": ""Sigmoid_lut_5"", ""quant_type"": ""S8""}",
+92,Sigmoid,Sigmoid_160,842,646,"[1, 14, 14, 1]","{""lut"": ""Sigmoid_lut_6"", ""quant_type"": ""S8""}",
+93,Conv,Conv_162,589;846;847,650,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",98000
+94,Mul,Mul_151,630;633,634,"[1, 14, 14, 48]","{""quant_type"": ""S8""}",
+95,Conv,Conv_164,650;849;850,653,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",313600
+96,Conv,Conv_152,634;837;838,637,"[1, 14, 14, 48]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",451584
+97,Conv,Conv_166,653;852;853,656,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 80, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",98000
+98,Conv,Conv_154,637;bbox_head.pico_cls.1.weight;bbox_head.pico_cls.1.bias,638,"[1, 14, 14, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",9408
+99,Conv,Conv_155,637;bbox_head.pico_reg.1.weight;bbox_head.pico_reg.1.bias,bbox1,"[1, 14, 14, 32]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",301056
+100,Conv,Conv_168,656;855;856,659,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",313600
+101,Sigmoid,Sigmoid_156,638,640,"[1, 14, 14, 1]","{""lut"": ""Sigmoid_lut_7"", ""quant_type"": ""S8""}",
+102,GlobalAveragePool,GlobalAveragePool_170,659,660,"[1, 1, 1, 80]","{""quant_type"": ""S8""}",
+103,Conv,Conv_179,659;861;862,672,"[1, 7, 7, 1]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [5, 5], ""pads"": [2, 2, 2, 2], ""quant_type"": ""S8"", ""strides"": [1, 1]}",98000
+104,Mul,Mul_161,640;646,score1,"[1, 14, 14, 1]","{""quant_type"": ""S8""}",
+105,Conv,Conv_171,660;bbox_head.se.2.attention.fc.weight;bbox_head.se.2.attention.fc.bias,661,"[1, 1, 1, 80]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",6400
+106,Conv,Conv_181,672;864;865,863,"[1, 7, 7, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",49
+107,Sigmoid,Sigmoid_172,661,662,"[1, 1, 1, 80]","{""lut"": ""Sigmoid_lut_8"", ""quant_type"": ""S8""}",
+108,Sigmoid,Sigmoid_182,863,675,"[1, 7, 7, 1]","{""lut"": ""Sigmoid_lut_9"", ""quant_type"": ""S8""}",
+109,Mul,Mul_173,659;662,663,"[1, 7, 7, 80]","{""quant_type"": ""S8""}",
+110,Conv,Conv_174,663;858;859,666,"[1, 7, 7, 80]","{""activation"": ""Relu"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",313600
+111,Conv,Conv_176,666;bbox_head.pico_cls.2.weight;bbox_head.pico_cls.2.bias,667,"[1, 7, 7, 1]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",3920
+112,Conv,Conv_177,666;bbox_head.pico_reg.2.weight;bbox_head.pico_reg.2.bias,bbox2,"[1, 7, 7, 32]","{""activation"": ""Linear"", ""dilations"": [1, 1], ""group"": 1, ""kernel_shape"": [1, 1], ""pads"": [0, 0, 0, 0], ""quant_type"": ""S8"", ""strides"": [1, 1]}",125440
+113,Sigmoid,Sigmoid_178,667,669,"[1, 7, 7, 1]","{""lut"": ""Sigmoid_lut_10"", ""quant_type"": ""S8""}",
+114,Mul,Mul_183,669;675,score2,"[1, 7, 7, 1]","{""quant_type"": ""S8""}",

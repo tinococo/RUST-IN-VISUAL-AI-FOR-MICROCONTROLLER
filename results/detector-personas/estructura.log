@@ -1,0 +1,6 @@
+2026-12-09 11:12:03.259025: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From D:\investigacion\NEUROYAMS-LAB\.tflite-venv\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+swift-yolo-person-192 89015040 301120 258048 258048 258048
+swift-yolo-nano-person-192 185776128 301120 258048 258048 258048
+tinyengine-detection 18296320 337024 307200 307200 307200
