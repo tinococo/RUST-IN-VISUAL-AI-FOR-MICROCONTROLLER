@@ -643,6 +643,42 @@ def generar(lab, contratos, ident, salida, fc_aritmetica="tflm"):
                 sha256_rs=man["codigo"]["sha256"])
 
 
+def generar_optimizada(lab, contratos, ident, salida, fc_aritmetica="tflm"):
+    """Variante optimizada (PT3): ver scripts/fase2/generar_aot_optimizada.py. No cambia la salida de la
+    equivalente (equivalente.rs y pesos-equivalente.bin quedan idénticos byte a byte)."""
+    import generar_aot_optimizada as gopt
+    contrato = cargar_contrato(contratos, ident)
+    a = analizar(ident, contrato, lab, fc_aritmetica)
+    pre = verificar_precondiciones(a)
+    try:
+        rs, pesos, parcial, cabeza, n_pasos = gopt.generar_optimizada(a, VERSION_GENERADOR, sha256_bytes)
+    except gopt.ErrorOpt as e:
+        raise ErrorGenerador(f"{ident} (optimizada): {e}")
+    destino = salida / ident
+    destino.mkdir(parents=True, exist_ok=True)
+    escribir(destino / "optimizada.rs", rs)
+    escribir(destino / "pesos-optimizada.bin", pesos)
+    script = Path(__file__).resolve()
+    script_opt = AQUI / "generar_aot_optimizada.py"
+    man = dict(
+        modelo=ident, variante="optimizada", nombre_dispositivo=contrato["nombre_dispositivo"],
+        tflite=dict(ruta=contrato["ruta"], sha256=a["sha256_tflite"], bytes=a["bytes_tflite"]),
+        pesos=parcial["pesos"], codigo=dict(archivo="optimizada.rs", sha256=sha256_bytes(rs.encode("utf-8"))),
+        generador=dict(nombre="scripts/fase2/generar_aot.py", version=VERSION_GENERADOR,
+                       sha256_script=sha256_bytes(script.read_bytes()),
+                       sha256_script_optimizada=sha256_bytes(script_opt.read_bytes()),
+                       commit_ultimo_cambio=git_ultimo_commit(script_opt)),
+        plan_memoria=parcial["plan_memoria"],
+        entrada=dict(tensor=a["tensor_entrada"], forma=a["forma_entrada"], tipo=a["tipo_entrada"],
+                     escala=a["escala_entrada"], zp=a["zp_entrada"]),
+        salida=dict(tensor=a["tensor_salida"], forma=a["forma_salida"], tipo=a["tipo_salida"],
+                    escala=a["escala_salida"], zp=a["zp_salida"]),
+        precondiciones_equivalente=pre, pasos=parcial["pasos"])
+    escribir(destino / "manifiesto-optimizada.json", json.dumps(man, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    return dict(modelo=ident, variante="optimizada", arena_bytes=cabeza, pasos=n_pasos,
+                sha256_pesos=parcial["pesos"]["sha256"], sha256_rs=man["codigo"]["sha256"])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lab", type=Path, default=Path("D:/investigacion/NEUROYAMS-LAB"))
@@ -654,14 +690,13 @@ def main():
                     help="producto s_in*s_w del multiplicador de FULLY_CONNECTED: double como TFLM (por defecto, "
                          "kernel_util.cc:484-495) o float32 como TFLite v2.15.1 (kernel_util.cc:329-336)")
     a = ap.parse_args()
-    if a.variante != "equivalente":
-        print("ERROR: la variante optimizada es del PT3 y aún no está implementada; use --variante equivalente",
-              file=sys.stderr)
-        return 2
     resumen = []
     try:
         for ident in [x.strip() for x in a.modelos.split(",") if x.strip()]:
-            resumen.append(generar(a.lab, a.contratos, ident, a.salida, a.fc_aritmetica))
+            if a.variante in ("equivalente", "ambas"):
+                resumen.append(generar(a.lab, a.contratos, ident, a.salida, a.fc_aritmetica))
+            if a.variante in ("optimizada", "ambas"):
+                resumen.append(generar_optimizada(a.lab, a.contratos, ident, a.salida, a.fc_aritmetica))
     except ErrorGenerador as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

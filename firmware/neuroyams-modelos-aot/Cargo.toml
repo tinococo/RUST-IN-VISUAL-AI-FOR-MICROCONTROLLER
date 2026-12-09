@@ -12,8 +12,10 @@ publish = false
 crate-type = ["rlib"]
 
 [features]
-# Variante optimizada (PT3): aún no existe `optimizada.rs`; activarla falla a propósito.
+# Variante optimizada (PT3): incluye `<NY_AOT_DIR>/<modelo>/optimizada.rs` y la tabla `MODELOS_OPTIMIZADO`.
 optimizado = []
+# Carriles PIE del ESP32-S3 en los kernels optimizados (solo tiene efecto en Xtensa).
+pie = ["optimizado", "neuroyams-kernels/pie"]
 
 [dependencies]
 neuroyams-kernels = { path = "../neuroyams-kernels" }

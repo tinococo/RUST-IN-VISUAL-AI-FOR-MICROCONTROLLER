@@ -137,7 +137,46 @@ pub static MODELOS_EQUIVALENTE: [EntradaModelo; 3] = [
     EntradaModelo { info: &wv_benx13::INFO, invocar: wv_benx13::invocar, invocar_perfil: wv_benx13::invocar_perfil },
 ];
 
-// Hueco de la variante optimizada: la rellenará el PT3 con `optimizada.rs` de cada modelo.
+// --- Variante optimizada (PT3) ---------------------------------------------------------------------
+
+/// Entrada, salida y scratch de un paso; los tres deben ser disjuntos (variante optimizada).
 #[cfg(feature = "optimizado")]
-compile_error!("la característica `optimizado` está pendiente del PT3: aún no existe `optimizada.rs`");
-// pub static MODELOS_OPTIMIZADO: [EntradaModelo; 3] = [...];
+pub(crate) fn tramos2s(arena: &mut [u8], e: Rango, s: Rango, sc: Rango) -> (&[u8], &mut [u8], &mut [u8]) {
+    comprobar_tramo(arena.len(), e);
+    comprobar_tramo(arena.len(), s);
+    comprobar_tramo(arena.len(), sc);
+    assert!(disjuntos(e, s) && disjuntos(e, sc) && disjuntos(s, sc), "entrada, salida y scratch se solapan");
+    let p = arena.as_mut_ptr();
+    // SAFETY: los tres tramos están dentro de `arena` y son disjuntos (comprobado arriba).
+    unsafe {
+        (
+            core::slice::from_raw_parts(p.add(e.ini as usize) as *const u8, e.len as usize),
+            core::slice::from_raw_parts_mut(p.add(s.ini as usize), s.len as usize),
+            core::slice::from_raw_parts_mut(p.add(sc.ini as usize), sc.len as usize),
+        )
+    }
+}
+
+/// colabnas-k2-c3, variante optimizada.
+#[cfg(feature = "optimizado")]
+pub mod colabnas_k2_c3_opt {
+    include!(concat!(env!("NY_AOT_DIR"), "/colabnas-k2-c3/optimizada.rs"));
+}
+/// wv-anas-benalla, variante optimizada.
+#[cfg(feature = "optimizado")]
+pub mod wv_anas_benalla_opt {
+    include!(concat!(env!("NY_AOT_DIR"), "/wv-anas-benalla/optimizada.rs"));
+}
+/// wv-benx13, variante optimizada.
+#[cfg(feature = "optimizado")]
+pub mod wv_benx13_opt {
+    include!(concat!(env!("NY_AOT_DIR"), "/wv-benx13/optimizada.rs"));
+}
+
+/// Variante optimizada: colabnas-k2-c3, wv-anas-benalla y wv-benx13, en ese orden.
+#[cfg(feature = "optimizado")]
+pub static MODELOS_OPTIMIZADO: [EntradaModelo; 3] = [
+    EntradaModelo { info: &colabnas_k2_c3_opt::INFO, invocar: colabnas_k2_c3_opt::invocar, invocar_perfil: colabnas_k2_c3_opt::invocar_perfil },
+    EntradaModelo { info: &wv_anas_benalla_opt::INFO, invocar: wv_anas_benalla_opt::invocar, invocar_perfil: wv_anas_benalla_opt::invocar_perfil },
+    EntradaModelo { info: &wv_benx13_opt::INFO, invocar: wv_benx13_opt::invocar, invocar_perfil: wv_benx13_opt::invocar_perfil },
+];

@@ -1,0 +1,28 @@
+{
+ "comando": "cargo +esp build --release --target xtensa-esp32s3-none-elf -Zbuild-std=core --features pie (CARGO_PROFILE_RELEASE_LTO=false para desensamblar las rlib)",
+ "compilacion": "ok",
+ "crates": {
+  "libneuroyams_kernels.rlib": {
+   "instrucciones_en_text": 9529,
+   "rutinas_prohibidas": [],
+   "mnemonicos_fp": [],
+   "instrucciones_pie_en_text": 21,
+   "funciones_con_pie": {
+    ".text._RINvNtNtCshHH8sQbHYWj_17neuroyams_kernels10optimizado2dw2dwNtNtB4_8carriles3PieEB6_": 8,
+    ".text._RINvNtNtCshHH8sQbHYWj_17neuroyams_kernels10optimizado4conv4convNtNtB4_8carriles3PieEB6_": 13
+   }
+  },
+  "libneuroyams_modelos_aot.rlib": {
+   "instrucciones_en_text": 11374,
+   "rutinas_prohibidas": [],
+   "mnemonicos_fp": [],
+   "instrucciones_pie_en_text": 21,
+   "funciones_con_pie": {
+    ".text._RINvNtNtCshHH8sQbHYWj_17neuroyams_kernels10optimizado2dw2dwNtNtB4_8carriles3PieECs9s3P6c8gr8x_21neuroyams_modelos_aot": 8,
+    ".text._RINvNtNtCshHH8sQbHYWj_17neuroyams_kernels10optimizado4conv4convNtNtB4_8carriles3PieECs9s3P6c8gr8x_21neuroyams_modelos_aot": 13
+   }
+  }
+ },
+ "resultado": "ok",
+ "fallos": []
+}
