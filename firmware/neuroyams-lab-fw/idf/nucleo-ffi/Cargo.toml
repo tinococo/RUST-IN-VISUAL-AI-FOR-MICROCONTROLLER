@@ -8,8 +8,20 @@ publish = false
 [lib]
 crate-type = ["staticlib"]
 
+[features]
+# Variantes de los builds diferenciales B0-B3 (diseño de la Fase II, §7.7):
+#   B0 = sin-tflm; B1 = (ninguna); B2 = equivalente; B3 = equivalente + optimizado.
+# `sin-tflm` quita el motor TFLM + ESP-NN y exige compilar el lado C con NY_CON_TFLM=OFF.
+sin-tflm = []
+# Motor `rust-equivalente` (kernels de referencia, bit a bit igual a BUILTIN_REF). Requiere NY_AOT_DIR.
+equivalente = ["dep:neuroyams-lab-motor-aot", "dep:neuroyams-modelos-aot"]
+# Motor `rust-optimizado` (PT3): kernels optimizados con carriles PIE del ESP32-S3 (`asm!` con `ee.*`).
+optimizado = ["equivalente", "neuroyams-modelos-aot/pie"]
+
 [dependencies]
 neuroyams-lab-nucleo = { path = "../../nucleo" }
+neuroyams-lab-motor-aot = { path = "../../motor-aot", optional = true }
+neuroyams-modelos-aot = { path = "../../../neuroyams-modelos-aot", optional = true }
 
 [profile.dev]
 panic = "abort"

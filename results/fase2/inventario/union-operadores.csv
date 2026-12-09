@@ -1,0 +1,10 @@
+operador,versiones,modelos,n_colabnas-k2-c3,n_wv-anas-benalla,n_wv-benx13,variantes
+ADD,2,wv-benx13,0,0,3,
+CONV_2D,3,colabnas-k2-c3 wv-anas-benalla wv-benx13,4,15,16,k1x1/s1x1/SAME RELU por_canal | k1x1/s1x1/SAME por_canal | k1x1/s1x1/VALID RELU por_canal | k1x1/s1x1/VALID RELU6 por_canal | k1x1/s1x1/VALID por_canal | k3x3/s1x1/SAME RELU por_canal | k3x3/s2x2/VALID RELU6 por_canal | k5x5/s2x2/SAME RELU por_canal
+DEPTHWISE_CONV_2D,3,wv-anas-benalla wv-benx13,0,13,8,k3x3/s1x1/VALID RELU6 por_canal | k3x3/s2x2/VALID RELU6 por_canal | k5x5/s1x1/SAME por_canal | k5x5/s2x2/SAME por_canal | k5x5/s2x2/VALID RELU6 por_canal
+FULLY_CONNECTED,4,colabnas-k2-c3 wv-anas-benalla wv-benx13,2,1,1,RELU por_tensor | por_tensor
+MAX_POOL_2D,2,colabnas-k2-c3,3,0,0,k2x2/s2x2/VALID
+MEAN,2,colabnas-k2-c3 wv-anas-benalla wv-benx13,1,1,1,
+PAD,2,wv-benx13,0,0,9,
+QUANTIZE,1,colabnas-k2-c3 wv-anas-benalla wv-benx13,2,2,2,INT8->UINT8 | UINT8->INT8
+SOFTMAX,2,colabnas-k2-c3 wv-anas-benalla,1,1,0,

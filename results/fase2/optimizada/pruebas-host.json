@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-08",
+  "nota": "Pruebas del host (x86_64) de la variante optimizada. En el host los carriles son el modelo portable (neuroyams_kernels::optimizado::carriles::Modelo); la semántica PIE solo la comprueba la autoprueba en la placa (PT3.4), pendiente.",
+  "kernels": {
+    "comando": "cd firmware/neuroyams-kernels && cargo test --release --test optimizado",
+    "resultado": "12 pruebas verdes",
+    "exhaustivas": [
+      "Lema R1 (RDBPOT por suma de media unidad): |x| <= 2^22 para cada e en [1, 31], más 2e6 aleatorios en todo el dominio",
+      "volcado de QACC: los 2^20 valores de cada uno de los 16 carriles con 4 patrones de vecinos",
+      "max_s8x4 (Lema S): los 2^16 pares de cada uno de los 4 carriles con 16 combinaciones de vecinos extremos, más 1e6 aleatorios",
+      "SOFTMAX de 2 clases (Lema T): los 2^16 pares con 4 juegos de parámetros (los de colabnas-k2-c3 y wv-anas-benalla incluidos)",
+      "ADD por tablas: los 2^16 pares con los parámetros de los 3 ADD de wv-benx13"
+    ],
+    "aleatorias": [
+      "recuantizar frente a MBQM + clamp: 3e6 casos",
+      "FC plegado: 2000 casos",
+      "QUANTIZE xor80: 200 longitudes y alineaciones",
+      "MAX_POOL SWAR: 7 formas x 20",
+      "autoprueba con el modelo de carriles: semillas 1, 2, 3 y 0xC0FFEE, 1500 casos cada una (750 CONV y 750 DEPTHWISE), 0 discrepancias, 0 omitidos"
+    ]
+  },
+  "modelos": {
+    "comando": "cd firmware/neuroyams-modelos-aot && NY_AOT_DIR=<aot> NY_FIXTURES_WV=<fixtures-wv> cargo test --release --features optimizado --test optimizada -- --include-ignored",
+    "sinteticas": "96/96 casos (3 x 32) con salida idéntica a BUILTIN_REF; 2272 intermedios idénticos por SHA-256 y 96 operandos de ADD con alias en situ en BUILTIN_REF (mismo criterio que la equivalente)",
+    "wake_vision": {"colabnas-k2-c3": "500/500 idénticas, aciertos 359 (BUILTIN_REF 359)",
+                    "wv-anas-benalla": "500/500 idénticas, aciertos 417 (BUILTIN_REF 417)",
+                    "wv-benx13": "500/500 idénticas, aciertos 410 (BUILTIN_REF 410)"},
+    "tablas_generadas": "SOFTMAX de colabnas-k2-c3 y wv-anas-benalla: 2 x 2^16 pares idénticos a referencia::softmax; ADD de wv-benx13: 3 x 2^16 pares idénticos a referencia::add",
+    "precondiciones": "verificadas por capa en el manifiesto y comprobadas por la prueba precondiciones_del_manifiesto"
+  }
+}

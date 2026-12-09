@@ -1,0 +1,32 @@
+[package]
+name = "neuroyams-modelos-aot"
+version = "0.1.0"
+edition = "2024"
+description = "Modelos de Wake Vision generados AOT (Fase II) sobre los kernels de neuroyams-kernels: no_std, sin alloc"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+# Variante optimizada (PT3): incluye `<NY_AOT_DIR>/<modelo>/optimizada.rs` y la tabla `MODELOS_OPTIMIZADO`.
+optimizado = []
+# Carriles PIE del ESP32-S3 en los kernels optimizados (solo tiene efecto en Xtensa).
+pie = ["optimizado", "neuroyams-kernels/pie"]
+
+[dependencies]
+neuroyams-kernels = { path = "../neuroyams-kernels" }
+
+# Solo para las pruebas del host (PT1.4): SHA-256 y lectura de manifiestos/fixtures. No entran en el firmware.
+[dev-dependencies]
+sha2 = "0.10"
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2

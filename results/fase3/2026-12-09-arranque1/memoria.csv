@@ -1,0 +1,10 @@
+arranque,origen,motor,modelo,arena_total,arena_bytes,scratch_bytes,persistente_bytes,pila_bytes,arena_mas_scratch,sram_libre,arena_cabe,pila_cabe
+1,esp32s3,tflm-esp-nn,colabnas-k2-c3,245760,18188,,,2544,,54643,True,True
+1,esp32s3,rust-equivalente,colabnas-k2-c3,245760,15008,0,0,752,15008,54567,True,True
+1,esp32s3,rust-optimizado,colabnas-k2-c3,245760,15008,0,0,1040,15008,54459,True,True
+1,esp32s3,tflm-esp-nn,wv-anas-benalla,245760,53484,,,2848,,54359,True,True
+1,esp32s3,rust-equivalente,wv-anas-benalla,245760,30016,0,0,688,30016,54367,True,True
+1,esp32s3,rust-optimizado,wv-anas-benalla,245760,34672,0,0,992,34672,54211,True,True
+1,esp32s3,tflm-esp-nn,wv-benx13,245760,107612,,,2832,,54043,True,True
+1,esp32s3,rust-equivalente,wv-benx13,245760,45072,0,0,688,45072,54039,True,True
+1,esp32s3,rust-optimizado,wv-benx13,245760,29536,0,0,992,29536,53979,True,True

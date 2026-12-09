@@ -1,0 +1,92 @@
+# Bajada de SaturatingRoundingDoublingHighMul a Xtensa con rustc +esp (1.97.0-nightly 8ea53bcd7, LLVM 21.1.3), opt-level=2
+# Fecha: 2026-12-07. Objeto: staticlib xtensa-esp32s3-none-elf; desensamblado con xtensa-esp32s3-elf-objdump (esp-14.2.0_20260121).
+# Instrucciones (incluidos entry y retw): ny_srdhm (transcripción literal, división con truncamiento) = 45; ny_srdhm_suelo (Lema 1) = 13.
+# Ninguna llama a __muldi3: el producto de 64 bits baja a mull + mulsh.
+## Fuente
+#![no_std]
+#[panic_handler]
+fn p(_: &core::panic::PanicInfo) -> ! { loop {} }
+/// SaturatingRoundingDoublingHighMul de gemmlowp (fixedpoint.h:328), transcrito.
+#[unsafe(no_mangle)]
+pub extern "C" fn ny_srdhm(a: i32, b: i32) -> i32 {
+    let overflow = a == b && a == i32::MIN;
+    let ab = (a as i64) * (b as i64);
+    let nudge: i64 = if ab >= 0 { 1 << 30 } else { 1 - (1 << 30) };
+    let r = ((ab + nudge) / (1i64 << 31)) as i32;
+    if overflow { i32::MAX } else { r }
+}
+/// Variante suelo (Lema 1 de kernels-esp-nn.md): floor((ab + 2^30) / 2^31).
+#[unsafe(no_mangle)]
+pub extern "C" fn ny_srdhm_suelo(a: i32, b: i32) -> i32 {
+    (((a as i64) * (b as i64) + (1 << 30)) >> 31) as i32
+}
+## Desensamblado
+00000000 <ny_srdhm>:
+   0:	004136        	entry	a1, 32
+   3:	289237        	bne	a2, a3, 2f <ny_srdhm+0x2f>
+   6:	82b220        	mull	a11, a2, a2
+   9:	ffff81        	l32r	a8, 8 <ny_srdhm+0x8> (ffff8182 <ny_srdhm+0xffff8182>)
+   c:	8b8a      	add.n	a8, a11, a8
+   e:	190c      	movi.n	a9, 1
+  10:	09ad      	mov.n	a10, a9
+  12:	0138b7        	bltu	a8, a11, 17 <ny_srdhm+0x17>
+  15:	0a0c      	movi.n	a10, 0
+  17:	b2b220        	mulsh	a11, a2, a2
+  1a:	abaa      	add.n	a10, a11, a10
+  1c:	401900        	ssl	a9
+  1f:	818a80        	src	a8, a10, a8
+  22:	ffff91        	l32r	a9, 20 <ny_srdhm+0x20> (ff91818a <ny_srdhm+0xff91818a>)
+  25:	029297        	bne	a2, a9, 2b <ny_srdhm+0x2b>
+  28:	000081        	l32r	a8, fffc0028 <ny_srdhm+0xfffc0028>
+  2b:	082d      	mov.n	a2, a8
+  2d:	f01d      	retw.n
+  2f:	b28320        	mulsh	a8, a3, a2
+  32:	f97c      	movi.n	a9, -1
+  34:	05a987        	bge	a9, a8, 3d <ny_srdhm+0x3d>
+  37:	ffffc1        	l32r	a12, 34 <ny_srdhm+0x34> (c105a987 <ny_srdhm+0xc105a987>)
+  3a:	000086        	j	40 <ny_srdhm+0x40>
+  3d:	ffffc1        	l32r	a12, 3c <ny_srdhm+0x3c> (ffffc100 <ny_srdhm+0xffffc100>)
+  40:	829320        	mull	a9, a3, a2
+  43:	bc9a      	add.n	a11, a12, a9
+  45:	0a0c      	movi.n	a10, 0
+  47:	190c      	movi.n	a9, 1
+  49:	09dd      	mov.n	a13, a9
+  4b:	013bc7        	bltu	a11, a12, 50 <ny_srdhm+0x50>
+  4e:	0add      	mov.n	a13, a10
+  50:	31cf80        	srai	a12, a8, 31
+  53:	8c8a      	add.n	a8, a12, a8
+  55:	88da      	add.n	a8, a8, a13
+  57:	31cf80        	srai	a12, a8, 31
+  5a:	41c1c0        	srli	a12, a12, 1
+  5d:	cbca      	add.n	a12, a11, a12
+  5f:	09dd      	mov.n	a13, a9
+  61:	013cb7        	bltu	a12, a11, 66 <ny_srdhm+0x66>
+  64:	0add      	mov.n	a13, a10
+  66:	88da      	add.n	a8, a8, a13
+  68:	401900        	ssl	a9
+  6b:	8188c0        	src	a8, a8, a12
+  6e:	082d      	mov.n	a2, a8
+  70:	f01d      	retw.n
+
+Disassembly of section .literal.ny_srdhm_suelo:
+
+00000000 <.literal.ny_srdhm_suelo>:
+   0:	000000        	ill
+   3:	40          	.byte	0x40
+
+Disassembly of section .text.ny_srdhm_suelo:
+
+00000000 <ny_srdhm_suelo>:
+   0:	004136        	entry	a1, 32
+   3:	82b320        	mull	a11, a3, a2
+   6:	ffff81        	l32r	a8, 4 <ny_srdhm_suelo+0x4> (ff8182b3 <ny_srdhm_suelo+0xff8182b3>)
+   9:	8b8a      	add.n	a8, a11, a8
+   b:	190c      	movi.n	a9, 1
+   d:	09ad      	mov.n	a10, a9
+   f:	0138b7        	bltu	a8, a11, 14 <ny_srdhm_suelo+0x14>
+  12:	0a0c      	movi.n	a10, 0
+  14:	b2b320        	mulsh	a11, a3, a2
+  17:	abaa      	add.n	a10, a11, a10
+  19:	401900        	ssl	a9
+  1c:	812a80        	src	a2, a10, a8
+  1f:	f01d      	retw.n

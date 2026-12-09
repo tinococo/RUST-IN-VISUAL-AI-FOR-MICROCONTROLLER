@@ -1,0 +1,153 @@
+{
+ "tipo_evidencia": "medido en placa (ESP32-S3, COM12)",
+ "elf_sha256": "ff75dec15130f00a2124a8380802066697114a2d8b3c5e72df7e8874fb2e497e",
+ "casos_totales": 12000,
+ "aceptada": true,
+ "resultado_ok_lineas": 3,
+ "filas": [
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "modelo",
+   "semilla": "1",
+   "omitidos": 0,
+   "bytes": 1802821,
+   "casos_con_fallo": 0,
+   "huella": "7520727d"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "pie",
+   "semilla": "1",
+   "omitidos": 0,
+   "bytes": 1802821,
+   "casos_con_fallo": 0,
+   "huella": "7520727d"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "modelo",
+   "semilla": "12648430",
+   "omitidos": 0,
+   "bytes": 1846479,
+   "casos_con_fallo": 0,
+   "huella": "02727bd1"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "pie",
+   "semilla": "12648430",
+   "omitidos": 0,
+   "bytes": 1846479,
+   "casos_con_fallo": 0,
+   "huella": "02727bd1"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "modelo",
+   "semilla": "2",
+   "omitidos": 0,
+   "bytes": 1685410,
+   "casos_con_fallo": 0,
+   "huella": "52d50354"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "pie",
+   "semilla": "2",
+   "omitidos": 0,
+   "bytes": 1685410,
+   "casos_con_fallo": 0,
+   "huella": "52d50354"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "modelo",
+   "semilla": "3",
+   "omitidos": 0,
+   "bytes": 1770821,
+   "casos_con_fallo": 0,
+   "huella": "814d9b82"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE",
+   "motor": "pie",
+   "semilla": "3",
+   "omitidos": 0,
+   "bytes": 1770821,
+   "casos_con_fallo": 0,
+   "huella": "814d9b82"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "modelo",
+   "semilla": "1",
+   "omitidos": 0,
+   "bytes": 1760000,
+   "casos_con_fallo": 0,
+   "huella": "8aa75963"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "pie",
+   "semilla": "1",
+   "omitidos": 0,
+   "bytes": 1760000,
+   "casos_con_fallo": 0,
+   "huella": "8aa75963"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "modelo",
+   "semilla": "12648430",
+   "omitidos": 0,
+   "bytes": 1784417,
+   "casos_con_fallo": 0,
+   "huella": "af397b2a"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "pie",
+   "semilla": "12648430",
+   "omitidos": 0,
+   "bytes": 1784417,
+   "casos_con_fallo": 0,
+   "huella": "af397b2a"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "modelo",
+   "semilla": "2",
+   "omitidos": 0,
+   "bytes": 1721960,
+   "casos_con_fallo": 0,
+   "huella": "0f8d44a7"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "pie",
+   "semilla": "2",
+   "omitidos": 0,
+   "bytes": 1721960,
+   "casos_con_fallo": 0,
+   "huella": "0f8d44a7"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "modelo",
+   "semilla": "3",
+   "omitidos": 0,
+   "bytes": 1764898,
+   "casos_con_fallo": 0,
+   "huella": "5885f3c8"
+  },
+  {
+   "etiqueta": "NY-AUTOPRUEBA-PIE-V2",
+   "motor": "pie",
+   "semilla": "3",
+   "omitidos": 0,
+   "bytes": 1764898,
+   "casos_con_fallo": 0,
+   "huella": "5885f3c8"
+  }
+ ]
+}
