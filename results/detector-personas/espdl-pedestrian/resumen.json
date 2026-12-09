@@ -1,0 +1,95 @@
+{
+  "archivo": "D:\\investigacion\\NEUROYAMS-LAB\\upstream\\esp-dl-pedestrian-detect\\pedestrian_detect_pico_s8_v1.espdl",
+  "sha256": "3eb5827e12322728fe99ea9c86d71ea38aa5a5b70064abf7d75bc90140b74015",
+  "bytes_archivo": 435328,
+  "productor": null,
+  "version_productor": null,
+  "ir_version": 6,
+  "nodos": 114,
+  "histograma": {
+    "Conv": 84,
+    "Sigmoid": 11,
+    "Mul": 8,
+    "GlobalAveragePool": 5,
+    "Concat": 4,
+    "Resize": 2
+  },
+  "entradas": {
+    "input": [
+      "INT8",
+      [
+        1,
+        224,
+        224,
+        3
+      ]
+    ]
+  },
+  "salidas": {
+    "bbox1": [
+      "INT8",
+      [
+        1,
+        14,
+        14,
+        32
+      ]
+    ],
+    "bbox0": [
+      "INT8",
+      [
+        1,
+        28,
+        28,
+        32
+      ]
+    ],
+    "score0": [
+      "INT8",
+      [
+        1,
+        28,
+        28,
+        1
+      ]
+    ],
+    "score2": [
+      "INT8",
+      [
+        1,
+        7,
+        7,
+        1
+      ]
+    ],
+    "score1": [
+      "INT8",
+      [
+        1,
+        14,
+        14,
+        1
+      ]
+    ],
+    "bbox2": [
+      "INT8",
+      [
+        1,
+        7,
+        7,
+        32
+      ]
+    ]
+  },
+  "inicializadores": 181,
+  "parametros": 327172,
+  "bytes_raw_data": 343120,
+  "tipos_inicializadores": {
+    "INT8": 95,
+    "INT32": 84,
+    "FLOAT": 2
+  },
+  "MAC_conv": 67686725,
+  "conv_sin_MAC": 0,
+  "metadatos": {}
+}

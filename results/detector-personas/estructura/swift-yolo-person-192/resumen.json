@@ -1,0 +1,85 @@
+{
+  "modelo": "swift-yolo-person-192",
+  "archivo": "D:/investigacion/NEUROYAMS-LAB/upstream/sscma-person-swift-yolo/person_detection_int8.tflite",
+  "sha256": "4bb86d233a2e5765e138972c2698cce46c27be0c076c94c81799ffb5f373b108",
+  "bytes_archivo": 835856,
+  "version_esquema": 3,
+  "tensorflow": "2.15.1",
+  "entrada": {
+    "forma": [
+      1,
+      192,
+      192,
+      3
+    ],
+    "tipo": "INT8"
+  },
+  "salida": {
+    "forma": [
+      1,
+      2268,
+      6
+    ],
+    "tipo": "INT8"
+  },
+  "operadores": 143,
+  "histograma": {
+    "CONV_2D": 60,
+    "MUL": 18,
+    "CONCATENATION": 17,
+    "ADD": 13,
+    "PAD": 6,
+    "TRANSPOSE": 6,
+    "RESHAPE": 6,
+    "PADV2": 3,
+    "MAX_POOL_2D": 3,
+    "LOGISTIC": 3,
+    "SPLIT_V": 3,
+    "QUANTIZE": 3,
+    "RESIZE_NEAREST_NEIGHBOR": 2
+  },
+  "MAC_total": 89015040,
+  "parametros": 695702,
+  "bytes_constantes": 718995,
+  "tensores_activacion": 150,
+  "pico_logico_B": 301120,
+  "paso_pico": 2,
+  "operador_pico": "PAD",
+  "vivos_en_pico": [
+    "input.9_te_transform",
+    "input.9_te_transform_1_te_transform_2"
+  ],
+  "arena_greedy_alineada_B": 301120,
+  "arena_tflm_B": 301120,
+  "pads_total": 9,
+  "pads_espaciales_fusionables": 6,
+  "pads_compatibles_tinyengine": 6,
+  "pico_dw_in_situ_B": 301120,
+  "paso_pico_dw_in_situ": 2,
+  "depthwise_in_situ_dw_in_situ": 0,
+  "pico_pad_te_B": 258048,
+  "paso_pico_pad_te": 1,
+  "pico_pad_espacial_B": 258048,
+  "paso_pico_pad_espacial": 1,
+  "pico_pad_te_y_dw_B": 258048,
+  "paso_pico_pad_te_y_dw": 1,
+  "depthwise_in_situ_pad_te_y_dw": 0,
+  "pico_pad_espacial_y_dw_B": 258048,
+  "paso_pico_pad_espacial_y_dw": 1,
+  "depthwise_in_situ_pad_espacial_y_dw": 0,
+  "pico_pad_todos_y_dw_B": 258048,
+  "paso_pico_pad_todos_y_dw": 1,
+  "depthwise_in_situ_pad_todos_y_dw": 0,
+  "pico_convencion_tinyengine_B": 258048,
+  "paso_pico_convencion_tinyengine": 1,
+  "depthwise_in_situ_convencion_tinyengine": 0,
+  "sin_reutilizacion_B": 1713856,
+  "operador_mas_MAC": {
+    "paso": 1,
+    "operador": "CONV_2D",
+    "MAC": 15925248,
+    "salida": "[1, 96, 96, 16]"
+  },
+  "sha256_entrada_ref": "e190907dfc4940a2c1bf798351dbf36a15006835a0beb3d41e0c2012e2ba26ee",
+  "sha256_salida_ref": "e45ee49e0a7d9859d81140e88d2b96f53babf49509d9a4de095338f550e8e4c4"
+}
