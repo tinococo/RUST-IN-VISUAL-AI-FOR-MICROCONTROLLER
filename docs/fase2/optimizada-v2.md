@@ -89,3 +89,69 @@ Conclusiones:
 6. Con un CPI de 1,5-1,7, los 90-120 instr./salida de la v1, frente a los 15-25 de ESP-NN, explican el **×5-6**. En `wv-benx13`, ESP-NN cae en rutas escalares lentas (`1x1_fallback`, `dw_s16_chpad`), de unas 100 instr./salida, y la v1 solo pierde 1,9×.
 
 **Limitaciones.** El recuento de `memcpy`/`memset` es una estimación (20 instrucciones). Las regiones se eligieron a mano en el desensamblado y no se midió el número de ejecuciones de cada una: es un modelo, contrastado solo a través del CPI resultante.
+
+## 2. Diseño de la v2 y predicción PT3.0-bis
+
+### 2.1 Principios
+
+Se atacan las causas de 1.5 por orden de instrucciones perdidas:
+
+1. recuantización (≈ 48 %);
+2. volcado y desempaquetado (≈ 18 %);
+3. control (≈ 14 %);
+4. copias (5-13 %);
+5. MAC (7-13 %).
+
+La igualdad bit a bit se mantiene con la misma estrategia que la v1: modelo portable en el host, pruebas aleatorias y exhaustivas, y autoprueba en la placa de cada instrucción PIE nueva.
+
+**Recuantización rápida «ACCX» (Lema 3 de la Fase I, `docs/model-analysis/kernels-esp-nn.md`).** Por canal se precalculan cuatro palabras: `b4 = 4·b'`, `m`, `r = 1 + 2^rs + o_y·2^(rs+1)` y `sh = rs + 1`. Por salida, con `acc` el acumulador sin sesgo:
+
+```text
+t = 4·acc + b4                  (addx4)
+u = mulsh(t, m)                 (= ⌊x·m / 2^30⌋, x = acc + b')
+y = (u + r − 2·[u < −1]) >> sh  (addi, srai 31, add, addx2, ssr, sra)
+y = clamp(y, act_min, act_max)
+```
+
+Es igual a `MBQM(x, m, −rs) + o_y` si |x| < 2^29, m ∈ [2^30, 2^31), 1 ≤ rs ≤ 21 y |o_y| ≤ 128. En los tres modelos se cumple: rs ∈ [4, 13], |x| ≤ 898 018 < 2^20 [P, manifiestos]. Coste: 8 instrucciones de cálculo, más 4 cargas, el clamp y el `s8i`. En la v1 eran 53.
+
+### 2.2 CONV: `conv_accx` (carriles = términos, acumulador ACCX)
+
+- Por píxel de salida, la ventana del núcleo (`kh` filas de `kw·cin` bytes) se carga en `q0..q(nv−1)` con cargas no alineadas. Es el patrón de ESP-NN `ee.ld.128.usar.ip` ×2 + `ee.src.q` (`esp_nn_conv_esp32s3.c:483-492`), con `nv = kh·⌈kw·cin/16⌉ ≤ 6`.
+- Por canal de salida, el producto escalar se acumula en ACCX (40 bits) con `ee.vmulas.s8.accx.ld.ip`, que carga los pesos de forma fusionada. Siguen `rur.accx_0`, la recuantización ACCX y `s8i`, todo en un único bloque `asm!`. Presupuesto [H]: `nv + 22` instrucciones por salida y `5·nv + 20` por píxel.
+- **Modo filas** (núcleos k×k o con relleno, incluido el PAD fusionado): por fila de salida se copian las `kh` filas de entrada a un scratch, con el relleno `−o_x` y una holgura que cubre la lectura de las cargas no alineadas. Es una copia de fila entera por fila del núcleo, no por columna como en la v1.
+- **Modo directo** (1×1 sin relleno): se lee la entrada en su sitio. Los últimos píxeles, cuyas ventanas pasarían del final del tensor, se copian a un búfer de la pila.
+- Con C_out pequeño no se desperdician carriles: cada salida es una reducción de `nv` vectores. Esto resuelve la primera CONV de colabnas (C_out = 2).
+- Pesos: `[oc][fila][segmento][16]`, con ceros fuera de `kw·cin`. Sesgo plegado `b' = b + o_x·Σw` y relleno virtual `−o_x`, como en la v1.
+- La CONV con `nv > 6` (solo `wv-benx13` paso 27, C_in = 128) conserva la ruta v1.
+
+### 2.3 DW: `dw_anillo` (carriles = canales, QACC)
+
+- Anillo de `kh` filas de entrada rellenas (canales a C16 con 0, espacio con `−o_x`). Cada fila de entrada se copia **una sola vez**, con palabras de 32 bits, y no `kh` veces con `memcpy` por columna. El scratch tiene el mismo tamaño que en la v1.
+- MAC: un bloque `asm!` por píxel y bloque de 16 canales recorre las `kh` filas (tabla de punteros) con cargas fusionadas: `ee.vld.128.ip` de pesos + `ee.vmulas.s8.qacc.ld.xp`, 2 instrucciones por toma (5 en la v1).
+- Volcado de QACC y desempaquetado de 20 bits con cargas de palabra alineadas (unas 3,5 instrucciones por carril, frente a 14) y recuantización ACCX por canal.
+- Presupuesto [H]: `kh·(2·kw + 6) + 73` por píxel y bloque, 18 por salida y `C/2 + (C16 − C)/4 + 6` por columna copiada.
+
+### 2.4 Predicción refutable (PT3.0-bis) [H]
+
+Se registra en un commit propio antes de implementar y de medir: `results/fase2/prediccion-fase3-v2.json` (`scripts/fase2/prediccion_fase3_v2.py`). Ciclos del motor (`ciclos_motor`, mediana):
+
+- los pasos que no cambian se toman de la v1 medida, ±5 %;
+- CONV/DW, presupuesto × [0,9; 1,2] × CPI [1,35; 1,80];
+- en las capas de ≤ 49 píxeles se suma el exceso fijo de la v1 con un factor de 0,5 a 1,2;
+- se aplica la relación `ciclos_motor / suma de pasos` de la v1.
+
+| Modelo | TFLM + ESP-NN [M-placa] | v1 [M-placa] | v2: mín.-máx. (central) [H] | v2/TFLM [H] |
+|---|---:|---:|---:|---:|
+| colabnas-k2-c3 | 0,943 M | 4,91 M | 0,68-1,07 M (0,82) | 0,72-1,13 |
+| wv-anas-benalla | 4,42 M | 24,95 M | 5,13-9,39 M (6,71) | 1,16-2,12 |
+| wv-benx13 | 7,24 M | 13,51 M | 3,26-5,74 M (4,14) | 0,45-0,79 |
+
+Lectura:
+
+- se predice que la v2 recupera el ×3,5-5 de la v1 en los tres modelos;
+- **anas seguiría más lento que TFLM**: las rutas SIMD de ESP-NN procesan 1×1 y DW con 15-22 instrucciones por salida, frente a las 24-28 del presupuesto de la v2;
+- colabnas quedaría en torno a la paridad;
+- benx13 quedaría claramente por debajo de TFLM.
+
+**Criterio de refutación.** Para cada modelo, la predicción queda refutada si la mediana medida cae fuera de [mín., máx.]. **Memoria [H]:** la arena de la v2 estará entre la de la v1 − 64 B y la de la v1 + 1024 B.
