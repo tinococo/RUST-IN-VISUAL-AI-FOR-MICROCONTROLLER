@@ -103,11 +103,13 @@ nav:
       - Presentación: gestion/index.md
       - Instrucciones para los agentes: gestion/INSTRUCCIONES-AGENTES.md
       - Plan de actividades: gestion/PLAN.md
+      - "Nueva dirección del LAB y traspaso": gestion/nueva-direccion-lab.md
       - Traspaso entre sesiones: gestion/HANDOFF.md
       - Herramientas y versiones: gestion/ENVIRONMENT.md
       - Preprocesado de los modelos: lab/preprocesado-modelos.md
       - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
       - Validación en placa de los modelos de prioridad A: lab/validacion-modelos-a.md
+      - Nueva imagen de referencia con los tres motores (B3-v2): lab/validacion-lab-b3v2.md
       - Causa del fallo USB: lab/causa-fallo-usb.md
   - Recursos:
       - Hardware: hardware.md

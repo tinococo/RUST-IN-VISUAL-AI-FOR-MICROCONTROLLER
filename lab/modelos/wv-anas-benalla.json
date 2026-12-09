@@ -50,7 +50,7 @@
     "decision": "argmax (upstream/Wake_Vision/model_zoo/test.py:94-98)"
   },
   "validacion": {
-    "estado": "numerica_validada_en_placa_con_firmware_de_medicion; lab_pendiente; semantica_pendiente",
+    "estado": "validado_en_placa_con_firmware_del_lab (tflm-esp-nn, rust-equivalente, rust-optimizado); numerica_validada; semantica_parcial",
     "numerica": {
       "por": "3chan",
       "pr": 79,
@@ -70,15 +70,27 @@
       "resultado": "salida de la placa idéntica a la referencia en todos los casos de F1 (max_abs_dif 0)"
     },
     "lab": {
-      "estado": "pendiente",
-      "nota": "no validado con el firmware del LAB (neuroyams-lab-fw-idf): este modelo no está embebido en él; la aplicación no puede ejecutarlo en el dispositivo hasta entonces"
+      "estado": "validado",
+      "por": "1chan",
+      "fecha": "2026-12-09",
+      "pr": 88,
+      "firmware": "neuroyams-lab-fw-idf 0.2.0, build B3-v2 (commit 8c9bdd79), con los motores tflm-esp-nn, rust-equivalente y rust-optimizado 2.0.0",
+      "imagen_referencia_sha256": "e27b6bd24290b574b41281218479b3a5e9e13b5f1e80b63ab0eb0ca83532fb5c",
+      "motores_validados": [
+        "tflm-esp-nn",
+        "rust-equivalente",
+        "rust-optimizado"
+      ],
+      "numerica": "Fase III a través del protocolo y del cliente del LAB: 32 sintéticas + 500 de Wake Vision por motor, en dos arranques; 0 bytes distintos frente a BUILTIN_REF y entre motores (results/fase3/2026-12-09/ y results/fase3/2026-12-09-v2/). Top-1 sobre las 500: 417/500 (83,4 %), idéntico en los tres motores",
+      "herramienta_lab": "validacion_modelos --motor <motor> por motor: SHA-256 del modelo coincide; semántica 3 imágenes con dispositivo == host 3/3 en los tres motores (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/modelos-<motor>/). La comprobación numérica de esa herramienta informa 'sin fixture disponible' porque el contrato no declara fixture; la numérica se hizo con el arnés de la Fase III",
+      "regresion": "F4 con la nueva imagen: 576/576 inferencias idénticas (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/f4/); reconexión por RTS correcta (results/neuroyams-lab/2026-12-09-validacion-lab-b3v2/reconexion/)"
     },
     "semantica": {
-      "estado": "pendiente",
-      "nota": "requiere imágenes etiquetadas y el preprocesado de este contrato"
+      "estado": "parcial",
+      "nota": "3 imágenes de lab/datos/imagenes-validacion.json: dispositivo == host 3/3 en los tres motores, 2/3 aciertos frente a la etiqueta (es el comportamiento del modelo, igual en el host). La exactitud amplia es la de Wake Vision (PR #84 y Fase III)"
     },
-    "por": "3chan (numérica, firmware de medición)",
-    "referencia": null,
+    "por": "3chan (numérica, firmware de medición); 1chan (LAB y Fase III, 2026-12-09)",
+    "referencia": "PR #88; Issue #87",
     "motor": "tflm-esp-nn",
     "tolerancia": "0 (byte a byte)"
   },
