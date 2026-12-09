@@ -100,3 +100,65 @@ pub fn recuantizar_accx_comprobado(acc: i32, p: &ParamAccx, lo: i32, hi: i32) ->
     debug_assert_eq!(r, recuantizar_accx(acc, p, lo, hi));
     r
 }
+
+/// `s[k] = recuantizar_accx(accs[k], &params[k], act)` para `k < s.len()`.
+///
+/// En la placa (`pie`) es un bucle `asm!` con la misma secuencia escalar que [`super::accx::Pie::puntos`]
+/// (21 instrucciones por salida, sin comprobaciones de límites); en el host, la versión comprobada.
+#[inline(always)]
+pub fn recuantizar_lote(accs: &[i32], params: &[ParamAccx], act: (i8, i8), s: &mut [i8]) {
+    let n = s.len();
+    assert!(accs.len() >= n && params.len() >= n);
+    #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+    {
+        if n == 0 {
+            return;
+        }
+        let (lo, hi) = (act.0 as i32, act.1 as i32);
+        // SAFETY: lee `n` acumuladores y `n` parámetros y escribe `n` bytes de `s` (comprobado arriba). Solo
+        // usa registros escalares y SAR, este último dentro del bloque.
+        unsafe {
+            core::arch::asm!(
+                "2:",
+                "l32i {t}, {pa}, 0",
+                "l32i {b4}, {pp}, 0",
+                "l32i {mu}, {pp}, 4",
+                "l32i {rt}, {pp}, 8",
+                "l32i {sh}, {pp}, 12",
+                "addx4 {t}, {t}, {b4}",
+                "mulsh {t}, {t}, {mu}",
+                "addi {m}, {t}, 1",
+                "srai {m}, {m}, 31",
+                "add {t}, {t}, {rt}",
+                "addx2 {t}, {m}, {t}",
+                "ssr {sh}",
+                "sra {t}, {t}",
+                "max {t}, {t}, {lo}",
+                "min {t}, {t}, {hi}",
+                "s8i {t}, {o}, 0",
+                "addi {o}, {o}, 1",
+                "addi {pa}, {pa}, 4",
+                "addi {pp}, {pp}, 16",
+                "addi {n}, {n}, -1",
+                "bnez {n}, 2b",
+                pa = inout(reg) accs.as_ptr() => _,
+                pp = inout(reg) params.as_ptr() => _,
+                o = inout(reg) s.as_mut_ptr() => _,
+                n = inout(reg) n => _,
+                lo = in(reg) lo,
+                hi = in(reg) hi,
+                b4 = out(reg) _,
+                mu = out(reg) _,
+                rt = out(reg) _,
+                sh = out(reg) _,
+                t = out(reg) _,
+                m = out(reg) _,
+                options(nostack),
+            )
+        }
+    }
+    #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+    for k in 0..n {
+        s[k] = recuantizar_accx_comprobado(accs[k], &params[k], act.0 as i32, act.1 as i32);
+    }
+}

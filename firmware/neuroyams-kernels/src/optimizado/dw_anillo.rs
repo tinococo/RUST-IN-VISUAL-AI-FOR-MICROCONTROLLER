@@ -8,22 +8,17 @@
 //! - **MAC:** por píxel y bloque de 16 canales, [`MacAnillo::bloque`] acumula las `kh·kw` tomas en QACC
 //!   (`ee.vmulas.s8.qacc.ld.xp` + `ee.vld.128.ip`, 2 instrucciones por toma) y vuelca QACC.
 //! - **Epílogo:** desempaquetado de los 20 bits con cargas de palabra ([`desempaquetar_palabras`]) y recuantización
-//!   ACCX por canal ([`super::aritmetica::recuantizar_accx`]).
+//!   ACCX por canal en lote ([`super::aritmetica::recuantizar_lote`]; en la placa, un bucle `asm!` de 21
+//!   instrucciones por salida).
 //!
 //! **Equivalencia con `referencia::depthwise`.** Sesgo plegado y relleno virtual como en la v1 y en
 //! [`super::conv_accx`]. Los carriles de relleno de canal tienen peso 0. Con `kh·kw <= 31` tomas,
 //! `|suma parcial| <= 31·2^14 < 2^19`, así que ningún carril sale de 20 bits (la cota de la v1 y de
 //! `ESP_NN_DW_S8_KXK_MAX_TAPS`). La recuantización es el Lema 3 de la Fase I.
 
-use super::aritmetica::ParamAccx;
+use super::aritmetica::{ParamAccx, recuantizar_lote};
 use super::carriles::{Modelo, Volcado, empaquetar};
 use crate::Forma;
-
-// En el host, la recuantización comprueba cada precondición del Lema 3 (cualquier violación aborta la prueba).
-#[cfg(target_arch = "xtensa")]
-use super::aritmetica::recuantizar_accx as recuantizar;
-#[cfg(not(target_arch = "xtensa"))]
-use super::aritmetica::recuantizar_accx_comprobado as recuantizar;
 
 /// Filas de núcleo admitidas como máximo (tabla de punteros del `asm!`).
 pub const KH_MAX: usize = 8;
@@ -280,7 +275,6 @@ pub fn dw_anillo<C: MacAnillo>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs:
     assert!(anillo.len() >= kh * fila, "scratch insuficiente");
     let anillo = &mut anillo[..kh * fila];
     let palabras = ch % 4 == 0 && e.as_ptr() as usize % 4 == 0;
-    let (lo, hi) = (p.act.0 as i32, p.act.1 as i32);
     let mut v = Volcado::default();
     let mut carr = [0i32; 16];
     let mut dirs = [0usize; KH_MAX];
@@ -304,11 +298,7 @@ pub fn dw_anillo<C: MacAnillo>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs:
                 c.bloque(an, &dirs, kh, ox * sw * c16 + 16 * b, c16, kw, wb, &mut v);
                 desempaquetar_palabras(&v, &mut carr);
                 let n_real = (ch - 16 * b).min(16);
-                let pk = &p.params[16 * b..16 * b + n_real];
-                let sal = &mut s[so + 16 * b..so + 16 * b + n_real];
-                for j in 0..n_real {
-                    sal[j] = recuantizar(carr[j], &pk[j], lo, hi);
-                }
+                recuantizar_lote(&carr, &p.params[16 * b..16 * b + n_real], p.act, &mut s[so + 16 * b..so + 16 * b + n_real]);
             }
         }
     }

@@ -155,3 +155,65 @@ Lectura:
 - benx13 quedaría claramente por debajo de TFLM.
 
 **Criterio de refutación.** Para cada modelo, la predicción queda refutada si la mediana medida cae fuera de [mín., máx.]. **Memoria [H]:** la arena de la v2 estará entre la de la v1 − 64 B y la de la v1 + 1024 B.
+
+## 3. Implementación de la v2 y equivalencia bit a bit
+
+### 3.1 Qué cambió en cada kernel
+
+| Causa en la v1 (§1.5) | v2 | Archivo |
+|---|---|---|
+| Recuantización escalar de 53 instrucciones por salida | Recuantización ACCX con 4 parámetros por canal precalculados por el generador. En CONV va en el mismo `asm!` que el producto escalar; en DW, en un bucle `asm!` por lotes (`recuantizar_lote`). Unas 21 instrucciones por salida, incluidas las cargas, el clamp, el `s8i` y el bucle | `optimizado/aritmetica.rs`, `accx.rs` |
+| Desempaquetado byte a byte de QACC (≈ 14 por carril) | `desempaquetar_palabras`: 5 cargas de palabra alineadas por mitad (≈ 3,5 por carril) | `dw_anillo.rs` |
+| MAC sin cargas fusionadas (5 por toma) | DW: `ee.vmulas.s8.qacc.ld.xp` + `ee.vld.128.ip`, 2 por toma, con las filas en una tabla de direcciones construida una vez por fila de salida. CONV: `ee.vmulas.s8.accx.ld.ip`, 1 por vector de 16 términos | `dw_anillo.rs`, `accx.rs` |
+| Carriles desperdiciados con C_out pequeño | CONV con carriles = términos: cada salida es una reducción de `nv` vectores, sea cual sea C_out | `conv_accx.rs` |
+| Copias con `memcpy` por columna y cada fila copiada `kh` veces | DW: anillo en el que cada fila se copia una vez, con palabras de 32 bits. CONV: una copia de fila entera por fila del núcleo (modo filas) o lectura en el sitio (modo directo) | `dw_anillo.rs`, `conv_accx.rs` |
+| Comprobaciones de límites y derrames a la pila dentro del bucle | Las comprobaciones se hacen una vez por capa (`assert!` de tamaños) y los bucles calientes van en `asm!` | todos |
+
+Rutas por modelo [P, `results/fase2/v2/generacion-resumen.json`]:
+
+- colabnas: 4 CONV `accx_conv` (modo filas).
+- anas: 15 `accx_conv` (1 en filas y 14 en directo) y 13 `dw_anillo`.
+- benx13: 15 `accx_conv`, 8 `dw_anillo` y 1 `pie_conv` de la v1 (paso 27, C_in = 128, `nv = 8`).
+
+Los demás pasos no cambian. La arena es la misma que en la v1: 15 008, 34 672 y 29 536 B [P, plan del generador]. La variante equivalente no cambia: mismos SHA-256 de `equivalente.rs`.
+
+### 3.2 Demostraciones [P]
+
+1. **Recuantización ACCX:** Lema 3 de la Fase I, demostrado de nuevo en `aritmetica.rs` (`recuantizar_accx`). Precondiciones: `|acc + b'| < 2^29`, `m ∈ [2^30, 2^31)`, `1 ≤ rs ≤ 21` y `|zp| ≤ 128`. El generador las verifica por capa y las escribe en el manifiesto (`rs_le_21`, `cota_menor_2e29`, `zp_salida_int8`). La prueba `precondiciones_del_manifiesto` las vuelve a comprobar y recalcula `param_accx` canal a canal.
+2. **ACCX exacto:** cada salida suma como mucho `nv·16 ≤ 96` productos s8 × s8, así que `|Σ| ≤ 96·2^14 < 2^31 < 2^39`. Los 32 bits bajos (`rur.accx_0`) son el entero exacto y el orden de suma es libre (Lema A). Las posiciones de la ventana con peso 0 (fuera de `kw·cin`) no aportan nada, sea cual sea el byte leído.
+3. **Relleno virtual:** el mismo argumento de la v1. El modo filas escribe `−o_x` en las columnas y filas de relleno (también en el PAD fusionado, que el generador exige que valga `−o_x`). Con `b' = b + o_x·Σw`, cada toma de relleno aporta 0.
+4. **Memoria de las ventanas no alineadas:** el patrón `ld.128.usar` ×2 + `src.q` lee los 32 bytes `[⌊d/16⌋·16, +32)`.
+    - En modo filas, cada fila tiene `L = ⌈((W_out−1)·sw·cin + 16·nseg + 16)/16⌉·16` bytes. La última ventana empieza en `(W_out−1)·sw·cin + 16·(nseg−1)`, así que su lectura termina antes de `L`. La holgura se pone a 0.
+    - En modo directo, cada píxel cuya ventana saldría de la entrada (o que empieza antes de una entrada no alineada) se copia antes a un búfer alineado de 128 bytes de la pila.
+    - El modelo portable aborta si alguna ventana sale de su fuente.
+5. **Anillo:** la fila rellena `rp` va a la ranura `rp mod kh`. En la fila de salida `oy` se usan las `kh` filas consecutivas `oy·sh … oy·sh + kh − 1`, que caen en ranuras distintas. Las que se cargan (de `max(cargadas, oy·sh)` en adelante) solo sustituyen a filas de índice menor que `oy·sh`, que ya no se usan. Por tanto, cada fila se copia una vez y ninguna se sobrescribe mientras se usa.
+6. **Carriles de 20 bits en DW:** con `kh·kw ≤ 31`, `|suma parcial| ≤ 31·2^14 < 2^19`. El modelo lo comprueba en cada suma.
+
+### 3.3 Resultados en el host [M-host, P]
+
+Resumen en `results/fase2/v2/pruebas-host.json`.
+
+- **Kernels** (`cargo test --release`, 36 pruebas verdes):
+    - Lema 3 exhaustivo en `|x| ≤ 2^21`: los acumuladores de los modelos cumplen `|x| ≤ 898 018`. Se prueba para cada `rs ∈ [1, 21]`, 3 puntos cero y 5 multiplicadores extremos.
+    - 10^7 casos aleatorios del Lema 3 en todo su dominio.
+    - Desempaquetado por palabras igual al de la v1 en 2·10^6 volcados.
+    - Autoprueba v2 con los modelos portables: 4 semillas × 1500 casos (750 `conv_accx` y 750 `dw_anillo`), **0 discrepancias** frente a `referencia::conv2d` y `referencia::depthwise`, y 0 omitidos.
+    - La autoprueba v1 conserva sus huellas: `7520727d`, `52d50354`, `814d9b82` y `02727bd1`.
+- **Modelos** (`NY_AOT_DIR=D:/nyb/aot-v2`, 14 pruebas verdes):
+    - **96/96 sintéticas** idénticas a `BUILTIN_REF`, con 2272 intermedios idénticos por SHA-256 (más 96 alias del ADD in situ).
+    - **1500/1500** imágenes de Wake Vision idénticas. Aciertos: 359, 417 y 410, los de `BUILTIN_REF`.
+    - Las fixtures de Wake Vision se regeneraron con `oraculo_builtin_ref.py` desde `datasets/wake-vision/test` en una copia aislada, y salieron byte a byte iguales a las anteriores.
+- **Xtensa** (`results/fase2/v2/xtensa-pie.json`): sin coma flotante, sin `__muldi3`/`__divdi3` y sin instrucciones de la FPU. Hay 255 instrucciones `ee.*` en `conv_accx` y 38 en `dw_anillo`.
+
+### 3.4 Autoprueba en la placa (pendiente: la ejecuta 1chan)
+
+El firmware `neuroyams-autoprueba-pie` 0.2.0 ejecuta primero la v1 (líneas `NY-AUTOPRUEBA-PIE`, huellas sin cambios) y después la v2 (líneas `NY-AUTOPRUEBA-PIE-V2`). Huellas esperadas del host: `results/fase2/v2/autoprueba-esperado-host.json` (`8aa75963`, `0f8d44a7`, `5885f3c8` y `af397b2a`).
+
+Instrucciones nuevas que valida:
+
+- `ee.ld.128.usar.ip`, `ee.src.q`;
+- `ee.zero.accx`, `ee.vmulas.s8.accx` y su forma `.ld.ip`, `rur.accx_0`;
+- `ee.vmulas.s8.qacc.ld.xp`;
+- la secuencia escalar `addx4`/`mulsh`/`addx2`/`ssr`/`sra` de los dos bucles `asm!` de recuantización.
+
+Criterio: `casos_con_fallo = 0` y `omitidos = 0` con PIE, y la huella de PIE igual a la del modelo en la placa y a la del host.

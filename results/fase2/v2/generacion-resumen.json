@@ -1,0 +1,511 @@
+{
+ "descripcion": "Resumen de la variante optimizada v2 generada (los .rs, pesos y manifiestos completos viven fuera del repositorio, en NY_AOT_DIR=D:/nyb/aot-v2)",
+ "comando": "<.tflite-venv>/Scripts/python.exe -I scripts/fase2/generar_aot.py --lab D:/investigacion/NEUROYAMS-LAB --contratos lab/modelos --variante ambas --salida D:/nyb/aot-v2",
+ "version_optimizada": "2.0.0",
+ "equivalente_sin_cambios": "equivalente.rs y pesos-equivalente.bin con los mismos SHA-256 que en el build B3 de la v1 (sha256_rs 1a8964ef…, 2babd051…, 8bd0ad8a…)",
+ "modelos": {
+  "colabnas-k2-c3": {
+   "sha256_tflite": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+   "sha256_optimizada_rs": "491535d890e38685f01fd9e6b64a156a224497ac601fdb189c9a5a8774a33699",
+   "sha256_pesos_optimizada": "6cec400edd9ef802646754b2980eba8990c520e859aed3f4749de685f883c5d2",
+   "bytes_pesos_optimizada": 1472,
+   "arena_optimizada": 15008,
+   "pasos": 12,
+   "rutas": {
+    "quantize_xor80_palabras": 1,
+    "accx_conv": 4,
+    "maxpool_swar": 3,
+    "referencia": 1,
+    "fc_plegado": 2,
+    "softmax2_tabla": 1
+   },
+   "capas": [
+    {
+     "paso": 1,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "filas",
+     "scratch": 591
+    },
+    {
+     "paso": 3,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "filas",
+     "scratch": 255
+    },
+    {
+     "paso": 5,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "filas",
+     "scratch": 255
+    },
+    {
+     "paso": 7,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "filas",
+     "scratch": 255
+    }
+   ]
+  },
+  "wv-anas-benalla": {
+   "sha256_tflite": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+   "sha256_optimizada_rs": "868d5fbfd74195e9c07ab3fa5e439c0e0474393459214b8a5283245402c0c9c4",
+   "sha256_pesos_optimizada": "af4a1b69fe30271165aeaec7db6b852be1b3b29f312cc047da244988bd73733c",
+   "bytes_pesos_optimizada": 52640,
+   "arena_optimizada": 34672,
+   "pasos": 32,
+   "rutas": {
+    "quantize_xor80_palabras": 1,
+    "accx_conv": 15,
+    "dw_anillo": 13,
+    "referencia": 1,
+    "fc_plegado": 1,
+    "softmax2_tabla": 1
+   },
+   "capas": [
+    {
+     "paso": 1,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 5,
+     "modo": "filas",
+     "scratch": 895
+    },
+    {
+     "paso": 2,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4655
+    },
+    {
+     "paso": 3,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 4,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4655
+    },
+    {
+     "paso": 5,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 6,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4655
+    },
+    {
+     "paso": 7,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 8,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4095
+    },
+    {
+     "paso": 9,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 10,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4095
+    },
+    {
+     "paso": 11,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 12,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4095
+    },
+    {
+     "paso": 13,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 14,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1775
+    },
+    {
+     "paso": 15,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 16,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 5295
+    },
+    {
+     "paso": 17,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 18,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1775
+    },
+    {
+     "paso": 19,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 20,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 5295
+    },
+    {
+     "paso": 21,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 22,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1295
+    },
+    {
+     "paso": 23,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 24,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 3375
+    },
+    {
+     "paso": 25,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 26,
+     "operador": "DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 975
+    },
+    {
+     "paso": 27,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 28,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    }
+   ]
+  },
+  "wv-benx13": {
+   "sha256_tflite": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+   "sha256_optimizada_rs": "793c69d947fdeadbcca973ccbc4fbdfe9ac1eab1d54116046cab71fe2faf30bf",
+   "sha256_pesos_optimizada": "fbb5ab26df7aa194c5b86ded10c260ae08afee89cdad8d309f146ecf27ccaa81",
+   "bytes_pesos_optimizada": 41216,
+   "arena_optimizada": 29536,
+   "pasos": 30,
+   "rutas": {
+    "quantize_xor80_palabras": 1,
+    "accx_conv": 15,
+    "dw_anillo": 8,
+    "add_tablas": 3,
+    "pie_conv": 1,
+    "referencia": 1,
+    "fc_plegado": 1
+   },
+   "capas": [
+    {
+     "paso": 1,
+     "operador": "PAD+CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "filas",
+     "scratch": 543
+    },
+    {
+     "paso": 2,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1263
+    },
+    {
+     "paso": 3,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 1,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 4,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 1,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 5,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 3615
+    },
+    {
+     "paso": 6,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 7,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 1,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 8,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 2031
+    },
+    {
+     "paso": 9,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 11,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 1,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 12,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 3615
+    },
+    {
+     "paso": 13,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 3,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 14,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 15,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 2319
+    },
+    {
+     "paso": 16,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 18,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 19,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 4335
+    },
+    {
+     "paso": 20,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 21,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 22,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1455
+    },
+    {
+     "paso": 23,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 6,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 25,
+     "operador": "CONV_2D",
+     "ruta": "accx_conv",
+     "nv": 2,
+     "modo": "directo",
+     "scratch": 0
+    },
+    {
+     "paso": 26,
+     "operador": "PAD+DEPTHWISE_CONV_2D",
+     "ruta": "dw_anillo",
+     "nv": null,
+     "modo": null,
+     "scratch": 1935
+    },
+    {
+     "paso": 27,
+     "operador": "CONV_2D",
+     "ruta": "pie_conv",
+     "nv": null,
+     "modo": null,
+     "scratch": 0
+    }
+   ]
+  }
+ }
+}

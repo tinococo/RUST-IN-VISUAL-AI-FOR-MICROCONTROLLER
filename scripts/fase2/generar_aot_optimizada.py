@@ -9,6 +9,11 @@ Parte del mismo análisis que la equivalente (`generar_aot.analizar`) y emite, p
 
 Fusiones (diseño §5): PAD → consumidor (O5), QUANTIZE final → SOFTMAX o FULLY_CONNECTED (O9). La QUANTIZE de la
 entrada se ejecuta como `xor 0x80` por palabras. Es determinista; no ejecuta ninguna inferencia.
+
+**v2** (docs/fase2/optimizada-v2.md): las CONV con `nv = kh·⌈kw·cin/16⌉ <= 6` van por `accx_conv`
+(`optimizado::conv_accx`) y las DEPTHWISE por `dw_anillo` (`optimizado::dw_anillo`), con parámetros de
+recuantización ACCX por canal `[4·b', m, 1 + 2^rs + zp·2^(rs+1), rs + 1]` (Lema 3: exige `rs <= 21` y
+`|acc + b'| < 2^29`, que se verifican por capa). Las CONV con `nv > 6` conservan la ruta `pie_conv` de la v1.
 """
 import json
 import math
@@ -22,6 +27,9 @@ I32_MIN, I32_MAX = -(1 << 31), (1 << 31) - 1
 COTA_CARRIL = (1 << 19) - 1
 DOS_29 = 1 << 29
 DOS_30 = 1 << 30
+VERSION_OPTIMIZADA = "2.0.0"
+NV_MAX = 6
+KH_MAX_ANILLO = 8
 
 
 class ErrorOpt(Exception):
@@ -223,47 +231,81 @@ def construir_pasos(a, datos_pesos):
             bd = np.frombuffer(datos_pesos[p["sesgos"][0]:p["sesgos"][0] + p["sesgos"][1]], dtype="<i4").astype(np.int64)
             fw = p["forma_pesos"]
             kh, kw = p["kernel"]
+            fs = p["forma_salida"]
             if op == "CONV_2D":
                 cout, cin = fw[0], fw[3]
                 terminos = kh * kw * cin
                 mat = wd.astype(np.int64).reshape(cout, terminos)
-                bloques = math.ceil(cout / 16)
-                emp = np.zeros((bloques, terminos, 16), np.int8)
-                for oc in range(cout):
-                    emp[oc // 16, :, oc % 16] = mat[oc]
-                tramo = tramo_maximo(mat)
-                exigir(tramo >= 1, f"paso {k}: tramo 0")
-                q.update(ruta="pie_conv", tramo=int(tramo), terminos=int(terminos))
-                pre.update(lema_a_carril_tramo=int(tramo), terminos=int(terminos),
-                           volcados_por_bloque=int(math.ceil(terminos / tramo)))
+                nseg = math.ceil(kw * cin / 16)
+                nv = kh * nseg
+                if nv <= NV_MAX:
+                    # v2: [oc][fila][segmento][16], ceros fuera de kw·cin.
+                    emp = np.zeros((cout, kh, nseg * 16), np.int8)
+                    emp[:, :, :kw * cin] = wd.reshape(cout, kh, kw * cin)
+                    modo = "filas" if (pt, pl) != (0, 0) or (kh, kw) != (1, 1) else "directo"
+                    q.update(ruta="accx_conv", nv=int(nv), nseg=int(nseg), modo=modo, terminos=int(terminos))
+                    pre.update(nv_le_6=True, terminos=int(terminos))
+                else:
+                    bloques = math.ceil(cout / 16)
+                    emp = np.zeros((bloques, terminos, 16), np.int8)
+                    for oc in range(cout):
+                        emp[oc // 16, :, oc % 16] = mat[oc]
+                    tramo = tramo_maximo(mat)
+                    exigir(tramo >= 1, f"paso {k}: tramo 0")
+                    q.update(ruta="pie_conv", tramo=int(tramo), terminos=int(terminos))
+                    pre.update(lema_a_carril_tramo=int(tramo), terminos=int(terminos),
+                               volcados_por_bloque=int(math.ceil(terminos / tramo)))
             else:
                 exigir(p["dm"] == 1, f"paso {k}: multiplicador de profundidad {p['dm']}")
                 cout = fw[3]
                 tomas = kh * kw
                 exigir(tomas <= 31, f"paso {k}: {tomas} tomas > 31")
+                exigir(kh <= KH_MAX_ANILLO, f"paso {k}: kh = {kh} > {KH_MAX_ANILLO}")
                 mat = wd.astype(np.int64).reshape(tomas, cout).T
-                c16 = math.ceil(cout / 16) * 16
-                emp = np.zeros((tomas, c16), np.int8)
-                emp[:, :cout] = wd.reshape(tomas, cout)
-                q.update(ruta="pie_dw")
-                pre.update(tomas=tomas, cota_carril_tomas=tomas * 128 * 128, tomas_le_31=True)
+                bloques = math.ceil(cout / 16)
+                # v2: [bloque][toma][16], ceros en los canales de relleno.
+                emp = np.zeros((bloques, tomas, 16), np.int8)
+                w2 = wd.reshape(tomas, cout)
+                for c in range(cout):
+                    emp[c // 16, :, c % 16] = w2[:, c]
+                q.update(ruta="dw_anillo")
+                pre.update(tomas=tomas, cota_carril_tomas=tomas * 128 * 128, tomas_le_31=True, kh_le_8=True)
             plegado = bd + o_x * mat.sum(axis=1)
             exigir(np.abs(plegado).max() <= I32_MAX, f"paso {k}: sesgo plegado no cabe en int32")
             cota = int((128 * np.abs(mat).sum(axis=1) + np.abs(plegado)).max())
             exigir(cota < DOS_30, f"paso {k}: |acc + b'| puede llegar a 2^30")
-            fs = p["forma_salida"]
             ancho_rel = (fs[2] - 1) * p["stride"][1] + kw
             alto_rel = (fs[1] - 1) * p["stride"][0] + kh
             copia = (pt, pl) != (0, 0) or ancho_rel > fe[2] or alto_rel > fe[1]
-            if op == "CONV_2D":
+            if q["ruta"] in ("accx_conv", "dw_anillo"):
+                # Recuantización ACCX (Lema 3): rs en [1, 21], |acc + b'| < 2^29, zp de salida en int8.
+                zp_s = p["off_salida"]
+                exigir(all(1 <= -sh <= 21 for sh in shifts), f"paso {k}: rs fuera de [1, 21] (ACCX)")
+                exigir(cota < DOS_29, f"paso {k}: |acc + b'| puede llegar a 2^29 (ACCX)")
+                exigir(-128 <= zp_s <= 127, f"paso {k}: zp de salida fuera de int8")
+                params = []
+                for c in range(len(mults)):
+                    rs = -shifts[c]
+                    params.append([4 * int(plegado[c]), int(mults[c]), 1 + (1 << rs) + zp_s * (1 << (rs + 1)), rs + 1])
+                    exigir(all(I32_MIN <= v <= I32_MAX for v in params[-1]), f"paso {k}: parámetro ACCX fuera de int32")
+                q["params_accx"] = params
+                pre.update(rs_le_21=True, cota_menor_2e29=True, zp_salida_int8=True)
+            if q["ruta"] == "accx_conv":
+                if q["modo"] == "filas":
+                    l_fila = math.ceil(((fs[2] - 1) * p["stride"][1] * fe[3] + 16 * q["nseg"] + 16) / 16) * 16
+                    scratch = kh * l_fila + 15
+                else:
+                    scratch = 0
+            elif op == "CONV_2D":
                 scratch = kh * ancho_rel * fe[3] if copia else 0
             else:
                 c16 = math.ceil(fe[3] / 16) * 16
                 scratch = kh * ancho_rel * c16 + 15
             q.update(kernel=[kh, kw], stride=p["stride"], pad=[pt, pl], off_entrada=o_x, off_salida=p["off_salida"],
                      act=p["act"], mult=mults, rs=[-s for s in shifts], pesos_emp=emp.tobytes(),
-                     sesgo_plegado=plegado.astype("<i4").tobytes(), scratch=int(scratch),
-                     cota_acumulador_plegado=cota)
+                     scratch=int(scratch), cota_acumulador_plegado=cota)
+            if q["ruta"] in ("pie_conv", "pie_dw"):
+                q["sesgo_plegado"] = plegado.astype("<i4").tobytes()
             pre.update(shift_en_m31_m1=True, mult_en_2e30_2e31=True, menos_o_x_en_int8=True,
                        cota_acumulador_plegado=cota, cota_menor_2e30=True, dilatacion_1=True)
         elif op == "MAX_POOL_2D":
@@ -376,6 +418,7 @@ def generar_optimizada(a, version, sha256_bytes):
     for q in pasos:
         if "pesos_emp" in q:
             q["tramo_pesos"] = agregar(q.pop("pesos_emp"))
+        if "sesgo_plegado" in q:
             q["tramo_sesgo"] = agregar(q.pop("sesgo_plegado"))
     while len(blob) % 16:
         blob.append(0)
@@ -384,7 +427,7 @@ def generar_optimizada(a, version, sha256_bytes):
     ident = a["ident"]
     L = []
     w = L.append
-    w(f"// Código generado por scripts/fase2/generar_aot.py v{version} (variante optimizada). NO EDITAR A MANO.")
+    w(f"// Código generado por scripts/fase2/generar_aot.py v{version} (variante optimizada {VERSION_OPTIMIZADA}). NO EDITAR A MANO.")
     w(f"// Modelo: {ident}. SHA-256 del .tflite: {a['sha256_tflite']}")
     w(f"// SHA-256 de los pesos optimizados: {sha256_bytes(pesos)}")
     w("// Kernels: neuroyams_kernels::optimizado (carriles PIE con la característica `pie`, modelo portable si no).")
@@ -397,6 +440,8 @@ def generar_optimizada(a, version, sha256_bytes):
     w(f"pub const ARENA_BYTES: u32 = {cabeza};")
     w("pub const SCRATCH_BYTES: u32 = 0; // el scratch está dentro de ARENA_BYTES (pseudotensores del plan)")
     w(f"pub const NUM_PASOS: usize = {len(pasos)};")
+    w(f"/// Versión de la variante optimizada (rutas v2: accx_conv y dw_anillo).")
+    w(f"pub const VERSION_OPTIMIZADA: &str = \"{VERSION_OPTIMIZADA}\";")
     w("")
     snake = ident.replace("-", "_")
     w(f"#[cfg_attr(target_arch = \"xtensa\", unsafe(link_section = \".rodata.ny_aot_opt.{snake}\"))]")
@@ -419,6 +464,8 @@ def generar_optimizada(a, version, sha256_bytes):
         if q["ruta"] in ("pie_conv", "pie_dw"):
             w(f"static M{j}: [i32; {len(q['mult'])}] = {_lista(q['mult'])};")
             w(f"static RS{j}: [u8; {len(q['rs'])}] = {_lista(q['rs'])};")
+        elif q["ruta"] in ("accx_conv", "dw_anillo"):
+            w(f"static PK{j}: [[i32; 4]; {len(q['params_accx'])}] = [" + ", ".join(_lista(v) for v in q["params_accx"]) + "];")
         elif q["ruta"] == "add_tablas":
             w(f"pub static T1_{j}: [i32; 256] = {_lista(q['t1'])};")
             w(f"pub static T2_{j}: [i32; 256] = {_lista(q['t2'])};")
@@ -464,6 +511,23 @@ def generar_optimizada(a, version, sha256_bytes):
             else:
                 w(f"    let p = optimizado::dw::DwOpt {{ {comun} }};")
                 w(f"    optimizado::dw::dw(&mut optimizado::carriles_por_defecto(), &p, {fe}, como_i8(e), {fs}, como_i8_mut(s), {scx});")
+        elif ruta in ("accx_conv", "dw_anillo"):
+            pw = q["tramo_pesos"]
+            if q["scratch"] > 0:
+                w(f"    let (e, s, sc) = tramos2s(arena, {te}, {ts}, SC{j});")
+                scx = "como_i8_mut(sc)"
+            else:
+                w(f"    let (e, s) = tramos2(arena, {te}, {ts});")
+                scx = "&mut []"
+            comun = (f"kernel: ({q['kernel'][0]}, {q['kernel'][1]}), stride: ({q['stride'][0]}, {q['stride'][1]}), "
+                     f"pad: ({q['pad'][0]}, {q['pad'][1]}), off_entrada: {q['off_entrada']}, "
+                     f"act: ({q['act'][0]}, {q['act'][1]}), params: &PK{j}, pesos: pesos_i8({pw[0]}, {pw[1]})")
+            if ruta == "accx_conv":
+                w(f"    let p = optimizado::conv_accx::ConvAccx {{ {comun} }};")
+                w(f"    optimizado::conv_accx::conv_accx(&mut optimizado::accx_por_defecto(), &p, {fe}, como_i8(e), {fs}, como_i8_mut(s), {scx});")
+            else:
+                w(f"    let p = optimizado::dw_anillo::DwAnillo {{ {comun} }};")
+                w(f"    optimizado::dw_anillo::dw_anillo(&mut optimizado::carriles_por_defecto(), &p, {fe}, como_i8(e), {fs}, como_i8_mut(s), {scx});")
         elif ruta == "maxpool_swar":
             w(f"    let (e, s) = tramos2(arena, {te}, {ts});")
             w(f"    optimizado::pool::max_pool_2x2({fe}, como_i8(e), {fs}, como_i8_mut(s));")
