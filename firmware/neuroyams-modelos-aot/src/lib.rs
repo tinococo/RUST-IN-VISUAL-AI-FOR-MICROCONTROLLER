@@ -137,6 +137,11 @@ pub static MODELOS_EQUIVALENTE: [EntradaModelo; 3] = [
     EntradaModelo { info: &wv_benx13::INFO, invocar: wv_benx13::invocar, invocar_perfil: wv_benx13::invocar_perfil },
 ];
 
+/// Pesos estáticos de cada modelo de la variante equivalente (mismo orden que `MODELOS_EQUIVALENTE`), para que
+/// el firmware calcule su SHA-256 en el dispositivo al arrancar (diseño §7.6).
+pub static PESOS_EQUIVALENTE: [&[u8]; 3] =
+    [&colabnas_k2_c3::PESOS.0, &wv_anas_benalla::PESOS.0, &wv_benx13::PESOS.0];
+
 // Hueco de la variante optimizada: la rellenará el PT3 con `optimizada.rs` de cada modelo.
 #[cfg(feature = "optimizado")]
 compile_error!("la característica `optimizado` está pendiente del PT3: aún no existe `optimizada.rs`");

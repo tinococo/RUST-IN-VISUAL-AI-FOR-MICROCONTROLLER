@@ -35,7 +35,7 @@ sys.path.insert(0, str(AQUI))
 from planificador_tflm import alinear, greedy_tflm, vidas_tflm  # noqa: E402
 from inventariar_fase2 import padding_tflm, rango_activacion  # noqa: E402
 
-VERSION_GENERADOR = "1.0.0"
+VERSION_GENERADOR = "1.1.0"
 SALIDA_POR_DEFECTO = "D:/investigacion/NEUROYAMS-LAB/tmp-fase2/aot"
 MODELOS_FASE2 = ["colabnas-k2-c3", "wv-anas-benalla", "wv-benx13"]
 NOMBRES_OP = {v: k for k, v in vars(esquema.BuiltinOperator).items() if not k.startswith("_")}
@@ -459,7 +459,7 @@ def emitir_rs(a, nombre_snake):
     w("")
     ruta_pesos = f'"/{ident}/pesos-equivalente.bin"'
     w(f"#[cfg_attr(target_arch = \"xtensa\", unsafe(link_section = \".rodata.ny_aot.{nombre_snake}\"))]")
-    w(f"static PESOS: Alineado16<[u8; {len(a['pesos'])}]> = "
+    w(f"pub static PESOS: Alineado16<[u8; {len(a['pesos'])}]> = "
       f"Alineado16(*include_bytes!(concat!(env!(\"NY_AOT_DIR\"), {ruta_pesos})));")
     w("")
     w("fn pesos_i8(ini: usize, len: usize) -> &'static [i8] { como_i8(&PESOS.0[ini..ini + len]) }")
