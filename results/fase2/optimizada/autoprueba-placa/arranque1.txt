@@ -1,0 +1,7 @@
+# captura_inicio_utc=2026-12-09T05:03:56.315658+00:00
+I (105) esp_image: segment 4: paddr=00020020 vaddr=42010020 sizeNY-AUTOPRUEBA-PIE inicio version=0.1.0 cpenable_antes=0xff casos=1500 trabajo=163840
+NY-AUTOPRUEBA-PIE motor=pie semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+
+# captura_fin_utc=2026-12-09T05:05:26.376697+00:00 lineas_fin=0
