@@ -1,0 +1,30 @@
+{
+  "fecha": "2026-12-09",
+  "tipo_evidencia": "M-host (x86_64) y P (pruebas exhaustivas); en el host, ACCX y QACC son los modelos portables (optimizado::accx::Modelo y optimizado::carriles::Modelo); la semántica PIE en ejecución solo la comprueba la autoprueba en la placa, pendiente",
+  "kernels": {
+    "comando": "cd firmware/neuroyams-kernels && cargo test --release",
+    "resultado": "36 pruebas verdes (v1 sin cambios: huellas de la autoprueba v1 7520727d, 52d50354, 814d9b82, 02727bd1)",
+    "v2": {
+      "recuantizar_accx_exhaustivo_en_el_dominio_de_los_modelos": "Lema 3 frente a MBQM + zp + clamp para |x| <= 2^21, rs en [1, 21], zp en {-128, 0, 127} y m en {2^30, 2^30+1, 1518500250, 2^31-2, 2^31-1}, con el sesgo y con el acumulador",
+      "recuantizar_accx_aleatorio_en_todo_el_dominio": "10^7 casos con |acc + b'| < 2^29, m en [2^30, 2^31), rs en [1, 21], zp y clamp arbitrarios; la versión con comprobación de desbordamiento no aborta",
+      "desempaquetar_palabras_igual_a_v1": "2·10^6 volcados aleatorios y extremos: igual al desempaquetado de la v1 y al original",
+      "autoprueba_v2_con_modelos": "semillas 1, 2, 3 y 0xC0FFEE, 1500 casos cada una (750 conv_accx y 750 dw_anillo; modo filas, directo, entrada desalineada, k en {1,2,3,5}, C hasta 128), 0 discrepancias frente a referencia::conv2d/depthwise, 0 omitidos"
+    }
+  },
+  "modelos": {
+    "comando": "cd firmware/neuroyams-modelos-aot && NY_AOT_DIR=D:/nyb/aot-v2 NY_FIXTURES_WV=<fixtures-wv> cargo test --release --features optimizado -- --include-ignored",
+    "resultado": "14 pruebas verdes (equivalente y optimizada v2)",
+    "sinteticas": "96/96 casos (3 x 32) con salida idéntica a BUILTIN_REF; 2272 intermedios idénticos por SHA-256 y 96 alias en situ de ADD (mismo criterio que la v1)",
+    "wake_vision": {
+      "colabnas-k2-c3": "500/500 idénticas, aciertos 359 (BUILTIN_REF 359)",
+      "wv-anas-benalla": "500/500 idénticas, aciertos 417 (BUILTIN_REF 417)",
+      "wv-benx13": "500/500 idénticas, aciertos 410 (BUILTIN_REF 410)"
+    },
+    "fixtures_wv": "regeneradas el 2026-12-09 con scripts/fase2/oraculo_builtin_ref.py desde datasets/wake-vision/test en una copia aislada (D:/nyb/oraculo-v2): byte a byte iguales a las de tmp-fase2/fixtures-wv; se pasaron las pruebas con las dos",
+    "precondiciones": "precondiciones_del_manifiesto comprueba para accx_conv y dw_anillo rs <= 21, |acc + b'| < 2^29, nv <= 6, kh <= 8 y que params_accx = param_accx(b', m, rs, zp) canal a canal"
+  },
+  "xtensa": {
+    "comando": "python -I scripts/fase2/comprobar_xtensa_optimizada.py --ny-aot-dir D:/nyb/aot-v2 --objetivo D:/nyb/xt-v2 --binutils <esp-14.2.0>/bin --salida results/fase2/v2/xtensa-pie.json",
+    "resultado": "ok: sin rutinas de coma flotante ni de 64 bits (__muldi3, __divdi3...) y sin instrucciones de la FPU; 255 instrucciones ee.* en conv_accx y 38 en dw_anillo"
+  }
+}

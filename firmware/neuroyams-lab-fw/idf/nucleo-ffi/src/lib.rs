@@ -545,6 +545,8 @@ fn registrar_motores_rust(motores: &mut Vec<Box<dyn Motor>>) -> Vec<(&'static st
     // `pie` de neuroyams-modelos-aot, activada por `optimizado`).
     #[cfg(feature = "optimizado")]
     {
+        // Versión de la variante optimizada (v2: conv_accx y dw_anillo); el nombre del motor no cambia.
+        extra.push(("rust_optimizado_version", String::from(neuroyams_modelos_aot::VERSION_OPTIMIZADO)));
         let mut op = MotorAot::new("rust-optimizado", &neuroyams_modelos_aot::MODELOS_OPTIMIZADO, FuenteArenaIdf, sha_blob);
         for (k, s) in op.verificar_pesos(&neuroyams_modelos_aot::PESOS_OPTIMIZADO, &COMPONENTES_PESOS_OPTIMIZADO,
                                          |w| plat().sha256(w)) {

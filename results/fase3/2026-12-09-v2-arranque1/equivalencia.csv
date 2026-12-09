@@ -1,0 +1,13 @@
+arranque,origen,motor,modelo,fuente,n,identicas,bytes_distintos_total,primera_discrepancia,motores_comparados,entre_motores_identicas
+1,esp32s3,tflm-esp-nn,colabnas-k2-c3,sintetica,32,32,0,,2,32
+1,esp32s3,tflm-esp-nn,colabnas-k2-c3,wake_vision,500,500,0,,2,500
+1,esp32s3,rust-optimizado,colabnas-k2-c3,sintetica,32,32,0,,2,32
+1,esp32s3,rust-optimizado,colabnas-k2-c3,wake_vision,500,500,0,,2,500
+1,esp32s3,tflm-esp-nn,wv-anas-benalla,sintetica,32,32,0,,2,32
+1,esp32s3,tflm-esp-nn,wv-anas-benalla,wake_vision,500,500,0,,2,500
+1,esp32s3,rust-optimizado,wv-anas-benalla,sintetica,32,32,0,,2,32
+1,esp32s3,rust-optimizado,wv-anas-benalla,wake_vision,500,500,0,,2,500
+1,esp32s3,tflm-esp-nn,wv-benx13,sintetica,32,32,0,,2,32
+1,esp32s3,tflm-esp-nn,wv-benx13,wake_vision,500,500,0,,2,500
+1,esp32s3,rust-optimizado,wv-benx13,sintetica,32,32,0,,2,32
+1,esp32s3,rust-optimizado,wv-benx13,wake_vision,500,500,0,,2,500

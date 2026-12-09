@@ -11,14 +11,22 @@
 //! - [`fc`]: FULLY_CONNECTED con sesgo plegado y recuantización rápida (O7).
 //! - [`autoprueba`]: comparación de los kernels con carriles frente a la referencia en formas y parámetros
 //!   aleatorios y extremos. En el host se ejecuta con el modelo; en la placa, con PIE.
+//!
+//! **v2** (segunda iteración, `docs/fase2/optimizada-v2.md`):
+//! - [`accx`]: producto escalar en ACCX con ventanas no alineadas y recuantización ACCX en el mismo `asm!`.
+//! - [`conv_accx`]: CONV_2D con carriles = términos (sustituye a [`conv`] cuando `nv <= 6`).
+//! - [`dw_anillo`]: DEPTHWISE con anillo de filas, cargas fusionadas y epílogo por palabras (sustituye a [`dw`]).
 #![allow(unsafe_code)]
 
+pub mod accx;
 pub mod add;
 pub mod aritmetica;
 pub mod autoprueba;
 pub mod carriles;
 pub mod conv;
+pub mod conv_accx;
 pub mod dw;
+pub mod dw_anillo;
 pub mod fc;
 pub mod pool;
 pub mod quantize;
@@ -35,6 +43,21 @@ pub type CarrilesPorDefecto = carriles::Modelo;
 #[inline(always)]
 pub fn carriles_por_defecto() -> CarrilesPorDefecto {
     CarrilesPorDefecto::default()
+}
+
+/// Versión de la variante optimizada de estos kernels (v2: `conv_accx` y `dw_anillo`).
+pub const VERSION: &str = "2.0.0";
+
+/// Implementación ACCX que usa el código generado: PIE en la placa con `pie`, el modelo portable en el host.
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+pub type AccxPorDefecto = accx::Pie;
+#[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+pub type AccxPorDefecto = accx::Modelo;
+
+/// Construye la implementación ACCX por defecto.
+#[inline(always)]
+pub fn accx_por_defecto() -> AccxPorDefecto {
+    AccxPorDefecto::default()
 }
 
 /// Lectura de una palabra de 32 bits alineada de un tramo de bytes.

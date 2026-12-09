@@ -665,6 +665,7 @@ def generar_optimizada(lab, contratos, ident, salida, fc_aritmetica="tflm"):
         tflite=dict(ruta=contrato["ruta"], sha256=a["sha256_tflite"], bytes=a["bytes_tflite"]),
         pesos=parcial["pesos"], codigo=dict(archivo="optimizada.rs", sha256=sha256_bytes(rs.encode("utf-8"))),
         generador=dict(nombre="scripts/fase2/generar_aot.py", version=VERSION_GENERADOR,
+                       version_optimizada=gopt.VERSION_OPTIMIZADA,
                        sha256_script=sha256_bytes(script.read_bytes()),
                        sha256_script_optimizada=sha256_bytes(script_opt.read_bytes()),
                        commit_ultimo_cambio=git_ultimo_commit(script_opt)),

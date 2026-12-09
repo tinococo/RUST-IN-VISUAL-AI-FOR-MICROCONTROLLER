@@ -186,6 +186,10 @@ pub static MODELOS_OPTIMIZADO: [EntradaModelo; 3] = [
     EntradaModelo { info: &wv_benx13_opt::INFO, invocar: wv_benx13_opt::invocar, invocar_perfil: wv_benx13_opt::invocar_perfil },
 ];
 
+/// Versión de la variante optimizada generada (v2: rutas `accx_conv` y `dw_anillo`), para `IDENTIDAD`.
+#[cfg(feature = "optimizado")]
+pub const VERSION_OPTIMIZADO: &str = colabnas_k2_c3_opt::VERSION_OPTIMIZADA;
+
 /// Pesos estáticos de la variante optimizada (mismo orden que `MODELOS_OPTIMIZADO`), para el SHA-256 en el dispositivo.
 #[cfg(feature = "optimizado")]
 pub static PESOS_OPTIMIZADO: [&[u8]; 3] =

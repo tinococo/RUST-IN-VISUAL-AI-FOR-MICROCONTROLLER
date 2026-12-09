@@ -1,0 +1,38 @@
+{
+ "descripcion": "Tamaño de las secciones del build B3 (tres motores) con el optimizado v1 (D:/nyb/b3, el medido en la Fase III, arranque 1) y con el optimizado v2 (D:/nyb/b3v2). Compilados con herramientas/compilar.ps1 -Variante B3, ESP-IDF v5.5.4 y el mismo sdkconfig.",
+ "b3_v1": {
+  "elf_sha256": "458e3178cc3c98c07e999d1af1029ad17e1ec54e9f437b6d5a1bbf1ff9ca67dd",
+  "secciones": {
+   ".iram0.text": 62635,
+   ".dram0.data": 14200,
+   ".dram0.bss": 254792,
+   ".flash.text": 415344,
+   ".flash.rodata": 2748384
+  }
+ },
+ "b3_v2": {
+  "elf_sha256": "19599061a02b3286d5645bcfc801c6e7c0add835dcc2b45899527957270bd458",
+  "bin_sha256": "2f8379b3a09671b79d3954cc736da41603a5b4d761202ebd8d1c106742e812d6",
+  "secciones": {
+   ".iram0.text": 62635,
+   ".dram0.data": 14200,
+   ".dram0.bss": 254792,
+   ".flash.text": 416580,
+   ".flash.rodata": 2767008
+  }
+ },
+ "delta_v2_menos_v1": {
+  ".iram0.text": 0,
+  ".dram0.data": 0,
+  ".dram0.bss": 0,
+  ".flash.text": 1236,
+  ".flash.rodata": 18624
+ },
+ "explicacion_rodata": "parámetros ACCX de 16 B por canal (42 496 B en 2656 canales) en lugar de M, RS y el sesgo plegado (9 B por canal), y pesos reordenados; neto calculado de los manifiestos: +18 592 B",
+ "arena_bytes": {
+  "colabnas-k2-c3": 15008,
+  "wv-anas-benalla": 34672,
+  "wv-benx13": 29536,
+  "nota": "iguales a la v1 (plan del generador)"
+ }
+}

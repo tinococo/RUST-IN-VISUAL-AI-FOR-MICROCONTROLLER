@@ -246,6 +246,34 @@ fn precondiciones_del_manifiesto() {
                         assert_eq!(pre["valor_relleno"].as_i64().unwrap(), -p["off_entrada"].as_i64().unwrap());
                     }
                 }
+                "accx_conv" | "dw_anillo" => {
+                    for k in ["shift_en_m31_m1", "mult_en_2e30_2e31", "menos_o_x_en_int8", "cota_menor_2e30", "dilatacion_1",
+                              "rs_le_21", "cota_menor_2e29", "zp_salida_int8"] {
+                        assert_eq!(pre[k], true, "{nombre} paso {}: {k}", p["paso"]);
+                    }
+                    assert!(pre["cota_acumulador_plegado"].as_i64().unwrap() < 1 << 29);
+                    assert!(p["rs"].as_array().unwrap().iter().all(|r| (1..=21).contains(&r.as_i64().unwrap())));
+                    if p["ruta"] == "accx_conv" {
+                        assert_eq!(pre["nv_le_6"], true);
+                        assert!(p["nv"].as_u64().unwrap() <= 6);
+                    } else {
+                        assert!(pre["tomas"].as_u64().unwrap() <= 31 && p["kernel"][0].as_u64().unwrap() <= 8);
+                    }
+                    if pre.get("pad_fusionado").is_some() {
+                        assert_eq!(pre["relleno_igual_menos_o_x"], true);
+                        assert_eq!(pre["valor_relleno"].as_i64().unwrap(), -p["off_entrada"].as_i64().unwrap());
+                    }
+                    // Los parámetros ACCX son los de param_accx con el sesgo plegado del manifiesto.
+                    let rs = p["rs"].as_array().unwrap();
+                    let mult = p["mult"].as_array().unwrap();
+                    let zp = p["off_salida"].as_i64().unwrap() as i32;
+                    for (c, pk) in p["params_accx"].as_array().unwrap().iter().enumerate() {
+                        let v: Vec<i32> = pk.as_array().unwrap().iter().map(|x| x.as_i64().unwrap() as i32).collect();
+                        let esperado = neuroyams_kernels::optimizado::aritmetica::param_accx(
+                            v[0] / 4, mult[c].as_i64().unwrap() as i32, rs[c].as_u64().unwrap() as u32, zp);
+                        assert_eq!(v[..], esperado[..], "{nombre} paso {} canal {c}", p["paso"]);
+                    }
+                }
                 "maxpool_swar" => assert_eq!(pre["swar_2x2_valid_act_completa_alineado"], true),
                 "fc_plegado" => assert_eq!(pre["cota_menor_2e30"], true),
                 _ => {}
