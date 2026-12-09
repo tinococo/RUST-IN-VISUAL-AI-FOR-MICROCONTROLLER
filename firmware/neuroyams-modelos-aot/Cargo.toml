@@ -18,6 +18,11 @@ optimizado = []
 [dependencies]
 neuroyams-kernels = { path = "../neuroyams-kernels" }
 
+# Solo para las pruebas del host (PT1.4): SHA-256 y lectura de manifiestos/fixtures. No entran en el firmware.
+[dev-dependencies]
+sha2 = "0.10"
+serde_json = "1"
+
 [profile.release]
 panic = "abort"
 codegen-units = 1
