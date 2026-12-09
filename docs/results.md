@@ -1,15 +1,17 @@
-# Resultados
+# Resultados y evidencia
 
-Todavía no se han reportado benchmarks de inferencia de IA. Mantén las mediciones originales vinculadas a un protocolo, commit de código, versión del modelo y split del dataset. Reporta las ejecuciones fallidas y las desviaciones junto con las exitosas.
+Esta página orienta hacia los resultados interpretados. Los registros originales, tablas y artefactos reproducibles se conservan en el directorio `results/` del repositorio; cada informe debe indicar qué se midió, en qué entorno y cuáles son sus límites.
 
-## Diagnóstico inicial de hardware (2026-11-28)
+## Resultados por tema
 
-| Métrica | Resultado reportado |
-|---|---|
-| Flash | 16 MB |
-| PSRAM inicializada | 8 388 608 bytes |
-| Heap interno libre al inicio | 73 744 bytes |
-| Heap total libre al inicio | 8 462 352 bytes |
-| Prueba de memoria | PASS (1 048 576 bytes) |
+- [Fase I y análisis de arquitecturas](model-analysis/index.md): análisis comparativos, reconstrucciones, mediciones físicas y validaciones de operadores.
+- [Fases II y III](fase2/estado-fase2-fase3.md): estado de implementación, equivalencia y evaluación documentada.
+- [Selección de detector de personas](model-analysis/detector-personas.md): evidencia de selección y artefactos asociados.
+- [NEUROYAMS LAB](lab/index.md): validación de la infraestructura y registros de las sesiones físicas.
+- [Hardware ESP32-S3](hardware.md): diagnóstico inicial de la plataforma y límites de esas mediciones.
 
-Estos son hallazgos preliminares de diagnóstico, no resultados de rendimiento de inferencia. Consulta el [diario de puesta en marcha](journal/posts/2026-11-28-esp32s3-bringup.md) y la [guía de configuración](methodology/rust-esp32-setup.md). El directorio de resultados del repositorio contiene la transcripción seleccionada de terminal y el CSV. La revisión exacta del código fuente local sigue sin registrarse.
+## Cómo leer la evidencia
+
+Las mediciones de placa, las ejecuciones en host, las predicciones estáticas y los modelos sintéticos son tipos de evidencia distintos. Cada informe debe mantener esa distinción y enlazar al protocolo, código, configuración y archivos originales disponibles. Las ejecuciones fallidas y las discrepancias se conservan junto con los resultados satisfactorios.
+
+Para localizar los archivos por experimento y conocer las reglas de nombres, abre `results/README.md` en el repositorio.

@@ -1,20 +1,25 @@
-# Inteligencia artificial visual en microcontroladores
+# NEUROYAMS
 
-**Estado de investigación:** análisis y reproducción de arquitecturas modernas; controles preliminares ejecutados, optimizaciones de modelos recientes aún no demostradas.
+NEUROYAMS investiga arquitecturas de inteligencia visual para microcontroladores y compara sus implementaciones con protocolos reproducibles. El repositorio reúne análisis científicos, firmware, herramientas y evidencia de laboratorio.
 
-NEUROYAMS estudia arquitecturas modernas de Visual AI para microcontroladores y desarrolla modificaciones estructurales y algorítmicas implementadas en Rust. Priorizamos modelos recientes de nuestra bibliografía (2024–2026) y evaluamos su rendimiento frente a C++ en condiciones controladas, distinguiendo el efecto de la arquitectura del efecto del motor de inferencia.
+## Elige por dónde empezar
 
-La plataforma inicial es ESP32-S3 (16 MB flash, 8 MiB PSRAM). Ya se ejecutó un control lineal INT8 en hardware y se registró una discrepancia numérica de MobileNet V1 en Windows; ambos son controles, no objetivos principales. El laboratorio virtual del Issue #38 permitirá analizar imágenes y videos a distintas resoluciones, calidad de reconocimiento, latencia y memoria antes de contrastar con el hardware físico.
+| Si quieres… | Empieza en… |
+|---|---|
+| Conocer el estado y el orden de la investigación | [Plan de actividades](gestion/PLAN.md) |
+| Usar el laboratorio de escritorio | [NEUROYAMS LAB](lab/index.md) y su [manual](lab/manual.md) |
+| Preparar o recuperar la plataforma física | [Hardware](hardware.md) y [configuración del ESP32-S3](methodology/rust-esp32-setup.md) |
+| Revisar candidatos y análisis de modelos | [Análisis de modelos](model-analysis/index.md) y [literatura](literature/index.md) |
+| Entender protocolos y criterios experimentales | [Metodología](methodology/index.md) |
+| Consultar hallazgos y evidencia original | [Resultados](results.md) |
+| Consultar datasets y modelos | [Datasets](datasets.md) y [análisis de modelos](model-analysis/index.md) |
 
-## Explora la investigación
+## Organización
 
-- [Diario de investigación](journal/index.md): registro cronológico de actividades y decisiones.
-- [Literatura](literature/index.md): fuentes científicas y evidencia.
-- [Análisis de modelos](model-analysis/index.md): arquitecturas candidatas y requisitos computacionales.
-- [Selección preliminar](model-analysis/selection.md): prioridades y controles.
-- [Comparaciones](comparisons/index.md): criterios de selección y evidencia comparable.
-- [Metodología](methodology/index.md): diseño experimental y reproducibilidad.
-- [Hardware](hardware.md) y [datasets](datasets.md): recursos experimentales.
-- [Resultados](results.md): hallazgos medidos.
+- `docs/` contiene documentación explicativa y la navegación del sitio.
+- `firmware/`, `lab/` y `scripts/` contienen el código ejecutable y las herramientas.
+- `experiments/` describe protocolos y actividades; `results/` conserva la evidencia correspondiente.
+- `datasets/` y `models/` documentan procedencia, selección y disponibilidad.
+- `templates/` ayuda a registrar decisiones, protocolos y resultados con un formato común.
 
-Una posible dirección futura es el procesamiento visual inspirado en la biología. No es un resultado demostrado de este estudio.
+El README del repositorio ofrece el mapa general y los directorios `experiments/`, `datasets/` y `models/` conservan sus protocolos y catálogos complementarios. El [diario](journal/index.md) mantiene la secuencia cronológica; para el estado vigente, consulta el plan de actividades.

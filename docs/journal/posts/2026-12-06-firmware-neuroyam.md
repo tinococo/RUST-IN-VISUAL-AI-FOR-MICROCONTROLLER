@@ -11,7 +11,7 @@ Se importó el proyecto local NEUROYAM a `firmware/neuroyam-esp32s3/` (Issues #9
 ## Qué se hizo
 
 - Importación del árbol completo: `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.cargo/config.toml`, `.cargo/esp-config.toml`, `build.rs`, `src/` (tres binarios: `NEUROYAM`, `vision`, `vision_bench`) y `generated/` (modelo, fixtures y manifest). Se excluyeron `target/`, `.git/` y `.vscode/`. No se hallaron rutas personales, correos ni tokens.
-- `generated/` contiene el clasificador lineal INT8 de BloodMNIST entrenado por el proyecto y ocho imágenes de validation del dataset (CC BY 4.0, atribución en el README del proyecto). Los SHA-256 coinciden con `results/host-manifest-2026-11-29.md`. `build.rs` solo configura el linker.
+- `generated/` contiene el clasificador lineal INT8 de BloodMNIST entrenado por el proyecto y ocho imágenes de validation del dataset (CC BY 4.0, atribución en el README del proyecto). Los SHA-256 coinciden con `results/neuroyams-lab/2026-11-29-vision-control/host-manifest-2026-11-29.md`. `build.rs` solo configura el linker.
 - Compilación: `cargo build --release --locked --bins` con `CARGO_TARGET_DIR` fuera del repositorio, toolchain `esp` (`rustc 1.97.0-nightly (8ea53bcd7 2026-07-08)`, `cargo 1.97.0-nightly`, `espflash 4.7.0`). Resultado: éxito en 1 min 14 s, sin modificar `Cargo.lock`; solo advertencias del linker (segmento LOAD con RWX).
 - No se tocó la placa ni COM12.
 

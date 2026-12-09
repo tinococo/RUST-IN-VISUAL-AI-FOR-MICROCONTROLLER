@@ -57,6 +57,7 @@ nav:
           - General: model-analysis/index.md
           - Selección preliminar: model-analysis/selection.md
           - TinyissimoYOLO V8: model-analysis/tinyissimoyolo-v8.md
+          - MobileNet V1 (control): model-analysis/mobilenet-v1.md
           - Reconstrucción de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-reconstruccion.md
           - Diagnóstico de TinyissimoYOLO V8: model-analysis/tinyissimo-v8-diagnostico.md
           - Simulación de arena de TinyissimoYOLO V8: model-analysis/simulacion-arena-intervalos.md
@@ -89,6 +90,7 @@ nav:
       - Comparaciones: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
+          - Configuración de Rust y ESP32-S3: methodology/rust-esp32-setup.md
           - De Python a Rust: methodology/python-to-rust-inference.md
           - Empaquetado de baja precisión (SLBC): methodology/empaquetado-slbc.md
   - Fase II:

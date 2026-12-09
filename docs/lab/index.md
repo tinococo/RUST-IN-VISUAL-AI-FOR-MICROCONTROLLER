@@ -32,7 +32,7 @@ En el firmware, la configuración y las versiones de esp-hal 1.2, esp-alloc 0.11
 
 ## Configuración recuperada del ESP32-S3
 
-Datos del bring-up del 2026-11-28 (`results/esp32s3-bringup-2026-11-28.txt`) y de la lectura pasiva de 1chan del 2026-12-06:
+Datos del bring-up del 2026-11-28 (`results/neuroyams-lab/2026-11-28-bringup/esp32s3-bringup-2026-11-28.txt`) y de la lectura pasiva de 1chan del 2026-12-06:
 
 - Chip ESP32-S3 revisión v0.2, cristal de 40 MHz, Flash de 16 MB y PSRAM octal de 8 MB.
 - Puerto `COM12`: el USB-Serial-JTAG nativo, VID `0x303A`, PID `0x1001`.
