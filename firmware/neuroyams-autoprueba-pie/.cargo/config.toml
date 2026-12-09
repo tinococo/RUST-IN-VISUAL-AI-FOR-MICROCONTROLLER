@@ -1,0 +1,10 @@
+# Binario bare-metal para el ESP32-S3 (no usa ESP-IDF). Compilar con `cargo +esp build --release`.
+[target.xtensa-esp32s3-none-elf]
+runner = "espflash flash --monitor --chip esp32s3"
+
+[build]
+rustflags = ["-C", "link-arg=-nostartfiles"]
+target = "xtensa-esp32s3-none-elf"
+
+[unstable]
+build-std = ["core"]

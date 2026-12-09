@@ -1,7 +1,19 @@
 # NEUROYAMS LAB, firmware ESP-IDF: plataforma (C), motor TFLM + ESP-NN (C++), modelos
 # embebidos y núcleo Rust del protocolo v1 (biblioteca estática compilada por
 # herramientas/compilar.ps1 antes de idf.py; su ruta llega en NY_NUCLEO_LIB).
-idf_component_register(SRCS "plataforma.c" "ny_tflm.cc" "modelos.S"
+# NY_CON_TFLM=OFF (variable de entorno o -D) da el build B0 de la Fase II: sin TFLM, sin ESP-NN y sin modelos
+# embebidos (solo motores de diagnóstico). Por defecto es ON.
+if(DEFINED ENV{NY_CON_TFLM})
+    set(NY_CON_TFLM "$ENV{NY_CON_TFLM}")
+elseif(NOT DEFINED NY_CON_TFLM)
+    set(NY_CON_TFLM ON)
+endif()
+if(NY_CON_TFLM)
+    set(ny_fuentes "plataforma.c" "ny_tflm.cc" "modelos.S")
+else()
+    set(ny_fuentes "plataforma.c" "ny_sin_tflm.c")
+endif()
+idf_component_register(SRCS ${ny_fuentes}
                        INCLUDE_DIRS "."
                        REQUIRES esp_timer esp_hw_support esp_system esp_psram spi_flash efuse
                                 freertos esp_driver_usb_serial_jtag mbedtls)
@@ -27,6 +39,7 @@ else()
     get_filename_component(ny_lab "${ny_repo}/.." ABSOLUTE)
 endif()
 
+if(NY_CON_TFLM)
 function(ny_ruta var env_name por_defecto)
     if(DEFINED ENV{${env_name}})
         file(TO_CMAKE_PATH "$ENV{${env_name}}" valor)
@@ -56,6 +69,7 @@ ny_ruta(m_nubg NY_MODELO_NANOU_BOTANICGARDEN "${ny_lab}/upstream/Nano-U/models/B
 set_source_files_properties(modelos.S PROPERTIES
     COMPILE_DEFINITIONS "NY_RUTA_IN0_MODELO=\"${m_in0}\";NY_RUTA_VWW2_MODELO=\"${m_vww2}\";NY_RUTA_PD_MODELO=\"${m_pd}\";NY_RUTA_CK2C3_MODELO=\"${m_ck2c3}\";NY_RUTA_CK4C5_MODELO=\"${m_ck4c5}\";NY_RUTA_CK8C5_MODELO=\"${m_ck8c5}\";NY_RUTA_WVANAS_MODELO=\"${m_wvanas}\";NY_RUTA_WVAPI_MODELO=\"${m_wvapi}\";NY_RUTA_WVBEN_MODELO=\"${m_wvben}\";NY_RUTA_WVHAL_MODELO=\"${m_wvhal}\";NY_RUTA_WVSAMY_MODELO=\"${m_wvsamy}\";NY_RUTA_WVYMAC_MODELO=\"${m_wvymac}\";NY_RUTA_NUTA_MODELO=\"${m_nuta}\";NY_RUTA_NUBG_MODELO=\"${m_nubg}\""
     OBJECT_DEPENDS "${m_in0};${m_vww2};${m_pd};${m_ck2c3};${m_ck4c5};${m_ck8c5};${m_wvanas};${m_wvapi};${m_wvben};${m_wvhal};${m_wvsamy};${m_wvymac};${m_nuta};${m_nubg}")
+endif()
 
 # --- Procedencia -----------------------------------------------------------------
 function(ny_git var dir)

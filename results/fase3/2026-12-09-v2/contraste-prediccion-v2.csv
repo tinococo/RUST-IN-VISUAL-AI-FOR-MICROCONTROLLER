@@ -1,0 +1,7 @@
+arranque,modelo,v2_medido,pred_min,pred_central,pred_max,veredicto,tflm_medido,v2_sobre_tflm,posicion
+1,colabnas-k2-c3,923023.0,675403,824352,1070541,se confirma,945000.5,0.9767,por debajo de TFLM
+1,wv-anas-benalla,7087236.0,5131576,6710431,9385957,se confirma,4410800.5,1.6068,por encima de TFLM
+1,wv-benx13,4068778.0,3255416,4136508,5737071,se confirma,7230586.0,0.5627,por debajo de TFLM
+2,colabnas-k2-c3,923026.0,675403,824352,1070541,se confirma,944931.5,0.9768,por debajo de TFLM
+2,wv-anas-benalla,7087338.0,5131576,6710431,9385957,se confirma,4410821.5,1.6068,por encima de TFLM
+2,wv-benx13,4068757.5,3255416,4136508,5737071,se confirma,7230382.5,0.5627,por debajo de TFLM

@@ -89,6 +89,19 @@ def test_metricas_ciclos_a_microsegundos_y_none(registro, contrato):
     txt = "\n".join(pr.lineas_metricas(m))
     assert "2048 / 4096 B" in txt and "PSRAM libre: no disponible" in txt
     assert "Scratch: no disponible" in txt and "(CCOUNT)" in txt
+    assert "Pila máxima del motor: no disponible" in txt  # sin pila_bytes no se inventa
+
+
+def test_metricas_muestran_la_pila_si_el_motor_la_mide(registro, contrato):
+    cli = ClienteFalso(contrato, memoria={"sram_libre": 1000, "psram_libre": None, "arena_total": 4096,
+                                          "arena_bytes": 2048, "scratch_bytes": 0,
+                                          "persistente_bytes": 0, "pila_bytes": 3210})
+    motor = MotorDispositivo(cli, "tflm-esp-nn")
+    motor.cargar(contrato)
+    res = motor.inferir(np.zeros(contrato.entrada["forma"], np.int8), "benchmark", 3)
+    m = pr.metricas_dispositivo(res, cli.identidad, "benchmark")
+    assert m["memoria"]["pila_bytes"] == 3210
+    assert "Pila máxima del motor: 3210 B" in "\n".join(pr.lineas_metricas(m))
 
 
 def test_metricas_sin_datos_no_inventa(contrato):

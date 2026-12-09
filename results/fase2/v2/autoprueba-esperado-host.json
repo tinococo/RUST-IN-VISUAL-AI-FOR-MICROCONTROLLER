@@ -1,0 +1,22 @@
+{
+  "descripcion": "Huellas esperadas de la autoprueba PIE v2 en la placa (firmware/neuroyams-autoprueba-pie 0.2.0), calculadas en el host con los modelos portables: mismas semillas, 1500 casos por semilla y búfer de 160 KiB que el firmware. El firmware ejecuta primero la v1 (líneas NY-AUTOPRUEBA-PIE, huellas sin cambios) y después la v2 (líneas NY-AUTOPRUEBA-PIE-V2: conv_accx y dw_anillo).",
+  "comandos_host": [
+    "cd firmware/neuroyams-kernels && cargo test --release --test optimizado autoprueba_huellas -- --nocapture",
+    "cd firmware/neuroyams-kernels && cargo test --release --test optimizado_v2 autoprueba_v2_con_modelos -- --nocapture"
+  ],
+  "criterio_placa": "para cada semilla y cada etiqueta (NY-AUTOPRUEBA-PIE y NY-AUTOPRUEBA-PIE-V2): motor=pie con casos_con_fallo=0 y omitidos=0, huella de pie igual a la de motor=modelo en la placa y a la de esta tabla; línea final resultado=OK",
+  "v1_NY-AUTOPRUEBA-PIE": {
+    "1": {"conv": 750, "dw": 750, "omitidos": 0, "bytes": 1802821, "casos_con_fallo": 0, "huella": "7520727d"},
+    "2": {"conv": 750, "dw": 750, "omitidos": 0, "bytes": 1685410, "casos_con_fallo": 0, "huella": "52d50354"},
+    "3": {"conv": 750, "dw": 750, "omitidos": 0, "bytes": 1770821, "casos_con_fallo": 0, "huella": "814d9b82"},
+    "12648430": {"conv": 750, "dw": 750, "omitidos": 0, "bytes": 1846479, "casos_con_fallo": 0, "huella": "02727bd1"}
+  },
+  "v2_NY-AUTOPRUEBA-PIE-V2": {
+    "1": {"conv_accx": 750, "dw_anillo": 750, "omitidos": 0, "bytes": 1760000, "casos_con_fallo": 0, "huella": "8aa75963"},
+    "2": {"conv_accx": 750, "dw_anillo": 750, "omitidos": 0, "bytes": 1721960, "casos_con_fallo": 0, "huella": "0f8d44a7"},
+    "3": {"conv_accx": 750, "dw_anillo": 750, "omitidos": 0, "bytes": 1764898, "casos_con_fallo": 0, "huella": "5885f3c8"},
+    "12648430": {"conv_accx": 750, "dw_anillo": 750, "omitidos": 0, "bytes": 1784417, "casos_con_fallo": 0, "huella": "af397b2a"}
+  },
+  "instrucciones_pie_nuevas_que_valida": ["ee.ld.128.usar.ip", "ee.src.q", "ee.zero.accx", "ee.vmulas.s8.accx", "ee.vmulas.s8.accx.ld.ip", "rur.accx_0", "ee.vmulas.s8.qacc.ld.xp", "ssr/sra con SAR dentro del asm!"],
+  "estado": "pendiente de ejecutar en la placa (1chan); este agente no usa COM12 ni QEMU"
+}

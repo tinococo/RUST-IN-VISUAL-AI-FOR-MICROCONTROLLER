@@ -95,6 +95,15 @@ typedef struct {
     int32_t (*tflm_perfil_n)(void);
     int32_t (*tflm_perfil_op)(int32_t k, const char **op, uint32_t *ciclos);
     size_t (*tflm_mensajes)(uint8_t *buf, size_t n);
+    /* Añadidos para los motores Rust (Fase II, diseño §7.3). Cualquiera puede ser NULL
+     * ("no disponible"). Van al final para conservar la disposición anterior. */
+    /* Libera el intérprete de TFLM y devuelve g_arena y su tamaño NY_ARENA_BYTES. */
+    uint8_t *(*arena_compartida)(size_t *n);
+    void (*sha256)(const uint8_t *p, size_t n, uint8_t out[32]);
+    /* Pinta con 0xA5 la pila libre de la tarea por debajo del SP; devuelve el SP. */
+    size_t (*pila_marcar)(void);
+    /* Bytes de pila usados por debajo de sp_ref desde el marcado. */
+    size_t (*pila_pico)(size_t sp_ref);
 } NyPlataformaC;
 
 /* Exportada por el núcleo Rust: bucle principal, no vuelve. */
@@ -110,6 +119,7 @@ const uint8_t *ny_tflm_salida(size_t *n);
 int32_t ny_tflm_perfil_n(void);
 int32_t ny_tflm_perfil_op(int32_t k, const char **op, uint32_t *ciclos);
 size_t ny_tflm_mensajes(uint8_t *buf, size_t n);
+uint8_t *ny_tflm_liberar(size_t *n);
 uint32_t ny_tflm_arena_total(void);
 const char *ny_tflm_opciones(void);
 

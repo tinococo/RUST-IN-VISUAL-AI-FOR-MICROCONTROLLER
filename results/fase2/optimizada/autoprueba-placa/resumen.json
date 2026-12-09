@@ -1,0 +1,95 @@
+{
+ "tipo_evidencia": "medido en placa (ESP32-S3, COM12)",
+ "elf_sha256_prefijo": "fe6c4c4373210dae",
+ "semillas": {
+  "1": "7520727d",
+  "2": "52d50354",
+  "3": "814d9b82",
+  "12648430": "02727bd1"
+ },
+ "casos_pie": 6000,
+ "criterio": "motor=pie: casos_con_fallo=0, omitidos=0 y huella = motor=modelo = host (esperado-host.json); resultado=OK",
+ "aceptada": true,
+ "filas": [
+  {
+   "motor": "modelo",
+   "semilla": "1",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1802821,
+   "casos_con_fallo": 0,
+   "huella": "7520727d"
+  },
+  {
+   "motor": "pie",
+   "semilla": "1",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1802821,
+   "casos_con_fallo": 0,
+   "huella": "7520727d"
+  },
+  {
+   "motor": "modelo",
+   "semilla": "12648430",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1846479,
+   "casos_con_fallo": 0,
+   "huella": "02727bd1"
+  },
+  {
+   "motor": "pie",
+   "semilla": "12648430",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1846479,
+   "casos_con_fallo": 0,
+   "huella": "02727bd1"
+  },
+  {
+   "motor": "modelo",
+   "semilla": "2",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1685410,
+   "casos_con_fallo": 0,
+   "huella": "52d50354"
+  },
+  {
+   "motor": "pie",
+   "semilla": "2",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1685410,
+   "casos_con_fallo": 0,
+   "huella": "52d50354"
+  },
+  {
+   "motor": "modelo",
+   "semilla": "3",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1770821,
+   "casos_con_fallo": 0,
+   "huella": "814d9b82"
+  },
+  {
+   "motor": "pie",
+   "semilla": "3",
+   "conv": 750,
+   "dw": 750,
+   "omitidos": 0,
+   "bytes": 1770821,
+   "casos_con_fallo": 0,
+   "huella": "814d9b82"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# El host ejecuta `cargo test` con la toolchain estable o `esp` (x86_64), así que
+# NO se fija un `target` por defecto. Para la placa:
+#   cargo +esp xtensa
+[alias]
+xtensa = "build --release --target xtensa-esp32s3-none-elf -Zbuild-std=core"

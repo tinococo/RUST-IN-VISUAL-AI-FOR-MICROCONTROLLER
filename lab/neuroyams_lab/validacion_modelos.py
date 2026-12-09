@@ -1,4 +1,4 @@
-"""Validación de los modelos ejecutados en el ESP32-S3 (motor `tflm-esp-nn`) frente al host.
+"""Validación de los modelos ejecutados en el ESP32-S3 (motor `tflm-esp-nn` o `--motor`) frente al host.
 
 Uso (PowerShell, desde lab/):
     ..\\..\\.lab-venv\\Scripts\\python.exe -m neuroyams_lab.validacion_modelos --puerto COM12 --salida <dir>
@@ -41,7 +41,7 @@ from .preprocesado import preprocesar
 from .rutas import raiz_neuroyams
 from .transporte import TransporteSerie
 
-MOTOR = "tflm-esp-nn"
+MOTOR = "tflm-esp-nn"  # motor predeterminado; `--motor` elige otro (p. ej. rust-equivalente)
 REPO = Path(__file__).resolve().parents[2]
 
 
@@ -106,9 +106,9 @@ def bytes_upstream(im: dict) -> np.ndarray:
 
 
 def validar_modelo(c, cliente, host, rep: int, imagenes: list[dict], webcam: list[np.ndarray],
-                   salida: Path) -> dict:
+                   salida: Path, motor: str = MOTOR) -> dict:
     fila = {"modelo": c.id, "sha256_contrato": c.sha256}
-    disp = MotorDispositivo(cliente, MOTOR)
+    disp = MotorDispositivo(cliente, motor)
     disp.cargar(c)  # lanza ModeloNoCoincide si el SHA-256 del dispositivo no coincide
     fila["sha256_dispositivo_coincide"] = True
     host.cargar(c)
@@ -234,6 +234,7 @@ def principal(argv=None) -> int:
     ap.add_argument("--indice-webcam", type=int, default=0)
     ap.add_argument("--repeticiones", type=int, default=10)
     ap.add_argument("--modelos", nargs="*", help="ids de contrato (por defecto, todos los del dispositivo)")
+    ap.add_argument("--motor", default=MOTOR, help="motor neuronal del dispositivo (tflm-esp-nn, rust-equivalente, rust-optimizado)")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     a.salida.mkdir(parents=True, exist_ok=True)
@@ -248,12 +249,12 @@ def principal(argv=None) -> int:
     resultados = []
     try:
         cliente.conectar()
-        en_disp = {m["nombre"] for m in cliente.identidad.get("modelos", []) if m["motor"] == MOTOR}
+        en_disp = {m["nombre"] for m in cliente.identidad.get("modelos", []) if m["motor"] == a.motor}
         contratos = [c for c in cargar_registro() if c.id_dispositivo in en_disp
                      and (not a.modelos or c.id in a.modelos)]
         for c in contratos:
             print(f"== {c.id}")
-            r = validar_modelo(c, cliente, host, a.repeticiones, imagenes, webcam, a.salida)
+            r = validar_modelo(c, cliente, host, a.repeticiones, imagenes, webcam, a.salida, a.motor)
             print("  " + json.dumps(r["fila"], ensure_ascii=False, default=str))
             for f in r["upstream"]:
                 print(f"  upstream {f['imagen'][-16:]}: {f['top1_dispositivo']} [{f['salida_q_dispositivo']}] "
@@ -277,6 +278,7 @@ def principal(argv=None) -> int:
         "identidad": identidad, "telemetria_final": telemetria, "decodificador_host": estadisticas,
         "commit_host": _git("rev-parse", "HEAD"), "arbol_sucio": bool(_git("status", "--porcelain")),
         "python": sys.version, "sistema": platform.platform(), "repeticiones": a.repeticiones,
+        "motor": a.motor,
         "imagenes": imagenes, "webcam_fotogramas": len(webcam),
         "contratos": {r["fila"]["modelo"]: r["fila"]["sha256_contrato"] for r in resultados},
         "nota": "Validación numérica (fixtures) y semántica (imágenes reales) separadas. Ciclos medidos "

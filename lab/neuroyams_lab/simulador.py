@@ -206,5 +206,6 @@ class DispositivoSimulado:
             "sintetico": True, "repeticiones": rep, "ciclos": [ciclos] * rep,
             "tiempo_us": [ciclos // CPU_MHZ] * rep, "por_operador": None,
             "memoria": {"sram_libre": 300_000, "psram_libre": 8 * 2**20, "arena_bytes": None,
-                        "scratch_bytes": None, "persistente_bytes": None}})
+                        "scratch_bytes": None, "persistente_bytes": None,
+                        "pila_bytes": None}})
         return bytes(salida)

@@ -1,0 +1,1723 @@
+{
+  "titulo": "PT3.0: predicción refutable de la Fase III (ciclos y memoria) por modelo y motor",
+  "fecha_registro": "2026-12-08",
+  "estado": "registrada en un commit propio ANTES de implementar la variante optimizada y de cualquier medición de la Fase III; ninguna cifra [H] es una medición",
+  "issue": 87,
+  "script": "scripts/fase2/prediccion_fase3.py",
+  "bases": {
+    "M": [
+      "ciclos por capa e Invoke() de TFLM + ESP-NN en la placa, PR #79 y 56868ce (results/fase2/inventario/ciclos-fase1-por-capa.csv, results/fase1-3chan-placa/resumen.csv); firmware de medición tflm-esp-nn-arena, NO el del LAB",
+      "CPI efectivo 1,38 de un motor Rust escalar (MicroFlow/Nano-U) en esta placa, PR #81, P6"
+    ],
+    "P": {
+      "descripcion": "instrucciones por iteración de los bucles internos de neuroyams_kernels::referencia, recontadas del desensamblado (cargo +esp build --release --target xtensa-esp32s3-none-elf -Zbuild-std=core con CARGO_PROFILE_RELEASE_LTO=false; xtensa-esp32s3-elf-objdump -d del .o del rlib)",
+      "bucles": {
+        "conv6conv2d": {
+          "inicio": "0x257",
+          "fin": "0x28b",
+          "instrucciones": 21
+        },
+        "conv6conv2d_toma": {
+          "inicio": "0x213",
+          "fin": "0x297",
+          "instrucciones": 52
+        },
+        "depthwise9depthwise": {
+          "inicio": "0x2a1",
+          "fin": "0x2ed",
+          "instrucciones": 31
+        },
+        "depthwise9depthwise_fila": {
+          "inicio": "0x265",
+          "fin": "0x2cd",
+          "instrucciones": 42
+        },
+        "fully_connected15fully_connected": {
+          "inicio": "0x130",
+          "fin": "0x159",
+          "instrucciones": 17
+        },
+        "add3add": {
+          "inicio": "0x137",
+          "fin": "0x2ba",
+          "instrucciones": 153
+        },
+        "pool8max_pool": {
+          "inicio": "0x1b1",
+          "fin": "0x1ca",
+          "instrucciones": 11
+        },
+        "requantize16requantize_u8_s8": {
+          "inicio": "0x28",
+          "fin": "0x3d",
+          "instrucciones": 9
+        },
+        "mean7mean_hw": {
+          "inicio": "0x1fd",
+          "fin": "0x215",
+          "instrucciones": 11
+        },
+        "pad3pad": {
+          "inicio": "0x18f",
+          "fin": "0x1b2",
+          "instrucciones": 15
+        }
+      }
+    },
+    "H": {
+      "cpi_escalar": [
+        1.05,
+        1.6
+      ],
+      "cpi_pie": [
+        1.0,
+        1.5
+      ],
+      "sobrecarga_salida_referencia": [
+        70,
+        110
+      ],
+      "toma_fuera_referencia": [
+        7,
+        10
+      ],
+      "recuantizacion_optimizada": [
+        16,
+        28
+      ],
+      "volcado_y_desempaquetado_qacc": [
+        30,
+        50
+      ],
+      "instr_por_termino_pie": [
+        2,
+        3
+      ],
+      "instr_por_toma_dw_pie": [
+        2,
+        4
+      ],
+      "copia_fila_dw": [
+        4,
+        8
+      ],
+      "tflm_en_el_lab": "Invoke() de la Fase I x [0,95; 1,08]: otro binario, misma placa y caché"
+    }
+  },
+  "rutas_optimizada": {
+    "pie_conv": "CONV con carriles = 16 canales de salida (relleno con pesos 0), entrada difundida con ee.vldbc.8, ee.vmulas.s8.qacc, sesgo plegado b + o_x*sum(w) con relleno virtual -o_x, volcado de QACC y desempaquetado de carriles de 20 bits, recuantización escalar con SRDHM suelo",
+    "pie_dw": "DEPTHWISE con carriles = 16 canales sobre filas copiadas con relleno de canales (C % 16 != 0) y espacial (-o_x), sesgo plegado, misma recuantización",
+    "fusionado": "PAD fusionado en el consumidor (O5)",
+    "quantize_swar": "xor 0x80 en palabras de 32 bits, o fusión en el consumidor (O9)",
+    "softmax_tabla": "SOFTMAX de 2 clases por tabla de d = max - min (O1)",
+    "maxpool_swar": "MAX_POOL en SWAR de 32 bits con comparación con sesgo (O2)",
+    "add_escalar": "ADD escalar con constantes plegadas y SRDHM suelo (O8)",
+    "escalar_opt": "MEAN y FC escalares con SRDHM suelo (O7)"
+  },
+  "memoria_H": {
+    "rust_equivalente": {
+      "arena": "= arena_equivalente_P (cabeza del GreedyMemoryPlanner sin scratch, alineada a 16 B): 15 008 / 30 016 / 45 072 B; scratch 0",
+      "pila_bytes": [
+        256,
+        3072
+      ]
+    },
+    "rust_optimizado": {
+      "arena": "arena + scratch en [0,5 x arena_equivalente_P, arena_equivalente_P + 4096] B (fusiones de PAD/QUANTIZE y filas con relleno de canales como scratch de un paso)",
+      "pila_bytes": [
+        256,
+        4096
+      ]
+    },
+    "tflm_esp_nn": {
+      "arena_used_bytes": "18 188 / 53 484 / 107 612 B [M] (PR #79), +-1 %"
+    }
+  },
+  "refutacion": [
+    "Cualquier mediana de ciclos_motor de la Fase III (11 ejecuciones, 2 arranques) fuera del intervalo ciclos_H de su modelo y motor refuta la predicción de ese par.",
+    "Por paso (modo inspeccion): si la ruta entregada en el manifiesto de la variante optimizada difiere de ruta_optimizada, se aplica el intervalo de la ruta entregada calculado con este mismo script en este commit; un paso fuera de su intervalo refuta el modelo de coste de esa ruta.",
+    "Arena o pila fuera de memoria_H refuta la predicción de memoria.",
+    "La predicción es independiente de la exactitud: la equivalencia bit a bit es un criterio, no una predicción."
+  ],
+  "modelos": {
+    "colabnas-k2-c3": {
+      "invoke_tflm_fase1_ciclos_M": 941905.0,
+      "suma_operadores_fase1_ciclos_M": 941540.0,
+      "arena_equivalente_P": 15008,
+      "pesos_equivalente_bytes_P": 1024,
+      "predicciones": {
+        "tflm_esp_nn": {
+          "ciclos_H": [
+            894810,
+            1017257
+          ],
+          "central": 941905
+        },
+        "rust_equivalente": {
+          "ciclos_H": [
+            8017106,
+            12929076
+          ],
+          "central": 10181050,
+          "cociente_frente_a_tflm_H": [
+            7.88,
+            14.45
+          ]
+        },
+        "rust_optimizado": {
+          "ciclos_H": [
+            469753,
+            1257106
+          ],
+          "central": 768459,
+          "cociente_frente_a_tflm_H": [
+            0.46,
+            1.4
+          ]
+        }
+      },
+      "capas": [
+        {
+          "paso": 0,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 9837.0,
+          "equivalente_H": [
+            70875,
+            144000
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            7875,
+            21032
+          ]
+        },
+        {
+          "paso": 1,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:im2col_s3",
+          "mac": 135000,
+          "ciclos_tflm_fase1_M": 374595.0,
+          "equivalente_H": [
+            4700111,
+            7487795
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            320000,
+            836250
+          ]
+        },
+        {
+          "paso": 2,
+          "operador": "MAX_POOL_2D",
+          "ruta_esp_nn": "MAX_POOL_2D:ansi",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 123650.0,
+          "equivalente_H": [
+            87412,
+            192400
+          ],
+          "ruta_optimizada": "maxpool_swar",
+          "optimizacion": "O2",
+          "optimizada_H": [
+            3281,
+            24320
+          ]
+        },
+        {
+          "paso": 3,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:im2col_s3",
+          "mac": 45000,
+          "ciclos_tflm_fase1_M": 177356.0,
+          "equivalente_H": [
+            1826324,
+            2948653
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            88750,
+            236250
+          ]
+        },
+        {
+          "paso": 4,
+          "operador": "MAX_POOL_2D",
+          "ruta_esp_nn": "MAX_POOL_2D:s3",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 4820.0,
+          "equivalente_H": [
+            40280,
+            88658
+          ],
+          "ruta_optimizada": "maxpool_swar",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            1512,
+            11379
+          ]
+        },
+        {
+          "paso": 5,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:im2col_s3",
+          "mac": 31104,
+          "ciclos_tflm_fase1_M": 91100.0,
+          "equivalente_H": [
+            907200,
+            1441728
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            34560,
+            88992
+          ]
+        },
+        {
+          "paso": 6,
+          "operador": "MAX_POOL_2D",
+          "ruta_esp_nn": "MAX_POOL_2D:ansi",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 18929.0,
+          "equivalente_H": [
+            15105,
+            33247
+          ],
+          "ruta_optimizada": "maxpool_swar",
+          "optimizacion": "O2",
+          "optimizada_H": [
+            567,
+            4467
+          ]
+        },
+        {
+          "paso": 7,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:general_asm",
+          "mac": 15552,
+          "ciclos_tflm_fase1_M": 51947.0,
+          "equivalente_H": [
+            362779,
+            573850
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            11088,
+            28188
+          ]
+        },
+        {
+          "paso": 8,
+          "operador": "MEAN",
+          "ruta_esp_nn": "MEAN:glue_esp_reduce_int8_rapido",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 3780.0,
+          "equivalente_H": [
+            3998,
+            7987
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            1420,
+            4198
+          ]
+        },
+        {
+          "paso": 9,
+          "operador": "FULLY_CONNECTED",
+          "ruta_esp_nn": "FULLY_CONNECTED:esp_nn_fc",
+          "mac": 64,
+          "ciclos_tflm_fase1_M": 1751.0,
+          "equivalente_H": [
+            1730,
+            3456
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            546,
+            1536
+          ]
+        },
+        {
+          "paso": 10,
+          "operador": "FULLY_CONNECTED",
+          "ruta_esp_nn": "FULLY_CONNECTED:esp_nn_fc",
+          "mac": 16,
+          "ciclos_tflm_fase1_M": 1277.0,
+          "equivalente_H": [
+            433,
+            864
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            136,
+            384
+          ]
+        },
+        {
+          "paso": 11,
+          "operador": "SOFTMAX",
+          "ruta_esp_nn": "SOFTMAX:esp_nn_s3_tabla_por_llamada",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 82052.0,
+          "equivalente_H": [
+            840,
+            6400
+          ],
+          "ruta_optimizada": "softmax_tabla",
+          "optimizacion": "O1",
+          "optimizada_H": [
+            16,
+            72
+          ]
+        },
+        {
+          "paso": 12,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 446.0,
+          "equivalente_H": [
+            19,
+            38
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            2,
+            38
+          ]
+        }
+      ]
+    },
+    "wv-anas-benalla": {
+      "invoke_tflm_fase1_ciclos_M": 4366112.0,
+      "suma_operadores_fase1_ciclos_M": 4346725.0,
+      "arena_equivalente_P": 30016,
+      "pesos_equivalente_bytes_P": 52784,
+      "predicciones": {
+        "tflm_esp_nn": {
+          "ciclos_H": [
+            4147806,
+            4715401
+          ],
+          "central": 4366112
+        },
+        "rust_equivalente": {
+          "ciclos_H": [
+            144626280,
+            231036704
+          ],
+          "central": 182794910,
+          "cociente_frente_a_tflm_H": [
+            30.67,
+            55.7
+          ]
+        },
+        "rust_optimizado": {
+          "ciclos_H": [
+            3740628,
+            9610283
+          ],
+          "central": 5995706,
+          "cociente_frente_a_tflm_H": [
+            0.79,
+            2.32
+          ]
+        }
+      },
+      "capas": [
+        {
+          "paso": 0,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 11090.0,
+          "equivalente_H": [
+            70875,
+            144000
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            7875,
+            21032
+          ]
+        },
+        {
+          "paso": 1,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:im2col_s3",
+          "mac": 1125000,
+          "ciclos_tflm_fase1_M": 811608.0,
+          "equivalente_H": [
+            36490432,
+            56649830
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            515000,
+            1295625
+          ]
+        },
+        {
+          "paso": 2,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 375000,
+          "ciclos_tflm_fase1_M": 424837.0,
+          "equivalente_H": [
+            13247993,
+            21316070
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            400250,
+            1045125
+          ]
+        },
+        {
+          "paso": 3,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 360000,
+          "ciclos_tflm_fase1_M": 333168.0,
+          "equivalente_H": [
+            9528750,
+            15480000
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            337500,
+            858750
+          ]
+        },
+        {
+          "paso": 4,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 375000,
+          "ciclos_tflm_fase1_M": 419468.0,
+          "equivalente_H": [
+            13247993,
+            21316070
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            400250,
+            1045125
+          ]
+        },
+        {
+          "paso": 5,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 360000,
+          "ciclos_tflm_fase1_M": 331883.0,
+          "equivalente_H": [
+            9528750,
+            15480000
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            337500,
+            858750
+          ]
+        },
+        {
+          "paso": 6,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 101400,
+          "ciclos_tflm_fase1_M": 133348.0,
+          "equivalente_H": [
+            3513686,
+            5671834
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            115466,
+            304317
+          ]
+        },
+        {
+          "paso": 7,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 194688,
+          "ciclos_tflm_fase1_M": 191283.0,
+          "equivalente_H": [
+            5153148,
+            8371584
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            169338,
+            433485
+          ]
+        },
+        {
+          "paso": 8,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 202800,
+          "ciclos_tflm_fase1_M": 201806.0,
+          "equivalente_H": [
+            6722654,
+            10934630
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            196287,
+            513572
+          ]
+        },
+        {
+          "paso": 9,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 389376,
+          "ciclos_tflm_fase1_M": 150692.0,
+          "equivalente_H": [
+            9446018,
+            14913101
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            208884,
+            526266
+          ]
+        },
+        {
+          "paso": 10,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 202800,
+          "ciclos_tflm_fase1_M": 205285.0,
+          "equivalente_H": [
+            6722654,
+            10934630
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            196287,
+            513572
+          ]
+        },
+        {
+          "paso": 11,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 389376,
+          "ciclos_tflm_fase1_M": 149795.0,
+          "equivalente_H": [
+            9446018,
+            14913101
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            208884,
+            526266
+          ]
+        },
+        {
+          "paso": 12,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 58800,
+          "ciclos_tflm_fase1_M": 69509.0,
+          "equivalente_H": [
+            1887782,
+            3087974
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            60207,
+            158792
+          ]
+        },
+        {
+          "paso": 13,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 56448,
+          "ciclos_tflm_fase1_M": 27623.0,
+          "equivalente_H": [
+            1369393,
+            2161958
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            34104,
+            85260
+          ]
+        },
+        {
+          "paso": 14,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 29400,
+          "ciclos_tflm_fase1_M": 43241.0,
+          "equivalente_H": [
+            867434,
+            1441306
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            32186,
+            84357
+          ]
+        },
+        {
+          "paso": 15,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 112896,
+          "ciclos_tflm_fase1_M": 141432.0,
+          "equivalente_H": [
+            2988216,
+            4854528
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            98196,
+            251370
+          ]
+        },
+        {
+          "paso": 16,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 117600,
+          "ciclos_tflm_fase1_M": 127703.0,
+          "equivalente_H": [
+            3469738,
+            5765222
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            115374,
+            302463
+          ]
+        },
+        {
+          "paso": 17,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 112896,
+          "ciclos_tflm_fase1_M": 36008.0,
+          "equivalente_H": [
+            2614072,
+            4058611
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            43512,
+            106428
+          ]
+        },
+        {
+          "paso": 18,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 29400,
+          "ciclos_tflm_fase1_M": 44297.0,
+          "equivalente_H": [
+            867434,
+            1441306
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            32186,
+            84357
+          ]
+        },
+        {
+          "paso": 19,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 112896,
+          "ciclos_tflm_fase1_M": 142253.0,
+          "equivalente_H": [
+            2988216,
+            4854528
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            98196,
+            251370
+          ]
+        },
+        {
+          "paso": 20,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 38400,
+          "ciclos_tflm_fase1_M": 55400.0,
+          "equivalente_H": [
+            1085414,
+            1818624
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            39936,
+            105552
+          ]
+        },
+        {
+          "paso": 21,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 36864,
+          "ciclos_tflm_fase1_M": 19421.0,
+          "equivalente_H": [
+            853574,
+            1325261
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            14208,
+            34752
+          ]
+        },
+        {
+          "paso": 22,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 9600,
+          "ciclos_tflm_fase1_M": 20476.0,
+          "equivalente_H": [
+            232848,
+            402893
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            10784,
+            28368
+          ]
+        },
+        {
+          "paso": 23,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 36864,
+          "ciclos_tflm_fase1_M": 41162.0,
+          "equivalente_H": [
+            975744,
+            1585152
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            32064,
+            82080
+          ]
+        },
+        {
+          "paso": 24,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 9600,
+          "ciclos_tflm_fase1_M": 23543.0,
+          "equivalente_H": [
+            232848,
+            402893
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            10104,
+            26748
+          ]
+        },
+        {
+          "paso": 25,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 9216,
+          "ciclos_tflm_fase1_M": 16280.0,
+          "equivalente_H": [
+            213394,
+            331315
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            3552,
+            8688
+          ]
+        },
+        {
+          "paso": 26,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 2400,
+          "ciclos_tflm_fase1_M": 13040.0,
+          "equivalente_H": [
+            36590,
+            71578
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            2856,
+            7572
+          ]
+        },
+        {
+          "paso": 27,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 9216,
+          "ciclos_tflm_fase1_M": 28181.0,
+          "equivalente_H": [
+            243936,
+            396288
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            8016,
+            20520
+          ]
+        },
+        {
+          "paso": 28,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 24576,
+          "ciclos_tflm_fase1_M": 32960.0,
+          "equivalente_H": [
+            569050,
+            883507
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            8128,
+            20064
+          ]
+        },
+        {
+          "paso": 29,
+          "operador": "MEAN",
+          "ruta_esp_nn": "MEAN:glue_esp_reduce_int8_rapido",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 9574.0,
+          "equivalente_H": [
+            8333,
+            18022
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            2755,
+            7373
+          ]
+        },
+        {
+          "paso": 30,
+          "operador": "FULLY_CONNECTED",
+          "ruta_esp_nn": "FULLY_CONNECTED:esp_nn_fc",
+          "mac": 128,
+          "ciclos_tflm_fase1_M": 4134.0,
+          "equivalente_H": [
+            2432,
+            4448
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            724,
+            2176
+          ]
+        },
+        {
+          "paso": 31,
+          "operador": "SOFTMAX",
+          "ruta_esp_nn": "SOFTMAX:esp_nn_s3_tabla_por_llamada",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 84517.0,
+          "equivalente_H": [
+            840,
+            6400
+          ],
+          "ruta_optimizada": "softmax_tabla",
+          "optimizacion": "O1",
+          "optimizada_H": [
+            16,
+            72
+          ]
+        },
+        {
+          "paso": 32,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 1708.0,
+          "equivalente_H": [
+            19,
+            38
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            2,
+            38
+          ]
+        }
+      ]
+    },
+    "wv-benx13": {
+      "invoke_tflm_fase1_ciclos_M": 7223118.0,
+      "suma_operadores_fase1_ciclos_M": 7221204.0,
+      "arena_equivalente_P": 45072,
+      "pesos_equivalente_bytes_P": 43008,
+      "predicciones": {
+        "tflm_esp_nn": {
+          "ciclos_H": [
+            6861962,
+            7800967
+          ],
+          "central": 7223118
+        },
+        "rust_equivalente": {
+          "ciclos_H": [
+            53488413,
+            88168032
+          ],
+          "central": 68672907,
+          "cociente_frente_a_tflm_H": [
+            6.86,
+            12.85
+          ]
+        },
+        "rust_optimizado": {
+          "ciclos_H": [
+            2086558,
+            5386095
+          ],
+          "central": 3352372,
+          "cociente_frente_a_tflm_H": [
+            0.27,
+            0.78
+          ]
+        }
+      },
+      "capas": [
+        {
+          "paso": 0,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 10017.0,
+          "equivalente_H": [
+            65318,
+            132710
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            7258,
+            19386
+          ]
+        },
+        {
+          "paso": 1,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 15217.0,
+          "equivalente_H": [
+            118125,
+            240000
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 2,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:im2col_s3",
+          "mac": 186624,
+          "ciclos_tflm_fase1_M": 170504.0,
+          "equivalente_H": [
+            6647962,
+            10572595
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O6",
+          "optimizada_H": [
+            165888,
+            434592
+          ]
+        },
+        {
+          "paso": 3,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 8718.0,
+          "equivalente_H": [
+            127764,
+            259584
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 4,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_s16_chpad",
+          "mac": 62208,
+          "ciclos_tflm_fase1_M": 641655.0,
+          "equivalente_H": [
+            2772403,
+            4666982
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O4",
+          "optimizada_H": [
+            154368,
+            400032
+          ]
+        },
+        {
+          "paso": 5,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_fallback",
+          "mac": 82944,
+          "ciclos_tflm_fase1_M": 1071647.0,
+          "equivalente_H": [
+            2561933,
+            4346266
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O3",
+          "optimizada_H": [
+            141696,
+            364608
+          ]
+        },
+        {
+          "paso": 6,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_fallback",
+          "mac": 248832,
+          "ciclos_tflm_fase1_M": 3077904.0,
+          "equivalente_H": [
+            7685798,
+            13038797
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O3",
+          "optimizada_H": [
+            425088,
+            1093824
+          ]
+        },
+        {
+          "paso": 7,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 18200.0,
+          "equivalente_H": [
+            383292,
+            778752
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 8,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_s16_chpad",
+          "mac": 46656,
+          "ciclos_tflm_fase1_M": 524374.0,
+          "equivalente_H": [
+            2079302,
+            3500237
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O4",
+          "optimizada_H": [
+            121392,
+            316872
+          ]
+        },
+        {
+          "paso": 9,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_fallback",
+          "mac": 82944,
+          "ciclos_tflm_fase1_M": 443280.0,
+          "equivalente_H": [
+            2073254,
+            3306701
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O3",
+          "optimizada_H": [
+            55872,
+            141696
+          ]
+        },
+        {
+          "paso": 10,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 110592,
+          "ciclos_tflm_fase1_M": 113816.0,
+          "equivalente_H": [
+            3171571,
+            5275238
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            137376,
+            353808
+          ]
+        },
+        {
+          "paso": 11,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 7480.0,
+          "equivalente_H": [
+            148176,
+            301056
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 12,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 62208,
+          "ciclos_tflm_fase1_M": 155178.0,
+          "equivalente_H": [
+            2772403,
+            4666982
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            137808,
+            355752
+          ]
+        },
+        {
+          "paso": 13,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 110592,
+          "ciclos_tflm_fase1_M": 45348.0,
+          "equivalente_H": [
+            2682893,
+            4235674
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            59328,
+            149472
+          ]
+        },
+        {
+          "paso": 14,
+          "operador": "ADD",
+          "ruta_esp_nn": "ADD:add_s8",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 95209.0,
+          "equivalente_H": [
+            370138,
+            626688
+          ],
+          "ruta_optimizada": "add_escalar",
+          "optimizacion": "O8",
+          "optimizada_H": [
+            60480,
+            165888
+          ]
+        },
+        {
+          "paso": 15,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 110592,
+          "ciclos_tflm_fase1_M": 112197.0,
+          "equivalente_H": [
+            3171571,
+            5275238
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            137376,
+            353808
+          ]
+        },
+        {
+          "paso": 16,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 8521.0,
+          "equivalente_H": [
+            193536,
+            393216
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 17,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 43200,
+          "ciclos_tflm_fase1_M": 48015.0,
+          "equivalente_H": [
+            1632960,
+            2598912
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            38988,
+            100926
+          ]
+        },
+        {
+          "paso": 18,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 41472,
+          "ciclos_tflm_fase1_M": 22208.0,
+          "equivalente_H": [
+            1006085,
+            1588378
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            25056,
+            62640
+          ]
+        },
+        {
+          "paso": 19,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 82944,
+          "ciclos_tflm_fase1_M": 92972.0,
+          "equivalente_H": [
+            2195424,
+            3566592
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            72144,
+            184680
+          ]
+        },
+        {
+          "paso": 20,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 4627.0,
+          "equivalente_H": [
+            96768,
+            196608
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 21,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 31104,
+          "ciclos_tflm_fase1_M": 79503.0,
+          "equivalente_H": [
+            1386202,
+            2333491
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            68904,
+            177876
+          ]
+        },
+        {
+          "paso": 22,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 82944,
+          "ciclos_tflm_fase1_M": 26459.0,
+          "equivalente_H": [
+            1920542,
+            2981837
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            31968,
+            78192
+          ]
+        },
+        {
+          "paso": 23,
+          "operador": "ADD",
+          "ruta_esp_nn": "ADD:add_s8",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 33046.0,
+          "equivalente_H": [
+            138802,
+            235008
+          ],
+          "ruta_optimizada": "add_escalar",
+          "optimizacion": "O8",
+          "optimizada_H": [
+            22680,
+            62208
+          ]
+        },
+        {
+          "paso": 24,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 82944,
+          "ciclos_tflm_fase1_M": 88959.0,
+          "equivalente_H": [
+            2195424,
+            3566592
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            72144,
+            184680
+          ]
+        },
+        {
+          "paso": 25,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 5608.0,
+          "equivalente_H": [
+            151200,
+            307200
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 26,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 21600,
+          "ciclos_tflm_fase1_M": 37455.0,
+          "equivalente_H": [
+            816480,
+            1299456
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            19494,
+            50463
+          ]
+        },
+        {
+          "paso": 27,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 27648,
+          "ciclos_tflm_fase1_M": 19533.0,
+          "equivalente_H": [
+            640181,
+            993946
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            9144,
+            22572
+          ]
+        },
+        {
+          "paso": 28,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 27648,
+          "ciclos_tflm_fase1_M": 35731.0,
+          "equivalente_H": [
+            701266,
+            1123891
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            20520,
+            52164
+          ]
+        },
+        {
+          "paso": 29,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 1974.0,
+          "equivalente_H": [
+            37800,
+            76800
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 30,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 7776,
+          "ciclos_tflm_fase1_M": 27949.0,
+          "equivalente_H": [
+            346550,
+            583373
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            17226,
+            44469
+          ]
+        },
+        {
+          "paso": 31,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 27648,
+          "ciclos_tflm_fase1_M": 16592.0,
+          "equivalente_H": [
+            640181,
+            993946
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            9144,
+            22572
+          ]
+        },
+        {
+          "paso": 32,
+          "operador": "ADD",
+          "ruta_esp_nn": "ADD:add_s8",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 11947.0,
+          "equivalente_H": [
+            46267,
+            78336
+          ],
+          "ruta_optimizada": "add_escalar",
+          "optimizacion": "O8",
+          "optimizada_H": [
+            7560,
+            20736
+          ]
+        },
+        {
+          "paso": 33,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 36864,
+          "ciclos_tflm_fase1_M": 53547.0,
+          "equivalente_H": [
+            935021,
+            1498522
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            27360,
+            69552
+          ]
+        },
+        {
+          "paso": 34,
+          "operador": "PAD",
+          "ruta_esp_nn": "PAD:glue_memcpy",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 2314.0,
+          "equivalente_H": [
+            50400,
+            102400
+          ],
+          "ruta_optimizada": "fusionado",
+          "optimizacion": "O5",
+          "optimizada_H": [
+            0,
+            0
+          ]
+        },
+        {
+          "paso": 35,
+          "operador": "DEPTHWISE_CONV_2D",
+          "ruta_esp_nn": "DEPTHWISE_CONV_2D:dw_kxk",
+          "mac": 10368,
+          "ciclos_tflm_fase1_M": 39195.0,
+          "equivalente_H": [
+            462067,
+            777830
+          ],
+          "ruta_optimizada": "pie_dw",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            22968,
+            59292
+          ]
+        },
+        {
+          "paso": 36,
+          "operador": "CONV_2D",
+          "ruta_esp_nn": "CONV_2D:1x1_batched",
+          "mac": 46080,
+          "ciclos_tflm_fase1_M": 33794.0,
+          "equivalente_H": [
+            1054242,
+            1629504
+          ],
+          "ruta_optimizada": "pie_conv",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            14292,
+            34722
+          ]
+        },
+        {
+          "paso": 37,
+          "operador": "MEAN",
+          "ruta_esp_nn": "MEAN:glue_esp_reduce_int8_rapido",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 13863.0,
+          "equivalente_H": [
+            7518,
+            15744
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            2562,
+            7168
+          ]
+        },
+        {
+          "paso": 38,
+          "operador": "FULLY_CONNECTED",
+          "ruta_esp_nn": "FULLY_CONNECTED:esp_nn_fc",
+          "mac": 80,
+          "ciclos_tflm_fase1_M": 5647.0,
+          "equivalente_H": [
+            1575,
+            2912
+          ],
+          "ruta_optimizada": "escalar_opt",
+          "optimizacion": "O7",
+          "optimizada_H": [
+            472,
+            1408
+          ]
+        },
+        {
+          "paso": 39,
+          "operador": "QUANTIZE",
+          "ruta_esp_nn": "QUANTIZE:referencia_xor80",
+          "mac": 0,
+          "ciclos_tflm_fase1_M": 1001.0,
+          "equivalente_H": [
+            19,
+            38
+          ],
+          "ruta_optimizada": "quantize_swar",
+          "optimizacion": "O9",
+          "optimizada_H": [
+            2,
+            38
+          ]
+        }
+      ]
+    }
+  }
+}

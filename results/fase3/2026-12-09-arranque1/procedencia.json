@@ -1,0 +1,291 @@
+{
+ "inicio_utc": "2026-12-09T14:17:12.537424+00:00",
+ "fin_utc": "2026-12-09T14:34:44.959135+00:00",
+ "origen": "esp32s3",
+ "simulado": false,
+ "identidad": {
+  "protocolo": 1,
+  "origen": "esp32s3",
+  "firmware": "neuroyams-lab-fw-idf",
+  "version": "0.2.0",
+  "commit": "9e7adf04c2dc",
+  "chip": "esp32s3",
+  "revision": "v0.2",
+  "flash_bytes": 16777216,
+  "psram_bytes": 8388608,
+  "cpu_mhz": 240,
+  "max_carga": 16384,
+  "max_tensor_bytes": 4194304,
+  "motores": [
+   {
+    "nombre": "identidad",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "estadisticas",
+    "tipo": "diagnostico",
+    "modelos": []
+   },
+   {
+    "nombre": "tflm-esp-nn",
+    "tipo": "neuronal",
+    "modelos": [
+     "mcunet-in0",
+     "micronets-vww2-oficial",
+     "person-detect-tflm",
+     "colabnas-k2-c3",
+     "colabnas-k4-c5",
+     "colabnas-k8-c5",
+     "wv-anas-benalla",
+     "wv-apighetti",
+     "wv-benx13",
+     "wv-mohammad-hallaq",
+     "wv-samy",
+     "wv-ymac",
+     "nanou-tinyagri",
+     "nanou-botanicgarden"
+    ]
+   },
+   {
+    "nombre": "rust-equivalente",
+    "tipo": "neuronal",
+    "modelos": [
+     "colabnas-k2-c3",
+     "wv-anas-benalla",
+     "wv-benx13"
+    ]
+   },
+   {
+    "nombre": "rust-optimizado",
+    "tipo": "neuronal",
+    "modelos": [
+     "colabnas-k2-c3",
+     "wv-anas-benalla",
+     "wv-benx13"
+    ]
+   }
+  ],
+  "plataforma": "esp-idf",
+  "componentes": {
+   "aot_colabnas-k2-c3_pesos": "34406f7c81bad885bf6f4e335f43485b31f04e18206d348eab94caa6da5bf7a1",
+   "aot_colabnas-k2-c3_pesos_optimizada": "c2914ece37bdf4458d742791f516787c7c5dd3d0246ccec534ea99b51d3d6d47",
+   "aot_wv-anas-benalla_pesos": "bea8623c2a1ddadacd5b98668ec011846b552d9e40c3e1a765a2ddea9be02a28",
+   "aot_wv-anas-benalla_pesos_optimizada": "4c32e07ab604c4e58c53a89e790ee91239f782b6fe4edf7be934f4181e28e475",
+   "aot_wv-benx13_pesos": "58b0749c851181c97b74a1b305a1e267ac56e841b6317335eca33eda171d5868",
+   "aot_wv-benx13_pesos_optimizada": "525cc5898a3b1ce68ed7f28174f4a598de89f3d7be72505a90fc41c5800d7df3",
+   "compilador_c": "14.2.0",
+   "esp_idf": "v5.5.4-dirty",
+   "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+   "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338",
+   "generador_aot": "generar_aot.py 1.1.0 (sha256 del script 02685646ce117f7a)",
+   "nucleo_rust": "0.2.0",
+   "opciones": "use_esp_nn=1,esp_nn=optimizado,opt=perf(-O2),arena_bytes=245760,dcache_kb=0x10000",
+   "rustc_esp": "rustc 1.97.0-nightly (8ea53bcd7)",
+   "variante_firmware": "B3:tflm+rust-equivalente+rust-optimizado"
+  },
+  "modelos": [
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "mcunet-in0",
+    "bytes": 998728,
+    "sha256": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "micronets-vww2-oficial",
+    "bytes": 280384,
+    "sha256": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "person-detect-tflm",
+    "bytes": 300568,
+    "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k4-c5",
+    "bytes": 18936,
+    "sha256": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "colabnas-k8-c5",
+    "bytes": 45632,
+    "sha256": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-apighetti",
+    "bytes": 285040,
+    "sha256": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-mohammad-hallaq",
+    "bytes": 131400,
+    "sha256": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-samy",
+    "bytes": 35376,
+    "sha256": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "wv-ymac",
+    "bytes": 28432,
+    "sha256": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "nanou-tinyagri",
+    "bytes": 34136,
+    "sha256": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519"
+   },
+   {
+    "motor": "tflm-esp-nn",
+    "nombre": "nanou-botanicgarden",
+    "bytes": 34136,
+    "sha256": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "rust-equivalente",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "colabnas-k2-c3",
+    "bytes": 7848,
+    "sha256": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "wv-anas-benalla",
+    "bytes": 107056,
+    "sha256": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c"
+   },
+   {
+    "motor": "rust-optimizado",
+    "nombre": "wv-benx13",
+    "bytes": 97232,
+    "sha256": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+   }
+  ],
+  "secuencia_ref": 0,
+  "simulado": false
+ },
+ "commit_repositorio": "8823cdfa83e1493ea03b7977f4404da1c92140f0",
+ "arbol_sucio": true,
+ "commit_firmware": "9e7adf04c2dc",
+ "componentes": {
+  "aot_colabnas-k2-c3_pesos": "34406f7c81bad885bf6f4e335f43485b31f04e18206d348eab94caa6da5bf7a1",
+  "aot_colabnas-k2-c3_pesos_optimizada": "c2914ece37bdf4458d742791f516787c7c5dd3d0246ccec534ea99b51d3d6d47",
+  "aot_wv-anas-benalla_pesos": "bea8623c2a1ddadacd5b98668ec011846b552d9e40c3e1a765a2ddea9be02a28",
+  "aot_wv-anas-benalla_pesos_optimizada": "4c32e07ab604c4e58c53a89e790ee91239f782b6fe4edf7be934f4181e28e475",
+  "aot_wv-benx13_pesos": "58b0749c851181c97b74a1b305a1e267ac56e841b6317335eca33eda171d5868",
+  "aot_wv-benx13_pesos_optimizada": "525cc5898a3b1ce68ed7f28174f4a598de89f3d7be72505a90fc41c5800d7df3",
+  "compilador_c": "14.2.0",
+  "esp_idf": "v5.5.4-dirty",
+  "esp_nn": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+  "esp_tflite_micro": "131773e66a9860ae88a32bde952676af4615f338",
+  "generador_aot": "generar_aot.py 1.1.0 (sha256 del script 02685646ce117f7a)",
+  "nucleo_rust": "0.2.0",
+  "opciones": "use_esp_nn=1,esp_nn=optimizado,opt=perf(-O2),arena_bytes=245760,dcache_kb=0x10000",
+  "rustc_esp": "rustc 1.97.0-nightly (8ea53bcd7)",
+  "variante_firmware": "B3:tflm+rust-equivalente+rust-optimizado"
+ },
+ "sha256_modelos_dispositivo": {
+  "tflm-esp-nn/mcunet-in0": "4791f13ac1b90b0a1a0b96177d905197a1ebd34f7bc960d92c9d3250aa5b6ef8",
+  "tflm-esp-nn/micronets-vww2-oficial": "0c295ece396e33d625c0a3726f1d1f9a7b879612c05a973d0cbf5edf43bf324c",
+  "tflm-esp-nn/person-detect-tflm": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+  "tflm-esp-nn/colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+  "tflm-esp-nn/colabnas-k4-c5": "8aef628705f7103b11e7e3db480e71cc42c798721304824e8560fc14fd965ec3",
+  "tflm-esp-nn/colabnas-k8-c5": "19970e3b29f86665510858df9119f2380a491e5bbd28acac49a575fc870b697d",
+  "tflm-esp-nn/wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "tflm-esp-nn/wv-apighetti": "76f0a84c52e38f3ca5dbbf258d4a463da023f89fa3f4f399a227f86cdaabea9c",
+  "tflm-esp-nn/wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+  "tflm-esp-nn/wv-mohammad-hallaq": "cbd8529df6d6a4de3c9b816f1d08ad120d215d1c59184fedc7b255c913fdf28a",
+  "tflm-esp-nn/wv-samy": "318be1ec07125a6ed497c7ed8803fdcf3272c79d846fdfa649fb5e3712016db6",
+  "tflm-esp-nn/wv-ymac": "6a62d6cfd2d92d91d36c073b78475c966eebb4b310886a7a08460e7bc4c47446",
+  "tflm-esp-nn/nanou-tinyagri": "49d2036350e3422abafb4bafb8dc836d5591480cabeb90a0335dc819c527e519",
+  "tflm-esp-nn/nanou-botanicgarden": "9a37bf9444623fdfe89223930b322ce1921527565bd61c19e2e4b3f6d4427e04",
+  "rust-equivalente/colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+  "rust-equivalente/wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "rust-equivalente/wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e",
+  "rust-optimizado/colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+  "rust-optimizado/wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "rust-optimizado/wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+ },
+ "sha256_modelos_contrato": {
+  "colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+  "wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+  "wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+ },
+ "sha256_indices_fixtures": {
+  "colabnas-k2-c3": {
+   "sinteticas.csv": "0bec7dce64a79434942f77337ec10fae730e6de663edeb8459abec0ce0d4dfcc",
+   "indice_wv.csv": "9834f4173623992fd379e5f4d5a0b7eae961a1c38492449fb9f8e71406896ed5"
+  },
+  "wv-anas-benalla": {
+   "sinteticas.csv": "a6972d3079fd375bc619905027add6cfe52e6a6e2aa13af58b9f64faf08cb075",
+   "indice_wv.csv": "11b3497c5c12523a6c063c254dd44a3fa3d416ba2c41fc623c44eda021dea6bc"
+  },
+  "wv-benx13": {
+   "sinteticas.csv": "17e9b4164c12e8b0a80ffcc9a7cf17e406e838d27fdc1b4a91dd68f8de85a06d",
+   "indice_wv.csv": "2f5e3dda7c51a31498968349a721e5d3114787dcd5bd9667cd2d54bd1abefb99"
+  }
+ },
+ "argumentos": {
+  "puerto": "COM12",
+  "simulador": "False",
+  "arranque": "1",
+  "salida": "results\\fase3\\2026-12-09-arranque1",
+  "modelos": "['colabnas-k2-c3', 'wv-anas-benalla', 'wv-benx13']",
+  "motores": "['tflm-esp-nn', 'rust-equivalente', 'rust-optimizado']",
+  "fixtures_sinteticas": "D:\\investigacion\\NEUROYAMS-LAB\\CLAUDE1-FASE2-OPT\\results\\fase2\\fixtures",
+  "fixtures_wv": "D:\\investigacion\\NEUROYAMS-LAB\\tmp-fase2\\fixtures-wv",
+  "k": "11",
+  "entradas_latencia": "8"
+ },
+ "resultado": {
+  "medidos": 9,
+  "no_disponibles": 0,
+  "errores": 0
+ },
+ "nota": "Ciclos = ciclos_motor medido por el dispositivo (Invoke()). La fría es la primera invocación de cada lote de k, no la primera tras el arranque. Con origen 'simulador' nada es medición de hardware. Sin nombres de imagen ni rutas de imágenes de Wake Vision."
+}

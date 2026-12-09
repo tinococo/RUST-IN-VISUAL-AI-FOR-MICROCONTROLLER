@@ -1,0 +1,57 @@
+# captura_inicio_utc=2026-12-09T15:17:08.619476+00:00
+I (104) esp_image: segment 4: paddr=00020020 vaddr=42010020 sizeNY-AUTOPRUEBA-PIE inicio version=0.2.0 kernels=2.0.0 cpenable_antes=0xff casos=1500 trabajo=163840
+NY-AUTOPRUEBA-PIE motor=pie semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE resultado=OK
+NY-AUTOPRUEBA-PIE repeticion=1
+NY-AUTOPRUEBA-PIE motor=pie semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE resultado=OK
+NY-AUTOPRUEBA-PIE repeticion=2
+NY-AUTOPRUEBA-PIE motor=pie semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=1 conv=750 dw=750 omitidos=0 bytes=1802821 casos_con_fallo=0 huella=7520727d primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=2 conv=750 dw=750 omitidos=0 bytes=1685410 casos_con_fallo=0 huella=52d50354 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=3 conv=750 dw=750 omitidos=0 bytes=1770821 casos_con_fallo=0 huella=814d9b82 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=pie semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE motor=modelo semilla=12648430 conv=750 dw=750 omitidos=0 bytes=1846479 casos_con_fallo=0 huella=02727bd1 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=1 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1760000 casos_con_fallo=0 huella=8aa75963 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=2 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1721960 casos_con_fallo=0 huella=0f8d44a7 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=3 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1764898 casos_con_fallo=0 huella=5885f3c8 primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=pie semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE-V2 motor=modelo semilla=12648430 conv_accx=750 dw_anillo=750 omitidos=0 bytes=1784417 casos_con_fallo=0 huella=af397b2a primer_fallo=caso:-1,kernel:-1,indice:-1,esperado:0,obtenido:0
+NY-AUTOPRUEBA-PIE resultado=OK
+
+# captura_fin_utc=2026-12-09T15:22:54.429169+00:00 lineas_fin=3

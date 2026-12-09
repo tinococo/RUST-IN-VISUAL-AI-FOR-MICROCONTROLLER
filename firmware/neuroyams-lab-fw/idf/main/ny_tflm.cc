@@ -275,6 +275,14 @@ extern "C" size_t ny_tflm_mensajes(uint8_t* buf, size_t n) {
 
 extern "C" uint32_t ny_tflm_arena_total(void) { return NY_ARENA_BYTES; }
 
+// Libera el intérprete y cede la arena a otro motor (Fase II, diseño §7.3). Tras esto,
+// ny_tflm_invocar devuelve NY_E_NO_PREPARADO hasta el siguiente ny_tflm_preparar.
+extern "C" uint8_t* ny_tflm_liberar(size_t* n) {
+  Destruir();
+  if (n != nullptr) *n = NY_ARENA_BYTES;
+  return g_arena;
+}
+
 #if defined(CONFIG_COMPILER_OPTIMIZATION_PERF)
 #define NY_OPT "perf(-O2)"
 #elif defined(CONFIG_COMPILER_OPTIMIZATION_SIZE)

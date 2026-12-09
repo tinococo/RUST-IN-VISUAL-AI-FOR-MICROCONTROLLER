@@ -15,6 +15,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "hal/efuse_hal.h"
+#include "mbedtls/sha256.h"
 #include "ny_plataforma.h"
 #include "sdkconfig.h"
 
@@ -64,6 +65,40 @@ static void *ny_reservar(size_t bytes, size_t alineacion) {
     void *p = heap_caps_aligned_alloc(alineacion, bytes, pref);
     if (p == NULL) p = heap_caps_aligned_alloc(alineacion, bytes, alt);
     return p;
+}
+
+static uint8_t *ny_arena_compartida(size_t *n) { return ny_tflm_liberar(n); }
+
+static void ny_sha256(const uint8_t *p, size_t n, uint8_t out[32]) {
+    mbedtls_sha256(p, n, out, 0);
+}
+
+/* Margen bajo el SP que no se pinta: lo usan las llamadas de esta misma función y las
+ * interrupciones que se apilan sobre la tarea. */
+#define NY_PILA_MARGEN 256
+#define NY_PILA_PINTURA 0xA5
+
+/* Límite inferior de la pila de la tarea actual. La pila crece hacia abajo. */
+static uint8_t *ny_pila_inicio(void) { return (uint8_t *)pxTaskGetStackStart(NULL); }
+
+static size_t ny_pila_marcar(void) {
+    uint8_t *sp = (uint8_t *)esp_cpu_get_sp();
+    uint8_t *ini = ny_pila_inicio();
+    if (sp > ini + NY_PILA_MARGEN) {
+        memset(ini, NY_PILA_PINTURA, (size_t)(sp - NY_PILA_MARGEN - ini));
+    }
+    return (size_t)sp;
+}
+
+static size_t ny_pila_pico(size_t sp_ref) {
+    uint8_t *ini = ny_pila_inicio();
+    uint8_t *ref = (uint8_t *)sp_ref;
+    if (ref <= ini + NY_PILA_MARGEN) return 0;
+    uint8_t *fin = ref - NY_PILA_MARGEN;
+    /* La zona pintada es contigua desde el inicio: el primer byte distinto marca el pico. */
+    uint8_t *q = ini;
+    while (q < fin && *q == NY_PILA_PINTURA) q++;
+    return (size_t)(ref - q);
 }
 
 static void ny_liberar(void *p) { heap_caps_free(p); }
@@ -135,6 +170,10 @@ void app_main(void) {
     p.tflm_perfil_n = ny_tflm_perfil_n;
     p.tflm_perfil_op = ny_tflm_perfil_op;
     p.tflm_mensajes = ny_tflm_mensajes;
+    p.arena_compartida = ny_arena_compartida;
+    p.sha256 = ny_sha256;
+    p.pila_marcar = ny_pila_marcar;
+    p.pila_pico = ny_pila_pico;
 
     /* Única línea de texto; desde aquí todo aviso va como mensaje LOG del protocolo. */
     char listo[96];

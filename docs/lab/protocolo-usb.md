@@ -102,12 +102,12 @@ Las respuestas llevan la bandera `RESPUESTA` y, en su JSON, `secuencia_ref`, sal
 {"protocolo": 1, "origen": "esp32s3" | "simulador", "firmware": "neuroyams-lab-fw" | "neuroyams-lab-fw-idf", "version": "0.2.0",
  "commit": "<git>", "plataforma": "esp-hal" | "esp-idf", "chip": "esp32s3", "revision": "v0.2", "flash_bytes": 16777216,
  "psram_bytes": 8388608, "cpu_mhz": 240, "max_carga": 16384, "max_tensor_bytes": int,
- "componentes": {"esp_idf": str, "esp_tflite_micro": str, "esp_nn": str, "compilador_c": str, "opciones": str, "nucleo_rust": str},
+ "componentes": {"esp_idf": str, "esp_tflite_micro": str, "esp_nn": str, "compilador_c": str, "opciones": str, "nucleo_rust": str, "variante_firmware": str},
  "motores": [{"nombre": str, "tipo": "diagnostico" | "neuronal", "modelos": [str]}],
  "modelos": [{"motor": str, "nombre": str, "bytes": int, "sha256": str}]}
 ```
 
-- `componentes` lleva las versiones de lo que realmente se compiló. El firmware esp-hal solo declara `esp-hal`.
+- `componentes` lleva las versiones de lo que realmente se compiló. Con los motores Rust añade `rustc_esp`, `generador_aot` (versión y SHA-256 del script) y `aot_<modelo>_pesos` (SHA-256 de los pesos estáticos calculado en el dispositivo al arrancar); `variante_firmware` indica el build diferencial (B0 a B3). Un modelo de un motor Rust se anuncia con `sha256` solo si el del `.tflite` generado coincide con el que el firmware calculó sobre el blob embebido del mismo nombre y el de los pesos coincide con el del generador; si no, va a `null` y se emite un `LOG`. El firmware esp-hal solo declara `esp-hal`.
 - `modelos[].sha256` lo calcula el dispositivo al arrancar sobre los bytes del modelo embebido en la Flash. El host lo compara con el contrato antes de usar el modelo y, si no coincide, se niega a ejecutarlo.
 
 ### 4.2 `TENSOR_INICIO`
@@ -129,13 +129,16 @@ El receptor reserva `bytes`, copia cada `TENSOR_FRAGMENTO` en su desplazamiento 
  "ciclos": [u64], "ciclos_motor": [u64] | null, "tiempo_us": [u64],
  "por_operador": [{"indice": int, "operador": str, "ciclos": u64}] | null,
  "memoria": {"sram_libre": int, "psram_libre": int, "arena_total": int | null, "arena_bytes": int | null,
-             "scratch_bytes": int | null, "persistente_bytes": int | null}}
+             "scratch_bytes": int | null, "persistente_bytes": int | null, "pila_bytes": int | null}}
 ```
 
 - `ciclos`: CCOUNT de la llamada completa al motor, una medida por repetición. En `tflm-esp-nn` incluye la copia de la entrada al tensor de TFLM y el cruce de la interfaz C.
 - `ciclos_motor`: CCOUNT de solo `MicroInterpreter::Invoke()`, comparable con las mediciones de 1chan (PR #68); `null` si el motor no lo distingue.
 - `por_operador`: lleva `indice` porque varias capas comparten el nombre del operador.
 - En `tflm-esp-nn`, `arena_bytes` es `arena_used_bytes()` tras `AllocateTensors()` y `arena_total` el tamaño de la arena estática. `scratch_bytes` y `persistente_bytes` van a `null` porque no se reportan. En los registros `NY,1` de 1chan, `head` corresponde a la parte no persistente e incluye las activaciones, y `tail` a la persistente.
+
+- `pila_bytes` (opcional, añadido en la Fase II, sin cambio de `VERSION`): pila máxima que usó el motor durante `INFERIR`, con el mismo método para todos los motores: antes de las repeticiones, y fuera de la ventana de CCOUNT, el firmware pinta con `0xA5` la pila libre de la tarea; después busca el primer byte modificado y resta el puntero de pila de referencia. Incluye todo lo que se apila por debajo de la llamada al motor (kernels, perfilador). `null` en `CONFIGURAR`, en el firmware esp-hal y en el simulador, porque no lo miden. Los clientes leen la memoria con `.get()` y ignoran las claves que no conocen.
+- En los motores Rust (`rust-equivalente`, `rust-optimizado`), `arena_bytes` y `scratch_bytes` son los del plan generado AOT (no una lectura del intérprete), `persistente_bytes` vale 0 porque los multiplicadores y los pesos viven en la flash, y `arena_total` es la arena compartida con TFLM (`g_arena`). `ciclos_motor` envuelve solo la invocación del modelo, igual que `Invoke()` en TFLM (la copia de entrada y salida queda fuera), e incluye los QUANTIZE.
 
 Los campos que el motor no puede medir van a `null`; **nunca se rellenan con estimaciones**. En el modo `benchmark`, el dispositivo no envía `LOG` durante la medición y `por_operador` es `null`, salvo que el motor lo mida sin instrumentación adicional.
 
