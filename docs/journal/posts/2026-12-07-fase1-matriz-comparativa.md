@@ -43,7 +43,7 @@ date: 2026-12-07
 
 **Limitaciones.**
 
-- La exactitud de ColabNAS y Wake Vision es de host. La de `BUILTIN_REF` la publica el PR #84 (3chan, sin integrar) y el commit `fe63458` la incorpora: 10 de 11 modelos sin diferencia significativa; wv-apighetti pasa de 0,7447 a 0,7496, con p = 1,28·10⁻¹⁴. Que equivalga a la de la placa es una inferencia (F1 bit a bit en 8 casos más host con `BUILTIN_REF`); no se midió el test completo en placa.
+- La exactitud de ColabNAS y Wake Vision es de host. La de `BUILTIN_REF` la publica el PR #84 (3chan, integrado) y el commit `fe63458` la incorpora: 10 de 11 modelos sin diferencia significativa; wv-apighetti pasa de 0,7447 a 0,7496, con p = 1,28·10⁻¹⁴. Que equivalga a la de la placa es una inferencia (F1 bit a bit en 8 casos más host con `BUILTIN_REF`); no se midió el test completo en placa.
 - El cierre de ColabNAS y wv-* depende de integrar el PR #84.
 - Las rutas por capa son la predicción estática del despacho, no una medición.
 - La puntuación es una herramienta de lectura, no una medida.
