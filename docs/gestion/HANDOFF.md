@@ -1,3 +1,5 @@
+> **Nota del 2026-12-12:** este traspaso conserva el historial hasta el 2026-12-04. El estado vigente está en `docs/gestion/nueva-direccion-lab.md` y en `docs/fase2/estado-fase2-fase3.md`.
+
 # NEUROYAMS: transferencia entre agentes (Codex «Astra» ↔ Claude Code)
 
 Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obligatorias: `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/AGENTS.md`. Pendientes en `PLAN.md` y herramientas en `ENVIRONMENT.md`. Los logs completos están en `handoff/` y en `results/` de cada rama.

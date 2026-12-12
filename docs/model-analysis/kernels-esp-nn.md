@@ -558,7 +558,7 @@ Coste por unidad, con sesgo y `memcpy` alineado:
 |---|---|---|
 | 1 canal de salida × 8 posiciones | $694+47G+81R+[G>0]$ ($R>0$); $692+47G+[G>0]$ ($R=0$); +9 por cada `memcpy` no alineado; −1 en el último canal de la tesela | Diferencia de recuentos con $K$ y $K+1$; coincide para $C\in\{4,\dots,268\}$ |
 | Por tesela, sin los canales de salida | $49+576G$ ($G>0$); 38 ($G=0$) | Ídem con $P$ y $P+8$ |
-| Por posición sobrante y canal de salida | $80+26\lfloor C/3\rfloor+[r_3>0](1+11r_3)$, con $r_3=C \bmod 3$ | Ídem con $P \bmod 8$ |
+| Por posición sobrante y canal de salida | $80+26\lfloor C/3\rfloor+[r_3>0]\;(1+11r_3)$, con $r_3=C \bmod 3$ | Ídem con $P \bmod 8$ |
 
 | $C$ | $G$ | $R$ | Instr. por OC × 8 pos. | MAC | Instr./MAC (sin la transposición) |
 |---:|---:|---:|---:|---:|---:|
