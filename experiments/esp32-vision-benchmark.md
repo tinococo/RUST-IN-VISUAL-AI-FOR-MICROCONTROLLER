@@ -14,7 +14,7 @@ Desde la raíz del repositorio, tras integrar el PR:
 ~~~powershell
 neurorepo
 $fw = "D:\investigacion\NEUROYAMS-LAB\NEUROYAM"
-Copy-Item firmware/esp32-integration/vision_bench.rs "$fw\src\bin\"
+Copy-Item firmware/neuroyam-esp32s3/src/bin/vision_bench.rs "$fw\src\bin\"
 neuroesp
 Get-FileHash generated/model.tflite, generated/fixtures.rs -Algorithm SHA256
 cargo build --release --bin vision_bench

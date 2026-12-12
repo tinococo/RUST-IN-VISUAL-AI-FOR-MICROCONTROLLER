@@ -56,7 +56,7 @@
       "estado_pr": "abierto (sin integrar en main al 2026-12-06)",
       "runtime": "TFLM esp-tflite-micro 131773e + ESP-NN 9f16d67 (optimizado), ESP-IDF v5.5.4, ESP32-S3 a 240 MHz",
       "referencia": "TFLite 2.15.1 en host, BUILTIN_REF, 1 hilo (scripts/vision/analizar_tflite.py:referencia)",
-      "registro": "lab/pruebas/fixtures/registros-ny/placa-espnn__2026-12-06-reinicio-espflash-monitor.txt",
+      "registro": "results/runtime/mcu-arena-tflm-esp32s3/registros/placa-espnn__2026-12-06-reinicio-espflash-monitor.txt",
       "estado": "validada",
       "entrada": "results/modelos/tinyai-tflite-auditado/micronets-vww2-oficial/fixtures/entrada.bin",
       "sha256_entrada": "c89e621f3a6cbaad3c48a2a1650b002eb18c6a4bd502b295cef8470d5f97f83c",
