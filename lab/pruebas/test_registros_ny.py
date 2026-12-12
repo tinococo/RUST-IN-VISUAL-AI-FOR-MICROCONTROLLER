@@ -9,7 +9,7 @@ import pytest
 
 from neuroyams_lab import registros_ny as ny
 
-FIX = Path(__file__).parent / "fixtures" / "registros-ny"
+FIX = Path(__file__).resolve().parents[2] / "results/runtime/mcu-arena-tflm-esp32s3/registros"
 PYSERIAL = FIX / "placa-espnn__2026-12-06-pyserial-sin-reinicio.txt"
 ESPFLASH = FIX / "placa-espnn__2026-12-06-reinicio-espflash-monitor.txt"
 QEMU = FIX / "qemu-espnn__2026-12-06.txt"
