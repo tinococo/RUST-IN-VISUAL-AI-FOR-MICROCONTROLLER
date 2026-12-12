@@ -1,5 +1,7 @@
 # Selección preliminar de modelos — Issues #5–#8 y #14
 
+> **Estado vigente (2026-12-12):** esta selección preliminar del 2 de diciembre está superada. Las decisiones actuales son: tres clasificadores de persona para las Fases II y III (colabnas-k2-c3, wv-anas-benalla y wv-benx13; Issue #87, PR #83), y el conteo de personas en selección (Issue #90). Ver la [matriz comparativa](fase1-matriz-comparativa.md).
+
 ## Reorientación del 2 de diciembre de 2026
 
 La prioridad de NEUROYAMS es estudiar arquitecturas modernas de Visual AI para microcontroladores y diseñar optimizaciones estructurales y de inferencia en Rust, no limitarse a portar arquitecturas antiguas. Se priorizan las referencias de 2024–2026 de la bibliografía consolidada. La selección de variantes y el orden propuesto requieren revisión del equipo.
