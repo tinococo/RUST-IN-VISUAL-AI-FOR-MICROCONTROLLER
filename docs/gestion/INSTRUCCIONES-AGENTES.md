@@ -109,7 +109,7 @@ PDF y texto de los 20 papers: `literatura/pdf/`. Usa `pdftotext -layout` y `pdft
 
 Repositorio: `tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER`.
 
-### PR #56, `investigacion/universo-arquitecturas` (en revisión, Issue #5)
+### PR #56, `investigacion/universo-arquitecturas` (integrado, Issue #5)
 
 Universo de arquitecturas de los 20 papers:
 
@@ -117,7 +117,7 @@ Universo de arquitecturas de los 20 papers:
 - El control MobileNetV1 es el `person_detect` de TFLM, comprobado por hash.
 - El paper #14 evalúa 18 configuraciones originales de TinyissimoYOLO, no V8 ni V5.
 
-### PR #57, `investigacion/reconstruccion-arquitecturas` (en revisión, Issue #6)
+### PR #57, `investigacion/reconstruccion-arquitecturas` (integrado, Issue #6)
 
 Reconstrucción A/B.
 
@@ -142,7 +142,7 @@ Reconstrucción A/B.
     - Parámetros: 14 de 18 exactos; cuatro configuraciones llevan +17 280 sin explicar.
     - MAC coherentes con ciclos × MAC/ciclo: TY:3-3-88 = 32,21 M y TY:10-3-112 = 54,56 M.
 
-### PR #58, `investigacion/empaquetado-slbc` (en revisión)
+### PR #58, `investigacion/empaquetado-slbc` (integrado)
 
 SLBC de MCU-MixQ (#17), técnica publicada:
 

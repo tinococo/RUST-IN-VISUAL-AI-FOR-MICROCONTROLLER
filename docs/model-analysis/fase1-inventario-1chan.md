@@ -37,7 +37,7 @@ Este documento hace el inventario de la Fase I para las seis familias que el pla
 | #61 | Despacho de ESP-NN capa a capa, bucles internos Xtensa y recuantización bit a bit, 18 modelos | L + E + S |
 | #64 | Cola persistente y memoria temporal del arena, 18 modelos | S + L |
 | #68 | Arena, equivalencia y tiempo medidos en la placa: mcunet-in0, micronets-vww2-oficial y person-detect-tflm. Incluye F1 y F2 | M |
-| #73 (abierto) | H2d, H2e, H2f, H2h y F3 en la placa para los mismos tres modelos | M |
+| #73 (integrado) | H2d, H2e, H2f, H2h y F3 en la placa para los mismos tres modelos | M |
 
 Los «18 modelos» de esos PR son los INT8 del inventario más `tinyengine-mcunetv2-large` (lista fija en `scripts/vision/despacho_esp_nn.py:547` y `scripts/vision/arena_tflm_esp_nn.py:79`). **Quedan fuera** ocho artefactos de familias de 1chan: `mcunet-{10fps,5fps,320kb-1mb}-vww`, `micronets-vww2-50`, `micronets-vww3-128`, `micronets-vww4-128` (los seis, UINT8 de Wake Vision), `tinyengine-vww` y `tinyengine-detection` (FLOAT32 con `QUANTIZE` interno).
 
@@ -225,7 +225,7 @@ Los costes son **estimaciones de esfuerzo**, no medidas. «COM12» indica si hac
 - **Control `person-detect-tflm` (MobileNetV1):** las sesiones de placa de los pasos 2, 4 y 5 lo mantienen como control del mismo código, como en el PR #68.
 - **MobileNetV2:** la validación de los parches (PR #62) usa la MbV2 del paper; el backbone de MbV2+YOLOv2 (#6) es de esa familia.
 - **Wake Vision:** la exactitud de las variantes reentrenadas de MCUNet y MicroNets depende del dataset y del protocolo de evaluación de 3chan. El paso 1 no la necesita.
-- **PR #73:** el firmware con arena en PSRAM y F3 es de 3chan (sobre el firmware de 1chan) y sigue abierto. Los pasos 4 y 5 dependen de él.
+- **PR #73:** el firmware con arena en PSRAM y F3 es de 3chan (sobre el firmware de 1chan) y está integrado en `main`. Los pasos 4 y 5 ya no dependen de él.
 
 ## 7. Limitaciones
 

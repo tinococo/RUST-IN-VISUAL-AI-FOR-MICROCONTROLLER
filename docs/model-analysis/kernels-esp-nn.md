@@ -439,7 +439,7 @@ El despacho atribuye a `1x1_fallback` → `esp_nn_conv_s8_1x1` el 53,1 % de los 
 | Scratch que el *getter* reserva para las capas `1x1_fallback` | PR #59 | Se comprueba que basta para el búfer de transposición |
 | Multiplicadores y desplazamientos por canal en la cola persistente de la arena (`esp_nn/conv.cc:100-106`) | PR #64 | Lo que lee la recuantización está en SRAM interna, no en flash |
 | Ciclos por operador en caliente y cocientes de frecuencia y caché (F2) | PR #68, §9.3 de [la arena en el ESP32-S3](mcu-arena-tflm-esp32s3.md) | Contraste y calibración. No se mide nada nuevo |
-| Configuraciones de núcleo 1, PSRAM, ANSI C y doble núcleo | PR #73 (abierto, sin integrar en `main`) | Contraste cualitativo |
+| Configuraciones de núcleo 1, PSRAM, ANSI C y doble núcleo | PR #73 (integrado en `main`) | Contraste cualitativo |
 | `esp_nn_conv_s8_1x1`: transposición en C, bucle `mac_8pos_8ch_simd`, extracción de QACC, resto de canales, posiciones sobrantes y `memcpy` de la ROM | **Nuevo** | Este apartado |
 
 La clave de evidencia es la de la tabla «Tipo de evidencia»: (a) fuente, (b) desensamblado, (c) emulación y (d) medición, aquí solo reanalizada. Ninguna cifra de este apartado se ha medido en la placa para este trabajo.
@@ -602,7 +602,7 @@ micronets-vww2-oficial, el modelo de la familia medido en F2 (PR #68), ya tiene 
 
     Resultado: $a=1{,}4827$, $b=1{,}0748$ y $O=9176$ ciclos. El residuo máximo es del 1,58 %. Si cada forma distinta (8 en total) se predice con el ajuste hecho sin ella, el residuo máximo es del 2,09 %. Con un CPI único los residuos llegan al 7,2 %. Interpretación, no demostrada: el grupo, con la llamada con ventana (`callx8`, `entry` y `retw`), el `jx` del trampolín, los saltos de `memcpy` y las dependencias entre cargas PIE, cuesta unos 1,48 ciclos por instrucción, y el código escalar unos 1,07. $O$ es un parámetro efectivo: supera los 7119 ciclos de la `CONV_2D` más pequeña de vww2 porque también absorbe costes que dependen de la capa, como los primeros accesos a los pesos.
 3. **Límite de cómputo, no de memoria.** Al pasar de 240 a 160 MHz, el número de ciclos casi no cambia (cociente de 0,970 a 0,998). En las `mult8` de `1x1_oc_panel` de mcunet-in0, en cambio, baja a 0,71-0,75. Con 32 KB de caché, los ciclos cambian como mucho un 0,45 %.
-4. **Contraste con el PR #73 (abierto).**
+4. **Contraste con el PR #73 (integrado).**
     - Con el *worker* de doble núcleo, estas capas no se aceleran (cociente de 0,9885 a 1,0053), mientras que las tres `mult8` de vww2 con mapas de 25×25 y 13×13 (pasos 5, 8 y 13) bajan a 0,66-0,80. En las 15 `mult8` el cociente va de 0,66 a 1,03, porque no se reparten las de menos de 32 posiciones, ni las de menos de 64 si tienen más de 96 canales (`esp_nn_conv_esp32s3.c:999-1000`). Es lo que predice la lectura del código: esta ruta no tiene versión de doble núcleo.
     - Con los kernels ANSI C de ESP-NN, estas capas solo son de 1,49 a 3,38 veces más lentas; esas tres `mult8`, de 11,7 a 16,0 (en las 15, de 0,94 a 17,6).
     - Con la arena en PSRAM, cuestan entre un 0,3 % y un 2,4 % más.

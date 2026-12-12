@@ -262,7 +262,7 @@ En el firmware del PR #68 (`firmware/tflm-esp-nn-arena/`):
 
 ## 6. Riesgos y coordinación
 
-- **COM12 y la placa:** 3chan los tiene reservados. Ningún experimento empieza sin acordarlo por Claude Peers: quién usa el puerto, durante cuánto tiempo y qué firmware queda al final. Se cierra cualquier monitor abierto. En el PR #68, un `espflash monitor` abierto por el usuario dio `Access is denied`.
+- **COM12 y la placa:** la reserva se coordina entre 1chan y 3chan por Claude Peers, y el usuario autoriza cada uso. Ningún experimento empieza sin acordarlo: quién usa el puerto, durante cuánto tiempo y qué firmware queda al final. Se cierra cualquier monitor abierto. En el PR #68, un `espflash monitor` abierto por el usuario dio `Access is denied`.
 - **Respaldo y restauración:** el mismo procedimiento del PR #68, §6.1 y §6.5:
     1. `espflash read-flash 0 0x1000000` **dos veces**, con SHA-256 idéntico, guardado fuera del repositorio;
     2. flasheo;
