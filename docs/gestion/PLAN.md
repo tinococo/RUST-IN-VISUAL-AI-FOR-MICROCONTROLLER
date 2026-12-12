@@ -1,6 +1,6 @@
 # NEUROYAMS: actividades pendientes
 
-Actualizado: 2026-12-06 (Claude Code, 3chan). Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
+Actualizado: 2026-12-12 (Claude Code, 1chan). Estado vigente: Fase I cerrada (PR #83); Fases II y III completadas para tres clasificadores (PR #88); ampliación de detectores en selección (PR #90). Esta lista conserva el historial del 2026-12-06 y anteriores. Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
 
 ## Orden científico obligatorio (orden del usuario del 2026-12-06)
 
@@ -227,7 +227,7 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 
 ## P2b. Siguiente bloque experimental (Claude)
 
-- [~] **Fase II, en pausa hasta concluir la Fase I.** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
+- [x] **Fase II, completada (PR #88). Línea histórica:** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
     - Casos adicionales: nulo, mínimo y máximo, constante, patrones, varias semillas e imagen real.
     - Nano-U TinyAgri capa a capa.
     - **Decisión del equipo:** motor de referencia o kernels propios con la aritmética Q31 de TFLite.
