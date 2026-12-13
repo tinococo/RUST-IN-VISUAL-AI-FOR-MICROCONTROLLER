@@ -207,8 +207,7 @@ uint8_t* g_arena = g_arena_estatica;
 #endif
 uint8_t g_salida[NY_SALIDA_MAX_B];
 
-using Resolver = tflite::MicroMutableOpResolver<15>;
-using Resolver = tflite::MicroMutableOpResolver<14>;
+using Resolver = tflite::MicroMutableOpResolver<19>;
 
 // Perfilador de ciclos por operador (MicroProfilerInterface). Solo registra si
 // `activo`; los eventos llegan desde micro_interpreter_graph.cc (ScopedMicroProfiler).
@@ -254,6 +253,10 @@ void Registrar(Resolver& r) {
   r.AddMean();
   r.AddMaxPool2D();
   // Fase I de 1chan: tinyengine-mcunetv2-large usa MUL y TRANSPOSE.
+  r.AddConcatenation();
+  r.AddSplitV();
+  r.AddPadV2();
+  r.AddLogistic();
   r.AddMul();
   r.AddTranspose();
   r.AddResizeNearestNeighbor();  // Nano-U (3chan); no cambia nada en los demás modelos
@@ -383,10 +386,6 @@ void Cabecera(int ciclo) {
          (unsigned)tflite::MicroAllocator::GetDefaultTailUsage(false),
          (unsigned)tflite::RecordingMicroAllocator::GetDefaultTailUsage());
   printf("NY,%d,CABECERA,ciclo=%d,seccion=condiciones,variante=%s,nucleo=%d,"
-         "arena_ubicacion=%s,esp_nn_doble_nucleo=0,flash_mhz=%d,temp_c_inicio=%.1f,"
-         "uptime_us=%" PRId64 ",reset_reason=%d,invocaciones=%d,f1=%d,f1_reps=%d,f1_ciclos=%d\n",
-         v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(),
-         esp_ptr_external_ram(g_arena) ? "psram" : "interna", NY_FLASH_MHZ, (double)Temperatura(),
          "arena_ubicacion=%s,esp_nn_doble_nucleo=%d,flash_mhz=%d,temp_c_inicio=%.1f,"
          "uptime_us=%" PRId64 ",reset_reason=%d,invocaciones=%d,f1=%d,f1_reps=%d,f1_ciclos=%d\n",
          v, ciclo, NY_VARIANTE, (int)xPortGetCoreID(),
@@ -406,23 +405,23 @@ struct Comparacion {
   char sha_ref[65] = {0};
 };
 
-bool Comparar(const Modelo& m, const TfLiteTensor* salida, Comparacion* c) {
+bool Comparar(const Modelo& m, tflite::MicroInterpreter& it, Comparacion* c) {
   const size_t n_ref = m.salida_fin - m.salida;
-  if (salida->bytes != n_ref || n_ref > sizeof(g_salida)) return false;
-  memcpy(g_salida, salida->data.raw, n_ref);
-  c->bytes = n_ref;
-  c->coincidencias = 0;
-  c->max_dif = 0;
-  // La coincidencia es byte a byte en todos los tipos. max_dif se interpreta con el
-  // signo del tipo de salida: uint8 (modelos de Wake Vision y ColabNAS) o int8.
-  const bool sin_signo = salida->type == kTfLiteUInt8;
-  for (size_t i = 0; i < n_ref; i++) {
-    int d = sin_signo ? static_cast<int>(g_salida[i]) - static_cast<int>(m.salida[i])
-                      : static_cast<int>(static_cast<int8_t>(g_salida[i])) -
-                            static_cast<int>(static_cast<int8_t>(m.salida[i]));
-    if (d == 0) c->coincidencias++;
-    c->max_dif = std::max(c->max_dif, d < 0 ? -d : d);
+  if (n_ref > sizeof(g_salida)) return false;
+  *c = {};
+  for (size_t k = 0; k < it.outputs_size(); ++k) {
+    const TfLiteTensor* salida = it.output(k);
+    if (!salida || salida->bytes > n_ref - c->bytes) return false;
+    memcpy(g_salida + c->bytes, salida->data.raw, salida->bytes);
+    for (size_t i = c->bytes; i < c->bytes + salida->bytes; ++i) {
+      int d = salida->type == kTfLiteUInt8 ? int(g_salida[i]) - int(m.salida[i])
+                     : int(static_cast<int8_t>(g_salida[i])) - int(static_cast<int8_t>(m.salida[i]));
+      if (d == 0) ++c->coincidencias;
+      c->max_dif = std::max(c->max_dif, d < 0 ? -d : d);
+    }
+    c->bytes += salida->bytes;
   }
+  if (c->bytes != n_ref) return false;
   ny_sha256(g_salida, n_ref, c->sha_disp);
   ny_sha256(m.salida, n_ref, c->sha_ref);
   return true;
@@ -462,9 +461,6 @@ bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
   if (entrada == nullptr || entrada->bytes != n ||
       (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteUInt8 &&
        entrada->type != kTfLiteFloat32)) {
-  // int8 o float32 (tinyengine-mcunetv2-large): se copian los bytes tal cual.
-  if (entrada == nullptr || entrada->bytes != n ||
-      (entrada->type != kTfLiteInt8 && entrada->type != kTfLiteFloat32)) {
     return false;
   }
   memcpy(entrada->data.raw, m.entrada, n);
@@ -474,7 +470,6 @@ bool CargarEntrada(const Modelo& m, TfLiteTensor* entrada) {
 // A: MicroInterpreter normal. Con solo_asignacion, arena_used_bytes(); sin él, tiempos y salida.
 bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolver& r,
            bool solo_asignacion) {
-  tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes);
   if (!solo_asignacion) Heap(ciclo, m.nombre, "antes");
   tflite::MicroInterpreter it(modelo, r, g_arena, kArenaBytes);
   if (!solo_asignacion) Heap(ciclo, m.nombre, "tras_constructor");
@@ -514,7 +509,7 @@ bool FaseA(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
     us[k] = static_cast<uint32_t>(t1 - t0);
     ciclos[k] = c1 - c0;
     Comparacion c;
-    if (!Comparar(m, it.output(0), &c)) {
+    if (!Comparar(m, it, &c)) {
       Error(ciclo, m.nombre, "A_salida", "tamano_distinto");
       return false;
     }
@@ -632,7 +627,7 @@ bool FaseR(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resolv
       Error(ciclo, m.nombre, "R_Invoke", "kTfLiteError");
       return false;
     }
-    if (!Comparar(m, it.output(0), &c)) {
+    if (!Comparar(m, it, &c)) {
       Error(ciclo, m.nombre, "R_salida", "tamano_distinto");
       return false;
     }
@@ -724,7 +719,7 @@ bool FaseMInvoke(int ciclo, const Modelo& m, const tflite::Model* modelo, const 
   int invoke_ok = 0;
   Comparacion c;
   if (it.AllocateTensors() == kTfLiteOk && CargarEntrada(m, it.input(0)) &&
-      it.Invoke() == kTfLiteOk && Comparar(m, it.output(0), &c)) {
+      it.Invoke() == kTfLiteOk && Comparar(m, it, &c)) {
     invoke_ok = 1;
   }
   printf("NY,%d,MINIMA_INVOKE,ciclo=%d,modelo=%s,arena_B=%u,invoke_ok=%d,identica=%d,"
@@ -772,7 +767,7 @@ bool FaseF1(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resol
     return false;
   }
   const size_t n_in = it.input(0)->bytes;
-  const size_t n_out = it.output(0)->bytes;
+  const size_t n_out = m.salida_fin - m.salida;
   const int n_casos = static_cast<int>((m.lote_ent_fin - m.lote_ent) / n_in);
   if (n_casos * n_in != static_cast<size_t>(m.lote_ent_fin - m.lote_ent) ||
       n_casos * n_out != static_cast<size_t>(m.lote_sal_fin - m.lote_sal)) {
@@ -805,7 +800,7 @@ bool FaseF1(int ciclo, const Modelo& m, const tflite::Model* modelo, const Resol
       const int entrada_ok = tabla_ok && strcmp(sha_cargada, sha_esperado) == 0;
       Comparacion c;
       const bool inv = it.Invoke() == kTfLiteOk;
-      if (!inv || !Comparar(mc, it.output(0), &c)) {
+      if (!inv || !Comparar(mc, it, &c)) {
         Error(ciclo, m.nombre, "F1_Invoke", caso);
         return false;
       }
@@ -920,6 +915,9 @@ void Ciclo(int ciclo, const Resolver& r) {
 
 }  // namespace
 
+#if NY_DETECTOR_USB
+#include "detector_usb.h"
+#endif
 extern "C" void app_main(void) {
   vTaskDelay(pdMS_TO_TICKS(NY_PAUSA_ARRANQUE_MS));
 #if NY_ARENA_PSRAM
@@ -966,6 +964,22 @@ extern "C" void app_main(void) {
 #endif
   static Resolver resolver;
   Registrar(resolver);
+#if NY_DETECTOR_USB
+  {
+    ny_modelos_detector det = {};
+    for (const auto& m : kModelos) {
+      if (strcmp(m.nombre, "swift-yolo-person-192") == 0) {
+        det.swift = m.modelo;
+        det.swift_bytes = m.modelo_fin - m.modelo;
+      } else if (strcmp(m.nombre, "tinyengine-detection") == 0) {
+        det.te = m.modelo;
+        det.te_bytes = m.modelo_fin - m.modelo;
+      }
+    }
+    ny_detector_usb(det, resolver, g_arena, kArenaBytes);
+    return;
+  }
+#endif
   for (int ciclo = 1;; ciclo++) {
     Ciclo(ciclo, resolver);
     vTaskDelay(pdMS_TO_TICKS(NY_PAUSA_CICLO_MS));

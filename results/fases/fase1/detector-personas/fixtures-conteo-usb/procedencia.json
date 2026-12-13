@@ -1,0 +1,82 @@
+{
+  "secuencia": "MOT17-09",
+  "fotograma_secuencia": 1,
+  "preprocesado": "scripts/vision/conteo_personas_host.py",
+  "resolvedor": "TFLite BUILTIN_REF",
+  "tensorflow": "2.15.1",
+  "modelos": {
+    "swift-yolo-person-192": {
+      "ruta": "upstream/sscma-person-swift-yolo/person_detection_int8.tflite",
+      "sha256_modelo": "4bb86d233a2e5765e138972c2698cce46c27be0c076c94c81799ffb5f373b108",
+      "entrada": {
+        "forma": [
+          1,
+          192,
+          192,
+          3
+        ],
+        "dtype": "int8",
+        "bytes": 110592,
+        "sha256": "a505a73d8c46e44fe2fcf00dae51e9cf9c743b9abdc01033ce13aa38fd584ff7"
+      },
+      "salidas": [
+        {
+          "forma": [
+            1,
+            2268,
+            6
+          ],
+          "dtype": "<class 'numpy.int8'>"
+        }
+      ],
+      "bytes_salida_concatenada": 13608,
+      "sha256_salida_concatenada": "0c6e5d1054ac861f905b0e4ea3ca42ed5ed1ad3b05671f5e432f0204eb1182b9"
+    },
+    "tinyengine-detection": {
+      "ruta": "upstream/tinyengine/assets/detection.tflite",
+      "sha256_modelo": "ae2bf7c4d5a68def47db4c8181c051ad30d1d97ec7573555fd753faebe38ef53",
+      "entrada": {
+        "forma": [
+          1,
+          128,
+          160,
+          3
+        ],
+        "dtype": "float32",
+        "bytes": 245760,
+        "sha256": "0a4392d05612a334eb89218ab5047a375aa3ecea7b6017da33ae3af0c7b6b84b"
+      },
+      "salidas": [
+        {
+          "forma": [
+            1,
+            4,
+            5,
+            18
+          ],
+          "dtype": "<class 'numpy.float32'>"
+        },
+        {
+          "forma": [
+            1,
+            8,
+            10,
+            18
+          ],
+          "dtype": "<class 'numpy.float32'>"
+        },
+        {
+          "forma": [
+            1,
+            16,
+            20,
+            18
+          ],
+          "dtype": "<class 'numpy.float32'>"
+        }
+      ],
+      "bytes_salida_concatenada": 30240,
+      "sha256_salida_concatenada": "fbccd8a3c4af1cab14e01b0de738916f19509568bfb7b02963634867103eabfc"
+    }
+  }
+}

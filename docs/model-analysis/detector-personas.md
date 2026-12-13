@@ -2,11 +2,13 @@
 
 **Objetivo.** El usuario amplió el alcance para **contar personas**. Los modelos de las Fases II y III (colabnas-k2-c3, wv-anas-benalla y wv-benx13) son clasificadores binarios de persona o no persona, así que no pueden contar. Hace falta un **detector** (cajas o centroides) con estas condiciones:
 
+**Actualización al 12 de diciembre de 2026.** La selección inicial se implementó como un prototipo en NEUROYAMS LAB. La sección 6 registra la validación en la ESP32-S3 y los resultados de los modos de envío. La inferencia del prototipo usa TFLM con ESP-NN en C++ y actúa como referencia para el trabajo Rust.
+
 - pesos entrenados y una licencia utilizable;
 - que se pueda ejecutar en el ESP32-S3 del laboratorio (240 MHz, 512 KB de SRAM, 8 MB de PSRAM y 16 MB de flash);
 - que se pueda comparar en C/C++ y en Rust.
 
-Este documento es una **selección**, no una implementación. No se usó la placa ni COM12, y no se modificó ningún artefacto de upstream. Lo hizo Claude Code (1chan) el 9 de diciembre de 2026.
+La selección documentada aquí se hizo el 9 de diciembre de 2026 y entonces no incluía mediciones físicas. La implementación de referencia y las mediciones posteriores se describen en la sección 6. No se modificó ningún artefacto de upstream.
 
 Convención: **publicado** es lo que declara la fuente; **leído** es lo extraído del archivo o del código, con ruta y línea; **estimado** es una derivación nuestra. Aquí no hay nada **medido** en la placa.
 
@@ -132,7 +134,7 @@ Criterios, en orden: pesos entrenados y licencia, compatibilidad con TFLM y ESP-
     - COCO val2017, subconjunto de personas: la licencia de sus anotaciones **no se verificó** en esta sesión.
 - **Umbrales:** se fijan antes de medir. Se usarán los de cada fuente: 0,7 y 0,5 en ESP-DL; en Swift-YOLO, el JSON documenta el umbral de evaluación (0,001), no el de despliegue.
 
-## 5. Limitaciones y siguiente paso
+## 5. Limitaciones de la selección inicial y siguiente paso
 
 **Limitaciones.**
 
@@ -146,3 +148,24 @@ Criterios, en orden: pesos entrenados y licencia, compatibilidad con TFLM y ESP-
 2. Medir F1/F2 en la placa con la arena en PSRAM (coordinando COM12).
 3. Medir el mAP50 y el MAE del conteo en el host con MOT17 y COCO para los dos candidatos.
 4. Solo después, abrir la Fase II de los operadores nuevos.
+
+## 6. Conteo en NEUROYAMS LAB y validación en la placa
+
+El firmware detector ofrece Swift-YOLO persona 192 y `tinyengine-detection` sobre ESP32-S3 mediante TFLM y ESP-NN. La pestaña «Conteo de personas» de NEUROYAMS LAB recibe cuadros del video, muestra las cajas y el conteo, y registra las métricas de placa y transporte.
+
+En el video de 1920×1080, los conteos de la placa coincidieron con la referencia del PC en los cuadros 0, 310 y 610. Swift-YOLO obtuvo 1, 1 y 3 personas. tinyengine obtuvo 5, 3 y 9. Las diferencias máximas de caja frente al PC fueron menores que 3,1×10⁻⁵ píxeles. El preprocesado completo en la placa tardó aproximadamente 8 ms para Swift-YOLO y 1 231 ms para tinyengine. La inferencia tomó alrededor de 442 ms y 155 ms, respectivamente.
+
+El modo «reducido en PC» redimensiona localmente el cuadro con el algoritmo del firmware y envía solo la entrada reducida del detector. Para ambos modelos se midieron los mismos tres cuadros en modo reducido y completo. En los seis pares coincidieron exactamente el CRC32 de la entrada del modelo, el SHA-256 de las salidas, el RGB original y el conteo. La diferencia máxima entre las cajas reportadas fue 4,69×10⁻⁶ píxeles.
+
+La evaluación host de referencia usó TFLite `BUILTIN_REF` sobre las 7 secuencias etiquetadas de MOT17 train (5 316 cuadros). Con los umbrales de despliegue de sus implementaciones de origen, Swift-YOLO obtuvo AP50 0,0351 y MAE del conteo 18,774 personas/cuadro (media real 21,12; predicha 2,35); tinyengine obtuvo AP50 0,1218 y MAE 16,142 (media predicha 5,01). Con los umbrales de evaluación de origen, AP50 fue 0,0503 para Swift-YOLO y 0,1909 para tinyengine. Son resultados host, con los umbrales y reglas de postproceso indicados por cada fuente; no se ajustaron para mejorar estas cifras ni se extrapolan a la placa. La evidencia completa y el barrido separado de umbrales están en `results/fases/fase1/detector-personas/conteo-host-2026-12-12/`.
+
+| Modelo | Datos RGB enviados por cuadro reducido | Datos RGB enviados por cuadro completo | Tiempo total reducido por solicitud, mediana | Tiempo total completo por solicitud, mediana |
+|---|---:|---:|---:|---:|
+| Swift-YOLO persona 192 | 110 592 B | 6 220 800 B | 591,090 ms | 7 980,782 ms |
+| tinyengine-detection | 61 440 B | 6 220 800 B | 526,599 ms | 8 002,480 ms |
+
+Estas tasas por solicitud incluyen el preprocesado del modo, la transferencia USB, la inferencia y la respuesta de la placa. En una pasada consecutiva por los 620 cuadros desde la GUI, Swift-YOLO procesó 620/620 cuadros en 523,177 s (1,1851 cuadros/s) y tinyengine procesó 620/620 en 482,735 s (1,2844 cuadros/s). El tiempo de Swift es conservador: se midió desde el inicio del proceso GUI hasta escribir el archivo final, debido a un defecto del cronómetro interno que ya se corrigió; incluye inicialización y cierre. tinyengine usó el cronómetro interno de la GUI. La suma de tiempos por solicitud fue de 1,6920 y 1,9023 cuadros/s, respectivamente; esta métrica excluye la lectura y presentación del siguiente cuadro. Los JSON por cuadro y la procedencia del tiempo están en `results/laboratorio/neuroyams-lab/2026-12-12-conteo-puente/`.
+
+Los resultados con capturas, las métricas por cuadro y los CRC están en el [informe del worktree `lab/conteo-personas`](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/tree/lab/conteo-personas/results/laboratorio/neuroyams-lab/2026-12-12-conteo-puente/README.md). El firmware se restauró a B3-v2 y la relectura de los 16 MB de flash coincidió con el respaldo de referencia, SHA-256 `E27B6BD24290B574B41281218479B3A5E9E13B5F1E80B63AB0EB0CA83532FB5C`.
+
+El modelo Swift-YOLO usado tuvo SHA-256 `4bb86d233a2e5765e138972c2698cce46c27be0c076c94c81799ffb5f373b108`. tinyengine tuvo SHA-256 `ae2bf7c4d5a68def47db4c8181c051ad30d1d97ec7573555fd753faebe38ef53`. El firmware de conteo ejecuta el motor `tflm-esp-nn`; estas medidas validan la referencia C++ y el transporte USB. La equivalencia de un motor Rust para la salida de detección y el postprocesado de cajas sigue pendiente.
