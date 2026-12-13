@@ -609,7 +609,7 @@ graph LR
 | R5 | Crecimiento de código por especialización (I-cache de 32 KB) | Deltas de `.text` por build; limitar la monomorfización a las formas presentes |
 | R6 | Toolchain nightly y `asm_experimental_arch` inestable | `rust-toolchain.toml` fijo en `esp`; `rustc_esp` en `IDENTIDAD.componentes` |
 | R7 | Pesos generados fuera del repositorio | SHA en el manifiesto y en el dispositivo; generador determinista |
-| R8 | PR #85 sin integrar | PT2 se rebasa sobre `main` cuando se integre |
+| R8 | PR #85 integrado | PT2 se rebasa sobre `main` cuando se integre |
 | R9 | Equivalencia de las fusiones (PAD, QUANTIZE, sesgo plegado con padding) | Precondiciones verificadas por el generador y escritas en el manifiesto; tests de intermedios |
 
 ## 13. Limitaciones

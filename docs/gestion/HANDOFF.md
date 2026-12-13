@@ -1,3 +1,5 @@
+> **Nota del 2026-12-12:** este traspaso conserva el historial hasta el 2026-12-04. El estado vigente está en `docs/gestion/nueva-direccion-lab.md` y en `docs/fase2/estado-fase2-fase3.md`.
+
 # NEUROYAMS: transferencia entre agentes (Codex «Astra» ↔ Claude Code)
 
 Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obligatorias: `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/AGENTS.md`. Pendientes en `PLAN.md` y herramientas en `ENVIRONMENT.md`. Los logs completos están en `handoff/` y en `results/` de cada rama.
@@ -11,7 +13,7 @@ Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obl
 
 ## Esta sesión: rama `investigacion/tinyissimo-v8-runtime-medido` (worktree principal)
 
-Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28baadf` de Astra y `a14b29b` de Claude), en el tablero como «In review», con comentarios en los Issues #14, #15 y #18. Sin integrar en `main`. Nuevos resultados, todos de host x86-64:
+Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28baadf` de Astra y `a14b29b` de Claude), en el tablero como «In review», con comentarios en los Issues #14, #15 y #18. integrado en `main`. Nuevos resultados, todos de host x86-64:
 
 1. **Build reproducible:** `.text` idéntica (13 255 168 B). Solo difieren 28 B: sellos de tiempo y GUID del PDB (`results/runtime/runtime-v8/compilacion/comparacion-pe.txt`).
 2. **Grafo de Tract:** 547 nodos, 435 evaluados. Cada Conv se ejecuta como `Pad`→`LazyIm2col`→`OptMatMul`. Validación intermedia: 128/128 dentro de tolerancia.

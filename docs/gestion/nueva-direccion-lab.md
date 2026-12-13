@@ -100,8 +100,8 @@ Descartados: TinyissimoYOLO (no tiene pesos entrenados, verificado en `19bea4b`)
 | PR | Contenido | Estado |
 |---|---|---|
 | #88 | Fases II y III de los 3 clasificadores | **Integrado** en `main` (`9d9054c`) |
-| #89 | Rediseño del LAB (carrera, proceso, Avanzado y CLI `carrera`), más la validación B3-v2 como imagen de referencia (que quedó fuera del #88), más este documento y las mediciones de la carrera | Abierto, rama `infraestructura/lab-comparacion-rust` |
-| #90 | Fase I de selección de detectores | Abierto, rama `investigacion/detector-personas` |
+| #89 | Rediseño del LAB (carrera, proceso, Avanzado y CLI `carrera`), más la validación B3-v2 como imagen de referencia (que quedó fuera del #88), más este documento y las mediciones de la carrera | Integrado en `main` |
+| #90 | Fase I de selección de detectores | Integrado en `main` |
 
 ## 5. La placa y el firmware: procedimiento imprescindible
 

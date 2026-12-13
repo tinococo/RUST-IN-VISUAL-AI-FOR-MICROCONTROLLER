@@ -1,6 +1,6 @@
 # NEUROYAMS: actividades pendientes
 
-Actualizado: 2026-12-06 (Claude Code, 3chan). Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
+Actualizado: 2026-12-12 (Claude Code, 1chan). Estado vigente: Fase I cerrada (PR #83); Fases II y III completadas para tres clasificadores (PR #88); ampliación de detectores en selección (PR #90). Esta lista conserva el historial del 2026-12-06 y anteriores. Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
 
 ## Orden científico obligatorio (orden del usuario del 2026-12-06)
 
@@ -90,7 +90,7 @@ La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y e
 | Familia | Estado de cierre | Motivo o qué la desbloquearía |
 |---|---|---|
 | Nano-U | CERRADA | Botanic Garden bloqueado: sin licencia y sin partición publicada |
-| ColabNAS y wv-* (Wake Vision) | CERRADA al integrarse el PR #84 | Depende de la integración del PR #84 (3chan, sin integrar). Exactitud con `BUILTIN_REF` en ese PR: igual a la del resolvedor por defecto en 10 de 11 modelos; wv-apighetti +0,49 puntos |
+| ColabNAS y wv-* (Wake Vision) | CERRADA (PR #84 integrado) | Integrado en el PR #84 (3chan). Exactitud con `BUILTIN_REF` en ese PR: igual a la del resolvedor por defecto en 10 de 11 modelos; wv-apighetti +0,49 puntos |
 | MobileNet (control) | CERRADA | La exactitud ImageNet de mbv2-w035-r144 está BLOQUEADA: falta acceso a ImageNet, lo decide el usuario |
 | MCUNet, MicroNets, ProxylessNAS y MCUNetV2 (controles) | CERRADA | La exactitud es la publicada por los autores. La de Wake Vision de las variantes UINT8 queda en espera |
 | MCU-MixQ | BLOQUEADA | No hay red ejecutable publicada, y TFLM no ejecuta precisión mixta por debajo de 8 bits |
@@ -227,7 +227,7 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 
 ## P2b. Siguiente bloque experimental (Claude)
 
-- [~] **Fase II, en pausa hasta concluir la Fase I.** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
+- [x] **Fase II, completada (PR #88). Línea histórica:** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
     - Casos adicionales: nulo, mínimo y máximo, constante, patrones, varias semillas e imagen real.
     - Nano-U TinyAgri capa a capa.
     - **Decisión del equipo:** motor de referencia o kernels propios con la aritmética Q31 de TFLite.
@@ -276,13 +276,13 @@ Para cada uno, aplicar la metodología de la Fase 5. Generalizar `analizar_grafo
 ## Actualización de 1chan (2026-12-05, investigador principal)
 
 - [x] Etapa E: arena de TFLM con los scratch de ESP-NN (PR #59, integrado).
-- [~] Corrección del desempate del planificador, separando el greedy genérico del de TFLM: PR #60, en revisión.
+- [~] Corrección del desempate del planificador, separando el greedy genérico del de TFLM: PR #60, integrado.
 - [ ] Kernels de ESP-NN (C/D): despacho revisado; bucles Xtensa y recuantización sin verificar; 137 capas con escala < 2^-32 (¿canales muertos?).
 - [ ] Inferencia por parches de MCUNetV2 (E): corregir la simulación, reproducir 1372/172 kB y explicar el 95/2288 frente a TinyEngine.
 - [ ] Arquitecturas sin A/B (universo del PR #56): VGG-Tiny/MobileNet-Tiny (#17), MCUNetV2 M4/H7/L (#16), MCUNet+YOLOv2 (#6) y MobileNetV1 RGB (#2).
 - [ ] Etapa F en host: consultar antes al usuario.
-- [~] Kernels de ESP-NN (C/D): PR #61 en revisión (despacho, bucles, recuantización bit a bit, SLBC frente a PIE).
-- [~] Inferencia por parches de MCUNetV2 (E): PR #62 en revisión (1372/172 kB reproducidos; 2206/2288 con TinyEngine).
+- [~] Kernels de ESP-NN (C/D): PR #61, integrado (despacho, bucles, recuantización bit a bit, SLBC frente a PIE).
+- [~] Inferencia por parches de MCUNetV2 (E): PR #62, integrado (1372/172 kB reproducidos; 2206/2288 con TinyEngine).
 - [ ] #17 VGG-Tiny/MobileNet-Tiny: documentar «no reproducido» (el código público no es la red de la Tabla I).
 
 ## 2026-12-06 — NEUROYAMS LAB (3chan, Fase III)

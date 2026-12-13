@@ -19,7 +19,7 @@
 | #68 y #73 | Método de medición en placa (F1 y F2) que 3chan aplicó a Nano-U |
 | #77 | `1x1_fallback` con canales no múltiplos de 8, la misma ruta que usan las 1×1 de Nano-U con 3 o 4 canales |
 | Validación en Rust (`validacion-rust-tflite.md`) | tract-tflite 0.23.11 carga Nano-U y difiere por el redondeo de la recuantización en la primera depthwise |
-| 3chan, `e43f226` (rama `investigacion/fase1-placa-3chan`) | **Medido en placa por 3chan, sin integrar:** arena, F1, tiempos y perfil por operador de los dos Nano-U |
+| 3chan, `e43f226` (rama `investigacion/fase1-placa-3chan`) | **Medido en placa por 3chan (integrado en el PR #79):** arena, F1, tiempos y perfil por operador de los dos Nano-U |
 
 **Se analiza por primera vez aquí:**
 
@@ -263,7 +263,7 @@ Los dos modelos dan las mismas fracciones (mismo grafo).
 
 | Arquitectura | Latencia `Invoke()` (ESP32-S3, 240 MHz) | Arena y memoria | Exactitud | Compatibilidad TFLM/ESP-NN | Disponibilidad y licencia | Tipo de evidencia | Oportunidades identificadas | Responsable |
 |---|---|---|---|---|---|---|---|---|
-| Nano-U (botanicgarden, tinyagri) | 106,09 ms (25,46 M ciclos; interna) — **placa** (3chan, `e43f226`, sin integrar). El README de los autores da 581 ms con su motor Rust, sin controlar | 161 756 B usados y 161 760 B mínima, al byte con la predicción — **placa + predicho** | TinyAgri: mIoU 0,8935 y F1 0,9430 (`BUILTIN_REF`), igual que el README — **host**; Botanic Garden — **bloqueado** (sin licencia ni partición) | F1 24/24 bit-exacto; RESIZE_NEAREST en el resolvedor; salida de 4800 B (búfer ≥ 8192) — **placa**; tract = resolvedor por defecto ≠ referencia — **host** | Código y pesos MIT o Apache-2.0; TinyAgri MIT; Botanic Garden sin licencia — **código** | placa + host + predicho + bloqueado | C < 8 a alta resolución: 76 % de los ciclos (arquitectura o kernels); scratch de DW con canales a 8 duplica la arena; RESIZE ≤ 3,2 % — **identificadas** | 1chan |
+| Nano-U (botanicgarden, tinyagri) | 106,09 ms (25,46 M ciclos; interna) — **placa** (3chan, `e43f226`, PR #79 integrado). El README de los autores da 581 ms con su motor Rust, sin controlar | 161 756 B usados y 161 760 B mínima, al byte con la predicción — **placa + predicho** | TinyAgri: mIoU 0,8935 y F1 0,9430 (`BUILTIN_REF`), igual que el README — **host**; Botanic Garden — **bloqueado** (sin licencia ni partición) | F1 24/24 bit-exacto; RESIZE_NEAREST en el resolvedor; salida de 4800 B (búfer ≥ 8192) — **placa**; tract = resolvedor por defecto ≠ referencia — **host** | Código y pesos MIT o Apache-2.0; TinyAgri MIT; Botanic Garden sin licencia — **código** | placa + host + predicho + bloqueado | C < 8 a alta resolución: 76 % de los ciclos (arquitectura o kernels); scratch de DW con canales a 8 duplica la arena; RESIZE ≤ 3,2 % — **identificadas** | 1chan |
 
 ## 11. Lo que NO está demostrado
 
