@@ -1,0 +1,24 @@
+[package]
+name = "neuroyams-det-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Motor Rust AOT de los dos detectores de personas (Swift-YOLO 192 y tinyengine) y su postprocesado, como biblioteca estática para el firmware detector ESP-IDF"
+publish = false
+
+# Crate independiente (no pertenece a ningún workspace superior).
+[workspace]
+
+# Host: `cargo test` (rlib). Placa: `cargo +esp xtensa` produce la biblioteca estática.
+# Requiere NY_DET_AOT: carpeta con swift.rs, tiny.rs y sus .bin (scripts/fase2/generar_detectores.py).
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+neuroyams-kernels = { path = "../neuroyams-kernels" }
+neuroyams-post-conteo = { path = "../neuroyams-post-conteo" }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 2

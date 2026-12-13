@@ -5,6 +5,14 @@ param(
     [string] $Puerto = "COM12",
     [string] $Video = "",
     [string] $Resultados = "",
+    [switch] $SoloContinuo,
+    # Motores del firmware a medir. Con más de un motor, o uno distinto de TFLM, cada caso lleva el
+    # motor como prefijo: <motor>-<detector>-<envío>.
+    [string[]] $Motores = @("tflm-esp-nn"),
+    [ValidateSet("reducido", "completo")] [string[]] $Envios = @("reducido", "completo"),
+    [switch] $SinContinuo,
+    [int] $TimeoutGuiS = 300,
+    [string] $MotorContinuo = "tflm-esp-nn"
     [switch] $SoloContinuo
 )
 
@@ -82,6 +90,16 @@ if ($shaAntes -ne $shaB3) {
     throw "La flash inicial no es B3-v2. El respaldo se conserva en $antes (SHA-256 $shaAntes)"
 }
 
+$conPrefijo = $Motores.Count -gt 1 -or $Motores[0] -ne "tflm-esp-nn"
+$casos = foreach ($motor in $Motores) {
+    foreach ($det in @(@("swift", "swift-yolo-person-192"), @("tinyengine", "tinyengine-detection"))) {
+        foreach ($envio in $Envios) {
+            $nombre = "$($det[0])-$envio"
+            if ($conPrefijo) { $nombre = "$motor-$nombre" }
+            @{ Nombre = $nombre; Modelo = $det[1]; Envio = $envio; Motor = $motor }
+        }
+    }
+}
 $casos = @(
     @{ Nombre = "swift-reducido"; Modelo = "swift-yolo-person-192"; Envio = "reducido" },
     @{ Nombre = "swift-completo"; Modelo = "swift-yolo-person-192"; Envio = "completo" },
@@ -118,6 +136,8 @@ try {
                 "--salida", $destino,
                 "--modelo", $caso.Modelo,
                 "--envio", $caso.Envio,
+                "--motor", $caso.Motor,
+                "--timeout-s", "$TimeoutGuiS",
                 "--timeout-s", "300",
                 "--indices", "0", "310", "610"
             )
@@ -131,6 +151,8 @@ try {
     }
 
     $pruebaSello = Get-Date -Format "HHmmss"
+    $continuo = if ($SinContinuo) { @() } else { @("swift-yolo-person-192", "tinyengine-detection") }
+    foreach ($modelo in $continuo) {
     foreach ($modelo in @("swift-yolo-person-192", "tinyengine-detection")) {
         $nombre = if ($modelo -eq "swift-yolo-person-192") { "swift" } else { "tinyengine" }
         $smoke = Join-Path $run "smoke-$nombre-$pruebaSello"
@@ -141,6 +163,7 @@ try {
             "--salida", $smoke,
             "--modelo", $modelo,
             "--envio", "reducido",
+            "--motor", $MotorContinuo,
             "--cuadros", "1",
             "--timeout-s", "120"
         )
@@ -151,6 +174,8 @@ try {
             throw "Falló la prueba de inicio continuo $nombre, código $codigoSmoke. Evidencia: $run"
         }
 
+        $prefijoContinuo = if ($MotorContinuo -ne "tflm-esp-nn") { "$MotorContinuo-" } else { "" }
+        $destino = Join-Path $Resultados "continuo-$prefijoContinuo$nombre-reducido"
         $destino = Join-Path $Resultados "continuo-$nombre-reducido"
         $argumentos = @(
             $verificadorContinuo,
@@ -158,6 +183,8 @@ try {
             "--video", $Video,
             "--salida", $destino,
             "--modelo", $modelo,
+            "--envio", "reducido",
+            "--motor", $MotorContinuo
             "--envio", "reducido"
         )
         $salidaProceso = & $python @argumentos 2>&1
