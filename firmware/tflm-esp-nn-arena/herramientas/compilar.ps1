@@ -3,6 +3,10 @@
 #   .\herramientas\compilar.ps1 -Variante espnn  -Build D:\ruta\corta\b-espnn
 #   .\herramientas\compilar.ps1 -Variante ansi_c -Build D:\ruta\corta\b-ansi
 #   .\herramientas\compilar.ps1 -Variante espnn -Build <dir> -Lotes <dir lotes> -Invocaciones 3   # F1
+#   .\herramientas\compilar.ps1 -Variante espnn -Build D:\nyb\detusb `
+#       -Modelos firmware\tflm-esp-nn-arena\listas\detectores-conteo.csv `
+#       -ArenaBytes 1048576 -ArenaPsram -SalidaMaxBytes 16384 -ParticionGrande `
+#       -DetectorUsb -Invocaciones 11
 #
 # Variantes: espnn (base), ansi_c, sin_espnn, dcache32, cpu160 y cpu1. Cada una añade
 # sdkconfig.defaults.<variante> a sdkconfig.defaults (un factor cada vez).
@@ -17,6 +21,7 @@
 #   -Modelos <lista.csv>  lista de modelos (NY_MODELOS); por defecto, los 3 del PR #68.
 #   -ArenaBytes <B>       tamaño de la arena (NY_ARENA_BYTES); por defecto 245760.
 #   -ArenaPsram           arena en la PSRAM (NY_ARENA_PSRAM=1); por defecto, RAM interna.
+#   -DetectorUsb          compila la interfaz de conteo USB (NY_DETECTOR_USB=1).
 #   -MaxOps <n>           operadores del perfil por operador (NY_MAX_OPS); por defecto 128.
 #   -ParticionGrande      añade sdkconfig.defaults.particion_grande (aplicación de 0xFF0000 B).
 #
@@ -44,13 +49,11 @@ param(
     [string] $Modelos = "",
     [int] $ArenaBytes = 0,
     [switch] $ArenaPsram,
+    [switch] $DetectorUsb,
     [int] $MaxOps = 0,
     [int] $SalidaMaxBytes = 0,
     [switch] $ParticionGrande,
-    [switch] $ParticionGrande,
-    [switch] $ArenaPsram,
     [switch] $DobleNucleo,
-    [int] $ArenaBytes = 0,
     [int] $ScratchPre = 0,
     [switch] $ScratchPsram,
     [string] $PerfilIdf = "C:\Espressif\tools\Microsoft.v5.5.4.PowerShell_profile.ps1"
@@ -71,14 +74,12 @@ if ($F1Ciclos -gt 0) { $extra += @("-D", "NY_F1_CICLOS=$F1Ciclos") }
 if ($Modelos) { $extra += @("-D", "NY_MODELOS=$($Modelos.Replace('\', '/'))") }
 if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
 if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
+if ($DetectorUsb) { $extra += @("-D", "NY_DETECTOR_USB=1") }
 if ($MaxOps -gt 0) { $extra += @("-D", "NY_MAX_OPS=$MaxOps") }
 if ($SalidaMaxBytes -gt 0) { $extra += @("-D", "NY_SALIDA_MAX_B=$SalidaMaxBytes") }
 if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }
-if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }
 # F2: H2e (arena en PSRAM) y H2h (ESP-NN de doble núcleo); F3 imprime HEAP siempre.
-if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
 if ($DobleNucleo) { $extra += @("-D", "NY_ESPNN_DOBLE_NUCLEO=1") }
-if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
 if ($ScratchPre -gt 0) { $extra += @("-D", "NY_ESPNN_SCRATCH_PRE=$ScratchPre") }
 if ($ScratchPsram) { $extra += @("-D", "NY_ESPNN_SCRATCH_PSRAM=1") }
 if ($Lotes) { $env:NY_LOTES_DIR = $Lotes } else { Remove-Item env:NY_LOTES_DIR -ErrorAction SilentlyContinue }

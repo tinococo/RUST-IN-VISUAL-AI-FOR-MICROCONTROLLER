@@ -13,9 +13,17 @@
 # micronets-vww2-oficial y person-detect-tflm, con NY_LOTES_DIR como lote de los
 # tres si está definido), con el mismo orden de datos embebidos.
 set(ny_modelos_S "${CMAKE_CURRENT_BINARY_DIR}/ny_modelos.S")
-idf_component_register(SRCS "main.cc" "${ny_modelos_S}" "sha256.c"
+set(ny_detector_src)
+if(NY_DETECTOR_USB)
+    set(ny_detector_src "detector_usb.cc" "post_detector.c")
+    set(ny_detector_usb_value 1)
+else()
+    set(ny_detector_usb_value 0)
+endif()
+idf_component_register(SRCS ${ny_detector_src} "main.cc" "${ny_modelos_S}" "sha256.c"
                        INCLUDE_DIRS "."
-                       REQUIRES esp_timer esp_hw_support esp_system esp_psram spi_flash efuse freertos esp_driver_tsens)
+                       REQUIRES esp_timer esp_hw_support esp_system esp_psram spi_flash efuse freertos esp_driver_tsens
+                       PRIV_REQUIRES esp_driver_usb_serial_jtag)
 
 # --- Rutas de los datos embebidos -------------------------------------------
 # NY_LAB_DIR es el directorio que contiene upstream/ y el repositorio. Por
@@ -209,15 +217,21 @@ target_compile_definitions(${COMPONENT_LIB} PRIVATE
     FLATBUFFERS_PREFER_PRINTF=1)
 # Parámetros de ejecución opcionales (idf.py -D NY_INVOCACIONES=11 ...).
 # NY_ARENA_PSRAM=1 reserva la arena en PSRAM (mismo diseño que el PR #73).
-foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM NY_SALIDA_MAX_B)
-foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM)
 foreach(par NY_INVOCACIONES NY_PAUSA_CICLO_MS NY_F1_REPS NY_F1_CICLOS NY_ARENA_PSRAM
-        NY_ESPNN_DOBLE_NUCLEO NY_ESPNN_SCRATCH_PRE NY_ESPNN_SCRATCH_PSRAM)
+        NY_SALIDA_MAX_B NY_ESPNN_DOBLE_NUCLEO NY_ESPNN_SCRATCH_PRE NY_ESPNN_SCRATCH_PSRAM)
     if(DEFINED ${par})
         target_compile_definitions(${COMPONENT_LIB} PRIVATE ${par}=${${par}})
     endif()
 endforeach()
+target_compile_definitions(${COMPONENT_LIB} PRIVATE NY_DETECTOR_USB=${ny_detector_usb_value})
 if(DEFINED NY_VARIANTE)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE NY_VARIANTE="${NY_VARIANTE}")
 endif()
 target_compile_options(${COMPONENT_LIB} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++17 -fno-rtti -fno-exceptions -Wno-unused-parameter>)
+# post_detector.c usa «#pragma STDC FP_CONTRACT OFF», que GCC ignora. -ffp-contract=off
+# aplica ese mismo efecto (sin fusionar multiplicación y suma en coma flotante), necesario
+# para que el conteo coincida con la referencia del PC.
+if(NY_DETECTOR_USB)
+    set_source_files_properties(post_detector.c PROPERTIES
+        COMPILE_OPTIONS "-ffp-contract=off;-Wno-unknown-pragmas;-Wno-array-parameter")
+endif()
