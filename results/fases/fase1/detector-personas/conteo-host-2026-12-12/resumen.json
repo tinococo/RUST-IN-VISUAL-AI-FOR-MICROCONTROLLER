@@ -1,0 +1,229 @@
+{
+ "fecha": "2026-12-12",
+ "dataset": "MOT17 train, variante FRCNN (imágenes idénticas en DPM/FRCNN/SDP)",
+ "secuencias": {
+  "MOT17-02": {
+   "fotogramas": 600,
+   "ancho": 1920,
+   "alto": 1080
+  },
+  "MOT17-04": {
+   "fotogramas": 1050,
+   "ancho": 1920,
+   "alto": 1080
+  },
+  "MOT17-05": {
+   "fotogramas": 837,
+   "ancho": 640,
+   "alto": 480
+  },
+  "MOT17-09": {
+   "fotogramas": 525,
+   "ancho": 1920,
+   "alto": 1080
+  },
+  "MOT17-10": {
+   "fotogramas": 654,
+   "ancho": 1920,
+   "alto": 1080
+  },
+  "MOT17-11": {
+   "fotogramas": 900,
+   "ancho": 1920,
+   "alto": 1080
+  },
+  "MOT17-13": {
+   "fotogramas": 750,
+   "ancho": 1920,
+   "alto": 1080
+  }
+ },
+ "pillow": "11.3.0",
+ "tflite": {
+  "resolvedor": "BUILTIN_REF",
+  "tensorflow": "2.15.1",
+  "modelos": {
+   "swift-yolo-person-192": {
+    "ruta": "D:\\investigacion\\NEUROYAMS-LAB\\upstream\\sscma-person-swift-yolo\\person_detection_int8.tflite",
+    "sha256": "4bb86d233a2e5765e138972c2698cce46c27be0c076c94c81799ffb5f373b108"
+   },
+   "tinyengine-detection": {
+    "ruta": "D:\\investigacion\\NEUROYAMS-LAB\\upstream\\tinyengine\\assets\\detection.tflite",
+    "sha256": "ae2bf7c4d5a68def47db4c8181c051ad30d1d97ec7573555fd753faebe38ef53"
+   }
+  }
+ },
+ "tiempo_host_mediana_invoke_s": {
+  "swift-yolo-person-192": 0.20534835000034946,
+  "tinyengine-detection": 0.06644090000008873
+ },
+ "tiempo_host_nota": "BUILTIN_REF, 1 hilo, varios procesos en paralelo; solo referencia, no se extrapola a la placa",
+ "resultados": {
+  "swift-yolo-person-192": {
+   "despliegue": {
+    "umbrales": "puntuación > 0,25; NMS 0,45 (SSCMA-Micro)",
+    "fotogramas": 5316,
+    "ap50": 0.03510770509043291,
+    "ap50_vis05_ignorando_resto": 0.051331285605782415,
+    "gt_evaluables": 112297,
+    "detecciones_validas": 12474,
+    "tp": 5739,
+    "recall_por_altura_px": {
+     "0-50": 0.0,
+     "50-100": 5.0360074532910306e-05,
+     "100-200": 0.004330011272343395,
+     "200-inf": 0.16738236637734125
+    },
+    "gt_por_altura_px": [
+     3716,
+     19857,
+     55889,
+     32835
+    ],
+    "conteo_medio_gt": 21.12434161023326,
+    "conteo_medio_pred": 2.352520692249812,
+    "mae": 18.77370203160271,
+    "error_medio": -18.771820917983447,
+    "rmse": 23.934200149463578,
+    "mae_relativo": 0.888723652457323,
+    "mae_sin_distractores": 18.77972159518435,
+    "mae_gt_vis05": 10.240218209179835,
+    "precision": 0.4600769600769601,
+    "recall": 0.05110555045994105,
+    "mae_por_secuencia": {
+     "MOT17-02": 27.858333333333334,
+     "MOT17-04": 43.95619047619048,
+     "MOT17-05": 5.046594982078853,
+     "MOT17-09": 7.392380952380952,
+     "MOT17-10": 17.541284403669724,
+     "MOT17-11": 7.206666666666667,
+     "MOT17-13": 14.492
+    }
+   },
+   "evaluacion": {
+    "umbrales": "puntuación > 0,001; NMS 0,55 (model zoo)",
+    "fotogramas": 5316,
+    "ap50": 0.050313250224828715,
+    "ap50_vis05_ignorando_resto": 0.06865928710260355,
+    "gt_evaluables": 112297,
+    "detecciones_validas": 412228,
+    "tp": 14751,
+    "recall_por_altura_px": {
+     "0-50": 0.0,
+     "50-100": 0.0026187238757113362,
+     "100-200": 0.01935980246560146,
+     "200-inf": 0.4147099132023755
+    },
+    "gt_por_altura_px": [
+     3716,
+     19857,
+     55889,
+     32835
+    ]
+   }
+  },
+  "tinyengine-detection": {
+   "evaluacion": {
+    "umbrales": "MergeNMS 0,01 / 0,45 / top-400 / 100 (eval_det.py)",
+    "fotogramas": 5316,
+    "ap50": 0.19090869035962643,
+    "ap50_vis05_ignorando_resto": 0.26360205183562213,
+    "gt_evaluables": 112297,
+    "detecciones_validas": 326572,
+    "tp": 38767,
+    "recall_por_altura_px": {
+     "0-50": 0.02691065662002153,
+     "50-100": 0.075237951352168,
+     "100-200": 0.26815652453971267,
+     "200-inf": 0.6756814374904827
+    },
+    "gt_por_altura_px": [
+     3716,
+     19857,
+     55889,
+     32835
+    ]
+   },
+   "despliegue": {
+    "umbrales": "MergeNMS y puntuación > 0,3 (eval_det.py:37)",
+    "fotogramas": 5316,
+    "ap50": 0.12184620928894364,
+    "ap50_vis05_ignorando_resto": 0.18493055690683813,
+    "gt_evaluables": 112297,
+    "detecciones_validas": 25947,
+    "tp": 16146,
+    "recall_por_altura_px": {
+     "0-50": 0.009418729817007535,
+     "50-100": 0.017525305937452787,
+     "100-200": 0.04940149224355419,
+     "200-inf": 0.39597989949748746
+    },
+    "gt_por_altura_px": [
+     3716,
+     19857,
+     55889,
+     32835
+    ],
+    "conteo_medio_gt": 21.12434161023326,
+    "conteo_medio_pred": 5.009781790820165,
+    "mae": 16.142024078254327,
+    "error_medio": -16.114559819413092,
+    "rmse": 22.10433822232193,
+    "mae_relativo": 0.7641432985743163,
+    "mae_sin_distractores": 16.260722347629798,
+    "mae_gt_vis05": 7.997178329571106,
+    "precision": 0.6222684703433923,
+    "recall": 0.14377944201536996,
+    "mae_por_secuencia": {
+     "MOT17-02": 24.526666666666667,
+     "MOT17-04": 42.64666666666667,
+     "MOT17-05": 3.985663082437276,
+     "MOT17-09": 3.2304761904761903,
+     "MOT17-10": 12.009174311926605,
+     "MOT17-11": 5.704444444444444,
+     "MOT17-13": 11.061333333333334
+    }
+   },
+   "tinyengine-c": {
+    "umbrales": "puntuación >= 0,15; máx. 10 candidatas; NMS 0,45 (yoloOutput.c)",
+    "fotogramas": 5316,
+    "ap50": 0.11696873555870059,
+    "ap50_vis05_ignorando_resto": 0.17375377982594137,
+    "gt_evaluables": 112297,
+    "detecciones_validas": 40446,
+    "tp": 17390,
+    "recall_por_altura_px": {
+     "0-50": 0.01372443487621098,
+     "50-100": 0.032280807775595506,
+     "100-200": 0.06822451645225358,
+     "200-inf": 0.3924166285975331
+    },
+    "gt_por_altura_px": [
+     3716,
+     19857,
+     55889,
+     32835
+    ],
+    "conteo_medio_gt": 21.12434161023326,
+    "conteo_medio_pred": 7.738901429646351,
+    "mae": 13.688675696012039,
+    "error_medio": -13.385440180586908,
+    "rmse": 19.485987904259975,
+    "mae_relativo": 0.64800484429682,
+    "mae_sin_distractores": 13.809443190368698,
+    "mae_gt_vis05": 6.341798344620015,
+    "precision": 0.42995599070365426,
+    "recall": 0.1548572090082549,
+    "mae_por_secuencia": {
+     "MOT17-02": 21.736666666666668,
+     "MOT17-04": 38.04190476190476,
+     "MOT17-05": 2.8195937873357226,
+     "MOT17-09": 2.453333333333333,
+     "MOT17-10": 10.37308868501529,
+     "MOT17-11": 3.688888888888889,
+     "MOT17-13": 8.041333333333334
+    }
+   }
+  }
+ }
+}
