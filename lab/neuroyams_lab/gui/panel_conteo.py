@@ -32,6 +32,7 @@ class PanelConteo(QWidget):
         self.puerto.setMaximumWidth(100)
         self.conexion = QPushButton("Conectar detector")
         self.modelo = QComboBox()
+        self.motor = QComboBox()
         self.envio = QComboBox()
         self.envio.addItem("Envío reducido en PC (rápido)", "reducido")
         self.envio.addItem("Envío del cuadro completo (valida preprocesado)", "completo")
@@ -51,6 +52,7 @@ class PanelConteo(QWidget):
         self.metricas = QLabel()
         self.metricas.setWordWrap(True)
         lay = QVBoxLayout(self)
+        for widgets in ((self.puerto, self.conexion, self.modelo, self.motor, self.envio, self.abrir, self.revisar),
         for widgets in ((self.puerto, self.conexion, self.modelo, self.envio, self.abrir, self.revisar),
                         (self.nombre, self.indice, self.analizar, self.reproducir)):
             fila = QHBoxLayout()
@@ -60,6 +62,7 @@ class PanelConteo(QWidget):
         for w in (self.estado, self.imagen, self.metricas):
             lay.addWidget(w, 1 if w is self.imagen else 0)
         self.conexion.clicked.connect(self.conectar)
+        self.motor.currentTextChanged.connect(self._modelo_cambiado)
         self.modelo.currentTextChanged.connect(self._modelo_cambiado)
         self.abrir.clicked.connect(self._elegir)
         self.revisar.clicked.connect(self._elegir_registro)
@@ -69,6 +72,7 @@ class PanelConteo(QWidget):
         self._controles()
 
     def _controles(self):
+        self.motor.setEnabled(bool(self.detector) and not self.midiendo)
         self.modelo.setEnabled(bool(self.detector) and not self.midiendo)
         self.envio.setEnabled(not self.midiendo)
         self.conexion.setEnabled(not self.midiendo)
@@ -98,6 +102,8 @@ class PanelConteo(QWidget):
 
         def listo(identidad):
             self.detector = det
+            self.motor.clear()
+            self.motor.addItems(identidad["motores"])
             self.modelo.clear()
             self.modelo.addItems(identidad["modelos"])
             self.midiendo = False
@@ -182,6 +188,8 @@ class PanelConteo(QWidget):
             us = r["inferencia_us"]
             fps = f"{1e6/us:.2f}" if us else "—"
             placa_ms = (r["preprocesado_us"] + us + r["postproceso_us"]) / 1000
+            motor = {"tflm-esp-nn": "C++ (TFLM + ESP-NN)", "rust-equivalente": "Rust equivalente",
+                     "rust-optimizado": "Rust optimizado"}.get(r["motor"], r["motor"])
             motor = {"tflm-esp-nn": "C++ (TFLM + ESP-NN)", "rust-optimizado": "Rust optimizado"}.get(r["motor"], r["motor"])
             envio = {"reducido": "reducido en PC", "completo": "cuadro completo"}.get(r.get("modo_envio"), "cuadro completo")
             self.metricas.setText(f"Personas: {r['personas']}   ·   {motor} · {r['modelo']}   ·   "
@@ -209,6 +217,7 @@ class PanelConteo(QWidget):
         self.estado.setText(f"Procesando fotograma {indice} en ESP32-S3…")
         self._controles()
         lanzar(self.detector.medir, lambda r: self._recibido(rgb, r), self._error, rgb, indice,
+               self.modelo.currentText(), self.envio.currentData(), self.motor.currentText())
                self.modelo.currentText(), self.envio.currentData())
 
     def _recibido(self, rgb, r):

@@ -1,0 +1,148 @@
+[
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 0,
+      "modelo": "swift-yolo-person-192",
+      "motor": "rust-equivalente",
+      "personas": 1,
+      "preprocesado_us": 8501,
+      "inferencia_us": 13799619,
+      "postproceso_us": 823,
+      "arena_bytes": 301120,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 991917194,
+      "fila_max_us": 0,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "b6d6b4cc7f45e55ba419d1a7242382b9eefdf0352faf2fff1e6c1c3f2e80b428"
+      ],
+      "cajas": [
+        [
+          203.410921,
+          173.74682643749998,
+          549.962854,
+          995.865946875,
+          0.768441319
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 192,
+      "alto_enviado": 192,
+      "rgb_sha256": "aa8a42afcab82607d0a244c9ebd19695820460ad68bcbadf710ceb5e78203eeb",
+      "rgb_crc32": 1323228181,
+      "enviado_crc32": 403111274,
+      "reduccion_pc_ms": 1.9786999982898124,
+      "envio_host_ms": 136.1765999972704,
+      "total_host_ms": 13947.763099997246
+    },
+    "texto_visible": "Personas: 1   \u00b7   rust-equivalente \u00b7 swift-yolo-person-192   \u00b7   Inferencia: 13799.62 ms (0.07 FPS)   \u00b7   Preprocesado placa: 8.50 ms   \u00b7   Postproceso: 0.82 ms   \u00b7   Placa: 13808.9 ms   \u00b7   Total con USB (reducido en PC): 13947.8 ms",
+    "captura": "gui-0.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002911-461238"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 310,
+      "modelo": "swift-yolo-person-192",
+      "motor": "rust-equivalente",
+      "personas": 1,
+      "preprocesado_us": 8407,
+      "inferencia_us": 13799207,
+      "postproceso_us": 794,
+      "arena_bytes": 301120,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 3910597973,
+      "fila_max_us": 0,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "6086550682f88c559da47664d1a4b8485730cbc7e7d4fed54f7f9726f386a580"
+      ],
+      "cajas": [
+        [
+          30.134954500000003,
+          -6.0462999562499995,
+          572.564077,
+          1073.95369875,
+          0.798576176
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 192,
+      "alto_enviado": 192,
+      "rgb_sha256": "7a39c9904ccb54739c4538deb2a1c42fc98ba8ee9f835e1236539a31be6ea07d",
+      "rgb_crc32": 66437607,
+      "enviado_crc32": 3390010549,
+      "reduccion_pc_ms": 2.733799999987241,
+      "envio_host_ms": 137.02270000067074,
+      "total_host_ms": 13948.25629999832
+    },
+    "texto_visible": "Personas: 1   \u00b7   rust-equivalente \u00b7 swift-yolo-person-192   \u00b7   Inferencia: 13799.21 ms (0.07 FPS)   \u00b7   Preprocesado placa: 8.41 ms   \u00b7   Postproceso: 0.79 ms   \u00b7   Placa: 13808.4 ms   \u00b7   Total con USB (reducido en PC): 13948.3 ms",
+    "captura": "gui-310.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002911-461238"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 610,
+      "modelo": "swift-yolo-person-192",
+      "motor": "rust-equivalente",
+      "personas": 3,
+      "preprocesado_us": 8236,
+      "inferencia_us": 13799249,
+      "postproceso_us": 870,
+      "arena_bytes": 301120,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 3454432352,
+      "fila_max_us": 0,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "0279d9c2f00f3c8d352a6dbe2af57eb510361b9ef083dccb9f7c5ad8f5c63056"
+      ],
+      "cajas": [
+        [
+          30.1349473,
+          330.54274125,
+          210.94466,
+          754.3154924999999,
+          0.617766559
+        ],
+        [
+          497.226713,
+          381.395493,
+          678.036425,
+          720.4136962499999,
+          0.452024281
+        ],
+        [
+          693.1038669999999,
+          343.2559618125,
+          964.318428,
+          860.25873375,
+          0.391754389
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 192,
+      "alto_enviado": 192,
+      "rgb_sha256": "b1e9072a7a907c7e1e97226bb8be9077c61c449a59c3e4d6c2b68c11a5cec4bf",
+      "rgb_crc32": 900728579,
+      "enviado_crc32": 4009753984,
+      "reduccion_pc_ms": 1.4289000027929433,
+      "envio_host_ms": 135.5433000062476,
+      "total_host_ms": 13946.986200004176
+    },
+    "texto_visible": "Personas: 3   \u00b7   rust-equivalente \u00b7 swift-yolo-person-192   \u00b7   Inferencia: 13799.25 ms (0.07 FPS)   \u00b7   Preprocesado placa: 8.24 ms   \u00b7   Postproceso: 0.87 ms   \u00b7   Placa: 13808.4 ms   \u00b7   Total con USB (reducido en PC): 13947.0 ms",
+    "captura": "gui-610.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002911-461238"
+  }
+]

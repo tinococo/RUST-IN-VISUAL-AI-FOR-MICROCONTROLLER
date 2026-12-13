@@ -1,0 +1,5 @@
+# El host ejecuta `cargo test` sin target fijo. Para la placa:
+#   cargo +esp xtensa
+# deja target/xtensa-esp32s3-none-elf/release/libneuroyams_det_rust.a
+[alias]
+xtensa = "rustc --release --target xtensa-esp32s3-none-elf -Zbuild-std=core --crate-type staticlib"

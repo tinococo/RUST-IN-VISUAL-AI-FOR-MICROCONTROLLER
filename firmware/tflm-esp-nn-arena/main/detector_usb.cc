@@ -19,6 +19,13 @@
 #include <cstring>
 #include <new>
 
+#if NY_DETECTOR_RUST
+extern "C" size_t ny_det_arena(unsigned, unsigned);
+extern "C" int ny_det_run(unsigned, unsigned, const void*, void*, size_t, void*, void*, void*);
+extern "C" unsigned ny_rust_swift_personas(const int8_t*, ny_caja*);
+extern "C" unsigned ny_rust_te_personas(const float*, const float*, const float*, ny_caja*);
+#endif
+
 namespace {
 constexpr unsigned lado = 192;                     // Swift-YOLO
 constexpr unsigned te_ancho = 160, te_alto = 128;  // tinyengine-detection
@@ -173,6 +180,17 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
   char huella_sw[65] = "", huella_te[65] = "";
   if (sw) ny_sha256(m.swift, m.swift_bytes, huella_sw);
   if (te) ny_sha256(m.te, m.te_bytes, huella_te);
+  const char* motores = "\"tflm-esp-nn\"";
+#if NY_DETECTOR_RUST
+  size_t capacidad_rust = 0;
+  for (unsigned modelo = 0; modelo < 2; ++modelo)
+    for (unsigned variante = 0; variante < 2; ++variante) {
+      size_t bytes = ny_det_arena(modelo, variante);
+      if (bytes > capacidad_rust) capacidad_rust = bytes;
+    }
+  void* trabajo_rust = heap_caps_aligned_alloc(16, capacidad_rust, MALLOC_CAP_SPIRAM);
+  if (trabajo_rust) motores = "\"tflm-esp-nn\",\"rust-equivalente\",\"rust-optimizado\"";
+#endif
   static char respuesta[1024];
   for (;;) {
     char cmd[160] = {};
@@ -189,6 +207,11 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
     if (!strcmp(cmd, "HOLA")) {
       snprintf(respuesta, sizeof(respuesta),
                "{\"tipo\":\"IDENTIDAD\",\"firmware\":\"neuroyams-detector\",\"origen\":\"esp32s3\","
+               "\"simulado\":false,\"modelos\":[%s%s%s%s%s%s%s],\"motores\":[%s],"
+               "\"modelo_sha256\":{\"%s\":\"%s\",\"%s\":\"%s\"},\"commit\":\"%s\"}\n",
+               sw ? "\"" : "", sw ? kSwift : "", sw ? "\"" : "", sw && te ? "," : "",
+               te ? "\"" : "", te ? kTe : "", te ? "\"" : "",
+               motores, kSwift, huella_sw, kTe, huella_te, NY_FW_GIT);
                "\"simulado\":false,\"modelos\":[%s%s%s%s%s%s%s],\"motores\":[\"tflm-esp-nn\"],"
                "\"modelo_sha256\":{\"%s\":\"%s\",\"%s\":\"%s\"},\"commit\":\"%s\"}\n",
                sw ? "\"" : "", sw ? kSwift : "", sw ? "\"" : "", sw && te ? "," : "",
@@ -199,6 +222,24 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
     }
     unsigned indice, ancho, alto, crc;
     char nombre[48] = "";
+    char motor[24] = "tflm-esp-nn", extra;
+    int campos = sscanf(cmd, "RGB %u %u %u %u %47s %23s %c", &indice, &ancho, &alto, &crc, nombre, motor, &extra);
+    if ((campos < 4 || campos > 6) || !ancho || !alto || ancho > max_ancho || alto > max_alto) {
+      emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"cabecera RGB invalida\"}\n");
+      continue;
+    }
+    const bool es_te = campos >= 5 && !strcmp(nombre, kTe);
+    const bool es_sw = campos == 4 || !strcmp(nombre, kSwift);
+    tflite::MicroInterpreter* it = es_te ? te : es_sw ? sw : nullptr;
+    const bool usa_rust = strcmp(motor, "tflm-esp-nn") != 0;
+    if (usa_rust
+#if NY_DETECTOR_RUST
+        && (!trabajo_rust || (strcmp(motor, "rust-equivalente") && strcmp(motor, "rust-optimizado")))
+#endif
+    ) {
+      emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"motor no disponible\"}\n");
+      continue;
+    }
     int campos = sscanf(cmd, "RGB %u %u %u %u %47s", &indice, &ancho, &alto, &crc, nombre);
     if ((campos != 4 && campos != 5) || !ancho || !alto || ancho > max_ancho || alto > max_alto) {
       emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"cabecera RGB invalida\"}\n");
@@ -228,6 +269,24 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
     }
     unsigned crc_tensor = esp_crc32_le(0, reinterpret_cast<uint8_t*>(entrada->data.raw), entrada->bytes);
     int64_t t = esp_timer_get_time();
+    TfLiteStatus estado;
+    size_t arena_motor = it->arena_used_bytes();
+#if NY_DETECTOR_RUST
+    if (usa_rust) {
+      unsigned variante = !strcmp(motor, "rust-optimizado");
+      arena_motor = ny_det_arena(es_te, variante);
+      void* salida0 = it->output(0)->data.raw;
+      void* salida1 = es_te ? it->output(1)->data.raw : nullptr;
+      void* salida2 = es_te ? it->output(2)->data.raw : nullptr;
+      t = esp_timer_get_time();
+      estado = ny_det_run(es_te, variante, entrada->data.raw, trabajo_rust, arena_motor,
+                          salida0, salida1, salida2) == 0 ? kTfLiteOk : kTfLiteError;
+    } else
+#endif
+    {
+      t = esp_timer_get_time();
+      estado = it->Invoke();
+    }
     TfLiteStatus estado = it->Invoke();
     int64_t infer = esp_timer_get_time() - t;
     if (estado != kTfLiteOk) { emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"Invoke fallo\"}\n"); continue; }
@@ -235,6 +294,19 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
     unsigned n;
     double ex, ey;  // Escala de las cajas a píxeles de la imagen original.
     if (es_te) {
+      auto post_te = ny_te_personas;
+#if NY_DETECTOR_RUST
+      if (usa_rust) post_te = ny_rust_te_personas;
+#endif
+      n = post_te(it->output(i32)->data.f, it->output(i16)->data.f, it->output(i8)->data.f, cajas);
+      ex = double(ancho) / te_ancho;
+      ey = double(alto) / te_alto;
+    } else {
+      auto post_sw = ny_swift_personas;
+#if NY_DETECTOR_RUST
+      if (usa_rust) post_sw = ny_rust_swift_personas;
+#endif
+      n = post_sw(it->output(0)->data.int8, cajas);
       n = ny_te_personas(it->output(i32)->data.f, it->output(i16)->data.f, it->output(i8)->data.f, cajas);
       ex = double(ancho) / te_ancho;
       ey = double(alto) / te_alto;
@@ -256,6 +328,11 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
       strcat(lista, "\"");
     }
     snprintf(respuesta, sizeof(respuesta),
+             "{\"tipo\":\"RESULTADO\",\"indice\":%u,\"modelo\":\"%s\",\"motor\":\"%s\","
+             "\"personas\":%u,\"preprocesado_us\":%lld,\"inferencia_us\":%lld,\"postproceso_us\":%lld,"
+             "\"arena_bytes\":%u,\"psram_libre\":%u,\"crc32_entrada_modelo\":%u,\"fila_max_us\":%lld,\"rx_bytes\":%u,"
+             "\"salidas_sha256\":[%s],\"cajas\":[",
+             indice, es_te ? kTe : kSwift, motor, n, pre, infer, post, unsigned(arena_motor),
              "{\"tipo\":\"RESULTADO\",\"indice\":%u,\"modelo\":\"%s\",\"motor\":\"tflm-esp-nn\","
              "\"personas\":%u,\"preprocesado_us\":%lld,\"inferencia_us\":%lld,\"postproceso_us\":%lld,"
              "\"arena_bytes\":%u,\"psram_libre\":%u,\"crc32_entrada_modelo\":%u,\"fila_max_us\":%lld,\"rx_bytes\":%u,"

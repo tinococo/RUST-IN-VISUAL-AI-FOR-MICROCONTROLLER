@@ -17,6 +17,7 @@ def main():
     p.add_argument("--video", type=Path, required=True)
     p.add_argument("--salida", type=Path, required=True)
     p.add_argument("--indices", type=int, nargs="+", default=[0, 310, 610])
+    p.add_argument("--motor", default="tflm-esp-nn")
     p.add_argument("--modelo", default="swift-yolo-person-192")
     p.add_argument("--envio", choices=["reducido", "completo"], default="reducido")
     p.add_argument("--timeout-s", type=int, default=300)
@@ -68,6 +69,10 @@ def main():
             if panel.modelo.findText(a.modelo) < 0:
                 fallo(f"Modelo ausente en IDENTIDAD: {a.modelo}")
                 return
+            if panel.motor.findText(a.motor) < 0:
+                fallo(f"Motor ausente en IDENTIDAD: {a.motor}")
+                return
+            panel.motor.setCurrentText(a.motor)
             panel.modelo.setCurrentText(a.modelo)
             siguiente()
         elif panel.midiendo:
