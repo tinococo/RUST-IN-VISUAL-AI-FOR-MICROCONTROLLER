@@ -9,10 +9,15 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
 
-    from .ventana import Ventana
-
-    app = QApplication.instance() or QApplication(argv if argv is not None else sys.argv)
-    v = Ventana()
+    argv = list(sys.argv if argv is None else argv)
+    expo = "--expo" in argv
+    app = QApplication.instance() or QApplication([a for a in argv if a != "--expo"])
+    if expo:
+        from .expo import VentanaExpo
+        v = VentanaExpo()
+    else:
+        from .ventana import Ventana
+        v = Ventana()
     v.show()
     # Solo para pruebas: cierra sola tras N ms (p. ej. arranque offscreen).
     ms = os.environ.get("NEUROYAMS_LAB_AUTOCIERRE_MS")
