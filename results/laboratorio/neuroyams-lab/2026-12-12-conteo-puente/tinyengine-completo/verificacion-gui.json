@@ -1,0 +1,238 @@
+[
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 0,
+      "modelo": "tinyengine-detection",
+      "motor": "tflm-esp-nn",
+      "personas": 5,
+      "preprocesado_us": 1231508,
+      "inferencia_us": 154782,
+      "postproceso_us": 34636,
+      "arena_bytes": 380504,
+      "psram_libre": 6636124,
+      "crc32_entrada_modelo": 1937308022,
+      "fila_max_us": 810,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "b09dfb2f460e6857195a8bf6776b87bab5efa444e6107a7272a164b43af0ec81",
+        "759392bd7da34b78ee540cbb30010fc63ecf009861b95be6ce750de9041e15dd",
+        "a68de1ca071c6a9af44a8ca28ab2e33b428969ba0c03ea6615a8fa375398aeb9"
+      ],
+      "cajas": [
+        [
+          635.119949,
+          323.672547,
+          825.215149,
+          908.475909,
+          0.871584356
+        ],
+        [
+          118.032898,
+          51.788671,
+          600.685364,
+          1055.85117,
+          0.856607914
+        ],
+        [
+          10.2110538,
+          467.036372,
+          79.147974,
+          657.971792,
+          0.333331972
+        ],
+        [
+          109.53154,
+          467.036372,
+          178.46846,
+          657.971792,
+          0.200044498
+        ],
+        [
+          675.532791,
+          510.03243,
+          802.226257,
+          893.635483,
+          0.15934737
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "completo",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 1920,
+      "alto_enviado": 1080,
+      "rgb_sha256": "aa8a42afcab82607d0a244c9ebd19695820460ad68bcbadf710ceb5e78203eeb",
+      "rgb_crc32": 1323228181,
+      "enviado_crc32": 1323228181,
+      "reduccion_pc_ms": 6.060300001990981,
+      "envio_host_ms": 7518.535000002885,
+      "total_host_ms": 8002.479700000549
+    },
+    "texto_visible": "Personas: 5   \u00b7   C++ (TFLM + ESP-NN) \u00b7 tinyengine-detection   \u00b7   Inferencia: 154.78 ms (6.46 FPS)   \u00b7   Preprocesado placa: 1231.51 ms   \u00b7   Postproceso: 34.64 ms   \u00b7   Placa: 1420.9 ms   \u00b7   Total con USB (cuadro completo): 8002.5 ms",
+    "captura": "gui-0.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261212-194648-406933"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 310,
+      "modelo": "tinyengine-detection",
+      "motor": "tflm-esp-nn",
+      "personas": 3,
+      "preprocesado_us": 1229806,
+      "inferencia_us": 154792,
+      "postproceso_us": 34444,
+      "arena_bytes": 380504,
+      "psram_libre": 6636124,
+      "crc32_entrada_modelo": 2739374765,
+      "fila_max_us": 810,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "b43078cdb5b2f60e17f1ca383a1dc2ce980970de4a99f747de58ca8d9b1f3634",
+        "2fcd416b99f888e29cf5169e36d5a77b3900c6c2f539f76b3db67e6ea52c5085",
+        "c0e02491ac174bb63eaa7291f1cd48b61d2eccfa4ff8076840d7216939079060"
+      ],
+      "cajas": [
+        [
+          618.446045,
+          395.223091,
+          763.970673,
+          778.826208,
+          0.840601146
+        ],
+        [
+          579.532791,
+          420.04259,
+          706.226257,
+          754.006677,
+          0.776701152
+        ],
+        [
+          -36.3490448,
+          -28.6896372,
+          671.650955,
+          1112.15625,
+          0.217944324
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "completo",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 1920,
+      "alto_enviado": 1080,
+      "rgb_sha256": "7a39c9904ccb54739c4538deb2a1c42fc98ba8ee9f835e1236539a31be6ea07d",
+      "rgb_crc32": 66437607,
+      "enviado_crc32": 66437607,
+      "reduccion_pc_ms": 6.188200000906363,
+      "envio_host_ms": 7522.258999997575,
+      "total_host_ms": 8003.967600001488
+    },
+    "texto_visible": "Personas: 3   \u00b7   C++ (TFLM + ESP-NN) \u00b7 tinyengine-detection   \u00b7   Inferencia: 154.79 ms (6.46 FPS)   \u00b7   Preprocesado placa: 1229.81 ms   \u00b7   Postproceso: 34.44 ms   \u00b7   Placa: 1419.0 ms   \u00b7   Total con USB (cuadro completo): 8004.0 ms",
+    "captura": "gui-310.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261212-194648-406933"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 610,
+      "modelo": "tinyengine-detection",
+      "motor": "tflm-esp-nn",
+      "personas": 9,
+      "preprocesado_us": 1231913,
+      "inferencia_us": 154766,
+      "postproceso_us": 22193,
+      "arena_bytes": 380504,
+      "psram_libre": 6636124,
+      "crc32_entrada_modelo": 3836986144,
+      "fila_max_us": 809,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "fb3fdc6ea2eced24cc5cf7f2d1e2ac119f9bc99ae234d507ee8adc886e787f21",
+        "7380fdbecfa63f3744da0e9d6001e34046556e68223dca0895e8fe20e44ff6cc",
+        "e736a8e7b122a88856190bfba7f7f4b21b21edd3570e977d00e6253088a3c76c"
+      ],
+      "cajas": [
+        [
+          494.462402,
+          428.375773,
+          604.761475,
+          719.124227,
+          0.751807153
+        ],
+        [
+          2.68660355,
+          404.433228,
+          112.985676,
+          738.39725,
+          0.66651237
+        ],
+        [
+          552.856293,
+          433.02299,
+          663.155365,
+          723.771443,
+          0.499929667
+        ],
+        [
+          723.773117,
+          318.389583,
+          913.868408,
+          833.077083,
+          0.468072623
+        ],
+        [
+          301.53154,
+          461.281167,
+          370.46846,
+          652.216587,
+          0.364822686
+        ],
+        [
+          85.5299835,
+          433.02299,
+          195.829056,
+          723.771443,
+          0.333346933
+        ],
+        [
+          383.112328,
+          490.145223,
+          443.128693,
+          634.862974,
+          0.223117486
+        ],
+        [
+          0.867164612,
+          399.518766,
+          655.664154,
+          733.683085,
+          0.197018132
+        ],
+        [
+          205.53154,
+          469.160811,
+          274.46846,
+          660.096231,
+          0.159343541
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "completo",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 1920,
+      "alto_enviado": 1080,
+      "rgb_sha256": "b1e9072a7a907c7e1e97226bb8be9077c61c449a59c3e4d6c2b68c11a5cec4bf",
+      "rgb_crc32": 900728579,
+      "enviado_crc32": 900728579,
+      "reduccion_pc_ms": 5.248100002063438,
+      "envio_host_ms": 7526.520999999775,
+      "total_host_ms": 7999.184800006333
+    },
+    "texto_visible": "Personas: 9   \u00b7   C++ (TFLM + ESP-NN) \u00b7 tinyengine-detection   \u00b7   Inferencia: 154.77 ms (6.46 FPS)   \u00b7   Preprocesado placa: 1231.91 ms   \u00b7   Postproceso: 22.19 ms   \u00b7   Placa: 1408.9 ms   \u00b7   Total con USB (cuadro completo): 7999.2 ms",
+    "captura": "gui-610.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261212-194648-406933"
+  }
+]
