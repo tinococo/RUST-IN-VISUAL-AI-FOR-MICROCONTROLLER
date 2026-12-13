@@ -1,0 +1,7 @@
+modelo,cuadro,crc32_reducido,crc32_completo,crc_igual,rgb_original_igual,salidas_sha256_iguales,max_diferencia_cajas,personas_reducido,personas_completo,conteo_igual,bytes_enviados_reducido,bytes_enviados_completo,total_host_reducido_ms,total_host_completo_ms,fps_reducido,fps_completo,inferencia_reducido_ms,preprocesado_placa_reducido_ms,preprocesado_placa_completo_ms,reduccion_pc_ms
+swift-yolo-person-192,0,991917194,991917194,True,True,True,1.1250000397922122e-06,1,1,True,110592,6220800,595.459,7984.184,1.6794,0.1252,442.082,8.243,8.153,6.331
+swift-yolo-person-192,310,3910597973,3910597973,True,True,True,1.249999968422344e-06,1,1,True,110592,6220800,591.09,7980.782,1.6918,0.1253,441.936,8.232,8.09,2.138
+swift-yolo-person-192,610,3454432352,3454432352,True,True,True,2.750000021478627e-06,3,3,True,110592,6220800,590.918,7975.892,1.6923,0.1254,441.979,8.235,7.938,1.834
+tinyengine-detection,0,1937308022,1937308022,True,True,True,4.6874999952706276e-06,5,5,True,61440,6220800,593.159,8002.48,1.6859,0.125,154.891,240.114,1231.508,89.727
+tinyengine-detection,310,2739374765,2739374765,True,True,True,9.374998626299202e-07,3,3,True,61440,6220800,526.599,8003.968,1.899,0.1249,154.805,237.837,1229.806,25.785
+tinyengine-detection,610,3836986144,3836986144,True,True,True,7.500000265281415e-07,9,9,True,61440,6220800,516.589,7999.185,1.9358,0.125,154.777,240.642,1231.913,24.595
