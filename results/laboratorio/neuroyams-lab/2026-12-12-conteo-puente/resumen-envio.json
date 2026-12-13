@@ -1,0 +1,73 @@
+{
+  "casos": 6,
+  "crc_iguales": 6,
+  "conteos_iguales": 6,
+  "modelos": {
+    "swift-yolo-person-192": {
+      "crc_iguales_de": 3,
+      "conteos": [
+        1,
+        1,
+        3
+      ],
+      "fps_total_host_reducido_mediana": 1.6918,
+      "fps_total_host_completo_mediana": 0.1253,
+      "total_host_reducido_ms_mediana": 591.09,
+      "total_host_completo_ms_mediana": 7980.782
+    },
+    "tinyengine-detection": {
+      "crc_iguales_de": 3,
+      "conteos": [
+        5,
+        3,
+        9
+      ],
+      "fps_total_host_reducido_mediana": 1.899,
+      "fps_total_host_completo_mediana": 0.125,
+      "total_host_reducido_ms_mediana": 526.599,
+      "total_host_completo_ms_mediana": 8002.48
+    }
+  },
+  "rgb_original_igual": true,
+  "salidas_sha256_iguales": true,
+  "max_diferencia_cajas": 4.6874999952706276e-06,
+  "continuo_reducido": {
+    "swift-yolo-person-192": {
+      "cuadros_video": 620,
+      "cuadros_procesados": 620,
+      "tiempo_total_s": 523.177,
+      "fuente_tiempo": "intervalo_proceso",
+      "fps_continuo": 1.18507,
+      "fps_suma_solicitudes": 1.69199,
+      "mediana_total_host_ms": 591.006,
+      "conteos": {
+        "1": 86,
+        "2": 184,
+        "3": 286,
+        "4": 57,
+        "5": 7
+      }
+    },
+    "tinyengine-detection": {
+      "cuadros_video": 620,
+      "cuadros_procesados": 620,
+      "tiempo_total_s": 482.735,
+      "fuente_tiempo": "reloj_gui",
+      "fps_continuo": 1.28435,
+      "fps_suma_solicitudes": 1.9023,
+      "mediana_total_host_ms": 527.732,
+      "conteos": {
+        "1": 8,
+        "2": 10,
+        "3": 22,
+        "4": 46,
+        "5": 84,
+        "6": 136,
+        "7": 134,
+        "8": 101,
+        "9": 69,
+        "10": 10
+      }
+    }
+  }
+}
