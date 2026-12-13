@@ -90,6 +90,7 @@ class DetectorUSB:
         raise TimeoutError(f"El firmware detector no respondió a {tipo}")
 
     def medir(self, rgb, indice, modelo="swift-yolo-person-192", modo="completo", motor="tflm-esp-nn"):
+    def medir(self, rgb, indice, modelo="swift-yolo-person-192", modo="completo"):
         rgb = np.ascontiguousarray(rgb)
         if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
             raise ValueError("El detector requiere una imagen RGB888")
@@ -107,6 +108,7 @@ class DetectorUSB:
         crc = zlib.crc32(enviado)
         t_red = time.perf_counter()
         self.serie.write(f"RGB {indice} {ew} {ea} {crc} {modelo}{sufijo}\n".encode("ascii"))
+        self.serie.write(f"RGB {indice} {ew} {ea} {crc} {modelo}\n".encode("ascii"))
         if self._leer("LISTO", 10).get("indice") != indice:
             raise ValueError("La placa preparó un fotograma distinto")
         datos = memoryview(enviado).cast("B")
@@ -119,6 +121,9 @@ class DetectorUSB:
         r = self._leer("RESULTADO", 30 if motor == "tflm-esp-nn" else 180)
         t2 = time.perf_counter()
         if (r.get("indice") != indice or r.get("motor") != motor
+        r = self._leer("RESULTADO", 30)
+        t2 = time.perf_counter()
+        if (r.get("indice") != indice or r.get("motor") not in self.identidad["motores"]
                 or r.get("modelo") != modelo):
             raise ValueError("El resultado no corresponde a esta solicitud")
         cajas = r["cajas"]
