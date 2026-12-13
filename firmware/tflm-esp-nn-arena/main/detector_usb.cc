@@ -212,11 +212,6 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
                sw ? "\"" : "", sw ? kSwift : "", sw ? "\"" : "", sw && te ? "," : "",
                te ? "\"" : "", te ? kTe : "", te ? "\"" : "",
                motores, kSwift, huella_sw, kTe, huella_te, NY_FW_GIT);
-               "\"simulado\":false,\"modelos\":[%s%s%s%s%s%s%s],\"motores\":[\"tflm-esp-nn\"],"
-               "\"modelo_sha256\":{\"%s\":\"%s\",\"%s\":\"%s\"},\"commit\":\"%s\"}\n",
-               sw ? "\"" : "", sw ? kSwift : "", sw ? "\"" : "", sw && te ? "," : "",
-               te ? "\"" : "", te ? kTe : "", te ? "\"" : "",
-               kSwift, huella_sw, kTe, huella_te, NY_FW_GIT);
       emitir(respuesta);
       continue;
     }
@@ -240,14 +235,6 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
       emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"motor no disponible\"}\n");
       continue;
     }
-    int campos = sscanf(cmd, "RGB %u %u %u %u %47s", &indice, &ancho, &alto, &crc, nombre);
-    if ((campos != 4 && campos != 5) || !ancho || !alto || ancho > max_ancho || alto > max_alto) {
-      emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"cabecera RGB invalida\"}\n");
-      continue;
-    }
-    const bool es_te = campos == 5 && !strcmp(nombre, kTe);
-    const bool es_sw = campos == 4 || !strcmp(nombre, kSwift);
-    tflite::MicroInterpreter* it = es_te ? te : es_sw ? sw : nullptr;
     if (!it) {
       emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"modelo no disponible\"}\n");
       continue;
@@ -287,7 +274,6 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
       t = esp_timer_get_time();
       estado = it->Invoke();
     }
-    TfLiteStatus estado = it->Invoke();
     int64_t infer = esp_timer_get_time() - t;
     if (estado != kTfLiteOk) { emitir("{\"tipo\":\"ERROR\",\"mensaje\":\"Invoke fallo\"}\n"); continue; }
     t = esp_timer_get_time();
@@ -307,11 +293,6 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
       if (usa_rust) post_sw = ny_rust_swift_personas;
 #endif
       n = post_sw(it->output(0)->data.int8, cajas);
-      n = ny_te_personas(it->output(i32)->data.f, it->output(i16)->data.f, it->output(i8)->data.f, cajas);
-      ex = double(ancho) / te_ancho;
-      ey = double(alto) / te_alto;
-    } else {
-      n = ny_swift_personas(it->output(0)->data.int8, cajas);
       ex = ancho;
       ey = alto;
     }
@@ -333,11 +314,6 @@ void ny_detector_usb(const ny_modelos_detector& m, const tflite::MicroOpResolver
              "\"arena_bytes\":%u,\"psram_libre\":%u,\"crc32_entrada_modelo\":%u,\"fila_max_us\":%lld,\"rx_bytes\":%u,"
              "\"salidas_sha256\":[%s],\"cajas\":[",
              indice, es_te ? kTe : kSwift, motor, n, pre, infer, post, unsigned(arena_motor),
-             "{\"tipo\":\"RESULTADO\",\"indice\":%u,\"modelo\":\"%s\",\"motor\":\"tflm-esp-nn\","
-             "\"personas\":%u,\"preprocesado_us\":%lld,\"inferencia_us\":%lld,\"postproceso_us\":%lld,"
-             "\"arena_bytes\":%u,\"psram_libre\":%u,\"crc32_entrada_modelo\":%u,\"fila_max_us\":%lld,\"rx_bytes\":%u,"
-             "\"salidas_sha256\":[%s],\"cajas\":[",
-             indice, es_te ? kTe : kSwift, n, pre, infer, post, unsigned(it->arena_used_bytes()),
              unsigned(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)), crc_tensor, g_fila_max_us,
              unsigned(cfg.rx_buffer_size), lista);
     emitir(respuesta);

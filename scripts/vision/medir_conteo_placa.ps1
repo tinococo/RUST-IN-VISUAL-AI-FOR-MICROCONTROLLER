@@ -13,7 +13,6 @@ param(
     [switch] $SinContinuo,
     [int] $TimeoutGuiS = 300,
     [string] $MotorContinuo = "tflm-esp-nn"
-    [switch] $SoloContinuo
 )
 
 $ErrorActionPreference = "Stop"
@@ -100,12 +99,6 @@ $casos = foreach ($motor in $Motores) {
         }
     }
 }
-$casos = @(
-    @{ Nombre = "swift-reducido"; Modelo = "swift-yolo-person-192"; Envio = "reducido" },
-    @{ Nombre = "swift-completo"; Modelo = "swift-yolo-person-192"; Envio = "completo" },
-    @{ Nombre = "tinyengine-reducido"; Modelo = "tinyengine-detection"; Envio = "reducido" },
-    @{ Nombre = "tinyengine-completo"; Modelo = "tinyengine-detection"; Envio = "completo" }
-)
 $flashIntentado = $false
 $falloPrueba = $null
 
@@ -138,7 +131,6 @@ try {
                 "--envio", $caso.Envio,
                 "--motor", $caso.Motor,
                 "--timeout-s", "$TimeoutGuiS",
-                "--timeout-s", "300",
                 "--indices", "0", "310", "610"
             )
             $salidaProceso = & $python @argumentos 2>&1
@@ -153,7 +145,6 @@ try {
     $pruebaSello = Get-Date -Format "HHmmss"
     $continuo = if ($SinContinuo) { @() } else { @("swift-yolo-person-192", "tinyengine-detection") }
     foreach ($modelo in $continuo) {
-    foreach ($modelo in @("swift-yolo-person-192", "tinyengine-detection")) {
         $nombre = if ($modelo -eq "swift-yolo-person-192") { "swift" } else { "tinyengine" }
         $smoke = Join-Path $run "smoke-$nombre-$pruebaSello"
         $argumentosSmoke = @(
@@ -176,7 +167,6 @@ try {
 
         $prefijoContinuo = if ($MotorContinuo -ne "tflm-esp-nn") { "$MotorContinuo-" } else { "" }
         $destino = Join-Path $Resultados "continuo-$prefijoContinuo$nombre-reducido"
-        $destino = Join-Path $Resultados "continuo-$nombre-reducido"
         $argumentos = @(
             $verificadorContinuo,
             "--puerto", $Puerto,
@@ -185,7 +175,6 @@ try {
             "--modelo", $modelo,
             "--envio", "reducido",
             "--motor", $MotorContinuo
-            "--envio", "reducido"
         )
         $salidaProceso = & $python @argumentos 2>&1
         $codigo = $LASTEXITCODE
