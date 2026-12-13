@@ -1,0 +1,238 @@
+[
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 0,
+      "modelo": "tinyengine-detection",
+      "motor": "rust-equivalente",
+      "personas": 5,
+      "preprocesado_us": 239897,
+      "inferencia_us": 3635905,
+      "postproceso_us": 34328,
+      "arena_bytes": 337024,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 1937308022,
+      "fila_max_us": 150,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "b09dfb2f460e6857195a8bf6776b87bab5efa444e6107a7272a164b43af0ec81",
+        "759392bd7da34b78ee540cbb30010fc63ecf009861b95be6ce750de9041e15dd",
+        "a68de1ca071c6a9af44a8ca28ab2e33b428969ba0c03ea6615a8fa375398aeb9"
+      ],
+      "cajas": [
+        [
+          635.1199488,
+          323.672547375,
+          825.2151492,
+          908.4759103125,
+          0.871584356
+        ],
+        [
+          118.03289795999999,
+          51.788670975,
+          600.6853632,
+          1055.8511746875,
+          0.856607914
+        ],
+        [
+          10.211053848,
+          467.0363728125,
+          79.147974,
+          657.971791875,
+          0.333331972
+        ],
+        [
+          109.53153996,
+          467.0363728125,
+          178.4684604,
+          657.971791875,
+          0.200044498
+        ],
+        [
+          675.5327916,
+          510.03243,
+          802.2262572000001,
+          893.635486875,
+          0.15934737
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 160,
+      "alto_enviado": 128,
+      "rgb_sha256": "aa8a42afcab82607d0a244c9ebd19695820460ad68bcbadf710ceb5e78203eeb",
+      "rgb_crc32": 1323228181,
+      "enviado_crc32": 1723758324,
+      "reduccion_pc_ms": 53.563499997835606,
+      "envio_host_ms": 128.39169999642763,
+      "total_host_ms": 4037.3032999996212
+    },
+    "texto_visible": "Personas: 5   \u00b7   rust-equivalente \u00b7 tinyengine-detection   \u00b7   Inferencia: 3635.91 ms (0.28 FPS)   \u00b7   Preprocesado placa: 239.90 ms   \u00b7   Postproceso: 34.33 ms   \u00b7   Placa: 3910.1 ms   \u00b7   Total con USB (reducido en PC): 4037.3 ms",
+    "captura": "gui-0.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002949-872586"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 310,
+      "modelo": "tinyengine-detection",
+      "motor": "rust-equivalente",
+      "personas": 3,
+      "preprocesado_us": 237657,
+      "inferencia_us": 3635677,
+      "postproceso_us": 34082,
+      "arena_bytes": 337024,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 2739374765,
+      "fila_max_us": 150,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "b43078cdb5b2f60e17f1ca383a1dc2ce980970de4a99f747de58ca8d9b1f3634",
+        "2fcd416b99f888e29cf5169e36d5a77b3900c6c2f539f76b3db67e6ea52c5085",
+        "c0e02491ac174bb63eaa7291f1cd48b61d2eccfa4ff8076840d7216939079060"
+      ],
+      "cajas": [
+        [
+          618.4460448,
+          395.22309075,
+          763.9706724,
+          778.826208375,
+          0.840601146
+        ],
+        [
+          579.5327916,
+          420.04259015625,
+          706.2262572,
+          754.0066769062499,
+          0.776701152
+        ],
+        [
+          -36.349044840000005,
+          -28.68963721875,
+          671.6509548,
+          1112.1562490625001,
+          0.217944324
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 160,
+      "alto_enviado": 128,
+      "rgb_sha256": "7a39c9904ccb54739c4538deb2a1c42fc98ba8ee9f835e1236539a31be6ea07d",
+      "rgb_crc32": 66437607,
+      "enviado_crc32": 2839175176,
+      "reduccion_pc_ms": 23.170400003436953,
+      "envio_host_ms": 98.25280000222847,
+      "total_host_ms": 4004.085500004294
+    },
+    "texto_visible": "Personas: 3   \u00b7   rust-equivalente \u00b7 tinyengine-detection   \u00b7   Inferencia: 3635.68 ms (0.28 FPS)   \u00b7   Preprocesado placa: 237.66 ms   \u00b7   Postproceso: 34.08 ms   \u00b7   Placa: 3907.4 ms   \u00b7   Total con USB (reducido en PC): 4004.1 ms",
+    "captura": "gui-310.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002949-872586"
+  },
+  {
+    "resultado": {
+      "tipo": "RESULTADO",
+      "indice": 610,
+      "modelo": "tinyengine-detection",
+      "motor": "rust-equivalente",
+      "personas": 9,
+      "preprocesado_us": 240416,
+      "inferencia_us": 3635595,
+      "postproceso_us": 21996,
+      "arena_bytes": 337024,
+      "psram_libre": 6299096,
+      "crc32_entrada_modelo": 3836986144,
+      "fila_max_us": 150,
+      "rx_bytes": 131072,
+      "salidas_sha256": [
+        "fb3fdc6ea2eced24cc5cf7f2d1e2ac119f9bc99ae234d507ee8adc886e787f21",
+        "7380fdbecfa63f3744da0e9d6001e34046556e68223dca0895e8fe20e44ff6cc",
+        "e736a8e7b122a88856190bfba7f7f4b21b21edd3570e977d00e6253088a3c76c"
+      ],
+      "cajas": [
+        [
+          494.4624024,
+          428.375773125,
+          604.7614752,
+          719.1242268750001,
+          0.751807153
+        ],
+        [
+          2.686603548,
+          404.43322781250004,
+          112.98567576,
+          738.3972504374999,
+          0.66651237
+        ],
+        [
+          552.8562924,
+          433.02299034375,
+          663.1553652,
+          723.77144325,
+          0.499929667
+        ],
+        [
+          723.7731168,
+          318.38958225,
+          913.8684083999999,
+          833.07708225,
+          0.468072623
+        ],
+        [
+          301.53153960000003,
+          461.2811675625,
+          370.46846039999997,
+          652.2165874687499,
+          0.364822686
+        ],
+        [
+          85.52998356,
+          433.02299034375,
+          195.829056,
+          723.77144325,
+          0.333346933
+        ],
+        [
+          383.1123276,
+          490.14522309375,
+          443.12869320000004,
+          634.86297365625,
+          0.223117486
+        ],
+        [
+          0.8671646123999999,
+          399.51876628124995,
+          655.664154,
+          733.68308503125,
+          0.197018132
+        ],
+        [
+          205.53153960000003,
+          469.16081043749995,
+          274.46846039999997,
+          660.09623034375,
+          0.159343541
+        ]
+      ],
+      "origen": "esp32s3",
+      "modo_envio": "reducido",
+      "ancho": 1920,
+      "alto": 1080,
+      "ancho_enviado": 160,
+      "alto_enviado": 128,
+      "rgb_sha256": "b1e9072a7a907c7e1e97226bb8be9077c61c449a59c3e4d6c2b68c11a5cec4bf",
+      "rgb_crc32": 900728579,
+      "enviado_crc32": 3492127152,
+      "reduccion_pc_ms": 20.196799996483605,
+      "envio_host_ms": 94.97399999963818,
+      "total_host_ms": 3992.2369999985676
+    },
+    "texto_visible": "Personas: 9   \u00b7   rust-equivalente \u00b7 tinyengine-detection   \u00b7   Inferencia: 3635.59 ms (0.28 FPS)   \u00b7   Preprocesado placa: 240.42 ms   \u00b7   Postproceso: 22.00 ms   \u00b7   Placa: 3898.0 ms   \u00b7   Total con USB (reducido en PC): 3992.2 ms",
+    "captura": "gui-610.png",
+    "registro": "D:\\investigacion\\NEUROYAMS-LAB\\lab-ejecuciones\\conteo-20261213-002949-872586"
+  }
+]

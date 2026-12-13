@@ -50,6 +50,7 @@ param(
     [int] $ArenaBytes = 0,
     [switch] $ArenaPsram,
     [switch] $DetectorUsb,
+    [string] $DetectorRustLib = "",
     [int] $MaxOps = 0,
     [int] $SalidaMaxBytes = 0,
     [switch] $ParticionGrande,
@@ -75,6 +76,9 @@ if ($Modelos) { $extra += @("-D", "NY_MODELOS=$($Modelos.Replace('\', '/'))") }
 if ($ArenaBytes -gt 0) { $extra += @("-D", "NY_ARENA_BYTES=$ArenaBytes") }
 if ($ArenaPsram) { $extra += @("-D", "NY_ARENA_PSRAM=1") }
 if ($DetectorUsb) { $extra += @("-D", "NY_DETECTOR_USB=1") }
+if ($DetectorRustLib -and -not $DetectorUsb) { throw "-DetectorRustLib requiere -DetectorUsb" }
+$libRust = if ($DetectorRustLib) { (Resolve-Path $DetectorRustLib).Path.Replace('\','/') } else { "" }
+$extra += @("-D", "NY_DETECTOR_RUST_LIB=$libRust")
 if ($MaxOps -gt 0) { $extra += @("-D", "NY_MAX_OPS=$MaxOps") }
 if ($SalidaMaxBytes -gt 0) { $extra += @("-D", "NY_SALIDA_MAX_B=$SalidaMaxBytes") }
 if ($ParticionGrande) { $defaults += ";sdkconfig.defaults.particion_grande" }

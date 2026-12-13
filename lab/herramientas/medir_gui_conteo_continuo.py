@@ -20,6 +20,7 @@ def main() -> int:
     parser.add_argument("--puerto", required=True)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--salida", type=Path, required=True)
+    parser.add_argument("--motor", default="tflm-esp-nn")
     parser.add_argument("--modelo", required=True)
     parser.add_argument("--envio", choices=("reducido", "completo"), default="reducido")
     parser.add_argument("--cuadros", type=int, default=0,
@@ -61,6 +62,7 @@ def main() -> int:
             "cuadros_objetivo": objetivo,
             "cuadros_procesados": len(registros),
             "modelo": args.modelo,
+            "motor": args.motor,
             "modo_envio": args.envio,
             "puerto": args.puerto,
             "identidad": identidad,
@@ -125,6 +127,8 @@ def main() -> int:
                 fallo(f"Modelo ausente en IDENTIDAD: {args.modelo}")
                 return
             panel.detector = det
+            panel.motor.clear()
+            panel.motor.addItems(datos["motores"])
             panel.modelo.clear()
             panel.modelo.addItems(datos["modelos"])
             panel.midiendo = False
@@ -132,6 +136,10 @@ def main() -> int:
             panel.conexion.setText("Desconectar")
             panel.estado.setText("ESP32-S3 · " + ", ".join(datos["modelos"]))
             panel._controles()
+            if panel.motor.findText(args.motor) < 0:
+                fallo(f"Motor ausente en IDENTIDAD: {args.motor}")
+                return
+            panel.motor.setCurrentText(args.motor)
             panel.modelo.setCurrentText(args.modelo)
             inicio = time.monotonic()
             panel.reproducir.click()
