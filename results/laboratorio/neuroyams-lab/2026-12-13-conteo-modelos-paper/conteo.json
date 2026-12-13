@@ -1,0 +1,1316 @@
+{
+  "video": "D:\\investigacion\\NEUROYAMS-LAB\\Personas caminando y corriendo por un puente en la ciudad - TUTOGRAMA (1080p, h264).mp4",
+  "video_sha256": "368ba670d4719844376521b9cd19efe28b314d17718486f0cc3781489d7c7555",
+  "cuadros": [
+    0,
+    310,
+    610
+  ],
+  "escalas": [
+    720,
+    480,
+    320,
+    240
+  ],
+  "umbral": 0.8,
+  "solape": 0.5,
+  "iou": 0.2,
+  "contencion": 0.4,
+  "ventanas_por_cuadro": 224,
+  "firmware": {
+    "firmware": "neuroyams-lab-fw-idf",
+    "version": "0.2.0",
+    "commit": "8c9bdd79bcd2",
+    "cpu_mhz": 240
+  },
+  "modelos_sha256": {
+    "colabnas-k2-c3": "c15b8f2be126af10e0d9a61036d363421021237a73aaf4efb7f65e72f79aebfc",
+    "wv-anas-benalla": "7fc9d7390b5927b0ac52280b54faf7d393be7eb3e2bdc886739495f41e7f541c",
+    "wv-benx13": "d16b388861bf6ec0538e5baad777c79008ed0b397d8d312fae8a8118f4fe194e"
+  },
+  "referencia_detectores": {
+    "swift-yolo-person-192": {
+      "0": 1,
+      "310": 1,
+      "610": 3
+    },
+    "tinyengine-detection": {
+      "0": 5,
+      "310": 3,
+      "610": 9
+    }
+  },
+  "conteos": [
+    {
+      "cuadro": 0,
+      "modelo": "colabnas-k2-c3",
+      "motor": "tflm-esp-nn",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.57855625,
+      "invoke_ms_cuadro": 1025.2202166666666,
+      "tiempo_pc_cuadro_s": 4.532,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.91796875
+        ],
+        [
+          240,
+          120,
+          240,
+          0.890625
+        ],
+        [
+          480,
+          480,
+          240,
+          0.890625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "colabnas-k2-c3",
+      "motor": "tflm-esp-nn",
+      "personas": 1,
+      "ventanas": 224,
+      "ventanas_positivas": 1,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.5791375,
+      "invoke_ms_cuadro": 1025.4906999999996,
+      "tiempo_pc_cuadro_s": 4.562,
+      "cajas": [
+        [
+          160,
+          480,
+          320,
+          0.8203125
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "colabnas-k2-c3",
+      "motor": "tflm-esp-nn",
+      "personas": 5,
+      "ventanas": 224,
+      "ventanas_positivas": 17,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.5784875,
+      "invoke_ms_cuadro": 1025.4246125000006,
+      "tiempo_pc_cuadro_s": 4.547,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.94140625
+        ],
+        [
+          720,
+          480,
+          240,
+          0.890625
+        ],
+        [
+          360,
+          480,
+          240,
+          0.87890625
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8203125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-equivalente",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 54.348206250000004,
+      "invoke_ms_cuadro": 12174.625987500003,
+      "tiempo_pc_cuadro_s": 15.719,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.91796875
+        ],
+        [
+          240,
+          120,
+          240,
+          0.890625
+        ],
+        [
+          480,
+          480,
+          240,
+          0.890625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-equivalente",
+      "personas": 1,
+      "ventanas": 224,
+      "ventanas_positivas": 1,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 54.34763125,
+      "invoke_ms_cuadro": 12174.225037499993,
+      "tiempo_pc_cuadro_s": 15.578,
+      "cajas": [
+        [
+          160,
+          480,
+          320,
+          0.8203125
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-equivalente",
+      "personas": 5,
+      "ventanas": 224,
+      "ventanas_positivas": 17,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 54.348806249999996,
+      "invoke_ms_cuadro": 12174.546550000005,
+      "tiempo_pc_cuadro_s": 15.531,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.94140625
+        ],
+        [
+          720,
+          480,
+          240,
+          0.890625
+        ],
+        [
+          360,
+          480,
+          240,
+          0.87890625
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8203125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-optimizado",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.0123875,
+      "invoke_ms_cuadro": 900.208954166666,
+      "tiempo_pc_cuadro_s": 4.172,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.91796875
+        ],
+        [
+          240,
+          120,
+          240,
+          0.890625
+        ],
+        [
+          480,
+          480,
+          240,
+          0.890625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-optimizado",
+      "personas": 1,
+      "ventanas": 224,
+      "ventanas_positivas": 1,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.0102625,
+      "invoke_ms_cuadro": 900.0380166666667,
+      "tiempo_pc_cuadro_s": 4.187,
+      "cajas": [
+        [
+          160,
+          480,
+          320,
+          0.8203125
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "colabnas-k2-c3",
+      "motor": "rust-optimizado",
+      "personas": 5,
+      "ventanas": 224,
+      "ventanas_positivas": 17,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 4.01294375,
+      "invoke_ms_cuadro": 900.0254749999996,
+      "tiempo_pc_cuadro_s": 4.218,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.94140625
+        ],
+        [
+          720,
+          480,
+          240,
+          0.890625
+        ],
+        [
+          360,
+          480,
+          240,
+          0.87890625
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8203125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-anas-benalla",
+      "motor": "tflm-esp-nn",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 30,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 20.14567291666667,
+      "invoke_ms_cuadro": 4514.235708333338,
+      "tiempo_pc_cuadro_s": 8.062,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.96484375
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9140625
+        ],
+        [
+          600,
+          480,
+          240,
+          0.8671875
+        ],
+        [
+          240,
+          840,
+          240,
+          0.8671875
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ],
+        [
+          600,
+          240,
+          240,
+          0.80078125
+        ],
+        [
+          640,
+          640,
+          320,
+          0.8828125
+        ],
+        [
+          320,
+          480,
+          320,
+          0.81640625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-anas-benalla",
+      "motor": "tflm-esp-nn",
+      "personas": 4,
+      "ventanas": 224,
+      "ventanas_positivas": 13,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 20.150579166666667,
+      "invoke_ms_cuadro": 4514.647708333333,
+      "tiempo_pc_cuadro_s": 8.047,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.95703125
+        ],
+        [
+          240,
+          480,
+          240,
+          0.8984375
+        ],
+        [
+          480,
+          360,
+          240,
+          0.89453125
+        ],
+        [
+          120,
+          360,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-anas-benalla",
+      "motor": "tflm-esp-nn",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 20.145285416666667,
+      "invoke_ms_cuadro": 4514.181283333333,
+      "tiempo_pc_cuadro_s": 8.141,
+      "cajas": [
+        [
+          240,
+          360,
+          240,
+          0.9921875
+        ],
+        [
+          0,
+          360,
+          240,
+          0.98828125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.96875
+        ],
+        [
+          480,
+          360,
+          240,
+          0.9609375
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9453125
+        ],
+        [
+          720,
+          240,
+          240,
+          0.8671875
+        ],
+        [
+          720,
+          600,
+          240,
+          0.85546875
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8828125
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-equivalente",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 30,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 915.6797666666666,
+      "invoke_ms_cuadro": 205111.66557083325,
+      "tiempo_pc_cuadro_s": 208.64,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.96484375
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9140625
+        ],
+        [
+          600,
+          480,
+          240,
+          0.8671875
+        ],
+        [
+          240,
+          840,
+          240,
+          0.8671875
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ],
+        [
+          600,
+          240,
+          240,
+          0.80078125
+        ],
+        [
+          640,
+          640,
+          320,
+          0.8828125
+        ],
+        [
+          320,
+          480,
+          320,
+          0.81640625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-equivalente",
+      "personas": 4,
+      "ventanas": 224,
+      "ventanas_positivas": 13,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 915.6732604166666,
+      "invoke_ms_cuadro": 205110.9967958333,
+      "tiempo_pc_cuadro_s": 208.61,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.95703125
+        ],
+        [
+          240,
+          480,
+          240,
+          0.8984375
+        ],
+        [
+          480,
+          360,
+          240,
+          0.89453125
+        ],
+        [
+          120,
+          360,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-equivalente",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 915.6703604166667,
+      "invoke_ms_cuadro": 205111.02868333342,
+      "tiempo_pc_cuadro_s": 208.625,
+      "cajas": [
+        [
+          240,
+          360,
+          240,
+          0.9921875
+        ],
+        [
+          0,
+          360,
+          240,
+          0.98828125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.96875
+        ],
+        [
+          480,
+          360,
+          240,
+          0.9609375
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9453125
+        ],
+        [
+          720,
+          240,
+          240,
+          0.8671875
+        ],
+        [
+          720,
+          600,
+          240,
+          0.85546875
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8828125
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-optimizado",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 30,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 30.825791666666667,
+      "invoke_ms_cuadro": 6901.8705458333325,
+      "tiempo_pc_cuadro_s": 10.578,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.96484375
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9140625
+        ],
+        [
+          600,
+          480,
+          240,
+          0.8671875
+        ],
+        [
+          240,
+          840,
+          240,
+          0.8671875
+        ],
+        [
+          120,
+          480,
+          240,
+          0.80859375
+        ],
+        [
+          600,
+          240,
+          240,
+          0.80078125
+        ],
+        [
+          640,
+          640,
+          320,
+          0.8828125
+        ],
+        [
+          320,
+          480,
+          320,
+          0.81640625
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-optimizado",
+      "personas": 4,
+      "ventanas": 224,
+      "ventanas_positivas": 13,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 30.825979166666666,
+      "invoke_ms_cuadro": 6901.85753333334,
+      "tiempo_pc_cuadro_s": 10.531,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.95703125
+        ],
+        [
+          240,
+          480,
+          240,
+          0.8984375
+        ],
+        [
+          480,
+          360,
+          240,
+          0.89453125
+        ],
+        [
+          120,
+          360,
+          240,
+          0.80859375
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-anas-benalla",
+      "motor": "rust-optimizado",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 30.82652291666667,
+      "invoke_ms_cuadro": 6901.850958333334,
+      "tiempo_pc_cuadro_s": 10.515,
+      "cajas": [
+        [
+          240,
+          360,
+          240,
+          0.9921875
+        ],
+        [
+          0,
+          360,
+          240,
+          0.98828125
+        ],
+        [
+          120,
+          480,
+          240,
+          0.96875
+        ],
+        [
+          480,
+          360,
+          240,
+          0.9609375
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9453125
+        ],
+        [
+          720,
+          240,
+          240,
+          0.8671875
+        ],
+        [
+          720,
+          600,
+          240,
+          0.85546875
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8828125
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-benx13",
+      "motor": "tflm-esp-nn",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 31,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 31.699604166666667,
+      "invoke_ms_cuadro": 7097.438033333333,
+      "tiempo_pc_cuadro_s": 10.609,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.971498019239198
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9389655894224108
+        ],
+        [
+          600,
+          480,
+          240,
+          0.9289160292201123
+        ],
+        [
+          720,
+          600,
+          240,
+          0.8695539060087852
+        ],
+        [
+          600,
+          720,
+          240,
+          0.8307636740127851
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8695539060087852
+        ],
+        [
+          160,
+          320,
+          320,
+          0.8001238457873374
+        ],
+        [
+          480,
+          0,
+          480,
+          0.8249502865848131
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-benx13",
+      "motor": "tflm-esp-nn",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 31.70593541666667,
+      "invoke_ms_cuadro": 7097.0245208333345,
+      "tiempo_pc_cuadro_s": 10.531,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.934118692022622
+        ],
+        [
+          240,
+          600,
+          240,
+          0.855032742383605
+        ],
+        [
+          480,
+          320,
+          320,
+          0.9092887739439633
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-benx13",
+      "motor": "tflm-esp-nn",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 31.707085416666665,
+      "invoke_ms_cuadro": 7097.110183333336,
+      "tiempo_pc_cuadro_s": 10.594,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.9823362519761488
+        ],
+        [
+          120,
+          480,
+          240,
+          0.9389655894224108
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9218797974390246
+        ],
+        [
+          240,
+          360,
+          240,
+          0.910957273942702
+        ],
+        [
+          240,
+          600,
+          240,
+          0.9075921807660345
+        ],
+        [
+          360,
+          480,
+          240,
+          0.9005178064502137
+        ],
+        [
+          600,
+          600,
+          240,
+          0.892965716615616
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8307636740127851
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-benx13",
+      "motor": "rust-equivalente",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 31,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 353.4833041666667,
+      "invoke_ms_cuadro": 79186.09700833335,
+      "tiempo_pc_cuadro_s": 82.609,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.971498019239198
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9389655894224108
+        ],
+        [
+          600,
+          480,
+          240,
+          0.9289160292201123
+        ],
+        [
+          720,
+          600,
+          240,
+          0.8695539060087852
+        ],
+        [
+          600,
+          720,
+          240,
+          0.8307636740127851
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8695539060087852
+        ],
+        [
+          160,
+          320,
+          320,
+          0.8001238457873374
+        ],
+        [
+          480,
+          0,
+          480,
+          0.8249502865848131
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-benx13",
+      "motor": "rust-equivalente",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 353.48130416666663,
+      "invoke_ms_cuadro": 79185.13933333337,
+      "tiempo_pc_cuadro_s": 82.547,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.934118692022622
+        ],
+        [
+          240,
+          600,
+          240,
+          0.855032742383605
+        ],
+        [
+          480,
+          320,
+          320,
+          0.9092887739439633
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-benx13",
+      "motor": "rust-equivalente",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 353.4812979166667,
+      "invoke_ms_cuadro": 79185.53198333336,
+      "tiempo_pc_cuadro_s": 82.641,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.9823362519761488
+        ],
+        [
+          120,
+          480,
+          240,
+          0.9389655894224108
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9218797974390246
+        ],
+        [
+          240,
+          360,
+          240,
+          0.910957273942702
+        ],
+        [
+          240,
+          600,
+          240,
+          0.9075921807660345
+        ],
+        [
+          360,
+          480,
+          240,
+          0.9005178064502137
+        ],
+        [
+          600,
+          600,
+          240,
+          0.892965716615616
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8307636740127851
+        ]
+      ]
+    },
+    {
+      "cuadro": 0,
+      "modelo": "wv-benx13",
+      "motor": "rust-optimizado",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 31,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 18.615247916666668,
+      "invoke_ms_cuadro": 4156.331720833334,
+      "tiempo_pc_cuadro_s": 7.469,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.971498019239198
+        ],
+        [
+          240,
+          120,
+          240,
+          0.9389655894224108
+        ],
+        [
+          600,
+          480,
+          240,
+          0.9289160292201123
+        ],
+        [
+          720,
+          600,
+          240,
+          0.8695539060087852
+        ],
+        [
+          600,
+          720,
+          240,
+          0.8307636740127851
+        ],
+        [
+          320,
+          480,
+          320,
+          0.8695539060087852
+        ],
+        [
+          160,
+          320,
+          320,
+          0.8001238457873374
+        ],
+        [
+          480,
+          0,
+          480,
+          0.8249502865848131
+        ]
+      ]
+    },
+    {
+      "cuadro": 310,
+      "modelo": "wv-benx13",
+      "motor": "rust-optimizado",
+      "personas": 3,
+      "ventanas": 224,
+      "ventanas_positivas": 11,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 18.612066666666667,
+      "invoke_ms_cuadro": 4155.037883333333,
+      "tiempo_pc_cuadro_s": 7.469,
+      "cajas": [
+        [
+          600,
+          600,
+          240,
+          0.934118692022622
+        ],
+        [
+          240,
+          600,
+          240,
+          0.855032742383605
+        ],
+        [
+          480,
+          320,
+          320,
+          0.9092887739439633
+        ]
+      ]
+    },
+    {
+      "cuadro": 610,
+      "modelo": "wv-benx13",
+      "motor": "rust-optimizado",
+      "personas": 8,
+      "ventanas": 224,
+      "ventanas_positivas": 41,
+      "iguales_host": 224,
+      "iguales_tflm": 224,
+      "invoke_ms_ventana_mediana": 18.604191666666665,
+      "invoke_ms_cuadro": 4155.609945833333,
+      "tiempo_pc_cuadro_s": 7.344,
+      "cajas": [
+        [
+          0,
+          360,
+          240,
+          0.9823362519761488
+        ],
+        [
+          120,
+          480,
+          240,
+          0.9389655894224108
+        ],
+        [
+          0,
+          600,
+          240,
+          0.9218797974390246
+        ],
+        [
+          240,
+          360,
+          240,
+          0.910957273942702
+        ],
+        [
+          240,
+          600,
+          240,
+          0.9075921807660345
+        ],
+        [
+          360,
+          480,
+          240,
+          0.9005178064502137
+        ],
+        [
+          600,
+          600,
+          240,
+          0.892965716615616
+        ],
+        [
+          600,
+          360,
+          240,
+          0.8307636740127851
+        ]
+      ]
+    }
+  ],
+  "fallos": [],
+  "nota": "Invoke medido por la placa con CCOUNT; invoke_ms_cuadro suma todas las ventanas del cuadro."
+}
