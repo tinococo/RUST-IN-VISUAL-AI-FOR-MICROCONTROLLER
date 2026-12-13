@@ -235,3 +235,10 @@ if(NY_DETECTOR_USB)
     set_source_files_properties(post_detector.c PROPERTIES
         COMPILE_OPTIONS "-ffp-contract=off;-Wno-unknown-pragmas;-Wno-array-parameter")
 endif()
+
+# Motor Rust AOT y postprocesado no_std, opcionales en el firmware de conteo.
+if(NY_DETECTOR_USB AND NY_DETECTOR_RUST_LIB)
+    add_prebuilt_library(ny_detector_rust "${NY_DETECTOR_RUST_LIB}")
+    target_link_libraries(${COMPONENT_LIB} PRIVATE ny_detector_rust)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE NY_DETECTOR_RUST=1)
+endif()

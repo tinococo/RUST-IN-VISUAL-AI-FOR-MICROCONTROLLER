@@ -1,0 +1,121 @@
+{
+  "swift-yolo-person-192": {
+    "tflm-esp-nn": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        1,
+        1,
+        3
+      ],
+      "inferencia_ms_mediana": 441.888,
+      "postproceso_ms_mediana": 0.869,
+      "total_host_ms_mediana": 590.5379000032553,
+      "arena_bytes": [
+        455964
+      ],
+      "cociente_inferencia_motor_tflm": 1.0
+    },
+    "rust-equivalente": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        1,
+        1,
+        3
+      ],
+      "inferencia_ms_mediana": 13799.249,
+      "postproceso_ms_mediana": 0.823,
+      "total_host_ms_mediana": 13947.763099997246,
+      "arena_bytes": [
+        301120
+      ],
+      "cociente_inferencia_motor_tflm": 31.227933322470854
+    },
+    "rust-optimizado": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        1,
+        1,
+        3
+      ],
+      "inferencia_ms_mediana": 11995.348,
+      "postproceso_ms_mediana": 0.824,
+      "total_host_ms_mediana": 12143.996599996171,
+      "arena_bytes": [
+        301120
+      ],
+      "cociente_inferencia_motor_tflm": 27.14567492215222
+    }
+  },
+  "tinyengine-detection": {
+    "tflm-esp-nn": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        5,
+        3,
+        9
+      ],
+      "inferencia_ms_mediana": 154.844,
+      "postproceso_ms_mediana": 34.447,
+      "total_host_ms_mediana": 526.2920000022859,
+      "arena_bytes": [
+        380504
+      ],
+      "cociente_inferencia_motor_tflm": 1.0
+    },
+    "rust-equivalente": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        5,
+        3,
+        9
+      ],
+      "inferencia_ms_mediana": 3635.677,
+      "postproceso_ms_mediana": 34.082,
+      "total_host_ms_mediana": 4004.085500004294,
+      "arena_bytes": [
+        337024
+      ],
+      "cociente_inferencia_motor_tflm": 23.47961173826561
+    },
+    "rust-optimizado": {
+      "cuadros": [
+        0,
+        310,
+        610
+      ],
+      "personas": [
+        5,
+        3,
+        9
+      ],
+      "inferencia_ms_mediana": 2452.127,
+      "postproceso_ms_mediana": 34.076,
+      "total_host_ms_mediana": 2822.331600000325,
+      "arena_bytes": [
+        337024
+      ],
+      "cociente_inferencia_motor_tflm": 15.836112474490456
+    }
+  },
+  "fallos": []
+}

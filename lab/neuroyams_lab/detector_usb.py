@@ -89,7 +89,7 @@ class DetectorUSB:
                     return respuesta
         raise TimeoutError(f"El firmware detector no respondió a {tipo}")
 
-    def medir(self, rgb, indice, modelo="swift-yolo-person-192", modo="completo"):
+    def medir(self, rgb, indice, modelo="swift-yolo-person-192", modo="completo", motor="tflm-esp-nn"):
         rgb = np.ascontiguousarray(rgb)
         if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
             raise ValueError("El detector requiere una imagen RGB888")
@@ -97,13 +97,16 @@ class DetectorUSB:
             raise ValueError("El dispositivo no ofrece el modelo seleccionado")
         if modo not in ("completo", "reducido"):
             raise ValueError("Modo de envío desconocido")
+        if motor not in self.identidad["motores"]:
+            raise ValueError("El dispositivo no ofrece el motor seleccionado")
+        sufijo = "" if motor == "tflm-esp-nn" else f" {motor}"
         alto, ancho, _ = rgb.shape
         t0 = time.perf_counter()
         enviado = reducir(rgb, modelo) if modo == "reducido" else rgb
         ea, ew = enviado.shape[:2]
         crc = zlib.crc32(enviado)
         t_red = time.perf_counter()
-        self.serie.write(f"RGB {indice} {ew} {ea} {crc} {modelo}\n".encode("ascii"))
+        self.serie.write(f"RGB {indice} {ew} {ea} {crc} {modelo}{sufijo}\n".encode("ascii"))
         if self._leer("LISTO", 10).get("indice") != indice:
             raise ValueError("La placa preparó un fotograma distinto")
         datos = memoryview(enviado).cast("B")
@@ -112,9 +115,10 @@ class DetectorUSB:
             if self.serie.write(bloque) != len(bloque):
                 raise IOError("Transferencia RGB incompleta")
         t1 = time.perf_counter()
-        r = self._leer("RESULTADO", 30)
+        # El motor Rust equivalente usa kernels de referencia y puede tardar varios segundos.
+        r = self._leer("RESULTADO", 30 if motor == "tflm-esp-nn" else 180)
         t2 = time.perf_counter()
-        if (r.get("indice") != indice or r.get("motor") not in self.identidad["motores"]
+        if (r.get("indice") != indice or r.get("motor") != motor
                 or r.get("modelo") != modelo):
             raise ValueError("El resultado no corresponde a esta solicitud")
         cajas = r["cajas"]
