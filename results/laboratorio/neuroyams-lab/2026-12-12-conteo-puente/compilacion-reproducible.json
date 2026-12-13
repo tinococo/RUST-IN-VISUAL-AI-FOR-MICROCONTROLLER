@@ -1,0 +1,28 @@
+{
+  "proposito": "Verificar que el firmware de conteo del worktree se compila desde un directorio limpio. Esta imagen no se flasheó.",
+  "fecha": "2026-12-12",
+  "idf": "5.5.4",
+  "target": "esp32s3",
+  "firmware_commit": "8ea0d7dfe2cd5158d5381f2c612f62b722b6f2b5",
+  "firmware_estado_git": "dirty durante la compilación",
+  "tflm_commit": "131773e66a9860ae88a32bde952676af4615f338",
+  "esp_nn_commit": "9f16d67ff3fd238976f39904f8afcd8f6a1f43f6",
+  "arena_bytes": 1048576,
+  "arena_psram": true,
+  "salida_max_bytes": 16384,
+  "modelos": [
+    "swift-yolo-person-192",
+    "tinyengine-detection"
+  ],
+  "binario_compilado": {
+    "ruta_local": "D:\\nyb\\detusb-repro3\\tflm_esp_nn_arena.bin",
+    "bytes": 2011184,
+    "sha256": "FB3618B5EB8D0B2392781037AC0AB092C2161430384C91129136468186F6357A"
+  },
+  "binario_usado_en_la_placa": {
+    "ruta_local": "D:\\nyb\\detusb\\tflm_esp_nn_arena.bin",
+    "bytes": 2011184,
+    "sha256": "44A4FC9B3EC563EE4020D5D59F46F2F38CA27233176168D05F0BA16175394D19"
+  },
+  "nota": "La compilación limpia concluyó. El SHA-256 difiere del firmware usado en las mediciones; no se ha establecido la causa y la imagen limpia no se flasheó. Los resultados de placa corresponden solo al binario indicado en binario_usado_en_la_placa."
+}

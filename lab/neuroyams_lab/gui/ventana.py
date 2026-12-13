@@ -20,6 +20,7 @@ from .. import presentacion
 from ..motores import MODOS, MotorDispositivo, MotorTFLiteHost
 from ..preprocesado import preprocesar, tensor_a_imagen
 from .panel_carrera import PanelCarrera
+from .panel_conteo import PanelConteo
 from .panel_consola import PanelConsola
 from .panel_estimulos import PanelEstimulos
 from .panel_fuente import PanelFuente
@@ -75,6 +76,7 @@ class Ventana(QMainWindow):
         self.p_hist = PanelHistorial(self.almacen)
         self.consola = PanelConsola()
         self.p_carrera = PanelCarrera(self._contexto_carrera)
+        self.p_conteo = PanelConteo(lambda: self.p_usb.conectado)
         self.p_proceso = PanelProceso(self._contexto_carrera)
         self._montar_control()
         self._montar_vistas()
@@ -89,6 +91,7 @@ class Ventana(QMainWindow):
         tabs = QTabWidget()
         tabs.addTab(self.p_carrera, "Comparación C++ vs Rust")
         tabs.addTab(self.p_proceso, "Proceso del modelo")
+        tabs.addTab(self.p_conteo, "Conteo de personas")
         tabs.addTab(self.p_usb, "Monitor USB")
         tabs.addTab(avanzado, "Avanzado")
         tabs.setCurrentWidget(self.p_carrera)
@@ -574,6 +577,7 @@ class Ventana(QMainWindow):
             ev.acceptProposedAction()
 
     def closeEvent(self, ev):
+        self.p_conteo.cerrar()
         if self._bucle is not None:
             self._bucle.detener(10.0)
         self.p_carrera.cerrar()
