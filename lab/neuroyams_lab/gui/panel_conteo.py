@@ -53,7 +53,6 @@ class PanelConteo(QWidget):
         self.metricas.setWordWrap(True)
         lay = QVBoxLayout(self)
         for widgets in ((self.puerto, self.conexion, self.modelo, self.motor, self.envio, self.abrir, self.revisar),
-        for widgets in ((self.puerto, self.conexion, self.modelo, self.envio, self.abrir, self.revisar),
                         (self.nombre, self.indice, self.analizar, self.reproducir)):
             fila = QHBoxLayout()
             for w in widgets:
@@ -190,7 +189,6 @@ class PanelConteo(QWidget):
             placa_ms = (r["preprocesado_us"] + us + r["postproceso_us"]) / 1000
             motor = {"tflm-esp-nn": "C++ (TFLM + ESP-NN)", "rust-equivalente": "Rust equivalente",
                      "rust-optimizado": "Rust optimizado"}.get(r["motor"], r["motor"])
-            motor = {"tflm-esp-nn": "C++ (TFLM + ESP-NN)", "rust-optimizado": "Rust optimizado"}.get(r["motor"], r["motor"])
             envio = {"reducido": "reducido en PC", "completo": "cuadro completo"}.get(r.get("modo_envio"), "cuadro completo")
             self.metricas.setText(f"Personas: {r['personas']}   ·   {motor} · {r['modelo']}   ·   "
                                   f"Inferencia: {us/1000:.2f} ms ({fps} FPS)   ·   "
@@ -218,7 +216,6 @@ class PanelConteo(QWidget):
         self._controles()
         lanzar(self.detector.medir, lambda r: self._recibido(rgb, r), self._error, rgb, indice,
                self.modelo.currentText(), self.envio.currentData(), self.motor.currentText())
-               self.modelo.currentText(), self.envio.currentData())
 
     def _recibido(self, rgb, r):
         try:
