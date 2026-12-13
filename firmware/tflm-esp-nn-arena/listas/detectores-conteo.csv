@@ -1,0 +1,3 @@
+nombre,modelo,entrada,salida,lote
+swift-yolo-person-192,lab:upstream/sscma-person-swift-yolo/person_detection_int8.tflite,results/fases/fase1/detector-personas/fixtures-conteo-usb/swift-yolo-person-192/entrada.bin,results/fases/fase1/detector-personas/fixtures-conteo-usb/swift-yolo-person-192/salida.bin,
+tinyengine-detection,lab:upstream/tinyengine/assets/detection.tflite,results/fases/fase1/detector-personas/fixtures-conteo-usb/tinyengine-detection/entrada.bin,results/fases/fase1/detector-personas/fixtures-conteo-usb/tinyengine-detection/salida.bin,
