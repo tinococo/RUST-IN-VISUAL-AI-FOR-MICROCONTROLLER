@@ -15,7 +15,7 @@ Este documento cierra la Fase I con una matriz de todas las arquitecturas medida
 | 3 | Nano-U o wv-benx13 | **wv-benx13**: es la plaza 3 con los pesos del usuario (§4.2) |
 
 - **Avance entre fases.** El usuario autoriza avanzar a las fases II y III de forma consecutiva cuando se cumplan los criterios de aceptación de cada una.
-- **Fase I.** Queda **CERRADA** para las tres familias elegidas (ColabNAS, Wake Vision y la de wv-benx13), a la espera de integrar dos PR: el #84 (exactitud con `BUILTIN_REF` de ColabNAS y wv-*; 3chan) y el #86 (modelo ciego de los operadores no convolucionales). El cierre de ColabNAS y wv-* **depende de la integración del PR #84**; sin ella no se da por cerrado.
+- **Fase I.** Queda **CERRADA** para las tres familias elegidas (ColabNAS, Wake Vision y la de wv-benx13), con dos PR ya integrados: el #84 (exactitud con `BUILTIN_REF` de ColabNAS y wv-*; 3chan) y el #86 (modelo ciego de los operadores no convolucionales). El cierre de ColabNAS y wv-* **depende de la integración del PR #84**; sin ella no se da por cerrado.
 - **Investigaciones secundarias.** Quedan **no prioritarias, cerradas por orden del usuario del 2026-12-07**, sin prolongarlas. No se hicieron: H2h del PR #73, el mecanismo de P2 del PR #81, el ADD de EtinyNet y la recalibración del modelo de `1x1_fallback` (§9).
 - **Alcance.** Esta decisión no modifica ningún modelo, runtime ni kernel, y no integra nada en `main`. El reparto de kernels de §6 sigue siendo tentativo hasta que el equipo lo confirme.
 
@@ -382,8 +382,8 @@ Dimensiones: arquitectura, matemática, algoritmos, operadores, kernels, runtime
 | Familia | Estado | Dimensiones cerradas / pendientes | Motivo o desbloqueo |
 |---|---|---|---|
 | Nano-U (1chan; placa de 3chan) | **CERRADA** | 11/12; el ensamblador es parcial (no se desensambló el `.S` de MAX_POOL) | Botanic Garden bloqueado (sin licencia ni partición): lo desbloquea una decisión del equipo sobre el dataset |
-| ColabNAS (3chan) | **CERRADA al integrarse el PR #84** | Todas, con placa; la exactitud es de host, y la de `BUILTIN_REF` está publicada en el PR #84 (`096f4b7`), sin integrar | Depende de la integración del PR #84 |
-| Wake Vision wv-* (3chan) | **CERRADA al integrarse el PR #84** | Ídem; wv-apighetti no es contrastable (falta el `.h5` de uNAS) | Depende de la integración del PR #84 |
+| ColabNAS (3chan) | **CERRADA (PR #84 integrado)** | Todas, con placa; la exactitud es de host, y la de `BUILTIN_REF` está publicada en el PR #84 (`096f4b7`), sin integrar | Depende de la integración del PR #84 |
+| Wake Vision wv-* (3chan) | **CERRADA (PR #84 integrado)** | Ídem; wv-apighetti no es contrastable (falta el `.h5` de uNAS) | Integrado en el PR #84 |
 | MobileNetV2: mobilenetv2-wv (3chan) | **CERRADA** | — | — |
 | MobileNetV2: mbv2-w035-r144 (3chan) | **BLOQUEADA**, solo la exactitud | El resto, cerrado en placa | Sin acceso a ImageNet (decisión del usuario) |
 | MobileNetV1, person-detect (3chan) | CERRADA como control | Fallo numérico del control de host registrado, sin tocar la tolerancia (en el registro de PLAN.md figura como [~] por ese fallo) | — |
@@ -429,7 +429,7 @@ Se contrastó cada cifra de la matriz de potencial de PLAN.md (rama `gestion/ord
 | Nano-U: «el README de los autores da 581 ms, sin controlar» | PR #81 (`75c3453`): 579 ms (A) y 548 ms (B) medidos en placa | Sustituir por la medición |
 | MCUNet: «in0 54,3»; MicroNets: «vww2 52,9»; MobileNet: «person_detect 34,8» | Coinciden con la base de F2 (`f2/resumen.csv`: 54,31; 52,93 y 34,77 ms). La §6.4 del PR #68, con otro binario, da 54,31; 52,94 y 34,86 | Citar la base de F2 como fuente. person_detect redondea a 34,8 desde 34,77, no desde 34,86 |
 | Falta ProxylessNAS; MCUNet in2-in4 y vww2 sin cifras | PR #78 | Añadidas en §2.1 |
-| Registro: «MicroNets: faltan vww3 y vww4», «MCUNet: falta el resto de variantes», «F2 restante: PR #73 en revisión» | PR #78 y #73, integrados | Desactualizado |
+| Registro: «MicroNets: faltan vww3 y vww4», «MCUNet: falta el resto de variantes», «F2 restante: PR #73, integrado» | PR #78 y #73, integrados | Desactualizado |
 | «EtinyNet (2022)» | El paper #12 del corpus es de 2023 (`verificacion.csv`). La fecha de 2022 del EtinyNet original no está verificada en el repositorio | Precisar la fuente del año |
 | fase1-3chan.md: «wv-cezar no cabe en la arena de 245 760 B» | Esa es la arena del firmware del PR #68. Con el del PR #78 el límite es 254 448 B (PLAN.md lo dice bien) | Aclarar el firmware |
 

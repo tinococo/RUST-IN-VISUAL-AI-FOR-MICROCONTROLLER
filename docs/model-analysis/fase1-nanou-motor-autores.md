@@ -21,8 +21,8 @@
 
 Se reutiliza, sin repetirlo:
 
-- PR #80 (`fase1-nanou.md`, sin integrar): la arquitectura de Nano-U, la exactitud en TinyAgri con `BUILTIN_REF`, el origen del doble redondeo, la diferencia entre `BUILTIN_REF` y el resolvedor por defecto, las 181 entradas INT8 de TinyAgri y sus salidas de referencia.
-- PR #79 (3chan, `e43f226` y `56868ce`, sin integrar): la latencia de TFLM + ESP-NN (106,09 ms, 25,46 M ciclos) y los ciclos por capa y por ruta de ESP-NN.
+- PR #80 (`fase1-nanou.md`, integrado): la arquitectura de Nano-U, la exactitud en TinyAgri con `BUILTIN_REF`, el origen del doble redondeo, la diferencia entre `BUILTIN_REF` y el resolvedor por defecto, las 181 entradas INT8 de TinyAgri y sus salidas de referencia.
+- PR #79 (3chan, `e43f226` y `56868ce`, integrado): la latencia de TFLM + ESP-NN (106,09 ms, 25,46 M ciclos) y los ciclos por capa y por ruta de ESP-NN.
 - PR #61 (despacho de ESP-NN por capa) y PR #77 (`1x1_fallback`): las rutas de ESP-NN que se nombran en la §5.
 
 Es nuevo en este documento:
@@ -157,7 +157,7 @@ Lectura por capa (`instrucciones-por-paso-imagen-0.csv`, columna `instr_motor_po
     - 15x20x16: 99,7 instrucciones/MAC, unas 40 veces los ciclos de `dw_kxk`;
     - 30x40x8: 68,4 instrucciones/MAC, unas 11,6 veces los de `dw_s16_3x3`.
 - **Paso 1** (DW 60x80x3 en línea): 41,66 instrucciones/MAC con la imagen 0 (41,75 con la entrada a cero) frente a 28,5 ciclos/MAC de `dw_s8_opt`.
-- **Coste de las rutas DW de ESP-NN** (sin integrar; PR #82 de 3chan, que no se repite aquí). Un modelo ciego, contrastado en la placa, explica 64 de 77 capas dentro de su intervalo:
+- **Coste de las rutas DW de ESP-NN** (PR #82 de 3chan, integrado; no se repite aquí). Un modelo ciego, contrastado en la placa, explica 64 de 77 capas dentro de su intervalo:
     - `dw_s8_opt`: unos 28,5 ciclos/MAC (4/4 capas). Son 9 instrucciones por MAC más una recuantización en línea de 83 instrucciones por salida.
     - `dw_s16_chpad`: de 4,8 a 15 ciclos/MAC (19/21 capas).
 

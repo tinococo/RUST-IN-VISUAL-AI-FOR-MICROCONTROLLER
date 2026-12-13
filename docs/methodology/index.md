@@ -12,27 +12,27 @@ Flujo propuesto: definir la tarea y el split del dataset; elegir baselines compa
 
 Registra la revisión de la placa, clock, compilador, dependencias, flags de optimización, ejecuciones de warm-up, tamaño de muestra y repetibilidad. Los cambios de modelo, runtime o precisión deben identificarse como posibles factores de confusión; no debe atribuirse únicamente al lenguaje el efecto de cambios combinados.
 
-## Orden de investigación: Fases I a III (orden del usuario del 2026-12-06)
+## Orden de investigación: Fases I a III
 
-La investigación sigue tres fases en orden. Una fase no empieza hasta que termina la anterior y el equipo la aprueba. El estado y los responsables están en el [plan de actividades](../gestion/PLAN.md).
+La investigación sigue tres fases en orden. Una fase no empieza hasta que termina la anterior y el equipo la aprueba. El estado al 2026-12-12 y los responsables están en el [plan de actividades](../gestion/PLAN.md) y en el [estado de las Fases II y III](../fase2/estado-fase2-fase3.md).
 
-1. **Fase I: ingeniería inversa completa** de las arquitecturas relevantes de los 20 papers seleccionados (1chan).
-    - **Alcance:** reconstrucción arquitectónica, matemática, algorítmica, computacional, de memoria y experimental.
-    - **Objeto de estudio:** los modelos originales, sus operadores, kernels, runtimes y ensamblador, y su comportamiento físico en el ESP32-S3.
-    - **Sin duplicar:** las operaciones compartidas entre arquitecturas se analizan una sola vez y se reutilizan.
-    - **Registro:** cada investigación consta como completa, parcial, pendiente o bloqueada.
-    - **Sin optimizar:** en esta fase no se modifica ni se optimiza ninguna arquitectura.
-2. **Fase II: implementación y optimización en Rust** (1chan), tras concluir la Fase I y con la aprobación del equipo.
-    - Primero se implementa en Rust el equivalente de cada modelo candidato.
-    - Después se aplican optimizaciones fundamentadas en los resultados de la Fase I.
-    - Las implementaciones originales se conservan como referencia.
-3. **Fase III: validación en NEUROYAMS LAB**, el entorno oficial de validación (3chan: infraestructura, integración de motores, compatibilidad y herramientas).
-    - **Qué se valida:**
-        - la funcionalidad, la compatibilidad y el procesamiento de imágenes;
-        - la equivalencia numérica y la exactitud;
-        - la latencia, los ciclos del procesador, la memoria y el rendimiento;
-        - el consumo energético, solo con instrumentación adecuada.
-    - **Condiciones:** las versiones originales y las optimizadas se comparan en las mismas condiciones experimentales.
+| Fase | Contenido | Estado al 2026-12-12 | Resultados |
+|---|---|---|---|
+| I. Ingeniería inversa | Arquitecturas de los 20 papers: arquitectura, matemática, operadores, kernels, runtime, memoria, cuantización y medición física en el ESP32-S3 | **Cerrada.** Matriz comparativa y propuesta de tres modelos (PR #83) | [Matriz comparativa](../model-analysis/fase1-matriz-comparativa.md) y `results/fases/fase1/` |
+| II. Implementación en Rust | Versión **equivalente** (bit a bit igual a TFLite) y **optimizada** de tres clasificadores de persona: colabnas-k2-c3, wv-anas-benalla y wv-benx13 | **Completada** (PR #88): equivalencia verificada en el PC y en la placa; optimizada en su versión v2 | [Estado de II y III](../fase2/estado-fase2-fase3.md) y `results/fases/fase2/` |
+| III. Validación en NEUROYAMS LAB | Comparación en la placa de C/C++ (TFLM + ESP-NN), Rust equivalente y Rust optimizado; carrera en vivo en la aplicación | **Completada** para los tres clasificadores (PR #88). Aplicación rediseñada (PR #89) | `results/fases/fase3/` y `results/laboratorio/neuroyams-lab/` |
+| Ampliación: contar personas | Detectores para contar personas en video (Swift-YOLO 192 y tinyengine-detection) | **Fase I de selección y medición en host y placa.** Fases II y III pendientes | [Detector para contar personas](../model-analysis/detector-personas.md) |
+
+Los roles se repartieron así:
+
+- **1chan:** Fases I, II y III de los modelos del proyecto, y el análisis de los detectores.
+- **3chan:** infraestructura de NEUROYAMS LAB, exactitud sobre Wake Vision, familias de ColabNAS y Wake Vision, y medición de Nano-U en la placa.
+
+Las gráficas de los resultados están en [`results/graficas-matlab/`](../../results/graficas-matlab/), con el script que las genera. Cada figura se rehace a partir de los CSV de `results/`.
+
+**Origen de los datos.** Los clasificadores se evalúan con imágenes de Wake Vision (500 en la placa y 55 762 en el PC). La carrera en el laboratorio usa las imágenes de prueba de TFLM. El conteo de personas usa videos de MOT17. Todavía no hay resultados con las capturas de nuestra propia cámara ni con el video del puente: están pendientes.
+
+**Comparación con YOLO.** Solo hay medición propia de Swift-YOLO 192 (una familia YOLO), comparado con tinyengine-detection, en conteo y tiempo. Otros YOLO (ESP-DL yolo11n, YOLO-Fastest, PicoDet) tienen cifras publicadas por terceros, que se citan como tales y no se comparan en igualdad de condiciones. TinyissimoYOLO no tiene pesos entrenados y solo se analizó en el PC.
 
 **Tres implementaciones, siempre distinguidas:**
 

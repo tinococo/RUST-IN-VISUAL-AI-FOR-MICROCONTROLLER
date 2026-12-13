@@ -4,10 +4,10 @@ El repositorio ya contiene experimentos con datasets y distingue esos usos de lo
 
 ## Uso documentado
 
-- **Wake Vision:** evaluación de modelos de presencia de personas en el split test, con su alcance, exclusiones y hashes documentados.
-- **TinyAgri:** evaluación de Nano-U en host y ESP32-S3 sobre 181 pares del split test.
-- **BloodMNIST:** prueba de ingeniería del prototipo con train, validation y ocho fixtures; el split test no se usó.
-- **MOT17:** descargado localmente; evaluación de detectores y conteo pendiente.
+- **Wake Vision:** https://huggingface.co/datasets/Harvard-Edge/Wake-Vision evaluación de modelos de presencia de personas en el split test, con su alcance, exclusiones y hashes documentados.
+- **TinyAgri:** https://huggingface.co/datasets/federico-pizz/TinyAgri evaluación de Nano-U en host y ESP32-S3 sobre 181 pares del split test.
+- **BloodMNIST:** https://medmnist.com/v2  prueba de ingeniería del prototipo con train, validation y ocho fixtures; el split test no se usó.
+- **MOT17:** video descargado localmente; evaluación de detectores y conteo pendiente.
 
 COCO val2017, Visual Wake Words, CIFAR-10, PASCAL VOC y Peripheral Blood Cell siguen como candidatos sin uso experimental local confirmado. Las cifras publicadas en artículos no representan mediciones propias.
 

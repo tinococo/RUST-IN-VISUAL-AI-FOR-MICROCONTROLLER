@@ -31,7 +31,7 @@ NEUROYAMS tiene tres fases y termina en la tercera (orden científico de `AGENTS
 
 ## 2. Fase II: qué se construyó
 
-Todo está en dos ramas, sin integrar en `main` (integrar lo decide el usuario):
+Todo está en dos ramas, integrado en `main` (integrar lo decide el usuario):
 
 - `implementacion/fase2-rust-modelos`: la versión equivalente y la integración en el LAB;
 - `implementacion/fase2-optimizada`: la versión optimizada. Contiene también toda la equivalente.
@@ -145,7 +145,7 @@ Se necesitan dos arranques para comprobar que no hay efectos de un solo arranque
 2. Reinicio por software (`espflash board-info`) y **arranque 2**.
 3. Informe de la Fase III, con los SVG y el contraste con la predicción.
 4. Restauración de la imagen del LAB, verificada por SHA.
-5. Integración de la rama optimizada en la de la Fase II y **un PR** con todo (Fases II y III), **sin integrarlo en `main`**: eso es decisión del usuario. Comentario final en el Issue #87.
+5. Integración de la rama optimizada en la de la Fase II y **un PR** con todo (Fases II y III), integrado en `main` (PR #88) tras la decisión del usuario. Comentario final en el Issue #87.
 6. Si algo falla (la placa se cuelga o aparece alguna discrepancia de bytes), **no se ajusta nada**: se documenta como resultado y se investiga la causa.
 
 ## 5. Lo que necesitaré del usuario por la mañana
