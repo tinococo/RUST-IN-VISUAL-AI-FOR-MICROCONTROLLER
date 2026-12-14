@@ -3,7 +3,8 @@
 Como el 1×1 con ACCX de ESP-NN: por canal de salida, sus `nv` vectores de pesos se cargan una vez en q0..q(nv−1) y
 sus parámetros de recuantización en registros escalares (SAR fijado una vez); después se recorren las posiciones
 de entrada, contiguas en NHWC. Cada posición lee su ventana no alineada con `ee.ld.128.usar.ip` + `ee.src.q`
-alternando q6 y q7 (un bloque más que vectores), suma en ACCX y recuantiza.
+alternando q6 y q7 (un bloque más que vectores), suma en ACCX y recuantiza. El bucle va en tubería: la MAC de una
+posición se intercala con la recuantización de la anterior.
 
 Variantes por `nv` (1-6) y activación: «relu» (todos los canales con lo >= zp y hi = 127, sin corrección de signo,
 Lema R2, recorte con max + clamps 7) y «plena» (act = (−128, 127), con la corrección y `clamps 7`). El resto de casos no pasa por
@@ -21,18 +22,39 @@ def macs(nv):
         a, b = b, a
     return L
 
-def cuerpo(nv, modo):
-    pesos = [f"ee.vld.128.ip q{s}, {{w}}, 16" for s in range(nv)]
+def recuant(modo):
+    """Recuantización de {t} y escritura en {o} (instrucciones escalares, en orden de dependencia)."""
     if modo == "relu":
-        redondeo = ["add {t}, {t}, {rt}"]
-        recorte = ["max {t}, {t}, {lo}", "clamps {t}, {t}, 7"]
+        r = ["addx4 {t}, {t}, {b4}", "mulsh {t}, {t}, {mu}", "add {t}, {t}, {rt}", "sra {t}, {t}",
+             "max {t}, {t}, {lo}", "clamps {t}, {t}, 7"]
     else:
-        redondeo = ["addi {w}, {t}, 1", "srai {w}, {w}, 31", "add {t}, {t}, {rt}", "addx2 {t}, {w}, {t}"]
-        recorte = ["clamps {t}, {t}, 7"]
-    L = pesos + ["ssr {p}", "2:", "ee.zero.accx", "mov {p}, {px}"] + macs(nv) + [
-        "rur.accx_0 {t}", "add {px}, {px}, {cin}", "addx4 {t}, {t}, {b4}", "mulsh {t}, {t}, {mu}"] + redondeo + [
-        "sra {t}, {t}"] + recorte + ["s8i {t}, {o}, 0", "add {o}, {o}, {cout}", "addi {n}, {n}, -1", "bnez {n}, 2b"]
-    return L
+        r = ["addx4 {t}, {t}, {b4}", "mulsh {t}, {t}, {mu}", "addi {w}, {t}, 1", "srai {w}, {w}, 31",
+             "add {t}, {t}, {rt}", "addx2 {t}, {w}, {t}", "sra {t}, {t}", "clamps {t}, {t}, 7"]
+    return r + ["s8i {t}, {o}, 0", "add {o}, {o}, {cout}"]
+
+
+def entrelazar(a, b):
+    out = []
+    for i in range(max(len(a), len(b))):
+        if i < len(a):
+            out.append(a[i])
+        if i < len(b):
+            out.append(b[i])
+    return out
+
+
+def cuerpo(nv, modo):
+    """En tubería: la vuelta k hace la MAC de la posición k y, intercalada, la recuantización de la k−1, así ninguna
+    instrucción espera al resultado de la anterior. La primera posición va antes del bucle (solo MAC) y la última
+    recuantización después."""
+    pesos = [f"ee.vld.128.ip q{s}, {{w}}, 16" for s in range(nv)]
+    mac = ["ee.zero.accx", "mov {p}, {px}"] + macs(nv)
+    cierre = ["add {px}, {px}, {cin}", "rur.accx_0 {t}"]
+    return (pesos + ["ssr {p}"] + mac + cierre + ["addi {n}, {n}, -1", "beqz {n}, 4f", "2:"]
+            + ["ee.zero.accx", "mov {p}, {px}"] + entrelazar(macs(nv), recuant(modo))
+            + ["add {px}, {px}, {cin}", "addi {n}, {n}, -1", "rur.accx_0 {t}", "bnez {n}, 2b", "4:"]
+            + recuant(modo))
+
 
 def bloque(nv, modo):
     lineas = "\n".join(f'                "{l}",' for l in cuerpo(nv, modo))
@@ -61,7 +83,8 @@ CABECERA = '''//! v5: CONV_2D 1×1 (paso 1, sin relleno) **por canal de salida**
 //! los pesos y los cuatro parámetros de recuantización. Aquí el orden es el contrario: por canal de salida, sus `nv`
 //! vectores de pesos se cargan una vez en q0..q(nv−1), sus parámetros en registros y SAR una vez; después se recorren
 //! las posiciones de entrada, contiguas en NHWC. Cada posición lee su ventana no alineada con
-//! `ee.ld.128.usar.ip` + `ee.src.q` (q6 y q7 alternados), suma en ACCX y recuantiza en registros.
+//! `ee.ld.128.usar.ip` + `ee.src.q` (q6 y q7 alternados), suma en ACCX y recuantiza en registros, en tubería: la
+//! MAC de una posición se intercala con la recuantización de la anterior.
 //!
 //! La suma y la recuantización son las de [`super::conv_accx`] (mismos pesos empaquetados, sesgo plegado y Lema 3),
 //! así que el resultado es bit a bit el mismo. Variantes: con ReLU (`lo >= zp` en todos los canales, sin corrección
