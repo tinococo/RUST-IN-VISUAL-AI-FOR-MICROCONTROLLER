@@ -7,17 +7,18 @@
 //!   32 bits si `C mod 4 = 0`.
 //! - **MAC:** por píxel y bloque de 16 canales, [`MacAnillo::bloque`] acumula las `kh·kw` tomas en QACC
 //!   (`ee.vmulas.s8.qacc.ld.xp` + `ee.vld.128.ip`, 2 instrucciones por toma) y vuelca QACC.
-//! - **Epílogo (v3):** por bloque de 16 canales, teselas de hasta [`TESELA`] píxeles. Cada píxel se desempaqueta
+//! - **Epílogo (v3, intercalado en la v4):** por bloque de 16 canales, teselas de hasta [`TESELA`] píxeles. Cada píxel se desempaqueta
 //!   (20 bits, cargas de palabra, [`desempaquetar_palabras`]) en la tesela, y la tesela se recuantiza canal a canal
 //!   ([`super::aritmetica::recuantizar_tesela`]): parámetros en registros y, con ReLU, sin la corrección de signo
-//!   (Lema R2). En la v2 era un bucle de 21 instrucciones por salida que recargaba los parámetros.
+//!   (Lema R2). En la v2 era un bucle de 21 instrucciones por salida que recargaba los parámetros. En la v4 el bucle
+//!   de píxeles lleva dos salidas intercaladas para no esperar a la carga ni a `mulsh`.
 //!
 //! **Equivalencia con `referencia::depthwise`.** Sesgo plegado y relleno virtual como en la v1 y en
 //! [`super::conv_accx`]. Los carriles de relleno de canal tienen peso 0. Con `kh·kw <= 31` tomas,
 //! `|suma parcial| <= 31·2^14 < 2^19`, así que ningún carril sale de 20 bits (la cota de la v1 y de
 //! `ESP_NN_DW_S8_KXK_MAX_TAPS`). La recuantización es el Lema 3 de la Fase I.
 
-use super::aritmetica::{ParamAccx, TESELA, recuantizar_tesela};
+use super::aritmetica::{ParamAccx, TESELA, recuantizar_tesela, recuantizar_tesela_v3};
 use super::carriles::{Modelo, Volcado, empaquetar};
 use crate::Forma;
 
@@ -255,9 +256,33 @@ fn cargar_fila(dst: &mut [i8], e: &[i8], iy: isize, fe: Forma, pl: usize, wp: us
     }
 }
 
+/// Etapas de [`dw_anillo_etapas`] (máscara de bits), para medir en la placa cada parte del kernel por separado
+/// ([`super::perfil_dw`]). Solo [`etapas::TODO`] y [`etapas::TODO_V3`] calculan la salida.
+pub mod etapas {
+    /// Copia de filas al anillo.
+    pub const FILAS: u8 = 1;
+    /// MAC de las tomas en QACC y volcado.
+    pub const MAC: u8 = 2;
+    /// Desempaquetado de los 16 carriles de 20 bits en la tesela.
+    pub const DESEMP: u8 = 4;
+    /// Recuantización de la tesela (v4, salidas intercaladas).
+    pub const RECUANT: u8 = 8;
+    /// Recuantización de la tesela de la v3 (sin intercalar), solo para comparar.
+    pub const RECUANT_V3: u8 = 16;
+    pub const TODO: u8 = FILAS | MAC | DESEMP | RECUANT;
+    pub const TODO_V3: u8 = FILAS | MAC | DESEMP | RECUANT_V3;
+}
+
 /// DEPTHWISE con anillo (batch 1, multiplicador 1, dilatación 1, `kh·kw <= 31`, `kh <= 8`).
 /// Escribe todos los elementos de `s`.
 pub fn dw_anillo<C: MacAnillo>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs: Forma, s: &mut [i8], scratch: &mut [i8]) {
+    dw_anillo_etapas::<C, { etapas::TODO }>(c, p, fe, e, fs, s, scratch)
+}
+
+/// [`dw_anillo`] con solo las etapas de `E` ([`etapas`]); el resto del recorrido (bucles, punteros del anillo) es
+/// el mismo. Con `E = TODO` es el kernel; las demás máscaras sirven para medir.
+pub fn dw_anillo_etapas<C: MacAnillo, const E: u8>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs: Forma,
+                                                   s: &mut [i8], scratch: &mut [i8]) {
     assert!(fe.n == 1 && fs.n == 1 && fe.c == fs.c);
     let (kh, kw) = (p.kernel.0 as usize, p.kernel.1 as usize);
     assert!(kh >= 1 && kh <= KH_MAX && kh * kw <= 31);
@@ -284,6 +309,9 @@ pub fn dw_anillo<C: MacAnillo>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs:
         let rp0 = oy * sh;
         for rp in cargadas.max(rp0)..rp0 + kh {
             let ranura = rp % kh;
+            if E & etapas::FILAS == 0 {
+                continue;
+            }
             cargar_fila(&mut anillo[ranura * fila..(ranura + 1) * fila], e, rp as isize - pt as isize, fe, pl, wp, c16,
                         relleno, palabras);
         }
@@ -301,11 +329,24 @@ pub fn dw_anillo<C: MacAnillo>(c: &mut C, p: &DwAnillo, fe: Forma, e: &[i8], fs:
             while ox0 < wo {
                 let np = (wo - ox0).min(TESELA);
                 for t in 0..np {
-                    c.bloque(an, &dirs, kh, (ox0 + t) * sw * c16 + 16 * b, c16, kw, wb, &mut v);
-                    desempaquetar_palabras(&v, &mut tesela[t]);
+                    if E & etapas::MAC != 0 {
+                        c.bloque(an, &dirs, kh, (ox0 + t) * sw * c16 + 16 * b, c16, kw, wb, &mut v);
+                    }
+                    if E & etapas::DESEMP != 0 {
+                        desempaquetar_palabras(&v, &mut tesela[t]);
+                    }
                 }
-                recuantizar_tesela(&tesela[..np], &p.params[16 * b..16 * b + n_real], p.act, s,
-                                   (oy * wo + ox0) * ch + 16 * b, ch);
+                let (pr, ini) = (&p.params[16 * b..16 * b + n_real], (oy * wo + ox0) * ch + 16 * b);
+                if E & etapas::RECUANT != 0 {
+                    recuantizar_tesela(&tesela[..np], pr, p.act, s, ini, ch);
+                }
+                if E & etapas::RECUANT_V3 != 0 {
+                    recuantizar_tesela_v3(&tesela[..np], pr, p.act, s, ini, ch);
+                }
+                if E & (etapas::RECUANT | etapas::RECUANT_V3) == 0 {
+                    // Al medir sin recuantizar, que el compilador no quite el desempaquetado.
+                    core::hint::black_box(&mut tesela);
+                }
                 ox0 += np;
             }
         }
