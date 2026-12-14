@@ -114,6 +114,7 @@ nav:
       - Inferencia física con TFLM y ESP-NN: lab/tflm-esp32s3.md
       - Validación en placa de los modelos de prioridad A: lab/validacion-modelos-a.md
       - Nueva imagen de referencia con los tres motores (B3-v2): lab/validacion-lab-b3v2.md
+      - Imagen de referencia con el Rust optimizado v5 (B3-v5): lab/validacion-lab-b3v5.md
       - Causa del fallo USB: lab/causa-fallo-usb.md
   - Recursos:
       - Hardware: hardware.md

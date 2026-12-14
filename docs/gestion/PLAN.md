@@ -25,6 +25,8 @@ Este orden manda sobre el resto del plan. Ninguna fase empieza antes de que term
 
     La aplicación debe comparar las versiones originales y las optimizadas en las mismas condiciones experimentales. 3chan sigue desarrollando la infraestructura para incorporar progresivamente las arquitecturas y los motores.
 
+    **Estado (2026-12-14):** cerrada para los tres modelos del artículo (`colabnas-k2-c3`, `wv-anas-benalla` y `wv-benx13`) con el Rust optimizado v5, que es bit a bit igual a TFLM y más rápido que TFLM + ESP-NN en los tres. La imagen de referencia del LAB es B3-v5. Detalle en `docs/fase2/estado-fase2-fase3.md` §7.5-§10. La energía sigue fuera de alcance porque no hay instrumentación.
+
 **Responsabilidades:**
 
 - **1chan:** la investigación científica, la ingeniería inversa y, después, la optimización en Rust.

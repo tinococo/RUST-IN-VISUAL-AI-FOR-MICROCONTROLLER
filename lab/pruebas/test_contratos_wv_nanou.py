@@ -54,7 +54,7 @@ def test_validacion_separa_medicion_lab_y_semantica(reg, id_):
     assert "tflm-esp-nn-arena" in v["numerica"]["firmware"]
     assert v["numerica"]["f1"]["identicos"] == v["numerica"]["f1"]["validos"] > 0
     if id_ in VALIDADOS_LAB:
-        # Validados con el firmware del LAB B3-v2 (PR #88): los tres motores y su evidencia.
+        # Validados con el firmware del LAB B3-v2 (PR #88) y revalidados con B3-v5 (2026-12-14): los tres motores y su evidencia.
         assert v["lab"]["estado"] == "validado"
         assert v["lab"]["motores_validados"] == ["tflm-esp-nn", "rust-equivalente", "rust-optimizado"]
         assert len(v["lab"]["imagen_referencia_sha256"]) == 64

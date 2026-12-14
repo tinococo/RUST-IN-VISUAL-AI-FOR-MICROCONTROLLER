@@ -72,18 +72,19 @@
     "lab": {
       "estado": "validado",
       "por": "1chan",
-      "fecha": "2026-12-09",
+      "fecha": "2026-12-14",
       "pr": 88,
-      "firmware": "neuroyams-lab-fw-idf 0.2.0, build B3-v2 (commit 8c9bdd79), con los motores tflm-esp-nn, rust-equivalente y rust-optimizado 2.0.0",
-      "imagen_referencia_sha256": "e27b6bd24290b574b41281218479b3a5e9e13b5f1e80b63ab0eb0ca83532fb5c",
+      "firmware": "neuroyams-lab-fw-idf 0.2.0, build B3-v5 (identidad e8a84f08cd86-dirty; firmware/ igual a main tras el PR #107), con los motores tflm-esp-nn, rust-equivalente y rust-optimizado v5",
+      "imagen_referencia_sha256": "82436cf0f978c605e126b320c1e82ce7247e2cc64efc49e848c9ef1b6ef28939",
       "motores_validados": [
         "tflm-esp-nn",
         "rust-equivalente",
         "rust-optimizado"
       ],
-      "numerica": "Fase III a través del protocolo y del cliente del LAB: 32 sintéticas + 500 de Wake Vision por motor, en dos arranques; 0 bytes distintos frente a BUILTIN_REF y entre motores (results/fases/fase3/2026-12-09/ y results/fases/fase3/2026-12-09-v2/). Top-1 sobre las 500: 417/500 (83,4 %), idéntico en los tres motores",
-      "herramienta_lab": "validacion_modelos --motor <motor> por motor: SHA-256 del modelo coincide; semántica 3 imágenes con dispositivo == host 3/3 en los tres motores (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/modelos-<motor>/). La comprobación numérica de esa herramienta informa 'sin fixture disponible' porque el contrato no declara fixture; la numérica se hizo con el arnés de la Fase III",
-      "regresion": "F4 con la nueva imagen: 576/576 inferencias idénticas (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/f4/); reconexión por RTS correcta (results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/reconexion/)"
+      "numerica": "Fase III a través del protocolo y del cliente del LAB: 32 sintéticas + 500 de Wake Vision por motor, en dos arranques; 0 bytes distintos frente a BUILTIN_REF y entre motores (results/fases/fase3/2026-12-09/, 2026-12-09-v2/ y, con el optimizado v5, 2026-12-14-v5/). Top-1 sobre las 500: 417/500 (83,4 %), idéntico en los tres motores",
+      "herramienta_lab": "validacion_modelos --motor <motor> por motor: SHA-256 del modelo coincide; semántica 3 imágenes con dispositivo == host 3/3 en los tres motores (results/laboratorio/neuroyams-lab/2026-12-14-validacion-lab-b3v5/modelos-<motor>/). La comprobación numérica de esa herramienta informa 'sin fixture disponible' porque el contrato no declara fixture; la numérica se hizo con el arnés de la Fase III",
+      "regresion": "F4 con la nueva imagen: 576/576 inferencias idénticas (results/laboratorio/neuroyams-lab/2026-12-14-validacion-lab-b3v5/f4/); reconexión por RTS correcta 3/3 (results/laboratorio/neuroyams-lab/2026-12-14-validacion-lab-b3v5/reconexion/)",
+      "anterior": "B3-v2 (2026-12-09, PR #88), imagen e27b6bd24290b574b41281218479b3a5e9e13b5f1e80b63ab0eb0ca83532fb5c, evidencia en results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/"
     },
     "semantica": {
       "estado": "parcial",
