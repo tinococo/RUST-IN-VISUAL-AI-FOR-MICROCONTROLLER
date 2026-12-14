@@ -95,6 +95,65 @@ def bloque_alineado(nv, modo):
             ),'''
 
 
+def recuant_t(modo, t):
+    return [l.replace("{t}", t) for l in recuant(modo)]
+
+
+def macs_pares(m):
+    """MAC de una pareja de posiciones con cin = 16·m + 8 (3 vectores alineados para m = 1). q6 trae V0.
+    A: V0..Vm con q0..qm (Vm con peso 0 en los carriles 8-15). B: Vm..V2m con q(m+1)..q(2m+1) (pesos desplazados
+    8 bytes: carriles 0-7 de Vm con peso 0). Devuelve (MAC de A, MAC de B); B deja en q6 el V0 de la pareja
+    siguiente."""
+    a, cur, sig = [], "q6", "q7"
+    for s in range(m):
+        a.append(f"ee.vmulas.s8.accx.ld.ip {sig}, {{p}}, 16, {cur}, q{s}")
+        cur, sig = sig, cur
+    a.append(f"ee.vmulas.s8.accx {cur}, q{m}")
+    b = []
+    for s in range(m):
+        b.append(f"ee.vmulas.s8.accx.ld.ip {sig}, {{p}}, 16, {cur}, q{m + 1 + s}")
+        cur, sig = sig, cur
+    if m == 0:
+        pass
+    # V2m llega con la última carga de B; si m = 0 no hay más.
+    b.append(f"ee.vmulas.s8.accx {cur}, q{2 * m + 1}")
+    b.append("ee.vld.128.ip q6, {p}, 16")
+    return a, b
+
+
+def cuerpo_pares(m, modo):
+    pa_ = [f"ee.vld.128.ip q{s}, {{w}}, 16" for s in range(m + 1)]
+    pb_ = [f"ee.vld.128.ip q{m + 1 + s}, {{wb}}, 16" for s in range(m + 1)]
+    A, B = macs_pares(m)
+    # Antes de A: la V1 de A se carga con el primer vmulas; para m = 1, A tiene 2 instrucciones y B 3.
+    return (pa_ + pb_ + ["ssr {tb}", "ee.vld.128.ip q6, {p}, 16", "ee.zero.accx"] + A
+            + ["rur.accx_0 {ta}", "ee.zero.accx"] + entrelazar(B, recuant_t(modo, "{ta}"))
+            + ["rur.accx_0 {tb}", "addi {n}, {n}, -1", "beqz {n}, 4f", "2:", "ee.zero.accx"]
+            + entrelazar(A, recuant_t(modo, "{tb}")) + ["rur.accx_0 {ta}", "ee.zero.accx"]
+            + entrelazar(B, recuant_t(modo, "{ta}"))
+            + ["addi {n}, {n}, -1", "rur.accx_0 {tb}", "bnez {n}, 2b", "4:"] + recuant_t(modo, "{tb}"))
+
+
+def bloque_pares(m, modo):
+    lineas = "\n".join(f'                "{l}",' for l in cuerpo_pares(m, modo))
+    extra = ("                lo = in(reg) lo,\n" if modo == "relu" else "")
+    return f'''            ({m}, {"true" if modo == "relu" else "false"}) => core::arch::asm!(
+{lineas}
+                w = inout(reg) w => _,
+                wb = inout(reg) wb.0.as_ptr() => _,
+                p = inout(reg) e => _,
+                o = inout(reg) o => _,
+                n = inout(reg) n => _,
+                cout = in(reg) cout,
+                b4 = in(reg) q[0],
+                mu = in(reg) q[1],
+                rt = in(reg) q[2],
+                tb = inout(reg) q[3] => _,
+{extra}                ta = out(reg) _,
+                options(nostack),
+            ),'''
+
+
 def bloque(nv, modo):
     lineas = "\n".join(f'                "{l}",' for l in cuerpo(nv, modo))
     extra = ("                lo = in(reg) lo,\n" if modo == "relu" else "")
@@ -202,6 +261,48 @@ pub unsafe fn conv1x1_canales_alineado(e: *const i8, npos: usize, nv: usize, pes
     }
 }
 
+/// Pesos de la posición B de una pareja: 8 ceros y los `cin` pesos del canal, alineados a 16.
+#[repr(C, align(16))]
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+struct PesosB([i8; 48]);
+
+/// Parejas de posiciones con `cin = 16·m + 8` (m = 1 o 2) y la entrada alineada a 16 al comienzo de cada pareja: dos
+/// posiciones ocupan `2m + 1` vectores alineados. La A multiplica V0..Vm por los pesos empaquetados (los carriles
+/// 8-15 de Vm tienen peso 0); la B multiplica Vm..V2m por los mismos pesos desplazados 8 bytes (`[0 × 8, w]`, que
+/// se preparan una vez por canal de salida). Todo con cargas alineadas fusionadas y en tubería, como
+/// [`conv1x1_canales_alineado`]. Escribe las posiciones `0 .. 2·npares`.
+///
+/// # Safety
+/// `e` alineado a 16 y válido para `2·npares·cin + 16` bytes; `pesos` con `cout·(m+1)·16` bytes alineados a 16; `s`
+/// con `2·npares·cout` bytes; `params` con `cout` elementos.
+#[allow(clippy::too_many_arguments)]
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+pub unsafe fn conv1x1_pares(e: *const i8, npares: usize, cin: usize, pesos: *const i8, params: &[ParamAccx],
+                            act: (i8, i8), relu: bool, s: *mut i8, cout: usize) {
+    let m = cin / 16;
+    debug_assert!(cin % 16 == 8 && (1..=2).contains(&m) && e as usize % 16 == 0 && admite(m + 1, relu, act));
+    let lo = act.0 as i32;
+    if npares == 0 {
+        return;
+    }
+    let mut wb = PesosB([0; 48]);
+    for oc in 0..cout {
+        let q = params[oc];
+        // SAFETY: precondiciones de la función.
+        unsafe {
+            let w = pesos.add(oc * (m + 1) * 16);
+            for j in 0..cin {
+                wb.0[8 + j] = *w.add(j);
+            }
+            let (o, n) = (s.add(oc), npares);
+            match (m, relu) {
+@@PARES@@
+            _ => unreachable!("variante no generada"),
+            }
+        }
+    }
+}
+
 /// Modelo portable de [`conv1x1_canales`] (mismo orden de recorrido) para las pruebas del host.
 #[allow(clippy::too_many_arguments)]
 pub fn conv1x1_canales_modelo(e: &[i8], npos: usize, cin: usize, nv: usize, pesos: &[i8], params: &[ParamAccx],
@@ -229,5 +330,6 @@ if __name__ == "__main__":
         for modo in ("relu", "plena"):
             partes.append(bloque(nv, modo) + "\n")
     al = "".join(bloque_alineado(nv, modo) + "\n" for nv in range(1, 7) for modo in ("relu", "plena"))
-    partes.append(PIE.replace("@@ALINEADO@@\n", al))
+    pr = "".join(bloque_pares(m, modo) + "\n" for m in (1, 2) for modo in ("relu", "plena"))
+    partes.append(PIE.replace("@@ALINEADO@@\n", al).replace("@@PARES@@\n", pr))
     print("".join(partes), end="")
