@@ -1,0 +1,16 @@
+capa,variante,ciclos,salidas,ciclos_por_salida,igual_referencia
+anas-p2-25x25x24-s1,total,443541,15000,29.57,1
+anas-p2-25x25x24-s1,vacio,2341,15000,0.16,1
+anas-p2-25x25x24-s1,filas,21424,15000,1.43,1
+anas-p2-25x25x24-s1,mac,121822,15000,8.12,1
+anas-p2-25x25x24-s1,recuant,301001,15000,20.07,1
+anas-p6-25x25x24-s2,total,134745,4056,33.22,1
+anas-p6-25x25x24-s2,vacio,1177,4056,0.29,1
+anas-p6-25x25x24-s2,filas,19994,4056,4.93,1
+anas-p6-25x25x24-s2,mac,34646,4056,8.54,1
+anas-p6-25x25x24-s2,recuant,81680,4056,20.14,1
+anas-p8-13x13x48-s1,total,221992,8112,27.37,1
+anas-p8-13x13x48-s1,vacio,1567,8112,0.19,1
+anas-p8-13x13x48-s1,filas,12353,8112,1.52,1
+anas-p8-13x13x48-s1,mac,50881,8112,6.27,1
+anas-p8-13x13x48-s1,recuant,160330,8112,19.76,1
