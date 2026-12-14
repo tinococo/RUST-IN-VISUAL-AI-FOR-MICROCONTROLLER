@@ -39,6 +39,13 @@ from .utilidades import lanzar, pixmap
 MODELOS = {"wv-anas-benalla": "WV-Anas-Benalla", "wv-benx13": "WV-Benx13", "colabnas-k2-c3": "ColabNAS-k2-c3"}
 MOTORES = {"comparar": "C++ y Rust lado a lado (ESP32-S3)", "rust-optimizado": "Rust optimizado (ESP32-S3)", "tflm-esp-nn": "C++ TFLM + ESP-NN (ESP32-S3)",
            "rust-equivalente": "Rust equivalente (ESP32-S3)", "pc": "PC, sin placa"}
+
+
+def _dec(x: float, n: int = 2) -> str:
+    """Número con n decimales y coma decimal."""
+    return f"{x:.{n}f}".replace(".", ",")
+
+
 EXT_VIDEO = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".ogv"}
 VERDE, GRIS, AZUL, ROJO = "#1b8a3c", "#4a5560", "#1f5f9e", "#a32020"
 
@@ -446,18 +453,20 @@ class VentanaExpo(QMainWindow):
 
     @staticmethod
     def _txt_ms(lista):
-        return f"la red tarda {np.median(lista):.0f} ms por cuadro en el chip" if lista else ""
+        return f"la red tarda {_dec(float(np.median(lista)))} ms por cuadro en el chip" if lista else ""
 
     @staticmethod
     def _comparacion_txt(c, r) -> str:
+        """Velocidad real medida en el chip: las dos medianas, la diferencia en % y el cociente."""
         if not (c and r):
             return ""
         mc, mr = float(np.median(c)), float(np.median(r))
-        if max(mc, mr) / min(mc, mr) < 1.05:
-            return "C++ y Rust tardaron casi lo mismo"
-        if mr < mc:
-            return f"Rust fue {mc / mr:.1f} veces más rápido que C++"
-        return f"C++ fue {mr / mc:.1f} veces más rápido que Rust"
+        cifras = f"C++ {_dec(mc)} ms · Rust {_dec(mr)} ms"
+        if mc == mr:
+            return f"{cifras} → tardaron lo mismo"
+        rapido, lento, ml, mra = ("Rust", "C++", mc, mr) if mr < mc else ("C++", "Rust", mr, mc)
+        return (f"{cifras} → {rapido} fue {_dec(100 * (ml - mra) / ml, 1)} % más rápido que {lento}"
+                f" ({_dec(ml / mra)}×)")
 
     def _describir(self):
         return f"Modelo {MODELOS[self.aj.modelo]} · {MOTORES[self.aj.motor]}"
