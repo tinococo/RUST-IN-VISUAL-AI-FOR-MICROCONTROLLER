@@ -12,7 +12,7 @@ fn perfil_dw_coincide_con_la_referencia_y_mide_todo() {
     let mut trabajo = vec![0u8; 160 * 1024];
     let mut medidas = Vec::new();
     let igual = perfil_dw::perfilar(&mut Modelo::default(), reloj_falso, &mut trabajo, 1, |m| medidas.push(m));
-    assert_eq!(igual, Some(true), "v4 o v3 distinta de la referencia");
+    assert_eq!(igual, Some(true), "kernel distinto de la referencia");
     assert_eq!(medidas.len(), CAPAS.len() * VARIANTES.len());
     let salidas: Vec<u32> = CAPAS.iter().map(|c| {
         let s = c.lado.div_ceil(c.stride);

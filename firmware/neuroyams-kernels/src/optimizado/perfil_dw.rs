@@ -1,10 +1,10 @@
-//! Medición por etapas del DEPTHWISE con anillo ([`super::dw_anillo`]) en la placa (v4).
+//! Medición por etapas del DEPTHWISE con anillo ([`super::dw_anillo`]) en la placa (desde la v4).
 //!
 //! Para tres formas de las capas DEPTHWISE de WV-Anas-Benalla (5×5, sin activación) ejecuta el kernel completo
-//! (recuantización v4 intercalada y v3) y cada etapa por separado ([`super::dw_anillo::etapas`]): copia de filas,
+//! y cada etapa por separado ([`super::dw_anillo::etapas`]): copia de filas,
 //! MAC + volcado, desempaquetado y recuantización, más el recorrido vacío. Cada medida es el mínimo de
 //! `repeticiones` ejecuciones con el reloj que da el llamador (CCOUNT en la placa). Antes de medir comprueba que la
-//! salida con la v4 y con la v3 es bit a bit la de [`crate::referencia::depthwise`].
+//! salida del kernel es bit a bit la de [`crate::referencia::depthwise`].
 //!
 //! Los datos son aleatorios (semilla fija): el tiempo de estos kernels no depende de los valores.
 
@@ -32,15 +32,12 @@ pub const CAPAS: [CapaDw; 3] = [
 ];
 
 /// Variantes medidas: nombre y máscara de [`etapas`].
-pub const VARIANTES: [(&str, u8); 8] = [
-    ("total-v4", etapas::TODO),
-    ("total-v3", etapas::TODO_V3),
+pub const VARIANTES: [(&str, u8); 5] = [
+    ("total", etapas::TODO),
     ("vacio", 0),
     ("filas", etapas::FILAS),
     ("mac", etapas::MAC),
-    ("mac+desemp", etapas::MAC | etapas::DESEMP),
-    ("recuant-v4", etapas::RECUANT),
-    ("recuant-v3", etapas::RECUANT_V3),
+    ("recuant", etapas::RECUANT),
 ];
 
 /// Una medida: capa, variante, ciclos (mínimo) y salidas de la capa.
@@ -64,21 +61,16 @@ fn ejecutar<C: MacAnillo>(c: &mut C, mascara: u8, p: &DwAnillo, fe: Forma, x: &[
                           sc: &mut [i8]) {
     match mascara {
         etapas::TODO => dw_anillo_etapas::<C, { etapas::TODO }>(c, p, fe, x, fs, s, sc),
-        etapas::TODO_V3 => dw_anillo_etapas::<C, { etapas::TODO_V3 }>(c, p, fe, x, fs, s, sc),
         0 => dw_anillo_etapas::<C, 0>(c, p, fe, x, fs, s, sc),
         etapas::FILAS => dw_anillo_etapas::<C, { etapas::FILAS }>(c, p, fe, x, fs, s, sc),
         etapas::MAC => dw_anillo_etapas::<C, { etapas::MAC }>(c, p, fe, x, fs, s, sc),
-        m if m == etapas::MAC | etapas::DESEMP => {
-            dw_anillo_etapas::<C, { etapas::MAC | etapas::DESEMP }>(c, p, fe, x, fs, s, sc)
-        }
         etapas::RECUANT => dw_anillo_etapas::<C, { etapas::RECUANT }>(c, p, fe, x, fs, s, sc),
-        etapas::RECUANT_V3 => dw_anillo_etapas::<C, { etapas::RECUANT_V3 }>(c, p, fe, x, fs, s, sc),
         _ => unreachable!("máscara sin variante"),
     }
 }
 
-/// Mide las [`VARIANTES`] en las [`CAPAS`] y llama a `informar` con cada medida. Devuelve `Some(true)` si las
-/// salidas v4 y v3 coinciden con la referencia en todas las capas, `None` si `trabajo` no alcanza.
+/// Mide las [`VARIANTES`] en las [`CAPAS`] y llama a `informar` con cada medida. Devuelve `Some(true)` si la
+/// salida coincide con la referencia en todas las capas, `None` si `trabajo` no alcanza.
 pub fn perfilar<C: MacAnillo>(c: &mut C, reloj: fn() -> u32, trabajo: &mut [u8], repeticiones: u32,
                               mut informar: impl FnMut(Medida)) -> Option<bool> {
     let mut rng = Rng(0x0D3A_5EED);
@@ -120,11 +112,9 @@ pub fn perfilar<C: MacAnillo>(c: &mut C, reloj: fn() -> u32, trabajo: &mut [u8],
         let po = DwAnillo { kernel: (k as u8, k as u8), stride: (st as u8, st as u8), pad: (pad as u8, pad as u8),
                             off_entrada: o_x, act, params, pesos: wp };
         let sc = t.i8s(dw_anillo::bytes_scratch(&po, fe, fs), 16)?;
-        for m in [etapas::TODO, etapas::TODO_V3] {
-            so.fill(0x55);
-            ejecutar(c, m, &po, fe, x, fs, so, sc);
-            igual &= so == sr;
-        }
+        so.fill(0x55);
+        ejecutar(c, etapas::TODO, &po, fe, x, fs, so, sc);
+        igual &= so == sr;
         for (nombre, m) in VARIANTES {
             let mut min = u32::MAX;
             for _ in 0..repeticiones.max(1) {
