@@ -97,3 +97,19 @@ WV-Anas-Benalla separa con margen amplio. Los clips con personas dan entre el 80
   ```
 
   Requiere un `manifiesto.json` con `clip` y `esperado`.
+
+## C++ y Rust lado a lado
+
+Es el modo por defecto. Cada cuadro se clasifica dos veces en la misma placa: primero con `tflm-esp-nn` (C++) y luego con `rust-optimizado`. Antes de cada inferencia se reenvía CONFIGURAR con el motor que toca.
+
+La ventana muestra dos videos. En la esquina inferior izquierda de cada uno aparece lo que ve la red: la imagen de entrada del modelo, la probabilidad de «persona» y el tiempo del `Invoke()` medido por la placa con CCOUNT, sin el USB. Al terminar cada video, una tarjeta por lenguaje da su veredicto (`captura-c-vs-rust.png`).
+
+Medición del 2026-12-13 en COM12 con B3-v2. Es la mediana del `Invoke()` sobre una entrada aleatoria, alternando los motores. La salida fue idéntica en todos los casos.
+
+| Modelo | C++ (TFLM + ESP-NN) | Rust optimizado | Más rápido |
+|---|---|---|---|
+| WV-Anas-Benalla | 20.2 ms | 30.9 ms | C++ 1.5× |
+| WV-Benx13 | 31.9 ms | 18.9 ms | Rust 1.7× |
+| ColabNAS-k2-c3 | 4.6 ms | 4.1 ms | Rust 1.1× |
+
+Prueba de la ventana con los clips 01 y 02 y WV-Anas-Benalla: C++ y Rust coincidieron en 106 de 106 cuadros del clip 01, con 2/2 aciertos. La ventana analizó unos 9 pares de cuadros por segundo.
