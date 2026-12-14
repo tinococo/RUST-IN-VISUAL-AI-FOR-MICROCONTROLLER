@@ -169,8 +169,16 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
             // SAFETY: las posiciones `k0 .. k1` cumplen `dentro`: sus bloques alineados (y el siguiente) están dentro de
             // `e`; `pesos` tiene `cout·nv·16` bytes alineados a 16 y `s`, `npos·cout` (comprobado arriba).
             unsafe {
-                conv1x1::conv1x1_canales(e.as_ptr().add(k0 * cin), k1 - k0, cin, g.nv, p.pesos.as_ptr(), p.params,
-                                         p.act, relu, s.as_mut_ptr().add(k0 * cout), cout)
+                let e0 = e.as_ptr().add(k0 * cin);
+                if cin == 16 * g.nv && e0 as usize % 16 == 0 {
+                    // Entrada alineada: flujo continuo de vectores (la última posición lee 16 bytes más, que `dentro`
+                    // también cubre).
+                    conv1x1::conv1x1_canales_alineado(e0, k1 - k0, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                                      s.as_mut_ptr().add(k0 * cout), cout)
+                } else {
+                    conv1x1::conv1x1_canales(e0, k1 - k0, cin, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                             s.as_mut_ptr().add(k0 * cout), cout)
+                }
             }
             #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
             conv1x1::conv1x1_canales_modelo(&e[k0 * cin..], k1 - k0, cin, g.nv, p.pesos, p.params, p.act,
