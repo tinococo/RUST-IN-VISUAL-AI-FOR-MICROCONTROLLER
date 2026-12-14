@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QPainter
+from PySide6.QtGui import QColor, QFont, QPainter, QPalette
 from PySide6.QtWidgets import QWidget
 
 from .. import carrera as ca
@@ -49,23 +49,23 @@ class GraficoCapas(QWidget):
             p.setFont(fuente)
             largo = max(10.0, ancho_col - ANCHO_ETIQUETA - ANCHO_VALOR)
             if not self.filas[m]:
-                p.setPen(QColor("#666"))
+                p.setPen(self.palette().color(QPalette.PlaceholderText))
                 p.drawText(QRectF(x0, ALTO_TITULO, ancho_col, ALTO_FILA), Qt.AlignVCenter,
                            "sin datos por capa (el motor no los informó)")
             for i, f in enumerate(self.filas[m]):
                 y = ALTO_TITULO + i * ALTO_FILA
-                p.setPen(QColor("#222"))
+                p.setPen(self.palette().color(QPalette.WindowText))
                 etiqueta = p.fontMetrics().elidedText(f"{f['indice']}. {f['operador']}", Qt.ElideRight,
                                                       ANCHO_ETIQUETA - 6)
                 p.drawText(QRectF(x0, y, ANCHO_ETIQUETA - 6, ALTO_FILA), Qt.AlignVCenter, etiqueta)
                 ms = f.get("ms")
                 if ms is None or self.max_ms <= 0:
-                    p.setPen(QColor("#666"))
+                    p.setPen(self.palette().color(QPalette.PlaceholderText))
                     p.drawText(QRectF(x0 + ANCHO_ETIQUETA, y, largo, ALTO_FILA), Qt.AlignVCenter, "no disponible")
                     continue
                 b = max(1.0, largo * ms / self.max_ms)
                 p.fillRect(QRectF(x0 + ANCHO_ETIQUETA, y + 3, b, ALTO_FILA - 6), COLORES[m])
-                p.setPen(QColor("#222"))
+                p.setPen(self.palette().color(QPalette.WindowText))
                 p.drawText(QRectF(x0 + ANCHO_ETIQUETA + b + 4, y, ANCHO_VALOR, ALTO_FILA), Qt.AlignVCenter,
                            f"{ms:.3f} ms")
         p.end()
