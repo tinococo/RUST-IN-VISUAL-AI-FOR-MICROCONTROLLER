@@ -25,6 +25,7 @@
 //!   ese píxel se copia antes a un búfer alineado de la pila.
 
 use super::accx::{Accx, NV_MAX};
+use super::conv1x1;
 use super::aritmetica::{ParamAccx, sin_correccion};
 use crate::Forma;
 
@@ -146,8 +147,40 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
         let ini_e = e.as_ptr() as usize;
         let fin_e = ini_e + e.len();
         let mut aux = Aux([0; 16 * NV_MAX + 32]);
+        // v5: con paso 1 las posiciones son contiguas; las que se pueden leer sin salir de la entrada van por canal de
+        // salida ([`super::conv1x1`]), y el resto (bordes) por el recorrido de siempre.
+        let npos = ho * wo;
+        let (k0, k1) = if (sh, sw) == (1, 1) && conv1x1::admite(g.nv, relu, p.act) {
+            let dentro = |k: usize| {
+                let d0 = ini_e + k * cin;
+                d0 & !15 >= ini_e && ((d0 + 16 * (g.nv - 1)) & !15) + 32 <= fin_e
+            };
+            let k0 = (0..npos).find(|&k| dentro(k)).unwrap_or(npos);
+            let mut k1 = npos;
+            while k1 > k0 && !dentro(k1 - 1) {
+                k1 -= 1;
+            }
+            (k0, k1)
+        } else {
+            (0, 0)
+        };
+        if k0 < k1 {
+            #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+            // SAFETY: las posiciones `k0 .. k1` cumplen `dentro`: sus bloques alineados (y el siguiente) están dentro de
+            // `e`; `pesos` tiene `cout·nv·16` bytes alineados a 16 y `s`, `npos·cout` (comprobado arriba).
+            unsafe {
+                conv1x1::conv1x1_canales(e.as_ptr().add(k0 * cin), k1 - k0, cin, g.nv, p.pesos.as_ptr(), p.params,
+                                         p.act, relu, s.as_mut_ptr().add(k0 * cout), cout)
+            }
+            #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+            conv1x1::conv1x1_canales_modelo(&e[k0 * cin..], k1 - k0, cin, g.nv, p.pesos, p.params, p.act,
+                                            &mut s[k0 * cout..], cout);
+        }
         for oy in 0..ho {
             for ox in 0..wo {
+                if (k0..k1).contains(&(oy * wo + ox)) {
+                    continue;
+                }
                 let o = ((oy * sh) * fe.w as usize + ox * sw) * cin;
                 let d0 = ini_e + o;
                 let d_ult = d0 + 16 * (g.nseg - 1);
