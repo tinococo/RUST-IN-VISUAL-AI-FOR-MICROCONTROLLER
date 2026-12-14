@@ -16,7 +16,7 @@
 //! Con `|Σ| <= 6·16·128·128 < 2^31`, los 32 bits bajos de ACCX son el entero exacto. El [`Modelo`] lo comprueba.
 //! **Lo no demostrado en el host:** que el hardware cumpla esa semántica. Lo comprueba la autoprueba en la placa.
 
-use super::aritmetica::{ParamAccx, recuantizar_accx_comprobado};
+use super::aritmetica::{ParamAccx, recuantizar_accx_comprobado, recuantizar_accx_relu, sin_correccion};
 
 /// Máximo de vectores de 16 bytes en los registros q0-q5.
 pub const NV_MAX: usize = 6;
@@ -29,8 +29,9 @@ pub trait Accx {
     /// `[⌊d/16⌋·16, ⌊d/16⌋·16 + 32)`, con `d` la dirección del vector, están dentro de `fuente`.
     fn cargar(&mut self, fuente: &[i8], ini: usize, offs: &[usize; NV_MAX], nv: usize);
     /// Para cada `k < s.len()`: `s[k] = recuantizar_accx(Σ_{i<nv} Σ_j x_i[j]·w[(k·nv + i)·16 + j], params[k])`.
-    /// `w` alineado a 16 con al menos `16·nv·s.len()` bytes.
-    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), s: &mut [i8]);
+    /// `w` alineado a 16 con al menos `16·nv·s.len()` bytes. Con `relu` (todos los canales con `lo >= zp`), la
+    /// recuantización omite la corrección de signo (Lema R2).
+    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), relu: bool, s: &mut [i8]);
 }
 
 /// Modelo portable: copia la ventana y calcula el producto escalar exacto, comprobando cada precondición.
@@ -56,7 +57,7 @@ impl Accx for Modelo {
         }
     }
 
-    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), s: &mut [i8]) {
+    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), relu: bool, s: &mut [i8]) {
         assert!((1..=NV_MAX).contains(&nv));
         assert!(w.as_ptr() as usize % 16 == 0, "pesos no alineados a 16");
         assert!(w.len() >= 16 * nv * s.len() && params.len() >= s.len());
@@ -69,7 +70,12 @@ impl Accx for Modelo {
                 }
             }
             assert!((i32::MIN as i64..=i32::MAX as i64).contains(&acc), "ACCX fuera de int32");
-            *sk = recuantizar_accx_comprobado(acc as i32, &params[k], act.0 as i32, act.1 as i32);
+            let (lo, hi) = (act.0 as i32, act.1 as i32);
+            *sk = recuantizar_accx_comprobado(acc as i32, &params[k], lo, hi);
+            if relu {
+                assert!(sin_correccion(&params[k], lo), "relu sin lo >= zp");
+                assert_eq!(recuantizar_accx_relu(acc as i32, &params[k], lo, hi), *sk, "Lema R2");
+            }
         }
     }
 }
@@ -94,7 +100,15 @@ macro_rules! ventana {
 /// Bucle de canales: MAC de `nv` vectores (cuerpo `$macs`), recuantización ACCX y `s8i`.
 #[cfg(all(feature = "pie", target_arch = "xtensa"))]
 macro_rules! bucle_puntos {
-    ($w:ident, $pp:ident, $o:ident, $n:ident, $lo:ident, $hi:ident, $macs:expr) => {
+    ($w:ident, $pp:ident, $o:ident, $n:ident, $lo:ident, $hi:ident, $relu:ident, $macs:expr) => {
+        if $relu {
+            bucle_puntos!(@ $w, $pp, $o, $n, $lo, $hi, $macs, "add {t}, {t}, {rt}\n# {m}: sin uso con ReLU (Lema R2)")
+        } else {
+            bucle_puntos!(@ $w, $pp, $o, $n, $lo, $hi, $macs, concat!(
+                "addi {m}, {t}, 1\n", "srai {m}, {m}, 31\n", "add {t}, {t}, {rt}\n", "addx2 {t}, {m}, {t}"))
+        }
+    };
+    (@ $w:ident, $pp:ident, $o:ident, $n:ident, $lo:ident, $hi:ident, $macs:expr, $redondeo:expr) => {
         core::arch::asm!(
             "2:",
             "ee.zero.accx",
@@ -107,10 +121,7 @@ macro_rules! bucle_puntos {
             "rur.accx_0 {t}",
             "addx4 {t}, {t}, {b4}",
             "mulsh {t}, {t}, {mu}",
-            "addi {m}, {t}, 1",
-            "srai {m}, {m}, 31",
-            "add {t}, {t}, {rt}",
-            "addx2 {t}, {m}, {t}",
+            $redondeo,
             "ssr {sh}",
             "sra {t}, {t}",
             "max {t}, {t}, {lo}",
@@ -174,7 +185,7 @@ impl Accx for Pie {
     }
 
     #[inline(always)]
-    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), s: &mut [i8]) {
+    fn puntos(&mut self, nv: usize, w: &[i8], params: &[ParamAccx], act: (i8, i8), relu: bool, s: &mut [i8]) {
         let n = s.len();
         if n == 0 {
             return;
@@ -187,26 +198,26 @@ impl Accx for Pie {
         // de `s`; usa q6, q7 (y lee q0-q5), ACCX y SAR, que el compilador no usa (SAR solo dentro de este bloque).
         unsafe {
             match nv {
-                1 => bucle_puntos!(wp, pp, op, n, lo, hi, "ee.vmulas.s8.accx q0, q6"),
-                2 => bucle_puntos!(wp, pp, op, n, lo, hi, concat!(
+                1 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, "ee.vmulas.s8.accx q0, q6"),
+                2 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, concat!(
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q0, q6\n",
                     "ee.vmulas.s8.accx q1, q7")),
-                3 => bucle_puntos!(wp, pp, op, n, lo, hi, concat!(
+                3 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, concat!(
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q0, q6\n",
                     "ee.vmulas.s8.accx.ld.ip q6, {w}, 16, q1, q7\n",
                     "ee.vmulas.s8.accx q2, q6")),
-                4 => bucle_puntos!(wp, pp, op, n, lo, hi, concat!(
+                4 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, concat!(
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q0, q6\n",
                     "ee.vmulas.s8.accx.ld.ip q6, {w}, 16, q1, q7\n",
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q2, q6\n",
                     "ee.vmulas.s8.accx q3, q7")),
-                5 => bucle_puntos!(wp, pp, op, n, lo, hi, concat!(
+                5 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, concat!(
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q0, q6\n",
                     "ee.vmulas.s8.accx.ld.ip q6, {w}, 16, q1, q7\n",
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q2, q6\n",
                     "ee.vmulas.s8.accx.ld.ip q6, {w}, 16, q3, q7\n",
                     "ee.vmulas.s8.accx q4, q6")),
-                6 => bucle_puntos!(wp, pp, op, n, lo, hi, concat!(
+                6 => bucle_puntos!(wp, pp, op, n, lo, hi, relu, concat!(
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q0, q6\n",
                     "ee.vmulas.s8.accx.ld.ip q6, {w}, 16, q1, q7\n",
                     "ee.vmulas.s8.accx.ld.ip q7, {w}, 16, q2, q6\n",

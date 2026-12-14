@@ -25,7 +25,7 @@
 //!   ese píxel se copia antes a un búfer alineado de la pila.
 
 use super::accx::{Accx, NV_MAX};
-use super::aritmetica::ParamAccx;
+use super::aritmetica::{ParamAccx, sin_correccion};
 use crate::Forma;
 
 /// Parámetros de la CONV ACCX. Tuplas `(alto, ancho)`; `pad = (arriba, izquierda)`.
@@ -113,6 +113,8 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
     assert!(p.pesos.as_ptr() as usize % 16 == 0, "pesos no alineados a 16");
     let relleno = (-p.off_entrada) as i8;
     debug_assert!((-128..=127).contains(&-p.off_entrada));
+    // v3: sin la corrección de signo si todos los canales tienen `lo >= zp` (Lema R2); se decide una vez por capa.
+    let relu = p.params[..cout].iter().all(|q| sin_correccion(q, p.act.0 as i32));
     let mut offs = [0usize; NV_MAX];
     if g.filas {
         // Scratch alineado a 16: kh filas de l_fila bytes.
@@ -134,7 +136,7 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
             for ox in 0..wo {
                 a.cargar(fuente, ox * sw * cin, &offs, g.nv);
                 let so = (oy * wo + ox) * cout;
-                a.puntos(g.nv, p.pesos, p.params, p.act, &mut s[so..so + cout]);
+                a.puntos(g.nv, p.pesos, p.params, p.act, relu, &mut s[so..so + cout]);
             }
         }
     } else {
@@ -156,7 +158,7 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
                     a.cargar(&aux.0, 0, &offs, g.nv);
                 }
                 let so = (oy * wo + ox) * cout;
-                a.puntos(g.nv, p.pesos, p.params, p.act, &mut s[so..so + cout]);
+                a.puntos(g.nv, p.pesos, p.params, p.act, relu, &mut s[so..so + cout]);
             }
         }
     }
