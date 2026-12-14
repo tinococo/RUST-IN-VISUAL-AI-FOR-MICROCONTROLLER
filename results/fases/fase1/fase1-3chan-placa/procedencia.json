@@ -12,7 +12,7 @@
     "psram_B": 8388608
   },
   "fechas": {
-    "reserva_COM12": "2026-12-06T23:48Z (aviso a 1chan por Claude Peers)",
+    "reserva_COM12": "2026-12-06T23:48Z (aviso a 1chan por canal entre agentes)",
     "respaldo_previo": "2026-12-06T23:48:06Z a 23:50:45Z, dos lecturas de 16 MB con SHA-256 9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1",
     "flasheo_interna_fallida": "2026-12-06T23:59:05Z (d48306c; bucle de reinicios, véase la §3.1 del documento)",
     "flasheo_interna": "2026-12-07T00:11:13Z a 00:11:32Z (6fbf175); capturas hasta 00:12:44Z",
@@ -110,7 +110,7 @@
         "sesion": {
           "respaldo": "respaldos-flash/2026-12-07-3chan-nanou181 (fuera del repositorio): dos lecturas de 16 MB idénticas, SHA-256 9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1 (imagen del LAB)",
           "flasheo": "2026-12-07T03:54:33Z, esptool write_flash @flash_args, rc=0",
-          "intento_fallido_1": "03:54:33Z-04:24:33Z: espflash monitor se quedó en «Connecting...» 1800 s sin recibir datos; el segundo intento de captura lo detuvo Claude Code por falta de memoria del sistema. Registros en nanou-tinyagri-181/intento-fallido-1/",
+          "intento_fallido_1": "03:54:33Z-04:24:33Z: espflash monitor se quedó en «Connecting...» 1800 s sin recibir datos; el segundo intento de captura lo detuvo el agente de apoyo por falta de memoria del sistema. Registros en nanou-tinyagri-181/intento-fallido-1/",
           "arranque1": "~05:05Z, completo (FIN, f1_ok=1, 296,1 s), tras comprobar la conexión con espflash board-info",
           "arranque2": "~05:10Z, cortado al cerrarse la sesión: 1893 de 2172 líneas CASO (se detuvo en nanou-tinyagri, arena mínima, caso de orden 87); sin línea FIN",
           "restauracion": "1chan restauró flash-antes-1.bin tras su medición del PR #81 (COM12 liberado a las 2026-12-07T18:10:42Z, relectura 9d355683…)",

@@ -1,6 +1,6 @@
 # Cola persistente y memoria temporal del arena de TFLM con ESP-NN en el ESP32-S3
 
-**Fecha:** 5-6 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #15. **Etapa:** E (memoria).
+**Fecha:** 5-6 de diciembre de 2026. **Autor:** el agente de apoyo (1chan). **Issue:** #15. **Etapa:** E (memoria).
 
 Este documento completa [Arena de TFLM con los scratch de ESP-NN](arena-tflm-esp-nn.md), que solo calcula la sección no persistente (*head*: activaciones y scratch). Aquí se reconstruye, a partir del código fuente, todo lo demás que TFLM coloca en el arena durante `MicroInterpreter::AllocateTensors()` para los mismos 18 modelos:
 

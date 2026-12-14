@@ -4,7 +4,7 @@ date: 2026-12-06
 
 # Reconstrucción de las arquitecturas sin artefacto de los papers #6, #2 y #16
 
-**Objetivo.** Completar las etapas A (arquitectura) y B (matemática) de las arquitecturas de los papers #6 (MCUNet), #2 (ESP32-CAM con MobileNetV1) y #16 (MCUNetV2) que no tenían artefacto. También se quería verificar si `tinyengine-mcunetv2-large` corresponde a alguna fila de #16. Lo ejecutó Claude Code (1chan) el 6 de diciembre de 2026 (tarea 3 del usuario; Issue #6). Solo hay reconstrucción y contraste con cifras publicadas: no se entrenó, ni se simuló, ni se usó la placa. Detalle en la [reconstrucción de las arquitecturas directas, §7](../../model-analysis/reconstruccion-arquitecturas-directas.md#mcunet-mcunetv2-y-mobilenetv1-de-los-papers-6-16-y-2).
+**Objetivo.** Completar las etapas A (arquitectura) y B (matemática) de las arquitecturas de los papers #6 (MCUNet), #2 (ESP32-CAM con MobileNetV1) y #16 (MCUNetV2) que no tenían artefacto. También se quería verificar si `tinyengine-mcunetv2-large` corresponde a alguna fila de #16. Lo ejecutó el agente de apoyo (1chan) el 6 de diciembre de 2026 (tarea 3 del usuario; Issue #6). Solo hay reconstrucción y contraste con cifras publicadas: no se entrenó, ni se simuló, ni se usó la placa. Detalle en la [reconstrucción de las arquitecturas directas, §7](../../model-analysis/reconstruccion-arquitecturas-directas.md#mcunet-mcunetv2-y-mobilenetv1-de-los-papers-6-16-y-2).
 
 <!-- more -->
 

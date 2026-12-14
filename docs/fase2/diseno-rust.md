@@ -1,6 +1,6 @@
 # Fase II: diseño técnico de los motores Rust equivalente y optimizado
 
-**Fecha:** 7 de diciembre de 2026. **Autor:** Claude Code (subagente investigador). **Rama:** `implementacion/fase2-rust-modelos`, creada desde `main` en `0b1ed78`. **Issue:** pendiente de asignar por el equipo.
+**Fecha:** 7 de diciembre de 2026. **Autor:** el agente de apoyo (subagente investigador). **Rama:** `implementacion/fase2-rust-modelos`, creada desde `main` en `0b1ed78`. **Issue:** pendiente de asignar por el equipo.
 
 **Base:**
 
@@ -593,7 +593,7 @@ graph LR
     - `informe.md`.
 
   Ningún nombre de imagen privada en ninguna salida.
-- **Protocolo de la placa:** reserva de COM12 por Claude Peers, respaldo de la flash y restauración, como en el PR #79.
+- **Protocolo de la placa:** reserva de COM12 por canal entre agentes, respaldo de la flash y restauración, como en el PR #79.
 - **Aceptación:**
     - ejecución completa contra el simulador;
     - con la placa, los criterios de la Fase III de la §10.

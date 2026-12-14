@@ -35,11 +35,11 @@ Descargas del 2026-12-04: `upstream/mcunet-release/` y `upstream/mlzoo-micronets
 
 Directorios de compilación temporales: `%TEMP%\neuroyams-runtime-target` (binarios instrumentados) y `%TEMP%\neuroyams-runtime-historico` (reconstrucción aislada).
 
-## MCP (`claude mcp list`)
+## Servidores MCP
 
-Claude Docs (conectado), blender (conectado, no relevante) y claude-peers (falla con CONNECTION_CLOSED; no es necesario). No se añadieron integraciones: `gh`, las herramientas locales y los entornos cubren todas las capacidades requeridas.
+Docs (conectado), blender (conectado, no relevante) y el canal entre agentes (falla con CONNECTION_CLOSED; no es necesario). No se añadieron integraciones: `gh`, las herramientas locales y los entornos cubren todas las capacidades requeridas.
 
-## Añadido el 2026-12-05 (Claude Code), en `NEUROYAMS-LAB/herramientas/` (aislado, fuera del repositorio)
+## Añadido el 2026-12-05 (agente de apoyo), en `NEUROYAMS-LAB/herramientas/` (aislado, fuera del repositorio)
 
 | Herramienta | Versión y origen | Uso |
 |---|---|---|

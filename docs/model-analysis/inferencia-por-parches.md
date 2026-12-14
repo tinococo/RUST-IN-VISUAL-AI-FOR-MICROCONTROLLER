@@ -1,6 +1,6 @@
 # Inferencia por parches: simulación, contraste con TinyEngine y validación con MCUNetV2
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Estado:** simulación y planificación en host. No se midió ni se ejecutó código C en ningún MCU.
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo. **Estado:** simulación y planificación en host. No se midió ni se ejecutó código C en ningún MCU.
 
 ## 1. Técnica y atribución
 

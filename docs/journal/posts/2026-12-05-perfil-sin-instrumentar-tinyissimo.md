@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # Ingeniería inversa sin instrumentar de TinyissimoYOLO V8, V1, V1-small y V5
 
-**Objetivo.** Explicar por qué cada operador de TinyissimoYOLO cuesta lo que cuesta en host, sin modificar el runtime: matemática del operador, algoritmo de Tract, instrucciones ejecutadas, movimiento de datos y gestión de memoria. Después, generalizar las herramientas a V1, V1-small y V5. El trabajo es de Claude Code, el 5 de diciembre de 2026 (Issues #14, #15 y #18). El análisis completo está en [Por qué cuesta cada operador](../../model-analysis/tinyissimo-perfil-sin-instrumentar.md).
+**Objetivo.** Explicar por qué cada operador de TinyissimoYOLO cuesta lo que cuesta en host, sin modificar el runtime: matemática del operador, algoritmo de Tract, instrucciones ejecutadas, movimiento de datos y gestión de memoria. Después, generalizar las herramientas a V1, V1-small y V5. El trabajo es del agente de apoyo, el 5 de diciembre de 2026 (Issues #14, #15 y #18). El análisis completo está en [Por qué cuesta cada operador](../../model-analysis/tinyissimo-perfil-sin-instrumentar.md).
 
 <!-- more -->
 

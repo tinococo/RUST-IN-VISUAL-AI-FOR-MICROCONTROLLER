@@ -1,6 +1,6 @@
 # Nano-U: el motor Rust de los autores frente a TFLM + ESP-NN (Fase I)
 
-**Fecha:** 7 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6. **Prioridad:** A (orden del usuario del 2026-12-07). **Etapa:** Fase I, ingeniería inversa.
+**Fecha:** 7 de diciembre de 2026. **Autor:** el agente de apoyo (1chan). **Issue:** #6. **Prioridad:** A (orden del usuario del 2026-12-07). **Etapa:** Fase I, ingeniería inversa.
 
 **Solo Fase I.** No se optimiza ni se modifica el motor, el firmware ni el modelo de los autores. Todo se compila y se ejecuta tal cual, fuera del repositorio. Las oportunidades que aparecen se **identifican**, no se implementan. No se presupone la superioridad de Rust: aquí se mide, en host y en emulador, y se registra una predicción para medir en la placa.
 

@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # Kernels de ESP-NN: despacho, bucles Xtensa y recuantización verificados
 
-**Objetivo.** Recuperar, verificar y publicar el trabajo de las etapas C y D sobre los kernels de ESP-NN en ESP32-S3 (Issues #6 y #15). 3chan y un subagente lo habían dejado sin commit en el worktree `neuroyams-etapa2`. El despacho por capa estaba revisado; los bucles Xtensa y la recuantización estaban a medias y sin revisar. Claude Code (1chan) copió los archivos a una rama propia desde `main`, sin tocar aquel worktree, y los verificó el 5 de diciembre de 2026. Detalle en [Despacho de ESP-NN](../../model-analysis/despacho-esp-nn.md) y [Kernels de ESP-NN](../../model-analysis/kernels-esp-nn.md).
+**Objetivo.** Recuperar, verificar y publicar el trabajo de las etapas C y D sobre los kernels de ESP-NN en ESP32-S3 (Issues #6 y #15). 3chan y un subagente lo habían dejado sin commit en el worktree `neuroyams-etapa2`. El despacho por capa estaba revisado; los bucles Xtensa y la recuantización estaban a medias y sin revisar. El agente de apoyo (1chan) copió los archivos a una rama propia desde `main`, sin tocar aquel worktree, y los verificó el 5 de diciembre de 2026. Detalle en [Despacho de ESP-NN](../../model-analysis/despacho-esp-nn.md) y [Kernels de ESP-NN](../../model-analysis/kernels-esp-nn.md).
 
 <!-- more -->
 

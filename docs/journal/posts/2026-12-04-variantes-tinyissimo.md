@@ -4,7 +4,7 @@ date: 2026-12-04
 
 # Variantes V1, V1-small y V5 de TinyissimoYOLO
 
-**Objetivo.** Extender a las demás configuraciones oficiales de TinyissimoYOLO la reconstrucción y la validación hechas con V8 (Issues #6 y #7). Las mediciones son de Codex (Astra), del 3 y 4 de diciembre de 2026. Claude Code revisó la evidencia, redactó la documentación y publicó el trabajo el 4 de diciembre. Detalle en [TinyissimoYOLO V1, V1-small y V5 frente a V8](../../model-analysis/tinyissimo-variantes.md).
+**Objetivo.** Extender a las demás configuraciones oficiales de TinyissimoYOLO la reconstrucción y la validación hechas con V8 (Issues #6 y #7). Las mediciones son de Codex (Astra), del 3 y 4 de diciembre de 2026. El agente de apoyo revisó la evidencia, redactó la documentación y publicó el trabajo el 4 de diciembre. Detalle en [TinyissimoYOLO V1, V1-small y V5 frente a V8](../../model-analysis/tinyissimo-variantes.md).
 
 <!-- more -->
 

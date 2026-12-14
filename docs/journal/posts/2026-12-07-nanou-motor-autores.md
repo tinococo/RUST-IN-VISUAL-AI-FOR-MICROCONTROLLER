@@ -4,7 +4,7 @@ date: 2026-12-07
 
 # Nano-U: ingeniería inversa del motor Rust de los autores y predicción de su latencia en placa
 
-**Objetivo.** Explicar de dónde salen los 581 ms que declaran los autores de Nano-U con su motor Rust, frente a los 106,09 ms de TFLM + ESP-NN en nuestra placa (PR #79). Además, obtener el coste por salida del `MAX_POOL_2D` de ESP-NN. Es la Fase I, prioridad A, por orden del usuario del 7 de diciembre de 2026 (Issue #6). Lo ejecutó Claude Code (1chan) el 7 de diciembre de 2026. Sin modificar nada de upstream y sin usar la placa. Detalle en [Nano-U: el motor Rust de los autores](../../model-analysis/fase1-nanou-motor-autores.md).
+**Objetivo.** Explicar de dónde salen los 581 ms que declaran los autores de Nano-U con su motor Rust, frente a los 106,09 ms de TFLM + ESP-NN en nuestra placa (PR #79). Además, obtener el coste por salida del `MAX_POOL_2D` de ESP-NN. Es la Fase I, prioridad A, por orden del usuario del 7 de diciembre de 2026 (Issue #6). Lo ejecutó el agente de apoyo (1chan) el 7 de diciembre de 2026. Sin modificar nada de upstream y sin usar la placa. Detalle en [Nano-U: el motor Rust de los autores](../../model-analysis/fase1-nanou-motor-autores.md).
 
 <!-- more -->
 

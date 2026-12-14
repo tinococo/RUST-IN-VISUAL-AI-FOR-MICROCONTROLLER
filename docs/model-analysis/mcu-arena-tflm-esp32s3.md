@@ -1,6 +1,6 @@
 # Arena de TFLM con ESP-NN: emulación en QEMU y medición en el ESP32-S3
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (investigador, subagente de 1chan). **Issue:** #15. **Etapa:** E (memoria), contraste con dispositivo.
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (investigador, subagente de 1chan). **Issue:** #15. **Etapa:** E (memoria), contraste con dispositivo.
 
 Este documento contrasta con una ejecución real las predicciones de arena de los PR #59 ([Arena de TFLM con scratch de ESP-NN](arena-tflm-esp-nn.md), *head*) y #64 ([Cola persistente y memoria temporal del arena](arena-tflm-persistente.md), arena total). Usa tres modelos: `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm`. Se distinguen tres tipos de evidencia:
 

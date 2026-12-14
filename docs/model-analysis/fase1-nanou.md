@@ -1,6 +1,6 @@
 # Fase I de Nano-U: análisis por dimensiones
 
-**Fecha:** 7 de diciembre de 2026 (ejecución en host el 6 de diciembre, hora local). **Autor:** Claude Code (1chan). **Issue:** #6. **Prioridad:** A, por la orden del usuario del 2026-12-07. **Paper:** #20, F. Pizzolato, F. Pasti y N. Bellotto, «Nano-U: Efficient Terrain Segmentation for Tiny Robot Navigation», arXiv:2605.10210.
+**Fecha:** 7 de diciembre de 2026 (ejecución en host el 6 de diciembre, hora local). **Autor:** el agente de apoyo (1chan). **Issue:** #6. **Prioridad:** A, por la orden del usuario del 2026-12-07. **Paper:** #20, F. Pizzolato, F. Pasti y N. Bellotto, «Nano-U: Efficient Terrain Segmentation for Tiny Robot Navigation», arXiv:2605.10210.
 
 **Artefactos:** `nanou-botanicgarden` (SHA-256 `9a37bf94…`) y `nanou-tinyagri` (`49d20363…`), de `federico-pizz/Nano-U` en `db997ca`. BU-Net, el profesor U-Net, solo como referencia: no tiene TFLite publicado.
 

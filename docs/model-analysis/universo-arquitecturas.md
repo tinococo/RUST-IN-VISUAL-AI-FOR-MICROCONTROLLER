@@ -1,6 +1,6 @@
 # Universo de arquitecturas visuales de los 20 papers
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #4, #5 y #6.
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo. **Issues:** #4, #5 y #6.
 
 **Pregunta:** ¿qué arquitecturas neuronales visuales proponen y evalúan experimentalmente los 20 papers seleccionados por el equipo? ¿Cuáles tenemos ya entre los 35 TFLite y los 4 ONNX, cuáles son redundantes o auxiliares y cuáles faltan?
 

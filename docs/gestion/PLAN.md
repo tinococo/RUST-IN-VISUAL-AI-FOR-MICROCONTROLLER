@@ -1,6 +1,6 @@
 # NEUROYAMS: actividades pendientes
 
-Actualizado: 2026-12-12 (Claude Code, 1chan). Estado vigente: Fase I cerrada (PR #83); Fases II y III completadas para tres clasificadores (PR #88); ampliación de detectores en selección (PR #90). Esta lista conserva el historial del 2026-12-06 y anteriores. Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
+Actualizado: 2026-12-12 (agente de apoyo, 1chan). Estado vigente: Fase I cerrada (PR #83); Fases II y III completadas para tres clasificadores (PR #88); ampliación de detectores en selección (PR #90). Esta lista conserva el historial del 2026-12-06 y anteriores. Leyenda: [ ] pendiente, [~] en curso, parcial o sin confirmar, [x] hecho, [!] bloqueado. El agente responsable se indica entre paréntesis cuando ya existe trabajo previo.
 
 ## Orden científico obligatorio (orden del usuario del 2026-12-06)
 
@@ -29,7 +29,7 @@ Este orden manda sobre el resto del plan. Ninguna fase empieza antes de que term
 
 - **1chan:** la investigación científica, la ingeniería inversa y, después, la optimización en Rust.
 - **3chan:** la infraestructura experimental, la integración de motores, la compatibilidad y las herramientas de validación.
-- **Coordinación:** los dos se coordinan por Claude Peers.
+- **Coordinación:** los dos se coordinan por canal entre agentes.
 
 Toda la evidencia, el código, la metodología y los resultados se conservan en GitHub.
 
@@ -37,7 +37,7 @@ Toda la evidencia, el código, la metodología y los resultados se conservan en 
 
 ### Prioridades 2024–2026 (orden del usuario del 2026-12-07)
 
-Seguimos exclusivamente en la Fase I: no se empieza la optimización en Rust ni se seleccionan modelos definitivos. Reparto acordado entre 1chan y 3chan por Claude Peers.
+Seguimos exclusivamente en la Fase I: no se empieza la optimización en Rust ni se seleccionan modelos definitivos. Reparto acordado entre 1chan y 3chan por canal entre agentes.
 
 | Clase | Familias | Responsable | Tratamiento |
 |---|---|---|---|
@@ -126,7 +126,7 @@ La matriz comparativa, la lectura de potencial, la propuesta de tres modelos y e
 
 ### Responsables y estado por familia (Fase I compartida, orden del usuario del 2026-12-06)
 
-1chan y 3chan comparten la Fase I. Cada uno hace el análisis completo de sus familias: arquitectura, matemática, algoritmos, operadores, kernels, runtime, ensamblador, memoria, cuantización, rendimiento físico, compatibilidad, y limitaciones y discrepancias. 3chan sigue manteniendo NEUROYAMS LAB. Reparto acordado entre los dos por Claude Peers:
+1chan y 3chan comparten la Fase I. Cada uno hace el análisis completo de sus familias: arquitectura, matemática, algoritmos, operadores, kernels, runtime, ensamblador, memoria, cuantización, rendimiento físico, compatibilidad, y limitaciones y discrepancias. 3chan sigue manteniendo NEUROYAMS LAB. Reparto acordado entre los dos por canal entre agentes:
 
 - **Responsable de la familia.** Analiza la arquitectura y la matemática, venga de donde venga el artefacto. Por ejemplo, los MicroNets reentrenados por Wake Vision son de MicroNets.
 - **Wake Vision.** Cubre el dataset, el protocolo de entrenamiento y evaluación, y los artefactos que no pertenecen a ninguna familia asignada.
@@ -211,10 +211,10 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 
 **En espera por orden del usuario del 2026-12-07**: ya tiene investigación avanzada en Rust y se priorizan las arquitecturas 2024–2026. Se conserva lo hecho.
 
-- [x] Puntos 1–8 de la Fase 4: rama `investigacion/tinyissimo-v8-runtime-medido` (Astra + Claude).
+- [x] Puntos 1–8 de la Fase 4: rama `investigacion/tinyissimo-v8-runtime-medido` (Astra + el agente de apoyo).
 - [ ] **Fase II, bloqueado hasta la aprobación del equipo.** **Pad sin doble copia** (cambio de runtime, en una rama propia): copiar `tract-core 0.21.20` en `vendor/`, aplicar `[patch.crates-io]`, escribir en `Tensor::zero_aligned` / `uninitialized` sin `ArrayD` y remedir con `memoria_runtime` (fases + traza). Criterio: 8064 valores y 128 intermedias sin errores; comparar el crecimiento con 822 004 B (simulado: 543 252 B).
 - [ ] Padding implícito en im2col: estudiar si `LazyIm2col` admite padding y cuánto ahorraría (278 784 B por cada Pad vivo). El estudio es Fase I; aplicarlo es Fase II.
-- [x] Muestreo de CPU sin instrumentación (ETW con xperf y muestreador propio) de V8, V1, V1-small y V5, con explicación por operador: PR #55 (Claude). Kernel 16×6 decompilado con Ghidra vía REA (8 GB de heap): confirma el desensamblado de Capstone.
+- [x] Muestreo de CPU sin instrumentación (ETW con xperf y muestreador propio) de V8, V1, V1-small y V5, con explicación por operador: PR #55 (agente de apoyo). Kernel 16×6 decompilado con Ghidra vía REA (8 GB de heap): confirma el desensamblado de Capstone.
 - [ ] Opcional: `/Brepro` para obtener un archivo binario idéntico.
 - [ ] ELF Xtensa LX7 del mismo modelo (si es viable con Tract y `no_std`; si no, documentar el bloqueo) y desensamblado con `xtensa-esp32s3-elf-objdump`.
 - [ ] Medición física en ESP32-S3: RAM interna/PSRAM por región, stack y ciclos. Requiere el hardware del operador.
@@ -225,7 +225,7 @@ Registro inicial de 3chan (a partir de este plan y del historial de `main` del 2
 - [x] `investigacion/variantes-tinyissimo-v1-v5`: PR #46. Perfil de runtime por variante en host: PR #55.
 - [ ] `investigacion/auditoria-elegibilidad-visual`: preguntar al usuario o a Astra cuál era su objetivo.
 
-## P2b. Siguiente bloque experimental (Claude)
+## P2b. Siguiente bloque experimental (agente de apoyo)
 
 - [x] **Fase II, completada (PR #88). Línea histórica:** Validación en Rust de los TFLite (PR #53, llevado a `main` por el PR #54): ningún motor Rust probado valida los modelos entrenados. Pendiente:
     - Casos adicionales: nulo, mínimo y máximo, constante, patrones, varias semillas e imagen real.

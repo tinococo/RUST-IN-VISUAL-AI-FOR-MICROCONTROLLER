@@ -1,6 +1,6 @@
 # STResNet y STYOLO: análisis estático desde el artículo (Fase I, 3chan)
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (analista de 3chan). **Fase:** I (ingeniería inversa; no se optimiza nada).
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (analista de 3chan). **Fase:** I (ingeniería inversa; no se optimiza nada).
 
 **Tipo de evidencia.** Lectura del artículo, de los README públicos del model zoo y de código público con licencia permisiva, más cálculo analítico propio. **No se descargó ni se abrió ningún peso ni archivo de modelo** del `stm32ai-modelzoo`. No se compiló, ejecutó ni midió nada. Todas las cifras recalculadas son estimaciones analíticas.
 

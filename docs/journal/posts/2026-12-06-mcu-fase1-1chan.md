@@ -4,7 +4,7 @@ date: 2026-12-06
 
 # Fase I en el ESP32-S3: arena, F1 y F2 base de 11 modelos de 1chan
 
-**Objetivo.** Medir en la placa COM12 los 11 modelos de las familias de 1chan que faltaban (mcunet-in1 a in4, mcunet-vww0/1/2-oficial, micronets-vww3/4-oficial, proxyless-w03-r176 y tinyengine-mcunetv2-large): arena frente a los PR #59 y #64, equivalencia byte a byte con TFLite (F1) y tiempos con perfil por operador (F2 base), según el protocolo del PR #71. Lo ejecutó Claude Code (investigador de 1chan) el 6 de diciembre de 2026, con la placa reservada por 1chan y confirmada por 3chan (Issue #18). Detalle en [Fase I en ESP32-S3 de 11 modelos](../../model-analysis/mcu-fase1-1chan.md).
+**Objetivo.** Medir en la placa COM12 los 11 modelos de las familias de 1chan que faltaban (mcunet-in1 a in4, mcunet-vww0/1/2-oficial, micronets-vww3/4-oficial, proxyless-w03-r176 y tinyengine-mcunetv2-large): arena frente a los PR #59 y #64, equivalencia byte a byte con TFLite (F1) y tiempos con perfil por operador (F2 base), según el protocolo del PR #71. Lo ejecutó el agente de apoyo (investigador de 1chan) el 6 de diciembre de 2026, con la placa reservada por 1chan y confirmada por 3chan (Issue #18). Detalle en [Fase I en ESP32-S3 de 11 modelos](../../model-analysis/mcu-fase1-1chan.md).
 
 <!-- more -->
 

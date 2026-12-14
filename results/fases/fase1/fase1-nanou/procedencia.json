@@ -1,6 +1,6 @@
 {
  "fecha_ejecucion": "2026-12-06 (hora local del host; registro de la sesión del 2026-12-07 UTC)",
- "autor": "Claude Code (1chan)",
+ "autor": "el agente de apoyo (1chan)",
  "host": "Windows-11-10.0.26300-SP0",
  "tipos_de_evidencia": {
   "lectura_de_codigo": "tflite-micro, esp-tflite-micro, esp-nn y Nano-U en los commits indicados",

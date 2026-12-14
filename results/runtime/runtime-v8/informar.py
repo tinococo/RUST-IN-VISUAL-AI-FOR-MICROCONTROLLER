@@ -74,7 +74,7 @@ def principal():
         + f'{pico:,} B. La base al inicio contiene el plan, los pesos, la entrada y el estado. Windows mide además páginas residentes y memoria privada del proceso; el máximo residente es acumulativo.</p>',
         tabla(fases), '<h3>Composición en el instante del pico</h3>', tabla(clases),
         '<p>El scratch identificado es la caché MMM que pudo aislarse al destruirla. Otros temporales y paneles opacos pueden estar en «resto». Los máximos individuales de cada clase pueden ocurrir en instantes distintos.</p>',
-        # Añadido el 2026-12-04 (Claude Code): desglose por reserva de memoria/vivos_en_pico.py.
+        # Añadido el 2026-12-04 (agente de apoyo): desglose por reserva de memoria/vivos_en_pico.py.
         '<h3>Reservas vivas en el pico</h3><p>En el instante del pico conviven la salida de la primera SiLU, '
         'un ArrayD temporal de 278 784 B y el Tensor de salida del mismo tamaño, ambos creados por el Pad del bloque 1. '
         'En tract-core 0.21.20, Pad::eval_t rellena un ArrayD y Tensor::from_datum lo copia a un Tensor alineado. '

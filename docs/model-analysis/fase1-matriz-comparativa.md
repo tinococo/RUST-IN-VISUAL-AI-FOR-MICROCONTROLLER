@@ -1,6 +1,6 @@
 # Matriz comparativa de cierre de la Fase I y propuesta para la Fase II
 
-**Fecha:** 7 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6. **Estado:** propuesta para el equipo, con la decisión del usuario del 2026-12-07 registrada en la sección «Decisión del equipo». Revisada por 3chan (revisión publicada en el PR #83), cuyas correcciones se aplican en este documento.
+**Fecha:** 7 de diciembre de 2026. **Autor:** el agente de apoyo (1chan). **Issue:** #6. **Estado:** propuesta para el equipo, con la decisión del usuario del 2026-12-07 registrada en la sección «Decisión del equipo». Revisada por 3chan (revisión publicada en el PR #83), cuyas correcciones se aplican en este documento.
 
 Este documento cierra la Fase I con una matriz de todas las arquitecturas medidas y presenta al equipo una **propuesta** de tres modelos para la Fase II, como pidió el usuario («Finalización prioritaria», 2026-12-07). **La selección es del equipo:** nada de lo que sigue empieza la Fase II ni modifica ningún modelo, runtime o kernel.
 

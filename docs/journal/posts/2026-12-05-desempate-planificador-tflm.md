@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # Planificador genérico y planificador de TFLM: corrección del desempate
 
-**Objetivo.** Corregir el defecto que detectó el PR #59: `arena_greedy` de `analizar_tflite.py` decía reproducir el `GreedyMemoryPlanner` de TFLM, pero desempataba de otra forma. La corrección debía conservar la distinción entre un planificador genérico y el comportamiento específico de TFLM (Issues #6 y #15). La hizo Claude Code (1chan) el 5 de diciembre de 2026; detalle en [Arena de TFLM con los scratch de ESP-NN, §6.1](../../model-analysis/arena-tflm-esp-nn.md).
+**Objetivo.** Corregir el defecto que detectó el PR #59: `arena_greedy` de `analizar_tflite.py` decía reproducir el `GreedyMemoryPlanner` de TFLM, pero desempataba de otra forma. La corrección debía conservar la distinción entre un planificador genérico y el comportamiento específico de TFLM (Issues #6 y #15). La hizo el agente de apoyo (1chan) el 5 de diciembre de 2026; detalle en [Arena de TFLM con los scratch de ESP-NN, §6.1](../../model-analysis/arena-tflm-esp-nn.md).
 
 <!-- more -->
 

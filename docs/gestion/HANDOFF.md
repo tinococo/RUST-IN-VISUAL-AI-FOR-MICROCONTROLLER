@@ -1,8 +1,8 @@
 > **Nota del 2026-12-12:** este traspaso conserva el historial hasta el 2026-12-04. El estado vigente está en `docs/gestion/nueva-direccion-lab.md` y en `docs/fase2/estado-fase2-fase3.md`.
 
-# NEUROYAMS: transferencia entre agentes (Codex «Astra» ↔ Claude Code)
+# NEUROYAMS: transferencia entre agentes (Codex «Astra» ↔ el agente de apoyo)
 
-Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obligatorias: `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/AGENTS.md`. Pendientes en `PLAN.md` y herramientas en `ENVIRONMENT.md`. Los logs completos están en `handoff/` y en `results/` de cada rama.
+Actualizado: 2026-12-04 (tarde, etapa 2), por el agente de apoyo (Opus 5.5). Normas obligatorias: `RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/AGENTS.md`. Pendientes en `PLAN.md` y herramientas en `ENVIRONMENT.md`. Los logs completos están en `handoff/` y en `results/` de cada rama.
 
 ## Estado científico consolidado (en `main`, PR #41–#44)
 
@@ -13,7 +13,7 @@ Actualizado: 2026-12-04 (tarde, etapa 2), por Claude Code (Opus 5.5). Normas obl
 
 ## Esta sesión: rama `investigacion/tinyissimo-v8-runtime-medido` (worktree principal)
 
-Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28baadf` de Astra y `a14b29b` de Claude), en el tablero como «In review», con comentarios en los Issues #14, #15 y #18. integrado en `main`. Nuevos resultados, todos de host x86-64:
+Astra midió y el agente de apoyo completó, documentó y publicó: **PR #45** (commits `28baadf` de Astra y `a14b29b` del agente de apoyo), en el tablero como «In review», con comentarios en los Issues #14, #15 y #18. integrado en `main`. Nuevos resultados, todos de host x86-64:
 
 1. **Build reproducible:** `.text` idéntica (13 255 168 B). Solo difieren 28 B: sellos de tiempo y GUID del PDB (`results/runtime/runtime-v8/compilacion/comparacion-pe.txt`).
 2. **Grafo de Tract:** 547 nodos, 435 evaluados. Cada Conv se ejecuta como `Pad`→`LazyIm2col`→`OptMatMul`. Validación intermedia: 128/128 dentro de tolerancia.
@@ -64,7 +64,7 @@ Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28b
 - El historial de sesiones de Codex **no se consultó**; si hace falta, pedir permiso al usuario para un archivo concreto.
 - La selección definitiva de arquitectura, dataset y hardware requiere aprobación del equipo.
 
-## Cierre de la sesión del 2026-12-04 (Claude Code)
+## Cierre de la sesión del 2026-12-04 (agente de apoyo)
 
 - **Hecho:** recuperación del contexto, auditoría de herramientas (sin instalaciones), inventario de upstream, puntos 1–9 de V8 en host, PR #45, Issues y tablero, MkDocs strict correcto.
 - **No hecho:** Fase 3 (otros modelos) más allá del inventario; ramas de Astra en P2; ningún cambio de runtime.
@@ -74,7 +74,7 @@ Astra midió y Claude completó, documentó y publicó: **PR #45** (commits `28b
 
 Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER log --oneline -3`. Antes de editar un worktree de otro agente, comprobar con `git status` que no tenga cambios recientes.
 
-## Estado al 2026-12-05, cierre (Claude Code): bloque aprobado «V8 en profundidad»
+## Estado al 2026-12-05, cierre (agente de apoyo): bloque aprobado «V8 en profundidad»
 
 - **En `main`:** #52 y #54 (contenido del #53). Ya no se apilan PR: cada uno se abre contra `main`.
 - **Abierto: PR #55**, rama `investigacion/v8-ingenieria-inversa-profunda`, worktree `neuroyams-etapa2`, «In review» en el tablero. Contiene:
@@ -103,7 +103,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
     - Para perfilar otro ONNX: `NEUROYAMS_AFINIDAD=0xFFF sh scripts/vision/perfilar_modelo.sh <nombre> <onnx> <entrada.f32> results/runtime/perfil-muestreo/<nombre>-r1`, desde una consola de administrador si se quiere ETW (`SIN_ETW=1` si no).
     - Compilar antes los dos crates en sus `CARGO_TARGET_DIR`; ver `ENVIRONMENT.md`.
 
-## Estado al 2026-12-05, noche (Claude Code): universo de arquitecturas y etapa «todas las arquitecturas»
+## Estado al 2026-12-05, noche (agente de apoyo): universo de arquitecturas y etapa «todas las arquitecturas»
 
 - **Órdenes del usuario:**
     - Pausar el intérprete INT8 y la evaluación TFLite.
@@ -141,7 +141,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
     - **PR #56:** commit `b7e3cb7`, con el estado analítico de EtinyNet, TinyissimoYOLO original y BU-Net.
     - **Despacho de ESP-NN:** terminado y revisado (citas comprobadas). S7 queda verificado con `upstream/esp-tflite-micro@131773e6`, clonado de forma parcial (solo `kernels/esp_nn`, Apache-2.0). Se publicará junto con el análisis de bucles y recuantización cuando este termine.
 - **Coordinación entre agentes (2026-12-06):**
-    - 3chan (esta sesión) coordina por Claude Peers. Instrucciones comunes en `INSTRUCCIONES-AGENTES.md`.
+    - 3chan (esta sesión) coordina por canal entre agentes. Instrucciones comunes en `INSTRUCCIONES-AGENTES.md`.
     - 1chan (worktree `CLAUDE1-WORKSPACE`) toma, con autorización del usuario, la etapa E «Arena de TFLM con los scratch de ESP-NN» en la rama `investigacion/arena-tflm-esp-nn`. Lee `neuroyams-etapa2` sin escribir en él.
     - Los subagentes de 3chan para bucles/recuantización y parches están parados a petición del usuario. Su trabajo parcial está en `neuroyams-etapa2`.
 - **1chan, etapa E terminada (2026-12-05, hora local):**
@@ -153,7 +153,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
         - con scratch, el sobrecoste del greedy es 0;
         - la caché de 32 KB o 64 KB no cambia nada.
     - **Pendiente:** corregir el desempate de `arena_greedy` en `analizar_tflite.py` en un PR aparte (+18 912 B en mcunet-in3), medir `arena_used_bytes()` en el ESP32-S3 y estimar la cola persistente.
-- **1chan, investigador principal desde el 2026-12-05 (3chan solo supervisa por Claude Peers):**
+- **1chan, investigador principal desde el 2026-12-05 (3chan solo supervisa por canal entre agentes):**
     - Los PR #55-#59 están integrados en `main` (`b33e532`).
     - **PR #60** (`investigacion/desempate-planificador-tflm`, commit `ea965c5`), «In review»:
         - `planificador_tflm.py` compartido;
@@ -217,7 +217,7 @@ Leer `PLAN.md` (prioridad P1) y `git -C RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER lo
         - el proyecto completo del firmware Rust `NEUROYAM` (en el repositorio solo están los `.rs`);
         - la rama local `configuracion/enrutamiento-modelos` (configuración `.claude/` y `CLAUDE.md`, sin PR).
 
-## 2026-12-06 — NEUROYAMS LAB (3chan, Claude Code)
+## 2026-12-06 — NEUROYAMS LAB (3chan, el agente de apoyo)
 
 - **Encargo del equipo.** 3chan construye la infraestructura experimental; 1chan sigue con la investigación y la ingeniería inversa. Issue #65.
 - **Ubicación.** Worktree `neuroyams-lab-app`, rama `infraestructura/neuroyams-lab`. El PR va contra `main` y no se integra.

@@ -1,6 +1,6 @@
 # Kernels de ESP-NN en ESP32-S3: bucles internos, coste estático y recuantización
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code (subagente científico); revisado, corregido y completado por Claude Code (1chan) el mismo día (sección «Verificación independiente»). **Base:** ESP-NN `9f16d67ff3fd238976f39904f8afcd8f6a1f43f6`, TFLite Micro `c30ea54c`, ESP-IDF v5.5.4 (solo cabeceras), GCC 16.1 y binutils 2.46 (`xtensa-esp32s3-elf`). **Complementa:** el [despacho por capa](despacho-esp-nn.md), que decide qué kernel ejecuta cada capa. Este documento no repite ese análisis: estudia qué hace cada kernel por dentro.
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo (subagente científico); revisado, corregido y completado por el agente de apoyo (1chan) el mismo día (sección «Verificación independiente»). **Base:** ESP-NN `9f16d67ff3fd238976f39904f8afcd8f6a1f43f6`, TFLite Micro `c30ea54c`, ESP-IDF v5.5.4 (solo cabeceras), GCC 16.1 y binutils 2.46 (`xtensa-esp32s3-elf`). **Complementa:** el [despacho por capa](despacho-esp-nn.md), que decide qué kernel ejecuta cada capa. Este documento no repite ese análisis: estudia qué hace cada kernel por dentro.
 
 ## Resumen
 
@@ -344,7 +344,7 @@ Esto es coherente con el antecedente del proyecto. La referencia de TFLite repro
 
 ## Verificación independiente (1chan)
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code (1chan). Revisión del trabajo anterior, que había quedado a medias y sin revisar.
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo (1chan). Revisión del trabajo anterior, que había quedado a medias y sin revisar.
 
 **Reproducibilidad.**
 
@@ -425,7 +425,7 @@ Variables opcionales del paso 1: `ESP_NN` (por defecto `../upstream/esp-nn`), `I
 
 ## Ruta `esp_nn_conv_s8_1x1` (1x1_fallback)
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (1chan, subagente científico). **Issue:** #6, paso 3 del inventario del PR #75 (análisis de kernels de las familias MicroNets y MCUNet). **Base:** ESP-NN `9f16d67` (v1.6.0), esp-tflite-micro `131773e6` y ESP-IDF v5.5.4 con GCC 14.2.0 (`esp-14.2.0_20260121`) y binutils 2.43.1. Es el toolchain con el que se compiló el firmware medido en F2. Esta sección amplía el documento y no cambia las anteriores.
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (1chan, subagente científico). **Issue:** #6, paso 3 del inventario del PR #75 (análisis de kernels de las familias MicroNets y MCUNet). **Base:** ESP-NN `9f16d67` (v1.6.0), esp-tflite-micro `131773e6` y ESP-IDF v5.5.4 con GCC 14.2.0 (`esp-14.2.0_20260121`) y binutils 2.43.1. Es el toolchain con el que se compiló el firmware medido en F2. Esta sección amplía el documento y no cambia las anteriores.
 
 El despacho atribuye a `1x1_fallback` → `esp_nn_conv_s8_1x1` el 53,1 % de los MAC de micronets-vww3-oficial y el 54,3 % de los de micronets-vww4-oficial ([despacho](despacho-esp-nn.md), tabla por modelo). La tabla de coste estático del PR #61 no tenía fila para esa ruta.
 

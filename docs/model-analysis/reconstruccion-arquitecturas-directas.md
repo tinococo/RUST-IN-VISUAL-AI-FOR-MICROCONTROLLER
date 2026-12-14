@@ -1,6 +1,6 @@
 # Reconstrucción arquitectónica y matemática de las arquitecturas directas
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #6 y #7.
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo. **Issues:** #6 y #7.
 
 **Alcance:** las arquitecturas que los 20 papers proponen o ejecutan y de las que tenemos un artefacto entrenado (ver el universo de arquitecturas, PR #56):
 
@@ -356,7 +356,7 @@ La fusión de la convolución con el max-pool es una política conocida, no prop
 
 ### VGG-Tiny y MobileNet-Tiny de MCU-MixQ (#17)
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code (1chan).
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo (1chan).
 
 **Fuente.** El paper cita un repositorio anónimo (`anonymous.4open.science/r/MCU-MixQ-FCD7`), cuya página carga el contenido con JavaScript. Su API de archivos (`/api/repo/MCU-MixQ-FCD7/files`) responde con un **302 a `github.com/blacknickwield/MCU-MixQ`**. Se leyó el commit `88dfff9d` (2025-11-01). El repositorio **no tiene licencia**: solo se analiza, sin copiar ni redistribuir código.
 
@@ -387,7 +387,7 @@ Que los 591,12 KB de Flash de MCU-MixQ equivalgan a unos 4 bits de media por par
 
 ### MCUNet, MCUNetV2 y MobileNetV1 de los papers #6, #16 y #2
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (1chan). **Issue:** #6.
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (1chan). **Issue:** #6.
 
 **Alcance.** Las arquitecturas de los papers #6, #16 y #2 que el [universo de arquitecturas](universo-arquitecturas.md) marcaba «sin artefacto», más la correspondencia de `tinyengine-mcunetv2-large`. No se entrena ni se ejecuta nada: solo se reconstruye y se contrasta con cifras publicadas. Las tablas se leyeron sobre las páginas renderizadas (`pdftoppm -r 150`): #6 pág. 8 (Tabla 5) y #16 págs. 7-10 (Tablas 2-4 y Figura 9). Cálculo en `reconstruir_faltantes.py` (función `filas_6_2_16`); las filas nuevas están **al final** de `faltantes.csv` y las 39 anteriores no cambian.
 

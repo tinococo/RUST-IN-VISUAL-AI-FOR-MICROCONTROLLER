@@ -228,7 +228,7 @@ Ciclos por MAC agregados, por ruta, en los modelos de 3chan y Nano-U:
 **Resultado negativo conservado.** El primer intento de captura no recibió ningún dato (`intento-fallido-1/`):
 
 - `espflash monitor` se quedó 1800 s en «Connecting...» justo después de flashear con `esptool`.
-- El segundo intento lo detuvo Claude Code por falta de memoria del sistema.
+- El segundo intento lo detuvo el agente de apoyo por falta de memoria del sistema.
 - La causa no se ha determinado. Después, una prueba acotada con `espflash board-info` conectó con normalidad y las capturas en primer plano funcionaron.
 
 `nanou-botanicgarden` con imágenes de TinyAgri solo prueba la equivalencia: está fuera de su dominio y su exactitud no se calcula.
@@ -265,7 +265,7 @@ python -I scripts/vision/resumir_tinyagri_placa.py --registro <arranque1> --regi
 
 ## 7. Uso de la placa
 
-- **Reserva de COM12:** por 3chan, con aviso a 1chan por Claude Peers, desde el 2026-12-06T23:48Z.
+- **Reserva de COM12:** por 3chan, con aviso a 1chan por canal entre agentes, desde el 2026-12-06T23:48Z.
 - **Respaldo previo:** dos lecturas completas de 16 MB, idénticas, con SHA-256 `9d3556834e7ee1537a7ec70d050f7723da60d8f7c6edf7a3bc5dbbd53ef097f1`, la imagen de NEUROYAMS LAB.
 - **Flasheos:** `interna` fallida (`d48306c`), `interna` (`6fbf175`), `psram` y `nanou`. Las horas están en `procedencia.json`.
 - **Pausa:** de 00:12Z a 03:11Z la placa quedó con la imagen interna, sin capturas, mientras la cuota estaba agotada.

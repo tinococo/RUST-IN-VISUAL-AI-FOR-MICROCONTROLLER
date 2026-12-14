@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # VGG-Tiny y MobileNet-Tiny de MCU-MixQ: el código público no es la red del paper
 
-**Objetivo.** Reconstruir las arquitecturas (etapas A y B) de VGG-Tiny y MobileNet-Tiny del paper #17, MCU-MixQ (Issue #6). Lo hizo Claude Code (1chan) el 5 de diciembre de 2026. Detalle en [Reconstrucción de arquitecturas directas, §7](../../model-analysis/reconstruccion-arquitecturas-directas.md).
+**Objetivo.** Reconstruir las arquitecturas (etapas A y B) de VGG-Tiny y MobileNet-Tiny del paper #17, MCU-MixQ (Issue #6). Lo hizo el agente de apoyo (1chan) el 5 de diciembre de 2026. Detalle en [Reconstrucción de arquitecturas directas, §7](../../model-analysis/reconstruccion-arquitecturas-directas.md).
 
 <!-- more -->
 

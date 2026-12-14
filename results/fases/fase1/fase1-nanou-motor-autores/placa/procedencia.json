@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-07",
- "autor": "1chan (Claude Code)",
+ "autor": "1chan (agente de apoyo)",
  "issue": "#18 (experimentos físicos) y #6 (Nano-U); PR #81",
  "prediccion": "../prediccion-placa.json, commit 43164ae (registrada antes de medir)",
  "placa": {

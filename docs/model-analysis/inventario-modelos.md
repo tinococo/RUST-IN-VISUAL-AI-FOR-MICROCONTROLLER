@@ -1,6 +1,6 @@
 # Inventario físico de modelos
 
-**Fecha:** 4 de diciembre de 2026. **Autor:** Claude Code, por encargo del equipo. **Issue:** #5.
+**Fecha:** 4 de diciembre de 2026. **Autor:** el agente de apoyo, por encargo del equipo. **Issue:** #5.
 
 ## Objetivo y método
 

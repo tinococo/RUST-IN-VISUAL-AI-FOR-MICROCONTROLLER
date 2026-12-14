@@ -1,6 +1,6 @@
 # Arena de TFLM con los scratch de ESP-NN en el ESP32-S3
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code (1chan), con la tarea propuesta por 3chan. **Issues:** #15 y #6. **Etapa:** E (memoria).
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo (1chan), con la tarea propuesta por 3chan. **Issues:** #15 y #6. **Etapa:** E (memoria).
 
 Este documento calcula, para los 18 modelos TFLite del despacho de ESP-NN, la sección no persistente (*head*) del arena de TensorFlow Lite Micro en un ESP32-S3: activaciones más scratch de los kernels. Separa tres partes: el pico de activaciones, el sobrecoste del scratch y el sobrecoste del planificador. **Es una simulación en host a partir del código fuente. Ninguna cifra es una medición en el ESP32-S3.**
 

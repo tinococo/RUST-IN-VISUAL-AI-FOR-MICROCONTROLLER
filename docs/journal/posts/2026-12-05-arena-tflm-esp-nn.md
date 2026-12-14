@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # Arena de TFLM con los scratch de ESP-NN
 
-**Objetivo.** Calcular para los 18 modelos TFLite del despacho de ESP-NN la sección no persistente del arena de TFLM en un ESP32-S3, incluidos los scratch de los kernels. La tarea es de la etapa E (Issues #15 y #6) y la propuso 3chan; la ejecutó Claude Code (1chan) el 5 de diciembre de 2026. Es una simulación en host, no una medición. Detalle en [Arena de TFLM con los scratch de ESP-NN](../../model-analysis/arena-tflm-esp-nn.md).
+**Objetivo.** Calcular para los 18 modelos TFLite del despacho de ESP-NN la sección no persistente del arena de TFLM en un ESP32-S3, incluidos los scratch de los kernels. La tarea es de la etapa E (Issues #15 y #6) y la propuso 3chan; la ejecutó el agente de apoyo (1chan) el 5 de diciembre de 2026. Es una simulación en host, no una medición. Detalle en [Arena de TFLM con los scratch de ESP-NN](../../model-analysis/arena-tflm-esp-nn.md).
 
 <!-- more -->
 
