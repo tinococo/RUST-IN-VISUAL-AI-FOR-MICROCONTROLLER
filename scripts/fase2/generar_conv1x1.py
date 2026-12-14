@@ -56,6 +56,45 @@ def cuerpo(nv, modo):
             + recuant(modo))
 
 
+def macs_alineado(nv):
+    """MAC de una posición con la entrada alineada a 16 (cin múltiplo de 16): q6 trae el primer vector; cada
+    `vmulas.accx.ld.ip` multiplica un vector y carga el siguiente; al final se carga en q6 el primero de la posición
+    siguiente."""
+    L, cur, sig = [], "q6", "q7"
+    for s in range(nv - 1):
+        L.append(f"ee.vmulas.s8.accx.ld.ip {sig}, {{p}}, 16, {cur}, q{s}")
+        cur, sig = sig, cur
+    L += [f"ee.vmulas.s8.accx {cur}, q{nv - 1}", "ee.vld.128.ip q6, {p}, 16"]
+    return L
+
+
+def cuerpo_alineado(nv, modo):
+    pesos = [f"ee.vld.128.ip q{s}, {{w}}, 16" for s in range(nv)]
+    return (pesos + ["ssr {sh}", "ee.vld.128.ip q6, {p}, 16", "ee.zero.accx"] + macs_alineado(nv)
+            + ["rur.accx_0 {t}", "addi {n}, {n}, -1", "beqz {n}, 4f", "2:", "ee.zero.accx"]
+            + entrelazar(macs_alineado(nv), recuant(modo))
+            + ["addi {n}, {n}, -1", "rur.accx_0 {t}", "bnez {n}, 2b", "4:"] + recuant(modo))
+
+
+def bloque_alineado(nv, modo):
+    lineas = "\n".join(f'                "{l}",' for l in cuerpo_alineado(nv, modo))
+    extra = ("                lo = in(reg) lo,\n" if modo == "relu" else "")
+    return f'''            ({nv}, {"true" if modo == "relu" else "false"}) => core::arch::asm!(
+{lineas}
+                w = inout(reg) w => _,
+                p = inout(reg) e => _,
+                o = inout(reg) o => _,
+                n = inout(reg) n => _,
+                cout = in(reg) cout,
+                b4 = in(reg) q[0],
+                mu = in(reg) q[1],
+                rt = in(reg) q[2],
+                sh = in(reg) q[3],
+{extra}                t = out(reg) _,
+                options(nostack),
+            ),'''
+
+
 def bloque(nv, modo):
     lineas = "\n".join(f'                "{l}",' for l in cuerpo(nv, modo))
     extra = ("                lo = in(reg) lo,\n" if modo == "relu" else "")
@@ -133,6 +172,36 @@ PIE = '''            _ => unreachable!("variante no generada"),
     }
 }
 
+/// Como [`conv1x1_canales`], con la entrada **alineada a 16** y `cin = 16·nv`: las posiciones forman un flujo
+/// continuo de vectores alineados, y cada `ee.vmulas.s8.accx.ld.ip` multiplica uno y carga el siguiente (como el
+/// 1×1 ACCX de ESP-NN). En tubería, como [`conv1x1_canales`].
+///
+/// # Safety
+/// `e` alineado a 16 y válido para `npos·cin + 16` bytes (la última posición carga un vector más); `pesos` con
+/// `cout·nv·16` bytes alineados a 16; `s` con `npos·cout` bytes; `params` con `cout` elementos.
+#[allow(clippy::too_many_arguments)]
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+pub unsafe fn conv1x1_canales_alineado(e: *const i8, npos: usize, nv: usize, pesos: *const i8, params: &[ParamAccx],
+                                       act: (i8, i8), relu: bool, s: *mut i8, cout: usize) {
+    let lo = act.0 as i32;
+    debug_assert!(admite(nv, relu, act) && e as usize % 16 == 0);
+    if npos == 0 {
+        return;
+    }
+    for oc in 0..cout {
+        let q = params[oc];
+        // SAFETY: precondiciones de la función.
+        unsafe {
+            let w = pesos.add(oc * nv * 16);
+            let (o, n) = (s.add(oc), npos);
+            match (nv, relu) {
+@@ALINEADO@@
+            _ => unreachable!("variante no generada"),
+            }
+        }
+    }
+}
+
 /// Modelo portable de [`conv1x1_canales`] (mismo orden de recorrido) para las pruebas del host.
 #[allow(clippy::too_many_arguments)]
 pub fn conv1x1_canales_modelo(e: &[i8], npos: usize, cin: usize, nv: usize, pesos: &[i8], params: &[ParamAccx],
@@ -159,5 +228,6 @@ if __name__ == "__main__":
     for nv in range(1, 7):
         for modo in ("relu", "plena"):
             partes.append(bloque(nv, modo) + "\n")
-    partes.append(PIE)
+    al = "".join(bloque_alineado(nv, modo) + "\n" for nv in range(1, 7) for modo in ("relu", "plena"))
+    partes.append(PIE.replace("@@ALINEADO@@\n", al))
     print("".join(partes), end="")
