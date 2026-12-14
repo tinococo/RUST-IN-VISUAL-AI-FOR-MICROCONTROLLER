@@ -40,7 +40,7 @@ Decisiones del usuario:
     - **`tinyengine-detection`** como alternativa ligera;
     - **ESP-DL `pedestrian_detect`** solo como referencia del fabricante (sin pasarlo a Rust);
     - **MOT17** solo para uso académico, con la licencia del dataset de Swift-YOLO sin verificar y aceptada.
-5. **B3-v2** es el firmware de referencia del LAB, con los tres motores.
+5. **B3-v5** es el firmware de referencia del LAB desde el 2026-12-14, con los tres motores y el optimizado v5. Sustituye a B3-v2.
 
 ## 3. Modelos
 
@@ -105,9 +105,9 @@ Descartados: TinyissimoYOLO (no tiene pesos entrenados, verificado en `19bea4b`)
 
 ## 5. La placa y el firmware: procedimiento imprescindible
 
-- **Firmware de referencia actual del LAB:** build **B3-v2** de `neuroyams-lab-fw-idf` 0.2.0 (commit `8c9bdd79`, motores `tflm-esp-nn`, `rust-equivalente` y `rust-optimizado` 2.0.0).
-    - Imagen completa de 16 MB: **SHA-256 `e27b6bd24290b574b41281218479b3a5e9e13b5f1e80b63ab0eb0ca83532fb5c`**, en `D:\investigacion\NEUROYAMS-LAB\respaldos-flash\2026-12-09-lab-b3v2\flash-referencia-lab-b3v2.bin`.
-    - Imágenes anteriores: `941c0775…` y `9d355683…`.
+- **Firmware de referencia actual del LAB (desde el 2026-12-14):** build **B3-v5** de `neuroyams-lab-fw-idf` 0.2.0 (identidad `e8a84f08cd86-dirty`, motores `tflm-esp-nn`, `rust-equivalente` y `rust-optimizado` v5).
+    - Imagen completa de 16 MB: **SHA-256 `82436cf0f978c605e126b320c1e82ce7247e2cc64efc49e848c9ef1b6ef28939`**, en `D:\investigacion\NEUROYAMS-LAB\respaldos-flash\2026-12-14-lab-b3v5\flash-referencia-lab-b3v5.bin`.
+    - Imágenes anteriores: B3-v2 `e27b6bd2…` (`respaldos-flash\2026-12-09-lab-b3v2\flash-referencia-lab-b3v2.bin`), `941c0775…` y `9d355683…`.
 - **Respaldo** antes de flashear: `espflash read-flash --chip esp32s3 --port COM12 0x0 0x1000000 <archivo>`, y `sha256sum`.
 - **Restauración:** `espflash write-bin --chip esp32s3 --port COM12 0x0 <archivo>`, relectura y comparación del SHA.
 - **Flasheo de un build ESP-IDF:** con el Python de ESP-IDF (`C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe`):
@@ -177,6 +177,7 @@ Dos líneas lanzadas en paralelo. Si se cortan, su estado está en los commits d
 | Arnés e informe de la Fase III | `scripts/fase2/arnes_fase3.py` y `informe_fase3.py` |
 | Resultados de la Fase III | `results/fases/fase3/2026-12-09/` (v1) y `results/fases/fase3/2026-12-09-v2/` (v2) |
 | Validación del LAB B3-v2 | `docs/lab/validacion-lab-b3v2.md` y `results/laboratorio/neuroyams-lab/2026-12-09-validacion-lab-b3v2/` |
+| Validación del LAB B3-v5 (cierre de la Fase III) | `docs/lab/validacion-lab-b3v5.md` y `results/laboratorio/neuroyams-lab/2026-12-14-validacion-lab-b3v5/` |
 | Carrera en la placa | `results/laboratorio/neuroyams-lab/2026-12-09-carrera-placa/` |
 | Detectores | `docs/model-analysis/detector-personas.md` (PR #90) |
 | Entornos | LAB: `D:\investigacion\NEUROYAMS-LAB\.lab-venv`. TFLite: `.tflite-venv`. ESP-IDF v5.5.4: `C:\Espressif\tools`. Rust: `cargo +esp`. Documentación: `$TEMP\neuroyams-mkdocs-v8` (`mkdocs build --strict`) |

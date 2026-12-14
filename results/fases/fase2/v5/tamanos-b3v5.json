@@ -1,0 +1,32 @@
+{
+ "descripcion": "Tamaño de las secciones del build B3 (tres motores) con el optimizado v2 (D:/nyb/b3v2, imagen de referencia del LAB hasta el 2026-12-14) y con el optimizado v5 (D:/nyb/b3v5g, nueva imagen de referencia). Compilados con herramientas/compilar.ps1 -Variante B3, ESP-IDF v5.5.4 y el mismo sdkconfig. Tamaños leídos de las cabeceras de sección del ELF.",
+ "b3_v2": {
+  "elf_sha256": "19599061a02b3286d5645bcfc801c6e7c0add835dcc2b45899527957270bd458",
+  "secciones": {
+   ".iram0.text": 62635,
+   ".dram0.data": 14200,
+   ".dram0.bss": 254792,
+   ".flash.text": 416580,
+   ".flash.rodata": 2767008
+  }
+ },
+ "b3_v5": {
+  "elf_sha256": "f51e16607cb2353c6e8d8d654082dc898b133265e989cf2370b37c0b410569ef",
+  "bin_sha256": "d9467d6aa035fb9970f58935beb1b21d320405a8feaeacdb35b00e94c7a7baaf",
+  "bin_bytes": 3275472,
+  "secciones": {
+   ".iram0.text": 62635,
+   ".dram0.data": 14200,
+   ".dram0.bss": 254792,
+   ".flash.text": 429456,
+   ".flash.rodata": 2767712
+  }
+ },
+ "delta_v5_menos_v2": {
+  ".iram0.text": 0,
+  ".dram0.data": 0,
+  ".dram0.bss": 0,
+  ".flash.text": 12876,
+  ".flash.rodata": 704
+ }
+}

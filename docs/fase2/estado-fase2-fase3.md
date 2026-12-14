@@ -19,7 +19,7 @@ NEUROYAMS tiene tres fases y termina en la tercera (orden científico de `AGENTS
 |---|---|---|
 | I | Ingeniería inversa de las arquitecturas de los 20 papers | **Cerrada.** Matriz comparativa del PR #83, en `main` |
 | II | Implementación en Rust: una versión **equivalente** (bit a bit igual a TFLite `BUILTIN_REF`) y otra **optimizada**, también bit a bit igual | **Terminada en código y verificada en el host.** La autoprueba PIE pasó en la placa |
-| III | Validación en NEUROYAMS LAB: **TFLM + ESP-NN (C/C++ original)** frente a **Rust equivalente** frente a **Rust optimizado** | **En curso en la placa** (COM12) |
+| III | Validación en NEUROYAMS LAB: **TFLM + ESP-NN (C/C++ original)** frente a **Rust equivalente** frente a **Rust optimizado** | **Cerrada el 2026-12-14** con el optimizado v5 (§7.5, §8 y §9). La energía queda fuera porque no hay instrumentación |
 
 **Modelos aprobados por el usuario** (Issue #87, PR #83), todos de Wake Vision, para la detección de personas:
 
@@ -265,17 +265,49 @@ Build B3-v2 (`8c9bdd79`), dos arranques, `results/fases/fase3/2026-12-09-v2/`. E
 - **Memoria:** la arena es la misma que en la v1 (15 008, 34 672 y 29 536 B frente a 18 188, 53 484 y 107 612 B de TFLM). La pila es de 832-960 B, frente a 2 832-2 864 B de TFLM.
 - **Flash:** B3-v2 − B3-v1 = +1 236 B de `.text` y +18 624 B de `.rodata` (los parámetros ACCX). La DRAM no cambia.
 
+### 7.5 Iteraciones v3 a v5: Rust por delante en los tres modelos (2026-12-13/14, [M-placa])
+
+Objetivo acordado con el usuario: que el optimizado también supere a ESP-NN en `wv-anas-benalla`. Cada versión se validó con la autoprueba PIE en la placa (12 000 casos, 0 fallos, huellas iguales a las del PC) y con el arnés de la Fase III. Los resultados están en `results/fases/fase3/2026-12-14-v{3,4,5}-arranque*`.
+
+Cambios principales:
+
+- **v3:** recuantización por teselas.
+- **v4:** recuantización con dos salidas intercaladas.
+- **v5:**
+    - recuantización fusionada con la extracción de QACC;
+    - MAC de la depthwise desenrollado 3×3 y 5×5, generado por `scripts/fase2/generar_mac_dw.py`;
+    - copia de las columnas del anillo en ensamblador;
+    - 1×1 con canalización, variante alineada y variante por parejas para C = 16m+8, generada por `scripts/fase2/generar_conv1x1.py`.
+
+| Modelo | TFLM + ESP-NN | v2 | v3 | v4 | **v5** | **v5 / TFLM** |
+|---|---|---|---|---|---|---|
+| colabnas-k2-c3 | 949 553 | 923 023 | 883 142 | 883 139 | **893 717** | **0,941 (−5,9 %)** |
+| wv-anas-benalla | 4 416 062 | 7 087 236 | 6 681 426 | 6 549 911 | **4 278 105** | **0,969 (−3,1 %)** |
+| wv-benx13 | 7 237 841 | 4 068 778 | 3 780 079 | 3 764 504 | **2 928 173** | **0,405 (−59,5 %)** |
+
+Las cifras son medianas de `ciclos_motor` del arranque 1. El informe consolidado de los dos arranques está en `results/fases/fase3/2026-12-14-v5/informe.md`.
+
+- **Equivalencia:** 0 bytes distintos en las 12 combinaciones (32 sintéticas + 500 de Wake Vision por combinación y arranque). El top-1 es idéntico al de TFLM: 359, 417 y 410 de 500.
+- **Reproducibilidad:** los arranques 1 y 2 difieren menos de un 0,01 %.
+- **colabnas** es un 1,2 % más lento que en la v3 y la v4. Sigue por delante de TFLM. La v5 no está afinada para su perfil.
+- **Dispersión marcada en benx13:** un 4,15 % en los dos arranques, frente a un 0,10-0,15 % dentro de cada entrada. Depende de la entrada, como ocurría en la v2. La hipótesis [H], sin comprobar, es que la causa son las ramas de la recuantización que dependen de los datos.
+- **Memoria:**
+    - la arena no cambia respecto a la v2;
+    - la pila del optimizado pasa de 832-960 B a 760 B en colabnas, 2 848 B en anas y 2 664 B en benx13, por los búferes de teselas y de pesos en la pila;
+    - sigue por debajo de la de TFLM: 2 544, 3 072 y 2 832 B.
+- **Flash:** B3-v5 − B3-v2 = +12 876 B de `.flash.text` y +704 B de `.flash.rodata`, por los kernels desenrollados. IRAM y DRAM no cambian (`results/fases/fase2/v5/tamanos-b3v5.json`).
+
 ## 8. Conclusiones de las Fases II y III
 
 1. **Equivalencia [M-placa]:** los motores Rust (equivalente, optimizado v1 y v2) reproducen **bit a bit** la inferencia INT8 de TFLM + ESP-NN en el ESP32-S3 en los tres modelos: 0 bytes distintos en 30 combinaciones motor × modelo × arranque, con 532 entradas cada una. Por eso la exactitud es idéntica.
 2. **Latencia:**
     - **El Rust equivalente** (escalar, transcripción de la referencia) es entre 12 y 50 veces más lento. Es lo esperado sin PIE.
-    - **El Rust optimizado v2:**
-        - es **un 44 % más rápido que ESP-NN en wv-benx13**, porque evita las rutas escalares lentas de ESP-NN con C mod 8 ≠ 0 que identificó la Fase I;
-        - está **en paridad en colabnas-k2-c3** (−2,3 %);
-        - es **un 61 % más lento en wv-anas-benalla**, donde ESP-NN ya va por rutas SIMD muy afinadas.
+    - **El Rust optimizado v5** es más rápido que TFLM + ESP-NN en los tres modelos y en los dos arranques:
+        - un **59,5 % más rápido en wv-benx13**, porque evita las rutas escalares lentas de ESP-NN con C mod 8 ≠ 0 que identificó la Fase I;
+        - un **5,9 % más rápido en colabnas-k2-c3**;
+        - un **3,1 % más rápido en wv-anas-benalla**, donde ESP-NN ya va por rutas SIMD muy afinadas. Con la v2 era un 61 % más lento (§7.5).
     - **La v1 era entre 1,9 y 5,6 veces más lenta:** demuestra que el lenguaje no determina el resultado; lo determina el código máquina de los bucles internos.
-3. **Memoria:** Rust usa **menos arena** (entre −17 % y −73 %) y **unas 3 veces menos pila**, porque el plan de memoria es AOT y no hay intérprete. Ocupa **~150-170 KB más de flash** por motor, porque los tres conviven en el mismo binario.
+3. **Memoria:** Rust usa **menos arena** (entre −17 % y −73 %) y **menos pila** que TFLM (760-2 848 B frente a 2 544-3 072 B), porque el plan de memoria es AOT y no hay intérprete. Ocupa **~150-180 KB más de flash** por motor, porque los tres conviven en el mismo binario. La v5 añade 13,6 KB a la v2.
 4. **Método:** las predicciones registradas antes de medir funcionaron como control:
     - PT3.0 se refutó para la v1;
     - el diagnóstico con el desensamblado explicó el porqué con un CPI casi constante;
@@ -284,7 +316,7 @@ Build B3-v2 (`8c9bdd79`), dos arranques, `results/fases/fase3/2026-12-09-v2/`. E
     - superioridad general de Rust: es un resultado por modelo y por ruta de kernel;
     - energía: no hay instrumentación;
     - exactitud del test completo: solo 500 imágenes; las cifras completas son del PR #84;
-    - causas no comprobadas: la dispersión de benx13 y el margen restante de anas, que serían trabajo futuro, fuera del alcance acordado.
+    - causas no comprobadas: la dispersión de benx13, que depende de la entrada, sería trabajo futuro, fuera del alcance acordado.
 
 ## 9. Incorporación al LAB (2026-12-09, aprobada por el usuario)
 
@@ -295,7 +327,25 @@ Build B3-v2 (`8c9bdd79`), dos arranques, `results/fases/fase3/2026-12-09-v2/`. E
 - **Regresión F4:** 576/576 inferencias idénticas.
 - **Reconexión por RTS:** correcta.
 - **Contratos:** los tres modelos quedan con `lab: validado` y `motores_validados` = los tres motores.
-- **Pendiente:** probar la GUI de forma interactiva con los motores Rust.
+- **GUI:** probada en vivo con B3-v5 el 2026-12-14 (ver §10).
+
+## 10. Cierre de la Fase III con B3-v5 (2026-12-14, aprobado por el usuario)
+
+- **Nueva imagen de referencia:** el build **B3-v5** (optimizado v5), SHA-256 `82436cf0…8939`, estable entre arranques. Sustituye a B3-v2. Detalle en `docs/lab/validacion-lab-b3v5.md`.
+- **Validación con las herramientas del LAB** en los tres motores × tres modelos:
+    - el SHA del modelo coincide;
+    - en la semántica, el dispositivo da lo mismo que el host (3/3).
+- **Regresión F4:** 576/576 inferencias idénticas.
+- **Reconexión por RTS:** 3/3 correctas.
+- **GUI en vivo:**
+    - en «Comparación C++ vs Rust», 20,22 ms frente a 19,17 ms, con 100/100 salidas idénticas;
+    - en «Proceso del modelo», las salidas son idénticas;
+    - en la expo, 110/110 fotogramas coinciden;
+    - en la pestaña «Evolución de Rust», la progresión v2-v5.
+- **Contratos:** los tres modelos apuntan a la imagen B3-v5 y a su evidencia.
+- **Fuera de alcance:**
+    - la energía, porque no hay instrumentación (el plan la pide «cuando haya instrumentación adecuada»);
+    - la exactitud del test completo, que es la de la Fase I (PR #84).
 
 ## Registro de la noche
 
