@@ -75,6 +75,9 @@ pub fn bytes_scratch(p: &ConvAccx, fe: Forma, fs: Forma) -> usize {
     if g.filas { p.kernel.0 as usize * g.l_fila + 15 } else { 0 }
 }
 
+/// Posiciones mínimas para usar [`conv1x1::conv1x1_pares`].
+const PAREJAS_MIN: usize = 32;
+
 /// Búfer alineado de la pila para los píxeles del modo directo cuyas ventanas saldrían de la entrada.
 #[repr(C, align(16))]
 struct Aux([i8; 16 * NV_MAX + 32]);
@@ -168,7 +171,9 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
             // Con cin = 16·m + 8 (m = 1, 2), parejas de posiciones con cargas alineadas ([`conv1x1::conv1x1_pares`])
             // desde la primera posición alineada a 16; lo que quede a los lados, por la ventana no alineada.
             let (mut a0, mut a1) = (k0, k0);
-            if cin % 16 == 8 && (16 + 8..=32 + 8).contains(&cin) {
+            // Con pocas posiciones no compensa preparar los pesos desplazados de cada canal (medido en la placa:
+            // las 1×1 de 4×4 y 2×2 de WV-Anas-Benalla iban más lentas por parejas).
+            if cin % 16 == 8 && (16 + 8..=32 + 8).contains(&cin) && k1 - k0 >= PAREJAS_MIN {
                 if let Some(k) = (k0..k1.min(k0 + 16)).find(|&k| (ini_e + k * cin) % 16 == 0) {
                     // La última pareja lee 16 bytes más allá de su segunda posición.
                     let mut np = (k1 - k) / 2;
