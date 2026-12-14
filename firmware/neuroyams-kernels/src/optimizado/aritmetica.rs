@@ -459,3 +459,267 @@ pub fn recuantizar_tesela_v3(accs: &[[i32; 16]], params: &[ParamAccx], act: (i8,
         }
     }
 }
+
+// ------------------------------------------------------------------------------------------------
+// v5: tesela traspuesta (canal × píxel) y todos los canales en un solo `asm!`
+// ------------------------------------------------------------------------------------------------
+
+/// Píxeles por tesela traspuesta de [`recuantizar_tesela_t`].
+pub const TESELA_T: usize = 16;
+
+/// Tesela traspuesta: `tt[j][t]` es el acumulador del canal `j` en el píxel `t`.
+pub type TeselaT = [[i32; TESELA_T]; 16];
+
+/// Estado de [`recuantizar_tesela_t`] que el `asm!` lee y avanza en memoria (no caben más registros).
+#[repr(C)]
+#[cfg_attr(not(all(feature = "pie", target_arch = "xtensa")), allow(dead_code))]
+struct Marco {
+    acc: *const i32,
+    out: *mut i8,
+    np: i32,
+    fin: *const ParamAccx,
+}
+
+/// **v5.** Para cada canal `j < params.len()` y píxel `t < np`:
+/// `s[ini + t·paso + j] = recuantizar_accx(tt[j][t], &params[j], act)`.
+///
+/// La tesela está traspuesta, así que los píxeles de un canal son contiguos. Sin activación, con `act = (−128, 127)`
+/// (las DEPTHWISE de WV-Anas-Benalla), **todos los canales van en un solo `asm!`**: los parámetros del canal se cargan
+/// de `params` con desplazamientos fijos, los punteros de columna se avanzan en un pequeño marco en memoria y el
+/// recorte es `clamps 7`. Cada vuelta del bucle de píxeles hace dos salidas intercaladas, con la corrección de
+/// signo completa (siempre válida). En la v4 el compilador recargaba de la pila unas 45 instrucciones por canal.
+/// Con otra activación, el bucle por canal de la v4 sobre la tesela traspuesta. En el host, la versión comprobada.
+#[inline(always)]
+pub fn recuantizar_tesela_t(tt: &TeselaT, np: usize, params: &[ParamAccx], act: (i8, i8), s: &mut [i8], ini: usize,
+                            paso: usize) {
+    let n = params.len();
+    if np == 0 || n == 0 {
+        return;
+    }
+    assert!(np <= TESELA_T && n <= 16 && paso >= n && ini + (np - 1) * paso + n <= s.len(), "tesela fuera de la salida");
+    let (lo, hi) = (act.0 as i32, act.1 as i32);
+    #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+    if (lo, hi) == (-128, 127) {
+        let mut marco = Marco {
+            acc: tt.as_ptr() as *const i32,
+            // SAFETY: `ini` está dentro de `s` (comprobado arriba).
+            out: unsafe { s.as_mut_ptr().add(ini) },
+            np: np as i32,
+            // SAFETY: un elemento más allá del final de `params`, solo para comparar.
+            fin: unsafe { params.as_ptr().add(n) },
+        };
+        // SAFETY: lee `n` parámetros de `params` y `np` acumuladores de cada una de las `n` primeras filas de `tt`
+        // (paso de fila TESELA_T·4 = 64 bytes); escribe `np` bytes de `s` por canal con paso `paso`, dentro del
+        // tramo comprobado arriba; lee y escribe `marco`. Solo usa registros escalares y SAR.
+        unsafe {
+            core::arch::asm!(
+                "1:",
+                "l32i {b4}, {pp}, 0",
+                "l32i {mu}, {pp}, 4",
+                "l32i {rt}, {pp}, 8",
+                "l32i {m}, {pp}, 12",
+                "ssr {m}",
+                "addi {pp}, {pp}, 16",
+                "l32i {q}, {cfg}, 0",
+                "addi {t}, {q}, 64",
+                "s32i {t}, {cfg}, 0",
+                "l32i {ob}, {cfg}, 4",
+                "addi {t}, {ob}, 1",
+                "s32i {t}, {cfg}, 4",
+                "l32i {n}, {cfg}, 8",
+                "addi {n}, {n}, -2",
+                "bltz {n}, 3f",
+                "2:",
+                "l32i {t}, {q}, 0",
+                "l32i {u}, {q}, 4",
+                "addx4 {t}, {t}, {b4}",
+                "addx4 {u}, {u}, {b4}",
+                "mulsh {t}, {t}, {mu}",
+                "mulsh {u}, {u}, {mu}",
+                "addi {q}, {q}, 8",
+                "addi {m}, {t}, 1",
+                "srai {m}, {m}, 31",
+                "add {t}, {t}, {rt}",
+                "addx2 {t}, {m}, {t}",
+                "addi {m}, {u}, 1",
+                "srai {m}, {m}, 31",
+                "add {u}, {u}, {rt}",
+                "addx2 {u}, {m}, {u}",
+                "sra {t}, {t}",
+                "sra {u}, {u}",
+                "clamps {t}, {t}, 7",
+                "clamps {u}, {u}, 7",
+                "s8i {t}, {ob}, 0",
+                "add {ob}, {ob}, {paso}",
+                "s8i {u}, {ob}, 0",
+                "add {ob}, {ob}, {paso}",
+                "addi {n}, {n}, -2",
+                "bgez {n}, 2b",
+                "3:",
+                // n = −1 si queda un píxel suelto, −2 si no.
+                "bbci {n}, 0, 4f",
+                "l32i {t}, {q}, 0",
+                "addx4 {t}, {t}, {b4}",
+                "mulsh {t}, {t}, {mu}",
+                "addi {m}, {t}, 1",
+                "srai {m}, {m}, 31",
+                "add {t}, {t}, {rt}",
+                "addx2 {t}, {m}, {t}",
+                "sra {t}, {t}",
+                "clamps {t}, {t}, 7",
+                "s8i {t}, {ob}, 0",
+                "4:",
+                "l32i {t}, {cfg}, 12",
+                // El cuerpo pasa de 128 bytes: `bne` no llega a 1b; `j` sí.
+                "beq {pp}, {t}, 5f",
+                "j 1b",
+                "5:",
+                cfg = in(reg) &mut marco as *mut Marco,
+                pp = inout(reg) params.as_ptr() => _,
+                paso = in(reg) paso,
+                b4 = out(reg) _,
+                mu = out(reg) _,
+                rt = out(reg) _,
+                m = out(reg) _,
+                q = out(reg) _,
+                ob = out(reg) _,
+                n = out(reg) _,
+                t = out(reg) _,
+                u = out(reg) _,
+                options(nostack),
+            );
+        }
+        return;
+    }
+    #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+    for (j, p) in params.iter().enumerate() {
+        // SAFETY: lee `np` acumuladores de la fila `j` de `tt` (contiguos) y escribe `np` bytes de `s`
+        // con paso `paso`, todos dentro de los tramos (comprobado arriba). Solo usa registros escalares y SAR.
+        unsafe {
+            let pa = tt[j].as_ptr();
+            let o = s.as_mut_ptr().add(ini + j);
+            if sin_correccion(p, lo) {
+                core::arch::asm!(
+                    "ssr {m}",
+                    "addi {n}, {n}, -2",
+                    "bltz {n}, 3f",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "l32i {u}, {pa}, 4",
+                    "addx4 {t}, {t}, {b4}",
+                    "addx4 {u}, {u}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "mulsh {u}, {u}, {mu}",
+                    "addi {pa}, {pa}, 8",
+                    "add {t}, {t}, {rt}",
+                    "add {u}, {u}, {rt}",
+                    "sra {t}, {t}",
+                    "sra {u}, {u}",
+                    "max {t}, {t}, {lo}",
+                    "max {u}, {u}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "min {u}, {u}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "s8i {u}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -2",
+                    "bgez {n}, 2b",
+                    "3:",
+                    // n = −1 si queda un píxel suelto, −2 si no.
+                    "bbci {n}, 0, 4f",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "add {t}, {t}, {rt}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "4:",
+                    m = inout(reg) p[3] => _,
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    u = out(reg) _,
+                    options(nostack),
+                )
+            } else {
+                core::arch::asm!(
+                    "ssr {m}",
+                    "addi {n}, {n}, -2",
+                    "bltz {n}, 3f",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "l32i {u}, {pa}, 4",
+                    "addx4 {t}, {t}, {b4}",
+                    "addx4 {u}, {u}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "mulsh {u}, {u}, {mu}",
+                    "addi {pa}, {pa}, 8",
+                    "addi {m}, {t}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {t}, {t}, {rt}",
+                    "addx2 {t}, {m}, {t}",
+                    "addi {m}, {u}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {u}, {u}, {rt}",
+                    "addx2 {u}, {m}, {u}",
+                    "sra {t}, {t}",
+                    "sra {u}, {u}",
+                    "max {t}, {t}, {lo}",
+                    "max {u}, {u}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "min {u}, {u}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "s8i {u}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -2",
+                    "bgez {n}, 2b",
+                    "3:",
+                    // n = −1 si queda un píxel suelto, −2 si no.
+                    "bbci {n}, 0, 4f",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "addi {m}, {t}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {t}, {t}, {rt}",
+                    "addx2 {t}, {m}, {t}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "4:",
+                    m = inout(reg) p[3] => _,
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    u = out(reg) _,
+                    options(nostack),
+                )
+            }
+        }
+    }
+        #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+    for (j, p) in params.iter().enumerate() {
+        for t in 0..np {
+            s[ini + t * paso + j] = recuantizar_accx_canal(tt[j][t], p, lo, hi);
+        }
+    }
+}

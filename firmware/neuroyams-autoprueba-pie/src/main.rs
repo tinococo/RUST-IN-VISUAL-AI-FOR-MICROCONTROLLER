@@ -14,7 +14,7 @@
 //!
 //! **v4:** antes de la autoprueba mide por etapas el DEPTHWISE con anillo en tres formas de WV-Anas-Benalla
 //! ([`neuroyams_kernels::optimizado::perfil_dw`], CCOUNT, mínimo de [`REPETICIONES`] ejecuciones) y lo imprime en
-//! líneas `NY-PERFIL-DW`, con `igual=1` si las salidas v4 y v3 son bit a bit las de la referencia.
+//! líneas `NY-PERFIL-DW`, con `igual=1` si la salida del kernel es bit a bit la de la referencia.
 //!
 //! El coprocesador PIE es el CP3 (`cop_ai`) [F: ESP-IDF v5.5.4,
 //! components/xtensa/esp32s3/include/xtensa/config/tie.h:35-50]; en bare-metal CPENABLE arranca a 0, así que se
