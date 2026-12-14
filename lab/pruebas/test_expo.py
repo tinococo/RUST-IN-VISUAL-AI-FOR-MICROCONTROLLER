@@ -76,7 +76,10 @@ def test_motor_comparado_reconfigura_y_junta_los_dos():
 
 def test_texto_de_la_comparacion():
     f = expo.VentanaExpo._comparacion_txt
-    assert f([60.0], [40.0]) == "Rust fue 1.5 veces más rápido que C++"
-    assert f([40.0], [60.0]) == "C++ fue 1.5 veces más rápido que Rust"
-    assert f([50.0], [51.0]) == "C++ y Rust tardaron casi lo mismo"
+    assert f([60.0], [40.0]) == "C++ 60,00 ms · Rust 40,00 ms → Rust fue 33,3 % más rápido que C++ (1,50×)"
+    assert f([40.0], [60.0]) == "C++ 40,00 ms · Rust 60,00 ms → C++ fue 33,3 % más rápido que Rust (1,50×)"
+    # Diferencias pequeñas se muestran con su valor real, sin redondear a «casi lo mismo» ni a 1,1
+    assert f([20.22], [19.17]) == "C++ 20,22 ms · Rust 19,17 ms → Rust fue 5,2 % más rápido que C++ (1,05×)"
+    assert f([50.0], [50.0]) == "C++ 50,00 ms · Rust 50,00 ms → tardaron lo mismo"
+    assert expo.VentanaExpo._txt_ms([19.17, 19.18, 19.16]) == "la red tarda 19,17 ms por cuadro en el chip"
     assert f([], [1.0]) == ""
