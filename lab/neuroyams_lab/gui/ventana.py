@@ -23,6 +23,7 @@ from .panel_carrera import PanelCarrera
 from .panel_conteo import PanelConteo
 from .panel_consola import PanelConsola
 from .panel_estimulos import PanelEstimulos
+from .panel_evolucion import PanelEvolucion
 from .panel_fuente import PanelFuente
 from .panel_historial import PanelHistorial
 from .panel_inspeccion import PanelInspeccion
@@ -78,6 +79,7 @@ class Ventana(QMainWindow):
         self.p_carrera = PanelCarrera(self._contexto_carrera)
         self.p_conteo = PanelConteo(lambda: self.p_usb.conectado)
         self.p_proceso = PanelProceso(self._contexto_carrera)
+        self.p_evolucion = PanelEvolucion()
         self._montar_control()
         self._montar_vistas()
 
@@ -91,6 +93,7 @@ class Ventana(QMainWindow):
         tabs = QTabWidget()
         tabs.addTab(self.p_carrera, "Comparación C++ vs Rust")
         tabs.addTab(self.p_proceso, "Proceso del modelo")
+        tabs.addTab(self.p_evolucion, "Evolución de Rust")
         tabs.addTab(self.p_conteo, "Conteo de personas")
         tabs.addTab(self.p_usb, "Monitor USB")
         tabs.addTab(avanzado, "Avanzado")
