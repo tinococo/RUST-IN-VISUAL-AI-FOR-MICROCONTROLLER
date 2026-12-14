@@ -125,9 +125,139 @@ impl MacAnillo for super::carriles::Pie {
         let (tp, pw, pv) = (dirs.as_ptr(), w.as_ptr(), v.0.as_mut_ptr());
         let n = kh;
         // SAFETY: lee kh·kw vectores alineados del anillo y de `w` (dentro de los tramos, precondición del trait)
-        // y la tabla `tab`; escribe 64 bytes de `v` (alineado a 16). Usa q0, q1, q2 y QACC, que el compilador no
+        // y la tabla `tab`; escribe 64 bytes de `v` (alineado a 16). Usa q0-q3 y QACC, que el compilador no
         // usa.
         unsafe {
+            // v5: 5×5 y 3×3 desenrolladas por completo (scripts/fase2/generar_mac_dw.py): sin bucle de filas, con la
+            // dirección de la fila siguiente calculada antes y la entrada alternando q0/q3.
+            if (kh, kw) == (5, 5) {
+                core::arch::asm!(
+                    "ee.zero.qacc",
+                    "l32i {pa}, {tab}, 0",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "add {pa}, {pa}, {off}",
+                    "l32i {pb}, {tab}, 4",
+                    "ee.vld.128.xp q0, {pa}, {paso}",
+                    "add {pb}, {pb}, {off}",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vld.128.xp q3, {pb}, {paso}",
+                    "ee.vmulas.s8.qacc q0, q1",
+                    "l32i {pa}, {tab}, 8",
+                    "add {pa}, {pa}, {off}",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vld.128.xp q0, {pa}, {paso}",
+                    "ee.vmulas.s8.qacc q3, q2",
+                    "l32i {pb}, {tab}, 12",
+                    "add {pb}, {pb}, {off}",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vld.128.xp q3, {pb}, {paso}",
+                    "ee.vmulas.s8.qacc q0, q1",
+                    "l32i {pa}, {tab}, 16",
+                    "add {pa}, {pa}, {off}",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vld.128.xp q0, {pa}, {paso}",
+                    "ee.vmulas.s8.qacc q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vmulas.s8.qacc q0, q1",
+                    "ee.st.qacc_l.l.128.ip {pv}, 16",
+                    "ee.st.qacc_l.h.32.ip {pv}, 16",
+                    "ee.st.qacc_h.l.128.ip {pv}, 16",
+                    "ee.st.qacc_h.h.32.ip {pv}, 0",
+                    tab = in(reg) tp,
+                    off = in(reg) off,
+                    paso = in(reg) paso,
+                    pw = inout(reg) pw => _,
+                    pv = inout(reg) pv => _,
+                    pa = out(reg) _,
+                    pb = out(reg) _,
+                    options(nostack),
+                );
+                return;
+            }
+            if (kh, kw) == (3, 3) {
+                core::arch::asm!(
+                    "ee.zero.qacc",
+                    "l32i {pa}, {tab}, 0",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "add {pa}, {pa}, {off}",
+                    "l32i {pb}, {tab}, 4",
+                    "ee.vld.128.xp q0, {pa}, {paso}",
+                    "add {pb}, {pb}, {off}",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vld.128.xp q3, {pb}, {paso}",
+                    "ee.vmulas.s8.qacc q0, q1",
+                    "l32i {pa}, {tab}, 8",
+                    "add {pa}, {pa}, {off}",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q3, {pb}, {paso}, q3, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vld.128.xp q0, {pa}, {paso}",
+                    "ee.vmulas.s8.qacc q3, q2",
+                    "ee.vld.128.ip q2, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q1",
+                    "ee.vld.128.ip q1, {pw}, 16",
+                    "ee.vmulas.s8.qacc.ld.xp q0, {pa}, {paso}, q0, q2",
+                    "ee.vmulas.s8.qacc q0, q1",
+                    "ee.st.qacc_l.l.128.ip {pv}, 16",
+                    "ee.st.qacc_l.h.32.ip {pv}, 16",
+                    "ee.st.qacc_h.l.128.ip {pv}, 16",
+                    "ee.st.qacc_h.h.32.ip {pv}, 0",
+                    tab = in(reg) tp,
+                    off = in(reg) off,
+                    paso = in(reg) paso,
+                    pw = inout(reg) pw => _,
+                    pv = inout(reg) pv => _,
+                    pa = out(reg) _,
+                    pb = out(reg) _,
+                    options(nostack),
+                );
+                return;
+            }
             match kw {
                 3 => bloque_asm_alterno!(tp, n, off, paso, pw, pv, concat!(
                     "ee.vld.128.ip q2, {pw}, 16\n",
@@ -1427,7 +1557,53 @@ fn cargar_fila(dst: &mut [i8], e: &[i8], iy: isize, fe: Forma, pl: usize, wp: us
                                      ncol * ch / 4) }
         } else if palabras {
             let n4 = ch / 4;
-            for col in 0..ncol {
+            // v5: con 16 < C < 32 (c16 = 32), columnas enteras de 32 bytes con PIE (ventana no alineada de la entrada
+            // → dos vectores alineados del anillo). Los bytes 24-31 de la columna reciben los primeros canales del
+            // píxel siguiente: son carriles de relleno de canal, con peso 0, y la recuantización no los lee, así que su
+            // valor no importa. Las columnas cuya lectura saldría de la entrada van palabra a palabra.
+            #[allow(unused_mut)]
+            let mut col0 = 0;
+            #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+            if c16 == 32 && ch > 16 {
+                let (ini_e, fin_e) = (e.as_ptr() as usize, e.as_ptr() as usize + e.len());
+                let base = ini_e + o;
+                // Bloques leídos por la columna k: desde (base + k·ch) & !15, tres de 16 bytes.
+                let dentro = |k: usize| {
+                    let d = (base + k * ch) & !15;
+                    d >= ini_e && d + 48 <= fin_e
+                };
+                let mut n = 0;
+                if dentro(0) {
+                    n = ncol;
+                    while n > 0 && !dentro(n - 1) {
+                        n -= 1;
+                    }
+                }
+                if n > 0 {
+                    // SAFETY: las columnas 0 .. n leen bloques dentro de `e` (`dentro`) y escriben 32 bytes alineados
+                    // de `dst` cada una, dentro de las columnas interiores (comprobado arriba). Usa q0-q2.
+                    unsafe {
+                        core::arch::asm!(
+                            "loopgtz {n}, 2f",
+                            "ee.ld.128.usar.ip q0, {s}, 16",
+                            "ee.ld.128.usar.ip q1, {s}, 16",
+                            "ee.ld.128.usar.xp q2, {s}, {atras}",
+                            "ee.src.q q0, q0, q1",
+                            "ee.vst.128.ip q0, {d}, 16",
+                            "ee.src.q q1, q1, q2",
+                            "ee.vst.128.ip q1, {d}, 16",
+                            "2:",
+                            n = in(reg) n,
+                            s = inout(reg) base => _,
+                            d = inout(reg) dst.as_mut_ptr().add(pl * c16) => _,
+                            atras = in(reg) ch as isize - 32,
+                            options(nostack),
+                        )
+                    }
+                    col0 = n;
+                }
+            }
+            for col in col0..ncol {
                 // SAFETY: como arriba, columna a columna (`ch` bytes de cada lado).
                 unsafe { copiar_palabras(dst.as_mut_ptr().add((pl + col) * c16) as *mut u32,
                                          e.as_ptr().add(o + col * ch) as *const u32, n4) }
