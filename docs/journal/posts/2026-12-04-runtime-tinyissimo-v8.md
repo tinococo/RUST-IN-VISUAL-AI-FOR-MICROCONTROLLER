@@ -2,16 +2,16 @@
 date: 2026-12-04
 ---
 
-# Runtime medido de TinyissimoYOLO V8 y transferencia de Codex a Claude Code
+# Runtime medido de TinyissimoYOLO V8 y transferencia de Codex al agente de apoyo
 
-**Objetivo.** Completar los nueve puntos pendientes tras el PR #44 (Issues #14, #15 y #18) sin repetir la reconstrucción. Astra (Codex) había dejado sin confirmar, en la rama `investigacion/tinyissimo-v8-runtime-medido`, los binarios instrumentados y las mediciones del 3 y 4 de diciembre. Claude Code continuó el trabajo el 4 de diciembre de 2026. El resultado está en [Runtime medido de TinyissimoYOLO V8](../../model-analysis/tinyissimo-v8-runtime.md).
+**Objetivo.** Completar los nueve puntos pendientes tras el PR #44 (Issues #14, #15 y #18) sin repetir la reconstrucción. Astra (Codex) había dejado sin confirmar, en la rama `investigacion/tinyissimo-v8-runtime-medido`, los binarios instrumentados y las mediciones del 3 y 4 de diciembre. El agente de apoyo continuó el trabajo el 4 de diciembre de 2026. El resultado está en [Runtime medido de TinyissimoYOLO V8](../../model-analysis/tinyissimo-v8-runtime.md).
 
 <!-- more -->
 
 ## Qué hizo cada agente
 
 - **Astra:** `src/bin/{perfil_runtime,memoria_runtime,validar_intermedios,medir_paneles}.rs`, los scripts `comparar_grafo_tract.py`, `contrastar_intermedios.py` y `perfilar_ort.py`, y toda la evidencia de `results/runtime/runtime-v8/{tract,onnx,memoria,kernels}`. También las tres compilaciones de Cargo y `informar.py`.
-- **Claude Code:** la auditoría de la evidencia y `informar.py`, que verificó sus invariantes (300 latencias por motor, 128 validaciones intermedias y una suma de clases de memoria que reproduce el pico). Además, `compilacion/comparar_pe.py`, `memoria/vivos_en_pico.py`, `compilacion/sanear_logs.py`, esta entrada y la página de análisis.
+- **El agente de apoyo:** la auditoría de la evidencia y `informar.py`, que verificó sus invariantes (300 latencias por motor, 128 validaciones intermedias y una suma de clases de memoria que reproduce el pico). Además, `compilacion/comparar_pe.py`, `memoria/vivos_en_pico.py`, `compilacion/sanear_logs.py`, esta entrada y la página de análisis.
 
 ## Explicación técnica en Rust
 

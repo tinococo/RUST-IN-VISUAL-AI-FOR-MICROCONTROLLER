@@ -1,6 +1,6 @@
 # Empaquetado de operandos de baja precisión (SLBC de MCU-MixQ)
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Issue:** #6. **Paper:** #17, MCU-MixQ (sección IV-A, «SIMD-based Low-bitwidth Convolution», SLBC).
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo. **Issue:** #6. **Paper:** #17, MCU-MixQ (sección IV-A, «SIMD-based Low-bitwidth Convolution», SLBC).
 
 !!! note "Atribución"
     La técnica no es nuestra. La equivalencia entre el producto de polinomios y la convolución, y su uso para multiplicar varios operandos de pocos bits con una sola instrucción, se publicaron antes de MCU-MixQ, que cita HiKonv. MCU-MixQ la aplica a redes de precisión mixta en un Cortex-M7 (STM32F746). Este documento solo **formaliza las condiciones de exactitud** y las **verifica en Rust**. No hay mediciones de latencia.

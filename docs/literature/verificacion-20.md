@@ -1,6 +1,6 @@
 # Verificación de las 20 referencias seleccionadas
 
-**Fecha:** 4 de diciembre de 2026. **Autor:** Claude Code. **Issue:** #13. **Selección original:** [seleccion-20.md](seleccion-20.md) (PR #49), que se conserva sin cambios.
+**Fecha:** 4 de diciembre de 2026. **Autor:** el agente de apoyo. **Issue:** #13. **Selección original:** [seleccion-20.md](seleccion-20.md) (PR #49), que se conserva sin cambios.
 
 ## Método
 

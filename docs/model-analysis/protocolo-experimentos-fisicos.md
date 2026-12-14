@@ -1,6 +1,6 @@
 # Protocolo de los experimentos físicos F1-F4 con TFLM y ESP-NN en el ESP32-S3
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (investigador, subagente de 1chan). **Issue:** #18. **Estado:** protocolo propuesto. En este documento **no se ha medido nada en la placa** ni se ha usado COM12.
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (investigador, subagente de 1chan). **Issue:** #18. **Estado:** protocolo propuesto. En este documento **no se ha medido nada en la placa** ni se ha usado COM12.
 
 Este documento prepara la siguiente ronda de mediciones en el ESP32-S3 con los tres modelos que el PR #68 ya ejecutó en la placa: `mcunet-in0`, `micronets-vww2-oficial` y `person-detect-tflm`. Contiene los tensores de referencia, las predicciones con las que se contrastarán las mediciones y, para cada experimento, la hipótesis, las variables, la configuración, las repeticiones, los criterios y los registros. No selecciona arquitecturas.
 
@@ -262,7 +262,7 @@ En el firmware del PR #68 (`firmware/tflm-esp-nn-arena/`):
 
 ## 6. Riesgos y coordinación
 
-- **COM12 y la placa:** la reserva se coordina entre 1chan y 3chan por Claude Peers, y el usuario autoriza cada uso. Ningún experimento empieza sin acordarlo: quién usa el puerto, durante cuánto tiempo y qué firmware queda al final. Se cierra cualquier monitor abierto. En el PR #68, un `espflash monitor` abierto por el usuario dio `Access is denied`.
+- **COM12 y la placa:** la reserva se coordina entre 1chan y 3chan por canal entre agentes, y el usuario autoriza cada uso. Ningún experimento empieza sin acordarlo: quién usa el puerto, durante cuánto tiempo y qué firmware queda al final. Se cierra cualquier monitor abierto. En el PR #68, un `espflash monitor` abierto por el usuario dio `Access is denied`.
 - **Respaldo y restauración:** el mismo procedimiento del PR #68, §6.1 y §6.5:
     1. `espflash read-flash 0 0x1000000` **dos veces**, con SHA-256 idéntico, guardado fuera del repositorio;
     2. flasheo;

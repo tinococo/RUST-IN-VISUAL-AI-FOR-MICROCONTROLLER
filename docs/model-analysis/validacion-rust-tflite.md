@@ -1,6 +1,6 @@
 # Validación en Rust de los modelos TFLite
 
-**Fecha:** 4 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #17 y #6. **Base:** fixtures regeneradas y verificadas en el [análisis auditado](auditoria-politicas-memoria.md) (70 de 70 con el mismo SHA-256 que el PR #48).
+**Fecha:** 4 de diciembre de 2026. **Autor:** el agente de apoyo. **Issues:** #17 y #6. **Base:** fixtures regeneradas y verificadas en el [análisis auditado](auditoria-politicas-memoria.md) (70 de 70 con el mismo SHA-256 que el PR #48).
 
 ## Motores probados
 

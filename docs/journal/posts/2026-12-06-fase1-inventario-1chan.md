@@ -4,7 +4,7 @@ date: 2026-12-06
 
 # Fase I: inventario por dimensión de las familias de 1chan
 
-**Objetivo.** Saber, para cada familia asignada a 1chan (TinyissimoYOLO y YOLO, MCUNet, MCUNetV2, MicroNets, MCU-MixQ y ProxylessNAS) y para cada una de las 12 dimensiones de la Fase I, qué está hecho, con qué evidencia y qué falta, sin repetir trabajo. Lo pidió el usuario y lo ejecutó Claude Code (investigador, subagente de 1chan) el 6 de diciembre de 2026 (Issue #6). Resultado en [Fase I: inventario por dimensión de las familias de 1chan](../../model-analysis/fase1-inventario-1chan.md).
+**Objetivo.** Saber, para cada familia asignada a 1chan (TinyissimoYOLO y YOLO, MCUNet, MCUNetV2, MicroNets, MCU-MixQ y ProxylessNAS) y para cada una de las 12 dimensiones de la Fase I, qué está hecho, con qué evidencia y qué falta, sin repetir trabajo. Lo pidió el usuario y lo ejecutó el agente de apoyo (investigador, subagente de 1chan) el 6 de diciembre de 2026 (Issue #6). Resultado en [Fase I: inventario por dimensión de las familias de 1chan](../../model-analysis/fase1-inventario-1chan.md).
 
 <!-- more -->
 

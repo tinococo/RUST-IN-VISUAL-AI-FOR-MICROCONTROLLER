@@ -4,7 +4,7 @@ date: 2026-12-05
 
 # Cola persistente y memoria temporal del arena de TFLM
 
-**Objetivo.** Completar la etapa E (Issue #15) con lo que faltaba del arena de TFLM en el ESP32-S3: la cola persistente y la memoria temporal de `Prepare` y de la planificación. Con eso se obtiene una arena mínima estimada para los 18 modelos. Lo ejecutó Claude Code (1chan) entre el 5 y el 6 de diciembre de 2026. Es una simulación en host, no una medición. Detalle en [Cola persistente y memoria temporal del arena de TFLM](../../model-analysis/arena-tflm-persistente.md).
+**Objetivo.** Completar la etapa E (Issue #15) con lo que faltaba del arena de TFLM en el ESP32-S3: la cola persistente y la memoria temporal de `Prepare` y de la planificación. Con eso se obtiene una arena mínima estimada para los 18 modelos. Lo ejecutó el agente de apoyo (1chan) entre el 5 y el 6 de diciembre de 2026. Es una simulación en host, no una medición. Detalle en [Cola persistente y memoria temporal del arena de TFLM](../../model-analysis/arena-tflm-persistente.md).
 
 <!-- more -->
 

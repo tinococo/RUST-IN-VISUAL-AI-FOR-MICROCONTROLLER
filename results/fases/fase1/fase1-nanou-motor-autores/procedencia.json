@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-07",
-  "autor": "1chan (Claude Code)",
+  "autor": "1chan (agente de apoyo)",
   "host": "Windows-11-10.0.26300",
   "tipos_de_evidencia": {
     "lectura_de_codigo": "microflow-rs a468308 (motor de los autores), Nano-U db997ca (firmware), tflite-micro c30ea54c, esp-nn 9f16d67",

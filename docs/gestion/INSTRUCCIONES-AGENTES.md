@@ -1,10 +1,10 @@
 # NEUROYAMS: instrucciones para los agentes (1chan, 2chan, 3chan)
 
-Preparado por 3chan (Claude Opus 5.5) el 2026-12-05 por encargo del usuario. Lee también `HANDOFF.md`, `PLAN.md` y `ENVIRONMENT.md` en esta misma carpeta, y `AGENTS.md` y `CLAUDE.md` en el repositorio.
+Preparado por 3chan (agente de apoyo) el 2026-12-05 por encargo del usuario. Lee también `HANDOFF.md`, `PLAN.md` y `ENVIRONMENT.md` en esta misma carpeta, y `AGENTS.md` y `CLAUDE.md` en el repositorio.
 
 ## 1. Coordinación (orden del usuario)
 
-> Utiliza Claude Peers MCP para coordinar la investigación de NEUROYAMS. Ejecuta list_peers con scope machine e identifica al otro agente. Envíale un mensaje de presentación mediante send_message y comunica tu responsabilidad científica. Utiliza set_summary para mantener actualizado tu objetivo. Durante la investigación, intercambia descubrimientos, consultas matemáticas, resultados, solicitudes de apoyo y avisos sobre conflictos de archivos. No esperes a finalizar una tarea para comunicar hallazgos importantes. Evita conversaciones redundantes que consuman cuota. Continúa trabajando mientras el otro agente investiga.
+> Utiliza canal entre agentes (MCP) para coordinar la investigación de NEUROYAMS. Ejecuta list_peers con scope machine e identifica al otro agente. Envíale un mensaje de presentación mediante send_message y comunica tu responsabilidad científica. Utiliza set_summary para mantener actualizado tu objetivo. Durante la investigación, intercambia descubrimientos, consultas matemáticas, resultados, solicitudes de apoyo y avisos sobre conflictos de archivos. No esperes a finalizar una tarea para comunicar hallazgos importantes. Evita conversaciones redundantes que consuman cuota. Continúa trabajando mientras el otro agente investiga.
 
 - Antes de tocar archivos, anuncia la rama y los archivos que vas a usar.
 - Cada agente trabaja en su propio worktree. Ninguno cambia la rama de un worktree ajeno.
@@ -54,7 +54,7 @@ No se desarrolla todavía la arquitectura bioinspirada. «No te limites a entreg
 - **Nunca integres en `main`.**
 - No elimines archivos ni alteres el historial sin consultar.
 - Identidad por comando: `git -c user.name="tinococo" -c user.email="307353949+tinococo@users.noreply.github.com" commit ...`.
-- Los commits terminan con `Co-Authored-By: Claude ... <noreply@anthropic.com>`.
+- Los commits y los PR no llevan líneas de coautoría ni marcas de herramientas (`Co-Authored-By`, «Generated with…»), por decisión del usuario del 2026-12-14.
 
 **Documentación:**
 
@@ -168,7 +168,7 @@ SLBC de MCU-MixQ (#17), técnica publicada:
 
 ## 6. Tareas abiertas que puede tomar otro agente
 
-Avisa antes por Claude Peers para no duplicar trabajo.
+Avisa antes por canal entre agentes para no duplicar trabajo.
 
 1. MicroNet-VWW-2: verificar la convención de Mops del paper (#8, Tabla 4).
 2. TinyissimoYOLO original: explicar el +17 280 de TY:3-7-224, TY:10-7-112, TY:10-7-224 y TY:20-7-112.

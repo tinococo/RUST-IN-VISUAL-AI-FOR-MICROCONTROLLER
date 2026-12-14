@@ -1,6 +1,6 @@
 # Auditoría de las políticas «PAD fusionado» y «depthwise in situ»
 
-**Fecha:** 4 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #15 y #6. **Origen:** simulación del PR #48 (commit `a19021f`, revertido en el PR #50).
+**Fecha:** 4 de diciembre de 2026. **Autor:** el agente de apoyo. **Issues:** #15 y #6. **Origen:** simulación del PR #48 (commit `a19021f`, revertido en el PR #50).
 
 El PR #48 afirmaba que, al simular la eliminación del `PAD` explícito y la depthwise in situ, se obtenía entre el 94 % y el 98,5 % de la memoria publicada por TinyEngine en 9 modelos. Esta auditoría revisa esa afirmación con el código y el planificador reales de TinyEngine. **Todas las cifras son de planificación en host; ninguna es una medición en un MCU.**
 

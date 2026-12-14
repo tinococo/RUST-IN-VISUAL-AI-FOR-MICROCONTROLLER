@@ -4,7 +4,7 @@ date: 2026-12-04
 
 # Arena estática por intervalos para TinyissimoYOLO V8
 
-**Objetivo.** Calcular cuánta memoria de activaciones necesita una arena estática que ejecute en serie el ONNX materializado de V8 (Issue #15). Codex (Astra) diseñó el simulador, su verificador y las pruebas. Claude Code repitió las pruebas y la simulación, y publicó el trabajo el 4 de diciembre de 2026. Detalle en [Simulación de arena por intervalos](../../model-analysis/simulacion-arena-intervalos.md).
+**Objetivo.** Calcular cuánta memoria de activaciones necesita una arena estática que ejecute en serie el ONNX materializado de V8 (Issue #15). Codex (Astra) diseñó el simulador, su verificador y las pruebas. El agente de apoyo repitió las pruebas y la simulación, y publicó el trabajo el 4 de diciembre de 2026. Detalle en [Simulación de arena por intervalos](../../model-analysis/simulacion-arena-intervalos.md).
 
 <!-- more -->
 

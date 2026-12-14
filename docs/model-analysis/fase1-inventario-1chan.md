@@ -1,6 +1,6 @@
 # Fase I: inventario por dimensión de las familias de 1chan
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (investigador, subagente de 1chan). **Issue:** #6. **Base:** `main` en `f07b719` (PR #72), más el PR #73, que sigue abierto.
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (investigador, subagente de 1chan). **Issue:** #6. **Base:** `main` en `f07b719` (PR #72), más el PR #73, que sigue abierto.
 
 Este documento hace el inventario de la Fase I para las seis familias que el plan asigna a 1chan: TinyissimoYOLO y YOLO, MCUNet, MCUNetV2, MicroNets, MCU-MixQ y ProxylessNAS. El reparto está en la tabla «Responsables y estado por familia» de `docs/gestion/PLAN.md`, en la rama `gestion/orden-cientifico-fases` (PR #74, abierto). Para cada familia y cada una de las 12 dimensiones del usuario se indica qué está hecho, con qué evidencia y qué falta. Al final se propone el siguiente paso de cada hueco, ordenado por valor y coste.
 

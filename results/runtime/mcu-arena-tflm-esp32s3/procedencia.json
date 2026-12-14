@@ -1,7 +1,7 @@
 {
   "issue": 15,
   "fecha": "2026-12-06",
-  "autor": "Claude Code (investigador, subagente de 1chan)",
+  "autor": "el agente de apoyo (investigador, subagente de 1chan)",
   "tipo_evidencia": {
     "qemu-espnn": "emulación",
     "qemu-ansi-c": "emulación (diagnóstico, configuración distinta)",

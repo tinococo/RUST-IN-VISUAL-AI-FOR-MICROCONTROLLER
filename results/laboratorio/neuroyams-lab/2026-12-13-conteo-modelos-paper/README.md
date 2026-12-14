@@ -21,7 +21,7 @@ Las ventanas positivas se agrupan. Una ventana es positiva si el argmax es perso
 
 Las 6 048 clasificaciones de ventanas coincidieron byte a byte con el host y con TFLM. Son 224 ventanas por cuadro en 3 cuadros, con 3 modelos y 3 motores. Por eso las ventanas positivas, las cajas y los conteos son idénticos entre los tres motores.
 
-El video no tiene etiquetas. El conteo visual lo hizo Claude mirando los cuadros: cuenta las personas del paseo e ignora las figuras lejanas al otro lado del agua. Es solo una referencia aproximada. El umbral, el IoU y la contención se eligieron mirando estos mismos tres cuadros, así que esta tabla no es una evaluación independiente de la exactitud del conteo.
+El video no tiene etiquetas. El conteo visual lo hizo el agente de apoyo mirando los cuadros: cuenta las personas del paseo e ignora las figuras lejanas al otro lado del agua. Es solo una referencia aproximada. El umbral, el IoU y la contención se eligieron mirando estos mismos tres cuadros, así que esta tabla no es una evaluación independiente de la exactitud del conteo.
 
 **Evaluación posterior en MOT17** (`../2026-12-13-ventanas-mot17`): con etiquetas reales, el conteo por ventanas de estos tres modelos no sigue el número de personas (ρ de Spearman entre −0,26 y −0,01 en prueba) y no mejora a una constante. Las cifras de esta tabla no deben leerse como capacidad de conteo.
 

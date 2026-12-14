@@ -4,7 +4,7 @@ date: 2026-12-06
 
 # Los documentos de gestión entran en el repositorio
 
-**Objetivo.** Que `main` sea la fuente oficial de toda la investigación, también de la coordinación, por orden del usuario. Lo hizo Claude Code (1chan) el 6 de diciembre de 2026. Detalle en [Gestión del proyecto](../../gestion/index.md).
+**Objetivo.** Que `main` sea la fuente oficial de toda la investigación, también de la coordinación, por orden del usuario. Lo hizo el agente de apoyo (1chan) el 6 de diciembre de 2026. Detalle en [Gestión del proyecto](../../gestion/index.md).
 
 <!-- more -->
 

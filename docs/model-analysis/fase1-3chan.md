@@ -1,6 +1,6 @@
 # Fase I de 3chan: estado por familia, análisis estático ampliado y predicciones para la placa
 
-**Fecha:** 6 de diciembre de 2026. **Autor:** Claude Code (3chan). **Issues:** #6 (ingeniería inversa) y #18 (experimentos físicos).
+**Fecha:** 6 de diciembre de 2026. **Autor:** el agente de apoyo (3chan). **Issues:** #6 (ingeniería inversa) y #18 (experimentos físicos).
 
 ## Alcance
 

@@ -1,6 +1,6 @@
 # Ingeniería inversa de TinyissimoYOLO en host: por qué cuesta cada operador
 
-**Fecha:** 5 de diciembre de 2026. **Autor:** Claude Code. **Issues:** #14, #15 y #18. **Modelos:** V8, V1, V1-small y V5 (ONNX FP32 de 128 × 128 con pesos sin entrenar).
+**Fecha:** 5 de diciembre de 2026. **Autor:** el agente de apoyo. **Issues:** #14, #15 y #18. **Modelos:** V8, V1, V1-small y V5 (ONNX FP32 de 128 × 128 con pesos sin entrenar).
 
 Todas las cifras son de **host x86-64**: Intel Core i7-13650HX, Windows 11, `tract-onnx 0.21.18` con `tract-core`/`tract-linalg 0.21.20` y el `Cargo.lock` del PR #45. **Nada de esta página describe el ESP32-S3 ni el Xtensa LX7.** El objetivo no es solo saber qué operador tarda más, sino explicar por qué, desde la matemática del operador hasta las instrucciones y la gestión de memoria.
 

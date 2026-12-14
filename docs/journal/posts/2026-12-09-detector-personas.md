@@ -4,7 +4,7 @@ date: 2026-12-09
 
 # Selección rápida de un detector para contar personas
 
-**Objetivo.** El usuario amplió el alcance para contar personas, y los clasificadores binarios de las Fases II y III no pueden contar. Se buscan detectores con pesos entrenados, licencia utilizable y ejecución en el ESP32-S3, comparables en C/C++ y en Rust. Es una Fase I de selección, no una implementación. Lo hizo Claude Code (1chan) el 9 de diciembre de 2026, sin placa ni COM12. Detalle en [Detector para contar personas](../../model-analysis/detector-personas.md).
+**Objetivo.** El usuario amplió el alcance para contar personas, y los clasificadores binarios de las Fases II y III no pueden contar. Se buscan detectores con pesos entrenados, licencia utilizable y ejecución en el ESP32-S3, comparables en C/C++ y en Rust. Es una Fase I de selección, no una implementación. Lo hizo el agente de apoyo (1chan) el 9 de diciembre de 2026, sin placa ni COM12. Detalle en [Detector para contar personas](../../model-analysis/detector-personas.md).
 
 <!-- more -->
 

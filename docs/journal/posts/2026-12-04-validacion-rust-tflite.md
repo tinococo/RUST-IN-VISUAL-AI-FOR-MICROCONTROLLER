@@ -4,7 +4,7 @@ date: 2026-12-04
 
 # Validación en Rust de los TFLite: compatibilidad de motores y redondeo de la recuantización
 
-**Objetivo.** Validar numéricamente en Rust los 35 TFLite entrenados (punto 9 de la etapa 2). Lo hizo Claude Code el 4 de diciembre de 2026 en la rama `investigacion/validacion-rust-tflite`, apilada sobre el PR #52. Detalle en [Validación en Rust de los TFLite](../../model-analysis/validacion-rust-tflite.md).
+**Objetivo.** Validar numéricamente en Rust los 35 TFLite entrenados (punto 9 de la etapa 2). Lo hizo el agente de apoyo el 4 de diciembre de 2026 en la rama `investigacion/validacion-rust-tflite`, apilada sobre el PR #52. Detalle en [Validación en Rust de los TFLite](../../model-analysis/validacion-rust-tflite.md).
 
 <!-- more -->
 

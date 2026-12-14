@@ -4,7 +4,7 @@ date: 2026-12-04
 
 # Etapa 2: inventario físico, verificación bibliográfica y auditoría de políticas de memoria
 
-**Objetivo.** Primera actividad de la segunda etapa: recuperar la evidencia del PR #48 (revertido en el PR #50) sin restaurarlo, auditar qué modelos están realmente en el laboratorio, verificar las 20 referencias del PR #49 y corregir el estado científico de cada arquitectura. Lo hizo Claude Code el 4 de diciembre de 2026 en la rama `investigacion/auditoria-tinyai-etapa2`.
+**Objetivo.** Primera actividad de la segunda etapa: recuperar la evidencia del PR #48 (revertido en el PR #50) sin restaurarlo, auditar qué modelos están realmente en el laboratorio, verificar las 20 referencias del PR #49 y corregir el estado científico de cada arquitectura. Lo hizo el agente de apoyo el 4 de diciembre de 2026 en la rama `investigacion/auditoria-tinyai-etapa2`.
 
 <!-- more -->
 
