@@ -1,0 +1,446 @@
+{
+ "clips": {
+  "01.mp4": {
+   "esperado": "persona",
+   "archivo": "Pedestrian area Ljubljana.webm",
+   "licencia": "CC BY 3.0"
+  },
+  "02.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Ocean surface waves.ogv",
+   "licencia": "CC0"
+  },
+  "03.mp4": {
+   "esperado": "persona",
+   "archivo": "Lindy Hop dancing at Mobtown Ballroom, October 2024.webm",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "04.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Autumn stream in West Virginia.webm",
+   "licencia": "CC BY-SA 2.0"
+  },
+  "05.mp4": {
+   "esperado": "persona",
+   "archivo": "Chinese fitness dancing in Haikou People's Park.ogv",
+   "licencia": "CC0"
+  },
+  "06.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Cat reacting to a fish tank.webm",
+   "licencia": "CC BY 3.0"
+  },
+  "07.mp4": {
+   "esperado": "persona",
+   "archivo": "Video Codec Test pedestrian area 1080p25.y4m.webm",
+   "licencia": "CC0"
+  },
+  "08.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Timelapse of Clouds over Bellevue Canyon.webm",
+   "licencia": "CC0"
+  },
+  "09.mp4": {
+   "esperado": "persona",
+   "archivo": "Maasai people singing and dancing.webm",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "10.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Aquarium fishes (1).ogv",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "11.mp4": {
+   "esperado": "persona",
+   "archivo": "Spring shoes jogger Riverside Park jeh.ogv",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "12.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Horses running in a pasture.webm",
+   "licencia": "CC BY 3.0"
+  },
+  "13.mp4": {
+   "esperado": "persona",
+   "archivo": "DC hand dancing demonstration.webm",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "14.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Cascading stream at Cascade Springs, May 17.webm",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "15.mp4": {
+   "esperado": "persona",
+   "archivo": "The dancing men of Liberia.webm",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "16.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Vaduvoor Bird Sanctuary - Birds flying.ogv",
+   "licencia": "CC0"
+  },
+  "17.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "Lost Forest Research Natural Area (44359678475).webm",
+   "licencia": "Public domain"
+  },
+  "18.mp4": {
+   "esperado": "sin_persona",
+   "archivo": "A grazing horse at the Écomusée de la Bintinais.webm",
+   "licencia": "CC0"
+  }
+ },
+ "fracciones": {
+  "colabnas-k2-c3": {
+   "01.mp4": {
+    "cuadros": 300,
+    "con_persona": 257,
+    "fraccion": 0.8566666666666667
+   },
+   "02.mp4": {
+    "cuadros": 300,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "03.mp4": {
+    "cuadros": 708,
+    "con_persona": 708,
+    "fraccion": 1.0
+   },
+   "04.mp4": {
+    "cuadros": 288,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "05.mp4": {
+    "cuadros": 360,
+    "con_persona": 86,
+    "fraccion": 0.2388888888888889
+   },
+   "06.mp4": {
+    "cuadros": 360,
+    "con_persona": 17,
+    "fraccion": 0.04722222222222222
+   },
+   "07.mp4": {
+    "cuadros": 300,
+    "con_persona": 287,
+    "fraccion": 0.9566666666666667
+   },
+   "08.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "09.mp4": {
+    "cuadros": 300,
+    "con_persona": 275,
+    "fraccion": 0.9166666666666666
+   },
+   "10.mp4": {
+    "cuadros": 360,
+    "con_persona": 347,
+    "fraccion": 0.9638888888888889
+   },
+   "11.mp4": {
+    "cuadros": 342,
+    "con_persona": 105,
+    "fraccion": 0.30701754385964913
+   },
+   "12.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "13.mp4": {
+    "cuadros": 360,
+    "con_persona": 291,
+    "fraccion": 0.8083333333333333
+   },
+   "14.mp4": {
+    "cuadros": 300,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "15.mp4": {
+    "cuadros": 300,
+    "con_persona": 239,
+    "fraccion": 0.7966666666666666
+   },
+   "16.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "17.mp4": {
+    "cuadros": 348,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "18.mp4": {
+    "cuadros": 288,
+    "con_persona": 215,
+    "fraccion": 0.7465277777777778
+   }
+  },
+  "wv-anas-benalla": {
+   "01.mp4": {
+    "cuadros": 300,
+    "con_persona": 300,
+    "fraccion": 1.0
+   },
+   "02.mp4": {
+    "cuadros": 300,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "03.mp4": {
+    "cuadros": 708,
+    "con_persona": 708,
+    "fraccion": 1.0
+   },
+   "04.mp4": {
+    "cuadros": 288,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "05.mp4": {
+    "cuadros": 360,
+    "con_persona": 336,
+    "fraccion": 0.9333333333333333
+   },
+   "06.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "07.mp4": {
+    "cuadros": 300,
+    "con_persona": 299,
+    "fraccion": 0.9966666666666667
+   },
+   "08.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "09.mp4": {
+    "cuadros": 300,
+    "con_persona": 256,
+    "fraccion": 0.8533333333333334
+   },
+   "10.mp4": {
+    "cuadros": 360,
+    "con_persona": 2,
+    "fraccion": 0.005555555555555556
+   },
+   "11.mp4": {
+    "cuadros": 342,
+    "con_persona": 273,
+    "fraccion": 0.7982456140350878
+   },
+   "12.mp4": {
+    "cuadros": 360,
+    "con_persona": 38,
+    "fraccion": 0.10555555555555556
+   },
+   "13.mp4": {
+    "cuadros": 360,
+    "con_persona": 360,
+    "fraccion": 1.0
+   },
+   "14.mp4": {
+    "cuadros": 300,
+    "con_persona": 19,
+    "fraccion": 0.06333333333333334
+   },
+   "15.mp4": {
+    "cuadros": 300,
+    "con_persona": 300,
+    "fraccion": 1.0
+   },
+   "16.mp4": {
+    "cuadros": 360,
+    "con_persona": 2,
+    "fraccion": 0.005555555555555556
+   },
+   "17.mp4": {
+    "cuadros": 348,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "18.mp4": {
+    "cuadros": 288,
+    "con_persona": 16,
+    "fraccion": 0.05555555555555555
+   }
+  },
+  "wv-benx13": {
+   "01.mp4": {
+    "cuadros": 300,
+    "con_persona": 249,
+    "fraccion": 0.83
+   },
+   "02.mp4": {
+    "cuadros": 300,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "03.mp4": {
+    "cuadros": 708,
+    "con_persona": 708,
+    "fraccion": 1.0
+   },
+   "04.mp4": {
+    "cuadros": 288,
+    "con_persona": 3,
+    "fraccion": 0.010416666666666666
+   },
+   "05.mp4": {
+    "cuadros": 360,
+    "con_persona": 333,
+    "fraccion": 0.925
+   },
+   "06.mp4": {
+    "cuadros": 360,
+    "con_persona": 70,
+    "fraccion": 0.19444444444444445
+   },
+   "07.mp4": {
+    "cuadros": 300,
+    "con_persona": 300,
+    "fraccion": 1.0
+   },
+   "08.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "09.mp4": {
+    "cuadros": 300,
+    "con_persona": 267,
+    "fraccion": 0.89
+   },
+   "10.mp4": {
+    "cuadros": 360,
+    "con_persona": 99,
+    "fraccion": 0.275
+   },
+   "11.mp4": {
+    "cuadros": 342,
+    "con_persona": 289,
+    "fraccion": 0.8450292397660819
+   },
+   "12.mp4": {
+    "cuadros": 360,
+    "con_persona": 179,
+    "fraccion": 0.49722222222222223
+   },
+   "13.mp4": {
+    "cuadros": 360,
+    "con_persona": 360,
+    "fraccion": 1.0
+   },
+   "14.mp4": {
+    "cuadros": 300,
+    "con_persona": 5,
+    "fraccion": 0.016666666666666666
+   },
+   "15.mp4": {
+    "cuadros": 300,
+    "con_persona": 300,
+    "fraccion": 1.0
+   },
+   "16.mp4": {
+    "cuadros": 360,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "17.mp4": {
+    "cuadros": 348,
+    "con_persona": 0,
+    "fraccion": 0.0
+   },
+   "18.mp4": {
+    "cuadros": 288,
+    "con_persona": 273,
+    "fraccion": 0.9479166666666666
+   }
+  }
+ },
+ "aciertos": {
+  "colabnas-k2-c3@0.2": {
+   "aciertos": 16,
+   "total": 18
+  },
+  "colabnas-k2-c3@0.3": {
+   "aciertos": 15,
+   "total": 18
+  },
+  "colabnas-k2-c3@0.4": {
+   "aciertos": 14,
+   "total": 18
+  },
+  "colabnas-k2-c3@0.5": {
+   "aciertos": 14,
+   "total": 18
+  },
+  "colabnas-k2-c3@0.6": {
+   "aciertos": 14,
+   "total": 18
+  },
+  "colabnas-k2-c3@0.7": {
+   "aciertos": 14,
+   "total": 18
+  },
+  "wv-anas-benalla@0.2": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-anas-benalla@0.3": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-anas-benalla@0.4": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-anas-benalla@0.5": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-anas-benalla@0.6": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-anas-benalla@0.7": {
+   "aciertos": 18,
+   "total": 18
+  },
+  "wv-benx13@0.2": {
+   "aciertos": 15,
+   "total": 18
+  },
+  "wv-benx13@0.3": {
+   "aciertos": 16,
+   "total": 18
+  },
+  "wv-benx13@0.4": {
+   "aciertos": 16,
+   "total": 18
+  },
+  "wv-benx13@0.5": {
+   "aciertos": 17,
+   "total": 18
+  },
+  "wv-benx13@0.6": {
+   "aciertos": 17,
+   "total": 18
+  },
+  "wv-benx13@0.7": {
+   "aciertos": 17,
+   "total": 18
+  }
+ }
+}
