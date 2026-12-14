@@ -165,24 +165,51 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
             (0, 0)
         };
         if k0 < k1 {
+            // Con cin = 16·m + 8 (m = 1, 2), parejas de posiciones con cargas alineadas ([`conv1x1::conv1x1_pares`])
+            // desde la primera posición alineada a 16; lo que quede a los lados, por la ventana no alineada.
+            let (mut a0, mut a1) = (k0, k0);
+            if cin % 16 == 8 && (16 + 8..=32 + 8).contains(&cin) {
+                if let Some(k) = (k0..k1.min(k0 + 16)).find(|&k| (ini_e + k * cin) % 16 == 0) {
+                    // La última pareja lee 16 bytes más allá de su segunda posición.
+                    let mut np = (k1 - k) / 2;
+                    while np > 0 && ini_e + (k + 2 * np) * cin + 16 > fin_e {
+                        np -= 1;
+                    }
+                    (a0, a1) = (k, k + 2 * np);
+                }
+            }
             #[cfg(all(feature = "pie", target_arch = "xtensa"))]
             // SAFETY: las posiciones `k0 .. k1` cumplen `dentro`: sus bloques alineados (y el siguiente) están dentro de
-            // `e`; `pesos` tiene `cout·nv·16` bytes alineados a 16 y `s`, `npos·cout` (comprobado arriba).
+            // `e`; las parejas `a0 .. a1` empiezan alineadas y su última lectura cabe en `e` (comprobado arriba);
+            // `pesos` tiene `cout·nv·16` bytes alineados a 16 y `s`, `npos·cout` (comprobado arriba).
             unsafe {
-                let e0 = e.as_ptr().add(k0 * cin);
-                if cin == 16 * g.nv && e0 as usize % 16 == 0 {
-                    // Entrada alineada: flujo continuo de vectores (la última posición lee 16 bytes más, que `dentro`
-                    // también cubre).
-                    conv1x1::conv1x1_canales_alineado(e0, k1 - k0, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
-                                                      s.as_mut_ptr().add(k0 * cout), cout)
-                } else {
-                    conv1x1::conv1x1_canales(e0, k1 - k0, cin, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
-                                             s.as_mut_ptr().add(k0 * cout), cout)
+                if a1 > a0 {
+                    conv1x1::conv1x1_pares(e.as_ptr().add(a0 * cin), (a1 - a0) / 2, cin, p.pesos.as_ptr(), p.params,
+                                           p.act, relu, s.as_mut_ptr().add(a0 * cout), cout);
+                }
+                for (b0, b1) in [(k0, a0), (a1, k1)] {
+                    if b1 <= b0 {
+                        continue;
+                    }
+                    let e0 = e.as_ptr().add(b0 * cin);
+                    if cin == 16 * g.nv && e0 as usize % 16 == 0 {
+                        // Entrada alineada: flujo continuo de vectores (la última posición lee 16 bytes más, que
+                        // `dentro` también cubre).
+                        conv1x1::conv1x1_canales_alineado(e0, b1 - b0, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                                          s.as_mut_ptr().add(b0 * cout), cout)
+                    } else {
+                        conv1x1::conv1x1_canales(e0, b1 - b0, cin, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                                 s.as_mut_ptr().add(b0 * cout), cout)
+                    }
                 }
             }
             #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
-            conv1x1::conv1x1_canales_modelo(&e[k0 * cin..], k1 - k0, cin, g.nv, p.pesos, p.params, p.act,
-                                            &mut s[k0 * cout..], cout);
+            for (b0, b1) in [(k0, a0), (a0, a1), (a1, k1)] {
+                if b1 > b0 {
+                    conv1x1::conv1x1_canales_modelo(&e[b0 * cin..], b1 - b0, cin, g.nv, p.pesos, p.params, p.act,
+                                                    &mut s[b0 * cout..], cout);
+                }
+            }
         }
         for oy in 0..ho {
             for ox in 0..wo {
