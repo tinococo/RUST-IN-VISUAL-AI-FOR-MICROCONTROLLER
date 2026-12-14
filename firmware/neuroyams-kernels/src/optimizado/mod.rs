@@ -19,6 +19,9 @@
 //!
 //! **v4:** recuantización de la tesela con dos salidas intercaladas ([`aritmetica::recuantizar_tesela`]) y
 //! [`perfil_dw`], medición por etapas del DEPTHWISE en la placa.
+//!
+//! **v5:** DEPTHWISE con copia de filas en `asm!`, recuantización desde los volcados de QACC y MAC sin esperas
+//! ([`dw_anillo`]); CONV 1×1 por canal de salida ([`conv1x1`]).
 #![allow(unsafe_code)]
 
 pub mod accx;
@@ -27,6 +30,7 @@ pub mod aritmetica;
 pub mod autoprueba;
 pub mod carriles;
 pub mod conv;
+pub mod conv1x1;
 pub mod conv_accx;
 pub mod dw;
 pub mod dw_anillo;

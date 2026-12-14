@@ -1,0 +1,140 @@
+"""Genera firmware/neuroyams-kernels/src/optimizado/conv1x1.rs (Rust v5): CONV_2D 1×1 por canal de salida.
+
+Como el 1×1 con ACCX de ESP-NN: por canal de salida, sus `nv` vectores de pesos se cargan una vez en q0..q(nv−1) y
+sus parámetros de recuantización en registros escalares (SAR fijado una vez); después se recorren las posiciones
+de entrada, contiguas en NHWC. Cada posición lee su ventana no alineada con `ee.ld.128.usar.ip` + `ee.src.q`
+alternando q6 y q7 (un bloque más que vectores), suma en ACCX y recuantiza.
+
+Variantes por `nv` (1-6) y activación: «relu» (todos los canales con lo >= zp y hi = 127, sin corrección de signo,
+Lema R2, recorte con max + clamps 7) y «plena» (act = (−128, 127), con la corrección y `clamps 7`). El resto de casos no pasa por
+aquí (lo decide `conv_accx`).
+
+Uso: python scripts/fase2/generar_conv1x1.py > firmware/neuroyams-kernels/src/optimizado/conv1x1.rs
+"""
+
+def macs(nv):
+    L = ["ee.ld.128.usar.ip q6, {p}, 16", "ee.ld.128.usar.ip q7, {p}, 16", "ee.src.q q6, q6, q7",
+         "ee.vmulas.s8.accx q6, q0"]
+    a, b = "q7", "q6"   # a: bloque anterior, b: libre
+    for s in range(1, nv):
+        L += [f"ee.ld.128.usar.ip {b}, {{p}}, 16", f"ee.src.q {a}, {a}, {b}", f"ee.vmulas.s8.accx {a}, q{s}"]
+        a, b = b, a
+    return L
+
+def cuerpo(nv, modo):
+    pesos = [f"ee.vld.128.ip q{s}, {{w}}, 16" for s in range(nv)]
+    if modo == "relu":
+        redondeo = ["add {t}, {t}, {rt}"]
+        recorte = ["max {t}, {t}, {lo}", "clamps {t}, {t}, 7"]
+    else:
+        redondeo = ["addi {w}, {t}, 1", "srai {w}, {w}, 31", "add {t}, {t}, {rt}", "addx2 {t}, {w}, {t}"]
+        recorte = ["clamps {t}, {t}, 7"]
+    L = pesos + ["ssr {p}", "2:", "ee.zero.accx", "mov {p}, {px}"] + macs(nv) + [
+        "rur.accx_0 {t}", "add {px}, {px}, {cin}", "addx4 {t}, {t}, {b4}", "mulsh {t}, {t}, {mu}"] + redondeo + [
+        "sra {t}, {t}"] + recorte + ["s8i {t}, {o}, 0", "add {o}, {o}, {cout}", "addi {n}, {n}, -1", "bnez {n}, 2b"]
+    return L
+
+def bloque(nv, modo):
+    lineas = "\n".join(f'                "{l}",' for l in cuerpo(nv, modo))
+    extra = ("                lo = in(reg) lo,\n" if modo == "relu" else "")
+    return f'''            ({nv}, {"true" if modo == "relu" else "false"}) => core::arch::asm!(
+{lineas}
+                w = inout(reg) w => _,
+                px = inout(reg) px => _,
+                o = inout(reg) o => _,
+                n = inout(reg) n => _,
+                cin = in(reg) cin,
+                cout = in(reg) cout,
+                b4 = in(reg) q[0],
+                mu = in(reg) q[1],
+                rt = in(reg) q[2],
+{extra}                p = inout(reg) q[3] => _,
+                t = out(reg) _,
+                options(nostack),
+            ),'''
+
+CABECERA = '''//! v5: CONV_2D 1×1 (paso 1, sin relleno) **por canal de salida**, como el 1×1 con ACCX de ESP-NN.
+//!
+//! Archivo generado por `scripts/fase2/generar_conv1x1.py`; no editar a mano.
+//!
+//! [`super::conv_accx`] recorre los píxeles y, por cada uno, todos los canales de salida, recargando en cada salida
+//! los pesos y los cuatro parámetros de recuantización. Aquí el orden es el contrario: por canal de salida, sus `nv`
+//! vectores de pesos se cargan una vez en q0..q(nv−1), sus parámetros en registros y SAR una vez; después se recorren
+//! las posiciones de entrada, contiguas en NHWC. Cada posición lee su ventana no alineada con
+//! `ee.ld.128.usar.ip` + `ee.src.q` (q6 y q7 alternados), suma en ACCX y recuantiza en registros.
+//!
+//! La suma y la recuantización son las de [`super::conv_accx`] (mismos pesos empaquetados, sesgo plegado y Lema 3),
+//! así que el resultado es bit a bit el mismo. Variantes: con ReLU (`lo >= zp` en todos los canales, sin corrección
+//! de signo, Lema R2) y sin activación (`act = (−128, 127)`, con la corrección y `clamps 7`). Las posiciones cuya
+//! lectura saldría de la entrada (la última lee hasta 16 bytes de más, alineados) las hace el llamador por el camino
+//! de siempre.
+
+use super::aritmetica::ParamAccx;
+
+/// Variantes que tiene este kernel: `nv` en 1..=6 y activación ReLU con techo 127 (`max lo` + `clamps 7`) o plena.
+/// Con 12 registros escalares no caben a la vez `lo`, `hi` y la corrección de signo.
+pub fn admite(nv: usize, relu: bool, act: (i8, i8)) -> bool {
+    (1..=6).contains(&nv) && act.1 == 127 && (relu || act.0 == -128)
+}
+
+/// Para cada canal de salida `oc < cout` y posición `k < npos`:
+/// `s[k·cout + oc] = recuantizar_accx(Σ ventana(e + k·cin)·pesos[oc], params[oc], act)`.
+///
+/// `e` apunta a la primera posición; la ventana de cada posición son `nv` vectores de 16 bytes desde `e + k·cin`, y
+/// se leen los bloques alineados que la cubren más uno (precondición: dentro de la entrada).
+///
+/// # Safety
+/// `e` válido para leer los bloques alineados de 16 bytes que cubren `[e, e + (npos−1)·cin + 16·nv]` más uno;
+/// `pesos` con `cout·nv·16` bytes alineados a 16; `s` con `npos·cout` bytes; `params` con `cout` elementos.
+#[allow(clippy::too_many_arguments)]
+#[cfg(all(feature = "pie", target_arch = "xtensa"))]
+pub unsafe fn conv1x1_canales(e: *const i8, npos: usize, cin: usize, nv: usize, pesos: *const i8, params: &[ParamAccx],
+                              act: (i8, i8), relu: bool, s: *mut i8, cout: usize) {
+    let lo = act.0 as i32;
+    debug_assert!(admite(nv, relu, act));
+    for oc in 0..cout {
+        let q = params[oc];
+        // SAFETY: precondiciones de la función.
+        unsafe {
+            let w = pesos.add(oc * nv * 16);
+            let (px, o, n) = (e, s.add(oc), npos);
+            if n == 0 {
+                return;
+            }
+            match (nv, relu) {
+'''
+
+PIE = '''            _ => unreachable!("variante no generada"),
+            }
+        }
+    }
+}
+
+/// Modelo portable de [`conv1x1_canales`] (mismo orden de recorrido) para las pruebas del host.
+#[allow(clippy::too_many_arguments)]
+pub fn conv1x1_canales_modelo(e: &[i8], npos: usize, cin: usize, nv: usize, pesos: &[i8], params: &[ParamAccx],
+                              act: (i8, i8), s: &mut [i8], cout: usize) {
+    for oc in 0..cout {
+        let w = &pesos[oc * nv * 16..(oc + 1) * nv * 16];
+        for k in 0..npos {
+            let mut acc = 0i32;
+            for (j, &wj) in w.iter().enumerate() {
+                if wj != 0 {
+                    acc += e[k * cin + j] as i32 * wj as i32;
+                }
+            }
+            s[k * cout + oc] = super::aritmetica::recuantizar_accx(acc, &params[oc], act.0 as i32, act.1 as i32);
+        }
+    }
+}
+'''
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    partes = [CABECERA]
+    for nv in range(1, 7):
+        for modo in ("relu", "plena"):
+            partes.append(bloque(nv, modo) + "\n")
+    partes.append(PIE)
+    print("".join(partes), end="")
