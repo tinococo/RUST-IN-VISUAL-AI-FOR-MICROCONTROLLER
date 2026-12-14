@@ -212,10 +212,160 @@ pub fn recuantizar_lote(accs: &[i32], params: &[ParamAccx], act: (i8, i8), s: &m
 // v3: recuantización por canal sobre una tesela de píxeles (parámetros en registros)
 // ------------------------------------------------------------------------------------------------
 
-/// Píxeles por tesela de [`recuantizar_tesela`].
+/// Píxeles por tesela de [`recuantizar_tesela`] y [`recuantizar_tesela_v3`].
 pub const TESELA: usize = 8;
 
-/// Para cada canal `j < params.len()` y píxel `t < accs.len()`:
+/// **v4.** Para cada canal `j < params.len()` y píxel `t < accs.len()`:
+/// `s[ini + t·paso + j] = recuantizar_accx(accs[t][j], &params[j], act)`.
+///
+/// Igual que [`recuantizar_tesela_v3`] (canal a canal, parámetros y SAR en registros, Lema R2 con `lo >= zp`), pero
+/// el bucle de píxeles procesa **dos salidas intercaladas** por vuelta: las dos cadenas (carga, `addx4`, `mulsh`,
+/// suma, desplazamiento, recorte) son independientes, así que cada instrucción no espera al resultado de la
+/// anterior (latencia de carga y de `mulsh`). Un píxel suelto al final va por la cadena simple. En el host, la
+/// versión comprobada.
+#[inline(always)]
+pub fn recuantizar_tesela(accs: &[[i32; 16]], params: &[ParamAccx], act: (i8, i8), s: &mut [i8], ini: usize, paso: usize) {
+    let (np, n) = (accs.len(), params.len());
+    if np == 0 || n == 0 {
+        return;
+    }
+    assert!(n <= 16 && paso >= n && ini + (np - 1) * paso + n <= s.len(), "tesela fuera de la salida");
+    let (lo, hi) = (act.0 as i32, act.1 as i32);
+    #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+    for (j, p) in params.iter().enumerate() {
+        // SAFETY: lee `np` acumuladores de la columna `j` de `accs` (paso de 64 bytes) y escribe `np` bytes de `s`
+        // con paso `paso`, todos dentro de los tramos (comprobado arriba). Solo usa registros escalares y SAR.
+        unsafe {
+            let pa = (accs.as_ptr() as *const i32).add(j);
+            let o = s.as_mut_ptr().add(ini + j);
+            if sin_correccion(p, lo) {
+                core::arch::asm!(
+                    "ssr {m}",
+                    "addi {n}, {n}, -2",
+                    "bltz {n}, 3f",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "l32i {u}, {pa}, 64",
+                    "addx4 {t}, {t}, {b4}",
+                    "addx4 {u}, {u}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "mulsh {u}, {u}, {mu}",
+                    "addi {pa}, {pa}, 128",
+                    "add {t}, {t}, {rt}",
+                    "add {u}, {u}, {rt}",
+                    "sra {t}, {t}",
+                    "sra {u}, {u}",
+                    "max {t}, {t}, {lo}",
+                    "max {u}, {u}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "min {u}, {u}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "s8i {u}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -2",
+                    "bgez {n}, 2b",
+                    "3:",
+                    // n = −1 si queda un píxel suelto, −2 si no.
+                    "bbci {n}, 0, 4f",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "add {t}, {t}, {rt}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "4:",
+                    m = inout(reg) p[3] => _,
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    u = out(reg) _,
+                    options(nostack),
+                )
+            } else {
+                core::arch::asm!(
+                    "ssr {m}",
+                    "addi {n}, {n}, -2",
+                    "bltz {n}, 3f",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "l32i {u}, {pa}, 64",
+                    "addx4 {t}, {t}, {b4}",
+                    "addx4 {u}, {u}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "mulsh {u}, {u}, {mu}",
+                    "addi {pa}, {pa}, 128",
+                    "addi {m}, {t}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {t}, {t}, {rt}",
+                    "addx2 {t}, {m}, {t}",
+                    "addi {m}, {u}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {u}, {u}, {rt}",
+                    "addx2 {u}, {m}, {u}",
+                    "sra {t}, {t}",
+                    "sra {u}, {u}",
+                    "max {t}, {t}, {lo}",
+                    "max {u}, {u}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "min {u}, {u}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "s8i {u}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -2",
+                    "bgez {n}, 2b",
+                    "3:",
+                    // n = −1 si queda un píxel suelto, −2 si no.
+                    "bbci {n}, 0, 4f",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "addi {m}, {t}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {t}, {t}, {rt}",
+                    "addx2 {t}, {m}, {t}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "4:",
+                    m = inout(reg) p[3] => _,
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    u = out(reg) _,
+                    options(nostack),
+                )
+            }
+        }
+    }
+    #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+    for (j, p) in params.iter().enumerate() {
+        for t in 0..np {
+            s[ini + t * paso + j] = recuantizar_accx_canal(accs[t][j], p, lo, hi);
+        }
+    }
+}
+
+/// **v3** (se conserva para medirla frente a [`recuantizar_tesela`]). Para cada canal `j < params.len()` y píxel
+/// `t < accs.len()`:
 /// `s[ini + t·paso + j] = recuantizar_accx(accs[t][j], &params[j], act)`.
 ///
 /// Recorre la tesela **canal a canal**: los cuatro parámetros del canal y SAR se cargan una vez por canal y no una
@@ -223,7 +373,7 @@ pub const TESELA: usize = 8;
 /// (Lema R2). En la placa (`pie`) el bucle de píxeles es un `asm!` de 10 instrucciones por salida (12 con la
 /// corrección), más el control del bucle; en el host, la versión comprobada.
 #[inline(always)]
-pub fn recuantizar_tesela(accs: &[[i32; 16]], params: &[ParamAccx], act: (i8, i8), s: &mut [i8], ini: usize, paso: usize) {
+pub fn recuantizar_tesela_v3(accs: &[[i32; 16]], params: &[ParamAccx], act: (i8, i8), s: &mut [i8], ini: usize, paso: usize) {
     let (np, n) = (accs.len(), params.len());
     if np == 0 || n == 0 {
         return;
