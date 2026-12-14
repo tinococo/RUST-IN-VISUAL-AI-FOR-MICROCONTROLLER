@@ -12,6 +12,10 @@
 //! las salidas optimizadas. Criterio: 0 casos con fallo con PIE, y la huella de PIE igual a la del modelo en la
 //! placa y a la del host (`results/fases/fase2/optimizada/autoprueba-placa/esperado-host.json`).
 //!
+//! **v4:** antes de la autoprueba mide por etapas el DEPTHWISE con anillo en tres formas de WV-Anas-Benalla
+//! ([`neuroyams_kernels::optimizado::perfil_dw`], CCOUNT, mínimo de [`REPETICIONES`] ejecuciones) y lo imprime en
+//! líneas `NY-PERFIL-DW`, con `igual=1` si la salida del kernel es bit a bit la de la referencia.
+//!
 //! El coprocesador PIE es el CP3 (`cop_ai`) [F: ESP-IDF v5.5.4,
 //! components/xtensa/esp32s3/include/xtensa/config/tie.h:35-50]; en bare-metal CPENABLE arranca a 0, así que se
 //! habilita su bit antes de la primera instrucción `ee.*`.
@@ -25,7 +29,8 @@ use esp_hal::main;
 use esp_println::println;
 use neuroyams_kernels::optimizado::accx;
 use neuroyams_kernels::optimizado::autoprueba::{self, Informe};
-use neuroyams_kernels::optimizado::carriles::Modelo;
+use neuroyams_kernels::optimizado::carriles::{Modelo, Pie};
+use neuroyams_kernels::optimizado::perfil_dw::{self, Medida};
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
@@ -36,6 +41,11 @@ const BYTES_TRABAJO: usize = 160 * 1024;
 
 #[repr(C, align(16))]
 struct Trabajo([u8; BYTES_TRABAJO]);
+
+/// Ejecuciones por medida del perfil (se toma el mínimo).
+const REPETICIONES: u32 = 20;
+/// Medidas del perfil: capas × variantes.
+const MEDIDAS: usize = perfil_dw::CAPAS.len() * perfil_dw::VARIANTES.len();
 
 static mut TRABAJO: Trabajo = Trabajo([0; BYTES_TRABAJO]);
 
@@ -56,6 +66,20 @@ fn habilitar_pie() -> u32 {
         );
     }
     antes
+}
+
+/// Contador de ciclos de la CPU (CCOUNT).
+fn ccount() -> u32 {
+    let c: u32;
+    // SAFETY: solo lee el registro especial CCOUNT.
+    unsafe { core::arch::asm!("rsr.ccount {c}", c = out(reg) c, options(nostack, nomem)) };
+    c
+}
+
+fn imprimir_perfil(m: &Medida, igual: Option<bool>) {
+    let ig = match igual { Some(true) => 1, Some(false) => 0, None => -1 };
+    println!("NY-PERFIL-DW capa={} variante={} ciclos={} salidas={} igual={}", m.capa, m.variante, m.ciclos,
+             m.salidas, ig);
 }
 
 fn imprimir(motor: &str, inf: &Informe) {
@@ -90,7 +114,19 @@ fn main() -> ! {
              env!("CARGO_PKG_VERSION"), neuroyams_kernels::optimizado::VERSION, cpenable_antes, CASOS, BYTES_TRABAJO);
     // SAFETY: único acceso al búfer estático, desde la única tarea del programa.
     let trabajo: &mut [u8] = unsafe { &mut (*core::ptr::addr_of_mut!(TRABAJO)).0 };
-    let mut ok = true;
+    // v4: perfil por etapas del DEPTHWISE.
+    let mut medidas = [Medida { capa: "", variante: "", ciclos: 0, salidas: 0 }; MEDIDAS];
+    let mut n_med = 0;
+    let igual = perfil_dw::perfilar(&mut Pie, ccount, trabajo, REPETICIONES, |m| {
+        if n_med < MEDIDAS {
+            medidas[n_med] = m;
+            n_med += 1;
+        }
+    });
+    for m in &medidas[..n_med] {
+        imprimir_perfil(m, igual);
+    }
+    let mut ok = igual == Some(true);
     let mut informes = [(Informe::default(), Informe::default()); SEMILLAS.len()];
     for (i, &s) in SEMILLAS.iter().enumerate() {
         let pie = autoprueba::ejecutar_pie(s, CASOS, trabajo);
@@ -119,6 +155,9 @@ fn main() -> ! {
         retardo.delay_millis(2000);
         vuelta += 1;
         println!("NY-AUTOPRUEBA-PIE repeticion={}", vuelta);
+        for m in &medidas[..n_med] {
+            imprimir_perfil(m, igual);
+        }
         for (pie, modelo) in informes.iter() {
             imprimir("pie", pie);
             imprimir("modelo", modelo);

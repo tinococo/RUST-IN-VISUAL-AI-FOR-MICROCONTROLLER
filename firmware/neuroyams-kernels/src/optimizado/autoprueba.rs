@@ -103,12 +103,12 @@ pub fn tramo_maximo(w: &[i8], cout: usize, terminos: usize) -> usize {
 }
 
 /// Reparte un búfer de bytes en tramos alineados (sin memoria dinámica).
-struct Tomador<'a> {
-    resto: &'a mut [u8],
+pub(crate) struct Tomador<'a> {
+    pub(crate) resto: &'a mut [u8],
 }
 
 impl<'a> Tomador<'a> {
-    fn bytes(&mut self, n: usize, alin: usize) -> Option<&'a mut [u8]> {
+    pub(crate) fn bytes(&mut self, n: usize, alin: usize) -> Option<&'a mut [u8]> {
         let r = core::mem::take(&mut self.resto);
         let pad = (alin - r.as_ptr() as usize % alin) % alin;
         if r.len() < pad + n {
@@ -120,12 +120,12 @@ impl<'a> Tomador<'a> {
         self.resto = b;
         Some(a)
     }
-    fn i8s(&mut self, n: usize, alin: usize) -> Option<&'a mut [i8]> {
+    pub(crate) fn i8s(&mut self, n: usize, alin: usize) -> Option<&'a mut [i8]> {
         let b = self.bytes(n, alin)?;
         // SAFETY: i8 y u8 tienen la misma disposición.
         Some(unsafe { core::slice::from_raw_parts_mut(b.as_mut_ptr() as *mut i8, n) })
     }
-    fn i32s(&mut self, n: usize) -> Option<&'a mut [i32]> {
+    pub(crate) fn i32s(&mut self, n: usize) -> Option<&'a mut [i32]> {
         let b = self.bytes(4 * n, 4)?;
         // SAFETY: tramo alineado a 4 con 4n bytes.
         Some(unsafe { core::slice::from_raw_parts_mut(b.as_mut_ptr() as *mut i32, n) })
@@ -165,7 +165,7 @@ fn huella(h: &mut u32, s: &[i8]) {
     }
 }
 
-fn rellenar(rng: &mut Rng, v: &mut [i8], modo: u8) {
+pub(crate) fn rellenar(rng: &mut Rng, v: &mut [i8], modo: u8) {
     for x in v.iter_mut() {
         *x = match modo {
             0 => -128,
@@ -349,7 +349,7 @@ pub fn ejecutar_pie(semilla: u64, casos: u32, trabajo: &mut [u8]) -> Informe {
 
 /// Parámetros por canal del dominio de la recuantización ACCX: `rs ∈ [1, 21]` (con los extremos) y sesgo en
 /// `±2^20`, para que `|acc + b'| < 2^29`.
-fn parametros_canal_v2(rng: &mut Rng, n: usize, mult: &mut [i32], shift: &mut [i8], b: &mut [i32]) {
+pub(crate) fn parametros_canal_v2(rng: &mut Rng, n: usize, mult: &mut [i32], shift: &mut [i8], b: &mut [i32]) {
     for k in 0..n {
         mult[k] = match rng.bajo(8) {
             0 => 1 << 30,
@@ -363,6 +363,18 @@ fn parametros_canal_v2(rng: &mut Rng, n: usize, mult: &mut [i32], shift: &mut [i
         };
         shift[k] = -(rs as i8);
         b[k] = rng.rango(-(1 << 20), 1 << 20) as i32;
+    }
+}
+
+/// Activación de los casos v2: la de [`activacion`] o, en un tercio de los casos, `lo = zp` (ReLU, la que ejercita
+/// la recuantización sin corrección de signo, Lema R2) o `lo > zp`.
+fn activacion_v2(rng: &mut Rng, zp: i32) -> (i8, i8) {
+    match rng.bajo(3) {
+        0 => {
+            let lo = if rng.bajo(2) == 0 { zp } else { rng.rango(zp as i64, 127) as i32 };
+            (lo as i8, rng.rango(lo as i64, 127) as i8)
+        }
+        _ => activacion(rng),
     }
 }
 
@@ -424,7 +436,7 @@ fn caso_conv_accx<A: super::accx::Accx>(a: &mut A, rng: &mut Rng, t: &mut Tomado
     let zp_e = rng.rango(-128, 127) as i32;
     let o_x = -zp_e;
     let zp_s = rng.rango(-128, 127) as i32;
-    let act = activacion(rng);
+    let act = activacion_v2(rng, zp_s);
     let pr = Conv {
         stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
         off_entrada: o_x, off_salida: zp_s, act, mult, shift,
@@ -474,7 +486,7 @@ fn caso_dw_anillo<C: super::dw_anillo::MacAnillo>(c: &mut C, rng: &mut Rng, t: &
     let zp_e = rng.rango(-128, 127) as i32;
     let o_x = -zp_e;
     let zp_s = rng.rango(-128, 127) as i32;
-    let act = activacion(rng);
+    let act = activacion_v2(rng, zp_s);
     let pr = Conv {
         stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
         off_entrada: o_x, off_salida: zp_s, act, mult, shift,

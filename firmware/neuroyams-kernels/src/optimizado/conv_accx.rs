@@ -25,7 +25,8 @@
 //!   ese píxel se copia antes a un búfer alineado de la pila.
 
 use super::accx::{Accx, NV_MAX};
-use super::aritmetica::ParamAccx;
+use super::conv1x1;
+use super::aritmetica::{ParamAccx, sin_correccion};
 use crate::Forma;
 
 /// Parámetros de la CONV ACCX. Tuplas `(alto, ancho)`; `pad = (arriba, izquierda)`.
@@ -74,6 +75,9 @@ pub fn bytes_scratch(p: &ConvAccx, fe: Forma, fs: Forma) -> usize {
     if g.filas { p.kernel.0 as usize * g.l_fila + 15 } else { 0 }
 }
 
+/// Posiciones mínimas para usar [`conv1x1::conv1x1_pares`].
+const PAREJAS_MIN: usize = 32;
+
 /// Búfer alineado de la pila para los píxeles del modo directo cuyas ventanas saldrían de la entrada.
 #[repr(C, align(16))]
 struct Aux([i8; 16 * NV_MAX + 32]);
@@ -113,6 +117,8 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
     assert!(p.pesos.as_ptr() as usize % 16 == 0, "pesos no alineados a 16");
     let relleno = (-p.off_entrada) as i8;
     debug_assert!((-128..=127).contains(&-p.off_entrada));
+    // v3: sin la corrección de signo si todos los canales tienen `lo >= zp` (Lema R2); se decide una vez por capa.
+    let relu = p.params[..cout].iter().all(|q| sin_correccion(q, p.act.0 as i32));
     let mut offs = [0usize; NV_MAX];
     if g.filas {
         // Scratch alineado a 16: kh filas de l_fila bytes.
@@ -134,7 +140,7 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
             for ox in 0..wo {
                 a.cargar(fuente, ox * sw * cin, &offs, g.nv);
                 let so = (oy * wo + ox) * cout;
-                a.puntos(g.nv, p.pesos, p.params, p.act, &mut s[so..so + cout]);
+                a.puntos(g.nv, p.pesos, p.params, p.act, relu, &mut s[so..so + cout]);
             }
         }
     } else {
@@ -144,8 +150,77 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
         let ini_e = e.as_ptr() as usize;
         let fin_e = ini_e + e.len();
         let mut aux = Aux([0; 16 * NV_MAX + 32]);
+        // v5: con paso 1 las posiciones son contiguas; las que se pueden leer sin salir de la entrada van por canal de
+        // salida ([`super::conv1x1`]), y el resto (bordes) por el recorrido de siempre.
+        let npos = ho * wo;
+        let (k0, k1) = if (sh, sw) == (1, 1) && conv1x1::admite(g.nv, relu, p.act) {
+            let dentro = |k: usize| {
+                let d0 = ini_e + k * cin;
+                d0 & !15 >= ini_e && ((d0 + 16 * (g.nv - 1)) & !15) + 32 <= fin_e
+            };
+            let k0 = (0..npos).find(|&k| dentro(k)).unwrap_or(npos);
+            let mut k1 = npos;
+            while k1 > k0 && !dentro(k1 - 1) {
+                k1 -= 1;
+            }
+            (k0, k1)
+        } else {
+            (0, 0)
+        };
+        if k0 < k1 {
+            // Con cin = 16·m + 8 (m = 1, 2), parejas de posiciones con cargas alineadas ([`conv1x1::conv1x1_pares`])
+            // desde la primera posición alineada a 16; lo que quede a los lados, por la ventana no alineada.
+            let (mut a0, mut a1) = (k0, k0);
+            // Con pocas posiciones no compensa preparar los pesos desplazados de cada canal (medido en la placa:
+            // las 1×1 de 4×4 y 2×2 de WV-Anas-Benalla iban más lentas por parejas).
+            if cin % 16 == 8 && (16 + 8..=32 + 8).contains(&cin) && k1 - k0 >= PAREJAS_MIN {
+                if let Some(k) = (k0..k1.min(k0 + 16)).find(|&k| (ini_e + k * cin) % 16 == 0) {
+                    // La última pareja lee 16 bytes más allá de su segunda posición.
+                    let mut np = (k1 - k) / 2;
+                    while np > 0 && ini_e + (k + 2 * np) * cin + 16 > fin_e {
+                        np -= 1;
+                    }
+                    (a0, a1) = (k, k + 2 * np);
+                }
+            }
+            #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+            // SAFETY: las posiciones `k0 .. k1` cumplen `dentro`: sus bloques alineados (y el siguiente) están dentro de
+            // `e`; las parejas `a0 .. a1` empiezan alineadas y su última lectura cabe en `e` (comprobado arriba);
+            // `pesos` tiene `cout·nv·16` bytes alineados a 16 y `s`, `npos·cout` (comprobado arriba).
+            unsafe {
+                if a1 > a0 {
+                    conv1x1::conv1x1_pares(e.as_ptr().add(a0 * cin), (a1 - a0) / 2, cin, p.pesos.as_ptr(), p.params,
+                                           p.act, relu, s.as_mut_ptr().add(a0 * cout), cout);
+                }
+                for (b0, b1) in [(k0, a0), (a1, k1)] {
+                    if b1 <= b0 {
+                        continue;
+                    }
+                    let e0 = e.as_ptr().add(b0 * cin);
+                    if cin == 16 * g.nv && e0 as usize % 16 == 0 {
+                        // Entrada alineada: flujo continuo de vectores (la última posición lee 16 bytes más, que
+                        // `dentro` también cubre).
+                        conv1x1::conv1x1_canales_alineado(e0, b1 - b0, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                                          s.as_mut_ptr().add(b0 * cout), cout)
+                    } else {
+                        conv1x1::conv1x1_canales(e0, b1 - b0, cin, g.nv, p.pesos.as_ptr(), p.params, p.act, relu,
+                                                 s.as_mut_ptr().add(b0 * cout), cout)
+                    }
+                }
+            }
+            #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+            for (b0, b1) in [(k0, a0), (a0, a1), (a1, k1)] {
+                if b1 > b0 {
+                    conv1x1::conv1x1_canales_modelo(&e[b0 * cin..], b1 - b0, cin, g.nv, p.pesos, p.params, p.act,
+                                                    &mut s[b0 * cout..], cout);
+                }
+            }
+        }
         for oy in 0..ho {
             for ox in 0..wo {
+                if (k0..k1).contains(&(oy * wo + ox)) {
+                    continue;
+                }
                 let o = ((oy * sh) * fe.w as usize + ox * sw) * cin;
                 let d0 = ini_e + o;
                 let d_ult = d0 + 16 * (g.nseg - 1);
@@ -156,7 +231,7 @@ pub fn conv_accx<A: Accx>(a: &mut A, p: &ConvAccx, fe: Forma, e: &[i8], fs: Form
                     a.cargar(&aux.0, 0, &offs, g.nv);
                 }
                 let so = (oy * wo + ox) * cout;
-                a.puntos(g.nv, p.pesos, p.params, p.act, &mut s[so..so + cout]);
+                a.puntos(g.nv, p.pesos, p.params, p.act, relu, &mut s[so..so + cout]);
             }
         }
     }
