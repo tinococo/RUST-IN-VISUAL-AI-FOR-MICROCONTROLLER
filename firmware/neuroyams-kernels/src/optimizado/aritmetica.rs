@@ -85,6 +85,51 @@ pub fn recuantizar_accx(acc: i32, p: &ParamAccx, lo: i32, hi: i32) -> i8 {
     y.max(lo).min(hi) as i8
 }
 
+/// Punto cero de salida de un canal, recuperado de sus parámetros ACCX: `zp = (r − 1 − 2^rs) / 2^(rs+1)`
+/// (división exacta, porque `r = 1 + 2^rs + zp·2^(rs+1)`).
+#[inline(always)]
+pub fn zp_de(p: &ParamAccx) -> i32 {
+    let rs = p[3] - 1;
+    (p[2] - 1 - (1 << rs)) >> (rs + 1)
+}
+
+/// ¿Se puede omitir la corrección de signo en este canal? Sí cuando el límite inferior del clamp no está por debajo
+/// del punto cero (`lo >= zp`): es el caso de ReLU y ReLU6 (Lema R2).
+#[inline(always)]
+pub fn sin_correccion(p: &ParamAccx, lo: i32) -> bool {
+    lo >= zp_de(p)
+}
+
+/// Recuantización ACCX **sin** la corrección de signo: `clamp((u + r) >> sh)`.
+///
+/// **Lema R2.** Con las precondiciones del Lema 3 y `lo >= zp`, `recuantizar_accx_relu(acc, p, lo, hi) ==
+/// recuantizar_accx(acc, p, lo, hi)`.
+///
+/// *Demostración.* Sea `u` como en el Lema 3. Si `u >= −1`, el término `2·[u < −1]` vale 0 y las dos fórmulas son
+/// la misma. Si `u <= −2`: (i) `q = ⌊(u + 1)/2⌋ <= −1`, así que la exacta es `RDBPOT(q, rs) + zp <= zp`, porque
+/// RDBPOT de un negativo es `<= 0`; (ii) la omitida es `⌊(u + 1 + 2^rs)/2^(rs+1)⌋ + zp`, con
+/// `u + 1 + 2^rs <= 2^rs − 1 < 2^(rs+1)`, así que también es `<= zp`. Las dos son `<= zp <= lo` y el clamp
+/// (`max(lo)` y luego `min(hi)`, con `lo <= hi`) devuelve `lo` en ambas. Sin desbordamiento: la suma omite un
+/// término, y las cotas del Lema 3 siguen valiendo. ∎ (Prueba exhaustiva en `tests/optimizado_v3.rs`.)
+#[inline(always)]
+pub fn recuantizar_accx_relu(acc: i32, p: &ParamAccx, lo: i32, hi: i32) -> i8 {
+    let t = (acc << 2).wrapping_add(p[0]);
+    let u = (((t as i64) * (p[1] as i64)) >> 32) as i32;
+    let y = (u + p[2]) >> (p[3] as u32);
+    y.max(lo).min(hi) as i8
+}
+
+/// La versión que elige la placa según el canal: sin corrección si `lo >= zp` (Lema R2), exacta si no. En el host
+/// comprueba además que coincide con [`recuantizar_accx_comprobado`].
+#[inline(always)]
+pub fn recuantizar_accx_canal(acc: i32, p: &ParamAccx, lo: i32, hi: i32) -> i8 {
+    let r = recuantizar_accx_comprobado(acc, p, lo, hi);
+    if sin_correccion(p, lo) {
+        assert_eq!(recuantizar_accx_relu(acc, p, lo, hi), r, "Lema R2");
+    }
+    r
+}
+
 /// Versión con comprobación de cada precondición y de cada operación de 32 bits (la usa el modelo portable).
 pub fn recuantizar_accx_comprobado(acc: i32, p: &ParamAccx, lo: i32, hi: i32) -> i8 {
     let x4 = (acc as i64) * 4 + p[0] as i64;
@@ -160,5 +205,107 @@ pub fn recuantizar_lote(accs: &[i32], params: &[ParamAccx], act: (i8, i8), s: &m
     #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
     for k in 0..n {
         s[k] = recuantizar_accx_comprobado(accs[k], &params[k], act.0 as i32, act.1 as i32);
+    }
+}
+
+// ------------------------------------------------------------------------------------------------
+// v3: recuantización por canal sobre una tesela de píxeles (parámetros en registros)
+// ------------------------------------------------------------------------------------------------
+
+/// Píxeles por tesela de [`recuantizar_tesela`].
+pub const TESELA: usize = 8;
+
+/// Para cada canal `j < params.len()` y píxel `t < accs.len()`:
+/// `s[ini + t·paso + j] = recuantizar_accx(accs[t][j], &params[j], act)`.
+///
+/// Recorre la tesela **canal a canal**: los cuatro parámetros del canal y SAR se cargan una vez por canal y no una
+/// vez por salida, como en [`recuantizar_lote`]. En los canales con `lo >= zp` omite la corrección de signo
+/// (Lema R2). En la placa (`pie`) el bucle de píxeles es un `asm!` de 10 instrucciones por salida (12 con la
+/// corrección), más el control del bucle; en el host, la versión comprobada.
+#[inline(always)]
+pub fn recuantizar_tesela(accs: &[[i32; 16]], params: &[ParamAccx], act: (i8, i8), s: &mut [i8], ini: usize, paso: usize) {
+    let (np, n) = (accs.len(), params.len());
+    if np == 0 || n == 0 {
+        return;
+    }
+    assert!(n <= 16 && paso >= n && ini + (np - 1) * paso + n <= s.len(), "tesela fuera de la salida");
+    let (lo, hi) = (act.0 as i32, act.1 as i32);
+    #[cfg(all(feature = "pie", target_arch = "xtensa"))]
+    for (j, p) in params.iter().enumerate() {
+        // SAFETY: lee `np` acumuladores de la columna `j` de `accs` (paso de 64 bytes) y escribe `np` bytes de `s`
+        // con paso `paso`, todos dentro de los tramos (comprobado arriba). Solo usa registros escalares y SAR.
+        unsafe {
+            let pa = (accs.as_ptr() as *const i32).add(j);
+            let o = s.as_mut_ptr().add(ini + j);
+            if sin_correccion(p, lo) {
+                core::arch::asm!(
+                    "ssr {sh}",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "addi {pa}, {pa}, 64",
+                    "add {t}, {t}, {rt}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -1",
+                    "bnez {n}, 2b",
+                    sh = in(reg) p[3],
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    options(nostack),
+                )
+            } else {
+                core::arch::asm!(
+                    "ssr {sh}",
+                    "2:",
+                    "l32i {t}, {pa}, 0",
+                    "addx4 {t}, {t}, {b4}",
+                    "mulsh {t}, {t}, {mu}",
+                    "addi {pa}, {pa}, 64",
+                    "addi {m}, {t}, 1",
+                    "srai {m}, {m}, 31",
+                    "add {t}, {t}, {rt}",
+                    "addx2 {t}, {m}, {t}",
+                    "sra {t}, {t}",
+                    "max {t}, {t}, {lo}",
+                    "min {t}, {t}, {hi}",
+                    "s8i {t}, {o}, 0",
+                    "add {o}, {o}, {paso}",
+                    "addi {n}, {n}, -1",
+                    "bnez {n}, 2b",
+                    sh = in(reg) p[3],
+                    b4 = in(reg) p[0],
+                    mu = in(reg) p[1],
+                    rt = in(reg) p[2],
+                    lo = in(reg) lo,
+                    hi = in(reg) hi,
+                    paso = in(reg) paso,
+                    pa = inout(reg) pa => _,
+                    o = inout(reg) o => _,
+                    n = inout(reg) np => _,
+                    t = out(reg) _,
+                    m = out(reg) _,
+                    options(nostack),
+                )
+            }
+        }
+    }
+    #[cfg(not(all(feature = "pie", target_arch = "xtensa")))]
+    for (j, p) in params.iter().enumerate() {
+        for t in 0..np {
+            s[ini + t * paso + j] = recuantizar_accx_canal(accs[t][j], p, lo, hi);
+        }
     }
 }

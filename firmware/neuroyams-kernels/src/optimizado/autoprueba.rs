@@ -366,6 +366,18 @@ fn parametros_canal_v2(rng: &mut Rng, n: usize, mult: &mut [i32], shift: &mut [i
     }
 }
 
+/// Activación de los casos v2: la de [`activacion`] o, en un tercio de los casos, `lo = zp` (ReLU, la que ejercita
+/// la recuantización sin corrección de signo, Lema R2) o `lo > zp`.
+fn activacion_v2(rng: &mut Rng, zp: i32) -> (i8, i8) {
+    match rng.bajo(3) {
+        0 => {
+            let lo = if rng.bajo(2) == 0 { zp } else { rng.rango(zp as i64, 127) as i32 };
+            (lo as i8, rng.rango(lo as i64, 127) as i8)
+        }
+        _ => activacion(rng),
+    }
+}
+
 /// Ejecuta `casos` casos v2 (la mitad `conv_accx`, la mitad `dw_anillo`) con la semilla dada. En el informe,
 /// `casos_conv` cuenta los de `conv_accx` y `casos_dw` los de `dw_anillo`.
 pub fn ejecutar_v2<A: super::accx::Accx, C: super::dw_anillo::MacAnillo>(
@@ -424,7 +436,7 @@ fn caso_conv_accx<A: super::accx::Accx>(a: &mut A, rng: &mut Rng, t: &mut Tomado
     let zp_e = rng.rango(-128, 127) as i32;
     let o_x = -zp_e;
     let zp_s = rng.rango(-128, 127) as i32;
-    let act = activacion(rng);
+    let act = activacion_v2(rng, zp_s);
     let pr = Conv {
         stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
         off_entrada: o_x, off_salida: zp_s, act, mult, shift,
@@ -474,7 +486,7 @@ fn caso_dw_anillo<C: super::dw_anillo::MacAnillo>(c: &mut C, rng: &mut Rng, t: &
     let zp_e = rng.rango(-128, 127) as i32;
     let o_x = -zp_e;
     let zp_s = rng.rango(-128, 127) as i32;
-    let act = activacion(rng);
+    let act = activacion_v2(rng, zp_s);
     let pr = Conv {
         stride: (s as u8, s as u8), dilatacion: (1, 1), pad: (pt as u8, pl as u8),
         off_entrada: o_x, off_salida: zp_s, act, mult, shift,
