@@ -21,12 +21,14 @@ VERSIONES = (
     ("v2", "2026-12-09-v2-arranque1", "ACCX con ventanas no alineadas y DEPTHWISE con anillo de filas"),
     ("v3", "2026-12-14-v3-arranque1", "recuantización por tesela, canal a canal, sin corrección con ReLU"),
     ("v4", "2026-12-14-v4-arranque1", "recuantización con dos salidas intercaladas"),
+    ("v5", "2026-12-14-v5-arranque1", "DEPTHWISE con copia PIE, recuantización desde QACC y MAC desenrollada; "
+                                      "CONV 1×1 por canal de salida, en tubería y por parejas"),
 )
-CARPETA_PERFIL = "2026-12-14-v4-arranque1"
+CARPETA_PERFIL = "2026-12-14-v5-arranque1"
 
-# Etapas del perfil de la DEPTHWISE: (variante en el CSV, texto). El desempaquetado es `mac+desemp − mac`.
-ETAPAS = (("filas", "Copia de filas"), ("mac", "MAC + volcado"), ("desemp", "Desempaquetado"),
-          ("recuant-v4", "Recuantización"))
+# Etapas del perfil de la DEPTHWISE (v5): (variante en el CSV, texto). En la v5 el desempaquetado va dentro de la
+# recuantización.
+ETAPAS = (("filas", "Copia de filas"), ("mac", "MAC + volcado"), ("recuant", "Desempaquetado + recuantización"))
 
 
 def dir_fase3() -> Path:
@@ -95,11 +97,8 @@ def cargar(base: Path | None = None) -> Evolucion:
         v = {(r["capa"], r["variante"]): float(r["ciclos_por_salida"]) for r in filas}
         ev.perfil_igual = all(r["igual_referencia"] == "1" for r in filas)
         for capa in dict.fromkeys(r["capa"] for r in filas):
-            ev.perfil[capa] = {
-                "filas": v[(capa, "filas")], "mac": v[(capa, "mac")],
-                "desemp": v[(capa, "mac+desemp")] - v[(capa, "mac")], "recuant-v4": v[(capa, "recuant-v4")],
-            }
-            ev.perfil_total[capa] = v[(capa, "total-v4")]
+            ev.perfil[capa] = {clave: v[(capa, clave)] for clave, _ in ETAPAS}
+            ev.perfil_total[capa] = v[(capa, "total")]
     else:
         ev.faltan.append(str(fp))
     return ev

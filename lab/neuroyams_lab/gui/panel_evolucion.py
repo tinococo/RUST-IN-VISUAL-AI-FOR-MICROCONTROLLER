@@ -13,7 +13,7 @@ from .. import evolucion as ev
 
 COLOR_CPP = QColor("#1f77b4")
 COLORES_RUST = [QColor("#f5c08a"), QColor("#ef9a4a"), QColor("#e8710a"), QColor("#a94f00")]
-COLORES_ETAPA = [QColor("#8c8c8c"), QColor("#4c9a2a"), QColor("#9467bd"), QColor("#e8710a")]
+COLORES_ETAPA = [QColor("#8c8c8c"), QColor("#4c9a2a"), QColor("#e8710a")]
 ANCHO_ETIQUETA, ALTO_BARRA, SEP_MODELO = 150, 18, 16
 
 
@@ -177,8 +177,8 @@ class PanelEvolucion(QWidget):
                     f"Rust es {_num(1 / v, 2)} veces más rápido" if v < 0.98 else "empate"))
         texto = "<p><b>Estado actual:</b> " + "; ".join(partes) + ".</p>" if partes else ""
         if d.perfil:
-            texto += ("<p>En la DEPTHWISE de Rust, la recuantización sigue siendo la etapa más cara, y en las capas "
-                      "con paso 2 lo es también la copia de filas. Son los dos próximos objetivos.</p>")
+            texto += ("<p>En la DEPTHWISE de Rust, el desempaquetado y la recuantización (juntos desde la v5) siguen "
+                      "siendo la etapa más cara.</p>")
             if d.perfil_igual is not None:
                 texto += ("<p>Antes de medir, la placa comprobó que la salida de cada capa es la de referencia: "
                           + ("<b>sí</b>." if d.perfil_igual else "<b>NO</b>.") + "</p>")

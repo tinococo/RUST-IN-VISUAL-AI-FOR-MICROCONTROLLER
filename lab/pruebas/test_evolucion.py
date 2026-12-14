@@ -17,9 +17,12 @@ def test_lee_las_versiones_y_el_perfil_del_repositorio():
     # Cifras medidas (README de cada carpeta).
     assert d.rust["wv-anas-benalla"]["v2"].ciclos == pytest.approx(7.09e6, rel=0.01)
     assert d.rust["wv-anas-benalla"]["v4"].ciclos == pytest.approx(6.55e6, rel=0.01)
-    assert d.cpp["wv-anas-benalla"].ms == pytest.approx(4.42e6 / 240e3, rel=0.01)
-    assert d.veces("wv-anas-benalla") == pytest.approx(1.48, abs=0.01)
-    assert d.veces("wv-benx13") < 1
+    assert d.rust["wv-anas-benalla"]["v5"].ciclos == pytest.approx(4.278e6, rel=0.001)
+    assert d.cpp["wv-anas-benalla"].ms == pytest.approx(4.416e6 / 240e3, rel=0.001)
+    # v5: Rust más rápido que C++ en los tres modelos.
+    assert d.veces("wv-anas-benalla") == pytest.approx(0.97, abs=0.01)
+    assert all(d.veces(m) < 1 for m in ev.MODELOS)
+    assert d.veces("wv-anas-benalla", "v4") == pytest.approx(1.48, abs=0.01)
     assert d.perfil_igual is True
     assert len(d.perfil) == 3
     for capa, etapas in d.perfil.items():
@@ -42,7 +45,7 @@ def test_panel_se_dibuja(tmp_path):
     p.resize(1100, 900)
     img = p.grab()
     assert not img.isNull()
-    assert "WV-Anas-Benalla" in p.lectura.text() and "1,48" in p.lectura.text()
+    assert "WV-Anas-Benalla: Rust es 1,03 veces más rápido" in p.lectura.text()
     vacio = PanelEvolucion(lambda: ev.cargar(tmp_path))
     assert "Faltan resultados" in vacio.lectura.text()
     vacio.grab()
