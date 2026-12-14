@@ -6,6 +6,9 @@ dice en grande «HAY PERSONA» o «NO HAY PERSONA».
   artículo, usando el mismo bucle continuo que el LAB (`continuo.BucleContinuo`).
 - El veredicto de un video es «HAY PERSONA» si al menos `umbral` de los cuadros procesados
   salieron con persona.
+- Por defecto compara C++ y Rust: cada cuadro se clasifica dos veces en la misma placa, primero
+  con TFLM + ESP-NN (C++) y luego con el motor Rust optimizado, y se muestran lado a lado el
+  veredicto de cada uno y cuánto tardó la red en el chip (CCOUNT, sin el USB).
 - Solo hay dos botones a la vista: Empezar/Detener y Ajustes. Barra espaciadora: empezar o
   detener; F11: pantalla completa.
 - No se guarda ninguna imagen.
@@ -16,10 +19,11 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import numpy as np
 from PySide6.QtCore import QObject, QSettings, Qt, QTimer, Signal
-from PySide6.QtGui import QFont, QKeySequence, QShortcut
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox,
-                               QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+                               QFileDialog, QFormLayout, QFrame, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMainWindow, QProgressBar,
                                QPushButton, QSizePolicy, QSpinBox, QVBoxLayout, QWidget)
 
@@ -27,12 +31,13 @@ from .. import continuo
 from ..comparacion import clasificar
 from ..fuentes import FuenteVideo
 from ..modelos import cargar_contrato
+from ..preprocesado import preprocesar
 from ..rutas import dir_modelos, raiz_neuroyams
 from .utilidades import lanzar, pixmap
 
 # WV-Anas-Benalla acertó 17 de 18 clips de la secuencia de Commons (herramientas/probar_videos_expo.py)
 MODELOS = {"wv-anas-benalla": "WV-Anas-Benalla", "wv-benx13": "WV-Benx13", "colabnas-k2-c3": "ColabNAS-k2-c3"}
-MOTORES = {"rust-optimizado": "Rust optimizado (ESP32-S3)", "tflm-esp-nn": "C++ TFLM + ESP-NN (ESP32-S3)",
+MOTORES = {"comparar": "C++ y Rust lado a lado (ESP32-S3)", "rust-optimizado": "Rust optimizado (ESP32-S3)", "tflm-esp-nn": "C++ TFLM + ESP-NN (ESP32-S3)",
            "rust-equivalente": "Rust equivalente (ESP32-S3)", "pc": "PC, sin placa"}
 EXT_VIDEO = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".ogv"}
 VERDE, GRIS, AZUL, ROJO = "#1b8a3c", "#4a5560", "#1f5f9e", "#a32020"
@@ -43,7 +48,7 @@ class Ajustes:
     carpeta: str = ""
     puerto: str = "auto"
     modelo: str = "wv-anas-benalla"
-    motor: str = "rust-optimizado"
+    motor: str = "comparar"
     umbral: float = 0.5
     segundos_veredicto: int = 4
     repetir: bool = True
@@ -56,6 +61,10 @@ class Ajustes:
         for k, v in asdict(a).items():
             x = s.value(k, v)
             setattr(a, k, type(v)(x in (True, "true", "1")) if isinstance(v, bool) else type(v)(x))
+        if s.value("version", 1) in (1, "1"):   # ajustes de antes de la comparación: pasa a comparar
+            a.motor = "comparar"
+        if a.motor not in MOTORES:
+            a.motor = "comparar"
         if not a.carpeta:
             try:
                 a.carpeta = str(raiz_neuroyams() / "datasets" / "expo-videos")
@@ -67,6 +76,7 @@ class Ajustes:
         s = QSettings("NEUROYAMS", "Expo")
         for k, v in asdict(self).items():
             s.setValue(k, v)
+        s.setValue("version", 2)
 
 
 def videos_de(carpeta: str) -> list[Path]:
@@ -85,6 +95,60 @@ def esperados_de(carpeta: str) -> dict[str, str]:
 
 def veredicto(positivos: int, procesados: int, umbral: float) -> bool | None:
     return None if procesados == 0 else positivos / procesados >= umbral
+
+
+def ms_en_chip(res, cpu_mhz) -> float | None:
+    """Duración del Invoke() medida por la placa con CCOUNT (mediana), en ms; sin el USB."""
+    ciclos = (res.extra or {}).get("ciclos_motor")
+    if not ciclos or not cpu_mhz:
+        return None
+    return float(np.median(ciclos)) / (cpu_mhz * 1e3)
+
+
+def imagen_de_entrada(x) -> np.ndarray | None:
+    """El tensor que recibe la red, como imagen RGB uint8 para mostrarlo (int8 → +128)."""
+    if x is None:
+        return None
+    a = np.asarray(x)
+    a = a.reshape(a.shape[-3:]) if a.ndim >= 3 else a
+    if a.dtype == np.int8:
+        a = (a.astype(np.int16) + 128).astype(np.uint8)
+    elif a.dtype != np.uint8:
+        f = a.astype(np.float64)
+        a = np.clip((f - f.min()) / max(f.max() - f.min(), 1e-9) * 255, 0, 255).astype(np.uint8)
+    if a.ndim == 2:
+        a = a[..., None]
+    if a.shape[-1] == 1:
+        a = np.repeat(a, 3, axis=-1)
+    return np.ascontiguousarray(a[..., :3])
+
+
+class MotorComparado:
+    """Clasifica cada cuadro dos veces en la misma placa: con C++ (TFLM + ESP-NN) y con Rust.
+
+    La placa ejecuta un motor a la vez, así que antes de cada inferencia se vuelve a enviar
+    CONFIGURAR con el motor que toca. Devuelve el resultado de Rust con los dos en
+    `extra["comparacion"]`.
+    """
+    nombre = "C++ y Rust"
+    PAR = {"tflm-esp-nn": "C++", "rust-optimizado": "Rust"}
+
+    def __init__(self, cliente):
+        from ..motores import MotorDispositivo
+        self.motores = {k: MotorDispositivo(cliente, k) for k in self.PAR}
+
+    def cargar(self, contrato):
+        for m in self.motores.values():
+            m.cargar(contrato)
+
+    def inferir(self, x, modo, repeticiones=1):
+        res = {}
+        for k, m in self.motores.items():
+            m._configurado = None          # el otro motor dejó la placa configurada para sí
+            res[k] = m.inferir(x, modo, repeticiones)
+        r = res["rust-optimizado"]
+        r.extra = dict(r.extra or {}, comparacion=res, entrada=x)
+        return r
 
 
 class _Puente(QObject):
@@ -171,6 +235,7 @@ class VentanaExpo(QMainWindow):
         self.i = 0
         self.pos = self.proc = 0
         self.activo = False
+        self.seq = {k: [] for k in MotorComparado.PAR}
         self.puente = _Puente()
         self.puente.cuadro.connect(self._al_cuadro)
         self.puente.fin.connect(self._al_fin)
@@ -191,31 +256,46 @@ class VentanaExpo(QMainWindow):
 
         titulo = QLabel("¿Hay una persona en el video?")
         titulo.setFont(QFont("Segoe UI", 30, QFont.Bold))
-        sub = QLabel("Una red neuronal dentro de un microcontrolador ESP32-S3 mira cada cuadro y decide.")
+        sub = QLabel()
+        self.sub = sub
         sub.setFont(QFont("Segoe UI", 14))
         sub.setStyleSheet("color:#a9b4bd;")
         v.addWidget(titulo)
         v.addWidget(sub)
 
         medio = QHBoxLayout()
-        self.video = QLabel()
-        self.video.setAlignment(Qt.AlignCenter)
-        self.video.setMinimumSize(640, 360)
-        self.video.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        self.video.setStyleSheet("background:#000; border-radius:8px;")
-        medio.addWidget(self.video, 4)
+        medio.setSpacing(12)
+        self.videos_w = {}
+        for k, nombre in (("tflm-esp-nn", "C++  ·  TFLM + ESP-NN"), ("rust-optimizado", "Rust  ·  optimizado")):
+            col = QWidget()
+            vc = QVBoxLayout(col)
+            vc.setContentsMargins(0, 0, 0, 0)
+            vc.setSpacing(4)
+            cab = QLabel(nombre)
+            cab.setFont(QFont("Segoe UI", 16, QFont.Bold))
+            vid = QLabel()
+            vid.setAlignment(Qt.AlignCenter)
+            vid.setMinimumSize(400, 260)
+            vid.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            vid.setStyleSheet("background:#000; border-radius:8px;")
+            vc.addWidget(cab)
+            vc.addWidget(vid, 1)
+            medio.addWidget(col, 3)
+            self.videos_w[k] = (col, cab, vid)
         der = QVBoxLayout()
         h = QLabel("Resultados")
         h.setFont(QFont("Segoe UI", 16, QFont.Bold))
         der.addWidget(h)
         self.lista = QListWidget()
-        self.lista.setFont(QFont("Segoe UI", 13))
+        self.lista.setMinimumWidth(250)
+        self.lista.setFont(QFont("Segoe UI", 12))
         self.lista.setStyleSheet("background:#182027; border:none; border-radius:8px;")
         self.lista.setFocusPolicy(Qt.NoFocus)
         self.lista.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.lista.setWordWrap(True)
         der.addWidget(self.lista)
         medio.addLayout(der, 1)
+        self.video = self.videos_w["rust-optimizado"][2]   # el único video cuando no se compara
         v.addLayout(medio, 1)
 
         self.progreso = QLabel()
@@ -234,6 +314,33 @@ class VentanaExpo(QMainWindow):
         self.cartel.setFont(QFont("Segoe UI", 54, QFont.Black))
         self.cartel.setMinimumHeight(130)
         v.addWidget(self.cartel)
+        # Comparación: una tarjeta por lenguaje, con su veredicto y su tiempo en el chip
+        self.tarjetas = QWidget()
+        ht = QHBoxLayout(self.tarjetas)
+        ht.setContentsMargins(0, 0, 0, 0)
+        ht.setSpacing(16)
+        self.t = {}
+        for k, titulo_t in (("tflm-esp-nn", "C++  ·  TFLM + ESP-NN"), ("rust-optimizado", "Rust  ·  optimizado")):
+            fr = QFrame()
+            vt = QVBoxLayout(fr)
+            vt.setContentsMargins(16, 10, 16, 12)
+            vt.setSpacing(2)
+            cab = QLabel(titulo_t)
+            cab.setAlignment(Qt.AlignCenter)
+            cab.setFont(QFont("Segoe UI", 18, QFont.Bold))
+            ver = QLabel()
+            ver.setAlignment(Qt.AlignCenter)
+            ver.setFont(QFont("Segoe UI", 38, QFont.Black))
+            tiempo = QLabel()
+            tiempo.setAlignment(Qt.AlignCenter)
+            tiempo.setFont(QFont("Segoe UI", 16))
+            for w in (cab, ver, tiempo):
+                w.setStyleSheet("background:transparent; color:white;")
+                vt.addWidget(w)
+            ht.addWidget(fr, 1)
+            self.t[k] = (fr, ver, tiempo)
+        self.tarjetas.setVisible(False)
+        v.addWidget(self.tarjetas)
         self.detalle = QLabel()
         self.detalle.setAlignment(Qt.AlignCenter)
         self.detalle.setFont(QFont("Segoe UI", 15))
@@ -265,10 +372,92 @@ class VentanaExpo(QMainWindow):
         self.b_inicio.setText(texto)
         self.b_inicio.setStyleSheet(f"background:{color}; border-radius:8px; color:white;")
 
+    @property
+    def comparando(self) -> bool:
+        return self.aj.motor == "comparar"
+
     def _cartel(self, texto, color, detalle=""):
         self.cartel.setText(texto)
         self.cartel.setStyleSheet(f"background:{color}; border-radius:12px; color:white;")
         self.detalle.setText(detalle)
+        self.cartel.setVisible(True)
+        self.tarjetas.setVisible(False)
+
+    def _tarjeta(self, k, texto, color, tiempo=""):
+        fr, ver, t = self.t[k]
+        fr.setStyleSheet(f"QFrame{{background:{color}; border-radius:12px;}}")
+        ver.setText(texto)
+        t.setText(tiempo)
+
+    def _mostrar_tarjetas(self, detalle=""):
+        self.cartel.setVisible(False)
+        self.tarjetas.setVisible(True)
+        self.detalle.setText(detalle)
+
+    def _pintar(self, vid: QLabel, imagen, entrada, prob: float | None, persona: bool, ms: float | None,
+                n: int, donde: str = "en el chip"):
+        """Cuadro del video con, abajo a la izquierda, lo que la red ve y decide en este cuadro."""
+        pm = pixmap(imagen).scaled(vid.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        p = QPainter(pm)
+        p.setRenderHint(QPainter.Antialiasing)
+        lado = max(70, min(150, pm.height() // 3))
+        ancho_txt = max(150, int(lado * 1.35))
+        m = 8
+        x0, y0 = m, pm.height() - lado - 2 * m - 22
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor(0, 0, 0, 185))
+        p.drawRoundedRect(x0 - 4, y0 - 4, lado + ancho_txt + 24, lado + 34, 8, 8)
+        ent = imagen_de_entrada(entrada)
+        if ent is not None:
+            p.drawPixmap(x0 + 4, y0 + 22, pixmap(ent).scaled(lado, lado, Qt.IgnoreAspectRatio,
+                                                             Qt.FastTransformation))
+        f = QFont("Segoe UI", 9)
+        p.setFont(f)
+        p.setPen(QColor("#c9d2d9"))
+        tam = "" if ent is None else f" ({ent.shape[1]}×{ent.shape[0]})"
+        p.drawText(x0 + 4, y0 + 14, f"Lo que ve la red{tam}")
+        tx = x0 + lado + 14
+        f.setPointSize(13)
+        f.setBold(True)
+        p.setFont(f)
+        p.setPen(QColor("#4cd97b" if persona else "#e6ebef"))
+        p.drawText(tx, y0 + 44, "PERSONA" if persona else "NADIE")
+        if prob is not None:      # barra con la probabilidad de «persona»
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#33414c"))
+            p.drawRect(tx, y0 + 54, ancho_txt, 12)
+            p.setBrush(QColor("#4cd97b" if persona else "#8b98a3"))
+            p.drawRect(tx, y0 + 54, int(ancho_txt * max(0.0, min(1.0, prob))), 12)
+            f.setPointSize(10)
+            f.setBold(False)
+            p.setFont(f)
+            p.setPen(QColor("#e6ebef"))
+            p.drawText(tx, y0 + 84, f"persona: {100 * prob:.0f} %")
+        f.setPointSize(10)
+        f.setBold(False)
+        p.setFont(f)
+        p.setPen(QColor("#e6ebef"))
+        if ms is not None:
+            p.drawText(tx, y0 + 104, f"{ms:.1f} ms {donde}")
+        p.setPen(QColor("#8b98a3"))
+        p.drawText(tx, y0 + 124, f"cuadro {n + 1}")
+        p.end()
+        vid.setPixmap(pm)
+
+    @staticmethod
+    def _txt_ms(lista):
+        return f"la red tarda {np.median(lista):.0f} ms por cuadro en el chip" if lista else ""
+
+    @staticmethod
+    def _comparacion_txt(c, r) -> str:
+        if not (c and r):
+            return ""
+        mc, mr = float(np.median(c)), float(np.median(r))
+        if max(mc, mr) / min(mc, mr) < 1.05:
+            return "C++ y Rust tardaron casi lo mismo"
+        if mr < mc:
+            return f"Rust fue {mc / mr:.1f} veces más rápido que C++"
+        return f"C++ fue {mr / mc:.1f} veces más rápido que Rust"
 
     def _describir(self):
         return f"Modelo {MODELOS[self.aj.modelo]} · {MOTORES[self.aj.motor]}"
@@ -283,6 +472,14 @@ class VentanaExpo(QMainWindow):
         self.barra.setValue(0)
         self._cartel("Pulse EMPEZAR", GRIS, "Al terminar cada video aparecerá aquí si hay o no una persona.")
         self.estado.setText(self._describir())
+        self.videos_w["tflm-esp-nn"][0].setVisible(self.comparando)
+        self.videos_w["rust-optimizado"][1].setText(
+            "Rust  ·  optimizado" if self.comparando else MOTORES[self.aj.motor])
+        for _, _, vid in self.videos_w.values():
+            vid.clear()
+        self.sub.setText("La misma red neuronal, programada en C++ y en Rust, corre en un microcontrolador "
+                         "ESP32-S3 y mira cada cuadro." if self.comparando else
+                         "Una red neuronal dentro de un microcontrolador ESP32-S3 mira cada cuadro y decide.")
 
     # ------------------------------------------------------------------ acciones
     def _ajustes(self):
@@ -306,6 +503,7 @@ class VentanaExpo(QMainWindow):
         self.esperados = esperados_de(self.aj.carpeta) if self.aj.mostrar_aciertos else {}
         self.activo = True
         self.i = 0
+        self.seq = {k: [] for k in MotorComparado.PAR}
         self.lista.clear()
         self._boton("■  Detener", ROJO)
         self.b_aj.setEnabled(False)
@@ -348,7 +546,7 @@ class VentanaExpo(QMainWindow):
                     c.cerrar()
                     raise
                 self.cliente, self._puerto, self._puerto_real = c, aj.puerto, puerto
-            m = MotorDispositivo(self.cliente, aj.motor)
+            m = MotorComparado(self.cliente) if aj.motor == "comparar" else MotorDispositivo(self.cliente, aj.motor)
         m.cargar(contrato)
         self.motor, self.contrato, self.clave_motor = m, contrato, clave
         return m
@@ -366,8 +564,15 @@ class VentanaExpo(QMainWindow):
             self._error(f"No se pudo abrir {ruta.name}: {e}")
             return
         self.pos = self.proc = 0
+        self.cmp = {k: {"pos": 0, "ms": []} for k in MotorComparado.PAR}
+        self.coinciden = 0
         self.total = len(self.fuente) or 0
-        self._cartel("Analizando…", AZUL, "")
+        if self.comparando:
+            for k in MotorComparado.PAR:
+                self._tarjeta(k, "Analizando…", AZUL)
+            self._mostrar_tarjetas("")
+        else:
+            self._cartel("Analizando…", AZUL, "")
         self.progreso.setText(f"Video {self.i + 1} de {len(self.videos)}")
         identidad = None if self.aj.motor == "pc" else dict(self.cliente.identidad)
         self.bucle = continuo.BucleContinuo(self.fuente, self.motor, self.contrato, "observacion", identidad,
@@ -379,15 +584,47 @@ class VentanaExpo(QMainWindow):
     def _al_cuadro(self, info, imagen, res):
         if self.bucle is None:
             return
-        top = clasificar(res.salida, self.contrato, k=2)
-        persona = top[0]["indice"] == self.contrato.salida["indice_positivo"]
+        positivo = self.contrato.salida["indice_positivo"]
+        persona = clasificar(res.salida, self.contrato, k=1)[0]["indice"] == positivo
         self.proc += 1
         self.pos += persona
+        comp = (res.extra or {}).get("comparacion")
+        entrada = (res.extra or {}).get("entrada")
+        if entrada is None:
+            try:
+                entrada = preprocesar(imagen, self.contrato)[0]
+            except Exception:  # noqa: BLE001 - solo es para mostrar
+                entrada = None
+        cpu = (self.cliente.identidad or {}).get("cpu_mhz") if self.cliente is not None else None
+
+        def prob_persona(salida):
+            return next(t["probabilidad"] for t in clasificar(salida, self.contrato, k=99)
+                        if t["indice"] == positivo)
+        if comp:
+            votos = []
+            for k, rk in comp.items():
+                pk = clasificar(rk.salida, self.contrato, k=1)[0]["indice"] == positivo
+                votos.append(pk)
+                self.cmp[k]["pos"] += pk
+                ms = ms_en_chip(rk, cpu)
+                if ms is not None:
+                    self.cmp[k]["ms"].append(ms)
+                self._tarjeta(k, "Analizando…", AZUL, self._txt_ms(self.cmp[k]["ms"]))
+                self._pintar(self.videos_w[k][2], imagen, entrada, prob_persona(rk.salida), pk, ms,
+                             info["cuadro"])
+            self.coinciden += len(set(votos)) == 1
+        else:
+            ms = ms_en_chip(res, cpu) if self.aj.motor != "pc" else info.get("host_inferencia_ms")
+            self._pintar(self.video, imagen, entrada, prob_persona(res.salida), persona, ms, info["cuadro"],
+                         "en el PC" if self.aj.motor == "pc" else "en el chip")
         if self.total:
             self.barra.setValue(min(100, round(100 * (info["cuadro"] + 1) / self.total)))
-        self.video.setPixmap(pixmap(imagen).scaled(self.video.size(), Qt.KeepAspectRatio,
-                                                   Qt.SmoothTransformation))
-        self.detalle.setText(f"Cuadros analizados: {self.proc} · con persona: {self.pos}")
+        if comp:
+            self.detalle.setText(f"Cuadros analizados: {self.proc} · "
+                                 + self._comparacion_txt(self.cmp["tflm-esp-nn"]["ms"],
+                                                         self.cmp["rust-optimizado"]["ms"]))
+        else:
+            self.detalle.setText(f"Cuadros analizados: {self.proc} · con persona: {self.pos}")
         fps = info.get("fps_media_movil")
         if fps:
             base = self.estado.text().split(" · ≈")[0]
@@ -413,6 +650,15 @@ class VentanaExpo(QMainWindow):
         pct = 100 * self.pos / self.proc if self.proc else 0
         if v is None:
             self._cartel("SIN DATOS", ROJO, "No se analizó ningún cuadro de este video.")
+        elif self.comparando:
+            for k, d in self.cmp.items():
+                vk = veredicto(d["pos"], self.proc, self.aj.umbral)
+                self._tarjeta(k, "HAY PERSONA" if vk else "NO HAY PERSONA", VERDE if vk else GRIS,
+                              self._txt_ms(d["ms"]))
+                self.seq[k].extend(d["ms"])
+            c, r = self.cmp["tflm-esp-nn"]["ms"], self.cmp["rust-optimizado"]["ms"]
+            self._mostrar_tarjetas(f"C++ y Rust dieron la misma respuesta en {self.coinciden} de {self.proc} "
+                                   f"cuadros · {self._comparacion_txt(c, r)}")
         else:
             self._cartel("HAY PERSONA" if v else "NO HAY PERSONA", VERDE if v else GRIS,
                          f"{self.pos} de {self.proc} cuadros con persona ({pct:.0f} %)")
@@ -420,8 +666,13 @@ class VentanaExpo(QMainWindow):
         esp = self.esperados.get(nombre)
         if v is not None and esp in ("persona", "sin_persona"):
             marca = "  ✓" if v == (esp == "persona") else "  ✗"
+        tiempos = ""
+        if self.comparando and v is not None:
+            c, r = self.cmp["tflm-esp-nn"]["ms"], self.cmp["rust-optimizado"]["ms"]
+            if c and r:
+                tiempos = f" · C++ {np.median(c):.0f} ms · Rust {np.median(r):.0f} ms"
         it = QListWidgetItem(f"{self.i + 1}. {'HAY PERSONA' if v else 'NO HAY PERSONA' if v is False else 'SIN DATOS'}"
-                             f" ({pct:.0f} %){marca}")
+                             f"{tiempos if tiempos else f' ({pct:.0f} %)'}{marca}")
         it.setForeground(Qt.green if v else Qt.lightGray)
         self.lista.addItem(it)
         self.lista.scrollToBottom()
@@ -432,7 +683,11 @@ class VentanaExpo(QMainWindow):
     def _fin_secuencia(self):
         n = self.lista.count()
         hay = sum(1 for k in range(n) if self.lista.item(k).text().split(". ", 1)[1].startswith("HAY"))
-        self._cartel("Secuencia terminada", AZUL, f"{n} videos: {hay} con persona y {n - hay} sin persona.")
+        extra = ""
+        if self.comparando:
+            extra = " · " + self._comparacion_txt(self.seq["tflm-esp-nn"], self.seq["rust-optimizado"])
+        self._cartel("Secuencia terminada", AZUL, f"{n} videos: {hay} con persona y {n - hay} sin persona{extra}.")
+        self.seq = {k: [] for k in MotorComparado.PAR}
         self.progreso.setText("")
         if self.aj.repetir:
             self.i = 0
