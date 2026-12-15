@@ -12,7 +12,7 @@ Las **Fases I, II y III están cerradas** para los tres modelos del artículo: C
 | WV-Anas-Benalla | −3,1 % |
 | WV-Benx13 | −59,5 % |
 
-Detalle en [Estado de las Fases II y III](docs/fase2/estado-fase2-fase3.md) y en el [diario](docs/journal/posts/2026-12-14-cierre-fase3-v5.md).
+Detalle en [Estado de las Fases II y III](docs/fase2/estado-fase2-fase3.md) y en el [diario](docs/journal/posts/2026-12-14-cierre-fase3-v5.md). El artículo final está en [`paper/latex/main.pdf`](paper/latex/main.pdf).
 
 ## Empieza aquí
 
@@ -36,7 +36,7 @@ Detalle en [Estado de las Fases II y III](docs/fase2/estado-fase2-fase3.md) y en
 | `experiments/` | Protocolos y registros de actividades experimentales. |
 | `results/` | Evidencia original, tablas y artefactos derivados, organizados por tema o experimento. |
 | `hardware/` | Notas de la plataforma física. |
-| `paper/`, `references.bib` | Material del manuscrito y bibliografía. |
+| `paper/`, `references.bib` | Artículo final (PDF y fuente LaTeX) y bibliografía. |
 | `templates/` | Plantillas para protocolos, resultados, análisis y decisiones. |
 
 La documentación explica e interpreta la evidencia; los archivos de `results/` conservan los registros y artefactos de los que parte esa interpretación. Consulta `AGENTS.md` antes de cambiar metodología, datos o resultados.
