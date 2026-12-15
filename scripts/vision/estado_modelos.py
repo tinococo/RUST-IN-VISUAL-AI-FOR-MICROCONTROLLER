@@ -5,12 +5,12 @@ TinyEngine y la evidencia de los PR #41-#47. Estados: pendiente, parcial, valida
 bloqueado y no aplicable. Una celda solo es «validado» si hay una comprobación
 contra una referencia independiente; generar CSV de operadores no basta.
 
-Salidas: <dir>/estado-modelos.csv y un HTML interactivo autocontenido.
-Uso: python -I scripts/vision/estado_modelos.py --raiz . --csv <csv> --html <html>
+Salidas: <dir>/estado-modelos.csv y, opcionalmente, una página Markdown con la matriz por modelo.
+Uso: python -I scripts/vision/estado_modelos.py --raiz . --csv <csv> [--md <md>]
+     python -I scripts/vision/estado_modelos.py --desde-csv <csv> --md <md>   (solo reescribe el Markdown)
 """
 import argparse
 import csv
-import html
 import json
 import pathlib
 
@@ -18,8 +18,7 @@ COLUMNAS = ["archivo_fisico", "pesos_entrenados", "arquitectura", "matematica", 
             "validacion_rust", "latencia", "memoria_real", "kernels", "ensamblador", "exactitud", "esp32s3"]
 TITULOS = ["Archivo físico", "Pesos entrenados", "Arquitectura", "Matemática", "Grafo", "Memoria simulada",
            "Validación Rust", "Latencia", "Memoria real", "Kernels", "Ensamblador", "Exactitud", "ESP32-S3"]
-COLOR = {"validado": "#1a7f37", "parcial": "#bf8700", "pendiente": "#6e7781", "bloqueado": "#cf222e",
-         "no aplicable": "#d0d7de"}
+ICONO = {"validado": "✅", "parcial": "🟡", "pendiente": "⚪", "bloqueado": "⛔", "no aplicable": "—"}
 
 
 def v8():
@@ -127,10 +126,18 @@ def bloqueada(motivo):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raiz", required=True)
-    ap.add_argument("--csv", required=True)
-    ap.add_argument("--html", help="opcional: solo se regenera el HTML si se indica (requiere autorización)")
+    ap.add_argument("--raiz", help="raíz del repositorio; recalcula los estados y escribe --csv")
+    ap.add_argument("--csv", help="CSV de salida (con --raiz)")
+    ap.add_argument("--desde-csv", help="lee los estados de este CSV en lugar de recalcularlos")
+    ap.add_argument("--md", help="opcional: página Markdown con la matriz y la evidencia por modelo")
     a = ap.parse_args()
+    if a.desde_csv:
+        filas = list(csv.DictReader(open(a.desde_csv, encoding="utf-8")))
+        if a.md:
+            escribir_md(filas, a.md, a.desde_csv)
+        return
+    if not (a.raiz and a.csv):
+        ap.error("indica --raiz y --csv, o --desde-csv")
     raiz = pathlib.Path(a.raiz)
     recon, cifras = reconstruccion(raiz)
     man = list(csv.DictReader(open(raiz / "results/modelos/inventario-modelos/manifiesto.csv", encoding="utf-8")))
@@ -163,39 +170,49 @@ def main():
         w = csv.DictWriter(fh, fieldnames=campos)
         w.writeheader()
         w.writerows(filas)
-    if not a.html:
-        return
-    # HTML autocontenido: filtro por familia y estado; la evidencia aparece al pasar el cursor.
-    familias = sorted({f["familia"] for f in filas})
-    cab = "".join(f"<th>{html.escape(t)}</th>" for t in ["Modelo", "Familia", "Interfaz"] + TITULOS)
-    cuerpo = []
-    for f in filas:
-        celdas = "".join(
-            f'<td class="e" style="background:{COLOR[f[c]]}" title="{html.escape(f[c + "_evidencia"] or f[c])}" data-e="{f[c]}">{f[c][:3]}</td>'
-            for c in COLUMNAS)
-        cuerpo.append(f'<tr data-f="{html.escape(f["familia"])}"><td>{html.escape(f["modelo"])}</td>'
-                      f'<td>{html.escape(f["familia"])}</td><td>{html.escape(f["interfaz"])}</td>{celdas}</tr>')
-    conteo = {c: {e: sum(f[c] == e for f in filas) for e in COLOR} for c in COLUMNAS}
-    resumen = "".join(f"<tr><td>{t}</td>" + "".join(f"<td>{conteo[c][e]}</td>" for e in COLOR) + "</tr>"
-                      for c, t in zip(COLUMNAS, TITULOS))
-    leyenda = " ".join(f'<span class="l" style="background:{v}">{k}</span>' for k, v in COLOR.items())
-    opciones = "".join(f"<option>{html.escape(x)}</option>" for x in familias)
-    doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>NEUROYAMS: estado de los modelos</title>
-<style>body{{font-family:system-ui,sans-serif;margin:1.5rem;color:#1f2328}}table{{border-collapse:collapse;font-size:.8rem}}
-th,td{{border:1px solid #d0d7de;padding:.25rem .4rem}}th{{background:#f6f8fa;position:sticky;top:0}}td.e{{color:#fff;text-align:center;font-weight:600;cursor:help}}
-td.e[data-e="no aplicable"]{{color:#1f2328}}.l{{color:#fff;padding:.1rem .4rem;border-radius:.3rem;margin-right:.3rem}}</style></head><body>
-<h1>Estado real de cada modelo</h1><p>Generado por <code>scripts/vision/estado_modelos.py</code>. Pasa el cursor sobre una celda para ver su evidencia. {leyenda}</p>
-<p>Familia: <select id="f"><option value="">todas</option>{opciones}</select>
-Estado: <select id="e"><option value="">cualquiera</option>{"".join(f"<option>{k}</option>" for k in COLOR)}</select></p>
-<table id="t"><thead><tr>{cab}</tr></thead><tbody>{"".join(cuerpo)}</tbody></table>
-<h2>Recuento por dimensión</h2><table><tr><th>Dimensión</th>{"".join(f"<th>{k}</th>" for k in COLOR)}</tr>{resumen}</table>
-<script>const f=document.getElementById('f'),e=document.getElementById('e');function g(){{for(const r of document.querySelectorAll('#t tbody tr')){{
-const okF=!f.value||r.dataset.f===f.value;const okE=!e.value||[...r.querySelectorAll('td.e')].some(c=>c.dataset.e===e.value);r.style.display=okF&&okE?'':'none';}}}}
-f.onchange=g;e.onchange=g;</script></body></html>"""
-    pathlib.Path(a.html).parent.mkdir(parents=True, exist_ok=True)
-    pathlib.Path(a.html).write_text(doc, encoding="utf-8")
-    print(json.dumps({c: {e: n for e, n in conteo[c].items() if n} for c in COLUMNAS}, ensure_ascii=False))
+    if a.md:
+        escribir_md(filas, a.md, a.csv)
 
+
+def _celda(texto):
+    return (texto or "").replace("|", "\\|").replace("\n", " ")
+
+
+def escribir_md(filas, ruta, origen):
+    """Página Markdown: leyenda, matriz compacta por familia, recuento y evidencia de cada celda."""
+    familias = sorted({f["familia"] for f in filas})
+    leyenda = " · ".join(f"{v} {k}" for k, v in ICONO.items())
+    origen = pathlib.PurePath(origen).as_posix()
+    if "results/" in origen:
+        origen = origen[origen.index("results/"):]
+    out = ["# Matriz de estado por modelo", "",
+           f"Generada por `scripts/vision/estado_modelos.py` a partir de `{origen}`. "
+           "Corresponde al inventario de la Fase I; no recoge los resultados finales de los motores, "
+           "que están en [Estado de las Fases II y III](../fase2/estado-fase2-fase3.md).", "",
+           f"**Leyenda:** {leyenda}. La evidencia de cada celda está en la sección de cada familia.", "",
+           "## Matriz", ""]
+    cab = ["Modelo", "Familia", "Interfaz"] + TITULOS
+    out += ["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)]
+    for fam in familias:
+        for f in (x for x in filas if x["familia"] == fam):
+            out.append("| " + " | ".join([f"`{f['modelo']}`", _celda(f["familia"]), _celda(f["interfaz"])]
+                                         + [ICONO[f[c]] for c in COLUMNAS]) + " |")
+    out += ["", "## Recuento por dimensión", "",
+            "| Dimensión | " + " | ".join(f"{v} {k}" for k, v in ICONO.items()) + " |",
+            "|---|" + "---:|" * len(ICONO)]
+    for c, t in zip(COLUMNAS, TITULOS):
+        out.append(f"| {t} | " + " | ".join(str(sum(f[c] == e for f in filas)) for e in ICONO) + " |")
+    out += ["", "## Evidencia por familia"]
+    for fam in familias:
+        out += ["", f"### {fam}"]
+        for f in (x for x in filas if x["familia"] == fam):
+            out += ["", f"#### `{f['modelo']}`", "", "| Dimensión | Estado | Evidencia |", "|---|---|---|"]
+            for c, t in zip(COLUMNAS, TITULOS):
+                out.append(f"| {t} | {ICONO[f[c]]} {f[c]} | {_celda(f[c + '_evidencia']) or '—'} |")
+    pathlib.Path(ruta).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(ruta).write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(json.dumps({c: {e: sum(f[c] == e for f in filas) for e in ICONO if any(f[c] == e for f in filas)}
+                      for c in COLUMNAS}, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()

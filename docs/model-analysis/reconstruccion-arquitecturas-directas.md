@@ -464,4 +464,4 @@ python -I scripts/vision/reconstruir_tinyissimo_original.py --salida results/mod
 python -I scripts/vision/estado_modelos.py --raiz . --csv results/modelos/inventario-modelos/estado-modelos.csv
 ```
 
-Necesita los TFLite del manifiesto en `NEUROYAMS-LAB/upstream`, las configuraciones JSON en `upstream/mcunet-release/configs` y `person_detect.tflite` en `.vision-data`. `estado_modelos.py` ya no regenera el HTML salvo que se pase `--html`.
+Necesita los TFLite del manifiesto en `NEUROYAMS-LAB/upstream`, las configuraciones JSON en `upstream/mcunet-release/configs` y `person_detect.tflite` en `.vision-data`. `estado_modelos.py` escribe la [matriz por modelo](matriz-estado-modelos.md) si se pasa `--md docs/model-analysis/matriz-estado-modelos.md`; ya no genera HTML.
