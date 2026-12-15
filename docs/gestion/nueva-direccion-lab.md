@@ -155,6 +155,8 @@ En lugar de `--video` se puede usar `--imagen <ruta>` o `--webcam <índice>`; ha
 
 ## 7b. Trabajo en curso al cierre de 1chan (2026-12-09, ~20:40 UTC)
 
+> **2026-12-14:** estas líneas quedaron fuera del alcance final. Lo fusionado está en `main` (PR #90, #99-#103 y #109); sus ramas y worktrees se archivaron en `respaldos-git/2026-12-14-cierre/` (ver `HANDOFF.md`, «Estado final»).
+
 Dos líneas lanzadas en paralelo. Si se cortan, su estado está en los commits de sus ramas y en los comentarios de los PR:
 
 | Línea | Rama y worktree | Qué hace | Qué falta después |

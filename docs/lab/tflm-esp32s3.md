@@ -68,7 +68,7 @@ python -m esptool --chip esp32s3 -p COM12 -b 460800 --before default_reset --aft
 3. compila `nucleo-ffi` con `cargo +esp build --release`;
 4. compila el proyecto con `idf.py`.
 
-El binario de las mediciones finales tiene SHA-256 `a0335f41577d6d6b8e27c466c5639a0e7594b2df1331a149cba28af98bb7c157`; la imagen ocupa unos 2,1 MB. Los hashes del firmware y del respaldo de la Flash están en [`results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware/SHA256SUMS`](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/tree/infraestructura/neuroyams-lab/results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware).
+El binario de las mediciones finales tiene SHA-256 `a0335f41577d6d6b8e27c466c5639a0e7594b2df1331a149cba28af98bb7c157`; la imagen ocupa unos 2,1 MB. Los hashes del firmware y del respaldo de la Flash están en [`results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware/SHA256SUMS`](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/tree/main/results/laboratorio/neuroyams-lab/2026-12-06-tflm-esp32s3/firmware).
 
 Respaldo de la Flash previa, `vision_bench.rs`: se releyeron los 16 MB antes de flashear y su SHA-256 `b0adebb9…7eee` coincide con el respaldo anterior. Está en `respaldos-flash/2026-12-06-3chan-tflm/flash-antes-tflm.bin`, fuera del repositorio.
 

@@ -131,4 +131,4 @@ Resultados originales resumidos por el operador: `results/modelos/ingenieria-tin
 4. Cuantizar y validar operadores INT8; seleccionar estrategia de runtime embebido, estudiar buffers, kernels, memoria y optimizaciones estructurales con reentrenamiento cuando corresponda.
 5. Medir Rust frente a C++ con el mismo modelo; evaluar videos y resoluciones conforme a #38 y repetir mediciones en ESP32-S3.
 
-Registro original: [salida de terminal](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/blob/e62e0044eeab173ddabf4c219822145f5ce3060e/results/tinyissimoyolo-v8-onnx-2026-12-02.txt). No se publican pesos ni fixtures.
+Registro original: [salida de terminal](https://github.com/tinococo/RUST-IN-VISUAL-AI-FOR-MICROCONTROLLER/blob/main/results/modelos/ingenieria-tinyissimo-v8/benchmark-2026-12-02/tinyissimoyolo-v8-onnx-2026-12-02.txt). No se publican pesos ni fixtures.
