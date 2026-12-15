@@ -18,8 +18,8 @@ NEUROYAMS investiga arquitecturas de inteligencia visual para microcontroladores
 
 - `docs/` contiene documentación explicativa y la navegación del sitio.
 - `firmware/`, `lab/` y `scripts/` contienen el código ejecutable y las herramientas.
-- `experiments/` describe protocolos y actividades; `results/` conserva la evidencia correspondiente.
-- `datasets/` y `models/` documentan procedencia, selección y disponibilidad.
+- `results/` conserva la evidencia medida; los protocolos están en la documentación de cada fase.
+- `datasets/` documenta procedencia, licencias y uso de los datos; `lab/modelos/` y `results/modelos/` los contratos y el inventario de modelos.
 - `templates/` ayuda a registrar decisiones, protocolos y resultados con un formato común.
 
-El README del repositorio ofrece el mapa general y los directorios `experiments/`, `datasets/` y `models/` conservan sus protocolos y catálogos complementarios. El [diario](journal/index.md) mantiene la secuencia cronológica; para el estado vigente, consulta el plan de actividades.
+El README del repositorio ofrece el mapa general. El [diario](journal/index.md) mantiene la secuencia cronológica; para el estado vigente, consulta el plan de actividades.

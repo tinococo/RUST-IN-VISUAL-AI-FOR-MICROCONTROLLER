@@ -1,5 +1,7 @@
 # Protocolo de primera inferencia — Issues #12, #16 y #17
 
+> **Protocolo histórico** (noviembre de 2026), anterior a la Fase I. Se conserva como registro; el método final está en [Estado de las Fases II y III](../../fase2/estado-fase2-fase3.md).
+
 ## Hipótesis y alcance
 
 El ESP32-S3 puede ejecutar el mismo clasificador lineal INT8 que el host Rust con logits próximos a la referencia TFLite. La prueba no demuestra superioridad de Rust ni accuracy final, y no necesita cámara. Tolerancia provisional: error absoluto de cada logit de hasta dos unidades de cuantización de salida y mismo argmax; conservar discrepancias, no modificar la tolerancia a posteriori sin nueva revisión. Ocho imágenes de validation, una por clase. Test permanece reservado.

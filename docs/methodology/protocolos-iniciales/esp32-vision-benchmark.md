@@ -1,5 +1,7 @@
 # Benchmark inicial ESP32-S3 — Issue #18
 
+> **Protocolo histórico** (noviembre de 2026), anterior a la Fase I. Se conserva como registro; el método final está en [Estado de las Fases II y III](../../fase2/estado-fase2-fase3.md).
+
 Propuesta pendiente de ejecución física. Se añade un binario separado vision_bench, sin modificar vision ni el diagnóstico original. Requiere la configuración y dependencias del firmware local ya utilizado (esp-hal, esp-backtrace, esp-println, esp-bootloader-esp-idf, MicroFlow fijado y nalgebra).
 
 - Mismo modelo INT8 y ocho fixtures ya validados. Comprobar los SHA256 del modelo y fixtures copiados contra el manifest.
