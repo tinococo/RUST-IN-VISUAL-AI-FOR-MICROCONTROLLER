@@ -33,7 +33,7 @@ guardar(fig,out,'fig_latencia_motores')
 
 % 2) ratio versus C++
 fig = nueva(480,340); R = [C(:,3:4)./C(:,1), C(:,5)./C5ref]; b = bar(R); yline(1,'--k','LineWidth',1); set(gca,'XTickLabel',nombres_modelo,'XTickLabelRotation',0)
-ylabel('Ratio Rust / C++'); ylim([0 6.5])
+ylabel('Latency ratio'); ylim([0 6.5])
 legend(motores(3:5),'Location','northoutside','NumColumns',3,'FontSize',10); grid on
 for k=1:numel(b), text(b(k).XEndPoints,b(k).YEndPoints+0.25,compose('%.2f',b(k).YData'),'HorizontalAlignment','center','FontSize',9); end
 guardar(fig,out,'fig_cociente')
@@ -80,17 +80,20 @@ guardar(fig,out,'fig_exactitud')
 M = leer(fullfile(repo,'fases','fase1','fase1-matriz-comparativa','matriz.csv'));
 M = M(~contains(M.modelo,"sintetico") & ~isnan(M.invoke_ms),:);
 M = sortrows(M,'invoke_ms');
-fig = nueva(480,430); y = 1:height(M); v = M.invoke_ms; ps = M.arena_ubicacion=="psram";
-barh(y(~ps),v(~ps)); hold on; barh(y(ps),v(ps)); set(gca,'XScale','log','YTick',y,'YTickLabel',M.modelo,'YDir','reverse','TickLabelInterpreter','none','FontSize',7)
-text(v*1.08,y',compose('%.4g',v),'FontSize',8); xlim([1 6000]); grid on; xlabel('Latency (ms, log scale)')
-legend({'Arena in internal RAM','Arena in PSRAM'},'Location','southeast','FontSize',9); guardar(fig,out,'fig_fase1_latencia')
+fig = nueva(480,560); y = 1:height(M); v = M.invoke_ms; ps = M.arena_ubicacion=="psram";
+barh(y(~ps),v(~ps)); hold on; barh(y(ps),v(ps)); set(gca,'XScale','log','YTick',y,'YTickLabel',M.modelo,'YDir','reverse','TickLabelInterpreter','none','FontSize',10)
+text(v*1.08,y',compose('%.4g',v),'FontSize',9); xlim([1 6000]); grid on; xlabel('Latency (ms, log scale)')
+legend({'Arena in internal RAM','Arena in PSRAM'},'Location','northeast','FontSize',10); guardar(fig,out,'fig_fase1_latencia')
 
 W = M(~isnan(M.exactitud_zoo),:);
 fig = nueva(480,330); ps = W.arena_ubicacion=="psram";
 scatter(W.invoke_ms(~ps),100*W.exactitud_zoo(~ps),60,'filled'); hold on; scatter(W.invoke_ms(ps),100*W.exactitud_zoo(ps),60,'d','filled')
 set(gca,'XScale','log'); grid on; xlim([3 900])
-dy = zeros(height(W),1); dy(W.modelo=="wv-samy") = -0.3; dy(W.modelo=="wv-anas-benalla") = 0.35; dy(W.modelo=="wv-benx13") = -0.25;
-text(W.invoke_ms*1.08,100*W.exactitud_zoo+dy,W.modelo,'FontSize',7,'Interpreter','none')
+% Per-label placement so that no label overlaps a point or another label.
+xl = W.invoke_ms*1.1; dy = zeros(height(W),1); ha = repmat("left",height(W),1);
+izq = ismember(W.modelo,["wv-samy","mobilenetv2-wv"]); xl(izq) = W.invoke_ms(izq)/1.1; ha(izq) = "right";
+arr = ismember(W.modelo,["wv-anas-benalla","colabnas-k8-c5"]); xl(arr) = W.invoke_ms(arr); dy(arr) = 0.55; ha(arr) = "center";
+for k=1:height(W), text(xl(k),100*W.exactitud_zoo(k)+dy(k),W.modelo(k),'FontSize',9,'Interpreter','none','HorizontalAlignment',ha(k)); end
 xlabel('Latency (ms, log scale)'); ylabel('Wake Vision accuracy (%)'); legend({'Internal RAM','PSRAM'},'Location','southeast','FontSize',9)
 guardar(fig,out,'fig_exactitud_latencia')
 close all
