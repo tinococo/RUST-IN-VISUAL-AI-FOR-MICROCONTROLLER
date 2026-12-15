@@ -1,3 +1,15 @@
+## Estado final (2026-12-14)
+
+- **Investigación:** las Fases I, II y III están cerradas para ColabNAS-k2-c3, WV-Anas-Benalla y WV-Benx13. El Rust optimizado v5 es bit a bit igual a TFLM + ESP-NN y más rápido en los tres modelos (−5,9 %, −3,1 % y −59,5 %). Detalle en `docs/fase2/estado-fase2-fase3.md` §7.5-§10 y en el diario del 2026-12-14.
+- **Alcance del artículo:** termina en la clasificación con Wake Vision. La detección y el conteo de personas (MOT17, detectores, preprocesado RGB del puente) quedan fuera.
+- **Placa:** la imagen de referencia es **B3-v5**, SHA-256 `82436cf0f978c605e126b320c1e82ce7247e2cc64efc49e848c9ef1b6ef28939`, en `respaldos-flash/2026-12-14-lab-b3v5/flash-referencia-lab-b3v5.bin`. Tras cada sesión en la placa se restaura esa imagen y se verifica el SHA. Sustituye a B3-v2.
+- **Repositorio:**
+    - en GitHub y en local solo queda la rama `main`;
+    - el 2026-12-14 se quitaron los 28 worktrees y las 41 ramas locales restantes, ya fusionadas o fuera del alcance final;
+    - antes se respaldaron en `respaldos-git/2026-12-14-cierre/`: `todas-las-ramas.bundle` (las 42 ramas) y un `.tar`/`.diff` por worktree con los cambios sin commit, entre ellos el trabajo de detección sin publicar (`implementacion/prepro-puente`, `implementacion/lab-rgb-placa`, `experimento/carrera-puente` e `investigacion/preparar-detectores-placa`);
+    - para recuperar una rama: `git fetch <bundle> <rama>:<rama>`.
+- **Manuscrito:** se mantiene fuera de este repositorio público hasta que se apruebe su publicación (`paper/README.md`). Sus figuras se regeneran con `results/graficas-matlab/graficas_neuroyams_en.m`.
+
 > **Nota del 2026-12-12:** este traspaso conserva el historial hasta el 2026-12-04. El estado vigente está en `docs/gestion/nueva-direccion-lab.md` y en `docs/fase2/estado-fase2-fase3.md`.
 
 # NEUROYAMS: transferencia entre agentes (Codex «Astra» ↔ el agente de apoyo)
