@@ -2,7 +2,7 @@
 
 **Fecha:** 4 de diciembre de 2026. **Generado por:** `scripts/vision/estado_modelos.py`. **Datos:** `results/modelos/inventario-modelos/estado-modelos.csv`.
 
-**[Abrir la matriz interactiva por modelo](../dashboards/estado-modelos.html)**: se puede filtrar por familia y por estado, y al pasar el cursor por una celda se ve su evidencia.
+**[Matriz de estado por modelo](matriz-estado-modelos.md)**: el estado de cada uno de los 41 modelos en las 13 dimensiones, con la evidencia de cada celda.
 
 ## Criterios
 

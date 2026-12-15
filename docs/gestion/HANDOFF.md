@@ -40,7 +40,7 @@ Astra midió y el agente de apoyo completó, documentó y publicó: **PR #45** (
     - Inventario físico (`results/modelos/inventario-modelos/`) y adquisición reproducible (`scripts/vision/adquirir_modelos.py`).
     - Verificación de las 20 referencias (`docs/literature/verificacion-20.md`) y `references.bib`.
     - Auditoría de políticas con el planificador real de TinyEngine (`docs/model-analysis/auditoria-politicas-memoria.md`).
-    - Matriz de estado (`docs/model-analysis/estado-modelos.md` y `docs/dashboards/estado-modelos.html`).
+    - Matriz de estado (`docs/model-analysis/estado-modelos.md` y `docs/model-analysis/matriz-estado-modelos.md`).
 - Las 20 referencias están en `docs/literature/seleccion-20.{md,csv}` (PR #49). La tabla de 40 no las sustituye.
 - **Abierto: PR #53**, apilado sobre #52, rama `investigacion/validacion-rust-tflite` en el mismo worktree `neuroyams-etapa2`:
     - MicroFlow no admite ninguno de los 35 TFLite; `tract-tflite` 0.21.20 no carga ninguno y 0.23.11 solo Nano-U.
