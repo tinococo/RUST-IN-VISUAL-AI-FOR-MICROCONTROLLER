@@ -2,6 +2,18 @@
 
 Repositorio de investigación y desarrollo de Visual AI para microcontroladores. Aquí se conservan la documentación, el código del firmware y del LAB, las herramientas reproducibles y la evidencia experimental.
 
+## Estado (2026-12-14)
+
+Las **Fases I, II y III están cerradas** para los tres modelos del artículo: ColabNAS-k2-c3, WV-Anas-Benalla y WV-Benx13. El motor Rust optimizado v5 reproduce bit a bit la inferencia INT8 de TFLM + ESP-NN en el ESP32-S3 y es más rápido en los tres modelos:
+
+| Modelo | Diferencia de tiempo frente a TFLM + ESP-NN |
+|---|---|
+| ColabNAS-k2-c3 | −5,9 % |
+| WV-Anas-Benalla | −3,1 % |
+| WV-Benx13 | −59,5 % |
+
+Detalle en [Estado de las Fases II y III](docs/fase2/estado-fase2-fase3.md) y en el [diario](docs/journal/posts/2026-12-14-cierre-fase3-v5.md).
+
 ## Empieza aquí
 
 - [Documentación del proyecto](docs/index.md): mapa de la investigación y enlaces por tema.

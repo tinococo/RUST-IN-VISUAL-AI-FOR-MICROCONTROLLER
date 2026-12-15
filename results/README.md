@@ -8,7 +8,8 @@
 |---|---|
 | Fase I | `fases/fase1/`: `detector-personas/`, `fase1-1chan/`, `fase1-3chan/`, `fase1-3chan-placa/`, `fase1-matriz-comparativa/`, `fase1-nanou/`, `fase1-nanou-motor-autores/`, `fase1-rutas-dw/`, `mcu-fase1-1chan/`. |
 | Fase II | `fases/fase2/`: fixtures, inventario, motor optimizado, toolchain y v2. |
-| Fase III | `fases/fase3/`: sesiones de placa, predicciones e informes. |
+| Fase III | `fases/fase3/`: sesiones de placa, predicciones e informes. El informe final de la v5 está en `fases/fase3/2026-12-14-v5/`. |
+| Figuras | `graficas-matlab/`: figuras en español (`graficas_neuroyams.m`) y figuras del artículo en inglés con la v5 (`graficas_neuroyams_en.m` → `articulo/`). |
 | NEUROYAMS LAB | `laboratorio/neuroyams-lab/`: validaciones y sesiones del laboratorio. |
 | Modelos y arquitecturas | `modelos/`: `ingenieria-tinyissimo-v8/`, `inventario-modelos/`, `reconstruccion-arquitecturas/`, `tinyai-tflite-auditado/`, `universo-arquitecturas/`, `variantes-tinyissimo/`. |
 | Runtime, memoria y kernels | `runtime/`: `arena-intervalos-v8/`, `arena-tflm-esp-nn/`, `arena-tflm-persistente/`, `auditoria-politicas/`, `inferencia-parches/`, `kernels-esp-nn/`, `mcu-arena-tflm-esp32s3/`, `perfil-muestreo/`, `runtime-v8/`, `slbc-empaquetado/`. |
