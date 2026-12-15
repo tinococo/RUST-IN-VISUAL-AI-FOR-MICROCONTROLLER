@@ -32,10 +32,7 @@ Detalle en [Estado de las Fases II y III](docs/fase2/estado-fase2-fase3.md) y en
 | `lab/` | Aplicación NEUROYAMS LAB, datos propios, pruebas y herramientas. |
 | `scripts/` | Scripts de investigación, validación y análisis. |
 | `datasets/` | Selección, uso, procedencia y licencias; consulta `datasets/uso.md`. Los datos brutos quedan fuera del repositorio. |
-| `models/` | Catálogo y referencias de modelos. |
-| `experiments/` | Protocolos y registros de actividades experimentales. |
 | `results/` | Evidencia original, tablas y artefactos derivados, organizados por tema o experimento. |
-| `hardware/` | Notas de la plataforma física. |
 | `paper/`, `references.bib` | Artículo final (PDF y fuente LaTeX) y bibliografía. |
 | `templates/` | Plantillas para protocolos, resultados, análisis y decisiones. |
 

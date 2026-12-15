@@ -89,12 +89,15 @@ nav:
           - Universo de arquitecturas de los 20 papers: model-analysis/universo-arquitecturas.md
           - Fase I de 3chan (estado, análisis estático y predicciones): model-analysis/fase1-3chan.md
           - STResNet y STYOLO (análisis desde el artículo): model-analysis/styolo-stresnet.md
-      - Comparaciones: comparisons/index.md
+      - Comparación final de motores: comparisons/index.md
       - Metodología:
           - General: methodology/index.md
           - Configuración de Rust y ESP32-S3: methodology/rust-esp32-setup.md
           - De Python a Rust: methodology/python-to-rust-inference.md
           - Empaquetado de baja precisión (SLBC): methodology/empaquetado-slbc.md
+          - "Protocolo histórico: primera inferencia": methodology/protocolos-iniciales/prototype-validation.md
+          - "Protocolo histórico: validación de MobileNet V1 en host": methodology/protocolos-iniciales/mobilenet-host-validation.md
+          - "Protocolo histórico: benchmark inicial en ESP32-S3": methodology/protocolos-iniciales/esp32-vision-benchmark.md
   - Fase II:
       - "Diseño técnico: motores Rust equivalente y optimizado": fase2/diseno-rust.md
       - "Estado de las Fases II y III": fase2/estado-fase2-fase3.md
