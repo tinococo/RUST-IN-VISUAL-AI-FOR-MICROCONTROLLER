@@ -104,7 +104,7 @@ La inferencia visual en microcontroladores está limitada por la SRAM disponible
 \subsection{Optimización de Arquitecturas y Gestión de Memoria}
 Como resume la Fig.~\ref{fig:taxonomy}, la literatura aborda la eficiencia de TinyML en tres frentes. En el diseño de redes, MCUNet \cite{lin2020} acopla la búsqueda de arquitecturas neuronales (TinyNAS) con la generación de código (TinyEngine); MicroNets \cite{banbury2021} optimiza topologías bajo límites de memoria y latencia para TFLM; y TinyissimoYOLO \cite{moosmann2024} adapta detectores cuantizados a sistemas de ultrabajo consumo. En la gestión de recursos, Lin \textit{et al.} \cite{lin2021} reducen el pico de memoria de activaciones con inferencia por parches, mientras que MCU-MixQ \cite{gong2026} combina cuantización de precisión mixta con instrucciones vectoriales. Como todas estas estrategias alteran la topología, los pesos o la precisión numérica, este estudio fija tanto la arquitectura como los parámetros INT8 para medir únicamente el impacto del motor de ejecución.
 
-\begin{figure}[!tb]
+\begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
   col/.style={draw, align=center, font=\scriptsize, text width=2.45cm, inner sep=3pt, minimum height=2.5cm, anchor=north},
@@ -169,6 +169,7 @@ Se distinguen tres implementaciones: la original en C y C++ (TFLM con ESP-NN), q
 \subsection{Plataforma y Medición}
 La plataforma es un ESP32-S3 WROOM-1 a 240~MHz, con 16~MB de flash y 8~MB de PSRAM. El software comprende ESP-IDF v5.5.4, TFLM (commit 131773e6), ESP-NN v1.6.0 y TensorFlow 2.15.1 como referencia.
 
+\begingroup\looseness=-1\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 2.5\fontdimen4\font\relax
 La latencia se obtiene del registro de ciclos CCOUNT, leído inmediatamente antes y después de cada llamada a Invoke(), con la misma ventana de medición para todos los motores:
 \begin{equation}
 t = \frac{N_{\text{fin}} - N_{\text{inicio}}}{f_{\text{CPU}}}, \qquad f_{\text{CPU}} = 240~\text{MHz},
@@ -179,7 +180,7 @@ donde $N_{\text{inicio}}$ y $N_{\text{fin}}$ son los valores del contador de cic
 \rho = \frac{t_{\text{Rust}}}{t_{\text{TFLM}}}, \qquad \Delta = (\rho - 1)\times 100\%,
 \label{eq:ratio}
 \end{equation}
-de modo que $\rho<1$ significa que el motor en Rust es más rápido.
+de modo que $\rho<1$ significa que el motor en Rust es más rápido.\par\endgroup
 
 \subsection{Verificación, Datos y Métricas}
 La equivalencia se comprueba frente al intérprete de TensorFlow Lite con el resolvedor de operadores BUILTIN\_REF, porque el resolvedor por defecto difiere en algunos casos (1\,682 píxeles de máscara en Nano-U). Las salidas y los tensores intermedios se comparan byte a byte mediante SHA-256 en 32 entradas sintéticas y 500 imágenes de Wake Vision \cite{banbury2024} por modelo.
@@ -195,7 +196,20 @@ Los conjuntos de datos son Wake Vision \cite{banbury2024}, con 55\,762 imágenes
 \subsection{Comprobación Preliminar: de Python a Rust}
 Para validar el flujo de despliegue se entrenó en Keras una red con una capa densa (18\,824 parámetros) sobre BloodMNIST \cite{medmnist}, con 11\,959 imágenes de entrenamiento y 1\,712 de validación. El modelo se cuantizó a INT8 con TFLite Converter, calibrado con 256 imágenes. La macro procedimental de MicroFlow \cite{carnelos2025} genera código Rust especializado en tiempo de compilación, sin Python en tiempo de ejecución (Fig.~\ref{fig:bloodmnist}).
 
-\begin{figure}[!tb]
+El código generado se compila para Windows y sus salidas se comparan con las del intérprete de TFLite en ocho imágenes, con una tolerancia de dos pasos de cuantización y exigiendo el mismo argmax. Esta comprobación valida el flujo; no estima la exactitud.
+
+\subsection{Empaquetado de Operandos de Baja Precisión}
+Se analizó la aritmética SLBC de MCU-MixQ \cite{gong2026}. Esta empaqueta $N_s$ activaciones $s_i$ de $a$ bits y $N_k$ pesos $k_j$ de $b$ bits en carriles de $S$ bits, como en \eqref{eq:slbc1}, de modo que una sola multiplicación de $W$ bits calcula su convolución, como muestra \eqref{eq:slbc2}:
+\begin{align}
+R_1 &= \sum_{i=0}^{N_s-1} s_i\,2^{iS}, \qquad R_2 = \sum_{j=0}^{N_k-1} k_j\,2^{jS}, \label{eq:slbc1}\\
+R_1 R_2 &= \sum_{n=0}^{N_s+N_k-2} y_n\,2^{nS}, \qquad y_n = \sum_{i+j=n} s_i k_j. \label{eq:slbc2}
+\end{align}
+Cada $y_n$ se extrae de forma exacta si no hay acarreo entre carriles, el producto cabe en $W$ bits y cada operando cabe en 32 bits. Estas condiciones se comprueban en una biblioteca (crate) de Rust aislada con pruebas exhaustivas, aleatorias y de peor caso, y se deriva el número de operaciones de multiplicación y acumulación (MAC) por multiplicación para cada ancho de operando. El análisis cuenta multiplicaciones, no ciclos.
+
+\subsection{Diagnóstico de la Placa}
+La compilación cruzada, la grabación y el acceso a la PSRAM se comprueban con un firmware de diagnóstico en Rust (toolchain 1.97.0, esp-hal 1.2.3, sin biblioteca estándar), que escribe y verifica un patrón en un bloque de 1~MiB, mayor que el montículo interno.
+
+\begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
   st/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, text width=2.9cm, inner sep=2.5pt, fill=gray!6},
@@ -221,19 +235,6 @@ Para validar el flujo de despliegue se entrenó en Keras una red con una capa de
 \label{fig:bloodmnist}
 \end{figure}
 
-El código generado se compila para Windows y sus salidas se comparan con las del intérprete de TFLite en ocho imágenes, con una tolerancia de dos pasos de cuantización y exigiendo el mismo argmax. Esta comprobación valida el flujo; no estima la exactitud.
-
-\subsection{Empaquetado de Operandos de Baja Precisión}
-Se analizó la aritmética SLBC de MCU-MixQ \cite{gong2026}. Esta empaqueta $N_s$ activaciones $s_i$ de $a$ bits y $N_k$ pesos $k_j$ de $b$ bits en carriles de $S$ bits, como en \eqref{eq:slbc1}, de modo que una sola multiplicación de $W$ bits calcula su convolución, como muestra \eqref{eq:slbc2}:
-\begin{align}
-R_1 &= \sum_{i=0}^{N_s-1} s_i\,2^{iS}, \qquad R_2 = \sum_{j=0}^{N_k-1} k_j\,2^{jS}, \label{eq:slbc1}\\
-R_1 R_2 &= \sum_{n=0}^{N_s+N_k-2} y_n\,2^{nS}, \qquad y_n = \sum_{i+j=n} s_i k_j. \label{eq:slbc2}
-\end{align}
-Cada $y_n$ se extrae de forma exacta si no hay acarreo entre carriles, el producto cabe en $W$ bits y cada operando cabe en 32 bits. Estas condiciones se comprueban en una biblioteca (crate) de Rust aislada con pruebas exhaustivas, aleatorias y de peor caso, y se deriva el número de operaciones de multiplicación y acumulación (MAC) por multiplicación para cada ancho de operando. El análisis cuenta multiplicaciones, no ciclos.
-
-\subsection{Diagnóstico de la Placa}
-La compilación cruzada, la grabación y el acceso a la PSRAM se comprueban con un firmware de diagnóstico en Rust (toolchain 1.97.0, esp-hal 1.2.3, sin biblioteca estándar), que escribe y verifica un patrón en un bloque de 1~MiB, mayor que el montículo interno.
-
 \subsection{Limitaciones Metodológicas}
 No se mide la energía por falta de instrumentación. La exactitud en la placa se estima con 500 imágenes por modelo, y las latencias corresponden a una sola placa en condiciones fijas. No hay resultados con una cámara conectada a la placa ni con video. El código y los resultados se conservan en el repositorio del proyecto \cite{repo}.
 
@@ -246,6 +247,24 @@ El motor de inferencia en Rust se desarrolló con un enfoque de generación de c
 La arquitectura se organiza en dos bibliotecas (crates): neuroyams-kernels, que contiene los operadores de referencia basados en TFLM y sus variantes optimizadas con las instrucciones PIE del ESP32-S3, y neuroyams-modelos-aot, que guarda el código generado para cada modelo. La integridad del modelo y de sus pesos se verifica con SHA-256, y la generación determinista favorece la reproducibilidad del código.
 
 La integración con el firmware en C se realiza mediante una interfaz de funciones externas (FFI) y el componente MotorAot. Los motores comparten una arena de memoria reservada de 240~KiB y usan ventanas equivalentes de medición de ciclos que excluyen las copias de entrada y salida, de modo que las condiciones de ejecución son comparables. La Fig.~\ref{fig:architecture} muestra las diferencias de arquitectura entre TFLM con ESP-NN y el motor AOT en Rust, así como su validación en el ESP32-S3 con NEUROYAMS LAB.
+
+\subsection{Implementación de los Núcleos y Equivalencia}
+Los operadores neuronales se organizaron en dos familias de núcleos: una de referencia y otra optimizada. La primera reproduce la aritmética de TFLM con operaciones escalares en Rust, mientras que la segunda añade instrucciones vectoriales y transformaciones algebraicas orientadas a reducir el costo computacional. Para ambas, el criterio de aceptación fue la equivalencia bit a bit con BUILTIN\_REF, sin tolerancia numérica.
+
+En TFLM, siguiendo el esquema de cuantización solo con enteros de Jacob \textit{et al.} \cite{jacob2018}, cada salida INT8 se obtiene recuantizando el acumulador entero $a$ con un multiplicador de punto fijo $M_0$ y un desplazamiento por canal $e$:
+\begin{equation}
+\begin{aligned}
+y &= \operatorname{clamp}\big(z_o + \operatorname{RDBPOT}(u, r),\,-128,\,127\big),\\
+u &= \operatorname{SRDHM}(a\,2^{\ell}, M_0),
+\end{aligned}
+\label{eq:requant}
+\end{equation}
+\looseness=1 donde $z_o$ es el punto cero de salida, $\ell=\max(e,0)$ y $r=\max(-e,0)$. La multiplicación alta duplicada con redondeo y saturación (SRDHM) y la división por potencia de dos con redondeo (RDBPOT) se definen en \eqref{eq:srdhm} y \eqref{eq:rdbpot} como
+\begin{align}
+\operatorname{SRDHM}(x, M_0) &= \left\lfloor \frac{x M_0 + \nu}{2^{31}} \right\rceil_{0}, \label{eq:srdhm}\\
+\operatorname{RDBPOT}(x, r) &= \left\lfloor \frac{x}{2^{r}} \right\rfloor + \big[\,(x \bmod 2^{r}) > \tau(x)\,\big], \label{eq:rdbpot}
+\end{align}
+donde $\nu = 2^{30}$ si $xM_0 \ge 0$ y $\nu = 1-2^{30}$ en otro caso, $\lfloor\cdot\rceil_0$ denota la división entera truncada hacia cero (saturada en el único caso de desbordamiento $x=M_0=-2^{31}$), $\tau(x) = \lfloor (2^{r}-1)/2 \rfloor + [x<0]$, y $[\cdot]$ vale 1 si se cumple la condición y 0 en otro caso.
 
 \begin{figure}[!tb]
 \centering
@@ -275,30 +294,12 @@ La integración con el firmware en C se realiza mediante una interfaz de funcion
 \label{fig:architecture}
 \end{figure}
 
-\subsection{Implementación de los Núcleos y Equivalencia}
-Los operadores neuronales se organizaron en dos familias de núcleos: una de referencia y otra optimizada. La primera reproduce la aritmética de TFLM con operaciones escalares en Rust, mientras que la segunda añade instrucciones vectoriales y transformaciones algebraicas orientadas a reducir el costo computacional. Para ambas, el criterio de aceptación fue la equivalencia bit a bit con BUILTIN\_REF, sin tolerancia numérica.
-
-En TFLM, siguiendo el esquema de cuantización solo con enteros de Jacob \textit{et al.} \cite{jacob2018}, cada salida INT8 se obtiene recuantizando el acumulador entero $a$ con un multiplicador de punto fijo $M_0$ y un desplazamiento por canal $e$:
-\begin{equation}
-\begin{aligned}
-y &= \operatorname{clamp}\big(z_o + \operatorname{RDBPOT}(u, r),\,-128,\,127\big),\\
-u &= \operatorname{SRDHM}(a\,2^{\ell}, M_0),
-\end{aligned}
-\label{eq:requant}
-\end{equation}
-donde $z_o$ es el punto cero de salida, $\ell=\max(e,0)$ y $r=\max(-e,0)$. La multiplicación alta duplicada con redondeo y saturación (SRDHM) y la división por potencia de dos con redondeo (RDBPOT) se definen en \eqref{eq:srdhm} y \eqref{eq:rdbpot} como
-\begin{align}
-\operatorname{SRDHM}(x, M_0) &= \left\lfloor \frac{x M_0 + \nu}{2^{31}} \right\rceil_{0}, \label{eq:srdhm}\\
-\operatorname{RDBPOT}(x, r) &= \left\lfloor \frac{x}{2^{r}} \right\rfloor + \big[\,(x \bmod 2^{r}) > \tau(x)\,\big], \label{eq:rdbpot}
-\end{align}
-donde $\nu = 2^{30}$ si $xM_0 \ge 0$ y $\nu = 1-2^{30}$ en otro caso, $\lfloor\cdot\rceil_0$ denota la división entera truncada hacia cero (saturada en el único caso de desbordamiento $x=M_0=-2^{31}$), $\tau(x) = \lfloor (2^{r}-1)/2 \rfloor + [x<0]$, y $[\cdot]$ vale 1 si se cumple la condición y 0 en otro caso.
-
 La equivalencia se garantizó mediante demostraciones sobre la acumulación y la recuantización. El Lema~A establece que, para cualquier permutación $\pi$ de los índices de la suma, la identidad \eqref{eq:lemmaA}
 \begin{equation}
 \sum_{k=1}^{K} w_k x_k = \sum_{k=1}^{K} w_{\pi(k)} x_{\pi(k)}
 \label{eq:lemmaA}
 \end{equation}
-se cumple bit a bit siempre que ninguna suma parcial desborde el ancho del acumulador $B$, es decir, que todas las sumas parciales permanezcan en $[-2^{B-1}, 2^{B-1}-1]$. Esta propiedad permite distribuir las operaciones entre carriles vectoriales y reordenar los pesos. Además, una reformulación de SRDHM y la aplicación del Lema~R1 a RDBPOT simplifican \eqref{eq:requant} mediante operaciones aritméticas equivalentes. Las precondiciones de estas transformaciones se comprueban por capa durante la generación AOT y se registran en los manifiestos correspondientes.
+se cumple bit a bit siempre que ninguna suma parcial desborde el ancho del acumulador $B$, es decir, que todas las sumas parciales permanezcan en $[-2^{B-1}, 2^{B-1}-1]$. Esta propiedad permite distribuir las operaciones entre carriles vectoriales y reordenar los pesos. Además, una reformulación de SRDHM y la aplicación del Lema~R1 a RDBPOT simplifican \eqref{eq:requant} mediante operaciones aritméticas equivalentes. \looseness=1 Las precondiciones de estas transformaciones se comprueban por capa durante la generación AOT y se registran en los manifiestos correspondientes.
 
 La validación matemática se complementó con pruebas exhaustivas sobre dominios de entrada específicos: los $2^{20}$ valores representables en cada uno de los 16 carriles del acumulador QACC, los $2^{16}$ pares de entrada posibles para ADD y SOFTMAX, y las $2^{16}$ combinaciones de valores por carril para MAX\_POOL. También se ejecutaron pruebas con entradas sintéticas e imágenes de Wake Vision, comparando las salidas con el motor de referencia. La validación abarcó los tensores intermedios mediante SHA-256, lo que permite localizar discrepancias durante la ejecución y no solo en las predicciones finales.
 
@@ -311,7 +312,7 @@ El desensamblado y el conteo de instrucciones revelaron que la principal limitac
 \item dw\_anillo usa un búfer circular de filas de entrada, lo que evita copiar repetidamente las mismas regiones del tensor. También usa cargas fusionadas y lecturas de 32 bits para reducir el costo de desempaquetar los acumuladores QACC.
 \end{itemize}
 
-Además, se implementó una recuantización rápida con parámetros por canal precalculados durante la generación AOT, y las comprobaciones de límites se sacaron de los bucles críticos. Todos estos cambios conservan las condiciones de equivalencia numérica establecidas antes. En conjunto, v2 reduce el número de instrucciones, las transferencias de memoria redundantes y el costo aritmético sin comprometer la exactitud de la inferencia.
+Además, se implementó una recuantización rápida con parámetros por canal precalculados durante la generación AOT, y las comprobaciones de límites se sacaron de los bucles críticos. Estos cambios conservan la equivalencia numérica y, en conjunto, reducen las instrucciones, las transferencias de memoria redundantes y el costo aritmético.
 
 Tres iteraciones más atacaron el costo restante de la recuantización y de las convoluciones en profundidad y puntuales (1$\times$1). La versión v3 recuantizó los acumuladores por bloques, v4 intercaló dos salidas durante la recuantización y v5 fusionó la recuantización con la extracción de los acumuladores vectoriales, desenrolló por completo los bucles de multiplicación y acumulación en profundidad de 3$\times$3 y 5$\times$5, copió las columnas del búfer circular con cargas vectoriales y añadió variantes segmentadas por software, alineadas y emparejadas de la convolución 1$\times$1. Los núcleos desenrollados se produjeron con generadores de código que verifican su propia salida, y cada versión se validó en la placa con 12\,000 casos aleatorios antes de medirse.
 
@@ -329,28 +330,28 @@ En la comprobación preliminar de la Fig.~\ref{fig:bloodmnist}, las salidas del 
 \subsection{Evaluación y Selección de Arquitecturas Neuronales}
 Durante la Fase~I se analizaron 31 artefactos neuronales para identificar arquitecturas adecuadas para su implementación y optimización en Rust. Como muestra la Fig.~\ref{fig:phase1}, los 28 modelos no sintéticos presentaron latencias entre 3.93 y 1\,227.84~ms con TFLM y ESP-NN. Algunos modelos requirieron ubicar la arena en la PSRAM debido a su tamaño.
 
-\begin{figure}[!tb]
+\begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{fig_fase1_latencia.png}
 \caption{Latencia de los modelos evaluados con TFLM y ESP-NN en el ESP32-S3 (escala logarítmica). El color indica si la arena se ubicó en la RAM interna o en la PSRAM.}
 \label{fig:phase1}
 \end{figure}
 
-También se analizó la relación entre exactitud y latencia de los modelos de Wake Vision \cite{banbury2024} (Fig.~\ref{fig:acc_latency}). ColabNAS-k2-c3 mostró la menor latencia (3.93~ms) con una exactitud de 71.69\%, mientras que WV-Anas-Benalla y WV-Benx13 alcanzaron exactitudes de 79.99\% y 79.85\% con latencias de 18.19 y 30.10~ms, respectivamente. La exactitud se evaluó con 55\,762 imágenes en la PC y la latencia se midió en el microcontrolador.
-
-\begin{figure}[!tb]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig_exactitud_latencia.png}
 \caption{Exactitud en la PC y latencia en la placa de los modelos de Wake Vision.}
 \label{fig:acc_latency}
 \end{figure}
 
+También se analizó la relación entre exactitud y latencia de los modelos de Wake Vision \cite{banbury2024} (Fig.~\ref{fig:acc_latency}). ColabNAS-k2-c3 mostró la menor latencia (3.93~ms) con una exactitud de 71.69\%, mientras que WV-Anas-Benalla y WV-Benx13 alcanzaron exactitudes de 79.99\% y 79.85\% con latencias de 18.19 y 30.10~ms, respectivamente. La exactitud se evaluó con 55\,762 imágenes en la PC y la latencia se midió en el microcontrolador.
+
 El perfilado de WV-Benx13 mostró que el 63.6\% de sus ciclos se consumía en la ruta de convolución 1x1\_fallback de ESP-NN, proporción que subía al 79.75\% al considerar todas las rutas lentas identificadas. Con base en estos resultados, se seleccionaron los tres modelos como representantes de redes convolucionales estándar, de convoluciones separables en profundidad y de bloques residuales invertidos, respectivamente.
 
 \subsection{Rendimiento de los Motores de Inferencia}
 La evaluación se realizó en el ESP32-S3 a 240~MHz, con dos arranques y 80 mediciones de inferencia en caliente por modelo, motor y arranque. Las latencias de la Tabla~\ref{tab:latency} son la media de las medianas de ambos arranques. La columna de TFLM corresponde a la sesión de Rust v2; en la sesión de Rust v5, TFLM midió 3.96, 18.40 y 30.16~ms, y $\rho$~(v5) se calcula dentro de esa sesión.
 
-\begin{table}[!tb]
+\begin{table}[!b]
 \caption{Latencia de Inferencia (ms) en el ESP32-S3 a 240~MHz}
 \label{tab:latency}
 \centering
@@ -369,30 +370,30 @@ WV-Benx13       & 30.13 & 352.59 & 56.30  & 16.95 & 12.20 & 0.56 & 0.40 \\
 
 Como muestra la Fig.~\ref{fig:latency}, TFLM con ESP-NN registró latencias de 3.94, 18.38 y 30.13~ms para ColabNAS-k2-c3, WV-Anas-Benalla y WV-Benx13, respectivamente. La implementación equivalente en Rust alcanzó 54.12, 914.61 y 352.59~ms, entre 12 y 50 veces más lenta, y la primera versión optimizada redujo estos tiempos a 20.47, 103.96 y 56.30~ms.
 
-\begin{figure}[!tb]
+Posteriormente, Rust v2 alcanzó 3.85, 29.53 y 16.95~ms, lo que corresponde a reducciones de 81.2\%, 71.6\% y 69.9\% respecto de Rust v1. Frente al motor de referencia (Fig.~\ref{fig:ratio}), ColabNAS-k2-c3 y WV-Benx13 obtuvieron razones \eqref{eq:ratio} de 0.98 y 0.56, equivalentes a reducciones de latencia de 2.3\% y 43.7\%. En cambio, WV-Anas-Benalla mostró una razón de 1.61, que corresponde a un aumento de 60.7\%. Para Rust~v1, la predicción registrada antes de medir fue refutada, lo que motivó el diagnóstico a nivel de instrucciones de la Sección~\ref{sec:impl}.
+
+\begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{fig_latencia_motores.png}
 \caption{Latencia de los motores de inferencia en el ESP32-S3 a 240~MHz (escala logarítmica).}
 \label{fig:latency}
 \end{figure}
 
-Posteriormente, Rust v2 alcanzó 3.85, 29.53 y 16.95~ms, lo que corresponde a reducciones de 81.2\%, 71.6\% y 69.9\% respecto de Rust v1. Frente al motor de referencia (Fig.~\ref{fig:ratio}), ColabNAS-k2-c3 y WV-Benx13 obtuvieron razones \eqref{eq:ratio} de 0.98 y 0.56, equivalentes a reducciones de latencia de 2.3\% y 43.7\%. En cambio, WV-Anas-Benalla mostró una razón de 1.61, que corresponde a un aumento de 60.7\%. Para Rust~v1, la predicción registrada antes de medir fue refutada, lo que motivó el diagnóstico a nivel de instrucciones de la Sección~\ref{sec:impl}.
-
-Con Rust v5, las latencias fueron 3.72, 17.83 y 12.20~ms para ColabNAS-k2-c3, WV-Anas-Benalla y WV-Benx13, frente a 3.96, 18.40 y 30.16~ms de TFLM con ESP-NN en la misma sesión. Las razones correspondientes fueron 0.94, 0.97 y 0.40, es decir, reducciones de latencia de 5.9\%, 3.1\% y 59.5\%, por lo que el motor optimizado superó a la referencia en los tres modelos. En WV-Anas-Benalla, el modelo cuyos operadores ejecuta ESP-NN por sus rutas vectorizadas, la latencia pasó de ser 60.7\% más lenta con Rust v2 a 3.1\% más rápida con Rust v5. El desglose por operador de este modelo en modo de inspección muestra que Rust v5 empleó menos tiempo que ESP-NN en las convoluciones estándar (9.92 frente a 11.36~ms), mientras que ESP-NN siguió siendo más rápido en las convoluciones en profundidad (8.10 frente a 9.01~ms).
-
-\begin{figure}[!tb]
+\begin{figure}[!b]
 \centering
-\includegraphics[width=\columnwidth]{fig_cociente.png}
+\includegraphics[width=0.96\columnwidth]{fig_cociente.png}
 \caption{Razón de latencia $\rho$ de cada motor en Rust respecto de TFLM con ESP-NN. Valores menores que 1 indican que Rust es más rápido.}
 \label{fig:ratio}
 \end{figure}
+
+Con Rust v5, las latencias fueron 3.72, 17.83 y 12.20~ms para ColabNAS-k2-c3, WV-Anas-Benalla y WV-Benx13, frente a 3.96, 18.40 y 30.16~ms de TFLM con ESP-NN en la misma sesión. Las razones correspondientes fueron 0.94, 0.97 y 0.40, es decir, reducciones de latencia de 5.9\%, 3.1\% y 59.5\%, por lo que el motor optimizado superó a la referencia en los tres modelos. En WV-Anas-Benalla, el modelo cuyos operadores ejecuta ESP-NN por sus rutas vectorizadas, la latencia pasó de ser 60.7\% más lenta con Rust v2 a 3.1\% más rápida con Rust v5. El desglose por operador de este modelo en modo de inspección muestra que Rust v5 empleó menos tiempo que ESP-NN en las convoluciones estándar (9.92 frente a 11.36~ms), mientras que ESP-NN siguió siendo más rápido en las convoluciones en profundidad (8.10 frente a 9.01~ms).
 
 En cuanto a la variabilidad, la dispersión relativa fue de 0.16\%, 1.64\% y 2.68\% con Rust v2, y de 0.17\%, 1.34\% y 4.15\% con Rust v5. WV-Benx13 superó el umbral de 2\% en ambos arranques con ambas versiones, pero la dispersión entre repeticiones de una misma entrada se mantuvo por debajo de 0.16\% y las medianas de ambos arranques difirieron en menos de 0.01\%, por lo que la variación depende de la entrada y no del ruido de medición.
 
 \subsection{Uso de Memoria}
 Como muestra la Fig.~\ref{fig:memory}, Rust v2 redujo la arena de ColabNAS-k2-c3 de 18\,188 a 15\,008 bytes (17.5\%), la de WV-Anas-Benalla de 53\,484 a 34\,672 bytes (35.2\%) y la de WV-Benx13 de 107\,612 a 29\,536 bytes (72.6\%). Sin embargo, en WV-Anas-Benalla la arena de Rust v2 fue mayor que la de Rust equivalente, que requirió 30\,016 bytes. En cuanto a la pila, Rust v2 usó 960, 832 y 848 bytes durante el primer arranque, lo que representa reducciones de 66.5\%, 70.8\% y 70.1\% respecto del motor de referencia, respectivamente. Rust v5 mantuvo la misma arena, pero su pila creció a 760, 2\,848 y 2\,664 bytes por los búferes de bloques y de pesos; en la misma sesión, TFLM usó 2\,544, 3\,072 y 2\,832 bytes, por lo que la reducción pasó a ser de 70.1\%, 7.3\% y 5.9\%.
 
-\begin{figure}[!tb]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig_memoria.png}
 \caption{Uso de la arena de memoria y consumo de pila medidos en la placa para cada modelo y motor.}
@@ -401,7 +402,7 @@ Como muestra la Fig.~\ref{fig:memory}, Rust v2 redujo la arena de ColabNAS-k2-c3
 
 Además, la Fig.~\ref{fig:flash} muestra configuraciones acumulativas del firmware: B0 contiene el firmware sin motores de inferencia, B1 añade TFLM con ESP-NN y los modelos, B2 añade Rust equivalente y B3 añade Rust optimizado v1, mientras que B3-v2 y B3-v5 sustituyen v1 por v2 y v5. Añadir Rust equivalente aumentó el espacio de código y constantes en 142\,620 bytes, y Rust v1 añadió otros 151\,220 bytes. Rust v2 añadió 19\,860 bytes respecto de v1, y Rust v5 otros 13\,580 bytes, principalmente por los núcleos desenrollados. En todos los casos, la DRAM estática se mantuvo constante respecto de B1. Estos incrementos corresponden a un binario compartido, no a motores ni modelos independientes.
 
-\begin{figure}[!tb]
+\begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{fig_flash_dram.png}
 \caption{Uso de flash y de DRAM estática para cada configuración acumulativa del firmware: B0, firmware sin motores de inferencia; B1, con TFLM y ESP-NN; B2, con Rust equivalente; B3, con Rust optimizado v1; B3-v2 y B3-v5, con las versiones v2 y v5.}
@@ -413,7 +414,7 @@ Para verificar la equivalencia numérica, las salidas de los motores se comparar
 
 Como muestra la Fig.~\ref{fig:accuracy}, ColabNAS-k2-c3 alcanzó una exactitud top-1 de 71.8\% (359/500), WV-Anas-Benalla de 83.4\% (417/500) y WV-Benx13 de 82.0\% (410/500). Los intervalos de confianza al 95\% calculados con \eqref{eq:wilson} fueron 67.70--75.57\%, 79.89--86.40\% y 78.39--85.12\%, respectivamente. Tanto la exactitud como las salidas numéricas se mantuvieron idénticas entre motores para las entradas evaluadas.
 
-\begin{figure}[!tb]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig_exactitud.png}
 \caption{Exactitud top-1 en la placa sobre 500 imágenes de Wake Vision, con intervalos de confianza de Wilson al 95\%.}
@@ -427,11 +428,13 @@ Los resultados muestran que el rendimiento de un motor de inferencia en microcon
 
 Las ganancias difirieron entre arquitecturas. Con la versión final, la latencia se redujo en 59.5\% en WV-Benx13, en 5.9\% en ColabNAS-k2-c3 y solo en 3.1\% en WV-Anas-Benalla. Estas diferencias se relacionan con las dimensiones de los tensores y con la eficiencia de las rutas disponibles en ESP-NN: el modelo con mayor ganancia es precisamente el que consumía la mayor parte de sus ciclos en la ruta escalar 1x1\_fallback, mientras que WV-Anas-Benalla se ejecuta por rutas vectorizadas, donde ESP-NN siguió siendo más rápido en las convoluciones en profundidad. Alcanzar la paridad en este modelo requirió tres iteraciones adicionales después de v2. Por tanto, la implementación en Rust supera a la referencia en los modelos evaluados, pero la magnitud de la ganancia depende del modelo.
 
-Estos hallazgos concuerdan con comparaciones previas entre Rust y C o C++ en microcontroladores, que reportan tiempos de ejecución competitivos \cite{dashdamirli2025,plauska2023} sin penalizaciones críticas de memoria \cite{thapa2026}; este estudio extiende esa evidencia a núcleos de redes neuronales bajo equivalencia bit a bit. La reducción de la arena coincide con la motivación de los motores con generación de código como TinyEngine \cite{lin2020} y MicroFlow \cite{carnelos2025}, que planifican la memoria antes del despliegue en lugar de interpretar el grafo en tiempo de ejecución. A diferencia de Ariel-ML \cite{huang2025}, que obtiene su aceleración del paralelismo multinúcleo, las ganancias aquí reportadas provienen de un solo núcleo y de la vectorización a nivel de operador, en un espíritu similar al uso de instrucciones vectoriales en MCU-MixQ \cite{gong2026}, pero sin cambiar la precisión numérica del modelo.
+\begingroup\looseness=-1\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 2.5\fontdimen4\font\relax
+Estos hallazgos concuerdan con comparaciones previas entre Rust y C o C++ en microcontroladores, que reportan tiempos de ejecución competitivos \cite{dashdamirli2025,plauska2023} sin penalizaciones críticas de memoria \cite{thapa2026}; este estudio extiende esa evidencia a núcleos de redes neuronales bajo equivalencia bit a bit. La reducción de la arena coincide con la motivación de los motores con generación de código como TinyEngine \cite{lin2020} y MicroFlow \cite{carnelos2025}, que planifican la memoria antes del despliegue en lugar de interpretar el grafo en tiempo de ejecución. A diferencia de Ariel-ML \cite{huang2025}, que obtiene su aceleración del paralelismo multinúcleo, las ganancias aquí reportadas provienen de un solo núcleo y de la vectorización a nivel de operador, en un espíritu similar al uso de instrucciones vectoriales en MCU-MixQ \cite{gong2026}, pero sin cambiar la precisión numérica del modelo.\par\endgroup
 
 En cuanto al uso de recursos, la planificación anticipada de la memoria redujo la arena entre 17\% y 73\%, según el modelo. Sin embargo, la especialización del código y el almacenamiento de parámetros precalculados implican un costo adicional de flash. Este compromiso es relevante en sistemas embebidos, donde la memoria disponible determina la elección de las estrategias de optimización.
 
-Otro aspecto significativo es que las optimizaciones no cambiaron la exactitud de los modelos. La equivalencia bit a bit permite atribuir las diferencias de rendimiento a las implementaciones de los motores, sin cambios en la arquitectura neuronal ni en los parámetros de cuantización.
+\begingroup\looseness=-1\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 2.5\fontdimen4\font\relax
+Otro aspecto significativo es que las optimizaciones no cambiaron la exactitud de los modelos. La equivalencia bit a bit permite atribuir las diferencias de rendimiento a las implementaciones de los motores, sin cambios en la arquitectura neuronal ni en los parámetros de cuantización.\par\endgroup
 
 Las limitaciones del estudio incluyen la evaluación de tres modelos en una sola plataforma de hardware, la falta de mediciones de energía, la dependencia de instrucciones específicas del ESP32-S3, la dispersión dependiente de la entrada en WV-Benx13 y la mayor pila de la versión final. Además, la combinación de generación AOT y núcleos optimizados impide atribuir las mejoras exclusivamente al lenguaje Rust.
 
@@ -449,6 +452,8 @@ La principal contribución del estudio es una metodología reproducible para com
 No obstante, la tecnología evaluada tiene limitaciones y costos. La especialización del código aumentó el uso de flash en 142\,620 bytes con Rust equivalente, en otros 151\,220 bytes con Rust v1 y en 19\,860 y 13\,580 bytes más con v2 y v5. Además, los núcleos dependen de instrucciones específicas del ESP32-S3, cada nuevo modelo requiere regenerar y recompilar el firmware, la cobertura de operadores es limitada, y el desarrollo, el mantenimiento y la interoperabilidad con C tienen un alto costo de ingeniería. En cuanto a la validez experimental, solo se evaluaron tres modelos en una placa, WV-Benx13 superó el umbral de dispersión de 2\% por la variación dependiente de la entrada, y no se midió la energía. Finalmente, las mejoras no pueden atribuirse solo a Rust, sino a su combinación con la generación AOT y la optimización de los operadores.
 
 Como trabajo futuro, la principal línea de continuación es el diseño de un modelo visual inspirado en la retina y en el procesamiento cerebral temprano, orientado a reducir la resolución efectiva de entrada, el número de operaciones y la ocupación de memoria, que se evaluará con el mismo protocolo de validación en Rust. Para dar soporte a esta arquitectura y a la comparación bit a bit de detectores de objetos (Swift-YOLO y tinyengine-detection), se implementarán en Rust los operadores faltantes (DEQUANTIZE, RESIZE\_NEAREST\_NEIGHBOR, CONCATENATION, LOGISTIC, PADV2, SPLIT\_V y TRANSPOSE), y las optimizaciones vectoriales PIE se extenderán a más núcleos y formas de tensores, cuantificando la contribución de cada una a la latencia total. También se integrará la captura directa con una cámara conectada a la placa, de modo que toda la cadena visual se ejecute de forma autónoma en el microcontrolador. Por último, el protocolo experimental se replicará en otras placas y microcontroladores, añadiendo la energía por inferencia como métrica de despliegue.
+
+
 
 % =====================================================================
 % Referencias numeradas por orden de primera cita.

@@ -99,7 +99,10 @@ Visual inference on microcontrollers is limited by the available SRAM, the compu
 \subsection{Architecture Optimization and Memory Management}
 As summarized in Fig.~\ref{fig:taxonomy}, the literature addresses TinyML efficiency on three fronts. In network design, MCUNet \cite{lin2020} couples neural architecture search (TinyNAS) with code generation (TinyEngine); MicroNets \cite{banbury2021} optimizes topologies under memory and latency bounds for TFLM; and TinyissimoYOLO \cite{moosmann2024} adapts quantized detectors to ultra-low-power systems. In resource management, Lin \textit{et al.} \cite{lin2021} reduce the peak activation memory with patch-based inference, while MCU-MixQ \cite{gong2026} combines mixed-precision quantization with vector instructions. Since all these strategies alter the topology, the weights or the numerical precision, this study fixes both the architecture and the INT8 parameters in order to measure only the impact of the execution engine.
 
-\begin{figure}[!tb]
+\subsection{Interpreter-Based and Ahead-of-Time Inference Engines}
+In embedded firmware, empirical comparisons indicate that Rust achieves execution times competitive with C/C++ \cite{dashdamirli2025,plauska2023} without critical memory penalties \cite{thapa2026}, while providing compile-time memory safety despite the interoperability limitations of its ecosystem \cite{sharma2024}. For neural networks, TFLM \cite{david2021} is the reference standard: an interpreter manages activations in a preallocated tensor arena and delegates critical operations to ESP-NN on Espressif chips. In contrast, Rust engines such as MicroFlow \cite{carnelos2025} replace the interpreter with AOT code generation and static allocation (Fig.~\ref{fig:aot}), running with as little as 2~kB of RAM. Building on this paradigm, Ariel-ML \cite{huang2025} speeds up LeNet-5 by a factor of 1.5 through multicore parallelism, and Nano-U \cite{pizzolato2026} performs semantic segmentation ($60\times80$ pixels, 3,357 parameters) on an ESP32-S3 with 257~kB of internal RAM and 845~ms of latency. Although these works demonstrate the viability of Rust, they do not evaluate low-level vector optimizations against ESP-NN under strict numerical equivalence.
+
+\begin{figure}[!b]
 \centering
 \begin{tikzpicture}[
   col/.style={draw, align=center, font=\scriptsize, text width=2.45cm, inner sep=3pt, minimum height=2.5cm, anchor=north},
@@ -119,9 +122,6 @@ As summarized in Fig.~\ref{fig:taxonomy}, the literature addresses TinyML effici
 \caption{Optimization fronts for TinyML vision. This study fixes network design, memory and quantization, and varies only the execution engine.}
 \label{fig:taxonomy}
 \end{figure}
-
-\subsection{Interpreter-Based and Ahead-of-Time Inference Engines}
-In embedded firmware, empirical comparisons indicate that Rust achieves execution times competitive with C/C++ \cite{dashdamirli2025,plauska2023} without critical memory penalties \cite{thapa2026}, while providing compile-time memory safety despite the interoperability limitations of its ecosystem \cite{sharma2024}. For neural networks, TFLM \cite{david2021} is the reference standard: an interpreter manages activations in a preallocated tensor arena and delegates critical operations to ESP-NN on Espressif chips. In contrast, Rust engines such as MicroFlow \cite{carnelos2025} replace the interpreter with AOT code generation and static allocation (Fig.~\ref{fig:aot}), running with as little as 2~kB of RAM. Building on this paradigm, Ariel-ML \cite{huang2025} speeds up LeNet-5 by a factor of 1.5 through multicore parallelism, and Nano-U \cite{pizzolato2026} performs semantic segmentation ($60\times80$ pixels, 3,357 parameters) on an ESP32-S3 with 257~kB of internal RAM and 845~ms of latency. Although these works demonstrate the viability of Rust, they do not evaluate low-level vector optimizations against ESP-NN under strict numerical equivalence.
 
 \begin{figure}[!tb]
 \centering
@@ -242,7 +242,25 @@ The architecture is organized into two libraries (crates): neuroyams-kernels, wh
 
 Integration with the C firmware is done through a foreign function interface (FFI) and the MotorAot component. The engines share a reserved 240~KiB memory arena and use equivalent cycle-measurement windows that exclude input and output copies, so that execution conditions are comparable. Fig.~\ref{fig:architecture} shows the architectural differences between TFLM + ESP-NN and the Rust AOT engine, as well as their validation on the ESP32-S3 with NEUROYAMS LAB.
 
-\begin{figure}[!tb]
+\subsection{Kernel Implementation and Equivalence}
+The neural operators were organized into two kernel families: a reference family and an optimized family. The first reproduces the TFLM arithmetic with scalar operations in Rust, while the second adds vector instructions and algebraic transformations aimed at reducing the computational cost. For both, the acceptance criterion was bit-exact equivalence with BUILTIN\_REF, with no numerical tolerance.
+
+In TFLM, following the integer-only quantization scheme of Jacob \textit{et al.} \cite{jacob2018}, each INT8 output is obtained by requantizing the integer accumulator $a$ with a fixed-point multiplier $M_0$ and a per-channel shift $e$:
+\begin{equation}
+\begin{aligned}
+y &= \operatorname{clamp}\big(z_o + \operatorname{RDBPOT}(u, r),\,-128,\,127\big),\\
+u &= \operatorname{SRDHM}(a\,2^{\ell}, M_0),
+\end{aligned}
+\label{eq:requant}
+\end{equation}
+where $z_o$ is the output zero point, $\ell=\max(e,0)$ and $r=\max(-e,0)$. The saturating rounding doubling high multiply (SRDHM) and the rounding divide by power of two (RDBPOT) are defined in \eqref{eq:srdhm} and \eqref{eq:rdbpot} as
+\begin{align}
+\operatorname{SRDHM}(x, M_0) &= \left\lfloor \frac{x M_0 + \nu}{2^{31}} \right\rceil_{0}, \label{eq:srdhm}\\
+\operatorname{RDBPOT}(x, r) &= \left\lfloor \frac{x}{2^{r}} \right\rfloor + \big[\,(x \bmod 2^{r}) > \tau(x)\,\big], \label{eq:rdbpot}
+\end{align}
+where $\nu = 2^{30}$ if $xM_0 \ge 0$ and $\nu = 1-2^{30}$ otherwise, $\lfloor\cdot\rceil_0$ denotes integer division truncated toward zero (saturated in the single overflow case $x=M_0=-2^{31}$), $\tau(x) = \lfloor (2^{r}-1)/2 \rfloor + [x<0]$, and $[\cdot]$ equals 1 if the condition holds and 0 otherwise.
+
+\begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
   box/.style={draw, align=center, font=\scriptsize, text width=1.62cm, minimum height=1.0cm, inner sep=2pt, fill=white},
@@ -269,24 +287,6 @@ Integration with the C firmware is done through a foreign function interface (FF
 \caption{Execution architectures of TFLM + ESP-NN and of the Rust AOT engine, both validated on the ESP32-S3 under bit-exact equivalence.}
 \label{fig:architecture}
 \end{figure}
-
-\subsection{Kernel Implementation and Equivalence}
-The neural operators were organized into two kernel families: a reference family and an optimized family. The first reproduces the TFLM arithmetic with scalar operations in Rust, while the second adds vector instructions and algebraic transformations aimed at reducing the computational cost. For both, the acceptance criterion was bit-exact equivalence with BUILTIN\_REF, with no numerical tolerance.
-
-In TFLM, following the integer-only quantization scheme of Jacob \textit{et al.} \cite{jacob2018}, each INT8 output is obtained by requantizing the integer accumulator $a$ with a fixed-point multiplier $M_0$ and a per-channel shift $e$:
-\begin{equation}
-\begin{aligned}
-y &= \operatorname{clamp}\big(z_o + \operatorname{RDBPOT}(u, r),\,-128,\,127\big),\\
-u &= \operatorname{SRDHM}(a\,2^{\ell}, M_0),
-\end{aligned}
-\label{eq:requant}
-\end{equation}
-where $z_o$ is the output zero point, $\ell=\max(e,0)$ and $r=\max(-e,0)$. The saturating rounding doubling high multiply (SRDHM) and the rounding divide by power of two (RDBPOT) are defined in \eqref{eq:srdhm} and \eqref{eq:rdbpot} as
-\begin{align}
-\operatorname{SRDHM}(x, M_0) &= \left\lfloor \frac{x M_0 + \nu}{2^{31}} \right\rceil_{0}, \label{eq:srdhm}\\
-\operatorname{RDBPOT}(x, r) &= \left\lfloor \frac{x}{2^{r}} \right\rfloor + \big[\,(x \bmod 2^{r}) > \tau(x)\,\big], \label{eq:rdbpot}
-\end{align}
-where $\nu = 2^{30}$ if $xM_0 \ge 0$ and $\nu = 1-2^{30}$ otherwise, $\lfloor\cdot\rceil_0$ denotes integer division truncated toward zero (saturated in the single overflow case $x=M_0=-2^{31}$), $\tau(x) = \lfloor (2^{r}-1)/2 \rfloor + [x<0]$, and $[\cdot]$ equals 1 if the condition holds and 0 otherwise.
 
 Equivalence was guaranteed through proofs on accumulation and requantization. Lemma~A states that, for any permutation $\pi$ of the summation indices, the identity in \eqref{eq:lemmaA}
 \begin{equation}
@@ -382,10 +382,10 @@ With Rust v5, the latencies were 3.72, 17.83 and 12.20~ms for ColabNAS-k2-c3, WV
 \label{fig:ratio}
 \end{figure}
 
-Regarding variability, the relative dispersion was 0.16\%, 1.64\% and 2.68\% with Rust v2, and 0.17\%, 1.34\% and 4.15\% with Rust v5. WV-Benx13 exceeded the 2\% threshold in both boots with both versions, but the dispersion over repetitions of the same input stayed below 0.16\% and the medians of both boots differed by less than 0.01\%, so the variation depends on the input rather than on measurement noise.
+Regarding variability, the relative dispersion was 0.16\%, 1.64\% and 2.68\% with Rust v2, and 0.17\%, 1.34\% and 4.15\% with Rust v5. WV-Benx13 exceeded the 2\% threshold in both boots and versions, but repeated runs of the same input varied by less than 0.16\% and the boot medians by less than 0.01\%, so the variation stems from the input, not from noise.
 
 \subsection{Memory Usage}
-As shown in Fig.~\ref{fig:memory}, Rust v2 reduced the arena of ColabNAS-k2-c3 from 18,188 to 15,008 bytes (17.5\%), that of WV-Anas-Benalla from 53,484 to 34,672 bytes (35.2\%) and that of WV-Benx13 from 107,612 to 29,536 bytes (72.6\%). However, for WV-Anas-Benalla the arena of Rust v2 was larger than that of equivalent Rust, which required 30,016 bytes. As for the stack, Rust v2 used 960, 832 and 848 bytes during the first boot, which represents reductions of 66.5\%, 70.8\% and 70.1\% with respect to the reference engine, respectively. Rust v5 kept the same arena, but its stack grew to 760, 2,848 and 2,664 bytes because of the tile and weight buffers; in the same session, TFLM used 2,544, 3,072 and 2,832 bytes, so the reduction became 70.1\%, 7.3\% and 5.9\%.
+\looseness=1 As shown in Fig.~\ref{fig:memory}, Rust v2 reduced the arena of ColabNAS-k2-c3 from 18,188 to 15,008 bytes (17.5\%), that of WV-Anas-Benalla from 53,484 to 34,672 bytes (35.2\%) and that of WV-Benx13 from 107,612 to 29,536 bytes (72.6\%). However, for WV-Anas-Benalla the arena of Rust v2 was larger than that of equivalent Rust, which required 30,016 bytes. As for the stack, Rust v2 used 960, 832 and 848 bytes during the first boot, which represents reductions of 66.5\%, 70.8\% and 70.1\% with respect to the reference engine, respectively. Rust v5 kept the same arena, but its stack grew to 760, 2,848 and 2,664 bytes because of the tile and weight buffers; in the same session, TFLM used 2,544, 3,072 and 2,832 bytes, so the reduction became 70.1\%, 7.3\% and 5.9\%.
 
 \begin{figure}[!tb]
 \centering
@@ -394,17 +394,17 @@ As shown in Fig.~\ref{fig:memory}, Rust v2 reduced the arena of ColabNAS-k2-c3 f
 \label{fig:memory}
 \end{figure}
 
-In addition, Fig.~\ref{fig:flash} shows cumulative firmware configurations: B0 contains the firmware without inference engines, B1 adds TFLM + ESP-NN and the models, B2 adds equivalent Rust and B3 adds optimized Rust v1, while B3-v2 and B3-v5 replace v1 with v2 and v5. Adding equivalent Rust increased the space for code and constants by 142,620 bytes, and Rust v1 added a further 151,220 bytes. Rust v2 added 19,860 bytes with respect to v1, and Rust v5 a further 13,580 bytes, mainly because of the unrolled kernels. In all cases, static DRAM remained constant with respect to B1. These increments correspond to a shared binary, not to independent engines or models.
-
-\begin{figure}[!tb]
+\begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{fig_flash_dram.png}
 \caption{Flash and static DRAM usage for each cumulative firmware configuration: B0, firmware without inference engines; B1, with TFLM + ESP-NN; B2, with equivalent Rust; B3, with optimized Rust v1; B3-v2 and B3-v5, with versions v2 and v5.}
 \label{fig:flash}
 \end{figure}
 
+In addition, Fig.~\ref{fig:flash} shows cumulative firmware configurations: B0 contains the firmware without inference engines, B1 adds TFLM + ESP-NN and the models, B2 adds equivalent Rust and B3 adds optimized Rust v1, while B3-v2 and B3-v5 replace v1 with v2 and v5. Adding equivalent Rust increased the space for code and constants by 142,620 bytes, and Rust v1 added a further 151,220 bytes. Rust v2 added 19,860 bytes with respect to v1, and Rust v5 a further 13,580 bytes, mainly because of the unrolled kernels. In all cases, static DRAM remained constant with respect to B1. These increments correspond to a shared binary, not to independent engines or models.
+
 \subsection{Accuracy and Numerical Equivalence}
-To verify numerical equivalence, the outputs of the engines were compared with TensorFlow Lite (BUILTIN\_REF) on 32 synthetic inputs and 500 labeled Wake Vision images \cite{banbury2024} per model. In both boots, equivalent Rust and its optimized versions v1, v2 and v5 reproduced the reference outputs with no byte-level discrepancies.
+\looseness=1 To verify numerical equivalence, the outputs of the engines were compared with TensorFlow Lite (BUILTIN\_REF) on 32 synthetic inputs and 500 labeled Wake Vision images \cite{banbury2024} per model. In both boots, equivalent Rust and its optimized versions v1, v2 and v5 reproduced the reference outputs with no byte-level discrepancies.
 
 As shown in Fig.~\ref{fig:accuracy}, ColabNAS-k2-c3 reached a top-1 accuracy of 71.8\% (359/500), WV-Anas-Benalla 83.4\% (417/500) and WV-Benx13 82.0\% (410/500). The 95\% confidence intervals computed with \eqref{eq:wilson} were 67.70--75.57\%, 79.89--86.40\% and 78.39--85.12\%, respectively. Both accuracy and numerical outputs remained identical across engines for the evaluated inputs.
 
@@ -444,6 +444,8 @@ The main contribution of the study is a reproducible methodology for comparing i
 Nevertheless, the evaluated technology has limitations and costs. Code specialization increased flash usage by 142,620 bytes with equivalent Rust, by a further 151,220 bytes with Rust v1, and by 19,860 and 13,580 more bytes with v2 and v5. Moreover, the kernels depend on instructions specific to the ESP32-S3, every new model requires regenerating and recompiling the firmware, operator coverage is limited, and development, maintenance and interoperability with C carry a high engineering cost. Regarding experimental validity, only three models were evaluated on one board, WV-Benx13 exceeded the 2\% dispersion threshold because of input-dependent variation, and energy was not measured. Finally, the improvements cannot be attributed to Rust alone, but to its combination with AOT generation and operator optimization.
 
 As future work, the main line of continuation is the design of a visual model inspired by the retina and early brain processing, aimed at reducing the effective input resolution, the number of operations and the memory footprint, to be evaluated under the same Rust validation protocol. To support this architecture and the bit-exact comparison of object detectors (Swift-YOLO and tinyengine-detection), the missing operators (DEQUANTIZE, RESIZE\_NEAREST\_NEIGHBOR, CONCATENATION, LOGISTIC, PADV2, SPLIT\_V and TRANSPOSE) will be implemented in Rust, and the PIE vector optimizations will be extended to more kernels and tensor shapes, quantifying the contribution of each one to the total latency. Direct capture with a camera attached to the board will also be integrated, so that the whole visual pipeline runs autonomously on the microcontroller. Finally, the experimental protocol will be replicated on other boards and microcontrollers, adding energy per inference as a deployment metric.
+
+
 
 % =====================================================================
 % References numbered in order of first citation.
